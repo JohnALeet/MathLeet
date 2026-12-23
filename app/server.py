@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
 URL = DATA / "server-url"
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/minds": "home/minds.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -50,7 +50,7 @@ import weekly  # noqa: E402
 import myweek  # noqa: E402
 import xp  # noqa: E402
 
-SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/follow.js", "/jargon.js")
+SCRIPTS = ("/music.js", "/people.js", "/gear.js", "/duck.js", "/map.js", "/follow.js", "/jargon.js", "/questions.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
 
@@ -178,7 +178,7 @@ def suggest(modules, due, mistakes, known):
         if e["fixed"] is None:
             topics[e["topic"]] = topics.get(e["topic"], 0) + 1
     for topic, n in sorted(topics.items(), key=lambda t: -t[1])[:1]:
-        out.append({"title": topic.capitalize(), "why": f"{n} {'mistake' if n == 1 else 'mistakes'} here still to fix.", "url": None, "say": f"/practice {topic}", "do": "Practice"})
+        out.append({"title": topic.capitalize(), "why": f"{n} {'mistake' if n == 1 else 'mistakes'} here still to fix. Fixing one earns 30 XP.", "url": None, "say": f"/practice {topic}", "do": "Practice"})
     # A skill that only needs time to prove itself, or that has been left alone too long.
     now = time.time() * 1000
     ripe = [(m["state"] != "refresh", m["last"], s) for s, m in known.items() if m["state"] == "refresh" or (m["state"] == "learning" and sum(ok for _, ok in m["checks"]) >= 3 and not m["checks"][2][1] and now - m["first"] >= 3 * 864e5)]

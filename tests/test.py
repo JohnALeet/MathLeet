@@ -844,11 +844,35 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         self.assertEqual([s["skill"] for s in saved.values()], ["linear equations"])
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
-    def test_people(self):
-        code = """const vm = require("vm"), fs = require("fs"), [P, draw] = vm.runInNewContext(fs.readFileSync("home/people.js", "utf8") + ";[PEOPLE, portrait]"), names = P.map(p => p.name);
-        if (new Set(names).size !== names.length) throw "someone is there twice"; for (const p of P) if (!p.about || !p.ask || !p.answer || /undefined|NaN/.test(draw(p))) throw p.name;"""
+    def test_questions(self):
+        code = """const { makeQuestion } = require("./home/questions.js"), vm = require("vm"), fs = require("fs");
+        for (const f of ["algebra", "calculus", "geometry", "logic", "numbers", "physics", "chemistry"]) for (const l of [1, 2, 3]) for (let i = 0; i < 3000; i++) { const q = makeQuestion(f, l), t = JSON.stringify(q);
+          if (q.choices.length !== 4 || new Set(q.choices).size !== 4 || !(q.right >= 0) || !q.why || /NaN|undefined|Infinity/.test(t)) throw t; }
+        const [P, T, draw] = vm.runInNewContext(fs.readFileSync("home/people.js", "utf8") + ";[PEOPLE, TALENT, portrait]"), names = P.map(p => p.name);
+        if (new Set(names).size !== names.length) throw "someone is there twice"; for (const n in T) if (!names.includes(n)) throw n;
+        for (const p of P) if (!!T[p.name] === p.years.startsWith("born") || !p.about || !p.ask || !p.answer || /undefined|NaN/.test(draw(p))) throw p.name;"""
         done = subprocess.run(["node", "-e", code], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr[:600])
+
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_gear(self):
+        """The game's rules: every place has gear, better is rarer, luck and long explorations help, and every fight ends."""
+        code = """const G = require("./home/gear.js"), assert = require("assert"), vm = require("vm"), fs = require("fs");
+        const [P, T] = vm.runInNewContext(fs.readFileSync("home/people.js", "utf8") + ";[PEOPLE, TALENT]"), sum = a => a.reduce((x, y) => x + y);
+        assert.equal(Object.keys(G.SLOTS).length, 9);
+        for (const s in G.SLOTS) assert(Object.values(G.KINDS).filter(k => k.slot === s).length >= 3, s);
+        for (const [id, k] of Object.entries(G.KINDS)) { assert(G.SLOTS[k.slot] && k.name && k.story && k.art, id); assert(!/NaN|undefined/.test(G.badge(id)), id); if (k.slot === "weapon") assert(k.does && Number.isFinite(k.hit({ deep: true, run: 2, first: true, foe: 50, mine: .4, edge: 1, base: 20 })), id); }
+        for (const n of G.STARTERS) { assert(T[n] && P.some(p => p.name === n), n); assert.equal(Object.values(G.KINDS).filter(k => k.of === n).length, 1, n); }
+        for (const luck of [0, 50, 200]) { const o = G.odds(luck); assert(Math.abs(sum(o) - 1) < 1e-9); assert(o.every((x, i) => !i || luck || x < o[i - 1])); }
+        assert(G.odds(100)[4] > G.odds(0)[4] && G.odds(100)[0] < G.odds(0)[0]);
+        assert(G.runLuck({ wave: 30, right: 8 }, 0) > G.runLuck({ wave: 3, right: 1 }, 0) && G.runLuck({ wave: 1e6, right: 1e6 }, 0) <= 200);
+        for (let i = 0; i < 3000; i++) { const least = i % 5, g = G.roll({ level: 1 + i % 40, luck: i % 200, least }); assert(g.quality >= least && Object.values(g.stats).every(v => v >= 1 && Number.isInteger(v)), JSON.stringify(g)); }
+        const mean = quality => sum(Array.from({ length: 400 }, () => G.worth(G.roll({ level: 5, kind: "bronze", quality })))) / 400; for (let q = 1; q < 5; q++) assert(mean(q) > mean(q - 1));
+        for (let i = 0; i < 2000; i++) { const me = G.sum(1 + i % 30, {}), foe = G.slipAt(1 + i % 45), o = G.fight(me, me.energy, foe); assert(o.won !== (o.hp <= 0) || o.blows.length >= 199); const dealt = sum([0, ...o.blows.filter(b => b[0] === "me").map(b => b[1])]); assert(o.won ? dealt === foe.max : dealt < foe.max); assert.equal(me.energy - sum([0, ...o.blows.filter(b => b[0] === "foe").map(b => b[1])]), o.hp); }
+        assert.deepEqual([G.levelOf(0).level, G.levelOf(G.needs(1)).level, G.levelOf(1e9).level], [1, 2, 60]);"""
+        done = subprocess.run(["node", "-e", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[:900])
 
 
 class Server(Case):
@@ -906,8 +930,9 @@ class Server(Case):
         for private in ("/data/current-page.jpg", "/data/study.json", "/COACH.md", "/data/lessons/../study.json", "/data/lessons/..%2fstudy.json"):
             self.assertEqual(status(private)[0], 404, private)
         self.assertEqual(status("/", Host="evil.example")[0], 403)
-        self.assertEqual(status("/minds")[0], 404)       # the game is only in the other version
-        self.assertNotIn("Great Minds", home)
+        self.assertIn(b"Great Minds", status("/minds")[1])
+        self.assertIn(b"makeQuestion", status("/questions.js")[1])
+        self.assertIn(b"QUALITY", status("/gear.js")[1])
         self.assertEqual(json.loads(status("/state")[1])["xp"]["level"], 1)
         self.assertEqual([s["title"] for s in json.loads(status("/state")[1])["suggest"]], ["Two"])
         self.assertEqual(status("/study", b'{"topic":"optics"}', X_MathReps="1")[0], 204)

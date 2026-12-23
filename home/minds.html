@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Minds · Math_Reps</title>
+<style>
+:root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; min-height:100vh; padding:20px 28px 150px; color:var(--ink); font:16px/1.5 system-ui, sans-serif; background:#05050c; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#fff0), radial-gradient(1px 1px at 90px 120px,#cfe0ff,#fff0), radial-gradient(1.5px 1.5px at 160px 70px,#ffe9c0,#fff0), radial-gradient(1px 1px at 210px 190px,#fff,#fff0), radial-gradient(1px 1px at 50px 210px,#fffb,#fff0); background-size:240px 240px; opacity:.7; }
+body::after { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(ellipse at 78% 12%,#4b3f8a90,#0000 45%), radial-gradient(ellipse at 12% 60%,#5b1f5a66,#0000 45%), radial-gradient(ellipse at 60% 100%,#17406a77,#0000 50%); }
+main { max-width:1120px; margin:auto; } h1,h2,h3,p { margin:0; } h1 { font:400 42px/1.15 var(--serif); } h2 { font:400 23px/1.25 var(--serif); color:var(--gold); } h3 { font:400 21px/1.25 var(--serif); }
+nav { display:flex; gap:22px; } nav a { color:var(--ink); text-decoration:none; padding:8px 0; } nav a:hover { color:var(--gold); }
+button, .btn { font:inherit; font-weight:600; font-size:15px; padding:9px 17px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); cursor:pointer; text-decoration:none; } button:hover { border-color:var(--gold); } button:disabled { opacity:.45; cursor:default; } .go { background:var(--gold); border-color:var(--gold); color:#201703; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; } .muted { color:var(--muted); } .small { font-size:14px; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; margin-top:20px; display:grid; gap:14px; } header { padding:34px 0 10px; display:grid; gap:8px; } header p { max-width:66ch; }
+.near { grid-template-columns:150px minmax(0,1fr); gap:28px; align-items:center; } .near > div { display:grid; gap:10px; justify-items:start; } .near svg, .side svg { width:100%; display:block; overflow:visible; }
+.bar { height:9px; width:100%; border-radius:9px; background:#c9cdf026; overflow:hidden; } .bar i { display:block; height:100%; border-radius:9px; background:var(--good); transition:width .6s; } .bar.low i { background:var(--bad); } .bar.xp i { background:var(--gold); }
+.team { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; } .mate { background:#c9cdf010; border:1px solid var(--line); border-radius:16px; padding:14px; display:grid; gap:7px; justify-items:center; text-align:center; } .mate.lead { border-color:var(--gold); } .mate svg { height:120px; } .mate.out svg { filter:grayscale(1) brightness(.6); }
+.all { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; } .all button { background:none; border-color:transparent; border-radius:14px; padding:8px 4px; font-size:13px; line-height:1.25; font-weight:400; } .all svg { height:84px; display:block; margin:0 auto 4px; } .all .unknown svg { filter:brightness(0) drop-shadow(0 0 1px #8d9be8) drop-shadow(0 0 1px #8d9be8); opacity:.75; } .all .unknown { cursor:default; color:var(--muted); }
+.doll { display:grid; grid-template-columns:minmax(150px,220px) minmax(0,1fr); gap:24px; align-items:center; } .slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .slots button { border-radius:14px; padding:10px 12px; display:grid; grid-template-columns:40px minmax(0,1fr); gap:10px; align-items:center; text-align:left; font-weight:400; font-size:14px; line-height:1.3; } .slots small { display:block; color:var(--muted); font-size:13px; }
+.q { color:var(--q,var(--muted)); } .slots .full, .gear { border-color:color-mix(in srgb,var(--q) 55%,transparent); } .slots svg, .gear svg { color:var(--q,#6d7090); } .stats { display:flex; flex-wrap:wrap; gap:6px 20px; } .stats b { font-weight:600; }
+.kit { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; } .gear { display:grid; grid-template-columns:40px minmax(0,1fr); gap:6px 14px; align-items:center; background:#c9cdf010; border:1px solid var(--line); border-radius:16px; padding:13px 15px; align-content:start; } .gear > :nth-child(n+3) { grid-column:1/-1; } .up { color:var(--good); } .down { color:var(--bad); }
+.slip { font:400 44px/1 var(--serif); display:grid; place-items:center; width:min(100%,170px); aspect-ratio:1; border-radius:46% 54% 58% 42%/52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%,#6b5aa8,#2b2350 70%); border:3px solid #8f7fd0; } .slip.big { border-color:var(--bad); background:radial-gradient(circle at 35% 30%,#a8565a,#4b1f35 70%); } #feed { min-height:7.5em; list-style:none; margin:0; padding:0; display:grid; align-content:end; gap:2px; color:var(--muted); } #feed li:last-child { color:var(--ink); } .hero-pic { max-width:220px; margin:auto; width:100%; }
+.stage { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:20px; align-items:end; } .side { display:grid; gap:7px; justify-items:center; text-align:center; } .side .pic { width:min(100%,190px); } .side.me .pic { transform:scaleX(-1); } .side.me .plaque { transform:translateX(200px) scaleX(-1); } .vs { font:italic 26px var(--serif); color:var(--gold); align-self:center; }
+.hit { animation:hit .5s; } .lunge { animation:lunge .45s; } @keyframes hit { 20%,60% { transform:translateX(-9px); filter:brightness(1.8); } 40%,80% { transform:translateX(9px); } } @keyframes lunge { 45% { transform:translateY(-12px) scale(1.06); } }
+#line { font:400 21px/1.4 var(--serif); min-height:2.8em; } #choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } #choices button { text-align:left; border-radius:14px; padding:13px 17px; font-size:17px; font-weight:400; overflow-wrap:anywhere; } #choices button.right { border-color:var(--good); background:#12392a; opacity:1; } #choices button.wrong { border-color:var(--bad); background:#42201f; opacity:1; } kbd { font:600 13px ui-monospace,monospace; color:var(--gold); margin-right:10px; } #ask { font-size:20px; }
+@media (max-width:620px) { body { padding-inline:16px; } .near { grid-template-columns:90px minmax(0,1fr); gap:16px; } .doll { grid-template-columns:minmax(0,1fr); } .slots { grid-template-columns:repeat(2,minmax(0,1fr)); } #choices { grid-template-columns:minmax(0,1fr); } .card { padding:18px; } h1 { font-size:34px; } .stage { gap:8px; } }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body><main>
+<nav><a href="/">☰ Menu</a><a href="/#practice">Practice</a></nav>
+<div id="app" aria-live="polite"></div>
+</main>
+<script nonce="__NONCE__" src="/people.js"></script>
+<script nonce="__NONCE__" src="/questions.js"></script>
+<script nonce="__NONCE__" src="/gear.js"></script>
+<script nonce="__NONCE__">
+"use strict";
+// Real math is what pays: each problem, fix or quiz answer you get right gives a chest, may bring a great thinker, and heals your team.
+// Your starter also explores by themselves. A question comes after every third fight, and going further finds better gear. The rules are in gear.js.
+const $ = id => document.getElementById(id), el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; };
+const btn = (text, fn, cls) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; }, pic = p => { const d = el("div", "pic"); d.innerHTML = portrait(p); return d; }, who = name => PEOPLE.find(p => p.name === name), stars = n => "★".repeat(n) + "☆".repeat(3 - n);
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; return (h ^ h >>> 13) >>> 0; }, chance = p => Math.random() < p, today = () => new Date().toDateString();
+// Each field has the edge over the next one round the circle.
+const EDGE = { algebra:["geometry", "coordinates turn any shape into an equation"], geometry:["physics", "gravity itself is curved space"], physics:["chemistry", "the rules for electrons decide every bond"], chemistry:["calculus", "reactions set the rates it has to follow"], calculus:["numbers", "infinite sums reveal how the primes are spread"], numbers:["logic", "Gödel turned statements into numbers"], logic:["algebra", "every rule of algebra rests on it"] };
+const HEAL = 20, CARDS = 3; let X = null, G = null, note = "";
+const strength = m => Math.min(10, 1 + m.wins), isHero = m => m.name === G.hero, level = () => levelOf(G.xp).level, me_ = () => sum(level(), G.on),
+  worn = m => isHero(m) ? Object.values(G.on).filter(Boolean).map(g => KINDS[g.kind]) : [], has = (m, what) => worn(m).reduce((n, k) => n + (+k[what] || 0), 0),
+  full = m => isHero(m) ? me_().energy : 40 + 10 * TALENT[m.name].stars + 6 * strength(m) + 4 * (level() - 1), foeFull = n => 40 + 15 * TALENT[n].stars + 9 * (level() - 1), lead = () => G.team.find(m => m.name === G.lead && m.hp > 0) || G.team.find(m => m.hp > 0);
+async function save() { try { const r = await fetch("/progress/minds", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(G) }); if (!r.ok) throw 0; } catch { note = "This couldn’t be saved. Is Math_Reps still running?"; } }
+const heal = n => { for (const m of G.team) m.hp = Math.min(full(m), m.hp + n); };
+
+// Who is waiting: everything you got right has a 1 in 3 chance, each new level always brings someone, and one is there from the start.
+function waiting() {
+  const keys = ["welcome", ...Array.from({ length:X.level - 1 }, (_, i) => `level-${i + 2}`), ...G.seen, ...X.finds.map(f => f.key).filter(k => hash(k) % 3 === 0)].filter(k => !G.done[k]);
+  const taken = new Set([...G.team.map(m => m.name)]), most = X.level < 3 ? 2 : 3, out = [];
+  for (const key of keys) {
+    let name = G.met[key]; if (!name || taken.has(name)) { const pool = Object.keys(TALENT).filter(n => !taken.has(n) && TALENT[n].stars <= most).flatMap(n => Array([0, 6, 3, 1][TALENT[n].stars]).fill(n)); if (!pool.length) break; name = pool[hash(key + "who") % pool.length]; }
+    taken.add(name); out.push({ key, name });
+  }
+  return out;
+}
+
+const bar = (now, max, cls = "") => { const b = el("div", "bar " + cls + (now / max < .35 && !cls ? " low" : "")), i = el("i"); i.style.width = Math.max(0, now / max * 100) + "%"; b.append(i); return b; };
+const plate = (p, hp, max, extra) => [pic(p), el("h3", "", p.name), el("span", "small muted", `${FIELDS[TALENT[p.name].field]} · ${stars(TALENT[p.name].stars)}`), bar(hp, max), el("span", "small", `${Math.max(0, hp)} of ${max} energy${extra || ""}`)];
+
+function start() {
+  const c = el("section", "card", el("h2", "", "Choose your starter"), el("p", "", "These are the founders, the ones the rest is built on. Yours explores, finds gear and grows. All of them are equally strong at the start, and you can win the others over later.")), t = el("div", "team");
+  for (const name of STARTERS) { const arm = Object.keys(KINDS).find(k => KINDS[k].of === name); t.append(el("div", "mate", pic(who(name)), el("h3", "", name), el("span", "small muted", `${who(name).years} · ${FIELDS[TALENT[name].field]}`), el("p", "small", el("b", "", KINDS[arm].name), `. ${KINDS[arm].does}`), btn("Choose", async () => { G.hero = name; G.on = { weapon:roll({ level:1, kind:arm, quality:0 }) }; G.team.push({ name, wins:0, hp:0 }); G.team[0].hp = full(G.team[0]); G.lead = name; await save(); hub(); }, "go"))); }
+  c.append(t); $("app").replaceChildren(head(), c);
+}
+
+// ---------- gear ----------
+const tint = (e, g) => { e.style.setProperty("--q", QUALITY[g.quality].color); return e; }, called = g => `${QUALITY[g.quality].name} ${KINDS[g.kind].name.toLowerCase()}`, icon = kind => { const i = el("span"); i.innerHTML = badge(kind); return i; };
+const says = g => Object.entries(g.stats).map(([k, v]) => `${STATS[k]} +${v}`).join(", ");
+function change(g) {   // what putting this on would do, stat by stat
+  const slot = KINDS[g.kind].slot, now = me_(), then = sum(level(), { ...G.on, [slot]:g }), p = el("p", "small");
+  for (const k of Object.keys(STATS)) { const d = then[k] - now[k]; if (d) p.append(el("span", d > 0 ? "up" : "down", `${d > 0 ? "▲" : "▼"} ${STATS[k]} ${Math.abs(d)}  `)); }
+  return p.childNodes.length ? p : el("p", "small muted", "Changes nothing.");
+}
+const take = g => { const slot = KINDS[g.kind].slot; if (!G.on[slot]) { put_on(g); return true; } G.bag.push(g); return false; };
+const put_on = g => { const slot = KINDS[g.kind].slot, old = G.on[slot]; G.bag = G.bag.filter(x => x.id !== g.id); if (old) G.bag.push(old); const h = G.team.find(isHero), part = h.hp / full(h); G.on[slot] = g; h.hp = Math.round(part * full(h)); };   // as rested as before
+const card = (g, ...more) => tint(el("div", "gear", icon(g.kind), el("div", "", el("h3", "q", called(g)), el("span", "small muted", `${SLOTS[KINDS[g.kind].slot][0]} · level ${g.level}`)), el("p", "", says(g)), KINDS[g.kind].does ? el("p", "small", KINDS[g.kind].does) : null, el("p", "small muted", KINDS[g.kind].story), ...more), g);
+// Chests: one for each real thing you got right, a better one for each new level of your study XP, and one for each thinker you out-argue.
+const chests = () => [...Array.from({ length:X.level - 1 }, (_, i) => ({ key:`level-${i + 2}`, least:2 })), ...Object.keys(G.done).filter(k => G.done[k] === "won").map(k => ({ key:"won-" + k, least:TALENT[G.met[k]]?.stars === 3 ? 3 : 2 })), ...X.finds.map(f => ({ key:f.key, least:1 }))].filter(c => !G.opened[c.key]);
+function openAll() {
+  const got = chests().map(c => { const g = roll({ level:level(), luck:me_().luck, least:c.least }); G.opened[c.key] = 1; take(g); return g; }).sort((a, b) => b.quality - a.quality); save();
+  $("app").replaceChildren(head(), el("section", "card", el("h2", "", got.length > 1 ? `${got.length} chests` : "A chest"), el("div", "kit", ...got.map(g => card(g))), el("div", "row", btn("Good", hub, "go")))); scrollTo(0, 0);
+}
+function best() { for (const g of [...G.bag].sort((a, b) => worth(b) - worth(a))) { const on = G.on[KINDS[g.kind].slot]; if (!on || worth(g) > worth(on)) put_on(g); } }
+function look(slot) {
+  const on = G.on[slot], rest = G.bag.filter(g => KINDS[g.kind].slot === slot).sort((a, b) => worth(b) - worth(a));
+  $("app").replaceChildren(head(), el("section", "card", el("h2", "", SLOTS[slot][0]), on ? card(on, el("p", "small", "Wearing this one")) : el("p", "", "Nothing here yet."), rest.length ? el("div", "kit", ...rest.map(g => card(g, change(g), btn("Put on", async () => { put_on(g); await save(); look(slot); }, "go")))) : el("p", "muted", "Nothing else for this place in your bag."), el("div", "row", btn("Back", hub)))); scrollTo(0, 0);
+}
+function hero() {
+  const L = levelOf(G.xp), s = me_(), m = G.team.find(isHero), n = chests().length, slots = el("div", "slots");
+  for (const k of Object.keys(SLOTS)) { const g = G.on[k], b = btn("", () => look(k), g ? "full" : ""), more = G.bag.some(x => KINDS[x.kind].slot === k && (!g || worth(x) > worth(g))); if (g) tint(b, g); b.append(g ? icon(g.kind) : el("span", "q", "○"), el("span", "", el("small", "", SLOTS[k][0]), g ? el("span", "q", called(g)) : "Empty", more ? el("small", "up", "Better one in your bag") : null)); slots.append(b); }
+  const p = pic(who(G.hero)); p.classList.add("hero-pic");
+  return el("section", "card", el("div", "doll", el("div", "", p, el("h3", "", G.hero), el("p", "small muted", `Level ${L.level} · ${G.xp ? `${L.into} of ${L.of} to the next` : "just setting out"}`), bar(L.into, L.of, "xp"), el("p", "small", `${m.hp} of ${full(m)} energy for duels`)), slots),
+    el("div", "stats small", ...Object.keys(STATS).map(k => el("span", "", `${STATS[k]} `, el("b", "", String(s[k]))))),
+    el("div", "row", btn(G.run ? `Go on exploring (fight ${G.run.wave + 1})` : "Go exploring", explore, "go"), n ? btn(`Open ${n === 1 ? "a chest" : n + " chests"}`, openAll, "go") : null, G.bag.length ? btn("Wear the best", async () => { best(); note = "Your starter is wearing the strongest gear you have."; await save(); hub(); }) : null,
+      G.bag.length > 5 ? btn(`Study the rest (${G.bag.length})`, async () => { best(); const xp = G.bag.reduce((n, g) => n + 2 + 3 * g.quality + g.level, 0); note = `${G.bag.length} pieces taken apart and understood: ${xp} XP for ${G.hero}.`; G.bag = []; G.xp += xp; await save(); hub(); }) : null),
+    el("p", "small muted", `Record: ${G.record} fights in one exploration. Every real problem, fix or quiz answer you get right gives you a chest that is at least Fine.`));
+}
+
+// ---------- exploring: the fights run by themselves ----------
+let stop = null; const pause = ms => new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion:reduce)").matches ? Math.min(ms, 60) : ms / pace)); let pace = 1;
+async function explore() {
+  const m = G.team.find(isHero); G.run ||= { wave:0, right:0, hp:me_().energy, found:[], xp:0, since:Date.now() }; await save();
+  const run = G.run, token = stop = {}, live = () => stop === token;
+  const left = el("div", "side me"), right = el("div", "side"), feed = el("ol"), box = el("div"), info = el("p", "small muted"); feed.id = "feed"; feed.setAttribute("aria-live", "off"); box.style.cssText = "display:grid;gap:14px";
+  const tell = (t, cls) => { feed.append(el("li", cls || "", t)); while (feed.children.length > 5) feed.firstChild.remove(); };
+  const mine = (hp = run.hp) => left.replaceChildren(pic(who(G.hero)), el("h3", "", G.hero), el("span", "small muted", `Level ${level()}`), bar(hp, me_().energy), el("span", "small", `${Math.max(0, hp)} of ${me_().energy} energy`));
+  const status = () => { const o = odds(runLuck(run, me_().luck)); info.textContent = `Fight ${run.wave + 1} · next question ${3 - run.wave % 3 === 1 ? "after this fight" : `in ${3 - run.wave % 3} fights`} · chance that a find is Rare or better: ${Math.round(100 * (o[2] + o[3] + o[4]))}%`; };
+  const leave = btn("Head home", async () => { stop = null; await finish(`${G.hero} came home after ${run.wave} fights.`); }), fast = btn(`Speed ×${pace}`, () => { pace = pace === 1 ? 2 : pace === 2 ? 4 : 1; fast.textContent = `Speed ×${pace}`; }), rest = btn("Pause here", async () => { stop = null; await save(); note = "Everything is kept. Go on whenever you like."; hub(); });
+  const finish = async why => { keys = null; G.record = Math.max(G.record, run.wave); G.run = null; note = `${why} ${run.xp} XP${run.found.length ? ` and ${run.found.length} ${run.found.length === 1 ? "find" : "finds"}: ${run.found.slice(-6).join(", ")}` : ""}.`; await save(); hub(); scrollTo(0, 0); };
+  $("app").replaceChildren(el("section", "card", el("div", "stage", left, el("span", "vs", "vs"), right), info, feed, box, el("div", "row", fast, rest, leave))); mine(); scrollTo(0, 0);
+  while (live()) {
+    if (run.wave && run.wave % 3 === 0 && run.asked !== run.wave) {   // a question: right answers heal, and make better finds likelier
+      status(); const f = chance(.5) ? TALENT[G.hero].field : Object.keys(FIELDS)[Math.floor(Math.random() * 7)], tired = Date.now() - run.since > 25 * 6e4;
+      const ok = await new Promise(r => put(box, makeQuestion(f, run.wave < 9 ? 1 : run.wave < 21 ? 2 : 3), `A fork in the road · ${FIELDS[f]}. A right answer restores energy and makes better finds likelier. A wrong one costs nothing.${tired ? " You’ve been at it for a while: pausing keeps everything." : ""}`, r));
+      if (!live()) return; run.asked = run.wave; if (tired) run.since = Date.now(); if (ok) { run.right++; const e = me_().energy; run.hp = Math.min(e, run.hp + Math.round(e * .35)); tell("The right road. You catch your breath.", "up"); } else tell("The long way round, but you got there."); box.replaceChildren(); mine(); await save();
+    }
+    const foe = slipAt(run.wave + 1), S = SLIPS[foe.kind], s = me_(), pace0 = 420; let hp = run.hp, theirs = foe.max;
+    const them = () => { const d = el("div", "slip" + (foe.big ? " big" : ""), S.sign); right.replaceChildren(d, el("h3", "", (foe.big ? "Great " : "") + S.name), el("span", "small muted", `Fight ${run.wave + 1}`), bar(theirs, foe.max), el("span", "small", `${theirs} of ${foe.max}`)); return d; };
+    status(); them(); tell(`${foe.big ? "A great " : ""}${S.name} blocks the way.`); await pause(pace0); if (!live()) return;
+    const out = fight(s, hp, foe);
+    for (const [by, n, how] of out.blows) {
+      if (by === "me") { theirs -= n; them().classList.add("hit"); if (how) tell(how === "shot" ? `An opening shot for ${n}.` : `Quick feet: again, for ${n}.`); }
+      else if (how) tell("Blocked with the shield."); else { hp -= n; mine(hp); left.firstChild.classList.add("hit"); }
+      await pause(pace0); if (!live()) return;
+    }
+    run.hp = out.hp; if (!out.won) return finish(`${G.hero} needs a rest after ${run.wave} fights.`);
+    const w = ++run.wave, gain = spoils(w, foe.big), was = level(); G.xp += gain.xp; run.xp += gain.xp; tell(`${S.name} is gone. ${S.beat}`);
+    if (level() > was) { run.hp = m.hp = me_().energy; tell(`${G.hero} reached level ${level()}!`, "up"); }
+    if (chance(gain.chance)) { const g = roll({ level:Math.max(1, Math.round((level() + w) / 2)), luck:runLuck(run, s.luck) }), worn_ = take(g), e = tint(el("li", "q", `Found: ${called(g)} (${says(g)})${worn_ ? ", put on at once" : ""}.`), g); run.found.push(called(g)); feed.append(e); while (feed.children.length > 5) feed.firstChild.remove(); }
+    if (w % 10 === 0 && G.seen.filter(k => !G.done[k]).length < 3) { G.seen.push(`road-${Date.now()}`); tell("Somebody famous is watching. They will be waiting at home for a duel.", "up"); }
+    mine(); await save(); await pause(1100); 
+  }
+}
+
+function head() {
+  const h = el("header", "", el("h1", "", "Great Minds"), el("p", "", "Your starter explores, meets the slips everybody makes, and finds gear. The named thinkers are the big duels: out-argue them for a good chest, or win them over to your team."), el("p", "", `Your study level: ${X.level}, ${X.rank}`), bar(X.total - X.from, X.to - X.from, "xp"), el("p", "small muted", `${X.total} XP. ${X.to - X.total} more to level ${X.level + 1}, which always brings someone new and a chest that is at least Rare. Only real work earns these.`));
+  if (note) { h.append(el("p", "", note)); note = ""; } return h;
+}
+function hub() {
+  if (!G.team.length) return start();
+  const all = waiting(), first = all[0], able = lead(), near = el("section", "card near");
+  if (first) { const p = who(first.name), t = TALENT[p.name], f = able && G.fight?.key === first.key; near.append(pic(p), el("div", "", el("h2", "", `${p.name} is here`), el("p", "muted", `${p.years} · ${FIELDS[t.field]} · ${stars(t.stars)}`), el("p", "", p.about), able ? btn(f ? "Go back to the duel" : "Start the duel", () => duel(first), "go") : el("p", "", "Your whole team needs rest first. Get a real problem right, or use the study hall below."), all.length > 1 ? el("p", "small muted", `${all.length - 1} more waiting after this.`) : null)); }
+  else { near.className = "card"; near.append(el("h2", "", "Nobody is here right now"), el("p", "", "Each problem, fix or quiz answer you get right has a 1 in 3 chance of bringing someone. A new level always does."), el("div", "row", el("a", "btn go", "Find something to practice"))); near.querySelector("a").href = "/#practice"; }
+  const team = el("div", "team");
+  for (const m of G.team) { const box = el("div", "mate" + (m === able ? " lead" : "") + (m.hp <= 0 ? " out" : ""), ...plate(who(m.name), m.hp, full(m), ""), el("span", "small", isHero(m) ? "Your starter" : `Strength ${strength(m)}`), m.hp <= 0 ? el("span", "small", "Resting") : m === able ? el("span", "small", "Goes first") : btn("Send first", async () => { G.lead = m.name; await save(); hub(); })); team.append(box); }
+  const hurt = G.team.some(m => m.hp < full(m)), known = new Set(G.team.map(m => m.name)), names = Object.keys(TALENT), all_ = el("div", "all"), told = el("div"); told.setAttribute("aria-live", "polite");
+  for (const n of [...names].sort((a, b) => known.has(b) - known.has(a))) { const p = who(n), b = known.has(n) ? btn("", () => { const a = el("p", "", p.answer), s = btn("Think, then reveal", () => { a.hidden = false; s.hidden = true; }, "go"); a.hidden = true; told.replaceChildren(el("div", "card", el("h3", "", `${n}, ${p.years}`), el("p", "muted", p.about), el("p", "", p.ask), el("div", "row", s), a)); told.scrollIntoView({ block:"nearest" }); }) : el("button", "unknown"); b.disabled = !known.has(n); b.innerHTML = portrait(known.has(n) ? p : { ...p, look:{ ...p.look, mark:"?" } }); b.append(known.has(n) ? n : "?"); if (!known.has(n)) b.setAttribute("aria-label", "Not met yet"); all_.append(b); }
+  $("app").replaceChildren(head(), hero(), near,
+    el("section", "card", el("h2", "", "Your team"), team, el("p", "small muted", `Each problem, fix or quiz answer you get right gives everyone ${HEAL} energy. A new day restores all of it.`), hurt ? el("div", "row", btn("Study hall: answer to heal", hall, "go")) : null),
+    el("section", "card", el("h2", "", `Collection: ${known.size} of ${names.length}`), told, all_),
+    el("section", "card", el("h2", "", "Who has the edge in a duel"), ...Object.entries(EDGE).map(([a, [b, why]]) => el("p", "small", `${FIELDS[a]} over ${FIELDS[b]}: ${why}.`))));
+}
+
+// One question with four answers. Calls back with whether it was right, once you have read why.
+let keys = null;
+function put(box, q, say, then, narrow) {
+  const c = el("div"); c.id = "choices"; const a = el("p", "", q.ask); a.id = "ask";
+  const done = i => { if (c.children[i].disabled) return; keys = null; help?.remove(); const ok = i === q.right; [...c.children].forEach((b, n) => { b.disabled = true; if (n === q.right) b.classList.add("right"); else if (n === i) b.classList.add("wrong"); }); const next = btn("Continue", () => then(ok), "go"); box.append(el("p", "", `${ok ? "Right." : `Not this time: it’s ${q.choices[q.right]}.`} ${q.why}`), el("div", "row", next)); next.focus(); };
+  q.choices.forEach((t, i) => c.append(btn("", () => done(i)))); [...c.children].forEach((b, i) => b.append(el("kbd", "", String(i + 1)), q.choices[i])); const help = narrow && btn("Use the abacus: take away two wrong answers", () => { [...c.children].filter((b, i) => i !== q.right).sort(() => Math.random() - .5).slice(0, 2).forEach(b => { b.disabled = true; }); help.remove(); narrow(); });
+  box.replaceChildren(...(say ? [el("p", "muted", say)] : []), a, c, ...(help ? [el("div", "row", help)] : [])); keys = i => i < q.choices.length && done(i); c.firstChild.focus({ preventScroll:true });
+}
+addEventListener("keydown", e => { if (keys && /^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); keys(+e.key - 1); } });
+
+function hall() {
+  const box = el("section", "card"), hurt = G.team.some(m => m.hp < full(m)), f = Object.keys(FIELDS)[Math.floor(Math.random() * 7)];
+  if (!hurt) { note = "Your team is rested."; return hub(); }
+  put(box, makeQuestion(f, G.team.length > 3 ? 2 : 1), `Study hall · ${FIELDS[f]}. A right answer gives everyone ${8 + 2 * level()} energy. A wrong one costs nothing.`, async ok => { if (ok) { heal(8 + 2 * level()); const h = G.team.find(isHero); h.hp = Math.min(full(h), h.hp + has(h, "hall")); await save(); } hall(); });
+  $("app").replaceChildren(head(), box, el("div", "row", btn("Leave the study hall", () => { keys = null; hub(); }))); box.scrollIntoView({ block:"nearest" });
+}
+
+async function duel({ key, name }) {
+  const foe = who(name), F = TALENT[name], max = G.fight?.key === key && G.fight.max || foeFull(name); G.met[key] = name; if (G.fight?.key !== key) G.fight = { key, hp:max, max, cards:CARDS + G.team.reduce((n, m) => n + has(m, "cards"), 0), run:0, landed:false, slip:false, helped:false }; await save();
+  const f = G.fight, end = async (how, words) => { keys = null; G.done[key] = how; G.fight = null; note = words; await save(); hub(); scrollTo(0, 0); };
+  const draw = (text, effect) => {
+    const me = lead(); if (!me) { note = `Your team is tired out. ${name} will wait while you rest.`; save(); return hub(); }
+    const T = TALENT[me.name], good = EDGE[T.field][0] === F.field, bad = EDGE[F.field][0] === T.field, k = good ? 1.5 : bad ? .75 : 1, odds = Math.round(100 * Math.max(.1, Math.min(.95, 1 - .8 * f.hp / max - .07 * (F.stars - 1) + has(me, "charm") / 100)));
+    const left = el("div", "side me", ...plate(who(me.name), me.hp, full(me))), right = el("div", "side", ...plate(foe, f.hp, max)), box = el("div"), line = el("p", "", text); line.id = "line"; box.style.display = "grid"; box.style.gap = "14px";
+    const strike = n => { n = Math.max(1, Math.round((n + 1.6 * (level() - 1)) * (isHero(me) ? 100 / (100 + 2 * me_().guard) : 1)) - has(me, "back")); me.hp = Math.max(0, me.hp - n); const back = Math.min(has(me, "mirror"), f.hp - 1); if (back > 0) { f.hp -= back; return `${name} answers back for ${n}, and the mirror returns ${back}.${me.hp ? "" : ` ${me.name} needs to rest.`}`; } return me.hp ? `${name} answers back for ${n}.` : `${name} answers back for ${n}. ${me.name} needs to rest.`; };
+    const quiz = (level_, power) => put(box, makeQuestion(T.field, level_), null, async ok => {
+      let words, effect = ok ? "foe" : "me";
+      if (ok) { f.run++; const base = Math.round(power * k + (isHero(me) ? me_().power * .35 : 2 * strength(me) + 1.2 * level())), arm = worn(me).find(g => g.hit), n = base + (arm ? arm.hit({ deep:level_ === 3, run:f.run, first:!f.landed, foe:f.hp, mine:me.hp / full(me), edge:good ? 1 : bad ? -1 : 0, base }) : 0); f.landed = true; me.hp = Math.min(full(me), me.hp + has(me, "mend")); f.hp = Math.max(0, f.hp - n); words = `Your idea lands for ${n}.`; if (f.hp <= 0) { me.wins++; const xp = 40 * F.stars + 8 * level(); G.xp += xp; return end("won", `${name} concedes with a bow, and leaves a chest that is at least ${F.stars === 3 ? "Epic" : "Rare"}. ${G.hero} earned ${xp} XP. To win someone over instead, invite them before their energy runs out.`); } if (chance(.3)) { words += " " + strike(6 + 2 * F.stars); effect = "both"; } }
+      else { f.run = 0; if (has(me, "second") && !f.slip) { f.slip = true; effect = null; words = "Every step had a reason, so that one costs nothing."; } else words = strike(9 + 3 * F.stars); }
+      await save(); draw(words, effect);
+    }, has(me, "narrow") && !f.helped ? () => { f.helped = true; save(); } : null);
+    const invite = async () => { f.cards--; if (chance(odds / 100)) { G.team.push({ name, wins:0, hp:0 }); const m = G.team.at(-1); m.hp = full(m); me.wins++; G.xp += 20 * F.stars; return end("joined", `${name} joins your team!`); } if (!f.cards) return end("left", `${name} smiles, shakes your hand and moves on. You may meet again.`); const words = `“Not yet,” says ${name}. ` + strike(6 + 2 * F.stars); await save(); draw(words, "me"); };
+    const others = G.team.filter(m => m.hp > 0 && m !== me), moves = el("div", "row", btn("Quick idea", () => quiz(F.stars > 1 ? 2 : 1, 12), "go"), btn("Deep idea", () => quiz(3, 22)), btn(`Invite (${odds}%)`, invite));
+    if (others.length) { const s = el("select", "btn"); s.setAttribute("aria-label", "Switch to someone else"); s.append(new Option("Switch…", ""), ...others.map(m => new Option(`${m.name} (${FIELDS[TALENT[m.name].field]})`, m.name))); s.onchange = async () => { G.lead = s.value; await save(); draw(`${s.value} steps in.`); }; moves.append(s); }
+    moves.append(btn("Step away", () => { note = `${name} will wait for you.`; hub(); }));
+    box.append(line, moves, el("p", "small muted", `${good ? `You have the edge: ${EDGE[T.field][1]}. ` : bad ? `They have the edge: ${EDGE[F.field][1]}. ` : ""}Quick ideas are easier. Deep ideas are harder and hit harder. ${f.cards} ${f.cards === 1 ? "invitation" : "invitations"} left: the lower their energy, the likelier they are to accept.`));
+    if (effect === "foe" || effect === "both") { right.firstChild.classList.add("hit"); left.classList.add("lunge"); } if (effect === "me" || effect === "both") { left.querySelector(".bar").classList.add("hit"); if (effect === "me") right.classList.add("lunge"); }
+    $("app").replaceChildren(el("section", "card", el("div", "stage", left, el("span", "vs", "vs"), right), box)); moves.firstChild.focus({ preventScroll:true });
+  };
+  draw(`${name} looks up. “${F.stars === 3 ? "Convince me, if you can." : F.stars === 2 ? "Show me how you think." : "A visitor! Let’s talk."}”`); scrollTo(0, 0);
+}
+
+(async () => {
+  try {
+    const [s, g] = await Promise.all([fetch("/state"), fetch("/progress/minds")].map(async r => { r = await r; if (!r.ok) throw 0; return r.json(); })); X = s.xp; if (!X) throw 0;
+    G = { team:[], lead:null, done:{}, met:{}, fight:null, healed:Date.now(), day:today(), hero:null, xp:0, on:{}, bag:[], opened:{}, seen:[], run:null, record:0, ...g }; G.team = G.team.filter(m => TALENT[m.name]);
+    if (G.team.length && !G.hero) { G.hero = G.team[0].name; G.on = { weapon:roll({ level:1, quality:0, kind:Object.keys(KINDS).find(k => KINDS[k].of === G.hero) || "compass" }) }; }   // saved before there was gear
+    const fresh = X.finds.filter(f => f.at > G.healed), hurt = G.team.some(m => m.hp < full(m)); if (G.day !== today()) { heal(1e4); if (hurt) note = "A new day. Your team is rested."; } else if (fresh.length && hurt) { heal(HEAL * fresh.length); note = `Your real work gave everyone ${HEAL * fresh.length} energy.`; }
+    G.day = today(); G.healed = Date.now(); if (G.team.length) await save(); hub();
+  } catch { $("app").replaceChildren(el("section", "card", el("p", "", "I can’t reach your progress. Close Math_Reps and start it again with make."))); }
+})();
+</script>
+</body>
+</html>
