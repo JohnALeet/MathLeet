@@ -107,18 +107,24 @@ All copies of the code share one task graph. An agent never has to ask another o
 So the output of one agent becomes the input of the next, without a message between them:
 
 ```mermaid
-flowchart TD
-    REQ["docs/02-requirements.md<br/>numbered: REQ-101 ..."] --> SR["Senior engineer<br/>makes tasks that cite the numbers"]
-    SR --> G[("Beads<br/>task graph")]
-    G -- "bd ready, claim" --> W["Worker<br/>its own branch, tests"]
-    G -- "bd ready, claim" --> A["Lesson writer<br/>drafts"]
-    W -- "notes + commit" --> G
-    A -- "notes + draft" --> G
-    G -- "finished, not closed" --> L["Lead or orchestrator<br/>reads, runs, looks, merges"]
-    L -- "close: the next tasks become ready" --> G
-    W -- "found something else" --> G
-    G -- "needs-john" --> P["John"]
-    P -- "decides" --> REQ
+sequenceDiagram
+    participant S as Senior engineer
+    participant B as Beads
+    participant W as Worker or lesson writer
+    participant L as Lead or orchestrator
+    participant J as John
+    S->>B: tasks that cite requirement numbers
+    W->>B: bd ready, then claim one
+    B-->>W: the task, its brief and earlier notes
+    Note over W: works alone, own branch, tests
+    W->>B: notes, commit, what is untested
+    W->>B: a new task for anything else it found
+    B-->>L: finished, not closed yet
+    Note over L: reads, runs, looks, merges
+    L->>B: close, with a reason
+    Note over B: tasks that waited become ready
+    B-->>J: needs-john, only a person can decide
+    J->>S: decision, the requirements change
 ```
 
 **Every task points back to a requirement.** [docs/02-requirements.md](docs/02-requirements.md) has one numbered behavior per line, and each says how it is proven: a test, something to look at by hand, or the open task that will build it. A test makes sure that every test named there exists. So you can follow any line of the project: requirement → task → commit → test.
