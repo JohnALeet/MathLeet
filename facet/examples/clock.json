@@ -1,0 +1,284 @@
+{
+ "title": "Adding on a clock of 15",
+ "useful": {"why": "Clock arithmetic keeps numbers small while keeping the one thing you care about: the remainder.", "when": "Reach for it when something repeats, such as days, hours or codes, or when a question only asks about a remainder."},
+ "problem": "$$10 + 11 \\equiv \\text{ ? } \\pmod{15}$$",
+ "answer": {
+  "html": "$$10 + 11 = 21 \\equiv 6 \\pmod{15}$$",
+  "say": "Here's the answer. Ten plus eleven lands on six. You go once around the clock, and six steps more. And because fifteen is three times five, there's a second story hiding underneath. Let me show you."
+ },
+ "equation": "$$\\p{a}{a} + \\p{b}{b} = \\p{k}{k}\\cdot \\p{n}{n} + \\p{r}{r} \\equiv r \\pmod{\\p{p}{p}\\,\\p{q}{q}}$$",
+ "inwords": "Add as usual, take off every full lap, and keep what is left. That is where you stop on the clock.",
+ "symbols": [
+  {
+   "id": "a",
+   "tex": "a",
+   "name": "where you start",
+   "role": "element",
+   "means": "A spot on the clock. It holds the factor $5$, because $10 = 2 \\cdot 5$.",
+   "brief": "given: $10$",
+   "get": "It is given.",
+   "value": "$10$",
+   "lean": "10",
+   "as": [
+    "mod-arithmetic:a"
+   ]
+  },
+  {
+   "id": "b",
+   "tex": "b",
+   "name": "how far you go",
+   "role": "element",
+   "means": "The number of steps, clockwise. It shares no factor with $15$.",
+   "brief": "given: $11$",
+   "get": "It is given.",
+   "value": "$11$",
+   "lean": "11",
+   "as": [
+    "mod-arithmetic:b"
+   ]
+  },
+  {
+   "id": "n",
+   "tex": "n",
+   "name": "size of the clock",
+   "role": "modulus",
+   "means": "How many steps until you are back at $0$.",
+   "brief": "the number after “mod”",
+   "get": "Read it after “mod”. It is also $p \\cdot q$.",
+   "value": "$15$",
+   "lean": "15",
+   "as": [
+    "mod-arithmetic:n",
+    "division:n"
+   ]
+  },
+  {
+   "id": "k",
+   "tex": "k",
+   "name": "full laps",
+   "role": "part",
+   "means": "How many times you pass $0$. The clock forgets this number.",
+   "brief": "how often $n$ fits",
+   "get": "Divide $21$ by $15$ and round down.",
+   "value": "$1$",
+   "lean": "21 / 15",
+   "as": [
+    "division:q"
+   ],
+   "off": "it is the number of times the arrow passes $0$"
+  },
+  {
+   "id": "r",
+   "tex": "r",
+   "name": "where you stop",
+   "role": "output",
+   "means": "The spot you land on. It names every number that lands there.",
+   "brief": "what is left over",
+   "get": "Take the laps off: $21 - 1 \\cdot 15$.",
+   "value": "$6$",
+   "lean": "21 % 15",
+   "as": [
+    "division:r"
+   ]
+  },
+  {
+   "id": "p",
+   "tex": "p",
+   "name": "first factor",
+   "role": "parameter",
+   "means": "One of the two primes the clock is made of. It gives a small clock of its own.",
+   "brief": "$15 = \\mathbf{3} \\cdot 5$",
+   "get": "Split $15$ into primes.",
+   "value": "$3$",
+   "lean": "3",
+   "as": [
+    "crt:p"
+   ]
+  },
+  {
+   "id": "q",
+   "tex": "q",
+   "name": "second factor",
+   "role": "parameter",
+   "means": "The other prime. It gives the second small clock.",
+   "brief": "$15 = 3 \\cdot \\mathbf{5}$",
+   "get": "Divide: $15 / 3$.",
+   "value": "$5$",
+   "lean": "5",
+   "as": [
+    "crt:q"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "to": "n",
+   "from": [
+    "p",
+    "q"
+   ],
+   "how": "Multiply the two primes: $3 \\cdot 5 = 15$."
+  },
+  {
+   "to": "k",
+   "from": [
+    "a",
+    "b",
+    "n"
+   ],
+   "how": "Add $a+b$, then count how many times $n$ fits."
+  },
+  {
+   "to": "r",
+   "from": [
+    "a",
+    "b",
+    "n",
+    "k"
+   ],
+   "how": "Take the laps off: $a + b - k\\,n$."
+  }
+ ],
+ "visual": {
+  "type": "clock",
+  "caption": "Start on 10, go 11 steps clockwise",
+  "mod": 15,
+  "moves": [
+   {
+    "a": 10,
+    "op": "+",
+    "b": 11,
+    "sym": "b",
+    "label": "$b = 11$ steps"
+   }
+  ],
+  "marks": [
+   {
+    "sym": "a",
+    "at": 10,
+    "label": "$a = 10$"
+   },
+   {
+    "sym": "r",
+    "at": 6,
+    "label": "$r = 6$"
+   },
+   {
+    "sym": "n",
+    "at": "size",
+    "label": "$n = 15$ spots"
+   },
+   {
+    "sym": "p",
+    "at": "p"
+   },
+   {
+    "sym": "q",
+    "at": "q"
+   }
+  ]
+ },
+ "geometry": "The arrow passes $0$ once, and that lap is what “mod” throws away. On the grid the same move happens on both small clocks at once.",
+ "steps": [
+  {
+   "title": "Add as if there were no clock", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$\\p{a}{10} + \\p{b}{11} = 21$$",
+   "why": "Whole numbers first. The clock comes after.",
+   "say": "Step one. Add like you always do. Ten plus eleven is twenty-one."
+  },
+  {
+   "title": "Take off the full laps",
+   "math": "$$21 = \\p{k}{1} \\cdot \\p{n}{15} + \\p{r}{6}$$",
+   "swap": {
+    "kind": "rewrite",
+    "before": "$$\\x{21} \\pmod{15}$$",
+    "after": "$$\\x{1 \\cdot 15 + 6} \\pmod{15}$$",
+    "legal": "both are the same number, written two ways. The second way shows the lap"
+   },
+   "rule": "division",
+   "say": "Step two. Fifteen fits into twenty-one once, with six left over. That one is a full lap."
+  },
+  {
+   "title": "A full lap changes nothing",
+   "math": "$$21 \\equiv 6 \\pmod{15}$$",
+   "swap": {
+    "kind": "evaluate",
+    "before": "$$\\x{1 \\cdot 15} + 6 \\pmod{15}$$",
+    "after": "$$\\x{0} + 6 \\pmod{15}$$",
+    "legal": "15 steps on a clock of 15 bring you back to where you were. On this clock, 15 and 0 are the same spot"
+   },
+   "rule": "congruence",
+   "say": "Step three. A full lap brings you right back, so fifteen is the same as zero here. That leaves six."
+  },
+  {
+   "title": "See the two clocks inside", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$15 = \\p{p}{3} \\cdot \\p{q}{5} \\qquad 10 \\mapsto (1, 0) \\quad 11 \\mapsto (2, 1)$$",
+   "why": "Each number is a pair: its remainder by $3$, then by $5$. Here $10 = 2 \\cdot 5$ holds the factor $5$, so its second part is $0$.",
+   "rule": "crt",
+   "say": "Step four. Fifteen is three times five, so every spot is secretly a pair. Ten has a five inside it, so on the five clock, it's just zero."
+  },
+  {
+   "title": "Add on both small clocks",
+   "math": "$$(1, 0) + (2, 1) = (3, 1) \\equiv (0, 1) \\mapsto 6$$",
+   "swap": {
+    "kind": "evaluate",
+    "before": "$$(\\x{1 + 2},\\ \\x{0 + 1})$$",
+    "after": "$$(\\x{0},\\ \\x{1})$$",
+    "legal": "the first part lives on a clock of 3, where 3 is 0. The second lives on a clock of 5"
+   },
+   "why": "$6$ is the only spot with remainder $0$ by $3$ and remainder $1$ by $5$.",
+   "rule": "mod-arithmetic",
+   "say": "Step five. Add the pairs, each on its own little clock. You get zero and one. Only one spot has that pair, and it's six. Same answer, two ways."
+  }
+ ],
+ "uses": [
+  "mod-arithmetic",
+  "crt"
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "means": "Load the math library.",
+    "paper": ""
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example : (10 + 11 : ZMod 15) = 6 := by",
+    "means": "On the clock of 15, ten plus eleven is six. Here comes the proof.",
+    "paper": "$10 + 11 \\equiv 6 \\pmod{15}$",
+    "step": 3
+   },
+   {
+    "code": "  decide",
+    "means": "There are only 15 spots, so just compute it.",
+    "paper": "check it",
+    "step": 3
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example : 21 = 1 * 15 + 6 := by",
+    "means": "Twenty-one is one lap of 15, plus 6.",
+    "paper": "$21 = 1 \\cdot 15 + 6$",
+    "step": 2
+   },
+   {
+    "code": "  norm_num",
+    "means": "Work out the numbers.",
+    "paper": "arithmetic",
+    "step": 2
+   }
+  ],
+  "blank": {
+   "line": 4,
+   "word": "decide",
+   "hint": "It means “compute every case and see”. Six letters, starts with d."
+  }
+ }
+}

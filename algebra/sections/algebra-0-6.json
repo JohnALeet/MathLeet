@@ -1,0 +1,533 @@
+{
+ "kind": "section",
+ "section": "0.6",
+ "topic": "What an Equals Sign Allows",
+ "skill": "keeping the same solutions",
+ "goal": "tell whether you rewrote one side, changed both sides, or made a move that needs a check.",
+ "useful": {
+  "why": "The equals sign says the two sides have the same value. You can read it in either direction. If you change an equation to solve it, you want to know whether you can get back to the one you started with.",
+  "when": "When you write a new line, ask what changed. Did you write the same amount another way? If you changed the amount, did you change both sides alike? Can you undo that change?",
+  "where": [
+   [
+    "Weighing",
+    "A jar and its lid weigh 182 grams together. The lid weighs 17 grams. Subtract 17 from both amounts, and you have the weight of the jar alone."
+   ],
+   [
+    "Pay",
+    "You earned 156 dollars before deductions for 12 hours, all at one hourly rate with no other pay. Dividing total pay by hours gives you the hourly rate."
+   ],
+   [
+    "Measuring",
+    "A square tile has area 169 square centimeters. Both 13 and its opposite square to 169, but only the positive number can be the tile's side length in centimeters."
+   ]
+  ],
+  "without": "A later equation might look easier and still have a different set of answers. You could keep an extra answer or miss one that worked."
+ },
+ "idea": "\\p{given}{6x = 78} \\qquad \\p{divided}{\\frac{6x}{6} = \\frac{78}{6}} \\qquad \\p{alone}{x = 13}",
+ "inwords": "Read these as separate equations. First you divide both amounts by six. Then you write each quotient more simply. You can get back by multiplying both sides by six.",
+ "pieces": [
+  {
+   "id": "given",
+   "tex": "\\p{given}{6x = 78}",
+   "name": "the starting equation",
+   "means": "Six copies of the unknown have the same value as 78."
+  },
+  {
+   "id": "divided",
+   "tex": "\\p{divided}{\\frac{6x}{6} = \\frac{78}{6}}",
+   "name": "the same operation on both sides",
+   "means": "Each side now shows one sixth of its old amount."
+  },
+  {
+   "id": "alone",
+   "tex": "\\p{alone}{x = 13}",
+   "name": "the quotients in simpler form",
+   "means": "The amounts stay as they were in the division line. Only their spelling changes."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "given"
+   ],
+   "to": "divided",
+   "how": "Divide each side by six. Six is not zero, so multiplying by six will undo the division."
+  },
+  {
+   "from": [
+    "divided"
+   ],
+   "to": "alone",
+   "how": "Six copies of $x$ divided by six give $x$. On the right, $78$ divided by $6$ gives $13$."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "alone"
+   ],
+   "to": "divided",
+   "how": "Write $x$ as $\\frac{6x}{6}$ and $13$ as $\\frac{78}{6}$. Neither value changes."
+  },
+  {
+   "from": [
+    "divided"
+   ],
+   "to": "given",
+   "how": "Multiply both quotients by six. This undoes each division and returns the two numerators."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.1",
+   "why": "To isolate a letter, you undo what was done to it. Adding undoes subtracting the same number. Multiplying undoes dividing by the same nonzero number. Each pair also works in reverse."
+  },
+  {
+   "to": "0.3",
+   "why": "When you distribute or collect like terms, you rewrite one side without changing its value. You do not need a matching change on the other side."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One side looks different",
+   "problem": "Find the missing amount in $31 = x + (18 - 7)$.",
+   "answers": [
+    {
+     "x": "20"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Work out the part in parentheses.",
+     "kind": "evaluate",
+     "before": "31 = x + \\x{(18 - 7)}",
+     "after": "31 = x + \\x{11}",
+     "legal": "$18 - 7$ and $11$ name the same amount",
+     "then": "You rewrote the right side. Its value did not drop by seven, so leave the left side alone."
+    },
+    {
+     "do": "Now subtract eleven from each amount.",
+     "kind": "both sides",
+     "before": "31 = x + 11",
+     "after": "31 \\x{- 11} = x + 11 \\x{- 11}",
+     "op": "- 11",
+     "legal": "taking the same amount from equal amounts leaves them equal, and adding eleven back restores both"
+    },
+    {
+     "do": "Work out the subtraction on the left.",
+     "kind": "evaluate",
+     "before": "\\x{31 - 11} = x + 11 - 11",
+     "after": "\\x{20} = x + 11 - 11",
+     "legal": "$31 - 11 = 20$"
+    },
+    {
+     "do": "Combine the two numbers on the right.",
+     "kind": "evaluate",
+     "before": "20 = x \\x{+ 11 - 11}",
+     "after": "20 = x \\x{+ 0}",
+     "legal": "eleven minus eleven is zero"
+    },
+    {
+     "do": "Write the right side without the zero.",
+     "kind": "rewrite",
+     "before": "20 = \\x{x + 0}",
+     "after": "20 = \\x{x}",
+     "legal": "adding zero leaves the amount unchanged"
+    }
+   ],
+   "end": "Check the first line: $20 + (18 - 7) = 20 + 11 = 31$, just as the left side says."
+  },
+  {
+   "title": "A factor you can put back",
+   "problem": "Solve $8x = -104$.",
+   "answers": [
+    {
+     "x": "-13"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide both sides by eight.",
+     "kind": "both sides",
+     "before": "8x = -104",
+     "after": "\\frac{8x}{\\x{8}} = \\frac{-104}{\\x{8}}",
+     "legal": "eight is nonzero, so multiplying both quotients by eight recovers the original amounts",
+     "op": "\\div 8"
+    },
+    {
+     "do": "Cancel the factor on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{8x}{8}} = \\frac{-104}{8}",
+     "after": "\\x{x} = \\frac{-104}{8}",
+     "legal": "eight copies of any real number divided by eight give one copy"
+    },
+    {
+     "do": "Evaluate the other quotient.",
+     "kind": "evaluate",
+     "before": "x = \\x{\\frac{-104}{8}}",
+     "after": "x = \\x{-13}",
+     "legal": "$8\\cdot(-13)=-104$",
+     "then": "Compare multiplying the starting equation by zero. You would get $0=0$ even for $x=1$, which fails the starting equation. There is no division by zero to take you back."
+    }
+   ],
+   "end": "Check the first line: $8\\cdot(-13)=-104$."
+  },
+  {
+   "title": "What squaring forgets",
+   "problem": "Use $x = \\sqrt{144}$ to see what happens when you square both sides.",
+   "answers": [
+    {
+     "x": "12"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Square both sides.",
+     "kind": "both sides",
+     "before": "x = \\sqrt{144}",
+     "after": "\\x{x^2} = \\x{(\\sqrt{144})^2}",
+     "op": "(\\cdot)^2",
+     "gains": true,
+     "legal": "equal real numbers have equal squares",
+     "then": "The forward step is true. Going back needs care because opposite numbers have the same square."
+    },
+    {
+     "do": "Evaluate the square on the right.",
+     "kind": "evaluate",
+     "before": "x^2 = \\x{(\\sqrt{144})^2}",
+     "after": "x^2 = \\x{144}",
+     "legal": "the square root of a nonnegative number squares to that number"
+    },
+    {
+     "do": "List the numbers that have this square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2 = 144}",
+     "after": "\\x{x = -12 \\text{ or } x = 12}",
+     "legal": "a real number with square $144$ has magnitude $12$ and can have either sign",
+     "then": "Test the negative choice in the first line. Its left side is $-12$ and its right side is $12$. Discard it."
+    }
+   ],
+   "end": "The remaining choice checks in the first line because $12 = \\sqrt{144}$."
+  },
+  {
+   "title": "Keep the case where the factor is zero",
+   "problem": "Solve $x^2 = 5x$. What would dividing by $x$ miss?",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract the right side from both sides.",
+     "kind": "both sides",
+     "before": "x^2 = 5x",
+     "after": "x^2 \\x{- 5x} = 5x \\x{- 5x}",
+     "op": "- 5x",
+     "legal": "for each value of the letter you subtract the same amount from both sides and can add it back"
+    },
+    {
+     "do": "Simplify the right side.",
+     "kind": "evaluate",
+     "before": "x^2 - 5x = \\x{5x - 5x}",
+     "after": "x^2 - 5x = \\x{0}",
+     "legal": "an amount minus itself is zero"
+    },
+    {
+     "do": "Write the left side as a product.",
+     "kind": "rewrite",
+     "before": "\\x{x^2 - 5x} = 0",
+     "after": "\\x{x(x - 5)} = 0",
+     "legal": "distributing the first factor gives the two original terms"
+    },
+    {
+     "do": "Read the two ways this product can be zero.",
+     "kind": "rewrite",
+     "before": "\\x{x(x - 5) = 0}",
+     "after": "\\x{x = 0 \\text{ or } x - 5 = 0}",
+     "legal": "a product of real numbers is zero exactly when at least one factor is zero"
+    },
+    {
+     "do": "Find the number in the second case.",
+     "kind": "rewrite",
+     "before": "x = 0 \\text{ or } \\x{x - 5 = 0}",
+     "after": "x = 0 \\text{ or } \\x{x = 5}",
+     "legal": "five is the only number from which subtracting five leaves zero",
+     "then": "Dividing the starting equation by $x$ would give $x=5$ only under the assumption $x\\ne0$. That division says nothing about the case $x=0$."
+    }
+   ],
+   "end": "Both values check in the first line: $0^2=5\\cdot0$ and $5^2=5\\cdot5$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find $x$ in $x = 46 - (19 - 8)$.",
+   "lines": [
+    "x = 46 - (19 - 8)",
+    "x = 46 - \\x{11}",
+    "x = \\x{35}"
+   ],
+   "move": "You already have the unknown alone. Rewrite the parentheses before doing the outer subtraction.",
+   "answers": [
+    {
+     "x": "35"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x - 14 = -22$.",
+   "lines": [
+    "x - 14 = -22",
+    "x - 14 \\x{+ 14} = -22 \\x{+ 14}",
+    "x \\x{+ 0} = -22 + 14",
+    "\\x{x} = -22 + 14",
+    "x = \\x{-8}"
+   ],
+   "move": "You want to undo a subtraction. Add the missing amount back to both sides.",
+   "answers": [
+    {
+     "x": "-8"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\frac{x}{11} = 17$.",
+   "lines": [
+    "\\frac{x}{11} = 17",
+    "\\x{11}\\cdot\\frac{x}{11} = \\x{11}\\cdot17",
+    "\\x{x} = 11\\cdot17",
+    "x = \\x{187}"
+   ],
+   "move": "The denominator tells you what divided the unknown. Multiply both sides by that nonzero number.",
+   "answers": [
+    {
+     "x": "187"
+    }
+   ]
+  },
+  {
+   "problem": "An empty tray and one roll weigh 138 grams together. The tray alone weighs 64 grams. How much does the roll weigh?",
+   "lines": [
+    "x + 64 = 138",
+    "x + 64 \\x{- 64} = 138 \\x{- 64}",
+    "x \\x{+ 0} = 138 - 64",
+    "\\x{x} = 138 - 64",
+    "x = \\x{74}"
+   ],
+   "move": "Let $x$ be the roll's weight in grams. The first line names that unknown and adds the tray's weight to it. To find the roll's weight alone, subtract the tray's weight from both sides.",
+   "answers": [
+    {
+     "x": "74"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $-9x = 117$.",
+   "lines": [
+    "-9x = 117",
+    "\\frac{-9x}{\\x{-9}} = \\frac{117}{\\x{-9}}",
+    "\\x{x} = \\frac{117}{-9}",
+    "x = \\x{-13}"
+   ],
+   "move": "Read the sign with the factor. Dividing by the whole factor leaves one copy of the unknown.",
+   "answers": [
+    {
+     "x": "-13"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x(x + 16) = 0$.",
+   "lines": [
+    "x(x + 16) = 0",
+    "\\x{x = 0 \\text{ or } x + 16 = 0}",
+    "x = 0 \\text{ or } \\x{x = -16}"
+   ],
+   "move": "The product is already zero. Read each factor in turn instead of dividing by one of them.",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "-16"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "both-divide",
+  "divide-letter",
+  "square-both-sides",
+  "factor-out",
+  "zero-product",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "Fill the gap: $28 + 16 = x + 18$.",
+   "level": "easy",
+   "hints": [
+    "What amount does the entire left side name?",
+    "What needs to be added to eighteen to make that same amount?"
+   ],
+   "answer": "$x=26$",
+   "check": "28 + 16 = x + 18",
+   "answers": [
+    {
+     "x": "26"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\frac{x}{13} = -12$.",
+   "level": "easy",
+   "hints": [
+    "What happened to the unknown to make the left side?",
+    "Which operation undoes that division, and what happens to the sign?"
+   ],
+   "answer": "$x=-156$",
+   "check": "\\frac{x}{13} = -12",
+   "answers": [
+    {
+     "x": "-156"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $54 = 7x - 16$.",
+   "level": "medium",
+   "hints": [
+    "Look at what happened after the multiplication.",
+    "Undo the subtraction on both sides before you deal with the seven."
+   ],
+   "answer": "$x=10$",
+   "check": "54 = 7x - 16",
+   "answers": [
+    {
+     "x": "10"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2 = -14x$ without losing an answer.",
+   "level": "medium",
+   "hints": [
+    "Could the factor you want to divide by be zero?",
+    "Gather both terms on one side and look for a common factor."
+   ],
+   "answer": "$x=0$ or $x=-14$",
+   "check": "x^2 = -14x",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "-14"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt{x+20}=x$. Check any candidates you get by squaring.",
+   "level": "exam",
+   "hints": [
+    "What sign must the right side have before you square?",
+    "After squaring, collect the terms. Look for two integers whose product is $-20$ and whose sum is $-1$."
+   ],
+   "answer": "$x=5$. Squaring also gives the candidate $-4$, but $\\sqrt{16}=4$, not $-4$.",
+   "check": "\\sqrt{x+20}=x",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(x-17)^2 = 11(x-17)$ without dividing by an unknown amount.",
+   "level": "contest",
+   "hints": [
+    "Which entire piece appears on both sides?",
+    "Subtract the right side. Take out the repeated factor without canceling it."
+   ],
+   "answer": "$x=17$ or $x=28$",
+   "check": "(x-17)^2 = 11(x-17)",
+   "answers": [
+    {
+     "x": "17"
+    },
+    {
+     "x": "28"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which reading explains why this chain is false?",
+   "problem": "$3+4=7+2=9$",
+   "choices": [
+    "Only the last equals sign needs to be true, and it is.",
+    "The first equals sign compares seven with nine.",
+    "An equals sign cannot have a sum on its right.",
+    "The middle seven records the first answer, so you can continue by adding two."
+   ],
+   "right": 2,
+   "why": "Each equals sign compares the whole expressions beside it. You can record the two calculations separately: $3+4=7$, then $7+2=9$."
+  },
+  {
+   "kind": "method",
+   "problem": "You have $13x=91$. Which move undoes the multiplication by thirteen in one step and keeps exactly the same solutions?",
+   "choices": [
+    "Subtract thirteen from both sides.",
+    "Divide only the left side by thirteen.",
+    "Divide both sides by thirteen.",
+    "Multiply both sides by zero."
+   ],
+   "right": 3,
+   "why": "Division by thirteen undoes the multiplication. Applying it to both sides keeps them equal. Multiplying back by thirteen recovers the first equation."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line rewrites only the left side without changing its value?",
+   "problem": "$4(x+11)=60$",
+   "choices": [
+    "$4x+11=60$",
+    "$4x+44=60$",
+    "$x+11=60$",
+    "$x+11=15$"
+   ],
+   "right": 2,
+   "why": "The four multiplies both terms in the parentheses. The last choice also keeps the solution, but it divides both sides by four."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value works after squaring but fails before squaring?",
+   "problem": "$x=-\\sqrt{169}$",
+   "choices": [
+    "$-13$",
+    "$169$",
+    "$-169$",
+    "$13$"
+   ],
+   "right": 4,
+   "why": "After squaring you have $x^2=169$. Both signs of thirteen fit, but the original right side is negative."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which answer would you lose by dividing both sides by the common factor?",
+   "problem": "$(x+12)(x-19)=0(x+12)$",
+   "choices": [
+    "$-12$",
+    "$12$",
+    "$19$",
+    "$0$"
+   ],
+   "right": 1,
+   "why": "The common factor is $x+12$. At $x=-12$ both products are zero, but division by that factor would be division by zero."
+  }
+ ]
+}

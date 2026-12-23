@@ -1,0 +1,536 @@
+{
+ "kind": "section",
+ "section": "0.3",
+ "topic": "Distributing and Collecting",
+ "skill": "expand and collect",
+ "goal": "open parentheses without losing a term, collect terms that count the same thing, and put a shared factor back outside.",
+ "useful": {
+  "why": "Parentheses show what comes in one group. Opening them lets you count each part separately. You get the same total either way.",
+  "when": "Look for a factor beside parentheses, or for several terms with the same letter part. If you want to see the groups again, look for a factor in every term.",
+  "where": [
+   [
+    "Packing",
+    "You pack 12 identical kits. Each has $p$ plain cards and 8 picture cards. Opening $12(p+8)$ tells you to set out $12p$ plain cards and 96 picture cards."
+   ],
+   [
+    "Flooring",
+    "Two rectangular rooms share a depth of 9 meters. Their widths are $u$ and $v$ meters. With no overlap and no allowance for waste, you need $9u+9v$ square meters of flooring, the same as $9(u+v)$."
+   ],
+   [
+    "Budgeting",
+    "You rent 6 tables at the same daily price of $r$ dollars each. Delivery costs 11 dollars per table. With one day of rent and no other charges, $6(r+11)=6r+66$ separates the rent from the delivery bill."
+   ]
+  ],
+  "without": "If you multiply only the first term, you count the second part of just one group. If you collect unlike terms, you lose track of what you counted."
+ },
+ "idea": "\\p{group}{a(b+c)}=\\p{left}{ab}+\\p{right}{ac}",
+ "inwords": "Picture a rectangle of height $a$ cut into strips of widths $b$ and $c$. Both strips keep the full height. Their areas add to the area of the whole rectangle. The picture uses positive lengths; the distributive rule also holds for zero and for negative numbers.",
+ "pieces": [
+  {
+   "id": "group",
+   "tex": "\\p{group}{a(b+c)}",
+   "name": "the whole group",
+   "means": "The factor outside multiplies the entire sum."
+  },
+  {
+   "id": "left",
+   "tex": "\\p{left}{ab}",
+   "name": "the first product",
+   "means": "The outside factor times the first term."
+  },
+  {
+   "id": "right",
+   "tex": "\\p{right}{ac}",
+   "name": "the second product",
+   "means": "The same outside factor times the second term."
+  },
+  {
+   "id": "sum",
+   "tex": "\\p{sum}{ab+ac}",
+   "name": "the open sum",
+   "means": "Both products counted together."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "left",
+   "from": [
+    "group"
+   ],
+   "how": "For the first strip, multiply the height by its width $b$."
+  },
+  {
+   "to": "right",
+   "from": [
+    "group"
+   ],
+   "how": "For the other strip, use the same height with width $c$."
+  },
+  {
+   "to": "sum",
+   "from": [
+    "left",
+    "right"
+   ],
+   "how": "Add the two areas. Together they cover the whole rectangle."
+  }
+ ],
+ "back": [
+  {
+   "to": "group",
+   "from": [
+    "sum"
+   ],
+   "how": "Read $ab+ac$ as two products with the same factor $a$. Write $a$ once, then add the remaining factors inside parentheses."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.1",
+   "why": "Keep the sign with its term. A minus before parentheses is a factor of $-1$ on the whole group."
+  },
+  {
+   "to": "4.1",
+   "why": "Opening two brackets shows you where the terms of a quadratic come from. Factoring a quadratic goes the other way."
+  }
+ ],
+ "examples": [
+  {
+   "title": "See where the second product comes from",
+   "problem": "Open $2(u+v)$ by writing out the two groups.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write one sum for each group.",
+     "kind": "rewrite",
+     "before": "\\x{2(u+v)}",
+     "after": "\\x{(u+v)+(u+v)}",
+     "legal": "twice a number is that number plus itself"
+    },
+    {
+     "do": "Lay the terms in a row.",
+     "kind": "rewrite",
+     "before": "\\x{(u+v)+(u+v)}",
+     "after": "\\x{u+v+u+v}",
+     "legal": "both groups are being added"
+    },
+    {
+     "do": "Put the two copies of $u$ together.",
+     "kind": "rewrite",
+     "before": "u+\\x{v+u}+v",
+     "after": "u+\\x{u+v}+v",
+     "legal": "you may change the order of addends"
+    },
+    {
+     "do": "Count the copies of $u$.",
+     "kind": "rewrite",
+     "before": "\\x{u+u}+v+v",
+     "after": "\\x{2\\cdot u}+v+v",
+     "legal": "the two addends are the same"
+    },
+    {
+     "do": "Count the copies of $v$.",
+     "kind": "rewrite",
+     "before": "2\\cdot u+\\x{v+v}",
+     "after": "2\\cdot u+\\x{2\\cdot v}",
+     "legal": "each group contributed one copy of $v$",
+     "then": "Writing $2u+v$ would count the $v$ in the first group and miss the one in the second."
+    }
+   ],
+   "end": "Try $u=8$ and $v=11$ in the first line: $2(8+11)=38$, just as $2\\cdot8+2\\cdot11=38$."
+  },
+  {
+   "title": "Read a sum in the other direction",
+   "problem": "Write $18x+30$ as 6 equal groups.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Show the 6 in the first term.",
+     "kind": "rewrite",
+     "before": "\\x{18x}+30",
+     "after": "\\x{6\\cdot3x}+30",
+     "legal": "$18=6\\cdot3$"
+    },
+    {
+     "do": "Show the same factor in the second term.",
+     "kind": "rewrite",
+     "before": "6\\cdot3x+\\x{30}",
+     "after": "6\\cdot3x+\\x{6\\cdot5}",
+     "legal": "$30=6\\cdot5$"
+    },
+    {
+     "do": "Write down what goes in one group.",
+     "kind": "rewrite",
+     "before": "\\x{6\\cdot3x+6\\cdot5}",
+     "after": "\\x{6(3x+5)}",
+     "legal": "both products have the factor $6$",
+     "then": "Collecting uses this same move. In $3x+4x$, take out $x$ to get $(3+4)x=7x$. In $3x+4$, the 4 counts ones, so you leave the terms separate."
+    }
+   ],
+   "end": "At $x=2$, the first line gives $18\\cdot2+30=66$, and the groups give $6(3\\cdot2+5)=66$."
+  },
+  {
+   "title": "Keep the minus with its bracket",
+   "problem": "Expand and collect $-4(x-3)+6(x+8)$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Read the subtraction inside as addition of a negative.",
+     "kind": "rewrite",
+     "before": "-4(\\x{x-3})+6(x+8)",
+     "after": "-4(\\x{x+(-3)})+6(x+8)",
+     "legal": "subtracting $3$ means adding $-3$"
+    },
+    {
+     "do": "Use the negative factor twice.",
+     "kind": "expand",
+     "before": "\\x{-4(x+(-3))}+6(x+8)",
+     "after": "\\x{(-4)\\cdot x+(-4)\\cdot(-3)}+6(x+8)",
+     "legal": "both terms belong to the bracket multiplied by $-4$"
+    },
+    {
+     "do": "Write the first product without the dot.",
+     "kind": "rewrite",
+     "before": "\\x{(-4)\\cdot x}+(-4)\\cdot(-3)+6(x+8)",
+     "after": "\\x{-4x}+(-4)\\cdot(-3)+6(x+8)",
+     "legal": "$-4x$ means $(-4)\\cdot x$"
+    },
+    {
+     "do": "Work out the signed product.",
+     "kind": "evaluate",
+     "before": "-4x+\\x{(-4)\\cdot(-3)}+6(x+8)",
+     "after": "-4x+\\x{12}+6(x+8)",
+     "legal": "two negative factors give a positive product"
+    },
+    {
+     "do": "Open the second bracket.",
+     "kind": "expand",
+     "before": "-4x+12+\\x{6(x+8)}",
+     "after": "-4x+12+\\x{6\\cdot x+6\\cdot8}",
+     "legal": "the $6$ multiplies both $x$ and $8$"
+    },
+    {
+     "do": "Write the product with $x$ more briefly.",
+     "kind": "rewrite",
+     "before": "-4x+12+\\x{6\\cdot x}+6\\cdot8",
+     "after": "-4x+12+\\x{6x}+6\\cdot8",
+     "legal": "$6x$ means $6\\cdot x$"
+    },
+    {
+     "do": "Multiply the numbers.",
+     "kind": "evaluate",
+     "before": "-4x+12+6x+\\x{6\\cdot8}",
+     "after": "-4x+12+6x+\\x{48}",
+     "legal": "six eights make forty eight"
+    },
+    {
+     "do": "Bring the terms with $x$ together.",
+     "kind": "rewrite",
+     "before": "-4x+\\x{12+6x}+48",
+     "after": "-4x+\\x{6x+12}+48",
+     "legal": "addends may trade places"
+    },
+    {
+     "do": "Count the copies of $x$.",
+     "kind": "evaluate",
+     "before": "\\x{-4x+6x}+12+48",
+     "after": "\\x{2x}+12+48",
+     "legal": "the letter parts match and $-4+6=2$"
+    },
+    {
+     "do": "Add the constants.",
+     "kind": "evaluate",
+     "before": "2x+\\x{12+48}",
+     "after": "2x+\\x{60}",
+     "legal": "both numbers count ones"
+    }
+   ],
+   "end": "At $x=1$, the first line gives $-4(-2)+6(9)=62$, which matches $2(1)+60$."
+  },
+  {
+   "title": "Distribute when the factor is a whole bracket",
+   "problem": "Expand $(x+7)(x+9)$ and collect like terms.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Keep the right bracket whole for now.",
+     "kind": "expand",
+     "before": "\\x{(x+7)(x+9)}",
+     "after": "\\x{x(x+9)+7(x+9)}",
+     "legal": "both terms of $x+7$ multiply the same bracket"
+    },
+    {
+     "do": "Open the bracket beside $x$.",
+     "kind": "expand",
+     "before": "\\x{x(x+9)}+7(x+9)",
+     "after": "\\x{x\\cdot x+x\\cdot9}+7(x+9)",
+     "legal": "$x$ multiplies each term inside"
+    },
+    {
+     "do": "Open the bracket beside 7.",
+     "kind": "expand",
+     "before": "x\\cdot x+x\\cdot9+\\x{7(x+9)}",
+     "after": "x\\cdot x+x\\cdot9+\\x{7\\cdot x+7\\cdot9}",
+     "legal": "the same rule applies with $7$ outside",
+     "then": "You now have a product for every pairing of a left term with a right term."
+    },
+    {
+     "do": "Write the repeated factor as a square.",
+     "kind": "rewrite",
+     "before": "\\x{x\\cdot x}+x\\cdot9+7\\cdot x+7\\cdot9",
+     "after": "\\x{x^2}+x\\cdot9+7\\cdot x+7\\cdot9",
+     "legal": "squaring means multiplying a number by itself"
+    },
+    {
+     "do": "Write the number before the letter.",
+     "kind": "rewrite",
+     "before": "x^2+\\x{x\\cdot9}+7\\cdot x+7\\cdot9",
+     "after": "x^2+\\x{9x}+7\\cdot x+7\\cdot9",
+     "legal": "the factors of a product may trade places"
+    },
+    {
+     "do": "Shorten the other product with one $x$.",
+     "kind": "rewrite",
+     "before": "x^2+9x+\\x{7\\cdot x}+7\\cdot9",
+     "after": "x^2+9x+\\x{7x}+7\\cdot9",
+     "legal": "$7x$ means $7\\cdot x$"
+    },
+    {
+     "do": "Work out the constant product.",
+     "kind": "evaluate",
+     "before": "x^2+9x+7x+\\x{7\\cdot9}",
+     "after": "x^2+9x+7x+\\x{63}",
+     "legal": "seven nines make sixty three"
+    },
+    {
+     "do": "Collect the terms with one $x$.",
+     "kind": "evaluate",
+     "before": "x^2+\\x{9x+7x}+63",
+     "after": "x^2+\\x{16x}+63",
+     "legal": "both terms count copies of $x$ and $9+7=16$",
+     "then": "Leave the square alone. Its letter part is $x^2$, not $x$."
+    }
+   ],
+   "end": "At $x=-1$, the brackets give $6\\cdot8=48$, and the collected form gives $1-16+63=48$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Open $11(t+6)$.",
+   "lines": [
+    "11(t+6)",
+    "\\x{11\\cdot t+11\\cdot6}",
+    "\\x{11t}+11\\cdot6",
+    "11t+\\x{66}"
+   ],
+   "move": "One number sits beside a sum. Write its product with each term before you work either one out.",
+   "answers": []
+  },
+  {
+   "problem": "Open $-(m-13)$.",
+   "lines": [
+    "-(m-13)",
+    "\\x{(-1)}(m-13)",
+    "(-1)(\\x{m+(-13)})",
+    "\\x{(-1)\\cdot m+(-1)\\cdot(-13)}",
+    "\\x{-m}+(-1)\\cdot(-13)",
+    "-m+\\x{13}"
+   ],
+   "move": "A minus with no printed number still multiplies the whole bracket. Write its factor where you can see it.",
+   "answers": []
+  },
+  {
+   "problem": "Collect like terms in $8q+11+5q$.",
+   "lines": [
+    "8q+11+5q",
+    "8q+\\x{5q+11}",
+    "\\x{(8+5)q}+11",
+    "\\x{13}q+11"
+   ],
+   "move": "Look for matching letter parts. Move the term with $q$ beside the other term with $q$.",
+   "answers": []
+  },
+  {
+   "problem": "Take 9 outside parentheses in $27r-45$.",
+   "lines": [
+    "27r-45",
+    "\\x{9\\cdot3r}-45",
+    "9\\cdot3r-\\x{9\\cdot5}",
+    "\\x{9(3r-5)}"
+   ],
+   "move": "You know the factor you want outside. Find it in each term, keeping the subtraction between the products.",
+   "answers": []
+  },
+  {
+   "problem": "You fill 8 identical bags. Each gets 12 wooden beads and 7 glass beads. How many beads do you pack in all?",
+   "lines": [
+    "n=8(12+7)",
+    "n=\\x{8\\cdot12+8\\cdot7}",
+    "n=\\x{96}+8\\cdot7",
+    "n=96+\\x{56}",
+    "n=\\x{152}"
+   ],
+   "move": "Call the total $n$. The parentheses in the first line count one bag. To count each kind separately, use the number of bags twice.",
+   "answers": [
+    {
+     "n": "152"
+    }
+   ]
+  },
+  {
+   "problem": "Expand $(z+8)(z-6)$ and collect.",
+   "lines": [
+    "(z+8)(z-6)",
+    "\\x{z(z-6)+8(z-6)}",
+    "\\x{z\\cdot z-z\\cdot6}+8(z-6)",
+    "z\\cdot z-z\\cdot6+\\x{8\\cdot z-8\\cdot6}",
+    "\\x{z^2}-z\\cdot6+8\\cdot z-8\\cdot6",
+    "z^2-\\x{6z}+8\\cdot z-8\\cdot6",
+    "z^2-6z+\\x{8z}-8\\cdot6",
+    "z^2-6z+8z-\\x{48}",
+    "z^2\\x{+2z}-48"
+   ],
+   "move": "Both factors are sums or differences. Start by keeping the right bracket whole so each term on the left gets a copy.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "distribute",
+  "minus-parens",
+  "like-terms",
+  "factor-out"
+ ],
+ "paper": [
+  {
+   "problem": "Use distribution to find $14(100-2)$.",
+   "level": "easy",
+   "hints": [
+    "Which part is easy to multiply by 14?",
+    "You started with groups of 100. How much should you take back from each group?"
+   ],
+   "answer": "$14\\cdot100-14\\cdot2=1372$",
+   "check": [
+    "14(100-2)",
+    "1372"
+   ]
+  },
+  {
+   "problem": "Write $-7(h-8)$ without parentheses.",
+   "level": "easy",
+   "hints": [
+    "Mark the sign of the outside factor.",
+    "Read the second term inside as a negative number. What sign will its product have?"
+   ],
+   "answer": "$-7h+56$",
+   "check": [
+    "-7(h-8)",
+    "-7h+56"
+   ]
+  },
+  {
+   "problem": "Collect like terms in $12p+8+9p$.",
+   "level": "medium",
+   "hints": [
+    "What does each term count?",
+    "Put the terms that count copies of $p$ beside one another."
+   ],
+   "answer": "$21p+8$",
+   "check": [
+    "12p+8+9p",
+    "21p+8"
+   ]
+  },
+  {
+   "problem": "Write $42t-56$ as 14 times one bracket.",
+   "level": "medium",
+   "hints": [
+    "What must multiply 14 to make the first term?",
+    "Find the remaining factor of the second term too. Keep the sign between the terms."
+   ],
+   "answer": "$14(3t-4)$",
+   "check": [
+    "42t-56",
+    "14(3t-4)"
+   ]
+  },
+  {
+   "problem": "Expand $8(2k-7)-3(k+9)$ and collect like terms.",
+   "level": "exam",
+   "hints": [
+    "Which signed factor belongs to the second bracket?",
+    "Write four products. Group those that contain $k$ before you add the constants."
+   ],
+   "answer": "$13k-83$",
+   "check": [
+    "8(2k-7)-3(k+9)",
+    "13k-83"
+   ]
+  },
+  {
+   "problem": "Find $103\\cdot97-102\\cdot98$ without working out either large product.",
+   "level": "contest",
+   "hints": [
+    "Both pairs sit on either side of the same round number.",
+    "Write each pair as a sum and a difference from that number. Which terms cancel when you distribute?"
+   ],
+   "answer": "$(100^2-9)-(100^2-4)=-5$",
+   "check": [
+    "103\\cdot97-102\\cdot98",
+    "-5"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which line shows both products before you work them out?",
+   "problem": "$-8(y+6)$",
+   "choices": [
+    "$(-8)\\cdot y+6$",
+    "$(-8)\\cdot y+8\\cdot6$",
+    "$(-8)\\cdot y+(-8)\\cdot6$",
+    "$y+(-8)\\cdot6$"
+   ],
+   "right": 3,
+   "why": "The factor is $-8$ both times. You need it on the $y$ and on the 6."
+  },
+  {
+   "kind": "method",
+   "problem": "You want to write $36m+48$ as one product with 12 outside. Which move exposes that factor in both terms without changing the sum?",
+   "choices": [
+    "Write $12\\cdot3m+48m$.",
+    "Write $12\\cdot3m+12\\cdot4$.",
+    "Write $12\\cdot3m+4$.",
+    "Write $3m+12\\cdot4$."
+   ],
+   "right": 2,
+   "why": "The first product still equals $36m$ and the second still equals 48. You can now read off one group as $3m+4$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What remains after you collect like terms?",
+   "problem": "$11r^2+7r+8r$",
+   "choices": [
+    "$26r^2$",
+    "$11r^2+15r^2$",
+    "$11r^2+56r$",
+    "$11r^2+15r$"
+   ],
+   "right": 4,
+   "why": "Only the last two terms count copies of $r$. Add their coefficients and keep their letter part."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expansion is equal to the brackets for every $x$?",
+   "problem": "$(x+12)(x-5)$",
+   "choices": [
+    "$x^2+7x-60$",
+    "$x^2-60$",
+    "$x^2+17x-60$",
+    "$x^2+7x+60$"
+   ],
+   "right": 1,
+   "why": "The products are $x\\cdot x$, $x\\cdot(-5)$, $12\\cdot x$ and $12\\cdot(-5)$. The middle terms give $7x$, and the constant is negative."
+  }
+ ]
+}

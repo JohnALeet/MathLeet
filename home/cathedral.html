@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cathedral · Math_Reps</title>
+<style>
+:root { color-scheme:dark; --ink:#f7eedb; --muted:#c3b69d; --gold:#f0cb7e; --line:#f0cb7e40; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+html, body { margin:0; height:100%; overflow:hidden; background:#07060a radial-gradient(circle at 50% 30%, #5b4526, #15122a 45%, #07060a); color:var(--ink); font:17px/1.55 "Iowan Old Style", Palatino, Georgia, serif; }
+#view { position:fixed; inset:0; width:100%; height:100%; display:block; }
+#spots { position:relative; z-index:1; } #spots button { position:fixed; left:0; top:0; background:none; border:0; border-radius:50% 50% 6px 6px/22% 22% 6px 6px; padding:0; cursor:pointer; color:var(--ink); font:inherit; will-change:transform; } #spots button:hover, #spots button:focus-visible { box-shadow:0 0 34px 6px #f0cb7e55, inset 0 0 26px #f0cb7e44; outline:none; }
+#spots b { position:absolute; left:50%; top:100%; transform:translate(-50%,6px); font-weight:400; font-size:15px; white-space:nowrap; opacity:0; transition:opacity .25s; text-shadow:0 0 8px #000, 0 0 3px #000; pointer-events:none; } #spots button:hover b, #spots button:focus-visible b, #spots .next b, #spots .soul b { opacity:1; }
+#spots .pane b { top:auto; bottom:12%; transform:translateX(-50%); } #spots .round { border-radius:50%; } #spots .soul { border-radius:50% 50% 0 0; } #spots .soul:hover, #spots .soul:focus-visible { box-shadow:none; } .soul svg { width:100%; display:block; overflow:visible; animation:hover 8s ease-in-out infinite; transition:filter .4s; } #spots .soul b { top:69%; } .soul:hover svg, .soul:focus-visible svg { filter:brightness(1.35); } .soul text { font:italic 30px "Iowan Old Style", Palatino, Georgia, serif; fill:#fff3d2; text-anchor:middle; filter:drop-shadow(0 0 5px #ffd27a) drop-shadow(0 0 14px #ffb84a); }
+nav { position:fixed; z-index:5; top:18px; left:24px; right:24px; display:flex; gap:10px; align-items:center; } nav span { margin-left:auto; } nav span, #walk span { color:var(--ink); text-shadow:0 0 8px #000, 0 0 3px #000; } .btn, nav button, #panel button, #doors button { font:inherit; font-size:15px; color:var(--ink); background:#120d08b8; border:1px solid var(--line); border-radius:30px; padding:7px 18px; cursor:pointer; text-decoration:none; backdrop-filter:blur(6px); display:inline-block; } .btn:hover, nav button:hover, #panel button:hover, #doors button:hover { border-color:var(--gold); } #panel .go, #doors .go { background:var(--gold); color:#241804; border-color:var(--gold); }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; } #walk { position:fixed; z-index:4; bottom:18px; background:#120d08d9; border-radius:40px; padding:4px; left:50%; transform:translateX(-50%); display:flex; gap:10px; align-items:center; color:var(--muted); font-size:15px; }
+#panel { position:fixed; z-index:6; right:28px; bottom:28px; width:min(410px, calc(100vw - 48px)); max-height:72vh; overflow:auto; background:#0f0b08e0; backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:20px; padding:24px 26px; box-shadow:0 0 70px #f0cb7e2b; animation:rise .5s; } #panel h2 { font-weight:500; font-size:27px; line-height:1.2; margin:0 44px 10px 0; color:var(--gold); } #panel p { margin:0 0 14px; } #panel .muted { color:var(--muted); font-size:15px; } #panel #x { position:absolute; right:16px; top:16px; padding:2px 12px; } .row { display:flex; flex-wrap:wrap; gap:10px; } #panel input { width:100%; accent-color:var(--gold); } label { display:block; margin-bottom:12px; } .card { background:#f0cb7e14; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; font-size:19px; }
+#doors { position:fixed; inset:0; z-index:9; display:grid; place-items:center; text-align:center; background:radial-gradient(circle at 50% 45%, #000000a8, #000000e8); transition:opacity 2.6s, backdrop-filter 2.6s; backdrop-filter:blur(16px); } #doors.open { opacity:0; backdrop-filter:blur(0); pointer-events:none; } #doors div { max-width:680px; padding:24px; } #doors h1 { font-weight:400; font-size:clamp(38px,6vw,68px); line-height:1.05; margin:0 0 26px; color:var(--gold); text-shadow:0 0 50px #f0cb7e80; } #doors blockquote { margin:0 0 8px; font-style:italic; font-size:23px; } #doors cite { display:block; color:var(--muted); font-size:16px; margin-bottom:32px; } #doors button { font-size:18px; padding:11px 30px; }
+@keyframes hover { 50% { transform:translateY(-3%); } } @keyframes rise { from { transform:translateY(16px); opacity:0; } }
+@media (max-width:640px) { nav { left:12px; right:12px; top:12px; flex-wrap:wrap; gap:8px; } nav span { order:9; width:100%; margin:0; } .btn, nav button { padding:6px 12px; font-size:14px; white-space:nowrap; } #walk { width:max-content; } #walk span { display:none; } #panel { right:12px; bottom:12px; width:calc(100vw - 24px); } }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="spots" role="group" aria-label="At the foot of a stone colossus built from your math practice"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="aura"><stop offset="0" stop-color="#fff1c9" stop-opacity=".62"/><stop offset=".4" stop-color="#ffc766" stop-opacity=".2"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0" stop-opacity=".8"/><stop offset=".45" stop-color="#ffd58a" stop-opacity=".3"/><stop offset="1" stop-color="#ffbf5e" stop-opacity="0"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs></svg>
+<nav><a class="btn" href="/">☰ Menu</a><a class="btn" href="/mypage">My page</a><a class="btn" href="/#map">Map</a><span id="count"></span><button id="wall">What’s this?</button><button id="music" aria-pressed="false">♪ Music off</button><button id="sound" aria-pressed="true">Chimes on</button></nav>
+<div id="walk"><button class="btn" id="backward" aria-label="Walk back">↓</button><span>Scroll or use the arrow keys to walk</span><button class="btn" id="forward" aria-label="Walk forward">↑</button></div>
+<aside id="panel" hidden aria-live="polite"><button id="x" aria-label="Close">×</button><div id="body"></div></aside>
+<div id="doors"><div><h1>The Cathedral of Mathematics</h1><blockquote>“Mathematics, rightly viewed, possesses not only truth, but supreme beauty.”</blockquote><cite>Bertrand Russell, “The Study of Mathematics”</cite><button class="go" id="enter">Enter</button></div></div>
+<script type="x-shader" id="nave">#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 res; uniform float time, petals, turn, gild, seed; uniform vec3 eye; uniform vec2 aim; uniform vec2 candles; uniform float lit[8];
+// An open-air colossus, about 80 units tall beside guests 1.8 tall. Its halo is the rose window. Its arms become two wings of windows that go on past sight.
+const float BAY = 9.; const vec2 ROOT = vec2(16., 47.), ALONG = vec2(.82, -.5724), OUT = vec2(-.5724, -.82);   // where a wing starts, runs and faces, in (x, z)
+const vec3 ROSE = vec3(0, 66., 53.), HEAD = vec3(0, 36.5, -2.5); const float BIG = 1.42;   // HEAD is in the figure's own units, BIG times larger in the world
+vec3 own(vec3 p) { return (p - vec3(0, 0, 47.)) / BIG; }
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
+float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
+float egg(vec3 p, vec3 r) { float k = length(p / r); return (k - 1.) * min(r.x, min(r.y, r.z)); }
+// Lancet window, negative inside: straight sides, then two crossing circles.
+float lancet(vec2 q) { q.x = abs(q.x); return q.y < 17. ? max(q.x - 2.7, 5. - q.y) : length(vec2(q.x + 3.1, q.y - 17.)) - 5.8; }
+vec3 wing(vec3 p) { vec2 r = vec2(abs(p.x), p.z) - ROOT; return vec3(dot(r, ALONG), p.y, dot(r, OUT)); }   // (along, up, toward you)
+float crest(float bay) { return 26. + 5. * min(bay, 7.); }   // the wings rise as they spread
+float pix = .002;   // size of one pixel at the surface being drawn
+float gold;   // how much of the nearest surface takes gilding
+float map(vec3 p) {
+  float ax = abs(p.x), d = p.y; gold = 0.;
+  // Round steps up to the figure.
+  float r = length(vec2(p.x, p.z - 47.)); for (int i = 0; i < 5; i++) { float f = float(i); d = min(d, max(r - 25. + 2. * f, p.y - .55 * (f + 1.))); }
+  // The altar at its feet, where the candles stand.
+  vec3 b = abs(p - vec3(0, .75, 20.)) - vec3(2., .72, .55); d = min(d, length(max(b, 0.)) + min(max(b.x, max(b.y, b.z)), 0.) - .05);
+  // The robe: a tapering body whose folds are cut like clustered columns.
+  vec3 q = own(p); float robe = 1e3, bound = max(length(q.xz) - 17., q.y - 45.);
+  if (bound < 1.) {
+    float h = clamp(q.y / 31., 0., 1.), a = atan(q.x, -q.z), R = mix(11.5, 5.2, pow(h, .62)), folds = abs(sin(a * 9. + .5 * sin(q.y * .09 + a * 2.)));
+    robe = length(q.xz * vec2(1, 1.2)) - R - (1. - .7 * h) * (.95 * folds - .5); robe = max(robe, q.y - 31.) * .62;
+    robe = smin(robe, egg(q - vec3(0, 28.5, 0), vec3(8.4, 5., 4.8)) * .8, 3.);
+    // Sleeves fall from the shoulders and run into the first pier of each wing.
+    vec3 s = vec3(abs(q.x), q.yz) - vec3(5.5, 29.5, 0), e = vec3(8.5, -5.5, 1.); float t = clamp(dot(s, e) / dot(e, e), 0., 1.); vec3 c = s - e * t; float hang = max(-c.y, 0.); c.y += min(hang, 9. * t);
+    float sleeve = length(c) - mix(2.7, 1.5, t) - .22 * sin(s.x * 3.4 + hang * .2); robe = smin(robe, sleeve * .62, 2.);
+    // The hood is bowed toward you, and there is nothing in it but the sky.
+    vec3 k = q - HEAD; k.z += .16 * k.y; float hood = egg(k, vec3(4.1 - .16 * k.y, 6.4, 4.6)), face = egg(k + vec3(0, .9, 3.2), vec3(2.75 - .1 * k.y, 4.5, 3.6));
+    robe = max(smin(robe, hood * .8, 1.8), -face * .8); float hem = smoothstep(.55, .1, abs(face)) * step(-3., k.y + 4.5);
+    robe *= BIG; if (robe < d) { d = robe; gold = max(hem, smoothstep(.93, 1., folds) * .5 * step(q.y, 27.)); }
+  } else d = min(d, bound * BIG);
+  // Wings.
+  vec3 w = wing(p);
+  if (w.x > -4. && w.z < 9.) {
+    float bay = max(floor(w.x / BAY), 0.), u = w.x - (bay + .5) * BAY, top = crest(bay), k = max(floor(w.x / BAY + .5), 0.), e = w.x - k * BAY;
+    float hole = lancet(vec2(u, w.y)) - max(w.z, 0.) * .42, wall = max(max(abs(w.z) - 1.5, w.y - top + abs(u) * 1.7), -hole); wall = max(wall, -.2 - w.x);
+    float eyelet = length(vec2(u, w.y - top + 6.2)) - 1.9 - max(w.z, 0.) * .2; if (bay > 0.) wall = max(wall, -eyelet);
+    float loft = max(abs(u) - 2.5, max(25.8 - w.y, w.y - top + 9.6 + abs(u) * 1.3)); if (bay > 2.) wall = max(wall, -loft);   // the tallest bays open to the sky
+    float trim = min(abs(hole), bay > 2. ? min(abs(eyelet), abs(loft)) : bay > 0. ? abs(eyelet) : 9.); float d2 = wall * .72; if (d2 < d) { d = d2; gold = smoothstep(.34, .22, trim) * step(.7, w.z); }
+    if (bay < 4. && w.x > 0.) d = min(d, max(abs(w.z + .5) - .12, lancet(vec2(u, w.y)) - .1));
+    // Piers: clustered shafts that narrow in stages, then a spire.
+    float H = crest(k) + 3., y = w.y, stage = step(H * .45, y) + step(H * .75, y); vec2 c = abs(vec2(e, w.z - .3)); float R = 1.7 - .33 * stage, pier = min(max(c.x, c.y) - R * .62, length(c - R * .6) - R * .36);
+    pier = min(pier, length(c - vec2(0, R * .72)) - R * .3); pier = max(pier, y - H); float spire = max((length(c) - (H + 11. - y) * .1) * .95, H - .2 - y); float band = max(max(c.x, c.y) - R - .12, min(abs(y - H * .45), min(abs(y - H * .75), abs(y - H))) - .22);
+    pier = min(min(pier, spire), band) * .8; if (pier < d) { d = pier; gold = band * .8 <= pier + .01 ? 1. : y > H + 6. ? .8 : 0.; }
+  } else if (w.x > -4.) d = min(d, max(w.z - 7., .5));
+  // The halo and the rings that turn around it.
+  vec3 z = p - ROSE; float l = length(z.xy); if (length(z) < 32.) {
+    float rim = length(vec2(l - 14., z.z)) - .7; rim = min(rim, max(l - 13.7, abs(z.z) - .1)); float t1 = time * .05, c1 = cos(t1), s1 = sin(t1);
+    vec3 g = z; g.yz = mat2(.94, .34, -.34, .94) * g.yz; g.xy = mat2(c1, s1, -s1, c1) * g.xy; g.xz = mat2(.96, .28, -.28, .96) * g.xz; float beads = .16 + .16 * smoothstep(.93, 1., cos(atan(g.y, g.x) * 12.)); rim = min(rim, length(vec2(length(g.xy) - 18.5, g.z)) - beads);
+    g = z; g.yz = mat2(.9, -.43, .43, .9) * g.yz; g.xy = mat2(c1, -s1, s1, c1) * g.xy; g.xz = mat2(.93, -.37, .37, .93) * g.xz; beads = .13 + .22 * smoothstep(.96, 1., cos(atan(g.y, g.x) * 7.)); rim = min(rim, length(vec2(length(g.xy) - 23.5, g.z)) - beads);
+    if (rim < d) { d = rim; gold = 1.; }
+  } else d = min(d, length(z) - 27.);
+  return d;
+}
+vec3 hue(int i) { i = i % 4; return i == 0 ? vec3(.24, .48, 1.) : i == 1 ? vec3(1., .3, .34) : i == 2 ? vec3(.2, .85, .6) : vec3(.62, .34, 1.); }
+float power(int i) { return .07 + 1.3 * lit[i]; }
+vec3 center(int i) { vec2 c = ROOT + ALONG * (float(i / 2) + .5) * BAY; return vec3(i % 2 == 0 ? -c.x : c.x, 13., c.y); }
+// Stained glass, seen on the window's own plane.
+vec3 pane(vec2 q, int i) {
+  vec3 c = hue(i); vec2 g = q * vec2(1.35, .85); g = vec2(g.x + g.y, g.x - g.y); vec2 id = floor(g), f = abs(fract(g) - .5);
+  float n = hash(id + float(i) * 3.7); vec3 col = mix(c, n > .84 ? vec3(1., .74, .32) : n > .5 ? c * .72 : n > .25 ? c : c * .85 + .22, .9) * (.65 + .6 * n);
+  float wide = clamp(pix * 1.5, .035, .5); col *= .7 + .6 * noise(q * 4. + float(i)); float lead = mix(smoothstep(.5, .5 - wide, max(f.x, f.y)), .8, smoothstep(.12, .4, wide)); col = mix(col, c * .85, smoothstep(.15, .5, wide));
+  float m = length(q - vec2(0, 16.4)); if (m < 1.75) { float a = atan(q.x, q.y - 16.4); col = mix(vec3(1., .87, .5), c, step(.8 + .5 * cos(a * 6.), m)) * 1.35; lead = 1.; } lead *= smoothstep(.0, .1, abs(m - 1.75)) * max(smoothstep(.05, .12, abs(q.x)), step(m, 1.75));
+  return pow(max(col, 0.), vec3(2.)) * 1.7 * lead * smoothstep(.1, -.15, lancet(q));
+}
+vec3 roseColor(vec2 q) {
+  float r = length(q), a = atan(q.y, q.x) - turn; vec3 c = vec3(.05, .07, .2);
+  c += vec3(.12, .16, .4) * step(.5, fract(a * 12. / 3.14159)) * step(.9, r);
+  for (int i = 0; i < 3; i++) { float b = a - float(i) * 1.5708 / petals, v = cos(petals * b); v = mod(petals, 2.) < .5 ? abs(v) : v; float R = .93 - .25 * float(i); vec3 t = i == 0 ? vec3(.25, .5, 1.3) : i == 1 ? vec3(1.3, .3, .5) : vec3(1.5, 1., .4); float in_ = smoothstep(0., .025, R * v - r); c = mix(c, t, in_ * .9); c += t * .8 * smoothstep(.02, 0., abs(R * v - r)) * step(.02, v); }
+  // Cut the picture into small leaded panes, each a slightly different piece of glass.
+  float ringN = r * 11., seg = a * 24. / 3.14159; vec2 cell = vec2(floor(seg + .5 * mod(floor(ringN), 2.)), floor(ringN)), f = abs(fract(vec2(seg + .5 * mod(floor(ringN), 2.), ringN)) - .5);
+  float w = clamp(pix * 2.2, .05, .4); c *= (.5 + .85 * hash(cell)) * (.75 + .5 * noise(q * 22.)) * mix(1., .3, max(smoothstep(.5 - w, .5, f.y), smoothstep(.5 - w / max(r, .15) * .5, .5, f.x)) * (1. - smoothstep(.2, .4, w)));
+  c += vec3(1.5, 1.2, .8) * exp(-r * 9.) + vec3(.7, .5, .25) * exp(-r * 2.6); return pow(max(c, 0.), vec3(1.7)) * smoothstep(1., .97, r) * 1.25;
+}
+// The sky behind everything, with no edge to it.
+vec3 sky(vec3 rd, bool stars) {
+  vec3 q = rd; vec2 s = q.xy / (1.25 + q.z) * 2.6; float w = fbm(s * 1.1 + time * .004), c = fbm(s * 1.7 + w * 2.6 - time * .006), v = fbm(s * 4.1 - w * 2.);
+  float d = smoothstep(.36, .8, c); vec3 k = vec3(.003, .004, .013) + mix(vec3(.022, .03, .12), vec3(.12, .05, .15), smoothstep(.35, .65, w)) * d * .8 + vec3(.7, .42, .2) * d * d * smoothstep(.45, .75, v) * .16;
+  k += vec3(.022, .024, .06) * exp(-max(rd.y, 0.) * 4.);
+  if (stars) for (int i = 0; i < 3; i++) { float z = 16. + 15. * float(i); vec2 g = s * z, id = floor(g), f = fract(g) - .5; float h = hash(id + float(i) * 9.), px = z * 2.6 / res.y; vec2 j = (vec2(hash(id + 2.7), hash(id + 6.1)) - .5) * .7; k += mix(vec3(.7, .8, 1.), vec3(1., .86, .66), hash(id + 4.)) * step(.8, h) * (.12 + 2.4 * pow(hash(id + 8.), 6.)) * smoothstep(px * .8, 0., length(f - j)) * (.75 + .25 * sin(time + h * 90.)); }
+  return k;
+}
+vec3 normal(vec3 p, float t) { vec2 e = vec2(.004 + t * .0006, 0); return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx))); }
+const float FAR = 150.;
+float march(vec3 ro, vec3 rd, int n) { float t = .02; for (int i = 0; i < n; i++) { float d = map(ro + rd * t); if (d < .0008 * (1. + t) || t > FAR) break; t += d; } return t; }
+const vec3 MOON = vec3(-.52, .62, -.587);
+vec3 shade(vec3 p, vec3 rd, float t, bool fine) {
+  vec3 w = wing(p), z = p - ROSE; float bay = floor(w.x / BAY), u = w.x - (bay + .5) * BAY;
+  if (w.x > 0. && bay < 4. && abs(w.z + .5) < .25 && lancet(vec2(u, w.y)) < .1) { int i = int(bay) * 2 + (p.x > 0. ? 1 : 0); return pane(vec2(u, w.y), i) * (1.5 * power(i)); }
+  if (abs(z.z) < .3 && length(z.xy) < 13.4) return roseColor(z.xy / 13.4) * 1.7;
+  vec3 k = own(p) - HEAD; k.z += .16 * k.y; if (egg(k + vec3(0, .9, 3.2), vec3(2.75 - .1 * k.y, 4.5, 3.6)) < .08 && k.z > -3.4 && length(k) < 7.) return vec3(.004, .004, .01) + sky(normalize(rd + vec3(0, .3, 0)), true) * .8;
+  vec3 n = normal(p, t); map(p); float g = gold; bool ground = p.y < .04;
+  float grain = fbm(vec2(p.x + p.z, p.y * .7) * .55) * .6 + fbm(p.xz * .8 + p.y * 1.9) * .4; vec3 base = mix(vec3(.30, .29, .32), vec3(.62, .58, .54), grain);
+  if (ground) {   // A plaza drawn with compass and straightedge.
+    float r = length(p.xz - vec2(0, 20)), a = atan(p.x, p.z - 20.), fw = pix * 1.5 + .03, line = 1e3; line = abs(fract(r / 5. - .5) - .5) * 5.; line = min(line, abs(fract(a * 12. / 6.28318) - .5) * 6.28318 / 12. * r);
+    for (int i = 0; i < 6; i++) { float b = float(i) * 1.0472; line = min(line, abs(length(p.xz - vec2(0, 20) - 10. * vec2(sin(b), cos(b))) - 10.)); } base = mix(vec3(.05, .05, .065), vec3(.10, .10, .125), fbm(p.xz * .35)); g = smoothstep(fw, 0., line) * .75 / (1. + pix * 12.); }
+  else if (w.x > -1.) { float row = floor(p.y * .8), f = fract(p.y * .8), h = fract((w.x + w.z) * .35 + .5 * mod(row, 2.)); float wd = clamp(pix, .03, .3); base *= .78 + .22 * smoothstep(0., wd, min(f, 1. - f)) * smoothstep(0., wd * .5, min(h, 1. - h)); base *= .86 + .28 * hash(vec2(row, floor((w.x + w.z) * .35 + .5 * mod(row, 2.)))); }
+  else base *= .9 + .1 * smoothstep(0., .06, abs(fract(p.y * .28) - .5));   // courses in the figure
+  vec3 metal = vec3(1.25, .83, .33); base = mix(base, metal, g * (.16 + .84 * gild));
+  float ao = 1.; if (fine) ao = clamp(.25 + .4 * map(p + n * .5) / .5 + .45 * map(p + n * 2.2) / 2.2, 0., 1.);
+  float key = max(dot(n, MOON), 0.); if (fine && key > 0.) { float s = 1., x = .3; for (int i = 0; i < 14; i++) { float h = map(p + n * .08 + MOON * x); s = min(s, 7. * h / x); x += clamp(h, .5, 5.); if (s < .02) break; } key *= clamp(s, 0., 1.); }
+  vec3 L = ROSE - vec3(0, 0, 3) - p; float D = length(L); L /= D;
+  vec3 c = vec3(.013, .017, .042) * (1. + .7 * n.y) * ao + vec3(.36, .44, .74) * key * .30;
+  c += vec3(1., .72, .42) * max(dot(n, L) * .75 + .25, 0.) * 1.9 / (1. + D * D * .0035) * ao;
+  vec3 F = vec3(0, 4., 25.) - p; float f2 = dot(F, F); c += vec3(1., .58, .27) * max(dot(n, normalize(F)) * .8 + .2, 0.) * (.75 + .1 * min(candles.x, 6.)) * 1.5 / (1. + f2 * .007) * ao;   // light rising from the altar
+  for (int i = 0; i < 8; i++) { vec3 W = center(i) - p; float d2 = dot(W, W); c += mix(hue(i), vec3(1., .85, .6), .3) * power(i) * max(dot(n, W) / sqrt(d2) * .7 + .3, 0.) * 1.1 / (1. + d2 * .016) * ao * step(0., dot(vec2(abs(p.x), p.z) - ROOT, OUT) + .6); }
+  vec3 h = normalize(L - rd), h2 = normalize(MOON - rd); return base * c * 1.5 + metal * g * (.12 + .7 * gild) * (pow(max(dot(n, h), 0.), 24.) * .8 + pow(max(dot(n, h2), 0.), 24.) * key * .5 + .05);
+}
+vec3 scene(vec3 ro, vec3 rd, int n, bool fine, out float t) {
+  t = march(ro, rd, n); vec3 back = sky(rd, fine); if (t > FAR) { t = FAR; return back; }
+  pix = t * 1.4 / res.y; vec3 p = ro + rd * t, c = shade(p, rd, t, fine); return mix(back + vec3(.006, .007, .018), c, exp(-max(t - 30., 0.) * .0075));   // distance dissolves into sky
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - .5 * res) / res.y; float cy = cos(aim.x), sy = sin(aim.x), cp = cos(aim.y), sp = sin(aim.y), t, t2;
+  vec3 rd = normalize(vec3(uv, .72)); rd.yz = mat2(cp, -sp, sp, cp) * rd.yz; rd.xz = mat2(cy, -sy, sy, cy) * rd.xz;
+  vec3 col = scene(eye, rd, 130, true, t), p = eye + rd * t;
+  if (t < FAR && p.y < .04) { vec2 ripple = (vec2(noise(p.xz * .6), noise(p.xz * .6 + 9.)) - .5) * .006; vec3 r = normalize(reflect(rd, normalize(vec3(ripple.x, 1., ripple.y)))); col += scene(vec3(p.x, .05, p.z), r, 60, false, t2) * (.10 + .75 * pow(1. - max(-rd.y, 0.), 5.)); }
+  // Mist lying on the ground, and the glow each window throws into it.
+  float low = t * .012 * exp(-max(min(p.y, eye.y), 0.) * .22); col = mix(col, vec3(.022, .024, .055), 1. - exp(-low * (.5 + fbm(p.xz * .08 + time * .02))));
+  for (int i = 0; i < 8; i++) { vec3 W = center(i) - eye; float d = length(W), a = acos(clamp(dot(rd, W / d), -1., 1.)) * d; if (t > d - 6.) col += hue(i) * (power(i) - .06) * exp(-a * a * .010) * .085; }
+  // The halo's glory: soft light and slow turning rays, partly hidden by the figure.
+  vec3 R = ROSE - eye; float away = length(R); vec3 rn = R / away; float ang = acos(clamp(dot(rd, rn), -1., 1.)), sz = 14. / away; vec3 sx = normalize(cross(vec3(0, 1, 0), rn)), su = cross(rn, sx); float an = atan(dot(rd, su), dot(rd, sx)); vec2 dir = vec2(cos(an), sin(an));
+  float ray = .35 + 1.5 * noise(dir * 5. + time * .05) * noise(dir * 13. - time * .04), behind = t > away - 4. ? 1. : .4; col += vec3(1., .76, .46) * behind * (.26 * exp(-max(ang - sz, 0.) * 3.6) * ray * smoothstep(sz * .6, sz * 1.05, ang) + .022 * exp(-ang * 1.8));
+  // Candles on the altar. Only the lit ones burn.
+  for (int i = 0; i < 12; i++) { float f = float(i); if (f >= candles.y) break; vec3 c = vec3((f - .5 * (candles.y - 1.)) * .31, 1.93, 19.8), v = c - eye; float d = length(v), e = length(cross(rd, v)); if (d > t + .6 || dot(rd, v) < .5 * d) continue; vec3 w = eye + rd * dot(rd, v); vec2 k = w.xy - c.xy;
+    col = mix(col, vec3(.75, .68, .55) * (f < candles.x ? 1.1 : .35), smoothstep(.04, .03, abs(k.x)) * step(k.y, -.05) * step(-.42, k.y)); if (f < candles.x) { float fl = .85 + .15 * sin(time * 9. + f * 2.4) * sin(time * 5.3 + f); k.y *= .5; float m = length(k); col += fl * (vec3(1.6, 1., .4) * exp(-m * m * 1200.) * 2. + vec3(1., .5, .16) * .014 / (m * m * 8. + .02) * smoothstep(1.4, 0., e)); } }
+  // Motes of light drifting upward.
+  for (int i = 0; i < 3; i++) { float s = 5. + 4. * float(i); vec2 g = uv * s + vec2(sin(time * .1 + float(i)) * .4, -time * (.07 + .03 * float(i))), id = floor(g); vec2 c = .5 + .36 * vec2(hash(id + 3.) - .5, hash(id + 8.) - .5) * 2.; float tw = .5 + .5 * sin(time * (.6 + hash(id)) + 6.3 * hash(id + 1.)); col += vec3(1., .84, .55) * smoothstep(.02, 0., length(fract(g) - c)) * step(.86, hash(id + 5.)) * tw * .4; }
+  col = mix(vec3(dot(col, vec3(.3, .59, .11))), col, 1.12); col = max(col, 0.);
+  col = col * (2.51 * col + .03) / (col * (2.43 * col + .59) + .14); col = pow(clamp(col, 0., 1.), vec3(.4545)); col = mix(col, col * col * (3. - 2. * col), .6); col *= 1. - .3 * dot(uv, uv); col += (hash(gl_FragCoord.xy + fract(time)) - .5) * .018; o = vec4(col, 1);
+}
+</script>
+<script nonce="__NONCE__" src="/follow.js"></script>
+<script nonce="__NONCE__" src="/music.js"></script>
+<script nonce="__NONCE__" src="/people.js"></script>
+<script nonce="__NONCE__" src="/duck.js"></script>
+<script nonce="__NONCE__">
+"use strict";
+const $ = id => document.getElementById(id), h = (n, c, t) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; return e; };
+const startMusic = musicButton($("music"), true, true), still = matchMedia("(prefers-reduced-motion:reduce)");
+const LOOK = .47;   // looking up, by default
+let arrived = false, S = null, seen = "", lit = 0, petals = 6, turn = 0, sound = true, audio = null;
+const now = { z:-22, x:0, y:1.6, yaw:0, pitch:.16 }, want = { ...now }, glow = new Float32Array(8), target = new Float32Array(8);
+
+// Notes use whole-number ratios, so the windows sound in tune with each other.
+const RATIOS = [1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 15 / 8, 2];
+function note(r, long = 3) {
+  if (!sound) return; audio ||= new AudioContext(); const t = audio.currentTime;
+  for (const [m, v] of [[1, .08], [2, .045], [3, .018], [4.2, .01]]) { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 262 * r * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + long / Math.sqrt(m)); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + long); }
+}
+$("sound").onclick = () => { sound = !sound; $("sound").textContent = sound ? "Chimes on" : "Chimes off"; $("sound").setAttribute("aria-pressed", sound); };
+$("enter").onclick = () => { $("doors").classList.add("open"); startMusic(); arrived = true; [1, 5 / 4, 3 / 2, 2].forEach((r, i) => setTimeout(() => note(r, 6), i * 260)); want.z = -13; want.pitch = LOOK; setTimeout(() => $("doors").hidden = true, 2700); };
+
+function panel(title, ...parts) { $("body").replaceChildren(h("h2", "", title), ...parts); $("panel").hidden = false; $("panel").scrollTop = 0; }
+$("x").onclick = () => $("panel").hidden = true;
+const link = (t, u) => { const a = h("a", "btn go", t); a.href = u; return a; };
+const post = (p, v) => fetch(p, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(v) });
+
+// ---------- walking ----------
+const step = d => { $("walk").querySelector("span").hidden = true; want.z = Math.max(-22, Math.min(15, want.z + d)); };
+$("forward").onclick = () => step(4); $("backward").onclick = () => step(-4);
+addEventListener("wheel", e => { if (!e.target.closest("#panel") && $("doors").hidden) step(-Math.max(-80, Math.min(80, e.deltaY)) * .014); }, { passive:true });
+addEventListener("keydown", e => { if (e.key === "Escape") $("panel").hidden = true; if (e.target.tagName === "INPUT") return; if (e.key === "ArrowUp" || e.key === "w") step(1.6); if (e.key === "ArrowDown" || e.key === "s") step(-1.6); });
+addEventListener("pointermove", e => { want.yaw = (e.clientX / innerWidth - .5) * 1.1; if (arrived) want.pitch = LOOK - (e.clientY / innerHeight - .5) * .8; want.x = (e.clientX / innerWidth - .5) * .9; });
+
+// ---------- things you can touch, placed in the same space as the stone ----------
+const spots = [];
+function spot(cls, label, fn, corners) { const b = h("button", cls), t = h("b", "", label); b.append(t); b.onclick = fn; $("spots").append(b); const s = { b, t, corners }; spots.push(s); b.setAttribute("aria-label", label); return s; }
+function project([x, y, z]) {
+  let dx = x - now.x, dy = y - now.y, dz = z - now.z; const cy = Math.cos(now.yaw), sy = Math.sin(now.yaw), cp = Math.cos(now.pitch), sp = Math.sin(now.pitch);
+  [dx, dz] = [dx * cy - dz * sy, dx * sy + dz * cy]; [dy, dz] = [dy * cp - dz * sp, dy * sp + dz * cp];
+  return dz < .3 ? null : [innerWidth / 2 + dx / dz * .72 * innerHeight, innerHeight / 2 - dy / dz * .72 * innerHeight, dz];
+}
+function place() {
+  for (const s of spots) {
+    const q = s.corners.map(project), ok = q.every(Boolean); let x0, x1, y0, y1;
+    if (ok) { x0 = Math.min(...q.map(p => p[0])); x1 = Math.max(...q.map(p => p[0])); y0 = Math.min(...q.map(p => p[1])); y1 = Math.max(...q.map(p => p[1])); }
+    const show = ok && x1 > 0 && x0 < innerWidth && y1 > 0 && y0 < innerHeight && x1 - x0 > 7; s.b.hidden = !show; if (!show) continue;
+    s.b.style.transform = `translate(${x0.toFixed(1)}px,${y0.toFixed(1)}px)`; s.b.style.width = x1 - x0 + "px"; s.b.style.height = y1 - y0 + "px"; s.b.style.zIndex = Math.round(100 - q[0][2]) + (s.soul ? 100 : 0);
+  }
+}
+function topics() {
+  const used = new Set(S.modules.map(m => m.drill).filter(Boolean)), out = [], next = S.modules.find(m => !m.done);
+  for (const m of S.modules) { const d = S.drills.find(d => d.name === m.drill); out.push({ name:m.title, sub:m.course, light:m.done ? 1 : d ? d.mastered / Math.max(1, d.chunks) * .9 : 0, note:m.done ? "Finished. This window is fully lit." : d ? `${d.mastered} of ${d.chunks} chunks mastered. A chunk counts after three matching reps from memory.` : "No reps yet. Ask Claude for /reps on this topic.", url:d && `/data/drills/${d.name}.html`, near:m === next }); }
+  for (const d of S.drills) if (!used.has(d.name)) out.push({ name:d.title.replace(/^Reps: /, ""), sub:"Reps", light:d.mastered / Math.max(1, d.chunks), note:`${d.mastered} of ${d.chunks} chunks mastered. A chunk counts after three matching reps from memory.`, url:`/data/drills/${d.name}.html` });
+  for (const q of S.quizzes) out.push({ name:q.title, sub:"Quiz", light:q.solved / Math.max(1, q.items), note:`${q.solved} of ${q.items} questions answered correctly.`, url:`/data/quizzes/${q.name}.html` });
+  // Keep the unfinished ones when there are more topics than windows.
+  return out.length > 8 ? [...out.filter(t => t.light < 1), ...out.filter(t => t.light >= 1).reverse()].slice(0, 8) : out;
+}
+
+// Placed with the same numbers as wing() in the shader.
+const windows = Array.from({ length:8 }, (_, i) => { const side = i % 2 ? 1 : -1, mid = (Math.floor(i / 2) + .5) * 9, at = (u, y) => [side * (16 + .82 * u), y, 47 - .5724 * u]; return spot("pane", "", () => openWindow(i), [at(mid - 2.7, 5), at(mid + 2.7, 5), at(mid - 2.7, 21.9), at(mid + 2.7, 21.9)]); });
+let list = [];
+function drawWindows() { list = topics(); windows.forEach((w, i) => { const t = list[i]; target[i] = t ? t.light : 0; w.t.textContent = t ? t.name : "Waiting for a topic"; w.b.classList.toggle("next", !!t?.near); w.b.setAttribute("aria-label", t ? `${t.name}, ${Math.round(t.light * 100)} percent lit` : "Empty window"); }); }
+function openWindow(i) {
+  const t = list[i]; note(RATIOS[i]);
+  if (!t) return panel("A window without light", h("p", "", "Tell Claude what you’re studying, or paste your syllabus. Each topic gets its own window, and it brightens as you practice."));
+  const row = h("div", "row"); if (t.url) row.append(link(t.light >= 1 ? "Practice again" : "Bring the light in", t.url)); panel(t.name, h("p", "muted", `${t.sub} · ${Math.round(t.light * 100)}% lit${t.near ? " · up next" : ""}`), h("p", "", t.note), row);
+}
+spot("round", "The rose window", () => {
+  note(2, 5); const l = h("label"), t = h("span"), r = h("input"), l2 = h("label"), r2 = h("input"), eq = h("p", "card"); Object.assign(r, { type:"range", min:1, max:12, step:1 }).value = petals; Object.assign(r2, { type:"range", min:0, max:6.28, step:.01 }).value = turn;
+  const words = () => { eq.textContent = `r = cos(${petals === 1 ? "" : petals}θ)`; t.textContent = petals === 1 ? "k = 1: just a circle, off-center" : `k = ${petals}: ${petals % 2 ? petals : petals * 2} petals`; };
+  r.oninput = () => { petals = +r.value; words(); note(RATIOS[petals % 8], 1.5); }; r2.oninput = () => turn = +r2.value; words(); l.append(t, r); l2.append("Turn it", r2); want.z = Math.min(want.z, -6);
+  panel("The rose window", h("p", "", "This glass is a graph. Each point sits at distance r from the center, at angle θ."), eq, l, l2, h("p", "muted", "Puzzle: odd k gives k petals, but even k gives 2k. Where do the other petals go when k is odd? Hint: try plotting a negative r."));
+}, [[-13.4, 52.6, 53], [13.4, 79.4, 53]]);
+const altar = spot("", "Candles", () => { want.z = 13; want.pitch = .12; card(); }, [[-2, .1, 19.5], [2, 2.3, 19.5]]);
+function card() {
+  const d = S.drills.find(d => d.card); if (!d) return panel("The candles", h("p", "", lit ? "Every candle is lit. Cards return when it’s time to review them." : "No cards are due right now. Come back later, or ask Claude for /flashcards."));
+  const c = d.card, q = h("div", "card"), row = h("div", "row"), show = h("button", "go", "Show answer"); q.innerHTML = c.front; row.append(show); panel("Light a candle", q, row);
+  show.onclick = () => { const a = h("div", "card"); a.innerHTML = c.back; q.after(a); const yes = h("button", "go", "Got it"), no = h("button", "", "Again"); row.replaceChildren(no, yes); yes.focus();
+    const done = async ok => { yes.disabled = no.disabled = true; try { const p = "/progress/" + d.name, s = await (await fetch(p)).json(), box = s.cards?.[c.id]?.box || 0; (s.cards ||= {})[c.id] = ok ? { box:Math.min(box + 1, 4), due:Date.now() + [1, 3, 7, 16, 35][box] * 864e5 } : { box:0, due:Date.now() + 6e5 }; if (!(await post(p, s)).ok) throw 0; if (ok) { lit++; note(RATIOS[lit % 8], 4); } await refresh(true); card(); } catch { panel("That didn’t save", h("p", "", "Is Math_Reps still running? Start it with make.")); } };
+    yes.onclick = () => done(true); no.onclick = () => done(false); };
+}
+
+
+// ---------- today's three guests ----------
+// Here they are figures of light, each holding their formula. Their portraits are on the home page.
+function figure(p) {
+  const size = Math.min(34, 330 / p.look.mark.replace(/<[^>]*>/g, "").length);
+  return `<svg viewBox="0 0 200 250" aria-hidden="true">
+<ellipse cx="100" cy="120" rx="120" ry="150" fill="url(#aura)"/><g filter="url(#soft)" fill="url(#robe)"><path d="M100 72C124 74 134 94 140 130C148 180 152 220 158 262H42C48 220 52 180 60 130C66 94 76 74 100 72Z"/><ellipse cx="100" cy="46" rx="17" ry="22" fill="#fff3d4" fill-opacity=".85"/></g>
+<circle cx="100" cy="44" r="38" fill="none" stroke="#ffe6ae" stroke-opacity=".75" stroke-width="1.2"/><circle cx="100" cy="44" r="43" fill="none" stroke="#ffe6ae" stroke-opacity=".3" stroke-width=".8" stroke-dasharray="1 5"/><text x="100" y="150" style="font-size:${size}px">${p.look.mark}</text></svg>`;
+}
+guests(4).slice(1).forEach((p, i) => {
+  const x = [-5.6, 4.8, 12][i], z = [0, 5, 8][i], s = spot("soul", p.name, () => { note(3 / 2, 3); want.z = z - 6; want.pitch = .2; const b = h("button", "go", "Think, then reveal"), a = h("p", "", p.answer); a.hidden = true; b.onclick = () => { a.hidden = false; b.hidden = true; note(2, 4); }; panel(p.name, h("p", "muted", p.years), h("p", "", p.about), h("p", "card", p.ask), b, a); }, [[x - .72, 1.1, z], [x + .72, 2.9, z]]);
+  s.soul = true; s.b.insertAdjacentHTML("afterbegin", figure(p)); s.b.setAttribute("aria-label", "Talk to " + p.name);
+});
+$("wall").onclick = () => panel("How the cathedral grows", h("p", "", "You are at the foot of a figure too large to know. Everything that lights it comes from your own work."), h("p", "", "The windows are your topics. They stand in its two wings, which go on past sight. As you master one, light pours through its glass."), h("p", "", `The gold on the stone is your reps. You’ve done ${S?.total ?? 0}, and at 300 all of it is gilded. Right or wrong, each one counts.`), h("p", "", "The candles are your flashcards due. Answer one to light it."), h("p", "", "Three guests visit each day, each with a puzzle."));
+
+// ---------- the light ----------
+const canvas = $("view"), gl = canvas.getContext("webgl2", { antialias:false, powerPreference:"high-performance" }); let U = null, scale = .75, slow = 0, quick = 0, last = 0, ready = false;
+function build() {
+  if (!gl) return; const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }, prog = gl.createProgram();
+  const parts = [make(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}"), make(gl.FRAGMENT_SHADER, $("nave").textContent.trim())]; parts.forEach(s => gl.attachShader(prog, s)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error("The cathedral's light failed: " + parts.map(s => gl.getShaderInfoLog(s)).join("") + gl.getProgramInfoLog(prog)); return; }
+  gl.useProgram(prog); gl.bindVertexArray(gl.createVertexArray()); U = {}; for (const n of ["res", "time", "petals", "turn", "gild", "eye", "aim", "candles", "lit"]) U[n] = gl.getUniformLocation(prog, n);
+}
+canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); U = null; }); canvas.addEventListener("webglcontextrestored", build); build();
+function frame(ms) {
+  requestAnimationFrame(frame); const dt = Math.min(100, ms - last); last = ms; const k = still.matches ? 1 : 1 - Math.exp(-dt / 700), look = still.matches ? 1 : 1 - Math.exp(-dt / 350);
+  for (const a of ["z", "x"]) now[a] += (want[a] - now[a]) * k; for (const a of ["yaw", "pitch"]) now[a] += (want[a] - now[a]) * look; now.y = 1.6 + (still.matches ? 0 : Math.sin(ms / 2600) * .035);
+  for (let i = 0; i < 8; i++) glow[i] += (target[i] - glow[i]) * k * .6; place(); if (!U) return;
+  // Trade sharpness for smoothness to suit the machine.
+  if (dt > 30) { slow++; quick = 0; } else { quick++; if (quick > 20) slow = 0; } if (slow > 12 && scale > .3) { scale -= .08; slow = 0; } if (quick > 400 && scale < .85) { scale += .06; quick = 0; }
+  const w = Math.round(innerWidth * scale), v = Math.round(innerHeight * scale); if (canvas.width !== w || canvas.height !== v) { canvas.width = w; canvas.height = v; gl.viewport(0, 0, w, v); }
+  const due = S ? S.drills.reduce((n, d) => n + d.due, 0) : 0; gl.uniform2f(U.res, w, v); gl.uniform1f(U.time, still.matches ? 8 : ms / 1000 % 1000); gl.uniform1f(U.petals, petals); gl.uniform1f(U.turn, turn); gl.uniform1f(U.gild, S ? Math.min(1, S.total / 300) : 0); gl.uniform3f(U.eye, now.x, now.y, now.z); gl.uniform2f(U.aim, now.yaw, now.pitch); gl.uniform2f(U.candles, Math.min(lit, 12), Math.min(12, due + lit)); gl.uniform1fv(U.lit, glow);
+  gl.drawArrays(gl.TRIANGLES, 0, 3); ready = true;
+}
+requestAnimationFrame(frame);
+
+async function refresh(force) {
+  try { const t = await (await fetch("/state")).text(); if (t === seen && !force) return; seen = t; S = JSON.parse(t); } catch { $("count").textContent = "Math_Reps isn’t running"; seen = ""; return; }
+  drawWindows(); const due = S.drills.reduce((n, d) => n + d.due, 0); altar.t.textContent = due ? `${due} ${due === 1 ? "candle" : "candles"} to light` : "Candles"; altar.b.setAttribute("aria-label", `Candles: ${due} cards due`); $("count").textContent = `${S.total} ${S.total === 1 ? "rep" : "reps"} so far`;
+}
+refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 4000); addEventListener("focus", () => refresh());
+</script>
+</body>
+</html>

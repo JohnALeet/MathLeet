@@ -1,0 +1,258 @@
+{
+ "title": "Integration by parts",
+ "useful": {"why": "It trades an integral you can’t do for one you can.", "when": "Reach for it when you see a product and one factor gets simpler when you differentiate it."},
+ "problem": "$$\\int_0^\\pi x \\sin x \\, dx$$",
+ "mistake": {
+  "where": "Line 2: the sign of v",
+  "html": "$$dv = \\sin x\\,dx \\;\\Rightarrow\\; v = \\cos x$$",
+  "say": "On line two, you integrated sine x and wrote cosine x. The setup is right, but that sign is not. Look at the picture: the curve stays above the axis from zero to pi, so the answer has to be positive. Yours came out negative."
+ },
+ "equation": "$$\\int \\p{u}{u}\\,\\p{dv}{dv} = \\p{u}{u}\\,\\p{v}{v} - \\int \\p{v}{v}\\,\\p{du}{du}$$",
+ "inwords": "To integrate a product, name one part $u$ and the rest $dv$. The answer is $u$ times $v$, minus an easier integral.",
+ "symbols": [
+  {
+   "id": "u",
+   "tex": "u",
+   "name": "the part that gets simpler",
+   "role": "compression",
+   "means": "A short name for $x$. Differentiating turns it into $1$.",
+   "brief": "$x$",
+   "get": "Pick the part that gets simpler when you differentiate it.",
+   "value": "$x$",
+   "lean": "fun x => x",
+   "as": [
+    "by-parts:u"
+   ]
+  },
+  {
+   "id": "dv",
+   "tex": "dv",
+   "name": "the rest",
+   "role": "compression",
+   "means": "A short name for everything else, $\\sin x\\,dx$.",
+   "brief": "$\\sin x\\,dx$",
+   "get": "Take everything that isn't $u$. The $dx$ comes along.",
+   "value": "$\\sin x\\,dx$",
+   "lean": "Real.sin",
+   "as": [
+    "by-parts:dv"
+   ],
+   "off": "it is the slope of $v$ times a tiny width, not a curve"
+  },
+  {
+   "id": "du",
+   "tex": "du",
+   "name": "the derivative of u",
+   "role": "part",
+   "means": "How much $u$ changes over a tiny width $dx$.",
+   "brief": "differentiate $u$",
+   "get": "Differentiate $u$, then write $dx$.",
+   "value": "$dx$",
+   "lean": "fun _ => 1",
+   "as": [
+    "by-parts:du"
+   ],
+   "off": "it is a tiny step along the bottom axis"
+  },
+  {
+   "id": "v",
+   "tex": "v",
+   "name": "the integral of dv",
+   "role": "part",
+   "means": "A function whose derivative is $\\sin x$.",
+   "brief": "integrate $dv$",
+   "get": "Integrate $\\sin x$, then check it by differentiating.",
+   "value": "$-\\cos x$",
+   "lean": "fun x => -Real.cos x",
+   "as": [
+    "by-parts:v"
+   ]
+  },
+  {
+   "id": "I",
+   "tex": "I",
+   "name": "the answer",
+   "role": "output",
+   "means": "The area under $x\\sin x$ from $0$ to $\\pi$.",
+   "get": "$uv$ at the ends, minus $\\int v\\,du$.",
+   "value": "$\\pi$",
+   "lean": "∫ x in (0:ℝ)..Real.pi, x * Real.sin x"
+  }
+ ],
+ "relations": [
+  {
+   "to": "du",
+   "from": [
+    "u"
+   ],
+   "how": "Differentiate."
+  },
+  {
+   "to": "v",
+   "from": [
+    "dv"
+   ],
+   "how": "Integrate."
+  },
+  {
+   "to": "I",
+   "from": [
+    "u",
+    "v",
+    "du"
+   ],
+   "how": "$uv - \\int v\\,du$"
+  }
+ ],
+ "visual": {
+  "type": "plot",
+  "caption": "$x \\sin x$ from $0$ to $\\pi$: the area is above the axis",
+  "x": [
+   -0.3,
+   3.6
+  ],
+  "y": [
+   -1.2,
+   3.6
+  ],
+  "xticks": [
+   [
+    0,
+    "0"
+   ],
+   [
+    1.5707963,
+    "π/2"
+   ],
+   [
+    3.1415927,
+    "π"
+   ]
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "label": "$x \\sin x$",
+    "expr": "x*sin(x)"
+   },
+   {
+    "id": "cu",
+    "sym": "u",
+    "label": "$u = x$",
+    "expr": "x"
+   },
+   {
+    "id": "cv",
+    "sym": "v",
+    "label": "$v = -\\cos x$",
+    "expr": "-cos(x)"
+   }
+  ],
+  "marks": [
+   {
+    "sym": "u",
+    "kind": "curve",
+    "curve": "cu",
+    "x": 2.9
+   },
+   {
+    "sym": "v",
+    "kind": "curve",
+    "curve": "cv",
+    "x": 0.35
+   },
+   {
+    "sym": "I",
+    "kind": "area",
+    "curve": "f",
+    "from": 0,
+    "to": 3.141592653589793,
+    "label": "$I = \\pi$"
+   }
+  ]
+ },
+ "geometry": "The integral is the area between the curve and the axis. From $0$ to $\\pi$ the curve never dips below, so the answer must be positive. An answer of $-\\pi$ can't be right, and the picture alone tells you that a sign went wrong.",
+ "steps": [
+  {
+   "title": "Choose u and dv",
+   "math": "$$\\p{u}{u} = x \\qquad \\p{dv}{dv} = \\sin x\\,dx$$",
+   "why": "$x$ gets simpler when you differentiate it, so make it $u$.",
+   "swap": {
+    "kind": "compress",
+    "before": "$$\\int \\x{x}\\ \\x{\\sin x\\,dx}$$",
+    "after": "$$\\int \\x{u}\\ \\x{dv}$$",
+    "legal": "a name for a piece is the piece. Nothing has changed yet"
+   },
+   "say": "Step one. Choose u and d v. Let u be x, because it gets simpler when you differentiate it. Then d v is sine x, d x."
+  },
+  {
+   "title": "Find du and v", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$\\p{du}{du} = dx \\qquad \\p{v}{v} = -\\cos x$$",
+   "why": "The derivative of $\\cos x$ is $-\\sin x$, so the integral of $\\sin x$ needs a minus sign.",
+   "say": "Step two. Find d u and v. The derivative of cosine is negative sine, so the integral of sine is negative cosine. This is where your minus sign went missing."
+  },
+  {
+   "title": "Use the parts formula",
+   "math": "$$I = \\Big[-x\\cos x\\Big]_0^\\pi + \\int_0^\\pi \\cos x\\,dx$$",
+   "swap": {
+    "kind": "plug in",
+    "before": "$$\\x{u}\\,\\x{v} - \\int \\x{v}\\,\\x{du}$$",
+    "after": "$$\\x{x}\\,\\x{(-\\cos x)} - \\int \\x{(-\\cos x)}\\,\\x{dx}$$",
+    "legal": "each name goes back to the piece it stands for. Keep the parentheses, or the minus gets lost"
+   },
+   "why": "Subtracting $-\\cos x$ turns into a plus.",
+   "rule": "by-parts",
+   "say": "Step three. Put these into the parts formula: u v, minus the integral of v d u. Subtracting negative cosine turns that part into a plus."
+  },
+  {
+   "title": "Put in the ends",
+   "math": "$$\\p{I}{I} = -\\pi\\cos\\pi + (\\sin\\pi - \\sin 0) = \\pi$$",
+   "swap": {
+    "kind": "evaluate",
+    "before": "$$-\\pi\\,\\x{\\cos\\pi} + (\\x{\\sin\\pi} - \\x{\\sin 0})$$",
+    "after": "$$-\\pi\\,\\x{(-1)} + (\\x{0} - \\x{0})$$",
+    "legal": "these are values from the unit circle"
+   },
+   "why": "The result is positive, as the picture promised.",
+   "rule": "ftc",
+   "show": [
+    "I"
+   ],
+   "say": "Step four. Evaluate. Cosine of pi is negative one, so the first part is pi. Both sines are zero. The answer is pi, which is positive, just like the picture said it should be."
+  }
+ ],
+ "uses": [
+  "by-parts",
+  "ftc"
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "means": "Load the math library.",
+    "paper": ""
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example (x : ℝ) : HasDerivAt (fun x => -Real.cos x) (Real.sin x) x := by",
+    "means": "At every real x, the derivative of negative cosine is sine. That is what makes it v.",
+    "paper": "$(-\\cos x)' = \\sin x$",
+    "step": 2
+   },
+   {
+    "code": "  simpa using (Real.hasDerivAt_cos x).fun_neg",
+    "means": "Take the known derivative of cosine, put a minus in front, and tidy up.",
+    "paper": "$(\\cos x)' = -\\sin x$, then negate",
+    "step": 2
+   }
+  ],
+  "blank": {
+   "line": 3,
+   "word": "HasDerivAt",
+   "hint": "Three words run together: “has derivative at”."
+  }
+ }
+}

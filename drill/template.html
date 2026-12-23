@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; connect-src 'self'">
+<title>Reps</title>
+<style>
+:root { color-scheme: light dark; --page:light-dark(#fbfaf6,#12151f); --rule:light-dark(#e8e9f0,#1b2030); --surface:light-dark(#fff,#1a1f2d); --ink:light-dark(#1b1f2a,#eef0f7);
+  --muted:light-dark(#5d6478,#9aa3ba); --line:light-dark(#d9dce7,#2c3347); --accent:light-dark(#1d4fa3,#7eabff); --button:#2459b8; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; padding:32px 24px; background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/28px 28px, linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/28px 28px, var(--page); color:var(--ink); font:17px/1.5 ui-rounded, system-ui, sans-serif; }
+main { max-width:760px; margin:auto; } h1 { font-size:22px; margin:0 0 16px; } h2 { font-size:20px; margin:0; } p { margin:6px 0; }
+nav { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+button { font:inherit; font-size:15px; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+nav button[aria-selected=true] { border-color:var(--accent); font-weight:600; } button.go { background:var(--button); border-color:var(--button); color:#fff; font-weight:600; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 28px; min-height:330px; display:flex; flex-direction:column; }
+.muted { color:var(--muted); font-size:15px; } .show { font-size:22px; margin:18px 0; min-height:130px; }
+.show table { border-collapse:collapse; } .show th, .show td { padding:3px 18px; text-align:center; } .show th { border-bottom:1px solid var(--muted); font-weight:600; }
+.dots { display:flex; gap:8px; margin:auto 0 16px; } .dots i { width:14px; height:14px; border-radius:50%; border:2px solid var(--accent); } .dots i.on { background:var(--accent); }
+.row a { padding:9px 4px; color:var(--accent); } .row { align-items:center; display:flex; gap:8px; flex-wrap:wrap; } dt { font-weight:600; margin-top:14px; } dd { margin:0; } #defs { display:block; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<a id="home" href="/" hidden>← Home</a>
+<h1 id="title"></h1>
+<nav role="tablist"><button role="tab" data-tab="reps">Reps</button><button role="tab" data-tab="defs">Definitions</button><button role="tab" data-tab="cards">Flashcards</button><button role="tab" data-tab="speed">Speed</button></nav>
+<section class="card" id="reps">
+  <span class="muted" id="where"></span><h2 id="name"></h2><p id="how"></p><p class="muted" id="cue"></p><div class="show" id="chunk"></div>
+  <div class="dots" id="dots"></div>
+  <div class="row"><button class="go" id="rep">I wrote it (Space)</button><button class="go" id="yes" hidden>It matched</button><button id="no" hidden>Not quite</button><button id="peek">Peek</button><button id="prev">Back</button><button id="skip">Next chunk</button><a id="g1" target="_blank" hidden>Graph this</a></div>
+</section>
+<section class="card" id="defs"><dl id="list"></dl></section>
+<section class="card" id="cards">
+  <span class="muted" id="due"></span><span class="muted" id="from"></span><div class="show" id="face"></div>
+  <div class="row" style="margin-top:auto"><button class="go" id="flip">Show answer (Space)</button><button id="again">Again</button><button class="go" id="got">Got it</button><a id="g2" target="_blank" hidden>Graph this</a></div>
+</section>
+<section class="card" id="speed"><p class="muted">From-memory reps that matched without peeking. Lower is faster.</p><div id="charts"></div></section>
+</main>
+<script type="application/json" id="data">__DRILL__</script>
+<script type="module" nonce="__NONCE__">
+// Saved by the local server when it's running (so Claude can read it), and in the browser either way.
+const web = location.protocol === "http:";
+async function load(name) {
+  let mine = {};
+  try { mine = JSON.parse(localStorage.getItem("mathreps:" + name)) || {}; } catch {}
+  if (web) try { const r = await fetch("/progress/" + name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
+  return mine;
+}
+let saving = Promise.resolve();   // one at a time, so an older save never lands last
+function store(name, value) {
+  const text = JSON.stringify(value);
+  try { localStorage.setItem("mathreps:" + name, text); } catch {}
+  if (web) saving = saving.then(() => fetch("/progress/" + name, { method: "POST", headers: { "X-MathReps": "1" }, body: text, keepalive: text.length < 60000 })).catch(() => {});
+}
+const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const DAY = 86400000, COPY = 3, TOTAL = 6;   // three copies, then three from memory
+const saved = await load(D.name);
+saved.cards ||= {}; saved.times ||= {};
+const today = new Date().toDateString();
+if (saved.day !== today) { saved.day = today; saved.reps = {}; }   // reps start fresh each day
+const save = () => store(D.name, saved);
+
+$("home").hidden = !web;
+$("title").textContent = D.title;
+for (const d of D.definitions) { const t = document.createElement("dt"), x = document.createElement("dd"); t.textContent = d.term; x.innerHTML = d.html; $("list").append(t, x); }
+
+const graph = (id, url) => { $(id).hidden = !url; if (url) $(id).href = url; };
+let n = Math.max(0, D.chunks.findIndex(c => c.name === saved.chunk)), peeking = false, peeked = false, comparing = false, began = null;
+function reps() {
+  const c = D.chunks[n], done = saved.reps[c.name] || 0, memory = done >= COPY && done < TOTAL;
+  $("where").textContent = `Chunk ${n + 1} of ${D.chunks.length}`;
+  $("name").textContent = c.name; $("cue").textContent = c.cue;
+  $("how").textContent = done >= TOTAL ? "Done for today. Go again tomorrow, or move on." : comparing ? "Compare it with your page. Did it match?" : memory ? "Now write it from memory. You're being timed, but accuracy comes first." : "Copy it onto paper, saying each step as you write.";
+  $("chunk").innerHTML = memory && !peeking && !comparing ? "" : c.html;
+  if (memory && !comparing) began ??= Date.now();
+  $("yes").hidden = $("no").hidden = !comparing; $("rep").hidden = comparing;
+  $("peek").hidden = !memory || comparing; $("peek").textContent = peeking ? "Hide" : "Peek";
+  $("dots").replaceChildren(...Array.from({ length: TOTAL }, (_, i) => { const e = document.createElement("i"); if (i < done) e.className = "on"; return e; }));
+  $("dots").setAttribute("aria-label", `${done} of ${TOTAL} reps`); $("dots").setAttribute("role", "img");
+  graph("g1", c.graph);
+  $("rep").disabled = done >= TOTAL; $("prev").disabled = n === 0; $("skip").disabled = n === D.chunks.length - 1;
+}
+function count() { const k = D.chunks[n].name; saved.reps[k] = Math.min(TOTAL, (saved.reps[k] || 0) + 1); }
+function fresh() { peeking = peeked = comparing = false; began = null; }
+$("rep").onclick = () => {
+  if ((saved.reps[D.chunks[n].name] || 0) < COPY) { count(); fresh(); save(); } else { comparing = (Date.now() - began) / 1000; }
+  reps();
+};
+// Only reps that match count. Very long ones were probably interrupted, so their time isn't kept.
+function judge(ok) {
+  const s = Math.round(comparing * 10) / 10 || 0.1;
+  (saved.times[D.chunks[n].name] ||= []).push({ at: Date.now(), s: s < 300 ? s : null, ok, peeked });
+  if (ok) count();
+  fresh(); save(); reps(); progress();
+}
+$("yes").onclick = () => judge(true); $("no").onclick = () => judge(false);
+$("peek").onclick = () => { peeking = !peeking; peeked = true; reps(); };
+$("prev").onclick = () => { n--; fresh(); saved.chunk = D.chunks[n].name; save(); reps(); };
+$("skip").onclick = () => { n++; fresh(); saved.chunk = D.chunks[n].name; save(); reps(); };
+
+// Each "Got it" waits longer before the card returns; "Again" brings it back this session.
+const GAPS = [1, 3, 7, 16, 35];
+const rank = c => c.from === "mistake" ? (c.sure ? 0 : 1) : c.from === "work" ? 2 : 3;   // slips you were sure about come first
+let queue = D.cards.filter(c => (saved.cards[c.id]?.due || 0) <= Date.now()), open = false;
+queue.sort((a, b) => rank(a) - rank(b));   // your own slips come first
+function cards() {
+  const c = queue[0];
+  for (const id of ["flip", "again", "got"]) $(id).hidden = !c || (id === "flip") === open;
+  graph("g2", open && c?.graph);
+  $("due").textContent = c ? `${queue.length} to review` : "";
+  $("from").textContent = c ? { mistake: c.sure ? "From a mistake you were sure about" : "From your mistake log", work: "From your own work", key: "Key idea" }[c.from] : "";
+  $("face").innerHTML = c ? `<div>${c.front}</div>${open ? `<hr><div>${c.back}</div>` : ""}` : "All caught up. Cards come back when it's time to review them.";
+}
+$("flip").onclick = () => { open = true; cards(); };
+$("again").onclick = () => { const c = queue.shift(); saved.cards[c.id] = { box: 0, due: 0 }; queue.push(c); open = false; save(); cards(); };
+$("got").onclick = () => { const c = queue.shift(), box = saved.cards[c.id]?.box || 0; saved.cards[c.id] = { box: Math.min(box + 1, GAPS.length - 1), due: Date.now() + GAPS[box] * DAY }; open = false; save(); cards(); };
+
+const NS = "http://www.w3.org/2000/svg";
+function progress() {
+  const box = $("charts"); box.replaceChildren();
+  for (const c of D.chunks) {
+    const all = saved.times[c.name] || []; if (!all.length) continue;
+    const days = {}; for (const r of all) if (r.ok && !r.peeked && r.s) (days[new Date(r.at).toLocaleDateString("en-CA")] ||= []).push(r.s);
+    const pts = Object.entries(days).sort().map(([d, v]) => { v.sort((a, b) => a - b); return [d, v[Math.floor(v.length / 2)]]; }).slice(-30);
+    const h = document.createElement("h3"), p = document.createElement("p"), ok = all.filter(r => r.ok).length;
+    h.textContent = c.name; p.className = "muted";
+    p.textContent = `${ok} of ${all.length} matched` + (pts.length ? `. Latest: ${pts.at(-1)[1]} s` + (pts.length > 1 ? `, first day: ${pts[0][1]} s.` : ". Come back another day to see a trend.") : ".");
+    box.append(h, p);
+    if (pts.length < 2) continue;
+    const W = 680, H = 120, top = Math.max(...pts.map(q => q[1])) * 1.15, X = i => 40 + i / (pts.length - 1) * (W - 70), Y = v => H - 22 - v / top * (H - 34);
+    const svg = document.createElementNS(NS, "svg"), add = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `Median seconds per day for ${c.name}: ` + pts.map(q => q.join(" ")).join(", "));
+    add("line", { x1: 40, x2: W - 30, y1: Y(0), y2: Y(0), stroke: "var(--line)" });
+    const text = { fill: "var(--muted)", "font-size": 12 };
+    add("text", { ...text, x: 34, y: Y(pts[0][1]) + 4, "text-anchor": "end" }, pts[0][1] + " s"); add("text", { ...text, x: 34, y: Y(0) + 4, "text-anchor": "end" }, "0");
+    add("text", { ...text, x: 40, y: H - 4 }, pts[0][0]); add("text", { ...text, x: W - 30, y: H - 4, "text-anchor": "end" }, pts.at(-1)[0]);
+    add("polyline", { points: pts.map((q, i) => `${X(i)},${Y(q[1])}`).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2 });
+    pts.forEach((q, i) => { const dot = add("circle", { cx: X(i), cy: Y(q[1]), r: 5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }), t = document.createElementNS(NS, "title"); t.textContent = `${q[0]}: ${q[1]} s`; dot.append(t); });
+    box.append(svg);
+  }
+  if (!box.children.length) box.textContent = "No timed reps yet. Your times appear once you write a chunk from memory.";
+}
+
+function tab(name) {
+  for (const b of document.querySelectorAll("nav button")) { b.setAttribute("aria-selected", b.dataset.tab === name); $(b.dataset.tab).hidden = b.dataset.tab !== name; }
+}
+document.querySelector("nav").onclick = e => { if (e.target.dataset.tab) { tab(e.target.dataset.tab); e.target.blur(); } };
+addEventListener("keydown", e => {
+  if (e.code !== "Space" || e.target.tagName === "BUTTON") return;
+  e.preventDefault();
+  if (!$("reps").hidden) { if (!comparing) $("rep").click(); } else if (!$("cards").hidden && !open) $("flip").click();
+});
+reps(); cards(); progress(); tab(["defs", "cards", "speed"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "reps");
+</script>
+<script nonce="__NONCE__">/*JARGON*/</script>
+</body>
+</html>

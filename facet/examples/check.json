@@ -1,0 +1,247 @@
+{
+ "title": "Differentiate (3x + 1)²",
+ "useful": {"why": "The quotient rule gives the slope of one changing thing divided by another.", "when": "Reach for it when the variable is on the bottom as well as the top."},
+ "problem": "$$y = (3x+1)^2 \\qquad y' = \\ ?$$",
+ "answer": {
+  "title": "Check",
+  "html": "<p>Line 1 holds. <strong>Line 2</strong> needs another look.</p>",
+  "say": "Line one holds. Line two needs another look."
+ },
+ "work": {
+  "caption": "Your page",
+  "items": [
+   {
+    "here": true, "spot": {"math": "$$y' = 2(\\x{3x+1})$$", "text": "The inside, $3x+1$, is a function too. What happened to its derivative?"}, "useful": "The chain rule handles any function inside another one.",
+    "lesson": "check",
+    "status": "recheck",
+    "note": "line 2",
+    "math": "$(3x+1)^2$",
+    "lines": [
+     {
+      "math": "$y = (3x+1)^2$",
+      "status": "holds"
+     },
+     {
+      "math": "$y' = 2(3x+1)$",
+      "status": "recheck",
+      "note": "look here"
+     }
+    ],
+    "hints": [
+     {
+      "text": "Line 2: there is a function inside another one. Did both get differentiated?",
+      "say": "Line two. There is a function inside another one. Did both get differentiated?"
+     },
+     {
+      "text": "Use the chain rule. The last piece is still blank.",
+      "math": "$$2(3x+1) \\cdot \\blank$$",
+      "say": "Use the chain rule. The last piece is still blank."
+     }
+    ]
+   },
+   {"lesson": "cube", "spot": {"math": "$$\\frac{d}{dx}x^{\\x{3}} = \\x{3}x^2$$", "text": "The power came down in front, then dropped by one."}, "useful": "It gives the slope of any power of $x$.", 
+    "status": "holds",
+    "math": "$\\frac{d}{dx}x^3 = 3x^2$",
+    "note": "holds"
+   }
+  ]
+ },
+ "equation": "$$\\p{dy}{y'} = \\p{fp}{f'(\\p{g}{g(x)})}\\cdot\\p{gp}{g'(x)}$$",
+ "inwords": "Differentiate the outside, leave the inside alone, then multiply by the derivative of the inside.",
+ "symbols": [
+  {
+   "id": "g",
+   "tex": "g(x)",
+   "name": "the inside",
+   "role": "compression",
+   "means": "A short name for $3x+1$.",
+   "brief": "$3x + 1$",
+   "get": "Take what is in the parentheses.",
+   "value": "$3x+1$",
+   "lean": "3 * x + 1",
+   "as": [
+    "chain-rule:g"
+   ]
+  },
+  {
+   "id": "fp",
+   "tex": "f'(g(x))",
+   "name": "slope of the outside",
+   "role": "part",
+   "means": "The derivative of the square, with the inside left as it is.",
+   "brief": "power rule",
+   "get": "Use the power rule on $(\\ )^2$.",
+   "value": "$2(3x+1)$",
+   "lean": "2 * (3 * x + 1)",
+   "as": [
+    "chain-rule:fp"
+   ],
+   "off": "it is the slope of the outside alone, before the inside has its say"
+  },
+  {
+   "id": "gp",
+   "tex": "g'(x)",
+   "name": "slope of the inside",
+   "role": "part",
+   "means": "How fast the inside grows.",
+   "brief": "differentiate $3x+1$",
+   "get": "Differentiate $3x+1$.",
+   "value": "$3$",
+   "lean": "3",
+   "as": [
+    "chain-rule:gp"
+   ]
+  },
+  {
+   "id": "dy",
+   "tex": "y'",
+   "name": "the slope",
+   "role": "output",
+   "means": "How steep the curve is at $x$.",
+   "brief": "multiply the two",
+   "get": "Multiply the two slopes.",
+   "value": "$6(3x+1)$",
+   "lean": "deriv y x"
+  }
+ ],
+ "relations": [
+  {
+   "to": "gp",
+   "from": [
+    "g"
+   ],
+   "how": "Differentiate the inside."
+  },
+  {
+   "to": "fp",
+   "from": [
+    "g"
+   ],
+   "how": "Differentiate the outside, keep $g(x)$ inside."
+  },
+  {
+   "to": "dy",
+   "from": [
+    "fp",
+    "gp"
+   ],
+   "how": "Multiply them."
+  }
+ ],
+ "visual": {
+  "type": "plot",
+  "caption": "How steep is the curve at $x = 0$?",
+  "x": [
+   -1.2,
+   0.8
+  ],
+  "y": [
+   -2,
+   6
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "label": "$y = (3x+1)^2$",
+    "expr": "(3*x+1)**2"
+   },
+   {
+    "id": "in",
+    "sym": "g",
+    "label": "$g(x) = 3x+1$",
+    "expr": "3*x+1"
+   }
+  ],
+  "marks": [
+   {
+    "sym": "g",
+    "kind": "curve",
+    "curve": "in",
+    "x": 0.6
+   },
+   {
+    "sym": "dy",
+    "kind": "slope",
+    "curve": "f",
+    "x": 0,
+    "run": 0.5,
+    "label": "$y'(0) = 6$"
+   },
+   {
+    "sym": "gp",
+    "kind": "slope",
+    "curve": "in",
+    "x": -0.7,
+    "run": 0.4,
+    "label": "$g' = 3$"
+   }
+  ]
+ },
+ "geometry": "The inside moves $3$ times as fast as $x$, so the whole curve is $3$ times as steep as the outside rule alone says.",
+ "steps": [
+  {
+   "title": "Name the inside",
+   "line": 1,
+   "math": "$$y = (\\p{g}{3x+1})^2$$",
+   "swap": {
+    "kind": "compress",
+    "before": "$$y = (\\x{3x+1})^2$$",
+    "after": "$$y = (\\x{g})^2$$",
+    "legal": "$g$ is just a short name for $3x+1$"
+   },
+   "say": "Step one. There's a function inside a square. Call the inside g."
+  },
+  {
+   "title": "Differentiate both layers", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "line": 2,
+   "math": "$$\\p{dy}{y'} = \\p{fp}{2(3x+1)} \\cdot \\p{gp}{3} = 6(3x+1)$$",
+   "why": "The outside gives $2(3x+1)$. The inside gives $3$.",
+   "rule": "chain-rule",
+   "say": "Step two. The outside gives two times three x plus one. Then multiply by the slope of the inside, which is three."
+  }
+ ],
+ "uses": [
+  "chain-rule",
+  "power-rule"
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "means": "Load the math library.",
+    "paper": ""
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example (x : ℝ) (h : HasDerivAt (fun x => 3 * x + 1) 3 x) :",
+    "means": "Take a real x. Suppose the inside has slope 3 there, and call that fact h.",
+    "paper": "$g'(x) = 3$",
+    "step": 2
+   },
+   {
+    "code": "    HasDerivAt (fun x => (3 * x + 1) ^ 2) (2 * (3 * x + 1) * 3) x := by",
+    "means": "Claim: the whole thing has slope 2(3x+1) times 3.",
+    "paper": "$y' = 2(3x+1)\\cdot 3$",
+    "step": 2
+   },
+   {
+    "code": "  simpa using h.fun_pow 2",
+    "means": "Use the power rule on top of h, then tidy up.",
+    "paper": "chain rule with a power",
+    "step": 2
+   }
+  ],
+  "blank": {
+   "line": 5,
+   "word": "h",
+   "hint": "It is the name we gave to the fact about the inside."
+  }
+ },
+ "words": {
+  "layer": "one function wrapped around another"
+ },
+ "geometry_step": 2
+}

@@ -1,0 +1,1785 @@
+{
+ "sequence-limit": {
+  "title": "Limit of a sequence",
+  "subject": "Series and sequences",
+  "equation": "$$\\lim_{\\p{n}{n}\\to\\infty}\\p{an}{a_n}=\\p{L}{L}$$",
+  "pieces": {
+   "n": [
+    "n",
+    "the position in the list: 1, 2, 3, …",
+    "let it grow without end",
+    "counter"
+   ],
+   "an": [
+    "a_n",
+    "term number $n$",
+    "put $n$ into the rule for the list",
+    "part"
+   ],
+   "L": [
+    "L",
+    "the value the terms settle on",
+    "find the part that matters most when $n$ is huge, or use L'Hôpital's rule",
+    "unknown"
+   ]
+  },
+  "say": "Far enough out, every term is as close to L as you like.",
+  "when": "Any list of numbers with a rule.",
+  "useful": "It turns “goes on forever” into one number you can use, which is what every series and integral is built on.",
+  "needs": [],
+  "links": [
+   [
+    "lhopital",
+    "finishes limits like 0/0"
+   ],
+   [
+    "series-sum",
+    "a sum is the limit of its running totals"
+   ]
+  ],
+  "lean": "Filter.Tendsto a Filter.atTop (nhds L)"
+ },
+ "decreasing": {
+  "title": "Decreasing sequence",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{an}{a_n}>\\p{next}{a_{n+1}}\\quad\\text{for every }\\p{n}{n}$$",
+  "pieces": {
+   "an": [
+    "a_n",
+    "the term you are on",
+    "put $n$ into the rule",
+    "part"
+   ],
+   "next": [
+    "a_{n+1}",
+    "the very next term. The $+1$ is in the subscript: it moves the position, it isn't added to the value",
+    "replace every $n$ in the rule with $(n+1)$, in parentheses",
+    "part"
+   ],
+   "n": [
+    "n",
+    "any position. The inequality has to hold at all of them",
+    "leave it as a letter, so one argument covers every case",
+    "placeholder"
+   ]
+  },
+  "say": "Each term is bigger than the one after it.",
+  "when": "Compare neighbours directly, or show that the matching f(x) has a negative derivative.",
+  "useful": "Decreasing and bounded below means a limit has to exist, even if you can't find it.",
+  "needs": [
+   "sequence-limit"
+  ],
+  "links": [
+   [
+    "derivative-definition",
+    "f′(x) < 0 proves it for every n at once"
+   ],
+   [
+    "monotone-bounded",
+    "what it is used for"
+   ]
+  ],
+  "lean": "StrictAnti a"
+ },
+ "monotone-bounded": {
+  "title": "Bounded, one-way lists converge",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{an}{a_n}\\ge \\p{an1}{a_{n+1}}\\ \\text{ and }\\ a_n\\ge \\p{m}{m}\\ \\Rightarrow\\ \\lim a_n\\text{ exists}$$",
+  "pieces": {
+   "an": [
+    "a_n",
+    "the terms",
+    "given by the rule",
+    "part"
+   ],
+   "an1": [
+    "a_{n+1}",
+    "the next term",
+    "replace every $n$ with $(n+1)$",
+    "part"
+   ],
+   "m": [
+    "m",
+    "a floor that no term goes below",
+    "any number that works. It doesn't have to be the best one",
+    "parameter"
+   ]
+  },
+  "say": "A list that only goes down, and never passes a floor, has to settle.",
+  "when": "The list moves one way only and has a bound on that side.",
+  "useful": "It proves a limit exists without finding it. Most convergence tests lean on this.",
+  "needs": [
+   "decreasing",
+   "sequence-limit"
+  ],
+  "links": [
+   [
+    "ratio-test",
+    "uses it underneath"
+   ]
+  ],
+  "lean": "tendsto_atTop_ciInf"
+ },
+ "series-sum": {
+  "title": "A series is a limit of running totals",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{sum}{\\sum_{\\p{n}{n}=1}^{\\infty}}\\p{an}{a_n}=\\lim_{\\p{N}{N}\\to\\infty}\\p{sN}{s_N}$$",
+  "pieces": {
+   "sum": [
+    "\\sum",
+    "one sign that stands for the whole addition $a_1+a_2+a_3+\\cdots$",
+    "open it up: write the term for $n=1$, then 2, then 3, with + between them",
+    "compression"
+   ],
+   "n": [
+    "n",
+    "the counter inside the sum. Rename it and nothing changes",
+    "it takes each value in turn: 1, 2, 3, …",
+    "placeholder"
+   ],
+   "an": [
+    "a_n",
+    "what gets added at each count",
+    "put the counter into the rule",
+    "part"
+   ],
+   "N": [
+    "N",
+    "where you stop adding for now",
+    "choose it, then let it grow",
+    "parameter"
+   ],
+   "sN": [
+    "s_N",
+    "the running total after $N$ terms",
+    "$s_N=s_{N-1}+a_N$: the old total plus one more term",
+    "accumulator"
+   ]
+  },
+  "say": "The sum of a never-ending list is the number its running totals settle on.",
+  "when": "Any infinite sum.",
+  "useful": "Sigma packs endless adding into one symbol, so you can move it around an equation like a number, as long as it converges.",
+  "needs": [
+   "sequence-limit"
+  ],
+  "links": [
+   [
+    "geometric",
+    "the one you can always add up"
+   ]
+  ],
+  "lean": "HasSum a s"
+ },
+ "geometric": {
+  "title": "Geometric series",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{sum}{\\sum_{\\p{n}{n}=0}^{\\infty}}\\p{a}{a}\\,\\p{r}{r}^{n}=\\frac{a}{1-r}\\qquad \\p{ok}{|r|<1}$$",
+  "pieces": {
+   "sum": [
+    "\\sum",
+    "the whole addition $a+ar+ar^2+\\cdots$",
+    "open it up one $n$ at a time",
+    "compression"
+   ],
+   "n": [
+    "n",
+    "how many times $r$ has been multiplied in",
+    "0, 1, 2, …",
+    "placeholder"
+   ],
+   "a": [
+    "a",
+    "the first term actually in the sum",
+    "put in the starting $n$",
+    "parameter"
+   ],
+   "r": [
+    "r",
+    "the ratio: each term is the one before times this",
+    "next term ÷ this term. It must be the same every time",
+    "parameter"
+   ],
+   "ok": [
+    "|r|<1",
+    "the condition that makes the total settle",
+    "check it before using the formula",
+    "statement"
+   ]
+  },
+  "say": "First term, over one minus the ratio, if the ratio is between −1 and 1.",
+  "when": "Every term is the last one times the same number.",
+  "useful": "It turns an endless sum into one fraction. Read backwards, it turns fractions into power series.",
+  "needs": [
+   "series-sum"
+  ],
+  "links": [
+   [
+    "maclaurin",
+    "1/(1−x) is its own Maclaurin series"
+   ],
+   [
+    "ratio-test",
+    "compares any series with this one"
+   ]
+  ],
+  "lean": "tsum_geometric_of_abs_lt_one"
+ },
+ "ratio-test": {
+  "title": "Ratio test",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{L}{L}=\\lim_{n\\to\\infty}\\left|\\frac{\\p{next}{a_{n+1}}}{\\p{an}{a_n}}\\right|\\qquad L<1\\Rightarrow\\text{converges}$$",
+  "pieces": {
+   "next": [
+    "a_{n+1}",
+    "the next term",
+    "replace every $n$ with $(n+1)$",
+    "part"
+   ],
+   "an": [
+    "a_n",
+    "this term",
+    "the rule as given",
+    "part"
+   ],
+   "L": [
+    "L",
+    "the ratio that neighbours settle on",
+    "divide, cancel, then let $n\\to\\infty$. Above 1 it diverges, at exactly 1 it says nothing",
+    "part"
+   ]
+  },
+  "say": "If each term ends up a fixed fraction of the last, the sum behaves like a geometric series.",
+  "when": "Factorials, or something to the power n.",
+  "useful": "It finds where a power series works: leave x in, and solve L < 1.",
+  "needs": [
+   "geometric",
+   "sequence-limit"
+  ],
+  "links": [
+   [
+    "taylor",
+    "gives its radius"
+   ]
+  ],
+  "lean": "summable_of_ratio_test_tendsto_lt_one"
+ },
+ "taylor": {
+  "title": "Taylor series",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{f}{f}(\\p{x}{x})=\\p{sum}{\\sum_{\\p{n}{n}=0}^{\\infty}}\\frac{\\p{fn}{f^{(n)}(a)}}{\\p{nf}{n!}}\\,\\p{dist}{(x-a)^n}$$",
+  "pieces": {
+   "f": [
+    "f",
+    "the function you want to copy",
+    "given",
+    "function"
+   ],
+   "x": [
+    "x",
+    "where you want its value",
+    "choose any $x$ close enough to $a$",
+    "input"
+   ],
+   "sum": [
+    "\\sum",
+    "add every piece, from $n=0$ on",
+    "open it up: $f(a)+f'(a)(x-a)+\\cdots$",
+    "compression"
+   ],
+   "n": [
+    "n",
+    "which piece you are on. It is also the power and the number of derivatives",
+    "0, 1, 2, …",
+    "counter"
+   ],
+   "fn": [
+    "f^{(n)}(a)",
+    "the $n$th derivative at the center",
+    "take the derivative $n$ times, then put in $a$",
+    "part"
+   ],
+   "nf": [
+    "n!",
+    "undoes the numbers that $n$ derivatives of $x^n$ bring down",
+    "$n!=n\\cdot(n-1)\\cdots 1$, and $0!=1$",
+    "part"
+   ],
+   "dist": [
+    "(x-a)^n",
+    "how far $x$ is from the center, to the power $n$",
+    "subtract the center, then raise to $n$",
+    "part"
+   ]
+  },
+  "say": "The coefficient of (x − a) to the n is the nth derivative at a, over n factorial.",
+  "when": "You know every derivative at one point a.",
+  "useful": "It swaps a hard function for a polynomial, which you can add, integrate and compute by hand.",
+  "needs": [
+   "derivative-definition",
+   "power-rule",
+   "series-sum"
+  ],
+  "links": [
+   [
+    "maclaurin",
+    "the same with a = 0"
+   ],
+   [
+    "ratio-test",
+    "says for which x it works"
+   ],
+   [
+    "ftc",
+    "repeating it proves this"
+   ]
+  ],
+  "lean": "taylorWithinEval f n s a x"
+ },
+ "maclaurin": {
+  "title": "Maclaurin series",
+  "subject": "Series and sequences",
+  "equation": "$$\\p{f}{f}(\\p{x}{x})=\\p{sum}{\\sum_{\\p{n}{n}=0}^{\\infty}}\\frac{\\p{fn}{f^{(n)}(0)}}{\\p{nf}{n!}}\\,\\p{xn}{x^n}$$",
+  "pieces": {
+   "f": [
+    "f",
+    "the function you want to copy",
+    "given",
+    "function"
+   ],
+   "x": [
+    "x",
+    "where you want its value",
+    "choose any $x$ close enough to 0",
+    "input"
+   ],
+   "sum": [
+    "\\sum",
+    "add every piece, from $n=0$ on",
+    "open it up: $f(0)+f'(0)x+\\frac{f''(0)}{2!}x^2+\\cdots$",
+    "compression"
+   ],
+   "n": [
+    "n",
+    "which piece you are on",
+    "0, 1, 2, …",
+    "counter"
+   ],
+   "fn": [
+    "f^{(n)}(0)",
+    "the $n$th derivative at 0",
+    "take the derivative $n$ times, then put in 0",
+    "part"
+   ],
+   "nf": [
+    "n!",
+    "undoes the numbers that $n$ derivatives of $x^n$ bring down",
+    "$n!=n\\cdot(n-1)\\cdots 1$, and $0!=1$",
+    "part"
+   ],
+   "xn": [
+    "x^n",
+    "the $n$th power of the input",
+    "multiply $x$ by itself $n$ times. $x^0=1$",
+    "part"
+   ]
+  },
+  "say": "A Taylor series centered at zero.",
+  "when": "You know every derivative at 0.",
+  "useful": "Calculators and computers get sine, cosine and e to the x this way.",
+  "needs": [
+   "taylor"
+  ],
+  "links": [
+   [
+    "taylor",
+    "the same around any center a"
+   ],
+   [
+    "geometric",
+    "the series of 1/(1−x)"
+   ]
+  ],
+  "lean": "taylorWithinEval f n Set.univ 0 x"
+ },
+ "derivative-definition": {
+  "title": "The derivative",
+  "subject": "Derivatives",
+  "equation": "$$\\p{fp}{f'(x)}=\\lim_{\\p{h}{h}\\to 0}\\frac{\\p{rise}{f(x+h)-f(x)}}{h}$$",
+  "pieces": {
+   "fp": [
+    "f'(x)",
+    "the slope at $x$: how fast $f$ changes there",
+    "take the limit, or use a rule made from it",
+    "output"
+   ],
+   "h": [
+    "h",
+    "a small step to the side. It is gone once the limit is taken",
+    "shrink it toward 0, but never let it be 0",
+    "placeholder"
+   ],
+   "rise": [
+    "f(x+h)-f(x)",
+    "how much $f$ changes over that step",
+    "the new height minus the old height",
+    "part"
+   ]
+  },
+  "say": "Slope is rise over run, as the run shrinks to nothing.",
+  "when": "The graph is smooth at x, with no corner or jump.",
+  "useful": "Speed, growth, best values, and steepness are all this one limit.",
+  "needs": [],
+  "links": [
+   [
+    "power-rule",
+    "what the limit gives for xⁿ"
+   ],
+   [
+    "ftc",
+    "undoes it"
+   ]
+  ],
+  "lean": "HasDerivAt f f' x"
+ },
+ "power-rule": {
+  "title": "Power rule",
+  "subject": "Derivatives",
+  "equation": "$$\\frac{d}{d\\p{x}{x}}\\,x^{\\p{n}{n}}=n\\,x^{n-1}$$",
+  "pieces": {
+   "x": [
+    "x",
+    "the variable you take the derivative in",
+    "the letter under $d$",
+    "input"
+   ],
+   "n": [
+    "n",
+    "a fixed power",
+    "bring it down in front, then take 1 off the power",
+    "parameter"
+   ]
+  },
+  "say": "Bring the power down, then lower it by one.",
+  "when": "The variable is in the base and the power is a fixed number.",
+  "useful": "It handles every polynomial and every root.",
+  "needs": [
+   "derivative-definition"
+  ],
+  "links": [
+   [
+    "chain-rule",
+    "when the base is more than x"
+   ]
+  ],
+  "lean": "hasDerivAt_pow"
+ },
+ "product-rule": {
+  "title": "Product rule",
+  "subject": "Derivatives",
+  "equation": "$$(\\p{u}{u}\\,\\p{v}{v})'=\\p{du}{u'}\\,v+u\\,\\p{dv}{v'}$$",
+  "pieces": {
+   "u": [
+    "u",
+    "a name for the first factor",
+    "choose it: the left piece of the product",
+    "compression"
+   ],
+   "v": [
+    "v",
+    "a name for the second factor",
+    "choose it: the right piece",
+    "compression"
+   ],
+   "du": [
+    "u'",
+    "the derivative of the first",
+    "differentiate $u$ alone",
+    "part"
+   ],
+   "dv": [
+    "v'",
+    "the derivative of the second",
+    "differentiate $v$ alone",
+    "part"
+   ]
+  },
+  "say": "Change the first and keep the second, plus keep the first and change the second.",
+  "when": "Two changing things are multiplied.",
+  "useful": "A rectangle's area grows along both sides. This counts both strips.",
+  "needs": [
+   "derivative-definition"
+  ],
+  "links": [
+   [
+    "by-parts",
+    "this rule, backwards"
+   ],
+   [
+    "quotient-rule",
+    "its cousin for division"
+   ]
+  ],
+  "lean": "HasDerivAt.mul"
+ },
+ "quotient-rule": {
+  "title": "Quotient rule",
+  "subject": "Derivatives",
+  "equation": "$$\\left(\\frac{\\p{u}{u}}{\\p{v}{v}}\\right)'=\\frac{\\p{du}{u'}\\,v-u\\,\\p{dv}{v'}}{v^2}$$",
+  "pieces": {
+   "u": [
+    "u",
+    "a name for the top",
+    "the whole numerator",
+    "compression"
+   ],
+   "v": [
+    "v",
+    "a name for the bottom",
+    "the whole denominator. It can't be 0",
+    "compression"
+   ],
+   "du": [
+    "u'",
+    "the derivative of the top",
+    "differentiate $u$ alone",
+    "part"
+   ],
+   "dv": [
+    "v'",
+    "the derivative of the bottom",
+    "differentiate $v$ alone",
+    "part"
+   ]
+  },
+  "say": "Bottom times the derivative of the top, minus top times the derivative of the bottom, over the bottom squared.",
+  "when": "One changing thing divided by another.",
+  "useful": "The sign of the top alone tells you where a fraction rises or falls, because the bottom is squared.",
+  "needs": [
+   "product-rule"
+  ],
+  "links": [
+   [
+    "product-rule",
+    "where it comes from"
+   ],
+   [
+    "decreasing",
+    "shows when a sequence falls"
+   ]
+  ],
+  "lean": "HasDerivAt.div"
+ },
+ "chain-rule": {
+  "title": "Chain rule",
+  "subject": "Derivatives",
+  "equation": "$$\\frac{d}{dx}\\,\\p{f}{f}(\\p{g}{g(x)})=\\p{fp}{f'(g(x))}\\cdot\\p{gp}{g'(x)}$$",
+  "pieces": {
+   "f": [
+    "f",
+    "the outside function: what you do last",
+    "name the last thing you would do on a calculator",
+    "function"
+   ],
+   "g": [
+    "g(x)",
+    "the inside: what you do first",
+    "everything the outside function acts on",
+    "compression"
+   ],
+   "fp": [
+    "f'(g(x))",
+    "the outside derivative, with the inside left alone",
+    "differentiate the outside, keep the inside as it is",
+    "part"
+   ],
+   "gp": [
+    "g'(x)",
+    "how fast the inside changes",
+    "differentiate the inside alone",
+    "part"
+   ]
+  },
+  "say": "Derivative of the outside, with the inside left alone, times the derivative of the inside.",
+  "when": "A function is inside another function.",
+  "useful": "Rates multiply. If one gear turns twice as fast and the next three times, the last turns six times as fast.",
+  "needs": [
+   "derivative-definition"
+  ],
+  "links": [
+   [
+    "u-sub",
+    "this rule, backwards"
+   ]
+  ],
+  "lean": "HasDerivAt.comp"
+ },
+ "lhopital": {
+  "title": "L'Hôpital's rule",
+  "subject": "Derivatives",
+  "equation": "$$\\lim_{x\\to a}\\frac{\\p{f}{f(x)}}{\\p{g}{g(x)}}=\\lim_{x\\to a}\\frac{\\p{fp}{f'(x)}}{\\p{gp}{g'(x)}}$$",
+  "pieces": {
+   "f": [
+    "f(x)",
+    "the top",
+    "must go to 0, or to infinity",
+    "function"
+   ],
+   "g": [
+    "g(x)",
+    "the bottom",
+    "must do the same as the top",
+    "function"
+   ],
+   "fp": [
+    "f'(x)",
+    "the slope of the top",
+    "differentiate the top alone",
+    "part"
+   ],
+   "gp": [
+    "g'(x)",
+    "the slope of the bottom",
+    "differentiate the bottom alone. This isn't the quotient rule",
+    "part"
+   ]
+  },
+  "say": "When top and bottom both vanish, or both blow up, compare how fast they do it.",
+  "when": "Only for 0/0 or ∞/∞. Check first.",
+  "useful": "It tells you who wins when two things race to zero or infinity.",
+  "needs": [
+   "derivative-definition"
+  ],
+  "links": [
+   [
+    "sequence-limit",
+    "swap n for x first"
+   ]
+  ],
+  "lean": "deriv.lhopital_zero_nhds"
+ },
+ "ftc": {
+  "title": "Fundamental theorem of calculus",
+  "subject": "Integrals",
+  "equation": "$$\\p{int}{\\int_{\\p{a}{a}}^{\\p{b}{b}}} \\p{f}{f(x)}\\,d\\p{x}{x}=\\p{F}{F}(b)-F(a)$$",
+  "pieces": {
+   "int": [
+    "\\int",
+    "one sign for adding up endlessly many thin strips",
+    "find $F$ instead of adding the strips",
+    "compression"
+   ],
+   "a": [
+    "a",
+    "where the area starts",
+    "read it at the bottom of the sign",
+    "parameter"
+   ],
+   "b": [
+    "b",
+    "where the area stops",
+    "read it at the top of the sign",
+    "parameter"
+   ],
+   "f": [
+    "f(x)",
+    "the height of each strip",
+    "given",
+    "function"
+   ],
+   "x": [
+    "x",
+    "walks from $a$ to $b$. It isn't in the answer",
+    "rename it and nothing changes",
+    "placeholder"
+   ],
+   "F": [
+    "F",
+    "a function whose derivative is $f$",
+    "undo the derivative: $F'=f$",
+    "function"
+   ]
+  },
+  "say": "The total change is the end value minus the start value.",
+  "when": "f has no breaks from a to b.",
+  "useful": "It replaces endless adding with one subtraction.",
+  "needs": [
+   "derivative-definition"
+  ],
+  "links": [
+   [
+    "u-sub",
+    "finds F"
+   ],
+   [
+    "by-parts",
+    "finds F"
+   ],
+   [
+    "series-sum",
+    "strips are a sum too"
+   ]
+  ],
+  "lean": "intervalIntegral.integral_eq_sub_of_hasDerivAt"
+ },
+ "u-sub": {
+  "title": "Substitution in an integral",
+  "subject": "Integrals",
+  "equation": "$$\\int \\p{f}{f}(\\p{g}{g(x)})\\,\\p{gp}{g'(x)\\,dx}=\\int f(\\p{u}{u})\\,\\p{du}{du}$$",
+  "pieces": {
+   "f": [
+    "f",
+    "the outside function",
+    "what acts on the inside",
+    "function"
+   ],
+   "g": [
+    "g(x)",
+    "the inside",
+    "find a piece whose derivative is also there",
+    "part"
+   ],
+   "gp": [
+    "g'(x)\\,dx",
+    "the inside's derivative, times the small step",
+    "it has to be in the integral already, up to a constant",
+    "part"
+   ],
+   "u": [
+    "u",
+    "a short name for $g(x)$",
+    "write $u=g(x)$, and swap every copy",
+    "compression"
+   ],
+   "du": [
+    "du",
+    "a short name for $g'(x)\\,dx$",
+    "differentiate $u$: $du=g'(x)\\,dx$",
+    "compression"
+   ]
+  },
+  "say": "Name the inside u. Its derivative, already sitting there, becomes du.",
+  "when": "The integral holds a function and, up to a constant, its derivative.",
+  "useful": "It's a pure renaming. Seeing a messy chunk as one letter is the most reused trick in math.",
+  "needs": [
+   "chain-rule",
+   "ftc"
+  ],
+  "links": [
+   [
+    "chain-rule",
+    "where it comes from"
+   ]
+  ],
+  "lean": "intervalIntegral.integral_comp_mul_deriv"
+ },
+ "by-parts": {
+  "title": "Integration by parts",
+  "subject": "Integrals",
+  "equation": "$$\\int \\p{u}{u}\\,\\p{dv}{dv}=\\p{uv}{u\\,v}-\\int \\p{v}{v}\\,\\p{du}{du}$$",
+  "pieces": {
+   "u": [
+    "u",
+    "the factor you will differentiate",
+    "pick the one that gets simpler: logs, then powers of $x$, then trig and $e^x$",
+    "compression"
+   ],
+   "dv": [
+    "dv",
+    "everything else, with its $dx$",
+    "it must be something you can integrate",
+    "compression"
+   ],
+   "du": [
+    "du",
+    "the derivative of $u$, times $dx$",
+    "differentiate $u$",
+    "part"
+   ],
+   "v": [
+    "v",
+    "undoes $dv$",
+    "integrate $dv$",
+    "part"
+   ],
+   "uv": [
+    "u\\,v",
+    "the finished part",
+    "multiply. For a definite integral, take top minus bottom",
+    "part"
+   ]
+  },
+  "say": "Trade an integral you can't do for one where u is simpler.",
+  "when": "Two different kinds of function are multiplied.",
+  "useful": "It moves the derivative from one factor to the other. Physics and probability use that constantly.",
+  "needs": [
+   "product-rule",
+   "ftc"
+  ],
+  "links": [
+   [
+    "product-rule",
+    "this is it, integrated"
+   ]
+  ],
+  "lean": "intervalIntegral.integral_mul_deriv_eq_deriv_mul"
+ },
+ "polar-area": {
+  "title": "Area in polar coordinates",
+  "subject": "Integrals",
+  "equation": "$$A=\\int_{\\p{al}{\\alpha}}^{\\p{be}{\\beta}}\\p{half}{\\tfrac12}\\,\\p{r}{r(\\theta)^2}\\,\\p{dt}{d\\theta}$$",
+  "pieces": {
+   "al": [
+    "\\alpha",
+    "the starting angle",
+    "where the region begins",
+    "parameter"
+   ],
+   "be": [
+    "\\beta",
+    "the ending angle",
+    "where the curve closes, or meets the next one",
+    "parameter"
+   ],
+   "half": [
+    "\\tfrac12",
+    "a thin wedge is half of radius × arc",
+    "always there",
+    "constant"
+   ],
+   "r": [
+    "r(\\theta)^2",
+    "the radius squared at that angle",
+    "square the whole formula for $r$",
+    "part"
+   ],
+   "dt": [
+    "d\\theta",
+    "a tiny turn",
+    "the wedge's angle",
+    "placeholder"
+   ]
+  },
+  "say": "Add up thin wedges, each one half r squared times a tiny angle.",
+  "when": "The region is swept out from the origin.",
+  "useful": "Anything that turns, from orbits to radar, is easier this way.",
+  "needs": [
+   "ftc"
+  ],
+  "links": [
+   [
+    "pythagorean",
+    "cleans up sin² and cos²"
+   ]
+  ],
+  "lean": ""
+ },
+ "factor-pairs": {
+  "title": "Factoring a quadratic",
+  "subject": "Algebra and trig",
+  "equation": "$$\\p{x}{x}^2+\\p{s}{s}\\,x+\\p{m}{m}=(x+\\p{p}{p})(x+\\p{q}{q})$$",
+  "pieces": {
+   "x": [
+    "x",
+    "the variable",
+    "leave it as a letter",
+    "input"
+   ],
+   "s": [
+    "s",
+    "the middle number",
+    "$s=p+q$",
+    "parameter"
+   ],
+   "m": [
+    "m",
+    "the last number",
+    "$m=p\\,q$",
+    "parameter"
+   ],
+   "p": [
+    "p",
+    "the first number you are looking for",
+    "find two numbers that add to $s$ and multiply to $m$",
+    "unknown"
+   ],
+   "q": [
+    "q",
+    "the second number",
+    "once you have $p$, $q=s-p$",
+    "unknown"
+   ]
+  },
+  "say": "Find two numbers that add to the middle and multiply to the last.",
+  "when": "The number in front of x² is 1.",
+  "useful": "A product is 0 only when a factor is 0, so factoring is solving.",
+  "needs": [],
+  "links": [
+   [
+    "quadratic-formula",
+    "works even if you can't spot p and q"
+   ],
+   [
+    "prime-factors",
+    "the same idea for numbers"
+   ]
+  ],
+  "lean": "by ring"
+ },
+ "quadratic-formula": {
+  "title": "Quadratic formula",
+  "subject": "Algebra and trig",
+  "equation": "$$x=\\frac{-\\p{b}{b}\\pm\\sqrt{\\p{D}{b^2-4\\,\\p{a}{a}\\,\\p{c}{c}}}}{2a}$$",
+  "pieces": {
+   "a": [
+    "a",
+    "the number in front of $x^2$",
+    "read it off. It can't be 0",
+    "parameter"
+   ],
+   "b": [
+    "b",
+    "the number in front of $x$",
+    "read it off, with its sign",
+    "parameter"
+   ],
+   "c": [
+    "c",
+    "the number alone",
+    "read it off, with its sign",
+    "parameter"
+   ],
+   "D": [
+    "b^2-4ac",
+    "the discriminant: it decides how many real answers there are",
+    "work it out first. Above 0: two. Exactly 0: one. Below 0: none",
+    "part"
+   ]
+  },
+  "say": "The answers sit the same distance to each side of −b over 2a.",
+  "when": "Any a x² + b x + c = 0, with a not 0.",
+  "useful": "The discriminant answers “does it cross the axis?” before you solve anything.",
+  "needs": [
+   "complete-square"
+  ],
+  "links": [
+   [
+    "factor-pairs",
+    "quicker when the numbers are nice"
+   ]
+  ],
+  "lean": "quadratic_eq_zero_iff"
+ },
+ "complete-square": {
+  "title": "Completing the square",
+  "subject": "Algebra and trig",
+  "equation": "$$x^2+\\p{b}{b}x+\\p{c}{c}=\\Big(x+\\p{h}{\\tfrac b2}\\Big)^2+\\p{k}{c-\\tfrac{b^2}{4}}$$",
+  "pieces": {
+   "b": [
+    "b",
+    "the number in front of $x$",
+    "read it off, with its sign",
+    "parameter"
+   ],
+   "c": [
+    "c",
+    "the number alone",
+    "read it off",
+    "parameter"
+   ],
+   "h": [
+    "\\tfrac b2",
+    "half of $b$. It slides the parabola sideways",
+    "divide $b$ by 2",
+    "part"
+   ],
+   "k": [
+    "c-\\tfrac{b^2}{4}",
+    "the height of the lowest point",
+    "subtract the square you added",
+    "part"
+   ]
+  },
+  "say": "Add the square of half the middle number, and take it away again.",
+  "when": "The number in front of x² is 1.",
+  "useful": "It shows the lowest point at a glance, and turns circles and Gaussians into standard shapes.",
+  "needs": [],
+  "links": [
+   [
+    "quadratic-formula",
+    "this, solved for x"
+   ]
+  ],
+  "lean": "by ring"
+ },
+ "log-rules": {
+  "title": "Logarithm rules",
+  "subject": "Algebra and trig",
+  "equation": "$$\\ln(\\p{a}{a}\\,\\p{b}{b})=\\ln a+\\ln b\\qquad \\ln(a^{\\p{r}{r}})=r\\,\\ln a$$",
+  "pieces": {
+   "a": [
+    "a",
+    "a positive number",
+    "check that it is above 0",
+    "parameter"
+   ],
+   "b": [
+    "b",
+    "another positive number",
+    "check that it is above 0",
+    "parameter"
+   ],
+   "r": [
+    "r",
+    "the power",
+    "bring it down in front",
+    "parameter"
+   ]
+  },
+  "say": "Logs turn multiplying into adding, and powers into multiplying.",
+  "when": "Everything inside a log is positive.",
+  "useful": "They bring a variable down out of an exponent, which is the key to limits like n^(3/n).",
+  "needs": [],
+  "links": [
+   [
+    "lhopital",
+    "finishes the limit after the power comes down"
+   ]
+  ],
+  "lean": "Real.log_mul"
+ },
+ "pythagorean": {
+  "title": "Pythagorean identity",
+  "subject": "Algebra and trig",
+  "equation": "$$\\p{s}{\\sin^2\\p{t}{\\theta}}+\\p{c}{\\cos^2\\theta}=1$$",
+  "pieces": {
+   "t": [
+    "\\theta",
+    "any angle",
+    "the same angle in both places",
+    "input"
+   ],
+   "s": [
+    "\\sin^2\\theta",
+    "height on the unit circle, squared",
+    "find the sine, then square it",
+    "part"
+   ],
+   "c": [
+    "\\cos^2\\theta",
+    "distance across on the unit circle, squared",
+    "find the cosine, then square it",
+    "part"
+   ]
+  },
+  "say": "On a circle of radius 1, across squared plus up squared is 1.",
+  "when": "Every angle, with no exceptions.",
+  "useful": "It swaps a sine for a cosine whenever that helps, which is how trig integrals get solved.",
+  "needs": [],
+  "links": [
+   [
+    "polar-area",
+    "where squares of sine show up"
+   ]
+  ],
+  "lean": "Real.sin_sq_add_cos_sq"
+ },
+ "implication": {
+  "title": "If … then",
+  "subject": "Logic and sets",
+  "equation": "$$\\p{p}{p}\\to \\p{q}{q}\\ \\equiv\\ \\lnot p\\lor q$$",
+  "pieces": {
+   "p": [
+    "p",
+    "the “if” part. It is T or F",
+    "decide whether it is true",
+    "statement"
+   ],
+   "q": [
+    "q",
+    "the “then” part. It is T or F",
+    "decide whether it is true",
+    "statement"
+   ]
+  },
+  "say": "It's only false when p is true and q is false.",
+  "when": "p and q are each true or false.",
+  "useful": "Every theorem has this shape. It also shows how to refute one: make p true and q false.",
+  "needs": [],
+  "links": [
+   [
+    "contrapositive",
+    "the same promise, seen from the end"
+   ],
+   [
+    "subset",
+    "“if in A, then in B”"
+   ]
+  ],
+  "lean": "p → q"
+ },
+ "contrapositive": {
+  "title": "Contrapositive",
+  "subject": "Logic and sets",
+  "equation": "$$(\\p{p}{p}\\to \\p{q}{q})\\ \\equiv\\ (\\p{nq}{\\lnot q}\\to\\p{np}{\\lnot p})$$",
+  "pieces": {
+   "p": [
+    "p",
+    "the “if” part",
+    "as given",
+    "statement"
+   ],
+   "q": [
+    "q",
+    "the “then” part",
+    "as given",
+    "statement"
+   ],
+   "nq": [
+    "\\lnot q",
+    "the end fails",
+    "flip $q$",
+    "statement"
+   ],
+   "np": [
+    "\\lnot p",
+    "the start fails",
+    "flip $p$",
+    "statement"
+   ]
+  },
+  "say": "If p forces q, then no q means no p.",
+  "when": "Always.",
+  "useful": "When a proof is hard forwards, prove this instead. It's the same statement.",
+  "needs": [
+   "implication"
+  ],
+  "links": [
+   [
+    "implication",
+    "the original"
+   ],
+   [
+    "de-morgan",
+    "how to flip bigger pieces"
+   ]
+  ],
+  "lean": "not_imp_not"
+ },
+ "de-morgan": {
+  "title": "De Morgan's laws",
+  "subject": "Logic and sets",
+  "equation": "$$\\lnot(\\p{p}{p}\\land \\p{q}{q})\\equiv\\lnot p\\lor\\lnot q\\qquad \\lnot(p\\lor q)\\equiv\\lnot p\\land\\lnot q$$",
+  "pieces": {
+   "p": [
+    "p",
+    "one part",
+    "T or F",
+    "statement"
+   ],
+   "q": [
+    "q",
+    "the other part",
+    "T or F",
+    "statement"
+   ]
+  },
+  "say": "“Not” goes to each part, and “and” trades places with “or”.",
+  "when": "Always.",
+  "useful": "Any time you say what it means for a condition to fail: in proofs, in code, in searches.",
+  "needs": [
+   "implication"
+  ],
+  "links": [
+   [
+    "union-intersection",
+    "the same law for sets"
+   ]
+  ],
+  "lean": "not_and_or"
+ },
+ "set-builder": {
+  "title": "Building a set from a rule",
+  "subject": "Logic and sets",
+  "equation": "$$\\p{S}{S}=\\{\\,\\p{x}{x}\\in\\p{U}{U}\\mid \\p{P}{P(x)}\\,\\}$$",
+  "pieces": {
+   "S": [
+    "S",
+    "everything that passes the test",
+    "collect each $x$ where the rule is true",
+    "set"
+   ],
+   "x": [
+    "x",
+    "stands for each candidate in turn. Rename it and nothing changes",
+    "try the members of $U$ one at a time",
+    "placeholder"
+   ],
+   "U": [
+    "U",
+    "where the candidates come from",
+    "read it after $\\in$",
+    "set"
+   ],
+   "P": [
+    "P(x)",
+    "the test: T or F for each $x$",
+    "put the candidate in and decide",
+    "statement"
+   ]
+  },
+  "say": "All the x in U for which P of x is true.",
+  "when": "The rule is clearly true or false for each candidate.",
+  "useful": "It turns a property into an object. “All solutions of …” becomes one thing you can name and compare.",
+  "needs": [],
+  "links": [
+   [
+    "subset",
+    "compare two of them"
+   ],
+   [
+    "residue-class",
+    "a set built from a remainder"
+   ]
+  ],
+  "lean": "{x | P x}"
+ },
+ "subset": {
+  "title": "Subset",
+  "subject": "Logic and sets",
+  "equation": "$$\\p{A}{A}\\subseteq \\p{B}{B}\\iff \\forall \\p{x}{x}\\,(x\\in A\\to x\\in B)$$",
+  "pieces": {
+   "A": [
+    "A",
+    "the smaller side",
+    "the set you start in",
+    "set"
+   ],
+   "B": [
+    "B",
+    "the larger side",
+    "the set you must land in",
+    "set"
+   ],
+   "x": [
+    "x",
+    "any one member. If it works for a nameless $x$, it works for all",
+    "start a proof with “let $x\\in A$”",
+    "placeholder"
+   ]
+  },
+  "say": "Everything in A is also in B.",
+  "when": "Any two sets.",
+  "useful": "Proving two sets are equal is proving this both ways. It's the most common proof you'll write about sets.",
+  "needs": [
+   "implication",
+   "set-builder"
+  ],
+  "links": [
+   [
+    "implication",
+    "a subset is an “if … then” about members"
+   ]
+  ],
+  "lean": "s ⊆ t"
+ },
+ "union-intersection": {
+  "title": "Union and intersection",
+  "subject": "Logic and sets",
+  "equation": "$$\\p{x}{x}\\in \\p{A}{A}\\cup \\p{B}{B}\\iff x\\in A\\lor x\\in B\\qquad x\\in A\\cap B\\iff x\\in A\\land x\\in B$$",
+  "pieces": {
+   "x": [
+    "x",
+    "any candidate",
+    "ask which sets it is in",
+    "placeholder"
+   ],
+   "A": [
+    "A",
+    "the first set",
+    "as given",
+    "set"
+   ],
+   "B": [
+    "B",
+    "the second set",
+    "as given",
+    "set"
+   ]
+  },
+  "say": "Union is “or”. Intersection is “and”.",
+  "when": "Any two sets.",
+  "useful": "Every fact about “and” and “or” becomes a fact about sets for free. Databases and probability both run on it.",
+  "needs": [
+   "set-builder"
+  ],
+  "links": [
+   [
+    "de-morgan",
+    "works the same way here"
+   ]
+  ],
+  "lean": "Set.mem_union"
+ },
+ "divides": {
+  "title": "Divides",
+  "subject": "Number theory",
+  "equation": "$$\\p{d}{d}\\mid \\p{n}{n}\\iff \\exists \\p{k}{k}\\in\\mathbb{Z},\\ n=d\\,k$$",
+  "pieces": {
+   "d": [
+    "d",
+    "the number that goes in evenly",
+    "try it as a factor",
+    "parameter"
+   ],
+   "n": [
+    "n",
+    "the number being split",
+    "as given",
+    "parameter"
+   ],
+   "k": [
+    "k",
+    "how many times it goes in. One such whole number is enough",
+    "$k=n/d$, if that is whole",
+    "placeholder"
+   ]
+  },
+  "say": "d goes into n with nothing left over.",
+  "when": "Whole numbers.",
+  "useful": "It turns “no remainder” into an equation you can do algebra on.",
+  "needs": [],
+  "links": [
+   [
+    "division",
+    "what happens if it doesn't go in evenly"
+   ]
+  ],
+  "lean": "d ∣ n"
+ },
+ "division": {
+  "title": "Division with remainder",
+  "subject": "Number theory",
+  "equation": "$$\\p{a}{a}=\\p{q}{q}\\,\\p{n}{n}+\\p{r}{r}\\qquad 0\\le r<n$$",
+  "pieces": {
+   "a": [
+    "a",
+    "the number you divide",
+    "as given",
+    "input"
+   ],
+   "n": [
+    "n",
+    "the size of each group: the size of the clock",
+    "as given, above 0",
+    "modulus"
+   ],
+   "q": [
+    "q",
+    "how many full groups fit: how many times you go around",
+    "round $a/n$ down",
+    "part"
+   ],
+   "r": [
+    "r",
+    "what is left over: where you stop on the clock",
+    "$r=a-q\\,n$",
+    "output"
+   ]
+  },
+  "say": "Go around the clock q times, then r steps more.",
+  "when": "n is a whole number above 0. There is exactly one q and one r.",
+  "useful": "It splits every number into “how many laps” and “where on the clock”. Hours, weekdays and code all use it.",
+  "needs": [
+   "divides"
+  ],
+  "links": [
+   [
+    "congruence",
+    "keeps only r"
+   ],
+   [
+    "gcd",
+    "repeats this until the remainder is 0"
+   ]
+  ],
+  "lean": "Nat.div_add_mod"
+ },
+ "gcd": {
+  "title": "Greatest common divisor",
+  "subject": "Number theory",
+  "equation": "$$\\p{g}{\\gcd(\\p{a}{a},\\p{b}{b})}=\\p{x}{x}\\,a+\\p{y}{y}\\,b$$",
+  "pieces": {
+   "a": [
+    "a",
+    "the first number",
+    "as given",
+    "input"
+   ],
+   "b": [
+    "b",
+    "the second number",
+    "as given",
+    "input"
+   ],
+   "g": [
+    "\\gcd(a,b)",
+    "the largest number that divides both",
+    "divide, keep the remainder, repeat. The last remainder above 0 is it",
+    "output"
+   ],
+   "x": [
+    "x",
+    "how many copies of $a$",
+    "work back up through the divisions",
+    "unknown"
+   ],
+   "y": [
+    "y",
+    "how many copies of $b$",
+    "work back up through the divisions",
+    "unknown"
+   ]
+  },
+  "say": "The biggest shared factor, and it can always be built from a and b.",
+  "when": "Whole numbers, not both 0.",
+  "useful": "If it is 1, the two share nothing, and dividing by one on the other's clock is allowed.",
+  "needs": [
+   "divides",
+   "division"
+  ],
+  "links": [
+   [
+    "inverse-mod",
+    "x is the inverse when the gcd is 1"
+   ]
+  ],
+  "lean": "Nat.gcd_eq_gcd_ab"
+ },
+ "prime-factors": {
+  "title": "Prime factorization",
+  "subject": "Number theory",
+  "equation": "$$\\p{n}{n}=\\p{p}{p_1}^{\\p{e}{e_1}}\\,p_2^{e_2}\\cdots p_k^{e_k}$$",
+  "pieces": {
+   "n": [
+    "n",
+    "any whole number above 1",
+    "as given",
+    "input"
+   ],
+   "p": [
+    "p_1",
+    "a prime: the pieces can't be split further",
+    "divide by 2, then 3, then 5, …",
+    "part"
+   ],
+   "e": [
+    "e_1",
+    "how many copies of that prime",
+    "count how often it divides",
+    "part"
+   ]
+  },
+  "say": "Every number is built from primes in exactly one way.",
+  "when": "Whole numbers above 1.",
+  "useful": "Once you know the primes inside a number, you know its divisors, gcds and clock.",
+  "needs": [
+   "divides"
+  ],
+  "links": [
+   [
+    "crt",
+    "the clock splits the same way as the number"
+   ]
+  ],
+  "lean": "Nat.primeFactorsList"
+ },
+ "congruence": {
+  "title": "Same place on the clock",
+  "subject": "Number theory",
+  "equation": "$$\\p{a}{a}\\equiv \\p{b}{b}\\pmod{\\p{n}{n}}\\iff n\\mid (a-b)$$",
+  "pieces": {
+   "a": [
+    "a",
+    "one number",
+    "as given",
+    "element"
+   ],
+   "b": [
+    "b",
+    "another number",
+    "as given",
+    "element"
+   ],
+   "n": [
+    "n",
+    "the size of the clock",
+    "as given",
+    "modulus"
+   ]
+  },
+  "say": "a and b land on the same number, because they differ by whole laps.",
+  "when": "n is a whole number above 0.",
+  "useful": "It lets you swap a big number for a small one that behaves the same, in the middle of a calculation.",
+  "needs": [
+   "division",
+   "divides"
+  ],
+  "links": [
+   [
+    "residue-class",
+    "everything that lands on the same spot"
+   ],
+   [
+    "mod-arithmetic",
+    "why the swap is safe"
+   ]
+  ],
+  "lean": "a ≡ b [ZMOD n]"
+ },
+ "residue-class": {
+  "title": "Residue class",
+  "subject": "Number theory",
+  "equation": "$$\\p{cl}{[\\p{a}{a}]_{\\p{n}{n}}}=\\{\\,\\p{x}{x}\\in\\mathbb{Z}\\mid x\\equiv a \\pmod n\\,\\}=\\{\\ldots,a-n,\\,a,\\,a+n,\\ldots\\}$$",
+  "pieces": {
+   "cl": [
+    "[a]_n",
+    "one name for every number that lands on that spot",
+    "step up and down from $a$ by $n$",
+    "compression"
+   ],
+   "a": [
+    "a",
+    "any one member. It can speak for the whole class",
+    "usually the one from 0 to $n-1$",
+    "element"
+   ],
+   "n": [
+    "n",
+    "the size of the clock",
+    "as given",
+    "modulus"
+   ],
+   "x": [
+    "x",
+    "a candidate",
+    "check that $x-a$ is a multiple of $n$",
+    "placeholder"
+   ]
+  },
+  "say": "One spot on the clock, and all the numbers that land on it.",
+  "when": "Any clock.",
+  "useful": "Endlessly many numbers become n objects that you can add and multiply.",
+  "needs": [
+   "congruence",
+   "set-builder"
+  ],
+  "links": [
+   [
+    "mod-arithmetic",
+    "adding whole classes"
+   ]
+  ],
+  "lean": "(a : ZMod n)"
+ },
+ "mod-arithmetic": {
+  "title": "Arithmetic on the clock",
+  "subject": "Number theory",
+  "equation": "$$\\p{a}{a}\\equiv \\p{a2}{a'},\\ \\p{b}{b}\\equiv b'\\ \\Rightarrow\\ a+b\\equiv a'+b',\\quad a\\,b\\equiv a'\\,b'\\pmod{\\p{n}{n}}$$",
+  "pieces": {
+   "a": [
+    "a",
+    "a number",
+    "as given",
+    "element"
+   ],
+   "a2": [
+    "a'",
+    "another number on the same spot",
+    "take off whole laps",
+    "element"
+   ],
+   "b": [
+    "b",
+    "the other number",
+    "as given",
+    "element"
+   ],
+   "n": [
+    "n",
+    "the size of the clock",
+    "the same for every step",
+    "modulus"
+   ]
+  },
+  "say": "Swap a number for any other on the same spot, and sums and products still land in the same place.",
+  "when": "Adding, subtracting and multiplying. Not dividing.",
+  "useful": "Make numbers small before you multiply. That's how huge powers are computed.",
+  "needs": [
+   "congruence",
+   "residue-class"
+  ],
+  "links": [
+   [
+    "inverse-mod",
+    "what replaces dividing"
+   ]
+  ],
+  "lean": "Int.ModEq.mul"
+ },
+ "inverse-mod": {
+  "title": "Undoing a multiplication on the clock",
+  "subject": "Number theory",
+  "equation": "$$\\p{a}{a}\\,\\p{inv}{a^{-1}}\\equiv 1\\pmod{\\p{n}{n}}\\iff \\p{g}{\\gcd(a,n)}=1$$",
+  "pieces": {
+   "a": [
+    "a",
+    "the number you want to undo",
+    "as given",
+    "element"
+   ],
+   "inv": [
+    "a^{-1}",
+    "the number that brings you back to 1",
+    "solve $a\\,x+n\\,y=1$. Then $a^{-1}$ is $x$",
+    "unknown"
+   ],
+   "n": [
+    "n",
+    "the size of the clock",
+    "as given",
+    "modulus"
+   ],
+   "g": [
+    "\\gcd(a,n)",
+    "whether they share a factor",
+    "it must be 1",
+    "statement"
+   ]
+  },
+  "say": "You can divide by a on the clock exactly when a and n share no factor.",
+  "when": "gcd(a, n) = 1.",
+  "useful": "It decides which equations on the clock can be solved. RSA depends on it.",
+  "needs": [
+   "gcd",
+   "mod-arithmetic"
+  ],
+  "links": [
+   [
+    "crt",
+    "shows which part gets in the way"
+   ],
+   [
+    "euler",
+    "counts the numbers that can be undone"
+   ]
+  ],
+  "lean": "ZMod.isUnit_iff_coprime"
+ },
+ "crt": {
+  "title": "One clock is two smaller clocks",
+  "subject": "Number theory",
+  "equation": "$$\\p{Zn}{\\mathbb{Z}/\\p{p}{p}\\p{q}{q}}\\ \\cong\\ \\p{Zp}{\\mathbb{Z}/p}\\times\\p{Zq}{\\mathbb{Z}/q}\\qquad \\p{x}{x}\\mapsto(x\\bmod p,\\ x\\bmod q)$$",
+  "pieces": {
+   "p": [
+    "p",
+    "one factor of the clock size",
+    "split $n$ into primes",
+    "parameter"
+   ],
+   "q": [
+    "q",
+    "the other factor. It shares nothing with $p$",
+    "$q=n/p$",
+    "parameter"
+   ],
+   "Zn": [
+    "\\mathbb{Z}/pq",
+    "the big clock, with $pq$ spots",
+    "0 to $pq-1$",
+    "set"
+   ],
+   "Zp": [
+    "\\mathbb{Z}/p",
+    "the first small clock",
+    "remainders after dividing by $p$",
+    "set"
+   ],
+   "Zq": [
+    "\\mathbb{Z}/q",
+    "the second small clock",
+    "remainders after dividing by $q$",
+    "set"
+   ],
+   "x": [
+    "x",
+    "a spot on the big clock. It is a pair in disguise",
+    "take its remainder by $p$, then by $q$",
+    "element"
+   ]
+  },
+  "say": "A spot on the big clock is the same as a pair of spots on the two small ones.",
+  "when": "p and q share no factor.",
+  "useful": "Do hard arithmetic on two small clocks, then put the answer back together.",
+  "needs": [
+   "prime-factors",
+   "residue-class",
+   "inverse-mod"
+  ],
+  "links": [
+   [
+    "euler",
+    "φ(pq) = (p−1)(q−1) comes from this"
+   ]
+  ],
+  "lean": "ZMod.chineseRemainder"
+ },
+ "euler": {
+  "title": "Euler's theorem",
+  "subject": "Number theory",
+  "equation": "$$\\p{a}{a}^{\\p{phi}{\\varphi(\\p{n}{n})}}\\equiv 1\\pmod n\\qquad \\p{g}{\\gcd(a,n)=1}$$",
+  "pieces": {
+   "a": [
+    "a",
+    "a number that can be undone",
+    "check that it shares no factor with $n$",
+    "element"
+   ],
+   "n": [
+    "n",
+    "the size of the clock",
+    "as given",
+    "modulus"
+   ],
+   "phi": [
+    "\\varphi(n)",
+    "how many spots can be undone",
+    "for $n=pq$: $(p-1)(q-1)$",
+    "part"
+   ],
+   "g": [
+    "\\gcd(a,n)=1",
+    "the condition",
+    "check it first",
+    "statement"
+   ]
+  },
+  "say": "Multiply by a that many times, and you're back at 1.",
+  "when": "a and n share no factor.",
+  "useful": "It shrinks giant powers, and it's why RSA can be undone by the person with the key.",
+  "needs": [
+   "inverse-mod",
+   "crt"
+  ],
+  "links": [
+   [
+    "mod-arithmetic",
+    "makes each step small"
+   ]
+  ],
+  "lean": "ZMod.pow_totient"
+ },
+ "trig-wave": {"title": "A wave, stretched and moved", "subject": "Algebra and trig", "equation": "$$y=\\p{A}{A}\\,\\sin\\big(\\p{B}{B}(x-\\p{C}{C})\\big)+\\p{D}{D}$$", "pieces": {"A": ["A", "how tall: it multiplies the height, outside the sine", "half the distance from lowest to highest", "parameter"], "B": ["B", "how fast: it multiplies the angle, inside the sine", "$2\\pi$ divided by the length of one wave", "parameter"], "C": ["C", "how far right it starts", "factor B out of the angle, then read it", "parameter"], "D": ["D", "the height of the middle line", "halfway between lowest and highest", "parameter"]}, "say": "Inside the sine changes the angle. Outside changes the height.", "when": "Any sine or cosine. Factor B out before you read the shift.", "useful": "One pattern describes sound, light, tides and voltage.", "needs": [], "links": [["derivative-definition", "its slope is a wave too"]], "lean": "Real.sin"},
+ "counting-on": {"title": "Adding is counting on", "subject": "Algebra and trig", "equation": "$$\\p{a}{a}+(\\p{n}{n}+1)=(a+n)+1$$", "pieces": {"a": ["a", "where you start", "read it off", "input"], "n": ["n", "how many steps you have taken", "count them", "counter"]}, "say": "To add one more, take one more step.", "when": "Whole numbers.", "useful": "It is the rule every sum is built from.", "needs": [], "links": [], "lean": "Nat.add_succ"},
+ "squaring": {"title": "Squaring", "subject": "Algebra and trig", "equation": "$$\\p{n}{n}^2=n\\cdot n$$", "pieces": {"n": ["n", "the number being squared", "read it off", "input"]}, "say": "A square is a number times itself.", "when": "Any number. The result is never negative.", "useful": "Areas, distances and spread are all built from squares.", "needs": [], "links": [], "lean": "sq"},
+ "tangent-line": {"title": "Tangent line", "subject": "Derivatives", "equation": "$$y=\\p{fa}{f(a)}+\\p{m}{f'(a)}\\,(\\p{x}{x}-\\p{a}{a})$$", "pieces": {"a": ["a", "where the line touches the curve", "given, or choose it", "input"], "fa": ["f(a)", "the height there", "put $a$ into $f$", "part"], "m": ["f'(a)", "the slope there", "differentiate, then put in $a$", "part"], "x": ["x", "any place along the line", "let it move", "input"]}, "say": "Start at the point, and move along the slope.", "when": "The curve is smooth at a.", "useful": "It swaps a curve for a straight line close to one point.", "needs": ["derivative-definition"], "links": [["taylor", "the first two pieces of the series"], ["derivative-definition", "gives the slope"]], "lean": "HasDerivAt f f' x"}
+}

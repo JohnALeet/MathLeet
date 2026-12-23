@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal rewrites · Math_Reps</title>
+<style>/*KATEX*/</style>
+<style>
+:root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; min-height:100vh; padding:20px 28px 100px; color:var(--ink); font:17px/1.6 system-ui, sans-serif; background:radial-gradient(ellipse at 80% 0%,#3a3170a0,#0000 45%) fixed, radial-gradient(ellipse at 10% 80%,#4b1b4a66,#0000 45%) fixed, #05050c; }
+main { max-width:820px; margin:auto; display:grid; gap:20px; } main > * { min-width:0; } h1,h2,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:400 24px/1.3 var(--serif); color:var(--gold); }
+nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8px 0; } nav a:hover { color:var(--gold); } header { display:grid; gap:10px; padding:14px 0 0; } .muted { color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; display:grid; gap:16px; } .card > * { min-width:0; }
+main button { font:inherit; font-weight:600; font-size:16px; min-height:48px; padding:10px 20px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); cursor:pointer; } main button:hover { border-color:var(--gold); } main button:disabled { opacity:.5; cursor:default; } main .go { background:var(--gold); border-color:var(--gold); color:#201703; } #groups [aria-pressed=true] { border-color:var(--gold); color:var(--gold); } #groups [aria-pressed=true]::before { content:"✓ "; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; } #done h2:focus, h1:focus { outline:none; } .row { display:flex; flex-wrap:wrap; gap:10px; }
+#done ul { list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px; } #done li { padding-left:26px; position:relative; overflow-wrap:anywhere; } #done .after { margin-top:12px; } #start { justify-self:start; } #done li::before { content:"✓"; position:absolute; left:0; color:var(--good); font-weight:700; } #done .again li::before { content:"↻"; color:var(--gold); } #done .rule { display:block; color:var(--muted); font-size:15px; }
+@media (max-width:560px) { body { padding-inline:14px; } .card { padding:18px 16px; } h1 { font-size:32px; } }
+</style>
+</head>
+<body><main>
+<nav><a href="/">← Home</a></nav>
+<header><h1 tabindex="-1">Legal rewrites</h1><p class="muted" id="intro">You see two lines of algebra. Decide whether the second one follows from the first, then name the rule.</p></header>
+<section class="card" id="pick"><h2>What would you like to work on?</h2>
+<div class="row"><button class="go" id="mix" type="button">Mix, my misses first</button></div>
+<p class="muted" id="or">Or choose one or more groups:</p><div class="row" id="groups"></div>
+<button id="start" type="button" hidden>Start with these</button></section>
+<section class="card" id="play" hidden></section>
+<section class="card" id="done" hidden></section>
+<p class="muted" id="note" role="status"></p>
+</main>
+<script src="/rewrites.js" nonce="__NONCE__"></script>
+<script type="module" nonce="__NONCE__">
+const $ = id => document.getElementById(id), el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const SAVE = "/progress/algebra-rewrites";
+let KINDS = {}, chosen = new Set(), set = [], answers = [], saving = Promise.resolve();
+
+const load = async kinds => { const r = await fetch(`/rewrites.json?n=10&kinds=${kinds.join(",")}`); if (!r.ok) throw 0; return r.json(); };
+const say = text => { $("note").textContent = text; };
+// Read again before each save, so two open windows don't overwrite each other's answers.
+const save = answer => { saving = saving.then(async () => {
+  const r = await fetch(SAVE); if (!r.ok) throw 0; const now = await r.json(), old = Array.isArray(now.answers) ? now.answers : [];
+  const sent = await fetch(SAVE, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ ...now, answers:[...old, answer].slice(-500) }) }); if (!sent.ok) throw 0; say("");
+}).catch(() => say("I couldn’t save that answer. Is Math_Reps still running?")); };
+
+function only(id) { for (const s of ["pick", "play", "done"]) $(s).hidden = s !== id; $("intro").hidden = id !== "pick"; scrollTo(0, 0); }
+
+async function start(ready) {
+  $("mix").disabled = $("start").disabled = true; say("");
+  try { await saving; const got = await (ready || load(Object.keys(KINDS).filter(k => chosen.has(KINDS[k].group)))); set = got.items; KINDS = got.kinds; }
+  catch { say("I couldn’t make a set. Is Math_Reps still running?"); return; }
+  finally { $("mix").disabled = $("start").disabled = false; first = null; }
+  answers = []; only("play");
+  mountRewrites($("play"), set, { onAnswer:a => { answers.push(a); save(a); }, more:summary, moreText:"See how it went" });
+}
+
+function summary() {
+  const kinds = [...new Set(answers.map(a => a.kind))], held = kinds.filter(k => answers.every(a => a.kind !== k || a.ok)), again = kinds.filter(k => !held.includes(k));
+  const list = (cls, ids) => { const ul = el("ul", cls); for (const k of ids) { const li = el("li", "", KINDS[k].name), rule = el("span", "rule"); rule.innerHTML = KINDS[k].rule; li.append(rule); ul.append(li); } return ul; };
+  const button = (text, cls, fn) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; };
+  const title = el("h2", "", `${answers.length} rewrites done`); title.tabIndex = -1;
+  $("done").replaceChildren(el("div", "", title, el("p", "", `You had both choices right in ${answers.filter(a => a.ok).length} of them.`)), ...(held.length ? [el("div", "", el("b", "", "These rules held"), list("", held))] : []), ...(again.length ? [el("div", "", el("b", "", "Worth another look"), list("again", again), el("p", "muted after", "These come first in your next set."))] : []),
+    el("div", "row", button("Another 10", "go", () => start()), button("Choose something else", "", () => { only("pick"); document.querySelector("h1").focus({ preventScroll:true }); })));
+  only("done"); title.focus({ preventScroll:true });
+}
+
+function groups() {
+  $("groups").replaceChildren(...[...new Set(Object.values(KINDS).map(k => k.group))].map(g => { const b = el("button", "", g); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.onclick = () => { chosen.has(g) ? chosen.delete(g) : chosen.add(g); b.setAttribute("aria-pressed", chosen.has(g)); $("start").hidden = !chosen.size; }; return b; }));
+}
+let first = load([]);   // the first mix is made while the page is read, and brings the groups with it
+$("mix").onclick = () => { chosen.clear(); groups(); $("start").hidden = true; start(first); };
+$("start").onclick = () => start();
+try { KINDS = (await first).kinds; groups(); } catch { $("or").hidden = true; first = null; say("I couldn’t load the rewrites. Is Math_Reps still running?"); }
+</script>
+</body>
+</html>

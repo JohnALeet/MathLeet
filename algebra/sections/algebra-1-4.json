@@ -1,0 +1,738 @@
+{
+ "kind": "section",
+ "section": "1.4",
+ "topic": "Larger Systems of Linear Equations",
+ "skill": "systems of three equations",
+ "goal": "turn three equations into a staircase, then work back up to find all three unknowns.",
+ "useful": {
+  "why": "One total can hide several amounts. Comparing totals lets you cancel a shared amount without knowing its value.",
+  "when": "Use this when three linear equations describe the same three unknowns. Look first for a row with just one unknown. If there isn't one, look for a letter you can cancel in two rows.",
+  "where": [
+   [
+    "Shopping",
+    "You know the contents and totals of three baskets. If each item has a fixed price and there are no extra charges, the differences between baskets can reveal the individual prices."
+   ],
+   [
+    "Packing",
+    "You weigh a sealed kit, the same kit with a spare cell, and the kit with a spare cell and a cable. The three readings give you the kit, cell and cable masses separately if the packaging stays the same."
+   ],
+   [
+    "Scheduling",
+    "You know the lengths of three practice sessions and how many times each of three drills ran in each session. If each drill has a fixed duration and the totals exclude breaks, you can use independent session totals to find the drill times."
+   ]
+  ],
+  "without": "If you cancel a different letter in each row, you can still have three unknowns spread across the two rows you want to solve."
+ },
+ "idea": "\\p{keep}{x+y=8} \\\\ \\p{second}{x+y+z=11} \\\\ \\p{third}{x+z=5}",
+ "inwords": "Keep the first row. Subtract it from each of the other two. Both new rows lose $x$, so you can solve them together. Keep the first row on the page for the way back.",
+ "pieces": [
+  {
+   "id": "keep",
+   "tex": "\\p{keep}{x+y=8}",
+   "name": "the kept row",
+   "means": "You use this equality twice without crossing it out."
+  },
+  {
+   "id": "second",
+   "tex": "\\p{second}{x+y+z=11}",
+   "name": "the second row",
+   "means": "Its left side contains the whole left side of the kept row."
+  },
+  {
+   "id": "third",
+   "tex": "\\p{third}{x+z=5}",
+   "name": "the third row",
+   "means": "Its coefficient of $x$ also matches the kept row."
+  },
+  {
+   "id": "pair",
+   "tex": "\\p{pair}{z=3,\\ z-y=-3}",
+   "name": "the smaller pair",
+   "means": "Neither row needs $x$ anymore."
+  },
+  {
+   "id": "two",
+   "tex": "\\p{two}{y=6,\\ z=3}",
+   "name": "two known values",
+   "means": "These values fit the smaller pair together."
+  },
+  {
+   "id": "all",
+   "tex": "\\p{all}{x=2,\\ y=6,\\ z=3}",
+   "name": "the full solution",
+   "means": "One value for each letter, all true at once."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "keep",
+    "second",
+    "third"
+   ],
+   "to": "pair",
+   "how": "Subtract the first left side from each other left side. Subtract 8 from each matching right side."
+  },
+  {
+   "from": [
+    "pair"
+   ],
+   "to": "two",
+   "how": "Use $z=3$ in $z-y=-3$. This gives $3-y=-3$, so $y=6$."
+  },
+  {
+   "from": [
+    "keep",
+    "two"
+   ],
+   "to": "all",
+   "how": "Put 6 in place of $y$ in the kept row. Subtract 6 to find $x$."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "all"
+   ],
+   "to": "two",
+   "how": "Read off $y$ and $z$ and try them in the smaller pair."
+  },
+  {
+   "from": [
+    "keep",
+    "pair"
+   ],
+   "to": "second",
+   "how": "Add $x+y=8$ back to $z=3$ to recover $x+y+z=11$."
+  },
+  {
+   "from": [
+    "keep",
+    "pair"
+   ],
+   "to": "third",
+   "how": "Add $x+y=8$ back to $z-y=-3$. The $y$ terms cancel, giving $x+z=5$."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.3",
+   "why": "You use elimination twice with the same kept row. The pair left over is a two letter system like the ones you solved there."
+  },
+  {
+   "to": "1.2",
+   "why": "Once the bottom row gives you a value, substitution carries it back up the staircase."
+  },
+  {
+   "to": "0.3",
+   "why": "When you subtract a multiple of a row, the minus and the multiplier reach every term inside the parentheses."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Walk up a staircase",
+   "problem": "Solve $x=y+3$, $y=8-z$ and $z=2$.",
+   "answers": [
+    {
+     "x": "9",
+     "y": "6",
+     "z": "2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Start at the bottom. Put 2 in the middle row.",
+     "kind": "plug in",
+     "before": "x=y+3 \\\\ y=8-\\x{z} \\\\ z=2",
+     "after": "x=y+3 \\\\ y=8-\\x{2} \\\\ z=2",
+     "legal": "the bottom row gives the value of $z$"
+    },
+    {
+     "do": "Subtract.",
+     "kind": "evaluate",
+     "before": "x=y+3 \\\\ y=\\x{8-2} \\\\ z=2",
+     "after": "x=y+3 \\\\ y=\\x{6} \\\\ z=2",
+     "legal": "$8-2=6$"
+    },
+    {
+     "do": "Use the middle row in the top row.",
+     "kind": "plug in",
+     "before": "x=\\x{y}+3 \\\\ y=6 \\\\ z=2",
+     "after": "x=\\x{6}+3 \\\\ y=6 \\\\ z=2",
+     "legal": "the middle row gives the value of $y$"
+    },
+    {
+     "do": "Add.",
+     "kind": "evaluate",
+     "before": "x=\\x{6+3} \\\\ y=6 \\\\ z=2",
+     "after": "x=\\x{9} \\\\ y=6 \\\\ z=2",
+     "legal": "$6+3=9$"
+    }
+   ],
+   "end": "In the original rows, $9=6+3$, $6=8-2$ and $2=2$."
+  },
+  {
+   "title": "Use one row twice",
+   "problem": "Solve $x+z=8$, $y-x=1$ and $z-x=2$.",
+   "answers": [
+    {
+     "x": "3",
+     "y": "4",
+     "z": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Keep the top row. Add it to the middle row.",
+     "kind": "rewrite",
+     "before": "x+z=8 \\\\ \\x{y-x}=\\x{1} \\\\ z-x=2",
+     "after": "x+z=8 \\\\ \\x{y-x+(x+z)}=\\x{1+8} \\\\ z-x=2",
+     "legal": "$x+z$ equals 8 in the kept row, so you add equal amounts to the two sides",
+     "then": "Choose $x$: the top row has $+x$ and both other rows have $-x$. Two additions will do it, with no scaling."
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "x+z=8 \\\\ \\x{y-x+(x+z)}=1+8 \\\\ z-x=2",
+     "after": "x+z=8 \\\\ \\x{y+z}=1+8 \\\\ z-x=2",
+     "legal": "the added $x$ cancels the subtracted $x$, leaving $y$ and $z$"
+    },
+    {
+     "do": "Add the totals.",
+     "kind": "evaluate",
+     "before": "x+z=8 \\\\ y+z=\\x{1+8} \\\\ z-x=2",
+     "after": "x+z=8 \\\\ y+z=\\x{9} \\\\ z-x=2",
+     "legal": "$1+8=9$"
+    },
+    {
+     "do": "Add the same top row to the bottom row.",
+     "kind": "rewrite",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ \\x{z-x}=\\x{2}",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ \\x{z-x+(x+z)}=\\x{2+8}",
+     "legal": "the top row still says that $x+z$ equals 8"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ \\x{z-x+(x+z)}=2+8",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ \\x{z+z}=2+8",
+     "legal": "subtracting $x$ and adding it back leaves the two $z$ terms"
+    },
+    {
+     "do": "Count the copies of $z$.",
+     "kind": "evaluate",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ \\x{z+z}=2+8",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ \\x{2z}=2+8",
+     "legal": "there are two copies of the same number"
+    },
+    {
+     "do": "Add the totals.",
+     "kind": "evaluate",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ 2z=\\x{2+8}",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ 2z=\\x{10}",
+     "legal": "$2+8=10$"
+    },
+    {
+     "do": "Divide the bottom row by 2.",
+     "kind": "both sides",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ 2z=10",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ \\frac{2z}{\\x{2}}=\\frac{10}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Take the halves.",
+     "kind": "evaluate",
+     "before": "x+z=8 \\\\ y+z=9 \\\\ \\x{\\frac{2z}{2}}=\\x{\\frac{10}{2}}",
+     "after": "x+z=8 \\\\ y+z=9 \\\\ \\x{z}=\\x{5}",
+     "legal": "half of $2z$ is $z$ and half of 10 is 5"
+    },
+    {
+     "do": "Put 5 into both waiting rows.",
+     "kind": "plug in",
+     "before": "x+\\x{z}=8 \\\\ y+\\x{z}=9 \\\\ z=5",
+     "after": "x+\\x{5}=8 \\\\ y+\\x{5}=9 \\\\ z=5",
+     "legal": "both rows use the same $z$ as the bottom row"
+    },
+    {
+     "do": "Subtract 5 in the middle row.",
+     "kind": "both sides",
+     "before": "x+5=8 \\\\ y+5=9 \\\\ z=5",
+     "after": "x+5=8 \\\\ y+5\\x{-5}=9\\x{-5} \\\\ z=5",
+     "op": "-5",
+     "legal": "you subtract the same number from both sides"
+    },
+    {
+     "do": "Simplify the middle row.",
+     "kind": "evaluate",
+     "before": "x+5=8 \\\\ \\x{y+5-5}=\\x{9-5} \\\\ z=5",
+     "after": "x+5=8 \\\\ \\x{y}=\\x{4} \\\\ z=5",
+     "legal": "the fives cancel and $9-5=4$"
+    },
+    {
+     "do": "Subtract 5 in the top row.",
+     "kind": "both sides",
+     "before": "x+5=8 \\\\ y=4 \\\\ z=5",
+     "after": "x+5\\x{-5}=8\\x{-5} \\\\ y=4 \\\\ z=5",
+     "op": "-5",
+     "legal": "you subtract the same number from both sides"
+    },
+    {
+     "do": "Simplify the top row.",
+     "kind": "evaluate",
+     "before": "\\x{x+5-5}=\\x{8-5} \\\\ y=4 \\\\ z=5",
+     "after": "\\x{x}=\\x{3} \\\\ y=4 \\\\ z=5",
+     "legal": "the fives cancel and $8-5=3$"
+    }
+   ],
+   "end": "Check the original sums and differences: $3+5=8$, $4-3=1$ and $5-3=2$."
+  },
+  {
+   "title": "Subtract two copies",
+   "problem": "Solve $x+y+z=6$, $2x+3y+3z=16$ and $2x+3y+4z=17$.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "3",
+     "z": "1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Keep the top row. Subtract twice that row from the middle row.",
+     "kind": "rewrite",
+     "before": "x+y+z=6 \\\\ \\x{2x+3y+3z}=\\x{16} \\\\ 2x+3y+4z=17",
+     "after": "x+y+z=6 \\\\ \\x{2x+3y+3z-2(x+y+z)}=\\x{16-2(6)} \\\\ 2x+3y+4z=17",
+     "legal": "the kept row makes $2(x+y+z)$ equal to $2(6)$",
+     "then": "Look down the columns. To remove $x$ with the top row, you need the same small multiplier, 2, both times. For $y$ you would need 3, and for $z$ you would need 3 and 4."
+    },
+    {
+     "do": "Let the minus and the 2 reach every term.",
+     "kind": "expand",
+     "before": "x+y+z=6 \\\\ 2x+3y+3z\\x{-2(x+y+z)}=16-2(6) \\\\ 2x+3y+4z=17",
+     "after": "x+y+z=6 \\\\ 2x+3y+3z\\x{-2x-2y-2z}=16-2(6) \\\\ 2x+3y+4z=17",
+     "legal": "each term inside the parentheses is multiplied by $-2$"
+    },
+    {
+     "do": "Collect the letters.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ \\x{2x+3y+3z-2x-2y-2z}=16-2(6) \\\\ 2x+3y+4z=17",
+     "after": "x+y+z=6 \\\\ \\x{y+z}=16-2(6) \\\\ 2x+3y+4z=17",
+     "legal": "the $x$ terms cancel and one copy each of $y$ and $z$ remains"
+    },
+    {
+     "do": "Work out the middle total.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ y+z=\\x{16-2(6)} \\\\ 2x+3y+4z=17",
+     "after": "x+y+z=6 \\\\ y+z=\\x{4} \\\\ 2x+3y+4z=17",
+     "legal": "twice 6 is 12 and $16-12=4$"
+    },
+    {
+     "do": "Subtract twice the kept row from the bottom row.",
+     "kind": "rewrite",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{2x+3y+4z}=\\x{17}",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{2x+3y+4z-2(x+y+z)}=\\x{17-2(6)}",
+     "legal": "the unchanged top row still makes the two amounts you subtract equal"
+    },
+    {
+     "do": "Open the parentheses.",
+     "kind": "expand",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ 2x+3y+4z\\x{-2(x+y+z)}=17-2(6)",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ 2x+3y+4z\\x{-2x-2y-2z}=17-2(6)",
+     "legal": "the factor $-2$ multiplies all three terms"
+    },
+    {
+     "do": "Collect the letters in the bottom row.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{2x+3y+4z-2x-2y-2z}=17-2(6)",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{y+2z}=17-2(6)",
+     "legal": "the $x$ terms cancel, $3y-2y=y$ and $4z-2z=2z$"
+    },
+    {
+     "do": "Work out the bottom total.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ y+2z=\\x{17-2(6)}",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ y+2z=\\x{5}",
+     "legal": "$17-12=5$",
+     "then": "Cover the top row for a moment. The other two rows have only $y$ and $z$. The coefficients of $y$ already match."
+    },
+    {
+     "do": "Subtract the middle row from the bottom row.",
+     "kind": "rewrite",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{y+2z}=\\x{5}",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{y+2z-(y+z)}=\\x{5-4}",
+     "legal": "the middle row says $y+z$ and 4 are equal"
+    },
+    {
+     "do": "Carry the minus through the parentheses.",
+     "kind": "expand",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ y+2z\\x{-(y+z)}=5-4",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ y+2z\\x{-y-z}=5-4",
+     "legal": "subtracting a sum subtracts both of its terms"
+    },
+    {
+     "do": "Collect the letters.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{y+2z-y-z}=5-4",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ \\x{z}=5-4",
+     "legal": "the $y$ terms cancel and $2z-z=z$"
+    },
+    {
+     "do": "Subtract the totals.",
+     "kind": "evaluate",
+     "before": "x+y+z=6 \\\\ y+z=4 \\\\ z=\\x{5-4}",
+     "after": "x+y+z=6 \\\\ y+z=4 \\\\ z=\\x{1}",
+     "legal": "$5-4=1$"
+    },
+    {
+     "do": "Use the known sum in the top row.",
+     "kind": "plug in",
+     "before": "x+\\x{y+z}=6 \\\\ y+z=4 \\\\ z=1",
+     "after": "x+\\x{4}=6 \\\\ y+z=4 \\\\ z=1",
+     "legal": "the middle row gives the value of the whole sum $y+z$"
+    },
+    {
+     "do": "Use the known letter in the middle row.",
+     "kind": "plug in",
+     "before": "x+4=6 \\\\ y+\\x{z}=4 \\\\ z=1",
+     "after": "x+4=6 \\\\ y+\\x{1}=4 \\\\ z=1",
+     "legal": "the bottom row gives the value of $z$"
+    },
+    {
+     "do": "Subtract 1 in the middle row.",
+     "kind": "both sides",
+     "before": "x+4=6 \\\\ y+1=4 \\\\ z=1",
+     "after": "x+4=6 \\\\ y+1\\x{-1}=4\\x{-1} \\\\ z=1",
+     "op": "-1",
+     "legal": "you subtract 1 from both sides"
+    },
+    {
+     "do": "Simplify the middle row.",
+     "kind": "evaluate",
+     "before": "x+4=6 \\\\ \\x{y+1-1}=\\x{4-1} \\\\ z=1",
+     "after": "x+4=6 \\\\ \\x{y}=\\x{3} \\\\ z=1",
+     "legal": "the ones cancel and $4-1=3$"
+    },
+    {
+     "do": "Subtract 4 in the top row.",
+     "kind": "both sides",
+     "before": "x+4=6 \\\\ y=3 \\\\ z=1",
+     "after": "x+4\\x{-4}=6\\x{-4} \\\\ y=3 \\\\ z=1",
+     "op": "-4",
+     "legal": "you subtract 4 from both sides"
+    },
+    {
+     "do": "Simplify the top row.",
+     "kind": "evaluate",
+     "before": "\\x{x+4-4}=\\x{6-4} \\\\ y=3 \\\\ z=1",
+     "after": "\\x{x}=\\x{2} \\\\ y=3 \\\\ z=1",
+     "legal": "the fours cancel and $6-4=2$"
+    }
+   ],
+   "end": "The three original totals are $2+3+1=6$, $4+9+3=16$ and $4+9+4=17$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $x=11-y$, $y=2z$ and $z=4$.",
+   "move": "Read from the bottom. The middle row is ready to use the value you know.",
+   "answers": [
+    {
+     "x": "3",
+     "y": "8",
+     "z": "4"
+    }
+   ],
+   "lines": [
+    "x=11-y \\\\ y=2z \\\\ z=4",
+    "x=11-y \\\\ y=2\\x{(4)} \\\\ z=4",
+    "x=11-y \\\\ y=8 \\\\ z=4",
+    "x=11-8 \\\\ y=8 \\\\ z=4",
+    "x=3 \\\\ y=8 \\\\ z=4"
+   ]
+  },
+  {
+   "problem": "Solve $x+y=13$, $x+y+z=17$ and $y-z=2$.",
+   "move": "The first left side sits inside the second. Replace the whole sum with its known total.",
+   "answers": [
+    {
+     "x": "7",
+     "y": "6",
+     "z": "4"
+    }
+   ],
+   "lines": [
+    "x+y=13 \\\\ x+y+z=17 \\\\ y-z=2",
+    "x+y=13 \\\\ \\x{13}+z=17 \\\\ y-z=2",
+    "x+y=13 \\\\ z=4 \\\\ y-z=2",
+    "x+y=13 \\\\ z=4 \\\\ y-4=2",
+    "x+y=13 \\\\ z=4 \\\\ y=6",
+    "x+6=13 \\\\ z=4 \\\\ y=6",
+    "x=7 \\\\ z=4 \\\\ y=6"
+   ]
+  },
+  {
+   "problem": "Solve $z-y=3$, $y+x=6$ and $y+z=7$.",
+   "move": "Keep the first row. Its negative $y$ cancels the positive $y$ in either of the other rows when you add.",
+   "answers": [
+    {
+     "x": "4",
+     "y": "2",
+     "z": "5"
+    }
+   ],
+   "lines": [
+    "z-y=3 \\\\ y+x=6 \\\\ y+z=7",
+    "z-y=3 \\\\ \\x{y+x+(z-y)}=\\x{6+3} \\\\ y+z=7",
+    "z-y=3 \\\\ x+z=9 \\\\ y+z=7",
+    "z-y=3 \\\\ x+z=9 \\\\ y+z+(z-y)=7+3",
+    "z-y=3 \\\\ x+z=9 \\\\ 2z=10",
+    "z-y=3 \\\\ x+z=9 \\\\ z=5",
+    "5-y=3 \\\\ x+5=9 \\\\ z=5",
+    "y=2 \\\\ x=4 \\\\ z=5"
+   ]
+  },
+  {
+   "problem": "Solve $2x+y=14$, $x+z=8$ and $2x+y+z=19$.",
+   "move": "Compare the first and third rows before scaling anything. Only one of their terms differs.",
+   "answers": [
+    {
+     "x": "3",
+     "y": "8",
+     "z": "5"
+    }
+   ],
+   "lines": [
+    "2x+y=14 \\\\ x+z=8 \\\\ 2x+y+z=19",
+    "2x+y=14 \\\\ x+z=8 \\\\ \\x{14}+z=19",
+    "2x+y=14 \\\\ x+z=8 \\\\ z=5",
+    "2x+y=14 \\\\ x+5=8 \\\\ z=5",
+    "2x+y=14 \\\\ x=3 \\\\ z=5",
+    "2(3)+y=14 \\\\ x=3 \\\\ z=5",
+    "y=8 \\\\ x=3 \\\\ z=5"
+   ]
+  },
+  {
+   "problem": "Solve $x+y=7$, $2x+3y+z=22$ and $3x+4y+2z=32$.",
+   "move": "To remove $x$, count copies of the first row. You need two copies for the middle row and three for the bottom row.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "5",
+     "z": "3"
+    }
+   ],
+   "lines": [
+    "x+y=7 \\\\ 2x+3y+z=22 \\\\ 3x+4y+2z=32",
+    "x+y=7 \\\\ \\x{2x+3y+z-2(x+y)}=\\x{22-2(7)} \\\\ 3x+4y+2z=32",
+    "x+y=7 \\\\ y+z=8 \\\\ 3x+4y+2z=32",
+    "x+y=7 \\\\ y+z=8 \\\\ 3x+4y+2z-3(x+y)=32-3(7)",
+    "x+y=7 \\\\ y+z=8 \\\\ y+2z=11",
+    "x+y=7 \\\\ y+z=8 \\\\ y+2z-(y+z)=11-8",
+    "x+y=7 \\\\ y+z=8 \\\\ z=3",
+    "x+y=7 \\\\ y+3=8 \\\\ z=3",
+    "x+y=7 \\\\ y=5 \\\\ z=3",
+    "x+5=7 \\\\ y=5 \\\\ z=3",
+    "x=2 \\\\ y=5 \\\\ z=3"
+   ]
+  },
+  {
+   "problem": "Name the unit prices in dollars: $p$ for a pad, $b$ for a brush and $c$ for a clip. A pad and a brush cost 11 dollars. Adding a clip brings the total to 13 dollars. A brush and a clip cost 6 dollars. Each item has a fixed price, with no tax or discounts. What does each cost?",
+   "move": "Write a row for each basket using your three price letters. The second basket contains the entire first basket, so you can use its total as one piece.",
+   "answers": [
+    {
+     "p": "7",
+     "b": "4",
+     "c": "2"
+    }
+   ],
+   "lines": [
+    "p+b=11 \\\\ p+b+c=13 \\\\ b+c=6",
+    "p+b=11 \\\\ \\x{11}+c=13 \\\\ b+c=6",
+    "p+b=11 \\\\ c=2 \\\\ b+c=6",
+    "p+b=11 \\\\ c=2 \\\\ b+2=6",
+    "p+b=11 \\\\ c=2 \\\\ b=4",
+    "p+4=11 \\\\ c=2 \\\\ b=4",
+    "p=7 \\\\ c=2 \\\\ b=4"
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "both-divide",
+  "like-terms",
+  "minus-parens",
+  "distribute",
+  "substitute"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $x=2y$, $y=z+1$ and $z=6$.",
+   "level": "easy",
+   "hints": [
+    "Which row already gives you a number?",
+    "Work up one row at a time. The top row doubles the middle value."
+   ],
+   "answer": "$x=14$, $y=7$, $z=6$",
+   "check": "x=2y \\\\ y=z+1 \\\\ z=6",
+   "answers": [
+    {
+     "x": "14",
+     "y": "7",
+     "z": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+y+z=18$, $x+y=12$ and $y=z+2$.",
+   "level": "easy",
+   "hints": [
+    "Look for a whole sum whose value you know.",
+    "Use the shorter sum inside the longest row. Which letter remains there?"
+   ],
+   "answer": "$x=4$, $y=8$, $z=6$",
+   "check": "x+y+z=18 \\\\ x+y=12 \\\\ y=z+2",
+   "answers": [
+    {
+     "x": "4",
+     "y": "8",
+     "z": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x-y=3$, $y+z=6$ and $y+x=11$.",
+   "level": "medium",
+   "hints": [
+    "Compare the signs of the $y$ terms.",
+    "Keep the first row and add it separately to each of the other rows."
+   ],
+   "answer": "$x=7$, $y=4$, $z=2$",
+   "check": "x-y=3 \\\\ y+z=6 \\\\ y+x=11",
+   "answers": [
+    {
+     "x": "7",
+     "y": "4",
+     "z": "2"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+y+z=9$, $x+2y+z=13$ and $x+y+2z=11$.",
+   "level": "medium",
+   "hints": [
+    "Which row has just one copy of each letter?",
+    "Subtract that row from each of the others. Look for the one extra term in each difference."
+   ],
+   "answer": "$x=3$, $y=4$, $z=2$",
+   "check": "x+y+z=9 \\\\ x+2y+z=13 \\\\ x+y+2z=11",
+   "answers": [
+    {
+     "x": "3",
+     "y": "4",
+     "z": "2"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+y+z=7$, $2x+3y+2z=16$ and $3x+3y+4z=24$.",
+   "level": "exam",
+   "hints": [
+    "Look down the $x$ column to choose your multipliers.",
+    "Take two copies of the first row from the second and three from the third. Scale each right side too."
+   ],
+   "answer": "$x=2$, $y=2$, $z=3$",
+   "check": "x+y+z=7 \\\\ 2x+3y+2z=16 \\\\ 3x+3y+4z=24",
+   "answers": [
+    {
+     "x": "2",
+     "y": "2",
+     "z": "3"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+y=9$, $y+z=7$ and $z+x=10$.",
+   "level": "contest",
+   "hints": [
+    "Count how often each letter occurs across all three left sides.",
+    "Add the three rows and halve the total. Compare this new total with each original pair."
+   ],
+   "answer": "$x=6$, $y=3$, $z=4$",
+   "check": "x+y=9 \\\\ y+z=7 \\\\ z+x=10",
+   "answers": [
+    {
+     "x": "6",
+     "y": "3",
+     "z": "4"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Keep $x+2y+z=12$. The other rows are $x+3y+2z=17$ and $x+4y+3z=21$. Which letter disappears from both other rows if you subtract the kept row just once from each?",
+   "choices": [
+    "$y$",
+    "$z$",
+    "$x$",
+    "Both $y$ and $z$"
+   ],
+   "right": 3,
+   "why": "Only $x$ has the same coefficient in all three rows. Subtracting one copy leaves no $x$ in either new row."
+  },
+  {
+   "kind": "choose",
+   "ask": "What replaces the second row when you subtract twice the first row from it?",
+   "problem": "$x+y+z=8$, $2x+3y+4z=23$ and $x+z=5$",
+   "choices": [
+    "$y+2z=15$",
+    "$y+2z=7$",
+    "$5y+6z=7$",
+    "$y+2z=23$"
+   ],
+   "right": 2,
+   "why": "You subtract $2x+2y+2z$ on the left and 16 on the right. That leaves one $y$, two copies of $z$ and a total of 7."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does the last row tell you?",
+   "problem": "$x+y=7$, $y+z=4$ and $0=0$",
+   "choices": [
+    "All three letters must be zero.",
+    "No triple fits.",
+    "Every triple fits all three rows.",
+    "The last row adds no restriction."
+   ],
+   "right": 4,
+   "why": "Zero equals zero for every triple. You still need both other rows. Here you can choose $y$ freely, then use $x=7-y$ and $z=4-y$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does the last row tell you?",
+   "problem": "$x+y=7$, $y+z=4$ and $0=1$",
+   "choices": [
+    "No triple fits all three rows.",
+    "You may ignore the last row because it has no letters.",
+    "The last letter equals 1.",
+    "There is one free letter."
+   ],
+   "right": 1,
+   "why": "Zero never equals one. Even a triple that fits the first two rows cannot satisfy the last row."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which triple fits, in the order $(x,y,z)$?",
+   "problem": "$x+y=12$, $y-z=4$ and $z=3$",
+   "choices": [
+    "$(9,3,3)$",
+    "$(7,5,3)$",
+    "$(5,7,3)$",
+    "$(11,1,3)$"
+   ],
+   "right": 3,
+   "why": "The middle row says $y$ is 4 more than 3, so $y=7$. The top row leaves $x=5$. Check: $5+7=12$ and $7-3=4$."
+  }
+ ]
+}

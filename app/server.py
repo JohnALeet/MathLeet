@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""Serves the Math_Reps pages to this Mac only, and saves practice results in data/progress.
+
+  server.py                run until stopped
+  server.py --home         run, and open the home page
+  server.py --open PAGE    open a page such as data/drills/NAME.html, through the server if it is running
+                           (a lesson appears in the window that already shows one)
+  server.py --busy tap|drag|palm         a gesture was seen: bring up the Facet window, which says the page is being read
+  server.py --open "modes#collapse=..."   show an expression in one of the modes; modes/modes.html lists the links
+"""
+import base64
+import json
+import os
+import re
+import secrets
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
+URL = DATA / "server-url"
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
+# Only finished pages are served: never photos, logs or anything else in the project.
+PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
+PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
+
+SAVING = threading.Lock()
+LESSON = re.compile(r"data/lessons/[\w-]+\.html(#(hint|step)=\d{1,2})?")
+showing = {"turn": 0, "page": None, "seen": -9.0, "busy": None, "busyTurn": 0, "since": 0.0, "kind": None, "shot": None, "photo": None}   # the page to show, when an open one last asked, and the gesture being answered
+GESTURES = ("tap", "drag", "palm")
+WINDOW = ROOT / "bin" / "Facet.app"
+PAGE_LOG = DATA / "pages.json"   # the check pages shown lately, newest first
+sys.path.insert(0, str(ROOT / "quiz"))
+sys.path[:0] = [str(ROOT / "home"), str(ROOT / "plan"), str(ROOT / "algebra")]
+sys.path.insert(0, str(ROOT / "facet"))
+sys.path.append(str(ROOT / "algebra"))
+import tex  # noqa: E402
+import rewrites  # noqa: E402
+import ask as study_requests  # noqa: E402
+import section  # noqa: E402
+import weekly  # noqa: E402
+import myweek  # noqa: E402
+import xp  # noqa: E402
+
+SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/follow.js", "/jargon.js")
+WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
+
+
+def live():
+    """The check being worked on, written by app/tap.py, if it answers the gesture on the screen."""
+    now = read(DATA / "checking.json", {})
+    return {k: now.get(k) for k in ("stage", "lines", "html", "page", "status")} if showing["shot"] and now.get("shot") == showing["shot"] else None
+
+
+def read(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def recent():
+    """The user's own pages, newest first: each is a check page that still exists."""
+    saved = read(PAGE_LOG, [])
+    return [n for n in saved if isinstance(n, str) and re.fullmatch(r"[\w-]+", n) and (DATA / "lessons" / f"{n}.html").is_file()] if isinstance(saved, list) else []
+
+
+def keep_page(address):
+    """Remember a page of the user's own work, so that every other page can lead back to it."""
+    name = Path(address.split("#")[0]).stem
+    if read(DATA / "lessons" / f"{name}.json", {}).get("work"):
+        temp = PAGE_LOG.with_suffix(".tmp")
+        temp.write_text(json.dumps([name, *(n for n in recent() if n != name)][:5]), encoding="utf-8")
+        temp.replace(PAGE_LOG)
+
+
+def my_pages():
+    library, out = read(ROOT / "facet" / "library.json", {}), []
+    for name in recent():
+        lesson = read(DATA / "lessons" / f"{name}.json", {})
+        items = lesson.get("work", {}).get("items", [])
+        subject = next((library[u]["subject"] for u in lesson.get("uses", []) if u in library), None)
+        out.append({"name": name, "title": lesson.get("title", name), "problems": len(items), "recheck": sum(i.get("status") == "recheck" for i in items),
+                    "wing": WINGS.get(subject), "links": bool(lesson.get("relations"))})
+    return out
+
+
+tried = {"day": None}
+
+
+def week():
+    """The weekly quiz: made by itself once a week, from what was missed the week before."""
+    today = date.today()
+    if tried["day"] != today:
+        tried["day"] = today
+        try:
+            weekly.weekly()
+        except SystemExit as e:
+            print(f"The weekly quiz wasn't made: {e}", file=sys.stderr)
+    names = sorted(p.stem for p in (DATA / "quizzes").glob("week-*.html") if p.stem[5:15] >= weekly.monday().isoformat())
+    done = lambda n: bool(read(DATA / "progress" / f"quiz-{n}.json", {}).get("answers"))
+    waiting = [n for n in names if not done(n)]
+    found = weekly.collect(weekly.monday(), today + timedelta(1))
+    return {"ready": waiting[0] if waiting else None, "collected": len(found), "questions": len({q["id"] for _, qs in found for q in qs}), "next": (weekly.monday() + timedelta(7)).isoformat()}
+
+
+def glossary():
+    words, places = read(ROOT / "facet" / "words.json", {}), read(ROOT / "facet" / "contexts.json", {})
+    rows = [{"sign": s, "means": m, "use": words["useful"].get(s, ""), "places": places["signs"].get(s, [])} for s, m in words["symbols"].items()]
+    more = [{"sign": s, "means": m, "use": u, "places": p} for s, (m, u, p) in places["more"].items()]
+    extra = [{"sign": "=", "means": "both sides are the same", "use": "what you do to one side, you may do to the other", "places": places["signs"]["="]}]
+    return {"signs": extra + more + sorted(rows, key=lambda r: -len(r["places"])), "terms": words["terms"]}
+
+
+def with_menu(body):
+    """Pages made before the menu existed, and the graph, get a way back to it."""
+    if b'id="menu"' in body:
+        return body
+    look = "color:#fff;text-decoration:none;padding:8px 14px"
+    links = ("" if "← Home<".encode() in body else f'<a href="/" style="{look}">☰ Menu</a>') + (f'<a href="/mypage" style="{look}">My page</a>' if recent() else "")
+    bar = f'<div style="position:fixed;z-index:40;right:16px;bottom:16px;background:#191919;border:1px solid #777;border-radius:22px;display:flex;font:600 15px system-ui,sans-serif">{links}</div>' if links else ""
+    head, end, tail = body.rpartition(b"</body>")
+    return head + bar.encode() + end + tail if end else body
+
+
+def rewrite_set(query):
+    """A typeset set for the legal rewrites page, with what was missed lately first. None when the address asks for something else."""
+    asked = urllib.parse.parse_qs(query, keep_blank_values=True)
+    kinds, n = [k for k in asked.get("kinds", [""])[0].split(",") if k], asked.get("n", ["10"])[0]
+    if not set(kinds) <= set(rewrites.KINDS) or not re.fullmatch(r"[0-9]{1,2}", n) or not 1 <= int(n) <= 20:
+        return None
+    misses = rewrites.missed(read(DATA / "progress" / "algebra-rewrites.json", {}))
+    return {"items": rewrites.typeset(rewrites.batch(kinds, int(n), misses=misses)), "kinds": tex.fill(rewrites.KINDS)}
+
+
+def my_week(query):
+    """What /myweek shows. skip: the slips left for later. None when the address asks for something else."""
+    skip = urllib.parse.parse_qs(query).get("skip", [""])[0]
+    if not re.fullmatch(r"[0-9a-f,]{0,2000}", skip):
+        return None
+    try:
+        return myweek.page(skip.split(","))
+    except SystemExit as e:   # math that can't be typeset
+        print(f"My week: {e}", file=sys.stderr)
+
+
+def my_answer(value):
+    """Keep an answer to a problem of My week: the number of a choice, or whether it came out right. (code, what came of it)"""
+    v = value if isinstance(value, dict) else {}
+    key, id_, ok, pick = (v.get(k) for k in ("key", "id", "ok", "pick"))
+    if not (isinstance(key, str) and isinstance(id_, str) and ((type(ok) is bool and pick is None) or (type(pick) is int and ok is None))):
+        return 400, None
+    with SAVING:
+        done = myweek.answer(key, id_, ok, pick)
+    return (200, done) if done else (409, None)   # it was answered in another window
+
+
+def similar(study):
+    """The practice made for the last problem, if there is some."""
+    name = (study.get("working_on") or study.get("last") or {}).get("similar", "")
+    return f"/data/quizzes/{name}.html" if re.fullmatch(r"[\w-]+", name or "") and (DATA / "quizzes" / f"{name}.html").is_file() else None
+
+
+def suggest(modules, due, mistakes, known):
+    """What to study next, most useful first: the plan, what keeps going wrong, a new idea next to a familiar one, then review."""
+    out = [{"title": m["title"], "why": m.get("why") or f"Next in {m['course']}", "url": f"/data/drills/{m['drill']}.html" if m.get("drill") and (DATA / "drills" / f"{m['drill']}.html").is_file() else None,
+            "say": f"Give me a first problem on {m['title']}", "do": "Start"} for m in [m for m in modules if not m["done"]][:1]]
+    topics = {}
+    for e in mistakes:
+        if e["fixed"] is None:
+            topics[e["topic"]] = topics.get(e["topic"], 0) + 1
+    for topic, n in sorted(topics.items(), key=lambda t: -t[1])[:1]:
+        out.append({"title": topic.capitalize(), "why": f"{n} {'mistake' if n == 1 else 'mistakes'} here still to fix.", "url": None, "say": f"/practice {topic}", "do": "Practice"})
+    # A skill that only needs time to prove itself, or that has been left alone too long.
+    now = time.time() * 1000
+    ripe = [(m["state"] != "refresh", m["last"], s) for s, m in known.items() if m["state"] == "refresh" or (m["state"] == "learning" and sum(ok for _, ok in m["checks"]) >= 3 and not m["checks"][2][1] and now - m["first"] >= 3 * 864e5)]
+    for fresh, last, skill in sorted(ripe)[:1]:
+        days = int((now - last) / 864e5)
+        plan = next((p.stem for p in (DATA / "plans").glob("*.json") if read(p, {}).get("skill", "").strip().lower() == skill and p.with_suffix(".html").is_file()), None)
+        out.append({"title": skill.capitalize(), "why": f"It has been {days} days. Getting one right now {'shows it stuck' if fresh else 'keeps it mastered'}.", "url": f"/data/plans/{plan}.html#final" if plan else None, "say": f"/practice {skill}", "do": "Prove it"})
+    library = read(ROOT / "facet" / "library.json", {})
+    pages = sorted((DATA / "lessons").glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    used = [u for p in pages for u in read(p, {}).get("uses", []) if u in library]
+    for near in dict.fromkeys(used):
+        new = next(((i, why) for i, why in library[near]["links"] if i in library and i not in used), None)
+        if new:
+            out.append({"title": library[new[0]]["title"], "why": f"New for you, and next to “{library[near]['title']}”, which you have used.", "url": f"/data/lessons/library.html#{new[0]}", "say": None, "do": "Look"})
+            break
+    if due:
+        out.append({"title": "Flashcards", "why": f"{due} {'card is' if due == 1 else 'cards are'} due today.", "url": "#practice", "say": None, "do": "Review"})
+    return out
+
+
+def state():
+    """Everything the home page shows."""
+    study = read(DATA / "study.json", {})
+    now = datetime.now().timestamp() * 1000
+    activity, drills, quizzes = {}, [], []
+
+    def count(at):
+        day = datetime.fromtimestamp(at / 1000).date().isoformat()
+        activity[day] = activity.get(day, 0) + 1
+
+    for page in sorted((DATA / "drills").glob("*.html")):
+        drill, saved = read(page.with_suffix(".json"), {}), read(DATA / "progress" / f"{page.stem}.json", {})
+        # A chunk is mastered after three matching reps from memory, without peeking.
+        mastered = sum(sum(bool(r["ok"]) and not r.get("peeked") for r in saved.get("times", {}).get(c["name"], [])) >= 3 for c in drill.get("chunks", []))
+        for reps in saved.get("times", {}).values():
+            for rep in reps:
+                count(rep["at"])
+        boxes = saved.get("cards", {})
+        due = [c for c in drill.get("cards", []) if boxes.get(c["id"], {}).get("due", 0) <= now]
+        due.sort(key=lambda c: ({"mistake": 0, "work": 1}.get(c["from"], 2), not c.get("sure")))
+        today = saved.get("reps", {}) if saved.get("day") == datetime.now().strftime("%a %b %d %Y") else {}
+        drills.append({"name": page.stem, "title": drill.get("title", page.stem), "chunks": len(drill.get("chunks", [])),
+                       "mastered": mastered, "finished": sum(n >= 6 for n in today.values()), "due": len(due),
+                       "card": {k: due[0].get(k) for k in ("id", "front", "back", "from")} if due else None})
+    for page in sorted((DATA / "quizzes").glob("*.html")):
+        answers = read(DATA / "progress" / f"quiz-{page.stem}.json", {}).get("answers", [])
+        for answer in answers:
+            count(answer["at"])
+        quiz = read(page.with_suffix(".json"), {})
+        quizzes.append({"name": page.stem, "title": quiz.get("title", page.stem), "items": len(quiz.get("items", [])),
+                        "answered": len(answers), "solved": len({a["id"] for a in answers if a["ok"]} & {i["id"] for i in quiz.get("items", [])}), "right": sum(a["ok"] for a in answers)})
+
+    for page in (DATA / "plans").glob("*.html"):
+        for answer in read(DATA / "progress" / f"quiz-plan-{page.stem}.json", {}).get("answers", []):
+            count(answer["at"])
+    known = xp.mastery(DATA)
+
+    log, kinds, unfixed, mistakes = DATA / "mistakes.jsonl", {}, 0, []
+    since = datetime.now().astimezone() - timedelta(days=30)
+    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+        entry = json.loads(line) if line.strip() else None
+        mistakes += [entry] if entry else []
+        if entry and datetime.fromisoformat(entry["time"]) >= since:
+            kinds[entry["type"]] = kinds.get(entry["type"], 0) + 1
+            unfixed += entry["fixed"] is None
+    today = date.today()
+    streak, day = 0, today if today.isoformat() in activity else today - timedelta(1)
+    while day.isoformat() in activity:
+        streak, day = streak + 1, day - timedelta(1)
+    level = DATA / "level"
+    used = [f for f in (DATA / "progress").glob("*.json") if (DATA / ("quizzes" if f.stem.startswith("quiz-") else "drills") / f"{f.stem.removeprefix('quiz-')}.html").exists()]
+    latest = max(used, key=lambda f: f.stat().st_mtime, default=None)
+    resume = None
+    if latest:
+        kind = "quizzes" if latest.stem.startswith("quiz-") else "drills"
+        name = latest.stem.removeprefix("quiz-")
+        page = next(p for p in (quizzes if kind == "quizzes" else drills) if p["name"] == name)
+        resume = {"title": page["title"], "url": f"/data/{kind}/{name}.html", "chunk": read(latest, {}).get("chunk") if kind == "drills" else None}
+    return {"last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
+            "drills": drills, "quizzes": quizzes, "streak": streak, "total": sum(activity.values()), "unfixed": unfixed,
+            "mistakes": sorted(kinds.items(), key=lambda k: -k[1]), "level": level.read_text().strip() if level.exists() else "2",
+            "activity": [[d.isoformat(), activity.get(d.isoformat(), 0)] for d in (today - timedelta(n) for n in range(13, -1, -1))]}
+
+
+def ask(*command):
+    """What one of the built tools says about the cameras or microphones. Neither is turned on."""
+    try:
+        found = json.loads(subprocess.run([str(ROOT / "bin" / command[0]), *command[1:]], capture_output=True, text=True, timeout=10).stdout)
+        return found if isinstance(found, list) else []
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return []
+
+
+def algebra(known):
+    """The chapters of Algebra Reps: which sections have a lesson, and how well each is known."""
+    asked = {r["topic"] for r in read(DATA / "study-requests.json", []) if r["status"] in ("waiting", "working")}
+    chapters = []
+    for n, s in section.book().items():
+        chapter = int(n.split(".")[0])
+        if not chapters or chapters[-1]["n"] != chapter:
+            chapters.append({"n": chapter, "title": s["chapter"], "sections": [], "mixed": (ROOT / "algebra" / "sections" / f"algebra-mixed-{chapter}.json").is_file()})
+        lesson = read(DATA / "plans" / f"{s['name']}.json", None) or read(ROOT / "algebra" / "sections" / f"{s['name']}.json", {})
+        ask = f"Algebra Reps {n}: {s['title']}"
+        chapters[-1]["sections"].append({"n": n, "title": s["title"], "ask": ask, "ready": bool(lesson), "asked": ask in asked, "state": known.get(lesson.get("skill", "").strip().lower(), {}).get("state", "new")})
+    return chapters
+
+
+def section_page(n):
+    """The lesson for one section. One that comes with the program is built the first time it is opened, and again when it has changed."""
+    s = {"name": f"algebra-{n}"} if re.fullmatch(r"mixed-\d{1,2}", n) and (ROOT / "algebra" / "sections" / f"algebra-{n}.json").is_file() else section.book().get(n)
+    if not s:
+        return None
+    ours, page = ROOT / "algebra" / "sections" / f"{s['name']}.json", DATA / "plans" / f"{s['name']}.html"
+    with SAVING:
+        if ours.is_file() and not (page.is_file() and page.stat().st_mtime >= max(p.stat().st_mtime for p in (ours, *(ROOT / "plan").glob("*.*"), *(ROOT / "algebra").glob("*.*")))):
+            made = subprocess.run([sys.executable, str(ROOT / "plan" / "make_plan.py"), str(ours)], capture_output=True, text=True)
+            if made.returncode:
+                print(f"Section {n} wasn't built: {made.stderr.strip()}", file=sys.stderr)
+    return f"/data/plans/{s['name']}.html" if page.is_file() else f"/?section={n}#algebra"   # not written yet: the menu can ask for it
+
+
+def cameras():
+    return ask("deskshot", "--camera", "--json")
+
+
+def microphones():
+    return ask("Listen.app/Contents/MacOS/Listen", "--mics")
+
+
+def setting(name, default=""):
+    try:
+        return (DATA / name).read_text(encoding="utf-8").strip()
+    except OSError:
+        return default
+
+
+def settings():
+    def device(name, found):
+        chosen = setting(name).split("\n")
+        chosen = {"id": chosen[0], "name": chosen[1]} if len(chosen) == 2 else None
+        return {"found": found, "chosen": chosen, "missing": bool(chosen) and all(d["id"] != chosen["id"] for d in found)}
+    with ThreadPoolExecutor(2) as pool:
+        cams, mics = pool.submit(cameras), pool.submit(microphones)
+        return {"camera": device("camera", cams.result()), "mic": device("mic", mics.result()), "voice": "off" if setting("voice") == "off" else "on",
+                "palm": "on" if setting("palm") == "on" else "off", "level": setting("level", "2")}
+
+
+def choose(value):
+    """Change one setting. A camera or microphone must be one that is connected."""
+    name, to = (value.get("set"), value.get("to")) if isinstance(value, dict) else (None, None)
+    allowed = {"voice": ("on", "off"), "palm": ("on", "off"), "level": ("1", "2", "3", "4")}
+    if not isinstance(name, str) or not isinstance(to, str):
+        return False
+    if name in ("camera", "mic"):
+        device = None if to == "auto" else next((d for d in (cameras() if name == "camera" else microphones()) if d["id"] == to), None)
+        if to != "auto" and not device:
+            return False
+        text = f"{device['id']}\n{device['name']}\n" if device else None
+    elif to in allowed.get(name, ()):
+        text = to + "\n"
+    else:
+        return False
+    with SAVING:
+        if text is None:
+            (DATA / name).unlink(missing_ok=True)
+        else:
+            temp = DATA / f"{name}.tmp"
+            temp.write_text(text, encoding="utf-8")
+            temp.replace(DATA / name)
+    return True
+
+
+def act(value):
+    """The few changes the home page may make to the study plan."""
+    do, on = (value.get("do"), value.get("on")) if isinstance(value, dict) else (None, None)
+    if do in ("done", "undo", "next") and type(on) is int:
+        command = ["move", str(on), "1"] if do == "next" else [do, str(on)]
+    elif do == "day-done" and isinstance(on, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", on):
+        command = [do, on]
+    elif do == "quiz-now":
+        with SAVING:
+            return subprocess.run([sys.executable, str(ROOT / "quiz" / "weekly.py"), "--now"], capture_output=True).returncode == 0
+    else:
+        return False
+    with SAVING:
+        return subprocess.run([sys.executable, str(ROOT / "home" / "study.py"), *command], capture_output=True).returncode == 0
+
+
+class Handler(BaseHTTPRequestHandler):
+    def reply(self, code, body=b"", kind="text/plain", policy=None):
+        self.send_response(code)
+        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        if policy:
+            self.send_header("Content-Security-Policy", policy)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def local(self):
+        # Refuses other websites that point their own name at this address.
+        port = self.server.server_address[1]
+        if self.headers.get("Host") in (f"127.0.0.1:{port}", f"localhost:{port}"):
+            return True
+        self.reply(403)
+        return False
+
+    def do_GET(self):
+        if not self.local():
+            return
+        path = self.path.split("?")[0]
+        if path in HOME:
+            nonce = secrets.token_urlsafe(16)
+            page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce)
+            policy = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; frame-ancestors 'none'"
+            if "/*KATEX*/" in page:   # a page with typeset math carries the fonts in it
+                page, policy = page.replace("/*KATEX*/", tex.styles()), policy + "; font-src data:"
+            return self.reply(200, page.encode(), "text/html", policy)
+        if path == "/now":
+            showing["seen"] = time.monotonic()
+            if time.monotonic() - showing["since"] > 240:   # nobody is answering
+                showing["busy"] = None
+            return self.reply(200, json.dumps({**{k: showing[k] for k in ("turn", "page", "busy", "busyTurn", "kind")}, "photo": bool(showing["photo"]), "age": time.monotonic() - showing["since"], "live": live()}).encode(), "application/json")
+        if path == "/photo":   # the page being checked. It is only kept in memory, until the next one
+            return self.reply(200, showing["photo"], "image/jpeg") if showing["photo"] else self.reply(404)
+        if path == "/facet":
+            nonce = secrets.token_urlsafe(16)
+            return self.reply(200, (ROOT / "facet" / "waiting.html").read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
+                              f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; img-src 'self'; font-src data:; frame-ancestors 'none'")
+        if path == "/state":
+            return self.reply(200, json.dumps(state(), ensure_ascii=False).encode(), "application/json")
+        if path == "/study":
+            return self.reply(200, json.dumps(study_requests.status(), ensure_ascii=False).encode(), "application/json")
+        if path == "/settings":
+            return self.reply(200, json.dumps(settings(), ensure_ascii=False).encode(), "application/json")
+        if path == "/mypage":   # whatever page of theirs was checked last
+            mine = recent()
+            self.send_response(302)
+            self.send_header("Location", f"/data/lessons/{mine[0]}.html" if mine else "/")
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "no-store")
+            return self.end_headers()
+        if path.startswith("/algebra/"):
+            to = section_page(path[len("/algebra/"):])
+            if not to:
+                return self.reply(404, b"No such section")
+            self.send_response(302)
+            self.send_header("Location", to)
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "no-store")
+            return self.end_headers()
+        if path == "/symbols.json":
+            return self.reply(200, json.dumps(glossary(), ensure_ascii=False).encode(), "application/json")
+        if path == "/rewrites.js":
+            return self.reply(200, (ROOT / "algebra" / "rewrites.js").read_bytes(), "text/javascript")
+        if path == "/rewrites.json":
+            body = rewrite_set(urllib.parse.urlsplit(self.path).query)
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path == "/myweek.json":
+            body = my_week(urllib.parse.urlsplit(self.path).query)
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path in SCRIPTS:
+            return self.reply(200, (ROOT / ("facet" if path == "/jargon.js" else "home") / path[1:]).read_bytes(), "text/javascript")
+        if PAGES.fullmatch(path):
+            file = DATA / path[len("/data/"):] if path.startswith("/data/") else ROOT / path[1:]
+            return self.reply(200, with_menu(file.read_bytes()), "text/html") if file.is_file() else self.reply(404, b"No such page")
+        match = PROGRESS.fullmatch(path)
+        if match:
+            file = DATA / "progress" / f"{match[1]}.json"
+            return self.reply(200, file.read_bytes() if file.is_file() else b"{}", "application/json")
+        self.reply(404, b"No such page")
+
+    def do_POST(self):
+        if not self.local():
+            return
+        action, turn, change, topic, mine = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek"))
+        match, size = PROGRESS.fullmatch(self.path), self.headers.get("Content-Length", "")
+        # Other websites can't send this header without permission, which is never given.
+        if not (match or action or turn or change or topic or mine) or self.headers.get("X-MathReps") != "1":
+            return self.reply(403)
+        if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
+            return self.reply(413)
+        try:
+            value = json.loads(self.rfile.read(int(size)))
+        except ValueError:
+            return self.reply(400)
+        if turn:   # says whether a lesson is open to show it in
+            page, busy = (value.get("page"), value.get("busy")) if isinstance(value, dict) else (None, None)
+            try:
+                photo, shot = base64.b64decode(value.get("photo") or "", validate=True), value.get("shot")
+            except (AttributeError, TypeError, ValueError):
+                photo, shot = b"", None
+            if not photo.startswith(b"\xff\xd8"):   # only a JPEG
+                photo = None
+            with SAVING:
+                if isinstance(page, str) and LESSON.fullmatch(page):
+                    showing.update(turn=showing["turn"] + 1, page=page, busy=None)
+                    keep_page(page)
+                elif busy in GESTURES:
+                    showing.update(busy=busy, kind=busy, busyTurn=showing["busyTurn"] + 1, since=time.monotonic(), photo=photo, shot=shot if isinstance(shot, str) else None)
+                else:
+                    return self.reply(400)
+            return self.reply(200, json.dumps({"open": time.monotonic() - showing["seen"] < 3}).encode(), "application/json")
+        if mine:
+            code, done = my_answer(value)
+            return self.reply(code, json.dumps(done).encode(), "application/json")
+        if topic:
+            return self.reply(204 if isinstance(value, dict) and study_requests.add(value.get("topic")) else 400)
+        if action or change:
+            return self.reply(204 if (act if action else choose)(value) else 400)
+        file = DATA / "progress" / f"{match[1]}.json"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        with SAVING:
+            temp = file.with_suffix(".tmp")
+            temp.write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding="utf-8")
+            temp.replace(file)
+        self.reply(204)
+
+    def log_message(self, *_):
+        pass
+
+
+def running():
+    try:
+        url = URL.read_text().strip()
+        with urllib.request.urlopen(url + "/progress/ping", timeout=1) as r:
+            return url if r.status == 200 else None
+    except (OSError, ValueError):
+        return None
+
+
+def shown(base, **what):
+    """Tell the window that is already open what to show. False when there is none, None when the server doesn't understand."""
+    request = urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathReps": "1"})
+    try:
+        with urllib.request.urlopen(request, timeout=2) as r:
+            return json.load(r)["open"]
+    except (OSError, ValueError):
+        return None
+
+
+def show(address, facet):
+    """Open an address: Facet pages in their own window, everything else in the browser."""
+    window = facet and WINDOW.exists()
+    subprocess.run(["open", "-n", "-a", str(WINDOW), "--args", address] if window else ["open", address], check=True)
+
+
+if sys.argv[1:2] == ["--busy"] and len(sys.argv) in (3, 4) and sys.argv[2] in GESTURES:
+    base, what = running(), {"busy": sys.argv[2]}
+    if len(sys.argv) == 4:   # the photo, and which one it is: FOLDER/N.jpg
+        photo = Path(sys.argv[3])
+        what["shot"] = f"{photo.parent.name}/{photo.stem}"
+        try:
+            what["photo"] = base64.b64encode(photo.read_bytes()).decode()
+        except OSError:
+            pass
+    if base and shown(base, **what) is False:
+        show(f"{base}/facet", True)
+elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
+    page, _, after = sys.argv[2].partition("#")
+    base = running()
+    if page in ("home", "modes", "myweek"):
+        if not base:
+            raise SystemExit("Math_Reps isn't running. Start it with make, or make home for the pages alone.")
+        page = "" if page == "home" else page
+    after = urllib.parse.quote(after, safe="%=&,*()/+-~!|:;@?'$")   # macOS refuses addresses with raw symbols
+    if base and LESSON.fullmatch(sys.argv[2]) and shown(base, page=sys.argv[2]):
+        raise SystemExit
+    address = f"{base}/{page}" if base else (ROOT / page).as_uri()
+    show(address + ("#" + after if after else ""), page.startswith("data/lessons/") or not page)   # the main menu lives in the Facet window too
+elif sys.argv[1:] in ([], ["--home"]):
+    for port in [*range(8765, 8775), 0]:
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            break
+        except OSError:
+            continue
+    DATA.mkdir(parents=True, exist_ok=True)
+    mine = f"http://127.0.0.1:{server.server_address[1]}"
+    URL.write_text(mine)
+    if sys.argv[1:]:
+        print(f"Math_Reps is at {mine}. Press Control-C to stop.")
+        threading.Timer(0.3, show, [mine, True]).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+else:
+    raise SystemExit(__doc__)

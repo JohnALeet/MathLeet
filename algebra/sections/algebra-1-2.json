@@ -1,0 +1,760 @@
+{
+ "kind": "section",
+ "section": "1.2",
+ "topic": "Substitution",
+ "skill": "substitution",
+ "goal": "put an equal thing in the place of a letter, so that two unknowns become one, and give a repeated piece a short name.",
+ "useful": {
+  "why": "An equation such as $x + y = 10$ tells you how two unknowns belong together, but many pairs fit it. Substitution lets a second equation speak inside the first, until only one unknown is left.",
+  "when": "Reach for it when one letter is already alone, or has nothing multiplying it. Also when the same long piece shows up more than once.",
+  "where": [
+   [
+    "Mixing",
+    "You need 10 liters of a 25% solution, made from a 10% and a 40% one. The amounts satisfy $a + b = 10$ and $0.1a + 0.4b = 2.5$. Putting $10 - a$ in place of $b$ gives $a = 5$: five liters of each."
+   ],
+   [
+    "Physics",
+    "A stone is dropped, and air resistance is left out. After $t$ seconds its speed is $v = gt$, and it has fallen $d = \\frac{1}{2}gt^2$. Putting $t = \\frac{v}{g}$ into the second gives $d = \\frac{v^2}{2g}$: the fall from the speed alone, with no clock."
+   ],
+   [
+    "Calculus",
+    "Water fills a cone that stands on its tip, and the surface of the water is always a circle with radius $r = \\frac{h}{2}$, half the depth. Putting that into $V = \\frac{1}{3}\\pi r^2 h$ leaves only $h$. If you also know how much water comes in each second, you can find how fast the depth rises."
+   ]
+  ],
+  "without": "You would have two equations and two unknowns, and no way to use what one equation knows inside the other."
+ },
+ "idea": "\\p{y}{y} = \\p{e}{2x + 1} \\qquad \\p{eq}{3x + 2\\p{y}{y} = 16}",
+ "inwords": "The first equation says that $y$ and $2x + 1$ are the same number. So wherever the second one says $y$, you may write $(2x + 1)$. The parentheses keep it in one piece.",
+ "pieces": [
+  {
+   "id": "y",
+   "tex": "\\p{y}{y}",
+   "name": "the letter that goes",
+   "means": "The one you replace. Here the first equation already says what it equals."
+  },
+  {
+   "id": "e",
+   "tex": "\\p{e}{2x + 1}",
+   "name": "what it equals",
+   "means": "The same number, written with the other letter."
+  },
+  {
+   "id": "eq",
+   "tex": "\\p{eq}{3x + 2y = 16}",
+   "name": "the other equation",
+   "means": "Where you put it. In the equation it came from, you would get $2x + 1 = 2x + 1$: true for every $x$, so it tells you nothing."
+  },
+  {
+   "id": "one",
+   "tex": "\\p{one}{3x + 2(2x + 1) = 16}",
+   "name": "one unknown left",
+   "means": "What you get. Only $x$ is in it, so you can isolate it."
+  },
+  {
+   "id": "x",
+   "tex": "\\p{x}{x = 2}",
+   "name": "the first answer",
+   "means": "It is half of the solution. The other letter is still waiting."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "one",
+   "from": [
+    "y",
+    "e",
+    "eq"
+   ],
+   "how": "Write $(2x + 1)$ in the other equation, everywhere $y$ stands."
+  },
+  {
+   "to": "x",
+   "from": [
+    "one"
+   ],
+   "how": "Open the parentheses and isolate $x$, as in 1.1."
+  },
+  {
+   "to": "y",
+   "from": [
+    "x",
+    "e"
+   ],
+   "how": "Put the number for $x$ into $2x + 1$: $y = 2 \\cdot 2 + 1 = 5$."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.1",
+   "why": "When no letter is alone yet, isolation gets one alone, so you know what to put in its place. Afterwards you isolate the letter that is left."
+  },
+  {
+   "to": "0.1",
+   "why": "Parentheses keep what you put in together. In $5 - (2y - 1)$ they decide the answer, because the minus applies to both terms."
+  },
+  {
+   "to": "1.3",
+   "why": "Elimination has the same goal, one unknown fewer, but adds equations instead. Choose it when no letter is easy to get alone."
+  },
+  {
+   "to": "2.3",
+   "why": "Composition, $f(g(x))$, is substitution with functions: $g(x)$ takes the place of $x$."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One letter is already alone",
+   "problem": "Solve $y = 2x + 1$ and $3x + 2y = 16$.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put $(2x + 1)$ in the place of $y$.",
+     "kind": "plug in",
+     "before": "y = 2x + 1 \\\\ 3x + 2\\x{y} = 16",
+     "after": "y = 2x + 1 \\\\ 3x + 2\\x{(2x + 1)} = 16",
+     "legal": "the first row says that $y$ and $2x + 1$ are the same number",
+     "then": "The second row has only $x$ in it now. The first row stays, because you need it again at the end."
+    },
+    {
+     "do": "Open the parentheses.",
+     "kind": "expand",
+     "before": "y = 2x + 1 \\\\ 3x + \\x{2(2x + 1)} = 16",
+     "after": "y = 2x + 1 \\\\ 3x + \\x{4x + 2} = 16",
+     "legal": "the 2 multiplies both terms: $2 \\cdot 2x$ and $2 \\cdot 1$"
+    },
+    {
+     "do": "Combine the $x$ terms.",
+     "kind": "evaluate",
+     "before": "y = 2x + 1 \\\\ \\x{3x + 4x} + 2 = 16",
+     "after": "y = 2x + 1 \\\\ \\x{7x} + 2 = 16",
+     "legal": "3 of something and 4 more of it make 7 of it"
+    },
+    {
+     "do": "Undo the $+2$: subtract 2 from both sides.",
+     "kind": "both sides",
+     "before": "y = 2x + 1 \\\\ 7x + 2 = 16",
+     "after": "y = 2x + 1 \\\\ 7x + 2 \\x{- 2} = 16 \\x{- 2}",
+     "legal": "the same amount is taken from both",
+     "op": "- 2"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "y = 2x + 1 \\\\ 7x \\x{+ 2 - 2} = \\x{16 - 2}",
+     "after": "y = 2x + 1 \\\\ 7x \\x{+ 0} = \\x{14}",
+     "legal": "$2 - 2 = 0$ and $16 - 2 = 14$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "y = 2x + 1 \\\\ 7x \\x{+ 0} = 14",
+     "after": "y = 2x + 1 \\\\ 7x = 14",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Undo the 7: divide both sides by 7.",
+     "kind": "both sides",
+     "before": "y = 2x + 1 \\\\ 7x = 14",
+     "after": "y = 2x + 1 \\\\ \\frac{7x}{\\x{7}} = \\frac{14}{\\x{7}}",
+     "legal": "7 isn’t 0, so you may divide by it",
+     "op": "\\div 7"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "y = 2x + 1 \\\\ \\x{\\frac{7x}{7}} = \\x{\\frac{14}{7}}",
+     "after": "y = 2x + 1 \\\\ \\x{x} = \\x{2}",
+     "legal": "the 7s undo each other, and $14 = 7 \\cdot 2$",
+     "then": "Half done: $y$ is still missing."
+    },
+    {
+     "do": "Go back to the first row with $x = 2$.",
+     "kind": "plug in",
+     "before": "y = 2\\x{x} + 1 \\\\ x = 2",
+     "after": "y = 2\\x{(2)} + 1 \\\\ x = 2",
+     "legal": "the second row says that $x$ is 2"
+    },
+    {
+     "do": "Work it out.",
+     "kind": "evaluate",
+     "before": "y = \\x{2(2) + 1} \\\\ x = 2",
+     "after": "y = \\x{5} \\\\ x = 2",
+     "legal": "$2 \\cdot 2 = 4$ and $4 + 1 = 5$"
+    }
+   ],
+   "end": "Check it in the equation you put things into: $3 \\cdot 2 + 2 \\cdot 5 = 6 + 10 = 16$. It holds, so $x = 2$ and $y = 5$."
+  },
+  {
+   "title": "First get a letter alone",
+   "problem": "Solve $x - 2y = 1$ and $3x + 4y = 23$.",
+   "answers": [
+    {
+     "x": "5",
+     "y": "2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Nothing multiplies the $x$ in the first row, so get that one alone: add $2y$ to both of its sides.",
+     "kind": "both sides",
+     "before": "x - 2y = 1 \\\\ 3x + 4y = 23",
+     "after": "x - 2y \\x{+ 2y} = 1 \\x{+ 2y} \\\\ 3x + 4y = 23",
+     "legal": "the same amount is added to both sides of that equation",
+     "op": "+ 2y"
+    },
+    {
+     "do": "Work out the left side.",
+     "kind": "evaluate",
+     "before": "x \\x{- 2y + 2y} = 1 + 2y \\\\ 3x + 4y = 23",
+     "after": "x \\x{+ 0} = 1 + 2y \\\\ 3x + 4y = 23",
+     "legal": "$-2y + 2y = 0$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "x \\x{+ 0} = 1 + 2y \\\\ 3x + 4y = 23",
+     "after": "x = 1 + 2y \\\\ 3x + 4y = 23",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Put $(1 + 2y)$ in the place of $x$ in the second row.",
+     "kind": "plug in",
+     "before": "x = 1 + 2y \\\\ 3\\x{x} + 4y = 23",
+     "after": "x = 1 + 2y \\\\ 3\\x{(1 + 2y)} + 4y = 23",
+     "legal": "the first row says that they are the same number"
+    },
+    {
+     "do": "Open the parentheses.",
+     "kind": "expand",
+     "before": "x = 1 + 2y \\\\ \\x{3(1 + 2y)} + 4y = 23",
+     "after": "x = 1 + 2y \\\\ \\x{3 + 6y} + 4y = 23",
+     "legal": "the 3 multiplies both terms: $3 \\cdot 1$ and $3 \\cdot 2y$"
+    },
+    {
+     "do": "Combine the $y$ terms.",
+     "kind": "evaluate",
+     "before": "x = 1 + 2y \\\\ 3 + \\x{6y + 4y} = 23",
+     "after": "x = 1 + 2y \\\\ 3 + \\x{10y} = 23",
+     "legal": "6 of something and 4 more of it make 10 of it"
+    },
+    {
+     "do": "Undo the 3: subtract it from both sides.",
+     "kind": "both sides",
+     "before": "x = 1 + 2y \\\\ 3 + 10y = 23",
+     "after": "x = 1 + 2y \\\\ 3 + 10y \\x{- 3} = 23 \\x{- 3}",
+     "legal": "the same amount is taken from both",
+     "op": "- 3"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "x = 1 + 2y \\\\ \\x{3 + 10y - 3} = \\x{23 - 3}",
+     "after": "x = 1 + 2y \\\\ \\x{10y} = \\x{20}",
+     "legal": "$3 - 3 = 0$, which leaves $10y$, and $23 - 3 = 20$"
+    },
+    {
+     "do": "Undo the 10: divide both sides by 10.",
+     "kind": "both sides",
+     "before": "x = 1 + 2y \\\\ 10y = 20",
+     "after": "x = 1 + 2y \\\\ \\frac{10y}{\\x{10}} = \\frac{20}{\\x{10}}",
+     "legal": "10 isn’t 0, so you may divide by it",
+     "op": "\\div 10"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "x = 1 + 2y \\\\ \\x{\\frac{10y}{10}} = \\x{\\frac{20}{10}}",
+     "after": "x = 1 + 2y \\\\ \\x{y} = \\x{2}",
+     "legal": "the 10s undo each other, and $20 = 10 \\cdot 2$"
+    },
+    {
+     "do": "Go back to the first row with $y = 2$.",
+     "kind": "plug in",
+     "before": "x = 1 + 2\\x{y} \\\\ y = 2",
+     "after": "x = 1 + 2\\x{(2)} \\\\ y = 2",
+     "legal": "the second row says that $y$ is 2"
+    },
+    {
+     "do": "Work it out.",
+     "kind": "evaluate",
+     "before": "x = \\x{1 + 2(2)} \\\\ y = 2",
+     "after": "x = \\x{5} \\\\ y = 2",
+     "legal": "multiply first: $2 \\cdot 2 = 4$, then $1 + 4 = 5$"
+    }
+   ],
+   "end": "Check both equations you were given: $5 - 2 \\cdot 2 = 1$ and $3 \\cdot 5 + 4 \\cdot 2 = 15 + 8 = 23$. Both hold."
+  },
+  {
+   "title": "Why the parentheses matter",
+   "problem": "Here $w = x^2 - 3x$ and $x = a - 2$. Write $w$ using only $a$.",
+   "answers": [
+    {
+     "w": "a^2 - 7a + 10",
+     "x": "a - 2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put $(a - 2)$ in both places where $x$ stands.",
+     "kind": "plug in",
+     "before": "x = a - 2 \\\\ w = \\x{x}^2 - 3\\x{x}",
+     "after": "x = a - 2 \\\\ w = \\x{(a - 2)}^2 - 3\\x{(a - 2)}",
+     "legal": "the first row says that they are the same number",
+     "then": "With parentheses, the square and the 3 reach all of $a - 2$. Without them you would have $a - 2^2 - 3a - 2$, which is something else."
+    },
+    {
+     "do": "Multiply out the square.",
+     "kind": "expand",
+     "before": "x = a - 2 \\\\ w = \\x{(a - 2)^2} - 3(a - 2)",
+     "after": "x = a - 2 \\\\ w = \\x{a^2 - 4a + 4} - 3(a - 2)",
+     "legal": "$(a - 2)(a - 2) = a^2 - 2a - 2a + 4$"
+    },
+    {
+     "do": "Open the other parentheses.",
+     "kind": "expand",
+     "before": "x = a - 2 \\\\ w = a^2 - 4a + 4 \\x{- 3(a - 2)}",
+     "after": "x = a - 2 \\\\ w = a^2 - 4a + 4 \\x{- 3a + 6}",
+     "legal": "the $-3$ multiplies both terms, and $-3 \\cdot (-2) = +6$"
+    },
+    {
+     "do": "Combine what is alike.",
+     "kind": "evaluate",
+     "before": "x = a - 2 \\\\ w = a^2 \\x{- 4a + 4 - 3a + 6}",
+     "after": "x = a - 2 \\\\ w = a^2 \\x{- 7a + 10}",
+     "legal": "$-4a - 3a = -7a$ and $4 + 6 = 10$"
+    }
+   ],
+   "end": "Try $a = 5$. Then $x = 3$ and $w = 3^2 - 3 \\cdot 3 = 0$. The new line gives $25 - 35 + 10 = 0$ too."
+  },
+  {
+   "title": "Give a repeated piece a name",
+   "problem": "Solve $\\frac{6}{x - 2} - 1 = \\frac{2}{x - 2} + 1$.",
+   "answers": [
+    {
+     "x": "4",
+     "u": "\\frac{1}{2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Look for what repeats. Both fractions are a number times $\\frac{1}{x - 2}$.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{6}{x - 2}} - 1 = \\x{\\frac{2}{x - 2}} + 1",
+     "after": "\\x{6 \\cdot \\frac{1}{x - 2}} - 1 = \\x{2 \\cdot \\frac{1}{x - 2}} + 1",
+     "legal": "dividing by $x - 2$ is the same as multiplying by 1 over it. $x = 2$ isn’t allowed, because it would divide by 0"
+    },
+    {
+     "do": "Call the repeated piece $u$.",
+     "kind": "compress",
+     "before": "6 \\cdot \\x{\\frac{1}{x - 2}} - 1 = 2 \\cdot \\x{\\frac{1}{x - 2}} + 1",
+     "after": "u = \\frac{1}{x - 2} \\\\ 6\\x{u} - 1 = 2\\x{u} + 1",
+     "legal": "a new letter may stand for anything, as long as you write down what it is",
+     "also": "The first row is new. It says what $u$ stands for, so you can find your way back. And $6 \\cdot u$ is written $6u$.",
+     "unchecked": "The old line doesn't mention u, so numbers can't compare the two."
+    },
+    {
+     "do": "Gather the $u$s: subtract $2u$ from both sides.",
+     "kind": "both sides",
+     "before": "u = \\frac{1}{x - 2} \\\\ 6u - 1 = 2u + 1",
+     "after": "u = \\frac{1}{x - 2} \\\\ 6u - 1 \\x{- 2u} = 2u + 1 \\x{- 2u}",
+     "legal": "the same amount is taken from both",
+     "op": "- 2u"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "u = \\frac{1}{x - 2} \\\\ \\x{6u - 1 - 2u} = \\x{2u + 1 - 2u}",
+     "after": "u = \\frac{1}{x - 2} \\\\ \\x{4u - 1} = \\x{1}",
+     "legal": "$6u - 2u = 4u$, and $2u - 2u = 0$"
+    },
+    {
+     "do": "Undo the $-1$: add 1 to both sides.",
+     "kind": "both sides",
+     "before": "u = \\frac{1}{x - 2} \\\\ 4u - 1 = 1",
+     "after": "u = \\frac{1}{x - 2} \\\\ 4u - 1 \\x{+ 1} = 1 \\x{+ 1}",
+     "legal": "the same amount is added to both",
+     "op": "+ 1"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "u = \\frac{1}{x - 2} \\\\ \\x{4u - 1 + 1} = \\x{1 + 1}",
+     "after": "u = \\frac{1}{x - 2} \\\\ \\x{4u} = \\x{2}",
+     "legal": "$-1 + 1 = 0$, which leaves $4u$, and $1 + 1 = 2$"
+    },
+    {
+     "do": "Undo the 4: divide both sides by 4.",
+     "kind": "both sides",
+     "before": "u = \\frac{1}{x - 2} \\\\ 4u = 2",
+     "after": "u = \\frac{1}{x - 2} \\\\ \\frac{4u}{\\x{4}} = \\frac{2}{\\x{4}}",
+     "legal": "4 isn’t 0, so you may divide by it",
+     "op": "\\div 4"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "u = \\frac{1}{x - 2} \\\\ \\x{\\frac{4u}{4}} = \\x{\\frac{2}{4}}",
+     "after": "u = \\frac{1}{x - 2} \\\\ \\x{u} = \\x{\\frac{1}{2}}",
+     "legal": "the 4s undo each other, and $\\frac{2}{4} = \\frac{1}{2}$",
+     "then": "That is $u$, not $x$. The first row is the way back."
+    },
+    {
+     "do": "Put $\\frac{1}{2}$ in the place of $u$ in the first row.",
+     "kind": "plug in",
+     "before": "\\x{u} = \\frac{1}{x - 2} \\\\ u = \\frac{1}{2}",
+     "after": "\\x{\\frac{1}{2}} = \\frac{1}{x - 2} \\\\ u = \\frac{1}{2}",
+     "legal": "the second row says that $u$ is $\\frac{1}{2}$"
+    },
+    {
+     "do": "Turn both sides of the first row over.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{1}{2}} = \\x{\\frac{1}{x - 2}} \\\\ u = \\frac{1}{2}",
+     "after": "\\x{2} = \\x{x - 2} \\\\ u = \\frac{1}{2}",
+     "legal": "neither side is 0, and equal numbers have equal reciprocals"
+    },
+    {
+     "do": "Undo the $-2$: add 2 to both sides.",
+     "kind": "both sides",
+     "before": "2 = x - 2 \\\\ u = \\frac{1}{2}",
+     "after": "2 \\x{+ 2} = x - 2 \\x{+ 2} \\\\ u = \\frac{1}{2}",
+     "legal": "the same amount is added to both",
+     "op": "+ 2"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "\\x{2 + 2} = \\x{x - 2 + 2} \\\\ u = \\frac{1}{2}",
+     "after": "\\x{4} = \\x{x} \\\\ u = \\frac{1}{2}",
+     "legal": "$2 + 2 = 4$, and $-2 + 2 = 0$ leaves $x$"
+    }
+   ],
+   "end": "Check it in the first line: $\\frac{6}{2} - 1 = 2$ and $\\frac{2}{2} + 1 = 2$. They match, so $x = 4$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $y = 3x$ and $x + y = 12$.",
+   "answers": [
+    {
+     "x": "3",
+     "y": "9"
+    }
+   ],
+   "lines": [
+    "y = 3x \\\\ x + y = 12",
+    "y = 3x \\\\ x + \\x{3x} = 12",
+    "y = 3x \\\\ 4x = 12",
+    "y = 9 \\\\ x = 3"
+   ],
+   "move": "$y$ is already alone, so it goes straight into the other equation."
+  },
+  {
+   "problem": "Solve $x = 4 - y$ and $2x + 5y = 14$.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "2"
+    }
+   ],
+   "lines": [
+    "x = 4 - y \\\\ 2x + 5y = 14",
+    "x = 4 - y \\\\ 2\\x{(4 - y)} + 5y = 14",
+    "x = 4 - y \\\\ 8 + 3y = 14",
+    "x = 2 \\\\ y = 2"
+   ],
+   "move": "This time $x$ is the one that is alone. Write the parentheses before you multiply, so that the 2 reaches both terms."
+  },
+  {
+   "problem": "Solve $x + y = 9$ and $4x - y = 1$.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "7"
+    }
+   ],
+   "lines": [
+    "x + y = 9 \\\\ 4x - y = 1",
+    "\\x{y = 9 - x} \\\\ 4x - y = 1",
+    "y = 9 - x \\\\ 4x - \\x{(9 - x)} = 1",
+    "y = 9 - x \\\\ 4x \\x{- 9 + x} = 1",
+    "y = 9 - x \\\\ 5x = 10",
+    "y = 7 \\\\ x = 2"
+   ],
+   "move": "No letter is alone yet. In the first equation nothing multiplies them, so start there. The parentheses matter in the next line: there is a minus in front."
+  },
+  {
+   "problem": "Solve $5x + 2y = 9$ and $3x + y = 5$.",
+   "answers": [
+    {
+     "x": "1",
+     "y": "2"
+    }
+   ],
+   "lines": [
+    "5x + 2y = 9 \\\\ 3x + y = 5",
+    "5x + 2y = 9 \\\\ \\x{y = 5 - 3x}",
+    "5x + 2\\x{(5 - 3x)} = 9 \\\\ y = 5 - 3x",
+    "5x \\x{+ 10 - 6x} = 9 \\\\ y = 5 - 3x",
+    "-x = -1 \\\\ y = 5 - 3x",
+    "x = 1 \\\\ y = 2"
+   ],
+   "move": "Look for a letter with no number in front: the $y$ in the second equation. Any other choice gives fractions."
+  },
+  {
+   "problem": "A ticket costs 3 dollars more than a drink. Two tickets and one drink cost 18 dollars. What does each cost?",
+   "answers": [
+    {
+     "t": "7",
+     "d": "4"
+    }
+   ],
+   "lines": [
+    "t = d + 3 \\\\ 2t + d = 18",
+    "t = d + 3 \\\\ 2\\x{(d + 3)} + d = 18",
+    "t = d + 3 \\\\ 3d + 6 = 18",
+    "t = 7 \\\\ d = 4"
+   ],
+   "move": "Name both unknowns: $t$ for a ticket, $d$ for a drink. “3 more than a drink” has $t$ alone already."
+  },
+  {
+   "problem": "Solve $5(2x - 1) - 8 = 3(2x - 1)$ by calling the repeated piece $u$.",
+   "answers": [
+    {
+     "x": "\\frac{5}{2}",
+     "u": "4"
+    }
+   ],
+   "lines": [
+    "u = 2x - 1 \\\\ 5(2x - 1) - 8 = 3(2x - 1)",
+    "u = 2x - 1 \\\\ 5\\x{u} - 8 = 3\\x{u}",
+    "u = 2x - 1 \\\\ u = 4",
+    "x = \\frac{5}{2} \\\\ u = 4"
+   ],
+   "move": "$2x - 1$ is there twice. Write down what $u$ is before you use it, and go back to $x$ at the end."
+  },
+  {
+   "problem": "Solve $x = 2y - 1$ and $5 - x = y$.",
+   "answers": [
+    {
+     "x": "3",
+     "y": "2"
+    }
+   ],
+   "lines": [
+    "x = 2y - 1 \\\\ 5 - x = y",
+    "x = 2y - 1 \\\\ 5 - \\x{(2y - 1)} = y",
+    "x = 2y - 1 \\\\ 6 - 2y = y",
+    "x = 3 \\\\ y = 2"
+   ],
+   "move": "There is a minus in front of $x$. It belongs to everything you put there, so write the parentheses first."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "minus-parens",
+  "like-terms",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $y = x + 2$ and $x + y = 10$.",
+   "level": "easy",
+   "check": "y = x + 2 \\\\ x + y = 10",
+   "answers": [
+    {
+     "x": "4",
+     "y": "6"
+    }
+   ],
+   "hints": [
+    "Which letter is already alone?",
+    "Write $(x + 2)$ where the second equation has $y$."
+   ],
+   "answer": "$x = 4$, $y = 6$"
+  },
+  {
+   "problem": "Solve $x = 3y$ and $2x - y = 20$.",
+   "level": "easy",
+   "check": "x = 3y \\\\ 2x - y = 20",
+   "answers": [
+    {
+     "x": "12",
+     "y": "4"
+    }
+   ],
+   "hints": [
+    "Which equation tells you what a letter equals?",
+    "Put $(3y)$ where the second equation has $x$. How many $y$s do you have then?"
+   ],
+   "answer": "$x = 12$, $y = 4$"
+  },
+  {
+   "problem": "Solve $2x + y = 11$ and $3x + 2y = 18$.",
+   "level": "medium",
+   "check": "2x + y = 11 \\\\ 3x + 2y = 18",
+   "answers": [
+    {
+     "x": "4",
+     "y": "3"
+    }
+   ],
+   "hints": [
+    "Which letter has no number in front of it?",
+    "Get that $y$ alone first, and keep what it equals in parentheses."
+   ],
+   "answer": "$x = 4$, $y = 3$"
+  },
+  {
+   "problem": "Solve $x - 4y = -3$ and $5x - 2y = 12$.",
+   "level": "medium",
+   "check": "x - 4y = -3 \\\\ 5x - 2y = 12",
+   "answers": [
+    {
+     "x": "3",
+     "y": "\\frac{3}{2}"
+    }
+   ],
+   "hints": [
+    "Which letter can you get alone in one step?",
+    "Put everything it equals in the place of $x$ in the second equation. What does the 5 multiply?"
+   ],
+   "answer": "$x = 3$, $y = \\frac{3}{2}$"
+  },
+  {
+   "problem": "Solve $\\frac{3}{x + 4} + 2 = \\frac{5}{x + 4}$.",
+   "level": "medium",
+   "check": "\\frac{3}{x + 4} + 2 = \\frac{5}{x + 4}",
+   "answers": [
+    {
+     "x": "-3"
+    }
+   ],
+   "hints": [
+    "What do both fractions have in common? And which $x$ is not allowed?",
+    "Call $\\frac{1}{x + 4}$ by the name $u$. What does the equation say in $u$?"
+   ],
+   "answer": "$x = -3$"
+  },
+  {
+   "problem": "Solve $\\frac{1}{x} + \\frac{1}{y} = 5$ and $\\frac{1}{x} - \\frac{1}{y} = 1$.",
+   "level": "exam",
+   "check": "\\frac{1}{x} + \\frac{1}{y} = 5 \\\\ \\frac{1}{x} - \\frac{1}{y} = 1",
+   "answers": [
+    {
+     "x": "\\frac{1}{3}",
+     "y": "\\frac{1}{2}"
+    }
+   ],
+   "hints": [
+    "Two pieces repeat here. Give each one its own name.",
+    "Once you know both names, remember that they stand for 1 over $x$ and 1 over $y$."
+   ],
+   "answer": "$x = \\frac{1}{3}$, $y = \\frac{1}{2}$"
+  },
+  {
+   "problem": "A point moves so that $x = 2 - t$ and $y = 3t + 1$. Write $y$ using only $x$.",
+   "level": "exam",
+   "check": "x = 2 - t \\\\ y = 3t + 1",
+   "answers": [
+    {
+     "y": "7 - 3x",
+     "t": "2 - x"
+    }
+   ],
+   "hints": [
+    "Which letter has to disappear?",
+    "Use the first equation to say what $t$ is."
+   ],
+   "answer": "$y = 7 - 3x$"
+  },
+  {
+   "problem": "Solve $x + y = 7$ and $x^2 - y^2 = 21$.",
+   "level": "contest",
+   "check": "x + y = 7 \\\\ x^2 - y^2 = 21",
+   "answers": [
+    {
+     "x": "5",
+     "y": "2"
+    }
+   ],
+   "hints": [
+    "You can put a number in place of a whole piece, not only of a letter. Is $x + y$ hiding in the second equation?",
+    "$x^2 - y^2 = (x + y)(x - y)$."
+   ],
+   "answer": "$x = 5$, $y = 2$"
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Put $4 - x$ in place of $y$. What is the next line?",
+   "problem": "$3x - 2y = 7$",
+   "choices": [
+    "$3x - 2 \\cdot 4 - x = 7$",
+    "$3x - 2(4 - x) = 7$",
+    "$3x - (4 - x) = 7$",
+    "$3(4 - x) - 2y = 7$"
+   ],
+   "right": 2,
+   "why": "All of $4 - x$ takes the place of $y$, in parentheses, so that the $-2$ multiplies both terms."
+  },
+  {
+   "kind": "method",
+   "problem": "Solve $4x + 3y = 10$ and $5x - y = 3$. Which first move gets a letter alone without making fractions?",
+   "choices": [
+    "Get $x$ alone in the first equation",
+    "Get $y$ alone in the first equation",
+    "Get $x$ alone in the second equation",
+    "Get $y$ alone in the second equation"
+   ],
+   "right": 4,
+   "why": "The $y$ in the second equation has no number in front, only a minus: $y = 5x - 3$. Each of the others makes you divide by 3, 4 or 5. They work too, with more to carry along."
+  },
+  {
+   "kind": "choose",
+   "ask": "What solves both?",
+   "problem": "$x = 2y$ and $x + 3y = 15$",
+   "choices": [
+    "$x = 3$, $y = 6$",
+    "$x = 6$, $y = 3$",
+    "$x = 9$, $y = 2$",
+    "$x = 5$, $y = \\frac{5}{2}$"
+   ],
+   "right": 2,
+   "why": "Putting $2y$ in place of $x$ gives $5y = 15$, so $y = 3$ and $x = 6$. Check: $6 + 9 = 15$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the value when $x = -3$?",
+   "problem": "$x^2 - x$",
+   "choices": [
+    "$6$",
+    "$-6$",
+    "$12$",
+    "$-12$"
+   ],
+   "right": 3,
+   "why": "With parentheses: $(-3)^2 - (-3) = 9 + 3 = 12$."
+  },
+  {
+   "kind": "choose",
+   "ask": "You called $\\frac{1}{x + 1}$ by the name $u$, and found $u = 3$. What is $x$?",
+   "problem": "$u = \\frac{1}{x + 1}$",
+   "choices": [
+    "$3$",
+    "$2$",
+    "$\\frac{1}{3}$",
+    "$-\\frac{2}{3}$"
+   ],
+   "right": 4,
+   "why": "$\\frac{1}{x + 1} = 3$ means $x + 1 = \\frac{1}{3}$, so $x = \\frac{1}{3} - 1 = -\\frac{2}{3}$. Finding $u$ isn’t the end: go back to $x$."
+  }
+ ]
+}

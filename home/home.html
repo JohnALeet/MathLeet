@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math_Reps</title>
+<style>
+:root { color-scheme:dark; --paper:#05050c; --card:#0d0e1dd9; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --fill:#f0cb7e; --sun:#f0cb7e; --soft:#c9cdf014; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+html { background:var(--paper); } body { margin:0; min-height:100vh; padding:20px 28px 72px; color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+#sky { position:fixed; inset:0; width:100%; height:100%; z-index:-1; background:radial-gradient(ellipse at 74% 28%, #f0cb7e60 0 2%, #4b3f8a80 9%, #14133480 34%, #05050c 72%); }
+main { max-width:1180px; margin:auto; } h1,h2,h3,p { margin:0; } h2 { font:400 21px/1.25 var(--serif); color:var(--gold); } h3 { font:400 30px/1.2 var(--serif); }
+button, .btn { font:inherit; font-weight:600; font-size:15px; padding:9px 17px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; transition:border-color .15s, background .15s; }
+button:hover, .btn:hover { border-color:var(--gold); } .go { background:var(--gold); border-color:var(--gold); color:#201703; } .go:hover { background:#ffe0a0; } button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; } .muted { color:var(--muted); } .small { font-size:14px; } .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+nav { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; } nav a { color:var(--ink); text-decoration:none; padding:8px 0; text-shadow:0 0 10px #05050c; } nav a:hover { color:var(--gold); } 
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; min-height:min(66vh,600px); align-items:center; padding:20px 0 36px; }
+.host { display:grid; grid-template-columns:124px minmax(0,1fr); gap:22px; align-items:center; } .coach, .coach:hover { background:none; border:0; padding:0; } .coach svg { width:100%; display:block; overflow:visible; }
+#guest { font:600 15px/1.4 system-ui, sans-serif; color:var(--gold); margin-bottom:8px; } #say { font:400 26px/1.36 var(--serif); min-height:5.44em; text-shadow:0 0 18px #05050c, 0 0 4px #05050c; }
+.stats { display:flex; gap:34px; margin:18px 0 0 146px; } .stats b { display:block; font:400 40px/1 var(--serif); } .stats span { font-size:14px; color:var(--muted); }
+#cosmos { display:grid; justify-items:center; text-align:center; min-width:0; } #heavens { height:clamp(150px,27vh,270px); } #hands { width:min(100%,400px); display:block; overflow:visible; } #step { max-width:460px; min-height:176px; text-shadow:0 0 14px #05050c, 0 0 5px #05050c; } #step h2 { margin-bottom:8px; } #step p { text-wrap:balance; } #step h3 { font-size:25px; } #stepEq { font:italic 400 23px/1.5 var(--serif); color:#bfe0ff; } #stepEq sub, #stepEq sup { font-size:.65em; line-height:0; }
+#hands .edge { fill:none; stroke:#8d9be8; stroke-linecap:round; stroke-linejoin:round; } #hands .skin { fill:none; stroke:#0c0d22; stroke-linecap:round; stroke-linejoin:round; } #hands .bone { fill:none; stroke:#bfe0ff; stroke-opacity:.45; stroke-width:1.3; } #hands .joint { fill:#dcecff; } #hands .tip { cursor:pointer; opacity:.35; transition:opacity .5s; } #hands .tip.lit { opacity:1; } #hands .tip:focus { outline:none; }
+#hands .glow { fill:url(#spark); transition:r .4s; } #hands .star { fill:#fff6dc; } #hands .tip text { font:600 14px system-ui, sans-serif; fill:var(--gold); text-anchor:middle; } #hands .tip:hover .glow, #hands .tip[aria-pressed=true] .glow { r:27px; } #hands .tip[aria-pressed=true] text { fill:#fff; } #hands .tip:focus-visible .ring { stroke:var(--gold); stroke-width:2.5; } #hands .ring { fill:transparent; }
+.top { padding:44px 0 30px; text-shadow:0 0 14px #05050c; } .top h1 { font:400 42px/1.15 var(--serif); } nav a[aria-current] { color:var(--gold); } nav #logo { font:400 23px var(--serif); margin-right:auto; color:var(--ink); }
+.grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px; } .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; grid-column:span 4; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.w7 { grid-column:span 7; } .w5 { grid-column:span 5; } .w12 { grid-column:span 12; } .w6 { grid-column:span 6; } .end { margin-top:auto; } .stack { display:grid; grid-template-rows:1fr auto; gap:20px; min-width:0; } .modes { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; }
+.view { position:relative; aspect-ratio:4/3; min-height:390px; max-height:430px; border-radius:13px; overflow:hidden; background:#06070f; color:#dfe4f2; display:grid; place-items:center; text-align:center; } .view video { width:100%; height:100%; object-fit:contain; position:absolute; inset:0; } .view video.flip { transform:rotate(180deg); }
+.frame { position:absolute; inset:6%; border:2px dashed #ffffffa0; border-radius:10px; pointer-events:none; } .live { position:absolute; left:14px; top:12px; background:#0009; border-radius:20px; padding:3px 12px; font-size:13px; font-weight:700; } .live::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:#ff5160; margin-right:7px; animation:pulse 1.4s infinite; }
+.hint { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); background:#000b; color:#fff; padding:6px 16px; border-radius:20px; font-weight:600; white-space:nowrap; } .off { padding:20px; max-width:400px; position:relative; }
+.euclid { display:block; width:190px; margin:0 auto 6px; } .trace { stroke-dasharray:100; animation:trace 6s ease-in-out infinite; } .compass { transform-origin:160px 186px; animation:wave 3s ease-in-out infinite; } .off p { margin:8px 0 14px; font-size:15px; } .chip { font:600 15px ui-monospace, monospace; background:var(--soft); border-color:transparent; padding:9px 14px; } #todo { display:flex; flex-direction:column; gap:6px; } .item { display:flex; align-items:center; gap:10px; background:var(--soft); border-radius:12px; padding:8px 8px 8px 16px; } .item > span:first-child { flex:1; min-width:0; } .item button { padding:5px 13px; font-size:14px; }
+.flip3 { perspective:1100px; flex:1; min-height:180px; border:0; padding:0; background:none; width:100%; text-align:center; border-radius:13px; } .flip3:disabled { opacity:1; } .inner { position:relative; display:block; height:100%; min-height:180px; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.3,1,.4,1); } .flip3.open .inner { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; display:grid; place-items:center; padding:18px; border-radius:13px; background:#191a30; font:400 20px/1.4 var(--serif); backface-visibility:hidden; overflow:auto; } .back { transform:rotateY(180deg); background:var(--gold); color:#201703; }
+.bars { display:flex; align-items:flex-end; gap:4px; height:92px; } .bars i { flex:1; background:var(--fill); border-radius:4px 4px 0 0; min-height:3px; transition:height .5s; } .bars i.zero { background:#c9cdf03d; } .axis { display:flex; justify-content:space-between; }
+.kind { display:grid; grid-template-columns:90px 1fr 24px; gap:10px; align-items:center; } .kind i { height:12px; background:var(--fill); border-radius:0 4px 4px 0; transition:width .5s; } .meter { height:6px; border-radius:8px; background:#c9cdf026; overflow:hidden; } .meter i { display:block; height:100%; background:var(--gold); border-radius:8px; transition:width .5s; }
+.problem { background:var(--soft); border-radius:12px; padding:14px 18px; overflow-x:auto; font-size:18px; } math { font-size:1.2em; } summary { cursor:pointer; color:var(--muted); font-size:14px; } .day { display:flex; gap:12px; align-items:center; padding:6px 10px; border-radius:10px; } .day.today { background:var(--soft); } .day.done { color:var(--muted); text-decoration:line-through; }
+.panel { width:min(720px,calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; background:#0d0e1d; color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:24px 26px; } .panel::backdrop { background:#05050cc0; } .setHead { display:flex; justify-content:space-between; align-items:center; } #setNote:empty { display:none; }
+.set { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,250px); gap:8px 24px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); } .set b { display:block; } .set small { display:block; color:var(--muted); font-size:14px; } .set select { font:inherit; font-size:15px; width:100%; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:#14152a; color:var(--ink); } #setBody > p { margin-top:16px; } #guide table { width:100%; border-collapse:collapse; margin:14px 0 18px; } #guide th, #guide td { text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); } #guide thead th { color:var(--muted); font-size:14px; font-weight:600; } #guide a { color:var(--gold); }
+@media (max-width:560px) { #guide thead { display:none; } #guide tr, #guide th, #guide td { display:block; border:0; padding:3px 0; } #guide tr { padding:12px 0; border-bottom:1px solid var(--line); } #guide td::before { content:attr(data-l) ": "; color:var(--muted); } } @media (max-width:560px) { .set { grid-template-columns:minmax(0,1fr); } }
+#toast { position:fixed; bottom:26px; left:50%; transform:translate(-50%,90px); background:var(--ink); color:var(--paper); padding:11px 22px; border-radius:30px; font-weight:600; transition:transform .3s; z-index:9; } #toast.up { transform:translate(-50%,0); }
+.lids { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; } .headg { transform-origin:100px 165px; animation:nod 5s ease-in-out infinite; } .coach.hop { animation:hop .5s; } .talk .mouth { transform-box:fill-box; transform-origin:center; animation:talk .22s infinite alternate; }
+@keyframes blink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.08); } } @keyframes wave { 50% { transform:rotate(7deg); } } @keyframes nod { 50% { transform:rotate(-2.5deg); } } @keyframes talk { to { transform:scaleY(1.7); } } @keyframes zap { 0%,58%,72% { opacity:1; } 52%,66%,80% { opacity:.15; } } @keyframes drop { 0%,70%,100% { transform:none; } 78% { transform:translateY(-20px) rotate(-8deg); } 86% { transform:none; } 91% { transform:translateY(-7px); } 96% { transform:none; } } @keyframes trace { 0% { stroke-dashoffset:100; } 45%,85% { stroke-dashoffset:0; } 100% { stroke-dashoffset:-100; } } @keyframes hop { 40% { transform:translateY(-14px); } } @keyframes pulse { 50% { opacity:.25; } }
+.stats3 { display:grid; grid-template-columns:1.3fr 1fr 1fr; align-items:end; } .stats3 b { display:block; font:400 40px/1 var(--serif); } .stats3 div:first-child b { font-size:64px; color:var(--gold); } .stats3 span { font-size:14px; color:var(--muted); }
+.rows { display:grid; gap:2px; } .rows > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 18px; align-items:center; padding:12px 0; border-top:1px solid var(--line); } .rows > div:first-child { border:0; padding-top:0; } .rows b, .rows span { display:block; } .mine .eq { font:400 27px/1.5 var(--serif); max-width:100%; overflow-x:auto; overflow-y:hidden; } .mine details { max-width:60ch; }
+#topic { font:inherit; font-size:18px; flex:1 1 260px; min-width:0; padding:12px 18px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); } #asked:empty { display:none; }
+#myweek .row { justify-content:space-between; gap:12px 24px; } #myweek .row > div { flex:1 1 300px; } #more { margin:28px 0 150px; } #more > summary { font-size:16px; padding:10px 0; margin-bottom:10px; } #weekly h3 { flex-basis:100%; } .flip3 .back { visibility:hidden; } .flip3.open .back { visibility:visible; } .flip3.open #front { visibility:hidden; }
+.mine { margin-top:22px; border-left:4px solid var(--gold); padding:4px 0 4px 20px; display:grid; gap:8px; justify-items:start; } .mine h3 { font-size:26px; } .mine .go { font-size:17px; padding:11px 24px; } .mine .row a:not(.btn) { color:var(--ink); }
+.plan { display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:20px 44px; align-items:start; } #floor { width:100%; display:block; } #floor g { cursor:pointer; } #floor g:focus { outline:none; }
+#floor .w { fill:#12142a; stroke:#c9cdf0; stroke-width:2; stroke-linejoin:round; transition:fill .2s; } #floor .far { stroke-dasharray:7 4; } #floor .rib { stroke:#c9cdf02b; stroke-width:1.2; fill:none; } #floor text { font:400 16px var(--serif); fill:var(--ink); text-anchor:middle; pointer-events:none; }
+#floor .cor { fill:none; stroke:#c9cdf0; stroke-width:11; } #floor .in { fill:none; stroke:#12142a; stroke-width:7; } #floor g:hover .w, #floor g:focus-visible .w { fill:#2a2d52; } #floor g:hover .in { stroke:#f0cb7e90; } #floor .near .w { stroke:var(--gold); stroke-width:3; } #floor .near .in { stroke:#f0cb7e90; }
+#floor .on .w { fill:var(--gold); } #floor .on text { fill:#201703; } #floor .on .in { stroke:var(--gold); } #floor .on .rib { stroke:#20170330; } #floor .dot { fill:#ff7a66; stroke:#fff; stroke-width:1.5; }
+#wd, #link p { max-width:60ch; } #link { display:grid; gap:8px; justify-items:start; } #link:empty { display:none; } #doors { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; margin:14px 0; } #doors button { border-radius:12px; text-align:left; font-weight:400; line-height:1.35; } #doors b { display:block; color:var(--gold); font-weight:600; }
+#visitors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } #visitors button { background:none; border:1px solid transparent; border-radius:16px; padding:10px; text-align:center; line-height:1.3; } #visitors button:hover, #visitors [aria-expanded=true] { border-color:var(--gold); background:var(--soft); } #visitors svg { display:block; height:150px; margin:0 auto 8px; max-width:100%; overflow:visible; } #visitors small { display:block; font-weight:400; color:var(--muted); font-size:14px; }
+#talk { background:var(--soft); border-radius:14px; padding:18px 22px; display:grid; gap:10px; justify-items:start; } #talk p { max-width:68ch; } #talk .ask { font:400 21px/1.4 var(--serif); }
+@media (max-width:760px) { .plan { grid-template-columns:minmax(0,1fr); } #visitors { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) { .card,.w7,.w5,.w6 { grid-column:span 12; } .hero { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:560px) { body { padding-inline:16px; } .card { padding:20px 18px; } .host { grid-template-columns:84px minmax(0,1fr); gap:14px; } #say { font-size:21px; } .stats { margin-left:0; } .off { padding:14px; } .view { aspect-ratio:auto; } }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+#chapters { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:10px; grid-auto-flow:dense; } #chapters > button { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-content:start; text-align:left; border-radius:16px; padding:13px 16px; font-weight:400; white-space:normal; line-height:1.3; } #chapters b { font:400 25px/1 var(--serif); color:var(--gold); grid-row:span 2; min-width:26px; } #chapters .meter { grid-column:1/-1; margin-top:4px; } #chapters [aria-expanded=true] { border-color:var(--gold); } #sections { grid-column:1/-1; border:1px solid var(--gold); border-radius:16px; padding:18px 20px; display:grid; gap:10px; } #sections h3 { font-size:24px; } #sections .wanted { outline:2px solid var(--gold); outline-offset:6px; border-radius:8px; }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<nav aria-label="Main menu"><a id="logo" href="#home" data-to="home">Math_Reps</a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Where do I go?</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav>
+<div data-view="home">
+<header class="hero">
+  <div><div class="host"><button class="coach" id="coach"></button><div><h1 id="guest">Math_Reps</h1><p id="say" aria-live="polite">Hi! Getting your page ready…</p></div></div>
+    <section class="mine" id="mine" aria-label="Your page"></section>
+    <div class="stats"><div><b id="streak">0</b><span>day streak</span></div><div><b id="todayN">0</b><span>reps today</span></div><div><b id="dueN">0</b><span>cards due</span></div></div></div>
+  <section id="cosmos" aria-labelledby="cosmosTitle"><div id="heavens"></div><svg id="hands" viewBox="0 0 520 296" role="group" aria-label="Two hands. Each fingertip is a step from counting to the cosmos"></svg>
+    <div id="step"><h2 id="cosmosTitle">From ten fingers to the cosmos</h2><h3 id="stepName"></h3><p id="stepText"></p><p id="stepEq"></p></div></section>
+</header>
+<div class="grid">
+  <section class="card w12" id="exam" hidden></section>
+  <section class="card w5" id="right"><h2>Right answers</h2><div class="stats3"><div><b id="rWeek">0</b><span>this week</span></div><div><b id="rBefore">0</b><span>last week</span></div><div><b id="rMonth">0</b><span>last 30 days</span></div></div><p class="muted small" id="rNote"></p></section>
+  <section class="card w7" id="nextUp"><h2>Suggested to study next</h2><div id="suggest" class="rows"></div></section>
+  <section class="card w12" id="else"><h2>Want to study something else?</h2><p class="muted">Type any topic. A broad one, like “calculus”, gets you a map of it and where to start. A narrow one, like “the chain rule”, gets you step-by-step lessons.</p>
+    <form id="topicForm" class="row"><input id="topic" maxlength="200" minlength="2" required autocomplete="off" aria-label="A topic to study" placeholder="What do you want to learn?"><button class="go">Make my lesson</button></form><div id="asked" class="rows" aria-live="polite"></div></section>
+</div>
+<details id="more"><summary>More: desk preview, modules and activity</summary><div class="grid">
+  <section class="card w7"><h2>Your desk</h2>
+    <div class="view"><video id="video" autoplay muted playsinline hidden></video><div class="frame" id="frame" hidden></div><span class="live" id="live" hidden>Live</span><span class="hint" id="hint" hidden></span>
+      <div class="off" id="off"><svg class="euclid" viewBox="0 0 260 220" role="img" aria-label="Euclid, drawing a triangle with a compass">
+<g stroke="#2c2733" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 218C48 170 74 146 112 146S174 170 172 218Z" fill="#f6f1e4"/><path d="M74 156Q120 180 150 218M92 149Q140 168 166 200" fill="none" stroke="#c4b896" stroke-width="3"/><path d="M66 164L132 218H100L56 184Z" fill="#b8473f"/>
+<ellipse cx="112" cy="92" rx="50" ry="54" fill="#f2c9a4"/>
+<path d="M62 92C56 130 74 172 112 178C150 172 168 130 162 92C156 112 146 118 134 116Q112 106 90 116C78 118 68 112 62 92Z" fill="#dcdce4"/>
+<path d="M62 84C54 52 78 34 112 34S170 52 162 84C156 70 148 64 142 62Q112 54 82 62C74 64 68 72 62 84Z" fill="#dcdce4"/>
+<path d="M60 70Q112 42 164 70" fill="none" stroke="#5fa04b" stroke-width="6"/><g fill="#7cc060" stroke-width="2.5"><ellipse cx="74" cy="58" rx="9" ry="5" transform="rotate(-50 74 58)"/><ellipse cx="94" cy="49" rx="9" ry="5" transform="rotate(-30 94 49)"/><ellipse cx="130" cy="49" rx="9" ry="5" transform="rotate(30 130 49)"/><ellipse cx="150" cy="58" rx="9" ry="5" transform="rotate(50 150 58)"/></g>
+<path d="M100 134Q112 143 124 134" fill="#b3434f" stroke-width="3"/><path d="M109 96Q104 110 112 112" fill="none" stroke-width="3"/></g>
+<g class="lids" fill="#2c2733"><circle cx="93" cy="92" r="6"/><circle cx="131" cy="92" r="6"/></g>
+<g fill="none" stroke="#f4b63f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path class="trace" pathLength="100" d="M190 188L250 188L220 136Z"/><path class="trace" pathLength="100" d="M220 136A35 35 0 1 1 219.9 136" stroke="#7eabff"/></g>
+<g class="compass" stroke="#2c2733" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M196 92L182 152M196 92L216 148" stroke="#dfe4f2" stroke-width="5"/><circle cx="196" cy="90" r="6" fill="#f4b63f"/><path d="M160 186Q184 158 194 112" fill="none" stroke-width="22"/><path d="M160 186Q184 158 194 112" fill="none" stroke="#f2c9a4" stroke-width="14"/></g></svg><strong>Euclid’s ready to line up your page</strong><p id="offText">Line up your notebook before a check, then type /desk to Claude and double-tap the page whenever you want a look. The picture stays in this window and isn’t saved or sent.</p><button class="go" id="camOn">Turn on camera</button></div></div>
+    <div class="row" id="camBar" hidden><button id="camOff">Turn off</button><button id="flip">Turn picture around</button><select id="cams" class="btn" aria-label="Camera"></select></div>
+    <div class="row end"><span class="muted small">Ask your coach:</span><button class="chip" data-copy="/desk">/desk</button><button class="chip" data-copy="/check">/check</button><button class="chip" data-copy="/legal">/legal</button><button class="chip" data-copy="/explain">/explain</button><button class="chip" data-copy="/problem">/problem</button></div>
+  </section>
+  <section class="card w5" id="nextCard"><h2>Next module</h2><div id="next" class="row" style="flex-direction:column;align-items:flex-start"></div><div id="todo"></div></section>
+  <section class="card w12"><h2>Last 14 days</h2><div class="bars" id="bars" role="img"></div><div class="axis small muted"><span id="from"></span><span>Today</span></div><p class="small muted" id="barNote">Timed reps and quiz answers. Hover a bar for its count.</p></section>
+</div></details>
+</div>
+<div data-view="practice" hidden><header class="top"><h1>Practice</h1><p class="muted">Get faster at what you know, and fix the slips that keep coming back.</p></header><div class="grid">
+  <section class="card w12" id="myweek"><div class="row"><div><h2>My week</h2><p class="muted" id="myweekSays"></p></div><a class="btn go" id="myweekGo" href="/myweek">Start</a></div></section>
+  <section class="card w12" id="algebra"><div><h2>Algebra Reps</h2><p class="muted">Pick a chapter, then a section. Each one shows you how, gets you started, and has you practice until it sticks.</p></div><div class="row"><a class="btn" href="/rewrites">Legal rewrites, all kinds mixed</a></div><div id="chapters"></div></section>
+  <section class="card w7" id="practiceCard"><h2>Reps and quizzes</h2><div id="practice" style="display:contents"></div></section>
+  <section class="card w5" id="slips"><h2>What trips you up</h2><div id="kinds" style="display:contents"></div></section>
+  <section class="card w7" id="quick"><h2>Quick card</h2><button class="flip3" id="card" aria-label="Flashcard: press to flip"><span class="inner"><span class="face" id="front"></span><span class="face back" id="back"></span></span></button><div class="row" id="grade" style="visibility:hidden"><button id="again">Again</button><button class="go" id="got">Got it</button></div></section>
+  <section class="card w5" id="week"><h2>Weekly quiz</h2><div id="weekly" class="row"></div></section>
+</div></div>
+<div data-view="lookup" hidden><header class="top"><h1>Look up</h1><p class="muted">Find a formula, a sign or a word.</p></header><div class="grid">
+  <section class="card w6"><h2>Equations</h2><p>Every formula here: its pieces, when it holds and what it’s for.</p><p class="muted">Use it when you need a formula, or aren’t sure you’re allowed to use it.</p><div class="row end"><a class="btn go" href="/data/lessons/library.html">Find an equation</a></div></section>
+  <section class="card w6"><h2>Signs and words</h2><p>What each sign and word means, and how that changes between subjects.</p><p class="muted">Use it when you can’t read a line because of one sign or word.</p><div class="row end"><a class="btn go" href="/symbols">Find a sign or word</a></div></section>
+  <section class="card w12 modes"><div><h2>See how it works</h2><p class="muted">Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p></div><div class="row"><a class="btn" href="/modes#collapse">Collapse</a><a class="btn" href="/modes#sub">Substitute</a><a class="btn" href="/modes#relate">Relate</a><a class="btn" href="/modes#symbols">Symbols</a></div></section>
+</div></div>
+<div data-view="explore" hidden><header class="top"><h1>Explore</h1><p class="muted">See how it all fits together, and who worked it out.</p></header><div class="grid">
+  <section class="card w12" id="map"><h2>How it all connects</h2>
+    <div class="plan"><svg id="floor" viewBox="0 0 400 560" role="group" aria-label="Map of mathematics as a cathedral. Choose a subject or a corridor"></svg>
+      <div><h3 id="wn"></h3><p id="wd" class="muted"></p><div id="link" aria-live="polite"></div><div id="doors"></div>
+        <div class="row"><a class="btn" id="pieces" href="/mypage#links" hidden>How the pieces on my page connect</a></div></div></div></section>
+  <section class="card w12 modes"><div><h2>The Cathedral of Mathematics</h2><p class="muted">Walk through the map. Your topics light its windows. Your reps turn it gold.</p></div><a class="btn go" href="/cathedral">Enter</a></section>
+  <section class="card w12" id="guests"><h2>Today’s guests</h2><div id="visitors"></div><div id="talk" hidden aria-live="polite"></div></section>
+</div></div>
+</main>
+<dialog id="guide" class="panel" aria-labelledby="guideTitle"><div class="setHead"><h2 id="guideTitle">Where do I go?</h2><button data-close>Close</button></div>
+  <table><thead><tr><th>Tab</th><th>What it is</th><th>Use it when</th></tr></thead><tbody><tr><th scope="row"><a href="/mypage" id="guideMine">My page</a></th><td data-l="What it is">Your own problems from the last check, line by line, with hints.</td><td data-l="Use it when">You just had your work checked, or want to go back to it.</td></tr><tr><th scope="row"><a href="#practice">Practice</a></th><td data-l="What it is">Algebra Reps, chapter by chapter, and reps, flashcards and quizzes made from your topics and mistakes.</td><td data-l="Use it when">You understand it but you’re slow, or you keep making the same slip.</td></tr><tr><th scope="row"><a href="#lookup">Look up</a></th><td data-l="What it is">Every formula, sign and word, with what it means and when it holds.</td><td data-l="Use it when">You’re stuck on a line because of one formula, sign or word.</td></tr><tr><th scope="row"><a href="#explore">Explore</a></th><td data-l="What it is">The map of how subjects connect, the Cathedral, and today’s guests.</td><td data-l="Use it when">You wonder why you’re learning something, or want a break.</td></tr></tbody></table>
+  <p class="muted small">Not sure? Start with My page if you have work to fix, and Practice if you don’t. For help with a problem, double-tap your notebook while the desk camera is on.</p></dialog>
+<dialog id="settings" class="panel" aria-labelledby="setTitle"><div class="setHead"><h2 id="setTitle">Settings</h2><button data-close>Close</button></div>
+  <p id="setNote" role="status" class="muted small"></p>
+  <div id="setBody" hidden>
+    <label class="set"><span><b>Camera</b><small id="camSay"></small></span><select data-set="camera"></select></label>
+    <label class="set"><span><b>Microphone</b><small id="micSay"></small></span><select data-set="mic"></select></label>
+    <label class="set"><span><b>Ava’s voice</b><small>Ava speaks her feedback. It is always written on the page too.</small></span><select data-set="voice"><option value="on">On</option><option value="off">Off</option></select></label>
+    <label class="set"><span><b>How much help</b><small id="levelSay"></small></span><select data-set="level"><option value="1">1. Nudge</option><option value="2">2. Locate</option><option value="3">3. Hint</option><option value="4">4. Teach</option></select></label>
+    <label class="set"><span><b>Raised palm</b><small>Hold an open hand up for two seconds to have your page checked, like a double tap.</small></span><select data-set="palm"><option value="off">Off</option><option value="on">On</option></select></label>
+    <label class="set"><span><b>Flying duck</b><small>Dr. QuackEvoy flies over now and then with a tip.</small></span><select id="duckSet"><option value="on">On</option><option value="off">Stays on his laptop</option></select></label>
+    <div class="set"><span><b>Music</b><small>A Bach prelude, played quietly while the menu is open.</small></span><button id="music" aria-pressed="false">♪ Music off</button></div>
+    <p class="muted small">Camera, voice and palm changes apply the next time the desk camera starts. Page photos go to Claude to be read. What you say into the microphone is turned into text on this Mac, and only the text goes to Claude.</p>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="x-shader" id="deep">#version 300 es
+precision highp float;
+out vec4 o; uniform vec2 res, mid; uniform float time, rad, fade, reveal, side;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
+float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.7; a *= .5; } return s; }
+void main() {
+  vec2 px = gl_FragCoord.xy, g = px / res.y, uv = (px - mid) / rad;
+  // Clouds of gas, folded through themselves.
+  vec2 q = g * 1.7 + vec2(time * .003, 0); float w = fbm(q + 2.), n = fbm(q * 1.3 + w * 2.4), m = fbm(q * 2.6 - w * 1.8);
+  vec3 c = vec3(.007, .008, .024) + mix(vec3(.05, .07, .26), vec3(.30, .09, .32), smoothstep(.35, .7, w)) * smoothstep(.38, .85, n) * .75;
+  c += vec3(.03, .22, .30) * smoothstep(.45, .85, m) * smoothstep(.3, .7, n) * .55;
+  // Far stars.
+  for (int i = 0; i < 4; i++) { float s = 11. + 13. * float(i); vec2 u = g * s + float(i) * 17.3, id = floor(u), f = fract(u) - .5; float h = hash(id + float(i)); vec2 j = (vec2(hash(id + 3.1), hash(id + 7.7)) - .5) * .7;
+    float p = s / res.y, d = length(f - j), b = step(.66, h) * (pow(hash(id + 9.), 6.) * 2.2 + .16) * (.8 + .2 * sin(time * (.4 + h) + h * 40.));
+    vec3 tint = mix(vec3(.66, .78, 1.), vec3(1., .85, .66), hash(id + 4.)); c += tint * b * smoothstep(p * 1.5, 0., d); c += tint * b * b * exp(-d * 13.) * .06 * smoothstep(.34, .1, d); }
+  // The glow of the galaxy. Its arms follow a logarithmic spiral, r = a e^(b angle), seen at a slant.
+  float cs = cos(.36), sn = sin(.36); vec2 e = mat2(cs, -sn, sn, cs) * uv; e.y /= .44;
+  float r = max(length(e), 1e-3), ph = atan(e.y, e.x) - log(r) / .31 - time * .018, arm = pow(.5 + .5 * cos(2. * ph), 1.7);
+  float co = cos(time * .018), si = sin(time * .018); vec2 t = mat2(co, -si, si, co) * e; float cloud = fbm(t * 5. + 9.), lane = smoothstep(.45, .95, .5 + .5 * cos(2. * ph + 1.5)) * smoothstep(.3, .62, fbm(t * 9. + 4.));
+  float on = smoothstep(reveal + .12, reveal - .12, r), disc = exp(-r * 3.) * smoothstep(1.25, .5, r);
+  vec3 body = mix(vec3(1., .74, .42), vec3(.36, .50, 1.), smoothstep(.06, .5, r)); body = mix(body, vec3(1., .32, .58), smoothstep(.56, .8, cloud) * arm * smoothstep(.15, .4, r) * .7);
+  c *= 1. - .5 * disc * on; c += body * disc * on * (.25 + 2.7 * arm * smoothstep(.15, .75, cloud)) * (1. - .72 * lane);
+  float core = length(uv * vec2(1., 1.35)); c += vec3(1., .80, .52) * (exp(-core * 17.) * 1.9 + exp(-core * 5.5) * .34) * min(1., reveal * 2.5);
+  c += vec3(.30, .30, .85) * exp(-length(uv) * 1.9) * .13 * reveal;
+  c *= mix(1., smoothstep(-.15, .62, px.x / res.x), side * .6);
+  c = 1. - exp(-c * 1.45); c *= fade; c = pow(c, vec3(.84)); o = vec4(c + (hash(px + fract(time)) - .5) * .014, 1);
+}
+</script>
+<script type="x-shader" id="starsV">#version 300 es
+precision highp float;
+uniform vec2 res, mid, tips[10]; uniform float time, rad, reveal, lit, now, px; uniform int disc, dots;
+out vec4 tint; flat out ivec2 sign_; out float turn;
+uint seed; float rnd() { seed = seed * 747796405u + 2891336453u; uint w = ((seed >> ((seed >> 28u) + 4u)) ^ seed) * 277803737u; return float((w >> 22u) ^ w) / 4294967295.; }
+vec2 slant(vec2 p) { p.y *= .44; float c = cos(.36), s = sin(.36); return mat2(c, s, -s, c) * p; }
+void main() {
+  int id = gl_VertexID; seed = uint(id) * 7919u + 17u; rnd(); rnd(); sign_ = ivec2(-1); turn = 0.; vec2 at; float size;
+  if (id < disc) {   // a star in the galaxy
+    float a = rnd(), r = pow(a, 1.5) * 1.12 + .012, near = rnd() + rnd() + rnd() - 1.5, kind = rnd(), angle = log(r) / .31 + (rnd() < .5 ? 0. : 3.14159) + near * (kind < .28 ? 3.2 : .62) + time * .018;
+    at = mid + (slant(r * vec2(cos(angle), sin(angle))) + vec2(0, (rnd() - .5) * .10 * exp(-r * 5.))) * rad;
+    float b = pow(rnd(), 7.); vec3 c = mix(vec3(1., .80, .52), vec3(.62, .76, 1.), smoothstep(.08, .45, r + rnd() * .15)); if (rnd() < .05 && r > .2) c = vec3(1., .45, .66);
+    size = 1.1 + 2.6 * b; tint = vec4(c, (.16 + .9 * b) * smoothstep(reveal + .05, reveal - .05, r) * smoothstep(1.13, .75, r) * (.85 + .15 * sin(time * 1.3 + a * 90.)));
+  } else {   // something counted on a finger, on its way up
+    int k = id - disc, f = k % 10; bool mark = k >= dots; float t = fract(rnd() + time * (mark ? .042 : .03 + .035 * rnd())), wide = rnd() - .5, angle = rnd() * 6.283 + time * .018, far = .1 + .75 * rnd();
+    vec2 from = tips[f] + vec2(0, mark ? 40. : 6.) * px, to = mid + slant(far * vec2(cos(angle), sin(angle))) * rad, bend = vec2(mix(from.x, mid.x, .12) + wide * 70. * px, mix(from.y, mid.y, .72)); float u = 1. - t;
+    at = u * u * from + 2. * u * t * bend + t * t * to; at.x += sin(t * 9. + wide * 20.) * 5. * px * t * u * 4.;
+    float glow = step(float(f) + 1., lit + .001) * smoothstep(0., .07, t) * smoothstep(1., .82, t) * (abs(float(f) + 1. - now) < .5 ? 1.8 : .8); vec3 c = mix(vec3(1., .84, .52), vec3(.72, .86, 1.), t);
+    if (mark) { sign_ = ivec2((f + 1) % 10, 10 + int(rnd() * 21.99)); turn = smoothstep(.18, .36, t); size = mix(25., 11., t); tint = vec4(c, 1.15 * glow * smoothstep(.95, .6, t)); }
+    else { size = 1.2 + 1.6 * rnd(); tint = vec4(c, .55 * glow); }
+  }
+  gl_Position = vec4(at / res * 2. - 1., 0, 1); gl_PointSize = max(1., size * px);
+}
+</script>
+<script type="x-shader" id="starsF">#version 300 es
+precision highp float;
+in vec4 tint; flat in ivec2 sign_; in float turn; out vec4 o; uniform sampler2D signs; uniform float fade;
+float ink(int n) { return texture(signs, (vec2(n % 8, n / 8) + gl_PointCoord) / vec2(8, 4)).a; }
+void main() { float a = sign_.x < 0 ? smoothstep(.5, .1, length(gl_PointCoord - .5)) : mix(ink(sign_.x), ink(sign_.y), turn); o = vec4(tint.rgb * tint.a * a * fade, 1); }
+</script>
+<script nonce="__NONCE__" src="/music.js"></script>
+<script nonce="__NONCE__" src="/people.js"></script>
+<script nonce="__NONCE__" src="/map.js"></script>
+<script nonce="__NONCE__" src="/follow.js"></script>
+<script nonce="__NONCE__" src="/duck.js"></script>
+<script nonce="__NONCE__">
+musicButton(document.getElementById("music"));
+"use strict";
+const $ = id => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const post = (path, value) => fetch(path, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(value) });
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`, day = s => new Date(s + "T12:00");
+let S = null, stopOpen = false, seen = "", toastT, talkT;
+let guest = null;
+function host() { const g = guests(1)[0]; if (g === guest) return; guest = g; $("coach").innerHTML = portrait(g); $("coach").setAttribute("aria-label", `Today’s guest: ${g.name}. Click for a message`); $("guest").textContent = `Today’s guest: ${g.name}, ${g.years}`; }
+host(); setInterval(host, 60000);
+// ---------- the map ----------
+let wing = "calc", via = null, chosen = false;   // until you choose, the map opens at the subject of your page
+function plan() {
+  const c = CORRIDORS[via], here = S?.pages[0]?.wing;
+  $("floor").innerHTML = floorPlan(wing, via, here); $("wn").textContent = c ? `${WINGS[c[0]].n} ↔ ${WINGS[c[1]].n}` : WINGS[wing].n; $("wd").textContent = c ? "" : WINGS[wing].t + (wing === here ? " Your page is in here." : ""); $("link").replaceChildren();
+  if (c) { $("link").append(el("strong", "", c[3]), el("p", "", c[4])); if (c[5]) $("link").append(link(c[5][1], "/modes#" + encodeURI(c[5][0]), "btn go")); }
+  const go = (key, title, text) => { const b = el("button"); b.dataset[key[0]] = key[1]; b.append(el("b", "", title), text); return b; };
+  $("doors").replaceChildren(...(c ? [c[0], c[1]].map(k => go(["w", k], WINGS[k].n, "See everything it connects to")) : CORRIDORS.flatMap((k, i) => k[0] === wing || k[1] === wing ? [go(["c", i], "To " + WINGS[k[0] === wing ? k[1] : k[0]].n, k[3])] : [])));
+}
+function choose(e) { const g = e.target.closest("[data-w],[data-c]"); if (!g) return; const inMap = $("floor").contains(g), w = g.dataset.w; chosen = true; if (w) { wing = w; via = null; } else via = +g.dataset.c; plan(); (inMap ? w && $("floor").querySelector(`[data-w="${w}"]`) : $("doors").firstChild)?.focus({ preventScroll:true }); }
+$("floor").onclick = $("doors").onclick = choose; $("floor").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } };
+// Four places, one shown at a time. Older addresses such as #guests and #map=calc still work.
+const PLACES = { practice:"practice", practiceCard:"practice", algebra:"practice", myweek:"practice", lookup:"lookup", explore:"explore", map:"explore", guests:"explore" };
+function show(name) {
+  for (const v of document.querySelectorAll("[data-view]")) v.hidden = v.dataset.view !== name;
+  for (const a of document.querySelectorAll("nav [data-to]")) a.dataset.to === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  if (name !== "home" && stream) camStop("I turned the camera off when you left this page.");
+}
+function fromHash() {
+  const h = location.hash.slice(1), k = h.match(/^map=(\w+)$/)?.[1]; show(k ? "explore" : PLACES[h] || "home"); if (k && k in WINGS) { chosen = true; wing = k; via = null; plan(); }
+  if (k || h === "map" || h === "guests") $(k ? "map" : h).scrollIntoView(); else scrollTo(0, 0);
+}
+addEventListener("hashchange", fromHash);
+window.showCorridor = i => { chosen = true; via = i; plan(); history.pushState(null, "", "#map"); show("explore"); $("map").scrollIntoView({ block:"start", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }; addEventListener("popstate", fromHash);
+// ---------- today's guests: the host and the three from the cathedral ----------
+let visiting = "";
+function visitors() {
+  const all = guests(4), who = all.map(g => g.name).join(); if (who === visiting) return; visiting = who; $("talk").hidden = true;
+  $("visitors").replaceChildren(...all.map(g => { const b = el("button"); b.innerHTML = portrait(g); b.append(g.name, el("small", "", g.years)); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "talk");
+    b.onclick = () => { const open = b.getAttribute("aria-expanded") !== "true"; for (const x of $("visitors").children) x.setAttribute("aria-expanded", "false"); $("talk").hidden = !open; if (!open) return; b.setAttribute("aria-expanded", "true");
+      const a = el("p", "", g.answer), show = button("Think, then reveal", "go", () => { a.hidden = false; show.hidden = true; }); a.hidden = true; $("talk").replaceChildren(el("strong", "", g.name), el("p", "muted", g.about), el("p", "ask", g.ask), show, a); };
+    return b; }));
+}
+visitors(); setInterval(visitors, 60000);
+function toast(t) { $("toast").textContent = t; $("toast").classList.add("up"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("up"), 2600); }
+function say(t) { if ($("say").textContent === t) return; $("say").textContent = t; $("coach").classList.add("talk"); clearTimeout(talkT); talkT = setTimeout(() => $("coach").classList.remove("talk"), 1500); }
+function button(text, cls, fn) { const b = el("button", cls, text); b.onclick = fn; return b; }
+function link(text, href, cls = "btn") { const a = el("a", cls, text); a.href = href; return a; }
+async function act(what, on, words) { const r = await post("/action", { do:what, on }); if (r.ok) { hop(); toast(words); } else toast("That didn’t work. Try again."); refresh(); }
+function hop() { const g = $("coach"); g.classList.remove("hop"); void g.getBoundingClientRect(); g.classList.add("hop"); }
+document.addEventListener("click", async e => { const c = e.target.dataset?.copy; if (!c) return; try { await navigator.clipboard.writeText(c); toast(`Copied ${c}. Paste it to Claude.`); } catch { toast(`Type ${c} to Claude.`); } });
+
+function lines() {
+  const due = S.drills.reduce((n, d) => n + d.due, 0), today = S.activity.at(-1)[1], h = new Date().getHours(), out = [];
+  const hi = h < 5 ? "Still up?" : h < 12 ? "Good morning!" : h < 18 ? "Good afternoon!" : "Good evening!";
+  if (S.exam) { const n = Math.round((day(S.exam.date) - day(S.today)) / 864e5); if (n >= 0) out.push(`${S.exam.name} is ${n === 0 ? "today. You’ve got this!" : n === 1 ? "tomorrow. Keep it light today." : `in ${n} days.`}`); }
+  if (due) out.push(`${plural(due, "card")} ${due === 1 ? "is" : "are"} ready to review. Want to flip one?`);
+  out.push(today ? `${plural(today, "rep")} today. Nice work!` : "One small rep gets you going. Pick anything!");
+  if (S.streak > 1) out.push(`${S.streak} days in a row. Let’s keep it going!`);
+  if (S.unfixed) out.push(`You have ${plural(S.unfixed, "mistake")} to go back and fix.`);
+  if (!S.modules.length) out.push("Tell Claude what course you’re in, and I’ll line up what’s next.");
+  out.splice(1, 0, guest.about); out.push("A puzzle for you: " + guest.ask, "The answer: " + guest.answer);
+  out[0] = hi + " " + out[0]; return out;
+}
+let lineAt = 0;
+const long = () => $("say").textContent.length > 90 ? 2 : 1; let wait = 0;
+const chat = () => { if (S && !stream) { const l = lines(); say(l[lineAt++ % l.length]); } };
+$("coach").onclick = () => { hop(); chat(); }; setInterval(() => { if (++wait >= long()) { wait = 0; chat(); } }, 14000);   // longer messages stay up longer
+
+function draw() {
+  $("streak").textContent = S.streak; $("todayN").textContent = S.activity.at(-1)[1]; $("dueN").textContent = S.drills.reduce((n, d) => n + d.due, 0);
+  // Your last equation
+  const mine = S.pages[0], M = $("mine"); $("navMine").hidden = !mine; $("pieces").hidden = !mine?.links; M.replaceChildren();
+  const cur = S.working || S.last;
+  if (cur) {   // problems are written by Claude as MathML; the page's security policy blocks any script in them
+    const eq = el("div", "eq"), row = el("div", "row"), ask = text => { const b = el("button", "", text); return b; }; eq.innerHTML = cur.problem; M.append(el("span", "muted small", `Last equation you worked on · ${cur.topic}`), eq);
+    if (mine) row.append(link("Get back in", "/mypage", "btn go")); else { const b = ask("Get back in"); b.className = "go"; b.dataset.copy = "Let’s pick up where I left off."; row.append(b); }
+    if (S.similar) row.append(link("Try similar problems", S.similar)); else { const b = ask("Try similar problems"); b.dataset.copy = `Make me some problems like my last one (${cur.topic}).`; row.append(b); }
+    M.append(row); const where = cur.status || cur.stopped; if (where) { const d = el("details"); d.append(el("summary", "", "Where you stopped"), el("p", "small", where)); d.open = stopOpen; d.ontoggle = () => stopOpen = d.open; M.append(d); }
+  } else if (mine) M.append(el("span", "muted small", "Your page"), el("h3", "", mine.title), link("Get back in", "/mypage", "btn go"));
+  else M.append(el("h3", "", "No equation yet"), el("p", "muted", "With /desk running, double-tap your notebook. Your last equation shows up here, with a quick way back to it."));
+  // Right answers, what next
+  const X = S.xp; for (const i of ["right", "nextUp"]) $(i).hidden = !X; $("else").hidden = !S.study;
+  if (S.study) asked(); if (S.algebra) algebra();
+  if (X) {
+    const { week, before, month } = X.right; $("rWeek").textContent = week.total; $("rBefore").textContent = before.total; $("rMonth").textContent = month.total;
+    $("rNote").textContent = week.total ? `This week: ${plural(week.problems, "problem")} on paper and ${plural(week.quiz, "quiz answer")}.` : "Get one right on paper or in a quiz and it counts here.";
+    $("suggest").replaceChildren(...S.suggest.map(x => { const d = el("div"), t = el("div"); t.append(el("b", "", x.title), el("span", "muted small", x.why)); let go; if (x.url) go = link(x.do, x.url); else { go = el("button", "", x.do); go.dataset.copy = x.say; } go.setAttribute("aria-label", `${x.do}: ${x.title}`); d.append(t, go); return d; }));
+    if (!S.suggest.length) $("suggest").append(el("p", "muted", "Tell Claude your course or paste your syllabus, and what to study next shows up here."));
+  }
+  if (!chosen && mine?.wing) wing = mine.wing; plan();
+  // My week: slips of the last 7 days, with new problems
+  const V = S.myweek, back = V.back && day(V.back).toLocaleDateString("en-US", { weekday:"long" });
+  $("myweekSays").textContent = V.ready ? `${plural(V.slips, "slip")} from this week, with new problems of the same kind. ${V.ready} ready now.` : V.slips > V.waiting ? `${plural(V.slips - V.waiting, "slip")} from this week. New problems can be written for ${V.slips - V.waiting === 1 ? "it" : "them"}.` : V.waiting ? `Nothing to do today. ${V.waiting === 1 ? "One problem comes" : V.waiting + " problems come"} back, ${V.waiting === 1 ? "" : "the first "}on ${back}.` : "Nothing to go over. A slip you make lands here, with new problems like it.";
+  $("myweekGo").textContent = V.ready ? "Start" : "Open"; $("myweekGo").classList.toggle("go", V.ready > 0);
+
+  // Weekly quiz
+  const w = S.week, K7 = $("weekly"), when = day(w.next).toLocaleDateString("en-US", { weekday:"long", month:"short", day:"numeric" }); K7.replaceChildren();
+  if (w.ready) K7.append(el("h3", "", "Your quiz is ready"), el("p", "muted", "Made from what you missed or weren’t sure about."), link("Take the quiz", `/data/quizzes/${w.ready}.html`, "btn go"));
+  else { K7.append(el("p", "", w.collected ? `${plural(w.collected, "thing")} collected this week. Your quiz is made on ${when}.` : `Nothing collected yet this week. Anything you miss or mark “not sure” lands here, and turns into a quiz on ${when}.`)); if (w.questions) K7.append(button("Quiz me now", "", () => act("quiz-now", null, "Your quiz is ready"))); }
+  // Next module
+  const todo = S.modules.filter(m => !m.done), m = todo[0], N = $("next"); N.replaceChildren(); $("todo").replaceChildren();
+  if (m) {
+    N.append(el("span", "muted small", m.course), el("h3", "", m.title)); if (m.method) N.append(el("p", "", "Method: " + m.method)); if (m.why) N.append(el("p", "muted", m.why)); if (m.reps) N.append(el("p", "", "Suggested reps: " + m.reps));
+    const r = el("div", "row"); if (m.drill && S.drills.some(d => d.name === m.drill)) r.append(link("Start reps", `/data/drills/${m.drill}.html`, "btn go")); r.append(button("Mark done", "", () => act("done", m.id, `${m.title}: done!`))); N.append(r);
+    const done = S.modules.length - todo.length, bar = el("div", "meter"), fill = el("i"); fill.style.width = done / S.modules.length * 100 + "%"; bar.style.width = "100%"; bar.append(fill); N.append(bar, el("span", "muted small", `${done} of ${S.modules.length} done`));
+    for (const x of todo.slice(1, 5)) { const i = el("div", "item"); i.append(el("span", "", x.title), button("Do next", "", () => act("next", x.id, `${x.title} is up next`))); $("todo").append(i); }
+  } else {
+    N.append(el("h3", "", S.modules.length ? "All done!" : "What are you studying?"), el("p", "muted", "Tell Claude your course or paste your syllabus. Your modules and their reps will appear here."));
+    const b = el("button", "go", "Copy a starter message"); b.dataset.copy = "Here’s my syllabus. Plan my modules and give each one suggested reps: "; N.append(b);
+  }
+  // Exam
+  const E = $("exam"); E.hidden = !S.exam; E.replaceChildren();
+  if (S.exam) { const n = Math.round((day(S.exam.date) - day(S.today)) / 864e5); E.append(el("h2", "", S.exam.name), el("h3", "", n > 1 ? `${n} days to go` : n === 1 ? "Tomorrow" : n === 0 ? "Today" : "Finished"));
+    for (const [d, p] of Object.entries(S.exam.days).sort().filter(([d, p]) => d >= S.today || !p.done).slice(0, 7)) { const r = el("div", "day" + (d === S.today ? " today" : "") + (p.done ? " done" : "")); r.append(el("b", "", day(d).toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" })), el("span", "", p.text)); if (!p.done) r.append(button("Done", "", () => act("day-done", d, "Checked off!"))); E.append(r); } }
+  drawCard();
+  // Activity
+  const top = Math.max(4, ...S.activity.map(a => a[1])); $("bars").replaceChildren(...S.activity.map(([d, n]) => { const i = el("i", n ? "" : "zero"); i.style.height = n / top * 100 + "%"; i.title = `${day(d).toLocaleDateString("en-US", { month:"short", day:"numeric" })}: ${plural(n, "rep")}`; return i; }));
+  $("bars").setAttribute("aria-label", "Reps per day: " + S.activity.map(a => a.join(" ")).join(", ")); $("from").textContent = day(S.activity[0][0]).toLocaleDateString("en-US", { month:"short", day:"numeric" });
+  // Practice
+  const P = $("practice"); P.replaceChildren();
+  for (const d of S.drills) { const i = el("div", "item"); i.append(el("span", "", d.title), el("span", "muted small", `${d.finished}/${d.chunks} chunks today`), link("Start", `/data/drills/${d.name}.html`, "btn go")); P.append(i); }
+  for (const q of S.quizzes) { const i = el("div", "item"); i.append(el("span", "", q.title), el("span", "muted small", q.answered ? `${Math.round(q.right / q.answered * 100)}% right` : plural(q.items, "question")), link("Start", `/data/quizzes/${q.name}.html`, "btn go")); P.append(i); }
+  if (!P.children.length) P.append(el("p", "muted", "Ask Claude for /reps, /flashcards or /find-mistake."));
+  // Mistakes
+  const K = $("kinds"); K.replaceChildren();
+  if (S.mistakes.length) { for (const [k, n] of S.mistakes.slice(0, 5)) { const r = el("div", "kind"), i = el("i"); i.style.width = n / S.mistakes[0][1] * 100 + "%"; r.append(el("span", "", k), i, el("b", "", n)); K.append(r); } K.append(el("p", "muted small", `Last 30 days. ${S.unfixed} still to fix.`)); const b = el("button", "end", "Practice these"); b.dataset.copy = "/practice"; K.append(b); }
+  else K.append(el("p", "muted", "Nothing logged yet. After a few checks, you’ll see which slips come up most, such as signs or setup."));
+}
+
+// ---------- Algebra Reps ----------
+const wanted = new URLSearchParams(location.search).get("section"); let openChapter = wanted ? +wanted.split(".")[0] : null, algebraShown = "";
+const SECTION = { new:"", learning:"Learning", mastered:"Mastered", refresh:"Time to refresh" };
+function algebra() {
+  const now = JSON.stringify([S.algebra, openChapter, S.study.listening]); if (now === algebraShown) return; algebraShown = now;
+  const at = document.activeElement?.dataset?.key; $("chapters").replaceChildren(...S.algebra.map(c => { const done = c.sections.filter(s => s.state === "mastered" || s.state === "refresh").length, b = button("", "", () => { openChapter = openChapter === c.n ? null : c.n; algebra(); }), m = el("div", "meter"), f = el("i"); f.style.width = done / c.sections.length * 100 + "%"; m.append(f);
+    b.dataset.key = "c" + c.n; b.setAttribute("aria-expanded", openChapter === c.n); b.append(el("b", "", c.n), el("span", "", c.title), el("span", "muted small", `${done} of ${c.sections.length} mastered`), m); return b; }));
+  const c = S.algebra.find(c => c.n === openChapter); if (!c) return; const box = el("div"); box.id = "sections"; $("chapters").querySelector(`[data-key="c${c.n}"]`).after(box);   // opens under the row of its chapter
+  box.append(el("h3", "", `Chapter ${c.n}: ${c.title}`), ...c.sections.map(s => { const r = el("div", "item"), going = s.asked && !s.ready; let go;
+    if (s.ready) go = link(s.state === "new" ? "Start" : "Open", "/algebra/" + s.n, "btn go"); else if (going) go = el("span", "muted small", S.study.listening ? "Claude is writing it. A few minutes." : "Saved. Type /study to Claude to start it."); else go = button("Write this lesson", "", async () => { let ok = false; try { ok = (await post("/study", { topic:s.ask })).ok; } catch {} toast(ok ? `Asked for ${s.n} ${s.title}` : "That couldn’t be sent. Is Math_Reps still running?"); refresh(); });
+    go.dataset.key = "s" + s.n; r.append(el("span", "", `${s.n}  ${s.title}`), el("span", "muted small", SECTION[s.state]), go); if (s.n === wanted) r.classList.add("wanted"); return r; }));
+  if (c.mixed) { const r = el("div", "item"), go = link("Start", "/algebra/mixed-" + c.n, "btn go"); go.dataset.key = "m" + c.n; r.append(el("span", "", "Mixed set"), el("span", "muted small", "Different sections, shuffled: which way would you go?"), go); box.append(r); }
+  if (wanted && !algebra.found) { algebra.found = true; box.scrollIntoView({ block:"center" }); }
+  if (at) document.querySelector(`[data-key="${at}"]`)?.focus();
+}
+
+// ---------- a topic for Claude ----------
+const announced = new Set(); let firstLook = true;
+function asked() {
+  const { listening, requests } = S.study;
+  $("asked").replaceChildren(...requests.map(r => { const d = el("div"), t = el("div"), going = r.status === "waiting" || r.status === "working", mine = r.topic.toLowerCase() === "my week: new problems", call = mine ? "/myweek" : "/study"; let go = el("span");
+    if (r.status === "done") go = link("Open", "/myweek", "btn go"); else if (r.status === "ready") go = link("Open", `/data/plans/${r.plan}.html`, "btn go"); else if (going && !listening) { go = el("button", "", "Copy " + call); go.dataset.copy = call; }
+    t.append(el("b", "", r.topic), el("span", "muted small", r.status === "ready" ? "Your lesson is ready." : r.status === "done" ? "Your new problems are ready." : r.status === "sorry" ? r.why : listening ? "Claude is writing this one. It shows up here by itself." : "Saved, but Claude isn’t listening. Type " + call + " to Claude and it will start on it.")); d.append(t, go);
+    if ((r.status === "ready" || r.status === "done") && !announced.has(r.id)) { announced.add(r.id); if (!firstLook) toast(`Ready: ${r.topic}`); } return d; })); firstLook = false;
+}
+$("topicForm").onsubmit = async e => { e.preventDefault(); const topic = $("topic").value.trim(); if (topic.length < 2) return; let ok = false; try { ok = (await post("/study", { topic })).ok; } catch {} if (ok) $("topic").value = ""; toast(ok ? "Sent to Claude" : "That couldn’t be sent. Is Math_Reps still running?"); refresh(); };
+
+let shown = null, flipping = false;
+function drawCard() {
+  if (flipping || $("card").classList.contains("open")) return;   // don't swap a card being read
+  const d = S.drills.find(d => d.card); shown = d ? { drill:d.name, ...d.card } : null;
+  $("card").disabled = !shown; $("front").innerHTML = shown ? shown.front : "All caught up! Cards return when it’s time to review them."; $("back").innerHTML = shown ? shown.back : "";
+}
+$("card").onclick = () => { if (!shown) return; const open = $("card").classList.toggle("open"); $("grade").style.visibility = open ? "" : "hidden"; };
+async function grade(ok) {
+  if (!shown || flipping) return; flipping = true;
+  try {
+    const path = "/progress/" + shown.drill, saved = await (await fetch(path)).json(), box = saved.cards?.[shown.id]?.box || 0, gaps = [1, 3, 7, 16, 35];   // same spacing as the reps page
+    (saved.cards ||= {})[shown.id] = ok ? { box:Math.min(box + 1, 4), due:Date.now() + gaps[box] * 864e5 } : { box:0, due:Date.now() + 6e5 };
+    if (!(await post(path, saved)).ok) throw 0;
+    if (ok) hop(); say(ok ? "Got it! That one can rest for a while." : "No problem. I’ll bring it back in ten minutes.");
+  } catch { toast("Couldn’t save that. Is Math_Reps still running?"); }
+  $("card").classList.remove("open"); $("grade").style.visibility = "hidden"; setTimeout(() => { flipping = false; refresh(true); }, 350);
+}
+$("got").onclick = () => grade(true); $("again").onclick = () => grade(false);
+
+async function refresh(force) {
+  try { const text = await (await fetch("/state")).text(); if (text !== seen || force) { const first = !S; seen = text; S = JSON.parse(text); draw(); if (first) chat(); } }
+  catch { say("I’ve lost touch with Math_Reps. Start it again with make."); seen = ""; }
+}
+refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 3000); addEventListener("focus", () => refresh());
+
+// ---------- settings ----------
+const LEVELS = { 1:"Says only whether you’re on track.", 2:"Names the line to look at again, not what’s wrong with it.", 3:"Names the kind of mistake and asks one leading question.", 4:"Explains the idea with a different example." };
+let setN = 0;
+async function fillSettings(note = "") {
+  const mine = ++setN, say = text => { $("setNote").textContent = text; }; if ($("setBody").hidden) say("Looking for cameras and microphones…");
+  let s; try { const r = await fetch("/settings"); if (!r.ok) throw r; s = await r.json(); } catch (e) { if (mine === setN) { $("setBody").hidden = true; say(e.status === 404 ? "Settings need the newest version. Close Math_Reps and start it again with make." : "I’ve lost touch with Math_Reps. Start it again with make."); } return; }
+  if (mine !== setN) return;   // a newer answer is on its way
+  const pick = n => document.querySelector(`[data-set="${n}"]`), kinds = { "desk view":"sees your desk", webcam:"webcam", phone:"phone", "built in, faces you":"faces you" };
+  for (const [n, first] of [["camera", "Choose for me"], ["mic", "Same as this Mac"]]) {
+    const d = s[n]; pick(n).replaceChildren(new Option(first, "auto"), ...d.found.map(x => new Option(x.kind ? `${x.name} (${kinds[x.kind] || x.kind})` : x.name, x.id)));
+    if (d.missing) pick(n).append(new Option(`${d.chosen.name} (not connected)`, d.chosen.id)); pick(n).value = d.chosen ? d.chosen.id : "auto";
+  }
+  for (const n of ["voice", "level", "palm"]) pick(n).value = s[n];
+  const used = s.camera.found.find(c => c.used), at = s.camera.found.find(c => c.id === s.camera.chosen?.id);
+  $("camSay").textContent = s.camera.missing ? "That camera isn’t connected. Connect it or choose another." : at?.kind === "built in, faces you" ? "This one faces you, so it can’t see your page unless a mirror points it down." : used ? `Checks will use ${used.name}.` : s.camera.found.length ? "None of these can see your desk by itself. Connect a webcam, or choose one." : "No camera found. Connect a webcam.";
+  $("micSay").textContent = s.mic.missing ? "That microphone isn’t connected. Connect it or choose another." : s.mic.found.length ? "Used only when you explain a step out loud." : "No microphone found.";
+  $("levelSay").textContent = LEVELS[s.level] || ""; $("setBody").hidden = false; say(note);
+}
+$("openSettings").onclick = () => { $("settings").showModal(); $("duckSet").value = window.duck?.flies() ? "on" : "off"; fillSettings(); };
+$("duckSet").onchange = () => { window.duck?.settle($("duckSet").value === "on"); $("setNote").textContent = "Saved."; };
+$("openGuide").onclick = () => { $("guideMine").closest("tr").hidden = !S?.pages.length; $("guide").showModal(); };
+for (const d of document.querySelectorAll(".panel")) d.onclick = e => { if (e.target === d || e.target.closest("a, [data-close]")) d.close(); };
+for (const p of document.querySelectorAll("[data-set]")) p.onchange = async () => { let ok = false; try { ok = (await post("/settings", { set:p.dataset.set, to:p.value })).ok; } catch {} fillSettings(ok ? "Saved." : "That couldn’t be saved, so nothing changed."); };
+try { navigator.mediaDevices?.addEventListener("devicechange", () => { if ($("settings").open) fillSettings(); }); } catch {}
+
+// ---------- camera ----------
+let stream = null, timer = null, stopAt = null, before = null, steady = 0;
+const eye = document.createElement("canvas"); eye.width = 64; eye.height = 48; const pen = eye.getContext("2d", { willReadFrequently:true });
+try { $("video").classList.toggle("flip", localStorage.getItem("mathreps:flip") === "1"); } catch {}
+function camStop(text) {
+  stream?.getTracks().forEach(t => t.stop()); stream = null; clearInterval(timer); clearTimeout(stopAt); $("video").srcObject = null; before = null;
+  for (const i of ["video", "frame", "live", "hint", "camBar"]) $(i).hidden = true; $("off").hidden = false; if (text) $("offText").textContent = text;
+}
+async function camStart(id) {
+  $("camOn").disabled = true;
+  try {
+    let list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+    // Camera names stay hidden until permission is given, so ask once, then let go of whichever camera that was.
+    if (!list.some(d => d.label)) { const ask = await navigator.mediaDevices.getUserMedia({ video:true }); ask.getTracks().forEach(t => t.stop()); list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput"); }
+    // The one chosen last time, then Desk View, then the only camera that isn't the one facing you.
+    let last = null; try { if (id) localStorage.setItem("mathreps:camera", id); last = localStorage.getItem("mathreps:camera"); } catch {}
+    const others = list.filter(d => !/desk view|facetime|macbook|imac|built-?in|integrated|front/i.test(d.label));
+    const use = id || list.find(d => d.deviceId === last)?.deviceId || list.find(d => /desk view/i.test(d.label))?.deviceId || (others.length === 1 ? others[0].deviceId : null);
+    if (!use) {
+      camStop(list.length ? "Choose the camera that can see your page." : "I can’t find a camera. Connect a webcam, then try again.");
+      if (list.length) { $("cams").replaceChildren(new Option("Choose a camera…", ""), ...list.map(d => new Option(d.label, d.deviceId))); $("camBar").hidden = false; }
+      return;
+    }
+    camStop();
+    stream = await navigator.mediaDevices.getUserMedia({ video:{ deviceId:{ exact:use }, width:{ ideal:1920 } } });
+    stream.getVideoTracks()[0].onended = () => camStop("The camera stopped. Turn it on again when you’re ready.");
+    $("cams").replaceChildren(...list.map(d => new Option(d.label, d.deviceId, false, d.deviceId === use)));
+    $("video").srcObject = stream; for (const i of ["video", "frame", "live", "hint", "camBar"]) $(i).hidden = false; $("off").hidden = true; $("hint").textContent = "Starting…";
+    timer = setInterval(watch, 400); stopAt = setTimeout(() => camStop("I turned the camera off after 10 minutes."), 6e5); hop(); say("I can see your desk! Slide your page inside the dashed frame.");
+  } catch (e) { camStop(e.name === "NotAllowedError" ? "Camera access is blocked. Allow it in the address bar, and in System Settings under Privacy & Security > Camera." : "The camera didn’t start. Another app may be using it."); }
+  finally { $("camOn").disabled = false; }
+}
+function watch() {
+  if ($("video").readyState < 2) return;
+  pen.drawImage($("video"), 0, 0, 64, 48); const p = pen.getImageData(0, 0, 64, 48).data, g = new Uint8Array(3072); let bright = [], moved = 0;
+  for (let i = 0; i < 3072; i++) { g[i] = (p[i * 4] * 3 + p[i * 4 + 1] * 6 + p[i * 4 + 2]) / 10; bright.push(g[i]); if (before && Math.abs(g[i] - before[i]) > 22) moved++; }
+  before = g; bright.sort((a, b) => a - b); steady = moved < 40 ? steady + 1 : 0;
+  $("hint").textContent = bright[2700] < 80 ? "It’s dark. Add some light" : steady < 3 ? "Hold still…" : "Steady, light is good";
+}
+$("camOn").onclick = () => camStart(); $("camOff").onclick = () => { camStop("Camera off. Turn it on whenever you want to line up a page."); say("Camera’s off. What’s next?"); };
+$("cams").onchange = () => { if ($("cams").value) camStart($("cams").value); }; $("flip").onclick = () => { const f = $("video").classList.toggle("flip"); try { localStorage.setItem("mathreps:flip", f ? "1" : "0"); } catch {} };
+addEventListener("pagehide", () => camStop());
+document.addEventListener("visibilitychange", () => { if (document.hidden && stream) camStop("I turned the camera off while you were in another tab."); });
+
+// ---------- from ten fingers to the cosmos ----------
+// Ten fingertips, ten steps. As each one lights, more of the galaxy appears.
+const STEPS = [
+  ["Count", "", "Ten fingers gave us ten digits. Everything after this is built on them.", "1, 2, 3, … 10"],
+  ["Measure the Earth", "about 240 BC", "Eratosthenes found the size of the planet from a shadow, an angle and one long road.", "360° ÷ 7.2° = 50"],
+  ["Pace the planets", "1619", "Kepler saw that a planet’s distance from the Sun sets the length of its year.", "T<sup>2</sup> ∝ a<sup>3</sup>"],
+  ["Join Earth and sky", "1687", "Newton showed that the pull that drops an apple also holds the Moon.", "F = G m<sub>1</sub>m<sub>2</sub> / r<sup>2</sup>"],
+  ["Predict a comet", "1758", "Halley worked out when a comet would return. It came back after his death, as he said it would.", "1531, 1607, 1682, … 1758"],
+  ["Find a planet on paper", "1846", "Uranus strayed from its path. The math said where to look, and there was Neptune.", "less than 1° away"],
+  ["Learn what light is", "1865", "Maxwell’s equations held a wave, and it moved at the speed of light.", "c = 1 / √(μ<sub>0</sub>ε<sub>0</sub>)"],
+  ["Bend space and time", "1915", "Einstein’s equation says that matter curves the space and time around it.", "G<sub>μν</sub> = 8πG T<sub>μν</sub> / c<sup>4</sup>"],
+  ["Watch the universe grow", "1929", "The farther away a galaxy is, the faster it moves away from us.", "v = H<sub>0</sub> d"],
+  ["Feel black holes collide", "2015", "Detectors caught a ripple in space that Einstein’s equations had predicted a century before.", "h ≈ 10<sup>−21</sup>"]];
+const calm = matchMedia("(prefers-reduced-motion:reduce)"); let stepAt = 0, litAt = performance.now() + 900, held = false;
+// The left hand, little finger first: base, joint, tip and width. The right hand is its mirror image.
+const FINGERS = [[[80, 186], [62, 148], [45, 112], 29], [[100, 172], [89, 116], [81, 66], 33], [[124, 167], [124, 104], [125, 44], 34], [[148, 173], [157, 118], [168, 68], 33], [[150, 232], [190, 200], [217, 156], 34]];
+const hand = flip => { const at = ([x, y]) => `${flip ? 520 - x : x} ${y}`, palm = `M${at([80, 188])}L${at([102, 176])}L${at([146, 176])}L${at([156, 228])}L${at([142, 264])}L${at([98, 264])}Z`, arm = `M${at([120, 262])}L${at([120, 330])}`;
+  const lines = FINGERS.map(([a, b, c]) => `M${at(a)}Q${at(b)} ${at(c)}`), layer = (cls, more) => lines.map((d, i) => `<path class="${cls}" d="${d}" stroke-width="${FINGERS[i][3] + more}"/>`).join("") + `<path class="${cls}" d="${palm}" stroke-width="${36 + more}"${cls === "skin" ? ' style="fill:#0c0d22"' : ""}/><path class="${cls}" d="${arm}" stroke-width="${76 + more}"/>`;
+  return `<g mask="url(#wrist)">${layer("edge", 0)}${layer("skin", -3.5)}${FINGERS.map(([a, b, c]) => `<path class="bone" d="M${at([120, 252])}L${at(a)}Q${at(b)} ${at(c)}"/><circle class="joint" cx="${at(a).split(" ")[0]}" cy="${a[1]}" r="2.6"/>`).join("")}<circle class="joint" cx="${flip ? 400 : 120}" cy="252" r="3.4"/></g>`; };
+const TIPS = [...FINGERS.map(f => f[2]), ...FINGERS.map(f => [520 - f[2][0], f[2][1]]).reverse()];
+$("hands").innerHTML = `<defs><radialGradient id="spark"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".3" stop-color="#f0cb7e" stop-opacity=".55"/><stop offset="1" stop-color="#f0cb7e" stop-opacity="0"/></radialGradient><linearGradient id="fadeout" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="wrist" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="296"><path d="M0 0H520V296H0Z" fill="url(#fadeout)"/></mask></defs>${hand(false)}${hand(true)}`
+  + TIPS.map(([x, y], i) => `<g class="tip" role="button" tabindex="0" data-n="${i}" aria-pressed="false" aria-label="${i + 1}. ${STEPS[i][0]}"><circle class="ring" cx="${x}" cy="${y}" r="21"/><circle class="glow" cx="${x}" cy="${y}" r="17"/><circle class="star" cx="${x}" cy="${y}" r="3.6"/><text x="${x}" y="${y - 20}">${i + 1}</text></g>`).join("");
+const tipOf = i => $("hands").querySelector(`[data-n="${i}"]`);
+function step(i) { stepAt = i; const [name, when, text, eq] = STEPS[i]; $("stepName").textContent = `${i + 1}. ${name}${when ? `, ${when}` : ""}`; $("stepText").textContent = text; $("stepEq").innerHTML = eq; for (let n = 0; n < 10; n++) tipOf(n).setAttribute("aria-pressed", n === i); }
+function press(e) { const t = e.target.closest(".tip"); if (!t || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); held = true; $("step").setAttribute("aria-live", "polite"); step(+t.dataset.n); }
+$("hands").onclick = press; $("hands").onkeydown = press; step(0);
+const litNow = ms => calm.matches ? 10 : Math.max(0, Math.min(10, (ms - litAt) / 620));
+if (calm.matches) for (let i = 0; i < 10; i++) tipOf(i).classList.add("lit"); else for (let i = 0; i < 10; i++) setTimeout(() => tipOf(i).classList.add("lit"), 900 + 620 * (i + 1));
+// The story moves on by itself until you press a finger.
+setInterval(() => { if (!held && !calm.matches && !document.hidden && !$("cosmos").matches(":hover, :focus-within") && $("cosmos").offsetWidth) step((stepAt + 1) % 10); }, 12000);
+
+// Drawn at reduced size, and not at all while the page is hidden.
+{
+  const view = $("sky"), gl = view.getContext("webgl2", { antialias:false, powerPreference:"low-power" }), DISC = 26000, DOTS = 1500, MARKS = 110;
+  let sky = null, stars = null, drawn = -1e3, scale = Math.min(1, 1500 / innerWidth), late = 0, was = "";
+  const program = (vertex, fragment, names) => {
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }, prog = gl.createProgram(), parts = [make(gl.VERTEX_SHADER, vertex), make(gl.FRAGMENT_SHADER, fragment)];
+    parts.forEach(s => gl.attachShader(prog, s)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error("The sky failed: " + parts.map(s => gl.getShaderInfoLog(s)).join("")); return null; }
+    const U = { prog }; for (const n of names) U[n] = gl.getUniformLocation(prog, n); return U;
+  };
+  const build = () => {
+    const all = ["res", "mid", "time", "rad", "fade", "reveal"], text = id => $(id).textContent.trim(); gl.bindVertexArray(gl.createVertexArray());
+    sky = program("#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}", text("deep"), [...all, "side"]); stars = program(text("starsV"), text("starsF"), [...all, "tips", "lit", "now", "px", "disc", "dots"]);
+    // Digits and signs, drawn once onto a small sheet: 8 across, 4 down.
+    const sheet = document.createElement("canvas"); sheet.width = 512; sheet.height = 256; const p = sheet.getContext("2d"); p.font = "44px 'Iowan Old Style', Palatino, serif"; p.textAlign = "center"; p.textBaseline = "middle"; p.fillStyle = "#fff";
+    [..."0123456789+−×÷=√π∑∫∞Δθφ∂λ≈eix∇∈∀"].forEach((c, i) => p.fillText(c, i % 8 * 64 + 32, (i >> 3) * 64 + 34));
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.blendFunc(gl.ONE, gl.ONE); was = "";
+  };
+  const paint = ms => {
+    requestAnimationFrame(paint); if (!sky) return;
+    const box = $("cosmos").getBoundingClientRect(), h = $("hands").getBoundingClientRect(), home = box.width > 0, spot = [box.top, box.left, innerWidth, innerHeight, stepAt].join(), moved = spot !== was; if (!moved && (calm.matches || ms - drawn < 40)) return;
+    if (!moved && ms - drawn > 75 && ms - drawn < 500) { if (++late > 15 && scale > .3) { scale *= .8; late = 0; } } else late = Math.max(0, late - 1);
+    drawn = ms; was = spot;
+    const w = Math.round(innerWidth * scale), v = Math.round(innerHeight * scale); if (view.width !== w || view.height !== v) { view.width = w; view.height = v; gl.viewport(0, 0, w, v); }
+    // At home the galaxy sits above the hands. In the other places it fills the sky, dimmed so you can read.
+    const x = home ? box.left + box.width / 2 : innerWidth * .6, y = home ? box.top + (h.top - box.top) * .5 : innerHeight * .42, lit = litNow(ms), size = home ? Math.min(box.width * .78, 460) : Math.max(innerWidth, innerHeight) * .62;
+    const set = U => { gl.useProgram(U.prog); gl.uniform2f(U.res, w, v); gl.uniform2f(U.mid, x * scale, (innerHeight - y) * scale); gl.uniform1f(U.rad, size * scale); gl.uniform1f(U.time, calm.matches ? 40 : ms / 1000 + 40); gl.uniform1f(U.reveal, home ? .07 + (lit / 10) ** 1.7 * 1.18 : 1.25); gl.uniform1f(U.fade, home ? Math.max(.5, Math.min(1, 1 - scrollY / innerHeight * .6)) : .5); };
+    set(sky); gl.uniform1f(sky.side, home && innerWidth > 900 ? 1 : 0); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!stars) return;
+    set(stars); gl.uniform1f(stars.px, scale); gl.uniform1f(stars.lit, lit); gl.uniform1f(stars.now, stepAt + 1); gl.uniform1i(stars.disc, DISC); gl.uniform1i(stars.dots, DOTS);
+    gl.uniform2fv(stars.tips, TIPS.flatMap(([a, b]) => [(h.left + a / 520 * h.width) * scale, (innerHeight - h.top - b / 520 * h.width) * scale])); gl.enable(gl.BLEND); gl.drawArrays(gl.POINTS, 0, home ? DISC + DOTS + MARKS : DISC);
+  };
+  if (gl) { view.addEventListener("webglcontextlost", e => { e.preventDefault(); sky = null; }); view.addEventListener("webglcontextrestored", build); build(); requestAnimationFrame(paint); }
+}
+fromHash();
+</script>
+<script nonce="__NONCE__" src="/jargon.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Yours alone: progress, mistakes, pages made from your work, your settings, and the Lean library (7.7 GB)
+data/
+.claude/settings.local.json
+
+# The agents' sessions, and what the IT engineer knows about this Mac
+org/
+
+# Photos and films never belong here
+*.jpg
+*.jpeg
+*.heic
+*.mov
+*.mp4
+*.m4a
+
+# Built or left behind by programs
+bin/
+__pycache__/
+.DS_Store

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page only shows what is written into it. It may ask Math_Reps on this Mac which page to show next, and nothing else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; media-src data:; img-src data:; connect-src 'self'; script-src 'nonce-__NONCE__'">
+<title>Facet</title>
+<style>/*KATEX*/</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="bar"><a id="menu" class="home" href="/" hidden>☰ Menu</a><a id="mine" class="home" href="/mypage" hidden>← My page</a><b>Facet</b><nav id="nav" aria-label="Facets"></nav><button id="roles" aria-pressed="false" title="Parameter, placeholder, running total, short name …">What each symbol does</button></header>
+<div id="busy" role="status" hidden></div>
+<div id="now" hidden><strong id="nowkind"></strong><span id="noweq"></span><span id="nowwas" role="status" hidden></span><nav id="nowall" aria-label="Problems on your page"></nav></div>
+<main>
+  <section id="start">
+    <p><a id="back" hidden>← All problems</a></p>
+    <h1 id="title"></h1>
+    <div id="problem"></div>
+    <div id="intro" class="result"><strong id="where"></strong><div id="result"></div></div>
+    <dl id="useful" hidden><div><dt>Why it’s useful</dt><dd id="usewhy"></dd></div><div><dt>When to use it</dt><dd id="usewhen"></dd></div></dl>
+    <p id="toapplied" hidden><a href="#applied">Where it’s used in real life ↓</a></p>
+    <p id="doubt" hidden><button id="unsure" aria-pressed="false">I’m not sure about this one</button> <span class="lead" role="status">Puts it in your weekly quiz.</span></p>
+    <div id="work"></div>
+  </section>
+  <section id="pieces" data-nav="Equation"><div class="head"><h2>The equation, piece by piece</h2></div>
+    <p class="inwords" id="inwords"></p>
+    <div class="anatomy" id="anatomy"></div>
+  </section>
+  <section id="ladder" data-nav="If you have"><div class="head"><h2>If you have this, you can get that</h2><button id="allhave">I have everything I start with</button><button id="nohave">Clear</button></div>
+    <p class="lead">Press a piece you already have. Every row that lights up is something you can work out now.</p><div id="have"></div><ol id="rungs"></ol><div id="backward"></div><div id="ties"></div></section>
+  <section id="walk" data-nav="Steps"><div class="work">
+    <div><div class="head"><h2>Every step, in order</h2></div>
+      <div id="controls"><button class="go" id="next">Start</button><button id="pause" hidden>Pause</button><button id="again" disabled>Say it again</button><button id="voice" aria-pressed="true">Voice on</button><span id="count" aria-live="polite"></span></div>
+      <p id="hint" class="lead"></p>
+      <ol id="steps"></ol></div>
+    <div id="picture"><h2>What it looks like</h2><p id="caption"></p><div class="legend" id="legend"></div><div id="visual"></div><div class="tip" id="tip" hidden></div><div id="under"></div>
+      <p id="geometry"></p><div id="play" hidden><h3>Change it yourself</h3><div id="playmath"></div><div id="playview"></div><div id="playset"></div><button id="playback">Put it back</button></div><p><a id="graph" hidden>Graph this yourself</a></p>
+      <details id="values" hidden><summary>Table of values</summary><div class="scroll"><table></table></div></details></div>
+  </div></section>
+  <section id="more" hidden><h2>Want more?</h2><p class="lead">Nothing here is needed to fix your page. Open what you’re curious about.</p><div id="morelist"></div></section>
+  <section id="changes" data-nav="Changes"><h2>Everything that changed, in order</h2><p class="lead">A piece on the left is only sitting there. On the right, it has been used. From then on, the statement holds the new piece.</p>
+    <div class="scroll"><table class="wide" id="became"><thead><tr><th>Step</th><th>It was</th><th>Now it is</th><th>What happened</th><th>What that does from here on</th></tr></thead><tbody></tbody></table></div></section>
+  <section id="applied" data-nav="Uses"><h2>Why it’s useful</h2><div id="cases"></div></section>
+  <section id="symbols" data-nav="Symbols"><h2>What each symbol is, and how to get it</h2><div class="scroll"><table class="wide" id="table"><thead><tr><th>Symbol</th><th>What it is here</th><th>How to get it</th><th>Here it equals</th><th>In Lean</th><th>Used in</th></tr></thead><tbody></tbody></table></div></section>
+  <section id="links" data-nav="Connections"><div class="head"><h2>How the pieces make each other</h2><button id="build">Build it from the start</button><button id="whole" hidden>Show it all</button></div>
+    <p class="lead">Each number is one move. Point at a piece to see everything it is made from.</p><div id="map"></div><ol id="how"></ol></section>
+  <section id="equations" data-nav="Equations"><div class="head"><h2 id="eqtitle">Equations behind this</h2><input id="find" type="search" placeholder="Find an equation, a symbol or a use" hidden><a id="every" href="library.html">See every equation</a></div><div id="cards"></div></section>
+  <section id="lean" data-nav="Lean"><div class="head"><h2>The same thing in Lean</h2><button id="quiz" aria-pressed="false">Quiz me: hide the meanings</button><button id="copylean">Copy the Lean code</button></div>
+    <p class="lead">Lean is a language for math that a computer can check. Read it line by line beside the math you know. Point at any word to see what it means and how to type it.</p>
+    <p class="verdict" id="verdict"></p><div class="scroll"><table class="wide" id="code"><thead><tr><th>On paper</th><th>In Lean</th><th>Read it as</th></tr></thead><tbody></tbody></table></div><p id="ask"></p></section>
+  <section id="signs" data-nav="Signs"><div class="head"><h2>Every sign and word on this page</h2><a id="allsigns" href="/symbols" hidden>The whole glossary</a></div><div class="scroll"><table class="wide"><thead><tr><th>Sign or word</th><th>What it means</th><th>Why it's useful</th><th>In Lean</th><th>Type it as</th><th>In other places</th></tr></thead><tbody></tbody></table></div></section>
+</main>
+<aside id="card" role="tooltip" hidden></aside>
+<script type="application/json" id="data">__LESSON__</script>
+<script nonce="__NONCE__">/*SCRIPT*/</script>
+<script nonce="__NONCE__">/*JARGON*/</script>
+</body>
+</html>

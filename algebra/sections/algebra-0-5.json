@@ -1,0 +1,494 @@
+{
+ "kind": "section",
+ "section": "0.5",
+ "topic": "Roots",
+ "skill": "working with square roots",
+ "goal": "find a side from a square's area, tell a root from the solutions of an equation, and simplify expressions with roots.",
+ "useful": {
+  "why": "If you know a square's area, you can find its side. You need the length that gives that area when you multiply it by itself.",
+  "when": "Look for a known square and an unknown length. When you already have a root sign, look inside it first. A product and a sum call for different moves.",
+  "where": [
+   [
+    "Tiling",
+    "The face of a square tile has area $196$ square centimeters. Its side is $\\sqrt{196}=14$ centimeters."
+   ],
+   [
+    "Digital images",
+    "A square image contains $65536$ pixels in a grid with as many rows as columns. You can find its width from the count: $\\sqrt{65536}=256$ pixels."
+   ],
+   [
+    "Measurement",
+    "A sensor reports the square of a velocity component as $169$ square meters per square second. Its magnitude is $13$ meters per second. To give the component a sign, you also need its direction."
+   ]
+  ],
+  "without": "You could check a proposed length by squaring it, but you would still need a way to write the exact length when the area is not a perfect square."
+ },
+ "idea": "\\p{side}{\\sqrt{\\p{area}{x^2}}}=\\p{distance}{|x|}",
+ "inwords": "For any real $x$, a square of area $x^2$ has side length $|x|$, the distance from $x$ to zero.",
+ "pieces": [
+  {
+   "id": "area",
+   "tex": "\\p{area}{x^2}",
+   "name": "the area",
+   "means": "Squaring a real number gives an area of zero or more. Opposite numbers give the same area."
+  },
+  {
+   "id": "side",
+   "tex": "\\p{side}{\\sqrt{x^2}}",
+   "name": "the side length",
+   "means": "The square root sign asks for the one nonnegative number with that square. A real square root needs a nonnegative number inside."
+  },
+  {
+   "id": "distance",
+   "tex": "\\p{distance}{|x|}",
+   "name": "the distance from zero",
+   "means": "Use $x$ if $x\\geq 0$. Use $-x$ if $x<0$. Both give a nonnegative length."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "side",
+   "from": [
+    "area"
+   ],
+   "how": "Take the square root of the area to find the nonnegative side length."
+  },
+  {
+   "to": "distance",
+   "from": [
+    "side"
+   ],
+   "how": "The number under this root is $x^2$. Write the length as $|x|$ so it works on either side of zero."
+  }
+ ],
+ "back": [
+  {
+   "to": "side",
+   "from": [
+    "distance"
+   ],
+   "how": "Write the distance $|x|$ as $\\sqrt{x^2}$. Both give the nonnegative length whose square is $x^2$."
+  },
+  {
+   "to": "area",
+   "from": [
+    "side"
+   ],
+   "how": "Multiply the side length by itself to get the area back."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.4",
+   "why": "Squaring a product squares each factor. That lets you check what comes out of a root."
+  },
+  {
+   "to": "0.3",
+   "why": "Once two terms have the same root, you can collect them just as you collect terms with the same letter."
+  },
+  {
+   "to": "16.2",
+   "why": "Absolute value keeps the distance from zero when you no longer know the original sign."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A negative input and one length",
+   "problem": "Find $\\sqrt{(-5)^2}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{(-5)^2}}",
+     "after": "\\sqrt{\\x{(-5)(-5)}}",
+     "legal": "squaring means multiplying a number by itself"
+    },
+    {
+     "do": "Multiply inside the root.",
+     "kind": "evaluate",
+     "before": "\\sqrt{\\x{(-5)(-5)}}",
+     "after": "\\sqrt{\\x{25}}",
+     "legal": "a negative times a negative is positive"
+    },
+    {
+     "do": "Take the root.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{25}}",
+     "after": "\\x{5}",
+     "legal": "$5^2 = 25$, and the root sign always means the one that isn't negative",
+     "then": "You put in $-5$ and got $5$, its distance from zero. That is why $\\sqrt{x^2}$ is $|x|$ and not always $x$."
+    }
+   ],
+   "end": "The square and the root don't simply cancel. The square forgot the minus, and the root can't bring it back."
+  },
+  {
+   "title": "The equation asks a different question",
+   "problem": "Find every real $x$ with $x^2=25$.",
+   "answers": [
+    {
+     "x": "-5"
+    },
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Take the square root on both sides.",
+     "kind": "both sides",
+     "before": "x^2=25",
+     "after": "\\x{\\sqrt{x^2}}=\\x{\\sqrt{25}}",
+     "op": "\\sqrt{\\phantom{x}}",
+     "legal": "both sides are nonnegative and equal square roots have equal squares"
+    },
+    {
+     "do": "Write the left side as a distance.",
+     "kind": "rewrite",
+     "before": "\\x{\\sqrt{x^2}}=\\sqrt{25}",
+     "after": "\\x{|x|}=\\sqrt{25}",
+     "legal": "$|x|$ is nonnegative and its square is $x^2$ for every real $x$"
+    },
+    {
+     "do": "Find the length on the right.",
+     "kind": "evaluate",
+     "before": "|x|=\\x{\\sqrt{25}}",
+     "after": "|x|=\\x{5}",
+     "legal": "$5$ is nonnegative and $5^2=25$"
+    },
+    {
+     "do": "Look five units in each direction from zero.",
+     "kind": "rewrite",
+     "before": "\\x{|x|=5}",
+     "after": "\\x{x=-5\\text{ or }x=5}",
+     "legal": "a positive distance from zero picks out one point on each side"
+    }
+   ],
+   "end": "Both values fit the first line: $(-5)^2=25$ and $5^2=25$."
+  },
+  {
+   "title": "Find the square factor before you collect",
+   "problem": "Simplify $\\sqrt{175}+3\\sqrt{7}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Look for a square that divides the number inside.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{175}}+3\\sqrt{7}",
+     "after": "\\sqrt{\\x{25\\cdot7}}+3\\sqrt{7}",
+     "legal": "$25\\cdot7=175$"
+    },
+    {
+     "do": "Write one root for each factor.",
+     "kind": "rewrite",
+     "before": "\\x{\\sqrt{25\\cdot7}}+3\\sqrt{7}",
+     "after": "\\x{\\sqrt{25}\\cdot\\sqrt{7}}+3\\sqrt{7}",
+     "legal": "both factors are nonnegative, so the product of their roots is nonnegative and its square is $25\\cdot7$",
+     "then": "This is why $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$ for real $a\\geq0$ and $b\\geq0$. You need both conditions to write the two separate real roots."
+    },
+    {
+     "do": "Take the root of the square factor.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{25}}\\cdot\\sqrt{7}+3\\sqrt{7}",
+     "after": "\\x{5}\\cdot\\sqrt{7}+3\\sqrt{7}",
+     "legal": "$5$ is nonnegative and $5^2=25$"
+    },
+    {
+     "do": "Count the copies of the same root.",
+     "kind": "rewrite",
+     "before": "\\x{5\\cdot\\sqrt{7}+3\\sqrt{7}}",
+     "after": "\\x{(5+3)\\sqrt{7}}",
+     "legal": "both terms have exactly the same factor $\\sqrt{7}$"
+    },
+    {
+     "do": "Add the counts.",
+     "kind": "evaluate",
+     "before": "\\x{(5+3)}\\sqrt{7}",
+     "after": "\\x{8}\\sqrt{7}",
+     "legal": "$5+3=8$"
+    }
+   ],
+   "end": "In the first line, the nonnegative number $5\\sqrt{7}$ has square $25\\cdot7=175$, so you have five copies of $\\sqrt{7}$ plus three more."
+  },
+  {
+   "title": "Keep the fraction's value",
+   "problem": "Write $\\frac{11}{\\sqrt{13}}$ without a root in the denominator.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Multiply by a fraction equal to one.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{11}{\\sqrt{13}}}",
+     "after": "\\x{\\frac{11}{\\sqrt{13}}\\cdot\\frac{\\sqrt{13}}{\\sqrt{13}}}",
+     "legal": "$13>0$ so $\\sqrt{13}$ is nonzero and dividing it by itself gives one"
+    },
+    {
+     "do": "Multiply the tops and multiply the bottoms.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{11}{\\sqrt{13}}\\cdot\\frac{\\sqrt{13}}{\\sqrt{13}}}",
+     "after": "\\x{\\frac{11\\sqrt{13}}{\\sqrt{13}\\cdot\\sqrt{13}}}",
+     "legal": "the denominators are nonzero and fractions multiply numerator by numerator and denominator by denominator"
+    },
+    {
+     "do": "Work out the product on the bottom.",
+     "kind": "evaluate",
+     "before": "\\frac{11\\sqrt{13}}{\\x{\\sqrt{13}\\cdot\\sqrt{13}}}",
+     "after": "\\frac{11\\sqrt{13}}{\\x{13}}",
+     "legal": "the square of the real square root of $13$ is $13$"
+    }
+   ],
+   "end": "Multiply your answer by the original denominator: $\\frac{11\\sqrt{13}}{13}\\cdot\\sqrt{13}=11$, the original numerator."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "A square patch has area $289$ square centimeters. Find its side in centimeters.",
+   "answers": [
+    {
+     "s": "17"
+    }
+   ],
+   "lines": [
+    "s=\\sqrt{289}",
+    "s=\\sqrt{\\x{17^2}}",
+    "s=\\x{17}"
+   ],
+   "move": "Call the side in centimeters $s$. A side is a length, so name it with the nonnegative square root of the area. Then look for a square you know."
+  },
+  {
+   "problem": "Find $\\sqrt{49+576}$.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{49+576}",
+    "\\sqrt{\\x{625}}",
+    "\\x{25}"
+   ],
+   "move": "The sign inside is a plus, so add inside first. Splitting would give $\\sqrt{49}+\\sqrt{576}=7+24=31$. Its square is $961$, not $625$."
+  },
+  {
+   "problem": "Find $-\\sqrt{(-14)^2}$.",
+   "answers": [],
+   "lines": [
+    "-\\sqrt{(-14)^2}",
+    "-\\x{|-14|}",
+    "-\\x{14}"
+   ],
+   "move": "Check which minus sign is outside the root. It stays in place while you find the distance inside."
+  },
+  {
+   "problem": "Simplify $\\sqrt{363}$.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{363}",
+    "\\sqrt{\\x{121\\cdot3}}",
+    "\\x{\\sqrt{121}\\cdot\\sqrt{3}}",
+    "\\x{11}\\cdot\\sqrt{3}"
+   ],
+   "move": "The digits add to a multiple of three. Try dividing by three and see whether the other factor is a square."
+  },
+  {
+   "problem": "Simplify $19\\sqrt{6}-8\\sqrt{6}$.",
+   "answers": [],
+   "lines": [
+    "19\\sqrt{6}-8\\sqrt{6}",
+    "\\x{(19-8)\\sqrt{6}}",
+    "\\x{11}\\sqrt{6}"
+   ],
+   "move": "The roots already match. Subtract the counts and leave the common root alone."
+  },
+  {
+   "problem": "Write $\\frac{7}{\\sqrt{19}}$ without a root on the bottom.",
+   "answers": [],
+   "lines": [
+    "\\frac{7}{\\sqrt{19}}",
+    "\\frac{7}{\\sqrt{19}}\\x{\\cdot\\frac{\\sqrt{19}}{\\sqrt{19}}}",
+    "\\x{\\frac{7\\sqrt{19}}{\\sqrt{19}\\cdot\\sqrt{19}}}",
+    "\\frac{7\\sqrt{19}}{\\x{19}}"
+   ],
+   "move": "The bottom needs a second copy of its root. Since the root is nonzero, you can multiply the top and bottom by it."
+  },
+  {
+   "problem": "Solve $x^2=0$.",
+   "answers": [
+    {
+     "x": "0"
+    }
+   ],
+   "lines": [
+    "x^2=0",
+    "\\x{x\\cdot x}=0",
+    "\\x{x=0}"
+   ],
+   "move": "Write the square as a product. For a real product to be zero, at least one factor must be zero. Here the two factors are the same."
+  }
+ ],
+ "rewrites": [
+  "root-of-square",
+  "root-both-sides",
+  "absolute-value",
+  "root-of-sum",
+  "factor-out",
+  "like-terms"
+ ],
+ "paper": [
+  {
+   "problem": "Find $\\sqrt{(-21)^2}$.",
+   "level": "easy",
+   "hints": [
+    "Which operation happens inside the root?",
+    "After squaring, choose the nonnegative number with that square."
+   ],
+   "answer": "$21$",
+   "check": [
+    "\\sqrt{(-21)^2}",
+    "21"
+   ]
+  },
+  {
+   "problem": "Solve $x^2=361$.",
+   "level": "easy",
+   "hints": [
+    "Which consecutive whole numbers have squares near $361$?",
+    "Once you have a length, think about both points that far from zero."
+   ],
+   "answer": "$x=-19$ or $x=19$",
+   "check": "x^2=361",
+   "answers": [
+    {
+     "x": "-19"
+    },
+    {
+     "x": "19"
+    }
+   ]
+  },
+  {
+   "problem": "Simplify $\\sqrt{441+343}$.",
+   "level": "medium",
+   "hints": [
+    "What operation connects the numbers under the root?",
+    "Work inside first. Compare the result with the squares of whole numbers near $30$."
+   ],
+   "answer": "$28$",
+   "check": [
+    "\\sqrt{441+343}",
+    "28"
+   ]
+  },
+  {
+   "problem": "Simplify $\\sqrt{637}$.",
+   "level": "medium",
+   "hints": [
+    "Look for a repeated prime factor.",
+    "Try dividing by seven. Does the quotient still have a factor of seven?"
+   ],
+   "answer": "$7\\sqrt{13}$",
+   "check": [
+    "\\sqrt{637}",
+    "7\\sqrt{13}"
+   ]
+  },
+  {
+   "problem": "Write $\\frac{15}{\\sqrt{27}}$ with a whole number in the denominator and no common factor left.",
+   "level": "exam",
+   "hints": [
+    "Look for a square factor on the bottom before you multiply.",
+    "Reduce any common number factors. Which root on the bottom still needs a partner?"
+   ],
+   "answer": "$\\frac{5\\sqrt{3}}{3}$",
+   "check": [
+    "\\frac{15}{\\sqrt{27}}",
+    "\\frac{5\\sqrt{3}}{3}"
+   ]
+  },
+  {
+   "problem": "Simplify $\\sqrt{392}-\\sqrt{162}+\\sqrt{32}$.",
+   "level": "exam",
+   "hints": [
+    "Look for a factor shared by all three numbers under the roots.",
+    "After taking out the square factors, keep the minus sign with the middle count."
+   ],
+   "answer": "$9\\sqrt{2}$",
+   "check": [
+    "\\sqrt{392}-\\sqrt{162}+\\sqrt{32}",
+    "9\\sqrt{2}"
+   ]
+  },
+  {
+   "problem": "Find every real $x$ such that $\\sqrt{(x-13)^2}=x-13$.",
+   "level": "contest",
+   "hints": [
+    "Which side of the equation has a sign you know before you choose $x$?",
+    "Call the expression inside the parentheses $u$. When does its distance from zero equal $u$ itself?"
+   ],
+   "answer": "Every $x\\geq13$.",
+   "unchecked": "The answer is an interval rather than a list of values. For x at least thirteen, the root equals x minus thirteen. For smaller x, the right side is negative and the root is not."
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which statement gives the value of the expression?",
+   "problem": "$\\sqrt{(-16)^2}$",
+   "choices": [
+    "Its value is $-16$.",
+    "Its value is $16$.",
+    "It has two values, $-16$ and $16$.",
+    "Its value is $256$."
+   ],
+   "right": 2,
+   "why": "The square inside is $256$. The root sign selects the nonnegative number with that square."
+  },
+  {
+   "kind": "method",
+   "problem": "Which multiplication keeps $\\frac{8}{\\sqrt{17}}$ equal to itself and gives a denominator of $17$ when you multiply the fractions?",
+   "choices": [
+    "Multiply by $\\frac{1}{\\sqrt{17}}$.",
+    "Multiply by $\\frac{17}{17}$.",
+    "Multiply by $\\frac{\\sqrt{17}}{\\sqrt{17}}$.",
+    "Multiply by $\\frac{\\sqrt{17}}{1}$."
+   ],
+   "right": 3,
+   "why": "You need a factor equal to one and another copy of the root on the bottom. The third fraction does both because $\\sqrt{17}$ is nonzero."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression has the same value?",
+   "problem": "$\\sqrt{36+64}$",
+   "choices": [
+    "$6+8$",
+    "$6+64$",
+    "$36+8$",
+    "$\\sqrt{100}$"
+   ],
+   "right": 4,
+   "why": "Add under the root first. The result is $10$. Taking the two roots separately would give $14$, whose square is $196$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which condition lets you write both separate square roots as real numbers?",
+   "problem": "$\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$",
+   "choices": [
+    "$a\\geq0$ and $b\\geq0$",
+    "Only the product $ab$ has to be nonnegative.",
+    "Only the sum $a+b$ has to be nonnegative.",
+    "It is enough that neither factor is zero."
+   ],
+   "right": 1,
+   "why": "Each separate root needs its own nonnegative input. Two negative factors can have a positive product even though neither has a real square root."
+  },
+  {
+   "kind": "choose",
+   "ask": "What do you get after collecting like roots?",
+   "problem": "$6\\sqrt{11}+4\\sqrt{11}$",
+   "choices": [
+    "$10\\sqrt{22}$",
+    "$24\\sqrt{11}$",
+    "$10\\sqrt{11}$",
+    "$10\\cdot11$"
+   ],
+   "right": 3,
+   "why": "You have six copies and four more copies of $\\sqrt{11}$. The count changes, but the size of each copy stays the same."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Turn a drill JSON file into a page of reps and flashcards: make_drill.py DRILL.json
+
+Writes data/drills/<name>.html, named after the JSON file. Format:
+  {"title", "definitions": [{"term", "html"}],
+   "chunks": [{"name", "cue", "html"}],                     short pieces to write again and again
+   "cards":  [{"id", "front", "back", "from": "mistake" | "work" | "key",
+              "sure": true}]}     sure: the user felt sure of the mistake, so the card comes first
+A chunk or card can have "graph": ["x^2", "2*x"] to get a “Graph this” button.
+Give a card the same id when you rebuild a drill, so its progress is kept.
+"""
+import json
+import os
+import secrets
+import sys
+import urllib.parse
+from pathlib import Path
+
+if len(sys.argv) != 2:
+    raise SystemExit(__doc__)
+source = Path(sys.argv[1])
+drill = json.loads(source.read_text(encoding="utf-8"))
+for key in ("title", "definitions", "chunks", "cards"):
+    if not drill.get(key):
+        raise SystemExit(f"drill is missing {key}")
+ids = [c["id"] for c in drill["cards"]]
+if len(ids) != len(set(ids)):
+    raise SystemExit("two cards share an id")
+if any(c.get("from") not in ("mistake", "work", "key") for c in drill["cards"]):
+    raise SystemExit('each card needs "from": mistake, work or key')
+drill["name"] = source.stem
+graph = "../../graph/graph.html"   # relative, so it works from a file and through the server
+for item in drill["chunks"] + drill["cards"]:
+    if item.get("graph"):
+        item["graph"] = graph + "#" + urllib.parse.urlencode([("f", f) for f in item["graph"]], quote_via=urllib.parse.quote)
+page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
+page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("__DRILL__", json.dumps(drill, ensure_ascii=False).replace("<", "\\u003c"))
+out = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data") / "drills" / f"{source.stem}.html"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(page, encoding="utf-8")
+print(out)

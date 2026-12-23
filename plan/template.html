@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; font-src data:; connect-src 'self'">
+<title>Study plan</title>
+<style>/*KATEX*/</style>
+<style>
+:root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; min-height:100vh; padding:20px 28px 120px; color:var(--ink); font:17px/1.6 system-ui, sans-serif; background:radial-gradient(ellipse at 80% 0%,#3a3170a0,#0000 45%) fixed, radial-gradient(ellipse at 10% 80%,#4b1b4a66,#0000 45%) fixed, #05050c; }
+main { max-width:820px; margin:auto; display:grid; gap:20px; } h1,h2,h3,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:400 24px/1.3 var(--serif); color:var(--gold); } h3 { font:400 20px/1.3 var(--serif); } main > * { min-width:0; }
+nav { display:flex; gap:22px; } a { color:var(--gold); } nav a { color:var(--ink); text-decoration:none; padding:8px 0; } header { display:grid; gap:10px; padding:26px 0 6px; } .muted { color:var(--muted); } .small { font-size:15px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; display:grid; gap:14px; } .card > * { min-width:0; } .card.done { border-color:#7fd6a466; } .card.here { border-color:var(--gold); }
+button { font:inherit; font-weight:600; font-size:16px; padding:10px 18px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); cursor:pointer; } button:hover { border-color:var(--gold); } button:disabled { cursor:default; } .go { background:var(--gold); border-color:var(--gold); color:#201703; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.lines { margin:0; padding:14px 18px 14px 40px; background:#c9cdf012; border-radius:14px; display:grid; gap:8px; overflow-x:auto; } .q { border-top:1px solid var(--line); padding-top:16px; display:grid; gap:10px; } .q .problem { font-size:20px; overflow-x:auto; overflow-y:hidden; }
+.choices { display:grid; gap:8px; } .choices button { text-align:left; border-radius:12px; font-weight:400; } .choices .right { border-color:var(--good); background:#12392a; } .choices .wrong { border-color:var(--bad); background:#42201f; }
+.checks { list-style:none; margin:0; padding:0; display:grid; gap:6px; } .checks li::before { content:"○"; color:var(--muted); display:inline-block; width:1.6em; } .checks .ok::before { content:"✓"; color:var(--good); font-weight:700; } .tag { font-size:14px; border:1px solid var(--line); border-radius:20px; padding:2px 11px; color:var(--muted); } .tag.on { color:var(--gold); border-color:var(--gold); } .head { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; }
+@media (max-width:560px) { body { padding-inline:16px; } .card { padding:20px 18px; } h1 { font-size:32px; } }
+/* A section of Algebra Reps. A piece that changes has one color, before and after. */
+.section { --p1:#62b0ff; --p2:#ff9a62; --p3:#5fd9b4; --p4:#f48ac0; --p5:#b9a2ff; --p6:#d9d36a; --s1:var(--p1); --s2:var(--p2); --s7:var(--p3); --s4:var(--p4); } .section main { max-width:900px; } .jump { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow-x:auto; padding:10px 0; background:#0a0a16f2; } .jump a { white-space:nowrap; color:var(--ink); text-decoration:none; font-size:15px; padding:6px 13px; border:1px solid var(--line); border-radius:20px; } .jump a:hover { border-color:var(--gold); } .section .card { scroll-margin-top:66px; }
+.katex [data-sym] { display:inline-block; padding-bottom:2px; border-bottom:3px solid var(--k); } .katex [data-box] { display:inline-block; padding:1px 4px; margin:0 3px; border-radius:7px; border:2px dashed var(--k,var(--p1)); background:color-mix(in srgb,var(--k,var(--p1)) 13%,transparent); } .to .katex [data-box], .now .katex [data-box] { border-style:solid; background:color-mix(in srgb,var(--k,var(--p1)) 30%,transparent); }
+.turn .katex [data-box]:has(.mfrac) { padding-block:5px; } .katex-display { margin:0; overflow-x:auto; overflow-y:hidden; padding:6px 0 11px; text-align:left; } .katex-display > .katex { text-align:left; font-size:1.3em; } .cases { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px 24px; } .cases dt { font-weight:700; } .cases dd { margin:0; color:var(--muted); }
+.moves { list-style:none; margin:0; padding:0; display:grid; gap:14px; } .move { border-left:3px solid var(--line); padding:2px 0 2px 18px; display:grid; gap:8px; } .move > * { min-width:0; } .turn { background:#c9cdf00f; border-radius:14px; padding:10px 18px; display:grid; gap:2px; } .turn > * { min-width:0; } .turn .by { color:var(--muted); font-size:15px; } .turn .by b { color:var(--p1); font-weight:600; } .pairs { display:flex; flex-wrap:wrap; gap:8px 12px; } .pairs > span { border:1.5px solid var(--k); border-radius:12px; padding:4px 12px; background:color-mix(in srgb,var(--k) 10%,transparent); } .end { border-left:3px solid var(--good); padding-left:14px; }
+.have { display:flex; flex-wrap:wrap; gap:8px; } .have button { border:2px solid var(--k); min-width:52px; } .have button[aria-pressed=true] { background:color-mix(in srgb,var(--k) 38%,#14152a); } .have [data-sym], .rung [data-sym] { border:0; padding:0; } .rung { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr); gap:6px 20px; align-items:center; padding:12px 16px; border-radius:14px; background:#c9cdf00f; border:2px solid transparent; } .rung.ready { border-color:var(--gold); } .rung.got { opacity:.6; } .chip { display:inline-block; border:2px solid var(--k); border-radius:12px; padding:1px 10px; margin:2px; } @media (max-width:640px) { .rung { grid-template-columns:minmax(0,1fr); } }
+.links { margin:0; padding:0; list-style:none; display:grid; gap:10px; } .written { display:grid; gap:2px; background:#c9cdf00f; border-radius:14px; padding:12px 18px; } .written .mine { opacity:.62; } .written > * { min-width:0; } .dots { display:flex; gap:7px; } .dots i { width:13px; height:13px; border-radius:50%; border:2px solid var(--gold); } .dots .on { background:var(--gold); } .sheet { display:grid; gap:12px; border-top:1px solid var(--line); padding-top:16px; } .sheet .problem { font-size:19px; } .stagebar { display:flex; flex-wrap:wrap; gap:8px; } .stagebar button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); }
+@media (prefers-reduced-motion:no-preference) { .move.fresh .to [data-box] { animation:land .7s ease-out; } @keyframes land { from { transform:scale(1.2); background:color-mix(in srgb,var(--k) 60%,transparent); } } }
+</style>
+</head>
+<body><main id="app"><nav id="menu" hidden><a href="/">☰ Menu</a><a href="/mypage">My page</a></nav></main>
+<script type="application/json" id="data">__PLAN__</script>
+<script nonce="__NONCE__">/*REWRITES*/</script>
+<script type="module" nonce="__NONCE__">
+const P = JSON.parse(document.getElementById("data").textContent), web = location.protocol === "http:", app = document.getElementById("app");
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; }, rich = (tag, cls, html) => { const e = el(tag, cls); e.innerHTML = html; return e; };
+const btn = (text, cls, fn) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; };
+let saved = {}; if (web) try { saved = await (await fetch("/progress/" + P.name)).json(); } catch {} saved.answers ||= [];
+let saving = Promise.resolve(); const store = () => { if (web) saving = saving.then(() => fetch("/progress/" + P.name, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(saved) })).then(facts).catch(() => {}); };
+const last = id => saved.answers.filter(a => a.id === id).at(-1), right = q => !!last(q.id)?.ok;
+document.title = P.topic + " · Math_Reps";
+
+// A question. The wording says what a wrong answer means; the reason is always shown.
+function question(q, after) {
+  const box = el("div", "q"), list = el("div", "choices"), end = el("div"), before = P.kind === "mixed" ? saved.answers.filter(a => a.id === q.id && a.at >= saved.from).at(-1) : last(q.id);
+  const show = (pick, fresh) => { [...list.children].forEach((b, i) => { b.disabled = true; if (i + 1 === q.right) b.classList.add("right"); else if (i + 1 === pick) b.classList.add("wrong"); });
+    const p = rich("p", "", `<b>${pick === q.right ? "Right." : "Not this time."}</b> ${q.why}`); end.replaceChildren(p, ...(pick === q.right ? [] : [btn("Try it again", "", () => { [...list.children].forEach(b => { b.disabled = false; b.className = ""; }); end.replaceChildren(); })])); end.style.cssText = "display:grid;gap:10px;justify-items:start"; if (fresh) after?.(); };
+  if (q.photo) box.append(q.photo); box.append(rich("div", "problem", q.problem), rich("p", "muted small", q.ask || "Which method fits best? Choose before you solve it."), list, end);
+  q.choices.forEach((c, i) => { const b = rich("button", "", c); b.type = "button"; b.onclick = () => { saved.answers.push({ id:q.id, at:Date.now(), ok:i + 1 === q.right, sure:i + 1 === q.right, pick:i + 1 }); store(); show(i + 1, true); }; list.append(b); });
+  if (before) show(before.pick); return box;
+}
+
+// Mastery, worked out by the server from everything saved.
+const STATES = { new:"New", learning:"Learning", mastered:"Mastered", refresh:"Time to refresh" }, meters = [];
+async function facts() { try { const s = await (await fetch("/state")).json(); for (const [skill, draw] of meters) draw(s.mastery?.[skill.toLowerCase()]); } catch {} }
+function meter(skill) { const t = el("span", "tag", "New"); meters.push([skill, m => { t.textContent = STATES[m?.state || "new"]; t.classList.toggle("on", m?.state === "mastered"); }]); return t; }
+
+function mastery() {
+  const list = el("ul", "checks"), word = el("p", "");
+  meters.push([P.skill, m => { const c = m?.checks || []; list.replaceChildren(...c.map(([t, ok]) => el("li", ok ? "ok" : "", t))); word.textContent = m?.state === "mastered" ? "You have shown all five. It stays yours as long as you use it now and then." : m?.state === "refresh" ? "You mastered this, but it has been over a month. One right answer brings it back." : "You’ve mastered this when all five are checked. It can’t happen in one day, and that’s on purpose."; }]);
+  return el("section", "card", el("div", "head", el("h2", "", "Mastery"), meter(P.skill)), word, list);
+}
+
+async function teach(topic, spot) {
+  spot.replaceChildren(el("p", "muted", "Sending…")); let id;
+  const say = (...kids) => spot.replaceChildren(el("p", "", ...kids));
+  try { const r = await fetch("/study", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ topic }) }); if (!r.ok) throw 0; } catch { return say("I couldn’t send that. Is Math_Reps still running?"); }
+  const look = async () => { try { const s = await (await fetch("/study")).json(), r = s.requests.find(r => id ? r.id === id : r.topic.toLowerCase() === topic.toLowerCase()); if (!r) return; id = r.id; if (r.status === "ready") { const a = el("a", "", "Open your lesson"); a.href = `/data/plans/${r.plan}.html`; return say(a); } if (r.status === "sorry") return say(r.why); say(s.listening ? "Claude is writing your lesson. It opens from here when it’s ready." : "Saved, but Claude isn’t listening. Type /study to Claude and it will start on it."); } catch {} setTimeout(look, 2500); }; look();
+}
+
+document.getElementById("menu").hidden = !web;
+if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then the answer. Which section it came from is said afterwards.
+  document.body.classList.add("section"); const all = P.items.map((_, i) => i), place = el("section", "card"); place.tabIndex = -1;
+  const begin = () => { saved.round = all.map(i => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); saved.from = Date.now(); store(); draw(); };
+  const now = q => saved.answers.filter(a => a.id === q.id && a.at >= saved.from).at(-1), first = q => saved.answers.find(a => a.id === q.id && a.at >= saved.from), focus = () => { place.focus({ preventScroll:true }); if (place.getBoundingClientRect().top < 0) place.scrollIntoView(); };
+  const draw = () => { const n = saved.round.findIndex(i => !now(P.items[i].solve)); if (n < 0) return summary(); one(n); };
+  const one = n => { const x = P.items[saved.round[n]], solve = el("div"), end = el("div", "row"), wide = "display:grid;gap:14px";
+    const finish = () => { const a = el("a", "", `${x.section} ${x.title}`); a.href = "/algebra/" + x.section; end.replaceChildren(btn(n + 1 < P.items.length ? "Next problem" : "See how it went", "go", () => { draw(); focus(); }), el("span", "muted small", "From "), a); };
+    const second = () => { solve.style.cssText = wide; solve.replaceChildren(question({ ...x.solve, problem:"" }, finish)); };
+    place.replaceChildren(el("p", "muted small", `Problem ${n + 1} of ${P.items.length}`), question({ ...x.method, ask:"Which way would you go? Choose before you write anything." }, second), solve, end); if (now(x.method)) second(); };
+  const summary = () => { const by = new Map(); for (const x of P.items) { const s = by.get(x.section) || { title:x.title, way:0, right:0, n:0 }; s.n++; s.way += !!first(x.method)?.ok; s.right += !!first(x.solve)?.ok; by.set(x.section, s); }
+    place.replaceChildren(el("h2", "", "How it went"), el("p", "muted", "Counted by your first answer."), ...[...by].map(([id, s]) => { const a = el("a", "", `${id} ${s.title}`); a.href = "/algebra/" + id; return el("div", "sheet", el("div", "head", a, el("span", "muted", `way to go ${s.way} of ${s.n} · answer ${s.right} of ${s.n}`)), el("p", "", s.way < s.n ? "Look at how to recognize it: “Why this is useful” in the lesson says when to reach for it." : s.right < s.n ? "You saw which way to go. Practice the writing out: the starting reps are for that." : "You knew the way and got there.")); }), el("div", "row", btn("Another round, in a new order", "go", () => { begin(); focus(); }))); };
+  app.append(el("header", "", el("p", "muted", `Algebra Reps · Chapter ${P.chapter}`), el("h1", "", P.topic), el("p", "", "Problems from different sections of this chapter, in no order. In a test nobody tells you which section it is from, so first say which way you would go.")), place);
+  if (saved.round?.length === P.items.length) draw(); else begin();
+} else if (P.kind === "section") {
+  document.body.classList.add("section"); const tint = n => `var(--p${n % 6 + 1})`, hue = new Map(P.pieces.map((p, i) => [p.id, tint(i)])), sym = id => P.pieces.find(p => p.id === id);
+  // A box keeps its color from the old line to the new one. If several pieces turn into one, or one goes into both sides, they share a color.
+  const color = box => { box.querySelectorAll("[data-sym]").forEach(e => e.style.setProperty("--k", hue.get(e.dataset.sym))); box.querySelectorAll(".turn").forEach(t => { const [a, b] = [".from", ".to"].map(c => [...t.querySelectorAll(c + " .katex-html [data-box]")]), one = a.length !== b.length; [a, b].forEach(row => row.forEach((e, i) => e.style.setProperty("--k", tint(one ? 0 : e.dataset.box - 1)))); }); return box; };
+  const card = (id, title, ...kids) => { const c = el("section", "card", el("h2", "", title), ...kids); c.id = id; return c; }, chip = id => { const c = rich("span", "chip", sym(id).tex); c.style.setProperty("--k", hue.get(id)); return c; };
+  const spots = [["why", "Why it’s useful"], ["pieces", "If you have this"], ["watch", "Worked examples"], ["start", "Starting reps"], ...(P.rewrites ? [["legal", "Legal rewrites"]] : []), ["paper", "On paper"], ["final", "Final check"], ["mastery", "Mastery"]];
+  app.append(el("header", "", el("p", "muted", `Algebra Reps · Chapter ${P.section.split(".")[0]}: ${P.chapter}`), el("h1", "", `${P.section} ${P.topic}`), rich("p", "", `<b>By the end you can</b> ${P.goal}`)));
+  const jump = el("nav", "jump", ...spots.map(([id, t]) => { const a = el("a", "", t); a.href = "#" + id; return a; })); jump.setAttribute("aria-label", "On this page"); app.append(jump);
+
+  const U = P.useful; app.append(card("why", "Why this is useful", rich("p", "", U.why), rich("p", "", `<b>When to reach for it:</b> ${U.when.replace(/^Reach for it /, "")}`), el("dl", "cases", ...U.where.map(([f, c]) => el("div", "", el("dt", "", f), rich("dd", "", c)))), rich("p", "", `<b>Without it:</b> ${U.without}`)));
+
+  // The ladder: mark what you have, and see what you can get.
+  const have = new Set(), rungs = [...P.ladder, ...(P.back || [])], made = new Set(P.ladder.map(r => r.to)), goal = P.ladder.at(-1).to, word = t => el("span", "muted small", t);
+  const row = r => el("div", "rung", el("div", "", word("If you have "), ...r.from.map(chip)), rich("div", "", r.how), el("div", "", word("you get "), chip(r.to), rich("span", "small", " " + sym(r.to).name))), rows = rungs.map(row);
+  const keys = P.pieces.map(p => { const b = rich("button", "", p.tex); b.type = "button"; b.title = p.name; b.style.setProperty("--k", hue.get(p.id)); b.onclick = () => { have.has(p.id) ? have.delete(p.id) : have.add(p.id); paint(); }; return b; }), next = el("p", ""); next.setAttribute("role", "status");
+  const paint = () => { keys.forEach((b, i) => b.setAttribute("aria-pressed", have.has(P.pieces[i].id))); const ready = rungs.filter(r => !have.has(r.to) && r.from.every(f => have.has(f))); rows.forEach((e, i) => { e.classList.toggle("ready", ready.includes(rungs[i])); e.classList.toggle("got", have.has(rungs[i].to)); }); next.innerHTML = have.has(goal) ? "You have what you were after." : ready.length ? `You can get ${sym(ready[0].to).name} now. Do the marked step, then press it.` : "Press the pieces you already have."; }; paint();
+  const list = el("dl", "cases", ...P.pieces.map(p => el("div", "", el("dt", "", chip(p.id), " " + p.name), rich("dd", "", p.means))));
+  const links = el("ul", "links", ...P.links.map(l => { const a = el("a", "", `${l.to} ${l.title}`); a.href = "/algebra/" + l.to; return el("li", "", el("span", "muted small", l.earlier ? "Builds on " : "Leads to "), a, rich("span", "", ": " + l.why)); }));
+  app.append(card("pieces", "If you have this piece, you can get that piece", rich("div", "", P.idea), rich("p", "", P.inwords), list, el("h3", "", "What do you have?"), el("div", "have", ...keys), next, ...rows.slice(0, P.ladder.length), ...(P.back?.length ? [el("h3", "", "It runs the other way too"), ...rows.slice(P.ladder.length)] : []), el("h3", "", "Where it fits"), links));
+
+  // Worked examples, one move at a time.
+  const move = (s, n) => { const pairs = (s.pairs || []).filter(([a, b]) => a !== b), t = el("div", "turn", rich("div", "from", s.before), rich("div", "by", s.op ? `↓ do this to both sides: <b>${s.op}</b>` : "↓"), rich("div", "to", s.after)), strip = el("div", "pairs", ...pairs.map(([a, b], i) => { const e = rich("span", "", `${a} becomes ${b}`); e.style.setProperty("--k", tint(i)); return e; }));
+    return color(el("li", "move", rich("h3", "", `${n}. ${s.do}`), t, pairs.length ? strip : null, rich("p", "", `<b>Allowed because</b> ${s.legal}.`), s.also ? rich("p", "", `<b>New here:</b> ${s.also}`) : null, s.gains ? rich("p", "muted", "This kind of move can bring in a solution that isn’t real. That’s why there is a check at the end.") : null, s.then ? rich("p", "", `<b>From here on:</b> ${s.then}`) : null)); };
+  const example = (e, k) => { const l = el("ol", "moves"), bar = el("div", "row"), end = el("div"); let at = 0;
+    const more = n => { while (at < e.steps.length && n--) { const m = move(e.steps[at], ++at); if (n <= 0) m.classList.add("fresh"); l.append(m); } draw(); }, draw = () => { const left = e.steps.length - at; if (left) bar.replaceChildren(btn(at ? "Next step" : "Show the first step", "go", () => more(1)), btn("Show all", "", () => more(99)), el("span", "muted small", at ? `${at} of ${e.steps.length}` : `${e.steps.length} steps. Try to say each one before you open it.`)); else { bar.replaceChildren(btn("Start over", "", () => { l.replaceChildren(); end.replaceChildren(); at = 0; draw(); })); end.replaceChildren(rich("p", "end", e.end)); } }; draw();
+    return el("div", "sheet", rich("h3", "", `Example ${k + 1}: ${e.title}`), rich("div", "problem", e.problem), l, end, bar); };
+  app.append(card("watch", "Worked examples", el("p", "muted", "Boxes mark what changes. A piece keeps its color from one line to the next: dashed is before, solid is after."), ...P.examples.map(example)));
+
+  // Starting reps: the problem and the first line, again and again, then a line more, then all of it.
+  saved.starts ||= []; const STAGES = [["The first line", "Write the problem down, then only your first line. Stop there."], ["Two lines", "Write the problem down, then your first two lines."], ["The whole thing", "Write the problem down and solve it, every line."]], place = el("div", "sheet"); let stage = 0, turn = saved.starts.length;
+  const run = s => { let n = 0; for (const r of saved.starts.filter(r => r.stage === s).reverse()) { if (!r.ok) break; n++; } return n; }; while (stage < 2 && run(stage) >= 3) stage++;
+  const bar = el("div", "stagebar"), rep = () => { const s = P.starts[turn % P.starts.length], began = Date.now(), shown = stage === 2 ? s.lines.length : stage + 2, dots = el("div", "dots", ...[0, 1, 2].map(i => el("i", i < run(stage) ? "on" : ""))); dots.setAttribute("role", "img"); dots.setAttribute("aria-label", `${Math.min(3, run(stage))} of 3 in a row`);
+    bar.replaceChildren(...STAGES.map(([t], i) => { const b = btn(t, "", () => { stage = i; rep(); }); b.setAttribute("aria-pressed", i === stage); return b; }));
+    const answer = el("div"), go = el("div", "row", btn("I wrote it. Compare", "go", () => { const took = Math.round((Date.now() - began) / 1000), done = ok => { saved.starts.push({ i:turn % P.starts.length, stage, ok, s:took, at:Date.now() }); store(); turn++; if (ok && run(stage) >= 3 && stage < 2) stage++; rep(); };
+      const w = el("div", "written", ...s.lines.slice(0, shown).map((x, i) => rich("div", i ? "now" : "mine", x))); answer.append(w, rich("p", "", s.move), el("p", "muted small", `${took} seconds. Does yours say the same, on both sides?`), el("div", "row", btn("Mine matches", "go", () => done(true)), btn("Not yet", "", () => done(false)))); answer.style.cssText = "display:grid;gap:12px"; go.remove(); }));
+    place.replaceChildren(rich("div", "problem", s.problem), el("p", "", STAGES[stage][1]), go, answer, el("div", "row", dots, el("span", "muted small", stage < 2 ? "Three in a row moves you on." : "Three in a row and you’re warm. Go on as long as you like."))); }; rep();
+  app.append(card("start", "Starting reps", el("p", "", "Most of the trouble is in getting started. So practice only that: how to write the problem down, and the first line."), bar, place));
+
+  if (P.rewrites) { const spot = el("div"); app.append(card("legal", "Legal rewrites", el("p", "", "Two lines, one made from the other. Was that allowed? Then say which rule decides it."), spot));
+    // Kept with the answers from the page of rewrites, so that what was missed here comes back there too.
+    const keep = a => { saving = saving.then(async () => { const now = await (await fetch("/progress/algebra-rewrites")).json(); await fetch("/progress/algebra-rewrites", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ ...now, answers:[...(now.answers || []), a].slice(-500) }) }); }).catch(() => {}); };
+    mountRewrites(spot, P.rewrites.items, { onAnswer:a => { if (web) keep(a); }, moreText:"8 more", more:web ? async () => (await (await fetch("/rewrites.json?n=8&kinds=" + P.rewrites.kinds.join(","))).json()).items : null }); }
+
+  const paper = P.paper.map((x, i) => { const more = el("div"), shown = [...x.hints.map((h, k) => [k ? "Another hint" : "Hint", h]), ["Show the answer", x.answer]]; let n = 0; const b = btn("Hint", "", () => { const [t, h] = shown[n++]; more.append(rich("p", n > x.hints.length ? "end" : "", h)); if (n < shown.length) b.textContent = shown[n][0]; else b.remove(); }); more.style.cssText = "display:grid;gap:8px"; return el("div", "sheet", el("div", "head", el("b", "", `${i + 1}.`), el("span", "tag", x.level)), rich("div", "problem", x.problem), more, el("div", "row", b)); });
+  app.append(card("paper", "On paper", el("p", "", "Write these out, one line at a time. With the desk camera on, double-tap your page and Claude checks every step."), ...paper));
+  app.append(card("final", "Final check", el("p", "muted", "Mixed questions. One asks which method fits, because knowing when to use something is part of knowing it."), ...P.final.map(q => question(q))));
+  const m = mastery(); m.id = "mastery"; app.append(m); color(app); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else if (P.kind === "overview") {
+  app.append(el("header", "", el("h1", "", P.topic), rich("p", "", P.big)));
+  const place = el("section", "card"), cards = P.parts.map((p, i) => { const spot = el("div"), c = el("section", "card", el("div", "head", rich("h2", "", `${i + 1}. ${p.title}`), meter(p.skill)), rich("p", "", p.what), rich("p", "muted", p.why), el("div", "row", btn("Teach me this", "", () => teach(p.ask, spot))), spot); return c; });
+  const find = () => { const n = P.parts.findIndex(p => !right(p.check)), all = P.parts.every(p => last(p.check.id)); cards.forEach((c, i) => c.classList.toggle("here", all && i === n)); return all ? n < 0 ? "You know the start of every part. Pick whichever you want to deepen." : `Start with part ${n + 1}: ${P.parts[n].title.replace(/<[^>]*>/g, "")}.` : ""; };
+  const quiz = () => { const n = P.parts.findIndex(p => !last(p.check.id)); place.replaceChildren(el("h2", "", "Where should you start?")); if (n < 0) return place.append(el("p", "", find()), el("div", "row", btn("Start there", "go", () => { const c = document.querySelector(".here") || cards[0]; c.scrollIntoView({ behavior:"smooth", block:"center" }); }))); const q = question(P.parts[n].check, () => { place.append(el("div", "row", btn(n + 1 < P.parts.length ? "Next" : "See where to start", "go", quiz))); }); place.append(el("p", "muted small", `Question ${n + 1} of ${P.parts.length}. If you don’t know one, guess: that tells us where to begin.`), q); };
+  if (P.parts.some(p => last(p.check.id))) quiz(); else place.append(el("h2", "", "Where should you start?"), el("p", "", `Answer ${P.parts.length} quick questions, one for each part, and find out.`), el("div", "row", btn("Find my starting point", "go", quiz)));
+  app.append(place, ...cards); find();
+} else {
+  app.append(el("header", "", el("h1", "", P.topic), rich("p", "", `<b>By the end:</b> ${P.goal}`)));
+  if (P.needs?.length) app.append(el("section", "card", el("h2", "", "Before you start"), ...P.needs.map(n => { const spot = el("div"), text = document.createElement("div"); text.innerHTML = n.title; return el("div", "", rich("h3", "", n.title), rich("p", "muted", n.why), el("div", "row", btn("Teach me this first", "", () => teach(text.textContent, spot))), spot); })));
+  const steps = P.steps.map((s, i) => { const c = el("section", "card", rich("h2", "", `Step ${i + 1}: ${s.title}`), rich("p", "", s.idea)), l = el("ol", "lines", ...s.example.map(x => rich("li", "", x))); c.append(el("h3", "", "Watch one"), l, el("h3", "", "Your turn"), ...s.check.map(q => question(q, mark))); return c; });
+  function mark() { const n = P.steps.findIndex(s => !s.check.every(right)); steps.forEach((c, i) => { c.classList.toggle("done", P.steps[i].check.every(right)); c.classList.toggle("here", i === n); }); }
+  const paper = el("section", "card", el("h2", "", "On paper"), el("p", "", "Write these out, one line at a time. With the desk camera on, double-tap your page and Claude checks every step."), el("ol", "lines", ...P.paper.map(x => rich("li", "", x))));
+  const final = el("section", "card", el("h2", "", "Final check"), el("p", "muted", "Mixed questions. One asks which method fits, because knowing when to use something is part of knowing it."), ...P.final.map(q => question(q))); final.id = "final";
+  const master = mastery();
+  app.append(...steps, paper, final, master); mark(); if (location.hash === "#final") final.scrollIntoView();
+}
+if (web) facts();
+</script>
+<script nonce="__NONCE__">/*JARGON*/</script>
+</body></html>

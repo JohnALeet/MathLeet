@@ -1,0 +1,543 @@
+{
+ "kind": "section",
+ "section": "0.2",
+ "topic": "Fractions",
+ "skill": "working with fractions",
+ "goal": "choose a useful size of piece, add or multiply fractions, and see why flipping the divisor works.",
+ "useful": {
+  "why": "The bottom number tells you the size of a piece. The top number tells you how many of those pieces you have. You can change the size and the count while keeping the same amount.",
+  "when": "Look at the sign between the fractions. For a sum, you need pieces of the same size. For a product, you can take part of a part. For a quotient, you can ask how many portions of one size fit in the other amount.",
+  "where": [
+   [
+    "Baking",
+    "You put a third of a cup of oats in a bowl, then add a ninth of a cup. Counting both amounts in ninths tells you how much you put in."
+   ],
+   [
+    "Tiling",
+    "Blue tiles cover two thirds of a wall. A border will cover one fifth of the blue area. Multiplying tells you what fraction of the whole wall will be both blue and under the border."
+   ],
+   [
+    "Pouring",
+    "You have three quarters of a liter of juice. Each glass holds three eighths of a liter. Dividing tells you how many glasses you can fill to the rim if none spills."
+   ]
+  ],
+  "without": "You could count a third and a ninth as two pieces, but that count alone would not tell you how much you have."
+ },
+ "idea": "\\p{small}{\\frac{1}{3}}\\cdot\\p{one}{\\frac{3}{3}}=\\p{product}{\\frac{1\\cdot3}{3\\cdot3}}=\\p{ninths}{\\frac{3}{9}}",
+ "inwords": "Cut each third into three equal pieces. You now have three ninths where you had one third. In numbers, you multiplied by one, written as $\\frac{3}{3}$. You can use any nonzero factor this way. Zero cannot be a denominator.",
+ "pieces": [
+  {
+   "id": "small",
+   "tex": "\\p{small}{\\frac{1}{3}}",
+   "name": "the starting amount",
+   "means": "You have one of three equal pieces of a whole."
+  },
+  {
+   "id": "one",
+   "tex": "\\p{one}{\\frac{3}{3}}",
+   "name": "a form of one",
+   "means": "Three divided by three is one."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{\\frac{1\\cdot3}{3\\cdot3}}",
+   "name": "the shared factor",
+   "means": "The same factor multiplies the whole top and the whole bottom."
+  },
+  {
+   "id": "ninths",
+   "tex": "\\p{ninths}{\\frac{3}{9}}",
+   "name": "the new count",
+   "means": "You have three smaller pieces of the same whole."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "product",
+   "from": [
+    "small",
+    "one"
+   ],
+   "how": "Multiply the two tops and the two bottoms. Leave the factors visible."
+  },
+  {
+   "to": "ninths",
+   "from": [
+    "product"
+   ],
+   "how": "Count the pieces you have on top and the pieces in one whole on the bottom."
+  }
+ ],
+ "back": [
+  {
+   "to": "product",
+   "from": [
+    "ninths"
+   ],
+   "how": "Write the top as $1\\cdot3$ and the bottom as $3\\cdot3$."
+  },
+  {
+   "to": "small",
+   "from": [
+    "product"
+   ],
+   "how": "Divide the whole top and the whole bottom by their shared factor of three."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.1",
+   "why": "Parentheses show how far a minus sign reaches when the top of a fraction is a sum."
+  },
+  {
+   "to": "0.3",
+   "why": "Distributing in reverse lets you pull a factor out of every term on top before you cancel it."
+  },
+  {
+   "to": "11.2",
+   "why": "Writing a ratio in lowest terms uses the same move as simplifying a fraction."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Count in ninths",
+   "problem": "Add $\\frac{1}{3}+\\frac{1}{9}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Choose a form of one that will turn thirds into ninths.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{1}{3}}+\\frac{1}{9}",
+     "after": "\\x{\\frac{1}{3}\\cdot\\frac{3}{3}}+\\frac{1}{9}",
+     "legal": "$3$ is nonzero, so $\\frac{3}{3}=1$"
+    },
+    {
+     "do": "Write the product as one fraction.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{1}{3}\\cdot\\frac{3}{3}}+\\frac{1}{9}",
+     "after": "\\x{\\frac{1\\cdot3}{3\\cdot3}}+\\frac{1}{9}",
+     "legal": "cutting each third in three multiplies both the count you have and the count in a whole by three"
+    },
+    {
+     "do": "Count the smaller pieces.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{1\\cdot3}}{\\x{3\\cdot3}}+\\frac{1}{9}",
+     "after": "\\frac{\\x{3}}{\\x{9}}+\\frac{1}{9}",
+     "legal": "$1\\cdot3=3$ and $3\\cdot3=9$"
+    },
+    {
+     "do": "Keep ninths as the unit.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{3}{9}+\\frac{1}{9}}",
+     "after": "\\x{\\frac{3+1}{9}}",
+     "legal": "both counts are in ninths of the same whole",
+     "then": "Adding one more ninth does not cut any piece in half. That is why the bottom stays nine instead of becoming eighteen."
+    },
+    {
+     "do": "Add the counts.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{3+1}}{9}",
+     "after": "\\frac{\\x{4}}{9}",
+     "legal": "three pieces and one more make four"
+    }
+   ],
+   "end": "Check the first line by taking one ninth back from four ninths: the three ninths left are one third."
+  },
+  {
+   "title": "Take part of a part",
+   "problem": "Find $\\frac{2}{3}\\cdot\\frac{1}{5}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Picture a rectangle in five equal columns. Shade one column, then keep two thirds of its height.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{2}{3}\\cdot\\frac{1}{5}}",
+     "after": "\\x{\\frac{2\\cdot1}{3\\cdot5}}",
+     "legal": "three equal rows across five equal columns make equal cells, and you keep two rows in one column"
+    },
+    {
+     "do": "Count the cells you keep.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{2\\cdot1}}{3\\cdot5}",
+     "after": "\\frac{\\x{2}}{3\\cdot5}",
+     "legal": "two rows of one cell give two cells"
+    },
+    {
+     "do": "Count the cells in the whole rectangle.",
+     "kind": "evaluate",
+     "before": "\\frac{2}{\\x{3\\cdot5}}",
+     "after": "\\frac{2}{\\x{15}}",
+     "legal": "three rows of five give fifteen cells"
+    }
+   ],
+   "end": "Check the first line in fifteenths: one fifth is three cells, and two thirds of those three cells is two cells."
+  },
+  {
+   "title": "Make the divisor one",
+   "problem": "Divide $\\frac{1}{4}\\div\\frac{2}{3}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the division with a fraction bar.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{1}{4}\\div\\frac{2}{3}}",
+     "after": "\\x{\\frac{\\frac{1}{4}}{\\frac{2}{3}}}",
+     "legal": "a fraction bar means division and the divisor $\\frac{2}{3}$ is nonzero"
+    },
+    {
+     "do": "Multiply the whole top and the whole bottom by the flipped divisor.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{\\frac{1}{4}}}{\\x{\\frac{2}{3}}}",
+     "after": "\\frac{\\x{\\frac{1}{4}\\cdot\\frac{3}{2}}}{\\x{\\frac{2}{3}\\cdot\\frac{3}{2}}}",
+     "legal": "the new factor $\\frac{3}{2}$ is nonzero, so its ratio to itself is one",
+     "then": "The bottom is where you want a one. Keep the first fraction as it was."
+    },
+    {
+     "do": "Look just at the product on the bottom.",
+     "kind": "rewrite",
+     "before": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\x{\\frac{2}{3}\\cdot\\frac{3}{2}}}",
+     "after": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\x{\\frac{2\\cdot3}{3\\cdot2}}}",
+     "legal": "you multiply tops together and bottoms together"
+    },
+    {
+     "do": "Work out those two products.",
+     "kind": "evaluate",
+     "before": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\frac{\\x{2\\cdot3}}{\\x{3\\cdot2}}}",
+     "after": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\frac{\\x{6}}{\\x{6}}}",
+     "legal": "both products are six"
+    },
+    {
+     "do": "Replace six sixths by one.",
+     "kind": "evaluate",
+     "before": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\x{\\frac{6}{6}}}",
+     "after": "\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{\\x{1}}",
+     "legal": "six is nonzero and divides into itself once"
+    },
+    {
+     "do": "Read off what is left.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{\\frac{1}{4}\\cdot\\frac{3}{2}}{1}}",
+     "after": "\\x{\\frac{1}{4}\\cdot\\frac{3}{2}}",
+     "legal": "dividing by one leaves the top unchanged",
+     "then": "Now you can see the shortcut: keep the first fraction and multiply by the flipped second fraction."
+    },
+    {
+     "do": "Write the remaining product as one fraction.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{1}{4}\\cdot\\frac{3}{2}}",
+     "after": "\\x{\\frac{1\\cdot3}{4\\cdot2}}",
+     "legal": "the top counts the parts you take and the bottom counts the parts in one whole"
+    },
+    {
+     "do": "Work out the counts.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{1\\cdot3}}{\\x{4\\cdot2}}",
+     "after": "\\frac{\\x{3}}{\\x{8}}",
+     "legal": "$1\\cdot3=3$ and $4\\cdot2=8$"
+    }
+   ],
+   "end": "Check by multiplying back: $\\frac{3}{8}\\cdot\\frac{2}{3}=\\frac{6}{24}=\\frac{1}{4}$."
+  },
+  {
+   "title": "Look at the whole top",
+   "problem": "Simplify $\\frac{3x+6}{9}$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Find what multiplies both terms on top.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{3x+6}}{9}",
+     "after": "\\frac{\\x{3(x+2)}}{9}",
+     "legal": "multiplying both terms inside the parentheses by three gives the original top"
+    },
+    {
+     "do": "Show the same factor on the bottom.",
+     "kind": "rewrite",
+     "before": "\\frac{3(x+2)}{\\x{9}}",
+     "after": "\\frac{3(x+2)}{\\x{3\\cdot3}}",
+     "legal": "nine is three times three"
+    },
+    {
+     "do": "Divide the whole top and bottom by three.",
+     "kind": "cancel",
+     "before": "\\frac{\\x{3(x+2)}}{\\x{3\\cdot3}}",
+     "after": "\\frac{\\x{x+2}}{\\x{3}}",
+     "legal": "three is a nonzero factor of both whole expressions",
+     "then": "In $\\frac{x+6}{6}$, the six on top is a term, not a factor of the whole top. Try $x=0$: the fraction is one, while crossing out the sixes to leave $x$ would give zero."
+    }
+   ],
+   "end": "Check at $x=1$: the first line gives $\\frac{9}{9}$ and the last gives $\\frac{3}{3}$, both one."
+  },
+  {
+   "title": "Carry the minus to both terms",
+   "problem": "Put the minus in the top of $-\\frac{x-4}{7}$ and open the parentheses.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Move the minus to the whole top.",
+     "kind": "rewrite",
+     "before": "\\x{-\\frac{x-4}{7}}",
+     "after": "\\x{\\frac{-(x-4)}{7}}",
+     "legal": "taking the opposite of a quotient is the same as taking the opposite of its whole numerator"
+    },
+    {
+     "do": "Take the opposite of each term.",
+     "kind": "expand",
+     "before": "\\frac{\\x{-(x-4)}}{7}",
+     "after": "\\frac{\\x{-x+4}}{7}",
+     "legal": "the opposite of $x$ is $-x$ and the opposite of $-4$ is $+4$"
+    }
+   ],
+   "end": "Check at $x=1$: the first line gives $-\\frac{-3}{7}$ and the last gives $\\frac{3}{7}$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Add $\\frac{2}{7}+\\frac{4}{7}$.",
+   "lines": [
+    "\\frac{2}{7}+\\frac{4}{7}",
+    "\\x{\\frac{2+4}{7}}",
+    "\\frac{\\x{6}}{7}"
+   ],
+   "move": "Both bottoms already say sevenths. Put the counts together.",
+   "answers": []
+  },
+  {
+   "problem": "Reduce $\\frac{12}{18}$.",
+   "lines": [
+    "\\frac{12}{18}",
+    "\\frac{\\x{6\\cdot2}}{\\x{6\\cdot3}}",
+    "\\frac{\\x{2}}{\\x{3}}"
+   ],
+   "move": "Look for a factor that divides both numbers exactly. Write each number as a product to see it.",
+   "answers": []
+  },
+  {
+   "problem": "Multiply $\\frac{3}{7}\\cdot\\frac{2}{5}$.",
+   "lines": [
+    "\\frac{3}{7}\\cdot\\frac{2}{5}",
+    "\\x{\\frac{3\\cdot2}{7\\cdot5}}",
+    "\\frac{\\x{6}}{\\x{35}}"
+   ],
+   "move": "The dot asks for a product. You can multiply without matching the bottoms.",
+   "answers": []
+  },
+  {
+   "problem": "Divide $\\frac{3}{8}\\div\\frac{1}{4}$.",
+   "lines": [
+    "\\frac{3}{8}\\div\\frac{1}{4}",
+    "\\frac{3}{8}\\x{\\cdot\\frac{4}{1}}",
+    "\\x{\\frac{3\\cdot4}{8\\cdot1}}",
+    "\\frac{3\\cdot4}{\\x{8}}",
+    "\\frac{3\\cdot4}{\\x{2\\cdot4}}",
+    "\\frac{\\x{3}}{\\x{2}}"
+   ],
+   "move": "Find the fraction after the division sign. Its reciprocal is the factor that turns that divisor into one.",
+   "answers": []
+  },
+  {
+   "problem": "You join a strip half a meter long to a strip a sixth of a meter long. The ends meet without overlap or a gap. How long is the joined strip?",
+   "lines": [
+    "x=\\frac{1}{2}+\\frac{1}{6}",
+    "x=\\x{\\frac{3}{6}}+\\frac{1}{6}",
+    "x=\\x{\\frac{3+1}{6}}",
+    "x=\\frac{\\x{4}}{6}",
+    "x=\\x{\\frac{2}{3}}"
+   ],
+   "move": "Call the joined length in meters $x$. Its first line is a sum. Look for a way to count both lengths in sixths.",
+   "answers": [
+    {
+     "x": "\\frac{2}{3}"
+    }
+   ]
+  },
+  {
+   "problem": "Split $\\frac{x+6}{6}$ into two parts and simplify each part.",
+   "lines": [
+    "\\frac{x+6}{6}",
+    "\\x{\\frac{x}{6}+\\frac{6}{6}}",
+    "\\frac{x}{6}+\\x{1}"
+   ],
+   "move": "The bar divides both terms by six. Keep a bottom under each term when you split the sum.",
+   "answers": []
+  },
+  {
+   "problem": "Put the minus in the top of $-\\frac{x+3}{8}$.",
+   "lines": [
+    "-\\frac{x+3}{8}",
+    "\\x{\\frac{-(x+3)}{8}}",
+    "\\frac{\\x{-x-3}}{8}"
+   ],
+   "move": "Keep the top together when you move the minus. Then take the opposite of each term.",
+   "answers": []
+  },
+  {
+   "problem": "Reduce $\\frac{6}{9x}$. Here $x\\ne0$ because $9x$ is the denominator.",
+   "lines": [
+    "\\frac{6}{9x}",
+    "\\frac{\\x{3\\cdot2}}{\\x{3(3x)}}",
+    "\\frac{\\x{2}}{\\x{3x}}"
+   ],
+   "move": "Look for a shared number factor. The $x$ is only on the bottom, so it stays there and $3x$ must still be nonzero.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "cancel",
+  "add-fractions",
+  "divide-fractions",
+  "split-fraction",
+  "factor-out",
+  "minus-parens"
+ ],
+ "paper": [
+  {
+   "problem": "Reduce $\\frac{14}{21}$.",
+   "level": "easy",
+   "hints": [
+    "Which numbers divide twenty one exactly?",
+    "Look for one of those numbers that also divides fourteen."
+   ],
+   "check": [
+    "\\frac{14}{21}",
+    "\\frac{2}{3}"
+   ],
+   "answer": "$\\frac{2}{3}$"
+  },
+  {
+   "problem": "Add $\\frac{1}{4}+\\frac{3}{8}$.",
+   "level": "easy",
+   "hints": [
+    "What size of piece could you use for both counts?",
+    "Imagine cutting each quarter in half. What name do the new pieces have?"
+   ],
+   "check": [
+    "\\frac{1}{4}+\\frac{3}{8}",
+    "\\frac{5}{8}"
+   ],
+   "answer": "$\\frac{5}{8}$"
+  },
+  {
+   "problem": "Multiply $\\frac{4}{9}\\cdot\\frac{3}{7}$.",
+   "level": "medium",
+   "hints": [
+    "Which numbers belong on top of the product?",
+    "Before you multiply, look for a shared factor in the top and bottom products."
+   ],
+   "check": [
+    "\\frac{4}{9}\\cdot\\frac{3}{7}",
+    "\\frac{4}{21}"
+   ],
+   "answer": "$\\frac{4}{21}$"
+  },
+  {
+   "problem": "Divide $\\frac{5}{6}\\div\\frac{5}{8}$.",
+   "level": "medium",
+   "hints": [
+    "Which fraction is the divisor?",
+    "Write a product using the reciprocal of that divisor. Look for factors you can cancel."
+   ],
+   "check": [
+    "\\frac{5}{6}\\div\\frac{5}{8}",
+    "\\frac{4}{3}"
+   ],
+   "answer": "$\\frac{4}{3}$"
+  },
+  {
+   "problem": "Solve $-\\frac{x-3}{8}=\\frac{1}{4}$.",
+   "level": "exam",
+   "hints": [
+    "Can you write the right side in eighths?",
+    "With equal nonzero bottoms, the whole tops must match. Which two terms does the minus reach?"
+   ],
+   "check": "-\\frac{x-3}{8}=\\frac{1}{4}",
+   "answers": [
+    {
+     "x": "1"
+    }
+   ],
+   "answer": "$x=1$"
+  },
+  {
+   "problem": "Solve $\\frac{1}{\\frac{1}{3}+\\frac{1}{x}}=2$. The inner bottom $x$ cannot be zero. The outer bottom $\\frac{1}{3}+\\frac{1}{x}$ cannot be zero either, so $x\\ne-3$.",
+   "level": "contest",
+   "hints": [
+    "What number has a reciprocal of two? That tells you what the whole outer bottom equals.",
+    "Take one third away from that value using a common denominator. What does the remainder tell you about the reciprocal of $x$?"
+   ],
+   "check": "\\frac{1}{\\frac{1}{3}+\\frac{1}{x}}=2",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ],
+   "answer": "$x=6$"
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want to write $\\frac{3}{4}$ in twelfths without changing its value. Which move does that?",
+   "choices": [
+    "Multiply only the bottom by three.",
+    "Add eight to both the top and the bottom.",
+    "Multiply both the top and the bottom by three.",
+    "Multiply the top by four and the bottom by three."
+   ],
+   "right": 3,
+   "why": "The bottom becomes twelve. The count on top must also triple because each old piece becomes three new ones."
+  },
+  {
+   "kind": "choose",
+   "ask": "How much do you have altogether?",
+   "problem": "$\\frac{2}{9}+\\frac{5}{9}$",
+   "choices": [
+    "$\\frac{7}{18}$",
+    "$\\frac{7}{9}$",
+    "$\\frac{10}{9}$",
+    "$\\frac{7}{81}$"
+   ],
+   "right": 2,
+   "why": "You start with ninths and add more ninths. Only the count changes."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression has the same value for every $x$?",
+   "problem": "$\\frac{x+6}{6}$",
+   "choices": [
+    "$x$",
+    "$x+1$",
+    "$\\frac{x}{6}+6$",
+    "$\\frac{x}{6}+1$"
+   ],
+   "right": 4,
+   "why": "Both terms are divided by six. The six in the sum becomes one, and the $x$ still needs its denominator."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which product gives this quotient?",
+   "problem": "$\\frac{2}{7}\\div\\frac{3}{5}$",
+   "choices": [
+    "$\\frac{2}{7}\\cdot\\frac{5}{3}$",
+    "$\\frac{7}{2}\\cdot\\frac{3}{5}$",
+    "$\\frac{2}{7}\\cdot\\frac{3}{5}$",
+    "$\\frac{7}{2}\\cdot\\frac{5}{3}$"
+   ],
+   "right": 1,
+   "why": "The divisor is three fifths. Multiplying it by five thirds makes one, so five thirds is the factor you use."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which top belongs over the unchanged bottom for every $x$?",
+   "problem": "$-\\frac{x-5}{9}$",
+   "choices": [
+    "$-x-5$",
+    "$x+5$",
+    "$-x+5$",
+    "$x-5$"
+   ],
+   "right": 3,
+   "why": "The minus takes the opposite of everything above the bar. The opposite of the second term, $-5$, is $+5$."
+  }
+ ]
+}

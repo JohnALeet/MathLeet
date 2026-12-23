@@ -1,0 +1,731 @@
+{
+ "kind": "section",
+ "section": "1.3",
+ "topic": "Elimination",
+ "skill": "elimination",
+ "goal": "make one letter disappear by adding or subtracting two equations, and tell when they have no solution or a whole line of them.",
+ "useful": {
+  "why": "Two totals can tell you something that neither total tells you alone. If they include the same unknown amount, their difference leaves that amount out.",
+  "when": "Look down one letter's column. If its terms are opposites, add the rows. If they match, subtract. Small whole number multiples can make a match. If a letter is already alone and neither column matches, substitution often takes less writing.",
+  "where": [
+   [
+    "Packing",
+    "A box with seven identical tiles weighs 39 kg. The same box with four of those tiles weighs 24 kg. Subtract the weights to leave just the weight of the three extra tiles. You can then find the weight of one tile and the empty box."
+   ],
+   [
+    "Printing",
+    "Two print runs cost 73 and 97 dollars. They use 40 and 60 sheets. If both bills include the same setup fee and the same price per sheet, with no other charges, subtracting removes the fee. You can find the price per sheet and then the fee."
+   ],
+   [
+    "River travel",
+    "A boat travels at 17 km/h downstream and 11 km/h upstream relative to the bank. Assume it travels along the current, with the same speed through the water on both trips and a steady current. Adding the speeds cancels the current's contribution, so you can find the boat's speed through the water."
+   ]
+  ],
+  "without": "You could still get a letter alone and substitute. But with $4x + 3y = 37$ that means fractions in every line. Here you get by with whole numbers almost to the end."
+ },
+ "idea": "\\p{keep}{x+y=31} \\\\ \\p{other}{-x+y=7}",
+ "inwords": "The first row says that $x + y$ and 31 are the same amount. So you may add $x + y$ on the left of the second row and 31 on its right. The two $x$ terms are opposites, and they disappear.",
+ "pieces": [
+  {
+   "id": "keep",
+   "tex": "\\p{keep}{x+y=31}",
+   "name": "the row you keep",
+   "means": "You can use it again after one letter disappears."
+  },
+  {
+   "id": "other",
+   "tex": "\\p{other}{-x+y=7}",
+   "name": "the row you replace",
+   "means": "Its term in $x$ is the opposite of the one above it."
+  },
+  {
+   "id": "sum",
+   "tex": "\\p{sum}{2y=38}",
+   "name": "the sum",
+   "means": "Both rows contribute a $y$. Neither leaves any $x$ in the sum."
+  },
+  {
+   "id": "value",
+   "tex": "\\p{value}{y=19}",
+   "name": "one known value",
+   "means": "You now have a number to put in the row you kept."
+  },
+  {
+   "id": "pair",
+   "tex": "\\p{pair}{x=12,\\ y=19}",
+   "name": "the completed pair",
+   "means": "You need both values to check the original rows."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "keep",
+    "other"
+   ],
+   "to": "sum",
+   "how": "Add left to left and right to right. Write the sum in place of the second row."
+  },
+  {
+   "from": [
+    "sum"
+   ],
+   "to": "value",
+   "how": "Divide each side by two."
+  },
+  {
+   "from": [
+    "value",
+    "keep"
+   ],
+   "to": "pair",
+   "how": "Put $19$ in place of $y$. Take it away from $31$ to find $x$."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "pair"
+   ],
+   "to": "keep",
+   "how": "Add the two values. You get the first total, $31$."
+  },
+  {
+   "from": [
+    "value"
+   ],
+   "to": "sum",
+   "how": "Double each side to recover $2y=38$."
+  },
+  {
+   "from": [
+    "sum",
+    "keep"
+   ],
+   "to": "other",
+   "how": "Subtract the kept row from the sum. On the left, $2y-(x+y)=-x+y$. On the right, $38-31=7$. This is why replacing a row did not lose any information."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.6",
+   "why": "An equation lets you add its left side to one amount and its equal right side to another. If the amounts matched before, they still match."
+  },
+  {
+   "to": "0.3",
+   "why": "When you scale a row, the multiplier reaches every term inside its parentheses."
+  },
+  {
+   "to": "1.2",
+   "why": "If a letter is alone, you can put what it equals straight into the other row. After elimination, you use this same move with a known number."
+  },
+  {
+   "to": "1.4",
+   "why": "With three rows, you can cancel the same letter from two rows while keeping the third row to recover that letter later."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Opposites are already there",
+   "problem": "Solve $x+y=31$ and $-x+y=7$.",
+   "answers": [
+    {
+     "x": "12",
+     "y": "19"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Add the first row to the second. Keep the first row as it is.",
+     "kind": "rewrite",
+     "before": "x+y=31 \\\\ \\x{-x+y}=\\x{7}",
+     "after": "x+y=31 \\\\ \\x{(-x+y)+(x+y)}=\\x{7+31}",
+     "legal": "the first row says $x+y=31$, so you added equal things to equal things. You can undo the move by subtracting the row you kept"
+    },
+    {
+     "do": "Put the opposite terms together.",
+     "kind": "rewrite",
+     "before": "x+y=31 \\\\ \\x{(-x+y)+(x+y)}=7+31",
+     "after": "x+y=31 \\\\ \\x{(-x+x)+(y+y)}=7+31",
+     "legal": "you may change the order and grouping of a sum"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "evaluate",
+     "before": "x+y=31 \\\\ \\x{(-x+x)}+(y+y)=7+31",
+     "after": "x+y=31 \\\\ \\x{0}+(y+y)=7+31",
+     "legal": "a number plus its opposite is zero"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "x+y=31 \\\\ \\x{0+(y+y)}=7+31",
+     "after": "x+y=31 \\\\ \\x{y+y}=7+31",
+     "legal": "adding zero leaves the other term unchanged"
+    },
+    {
+     "do": "Count the terms left.",
+     "kind": "evaluate",
+     "before": "x+y=31 \\\\ \\x{y+y}=7+31",
+     "after": "x+y=31 \\\\ \\x{2y}=7+31",
+     "legal": "there are two copies of $y$"
+    },
+    {
+     "do": "Add the totals.",
+     "kind": "evaluate",
+     "before": "x+y=31 \\\\ 2y=\\x{7+31}",
+     "after": "x+y=31 \\\\ 2y=\\x{38}",
+     "legal": "$7+31=38$"
+    },
+    {
+     "do": "Divide the new row by two.",
+     "kind": "both sides",
+     "before": "x+y=31 \\\\ 2y=38",
+     "after": "x+y=31 \\\\ \\x{\\frac{2y}{2}}=\\x{\\frac{38}{2}}",
+     "op": "\\div 2",
+     "legal": "two is not zero, so division by two is reversible"
+    },
+    {
+     "do": "Simplify the left side.",
+     "kind": "cancel",
+     "before": "x+y=31 \\\\ \\x{\\frac{2y}{2}}=\\frac{38}{2}",
+     "after": "x+y=31 \\\\ \\x{y}=\\frac{38}{2}",
+     "legal": "halving two copies leaves one copy"
+    },
+    {
+     "do": "Halve the total.",
+     "kind": "evaluate",
+     "before": "x+y=31 \\\\ y=\\x{\\frac{38}{2}}",
+     "after": "x+y=31 \\\\ y=\\x{19}",
+     "legal": "$19+19=38$"
+    },
+    {
+     "do": "Return to the row you kept.",
+     "kind": "plug in",
+     "before": "x+\\x{y}=31 \\\\ y=19",
+     "after": "x+\\x{19}=31 \\\\ y=19",
+     "legal": "the second row tells you the value of $y$"
+    },
+    {
+     "do": "Subtract the known part.",
+     "kind": "both sides",
+     "before": "x+19=31 \\\\ y=19",
+     "after": "x+19\\x{-19}=31\\x{-19} \\\\ y=19",
+     "op": "-19",
+     "legal": "subtracting the same number on each side preserves equality"
+    },
+    {
+     "do": "Cancel the numbers on the left.",
+     "kind": "evaluate",
+     "before": "x+\\x{19-19}=31-19 \\\\ y=19",
+     "after": "x+\\x{0}=31-19 \\\\ y=19",
+     "legal": "$19-19=0$"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "\\x{x+0}=31-19 \\\\ y=19",
+     "after": "\\x{x}=31-19 \\\\ y=19",
+     "legal": "zero adds nothing to $x$"
+    },
+    {
+     "do": "Find the missing part.",
+     "kind": "evaluate",
+     "before": "x=\\x{31-19} \\\\ y=19",
+     "after": "x=\\x{12} \\\\ y=19",
+     "legal": "$19+12=31$"
+    }
+   ],
+   "end": "Check both original rows: $12+19=31$ and $-12+19=7$."
+  },
+  {
+   "title": "Make a match by scaling both rows",
+   "problem": "Solve $3x+2y=27$ and $4x+3y=37$.",
+   "answers": [
+    {
+     "x": "7",
+     "y": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Aim for $6y$. Triple the first row.",
+     "kind": "both sides",
+     "before": "3x+2y=27 \\\\ 4x+3y=37",
+     "after": "\\x{3(3x+2y)}=\\x{3(27)} \\\\ 4x+3y=37",
+     "op": "\\times 3",
+     "legal": "three is nonzero, so tripling both sides preserves the solutions"
+    },
+    {
+     "do": "Open the parentheses.",
+     "kind": "expand",
+     "before": "\\x{3(3x+2y)}=3(27) \\\\ 4x+3y=37",
+     "after": "\\x{9x+6y}=3(27) \\\\ 4x+3y=37",
+     "legal": "the three multiplies both terms"
+    },
+    {
+     "do": "Triple the total.",
+     "kind": "evaluate",
+     "before": "9x+6y=\\x{3(27)} \\\\ 4x+3y=37",
+     "after": "9x+6y=\\x{81} \\\\ 4x+3y=37",
+     "legal": "$3(27)=81$"
+    },
+    {
+     "do": "Double the second row to reach $6y$ there too.",
+     "kind": "both sides",
+     "before": "9x+6y=81 \\\\ 4x+3y=37",
+     "after": "9x+6y=81 \\\\ \\x{2(4x+3y)}=\\x{2(37)}",
+     "op": "\\times 2",
+     "legal": "you can undo doubling by dividing by two"
+    },
+    {
+     "do": "Double each term.",
+     "kind": "expand",
+     "before": "9x+6y=81 \\\\ \\x{2(4x+3y)}=2(37)",
+     "after": "9x+6y=81 \\\\ \\x{8x+6y}=2(37)",
+     "legal": "the two multiplies the whole sum"
+    },
+    {
+     "do": "Double the total.",
+     "kind": "evaluate",
+     "before": "9x+6y=81 \\\\ 8x+6y=\\x{2(37)}",
+     "after": "9x+6y=81 \\\\ 8x+6y=\\x{74}",
+     "legal": "$37+37=74$"
+    },
+    {
+     "do": "Take the second row away from the first.",
+     "kind": "rewrite",
+     "before": "\\x{9x+6y}=\\x{81} \\\\ 8x+6y=74",
+     "after": "\\x{9x+6y-(8x+6y)}=\\x{81-74} \\\\ 8x+6y=74",
+     "legal": "the second row supplies equal amounts to subtract. You kept that row, so adding it back would recover the first"
+    },
+    {
+     "do": "Carry the minus to both terms.",
+     "kind": "expand",
+     "before": "9x+6y\\x{-(8x+6y)}=81-74 \\\\ 8x+6y=74",
+     "after": "9x+6y\\x{-8x-6y}=81-74 \\\\ 8x+6y=74",
+     "legal": "you are subtracting the whole sum, including its $6y$"
+    },
+    {
+     "do": "Group the terms by letter.",
+     "kind": "rewrite",
+     "before": "\\x{9x+6y-8x-6y}=81-74 \\\\ 8x+6y=74",
+     "after": "\\x{(9x-8x)+(6y-6y)}=81-74 \\\\ 8x+6y=74",
+     "legal": "each term keeps its sign when you reorder the sum"
+    },
+    {
+     "do": "Cancel the matching terms.",
+     "kind": "evaluate",
+     "before": "(9x-8x)+\\x{(6y-6y)}=81-74 \\\\ 8x+6y=74",
+     "after": "(9x-8x)+\\x{0}=81-74 \\\\ 8x+6y=74",
+     "legal": "$6y-6y=0$ for any $y$"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "\\x{(9x-8x)+0}=81-74 \\\\ 8x+6y=74",
+     "after": "\\x{9x-8x}=81-74 \\\\ 8x+6y=74",
+     "legal": "adding zero does not change the difference"
+    },
+    {
+     "do": "Count the copies of $x$ left.",
+     "kind": "evaluate",
+     "before": "\\x{9x-8x}=81-74 \\\\ 8x+6y=74",
+     "after": "\\x{x}=81-74 \\\\ 8x+6y=74",
+     "legal": "nine copies less eight copies leaves one"
+    },
+    {
+     "do": "Subtract the totals in the same order.",
+     "kind": "evaluate",
+     "before": "x=\\x{81-74} \\\\ 8x+6y=74",
+     "after": "x=\\x{7} \\\\ 8x+6y=74",
+     "legal": "$74+7=81$"
+    },
+    {
+     "do": "Use the known value in the kept row.",
+     "kind": "plug in",
+     "before": "x=7 \\\\ 8\\x{x}+6y=74",
+     "after": "x=7 \\\\ 8\\x{(7)}+6y=74",
+     "legal": "the first row now says $x=7$"
+    },
+    {
+     "do": "Find the known part of the total.",
+     "kind": "evaluate",
+     "before": "x=7 \\\\ \\x{8(7)}+6y=74",
+     "after": "x=7 \\\\ \\x{56}+6y=74",
+     "legal": "$8(7)=56$"
+    },
+    {
+     "do": "Subtract the known part.",
+     "kind": "both sides",
+     "before": "x=7 \\\\ 56+6y=74",
+     "after": "x=7 \\\\ \\x{-56+}56+6y=\\x{-56+}74",
+     "op": "-56",
+     "legal": "adding negative $56$ to both sides subtracts the same amount from each"
+    },
+    {
+     "do": "Cancel the opposite numbers.",
+     "kind": "evaluate",
+     "before": "x=7 \\\\ \\x{-56+56}+6y=-56+74",
+     "after": "x=7 \\\\ \\x{0}+6y=-56+74",
+     "legal": "$-56+56=0$"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "x=7 \\\\ \\x{0+6y}=-56+74",
+     "after": "x=7 \\\\ \\x{6y}=-56+74",
+     "legal": "adding zero leaves $6y$ unchanged"
+    },
+    {
+     "do": "Find the remaining total.",
+     "kind": "evaluate",
+     "before": "x=7 \\\\ 6y=\\x{-56+74}",
+     "after": "x=7 \\\\ 6y=\\x{18}",
+     "legal": "$56+18=74$"
+    },
+    {
+     "do": "Divide by the number of copies.",
+     "kind": "both sides",
+     "before": "x=7 \\\\ 6y=18",
+     "after": "x=7 \\\\ \\x{\\frac{6y}{6}}=\\x{\\frac{18}{6}}",
+     "op": "\\div 6",
+     "legal": "six is nonzero"
+    },
+    {
+     "do": "Cancel the factor on the left.",
+     "kind": "cancel",
+     "before": "x=7 \\\\ \\x{\\frac{6y}{6}}=\\frac{18}{6}",
+     "after": "x=7 \\\\ \\x{y}=\\frac{18}{6}",
+     "legal": "division by six undoes multiplication by six"
+    },
+    {
+     "do": "Find the value of one copy.",
+     "kind": "evaluate",
+     "before": "x=7 \\\\ y=\\x{\\frac{18}{6}}",
+     "after": "x=7 \\\\ y=\\x{3}",
+     "legal": "$6(3)=18$"
+    }
+   ],
+   "end": "Check the rows before scaling: $3(7)+2(3)=27$ and $4(7)+3(3)=37$."
+  },
+  {
+   "title": "Scale one row and watch the totals",
+   "problem": "Can a pair satisfy both $x+2y=29$ and $3x+6y=88$?",
+   "answers": [],
+   "none": true,
+   "steps": [
+    {
+     "do": "Triple the first row to match the second left side.",
+     "kind": "both sides",
+     "before": "x+2y=29 \\\\ 3x+6y=88",
+     "after": "\\x{3(x+2y)}=\\x{3(29)} \\\\ 3x+6y=88",
+     "op": "\\times 3",
+     "legal": "three is nonzero, so you can recover the original row by dividing by three"
+    },
+    {
+     "do": "Triple each term inside.",
+     "kind": "expand",
+     "before": "\\x{3(x+2y)}=3(29) \\\\ 3x+6y=88",
+     "after": "\\x{3x+6y}=3(29) \\\\ 3x+6y=88",
+     "legal": "three copies of $x+2y$ contain three copies of $x$ and six of $y$"
+    },
+    {
+     "do": "Find the scaled total.",
+     "kind": "evaluate",
+     "before": "3x+6y=\\x{3(29)} \\\\ 3x+6y=88",
+     "after": "3x+6y=\\x{87} \\\\ 3x+6y=88",
+     "legal": "$3(29)=87$"
+    },
+    {
+     "do": "Subtract the first row from the second.",
+     "kind": "rewrite",
+     "before": "3x+6y=87 \\\\ \\x{3x+6y}=\\x{88}",
+     "after": "3x+6y=87 \\\\ \\x{(3x+6y)-(3x+6y)}=\\x{88-87}",
+     "legal": "you subtracted equal amounts because the kept row says $3x+6y=87$. Adding it back undoes the move"
+    },
+    {
+     "do": "Compare the two whole left sides.",
+     "kind": "evaluate",
+     "before": "3x+6y=87 \\\\ \\x{(3x+6y)-(3x+6y)}=88-87",
+     "after": "3x+6y=87 \\\\ \\x{0}=88-87",
+     "legal": "the two expressions are identical, so their difference is zero"
+    },
+    {
+     "do": "Compare the totals.",
+     "kind": "evaluate",
+     "before": "3x+6y=87 \\\\ 0=\\x{88-87}",
+     "after": "3x+6y=87 \\\\ 0=\\x{1}",
+     "legal": "the totals differ by one",
+     "then": "No pair can make this last row true. If the second total had been $87$, you would have reached $0=0$. Then every pair on the kept line would work, because the last row would add no condition."
+    }
+   ],
+   "end": "Check the original totals: three times the first must give $87$, so the same pair cannot give $88$ in the second row."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $2x+7y=55$ and $3x-7y=-5$.",
+   "lines": [
+    "2x+7y=55 \\\\ 3x-7y=-5",
+    "2x+7y=55 \\\\ 3x-7y\\x{+(2x+7y)}=-5\\x{+55}",
+    "2x+7y=55 \\\\ 5x=50",
+    "2x+7y=55 \\\\ x=10",
+    "20+7y=55 \\\\ x=10",
+    "7y=35 \\\\ x=10",
+    "y=5 \\\\ x=10"
+   ],
+   "move": "Look at the signs of the $7y$ terms. They already cancel when you add.",
+   "answers": [
+    {
+     "x": "10",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $8x+3y=62$ and $8x+y=42$.",
+   "lines": [
+    "8x+3y=62 \\\\ 8x+y=42",
+    "8x+3y\\x{-(8x+y)}=62\\x{-42} \\\\ 8x+y=42",
+    "2y=20 \\\\ 8x+y=42",
+    "y=10 \\\\ 8x+10=42",
+    "y=10 \\\\ 8x=32",
+    "y=10 \\\\ x=4"
+   ],
+   "move": "Both rows contain positive $8x$. Subtract the whole second row, including its $y$.",
+   "answers": [
+    {
+     "x": "4",
+     "y": "10"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+4y=34$ and $3x-2y=32$.",
+   "lines": [
+    "x+4y=34 \\\\ 3x-2y=32",
+    "x+4y=34 \\\\ \\x{6x-4y}=\\x{64}",
+    "(x+4y)+(6x-4y)=34+64 \\\\ 6x-4y=64",
+    "7x=98 \\\\ 6x-4y=64",
+    "x=14 \\\\ 84-4y=64",
+    "x=14 \\\\ -4y=-20",
+    "x=14 \\\\ y=5"
+   ],
+   "move": "Double the second row. Its $-2y$ will balance the $4y$ in the first.",
+   "answers": [
+    {
+     "x": "14",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $3x+4y=38$ and $5x+6y=60$.",
+   "lines": [
+    "3x+4y=38 \\\\ 5x+6y=60",
+    "\\x{9x+12y}=\\x{114} \\\\ 5x+6y=60",
+    "9x+12y=114 \\\\ \\x{10x+12y}=\\x{120}",
+    "9x+12y=114 \\\\ 10x+12y-(9x+12y)=120-114",
+    "9x+12y=114 \\\\ x=6",
+    "54+12y=114 \\\\ x=6",
+    "12y=60 \\\\ x=6",
+    "y=5 \\\\ x=6"
+   ],
+   "move": "Count by fours and by sixes. Both reach twelve, so triple the first row and double the second.",
+   "answers": [
+    {
+     "x": "6",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "A sleeve and a card weigh 26 g together. The sleeve weighs 14 g more than the card. Find each weight.",
+   "lines": [
+    "s+c=26 \\\\ s-c=14",
+    "s+c=26 \\\\ s-c\\x{+(s+c)}=14\\x{+26}",
+    "s+c=26 \\\\ 2s=40",
+    "20+c=26 \\\\ s=20",
+    "c=6 \\\\ s=20"
+   ],
+   "move": "Name the weights in grams: $s$ for the sleeve and $c$ for the card. The total uses $+c$ and the difference uses $-c$, so add.",
+   "answers": [
+    {
+     "s": "20",
+     "c": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Can $7x-4y=33$ and $14x-8y=65$ both hold?",
+   "lines": [
+    "7x-4y=33 \\\\ 14x-8y=65",
+    "\\x{14x-8y}=\\x{66} \\\\ 14x-8y=65",
+    "14x-8y=66 \\\\ (14x-8y)-(14x-8y)=65-66",
+    "14x-8y=66 \\\\ 0=-1"
+   ],
+   "move": "Check whether doubling the first row matches the whole second row. Compare the totals as well as the letters.",
+   "answers": [],
+   "none": true
+  }
+ ],
+ "rewrites": [
+  "like-terms",
+  "both-add",
+  "both-divide",
+  "distribute",
+  "minus-parens",
+  "substitute"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $x+4y=41$ and $x-4y=9$.",
+   "level": "easy",
+   "hints": [
+    "Look down the $y$ column.",
+    "Which operation makes the two terms in that column sum to zero?"
+   ],
+   "answer": "$x=25$, $y=4$",
+   "check": "x+4y=41 \\\\ x-4y=9",
+   "answers": [
+    {
+     "x": "25",
+     "y": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $6x+5y=69$ and $6x+2y=42$.",
+   "level": "easy",
+   "hints": [
+    "Which term is exactly the same in both rows?",
+    "Subtract in the same order on each side."
+   ],
+   "answer": "$x=4$, $y=9$",
+   "check": "6x+5y=69 \\\\ 6x+2y=42",
+   "answers": [
+    {
+     "x": "4",
+     "y": "9"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $2x+y=26$ and $5x-3y=-1$.",
+   "level": "medium",
+   "hints": [
+    "Compare the sizes of the two terms in $y$.",
+    "Scale the entire first row before you add."
+   ],
+   "answer": "$x=7$, $y=12$",
+   "check": "2x+y=26 \\\\ 5x-3y=-1",
+   "answers": [
+    {
+     "x": "7",
+     "y": "12"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $4x+7y=51$ and $6x+5y=49$.",
+   "level": "medium",
+   "hints": [
+    "Look for a small common multiple of the two coefficients of $x$.",
+    "Once the $x$ terms match, check their signs before choosing whether to add or subtract."
+   ],
+   "answer": "$x=4$, $y=5$",
+   "check": "4x+7y=51 \\\\ 6x+5y=49",
+   "answers": [
+    {
+     "x": "4",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Find every real pair satisfying $5x-2y=17$ and $15x-6y=51$.",
+   "level": "exam",
+   "hints": [
+    "Compare the second row with a multiple of the first, including the total.",
+    "If subtraction gives a true statement with no letters, which row still puts a condition on your pair?"
+   ],
+   "answer": "Choose any real $x$ and take $y=\\frac{5x-17}{2}$. Every pair on that line works.",
+   "check": "5x-2y=17 \\\\ 15x-6y=51",
+   "answers": [
+    {
+     "y": "\\frac{5x-17}{2}"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $101x+99y=301$ and $99x+101y=299$.",
+   "level": "contest",
+   "hints": [
+    "Try subtracting without scaling. How large are the coefficients that remain?",
+    "Keep the difference. The sum of the original rows gives another short relation."
+   ],
+   "answer": "$x=2$, $y=1$",
+   "check": "101x+99y=301 \\\\ 99x+101y=299",
+   "answers": [
+    {
+     "x": "2",
+     "y": "1"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $7x+4y=46$ and $5x-6y=22$, which scaling makes the $y$ terms cancel when you add?",
+   "choices": [
+    "Double the first row and triple the second.",
+    "Triple the first row and double the second.",
+    "Double both rows.",
+    "Triple only the second row."
+   ],
+   "right": 2,
+   "why": "You need opposite terms of equal size. Tripling $4y$ gives $12y$, and doubling $-6y$ gives $-12y$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which equation replaces the first row when you subtract the second from it?",
+   "problem": "$9x+7y=80$ and $9x-2y=44$",
+   "choices": [
+    "$5y=36$",
+    "$9y=124$",
+    "$9y=36$",
+    "$9y=-36$"
+   ],
+   "right": 3,
+   "why": "Subtract in the same order on each side: $7y-(-2y)=9y$ and $80-44=36$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which pairs solve both rows?",
+   "problem": "After reversible row moves you have $4x+y=23$ and $0=0$.",
+   "choices": [
+    "Only the pair $(0,0)$ works.",
+    "No pair works.",
+    "Every real pair works.",
+    "Every pair on $4x+y=23$ works."
+   ],
+   "right": 4,
+   "why": "The last row is true for any pair. The kept row still has to hold."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which pair satisfies both original rows?",
+   "problem": "$x+y=28$ and $x-y=6$",
+   "choices": [
+    "$x=17$, $y=11$",
+    "$x=11$, $y=17$",
+    "$x=34$, $y=-6$",
+    "$x=22$, $y=6$"
+   ],
+   "right": 1,
+   "why": "Adding gives $2x=34$, so $x=17$. The first row then gives $y=11$. Check the difference: $17-11=6$."
+  }
+ ]
+}

@@ -1,0 +1,476 @@
+{
+ "kind": "section",
+ "section": "0.1",
+ "topic": "Signs and Parentheses",
+ "skill": "signs and parentheses",
+ "goal": "tell what a minus sign belongs to and keep the value the same when you remove parentheses.",
+ "useful": {
+  "why": "The minus in $-8$ tells you to take the opposite of $8$. The minus in $11-8$ tells you to subtract. In $11-(-8)$ you can see both jobs in one line.",
+  "when": "When you see a minus, pause before you calculate. Look for the number, letter or whole group that follows it.",
+  "where": [
+   [
+    "Temperature",
+    "It was $-8$ degrees at dawn and $-6$ degrees at noon on the same thermometer. Noon minus dawn gives $-6-(-8)=2$, so it warmed by two degrees."
+   ],
+   [
+    "Keeping score",
+    "Your total of $31$ points includes a penalty recorded as $-6$. If the only correction is to remove that entry, your corrected score is $31-(-6)=37$."
+   ],
+   [
+    "Direction",
+    "On a straight path, you record east as positive. Your move west is $-13$ meters. To return to the same spot, you need the opposite move, $+13$ meters."
+   ]
+  ],
+  "without": "If you miss which sign is inside a group, you can turn a rise into a fall even when you remember the numbers."
+ },
+ "idea": "\\p{group}{-(a-b+c)} = \\p{times}{(-1)(a-b+c)} = \\p{open}{-a+b-c}",
+ "inwords": "A minus in front of parentheses multiplies everything inside by $-1$. So every term turns into its opposite, also one that already has a minus.",
+ "pieces": [
+  {
+   "id": "group",
+   "tex": "\\p{group}{-(a-b+c)}",
+   "name": "the opposite of a group",
+   "means": "The closing parenthesis tells you where the outside minus stops."
+  },
+  {
+   "id": "times",
+   "tex": "\\p{times}{(-1)(a-b+c)}",
+   "name": "the minus as a multiplier",
+   "means": "The same thing, with the hidden $-1$ written out. Now you can see that it reaches every term."
+  },
+  {
+   "id": "open",
+   "tex": "\\p{open}{-a+b-c}",
+   "name": "the same value without parentheses",
+   "means": "You can see the opposite of each original term: $-a$ for $a$, $+b$ for $-b$, and $-c$ for $+c$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "times",
+   "from": [
+    "group"
+   ],
+   "how": "Write the minus in front as $(-1)$ times the group."
+  },
+  {
+   "to": "open",
+   "from": [
+    "times"
+   ],
+   "how": "Multiply each term by $-1$, one after the other. Every sign turns around."
+  }
+ ],
+ "back": [
+  {
+   "to": "group",
+   "from": [
+    "open"
+   ],
+   "how": "Write a minus and open parentheses. Inside, write the opposite of each term. Close them after the last term."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.3",
+   "why": "A minus before a sum acts like multiplication by $-1$. Later you will multiply each term by other numbers in the same way."
+  },
+  {
+   "to": "0.4",
+   "why": "Before you use a rule for powers, you need to know exactly what is being raised to the power."
+  },
+  {
+   "to": "1.2",
+   "why": "When you put a negative number in place of a letter, parentheses keep its sign attached."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Take the opposite",
+   "problem": "Simplify $-(-8)$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the minus in front as $(-1)$ times.",
+     "kind": "rewrite",
+     "before": "\\x{-(-8)}",
+     "after": "\\x{(-1)\\cdot(-8)}",
+     "legal": "a minus in front means the same as multiplying by $-1$"
+    },
+    {
+     "do": "Multiply.",
+     "kind": "evaluate",
+     "before": "\\x{(-1)\\cdot(-8)}",
+     "after": "\\x{8}",
+     "legal": "a negative times a negative is positive, and $1 \\cdot 8 = 8$",
+     "then": "Read $-a$ the same way: the opposite of $a$. If $a$ is negative, then $-a$ is positive."
+    }
+   ],
+   "end": "Check the first line by adding your answer to the inside number: $8+(-8)=0$, as opposites should."
+  },
+  {
+   "title": "Subtract a negative",
+   "problem": "Work out $-13-(-6)$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Keep the starting number and rewrite the subtraction.",
+     "kind": "rewrite",
+     "before": "-13\\x{-(-6)}",
+     "after": "-13\\x{+6}",
+     "legal": "subtracting a number means adding its opposite, and the opposite of $-6$ is $6$"
+    },
+    {
+     "do": "Move six places right from $-13$.",
+     "kind": "evaluate",
+     "before": "\\x{-13+6}",
+     "after": "\\x{-7}",
+     "legal": "adding six brings you six places closer to zero from $-13$"
+    }
+   ],
+   "end": "Check the subtraction by adding back the number you took away: $-7+(-6)=-13$."
+  },
+  {
+   "title": "The minus is inside the square",
+   "problem": "Work out $(-3)^2$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the base twice as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(-3)^2}",
+     "after": "\\x{(-3)\\cdot(-3)}",
+     "legal": "the parentheses put the minus inside the base, and squaring means multiplying the base by itself"
+    },
+    {
+     "do": "Multiply the two negative numbers.",
+     "kind": "evaluate",
+     "before": "\\x{(-3)\\cdot(-3)}",
+     "after": "\\x{9}",
+     "legal": "the product of two negative numbers is positive, and $3\\cdot3=9$"
+    }
+   ],
+   "end": "The parentheses say that $-3$ is what gets squared. The next example looks almost the same."
+  },
+  {
+   "title": "The minus is outside the square",
+   "problem": "Work out $-3^2$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write out the square. Only the 3 is squared.",
+     "kind": "rewrite",
+     "before": "-\\x{3^2}",
+     "after": "-\\x{(3 \\cdot 3)}",
+     "legal": "the small 2 belongs to what it touches. Without parentheses that is the 3, not the minus"
+    },
+    {
+     "do": "Multiply.",
+     "kind": "evaluate",
+     "before": "-\\x{(3 \\cdot 3)}",
+     "after": "-\\x{9}",
+     "legal": "$3 \\cdot 3 = 9$, and the minus is still in front"
+    }
+   ],
+   "end": "So $-3^2 = -9$, but $(-3)^2 = 9$. The parentheses decide."
+  },
+  {
+   "title": "A minus in front of three terms",
+   "problem": "Write $-(r-11+s)$ without parentheses.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the minus in front as $(-1)$ times.",
+     "kind": "rewrite",
+     "before": "\\x{-(r-11+s)}",
+     "after": "\\x{(-1)(r-11+s)}",
+     "legal": "a minus in front means the same as multiplying by $-1$"
+    },
+    {
+     "do": "Multiply each term by $-1$.",
+     "kind": "expand",
+     "before": "\\x{(-1)(r-11+s)}",
+     "after": "\\x{(-1)\\cdot r + (-1)\\cdot(-11) + (-1)\\cdot s}",
+     "legal": "the $-1$ multiplies everything inside, and the middle term is $-11$, with its sign"
+    },
+    {
+     "do": "Work out each product.",
+     "kind": "evaluate",
+     "before": "\\x{(-1)\\cdot r} \\x{+ (-1)\\cdot(-11)} \\x{+ (-1)\\cdot s}",
+     "after": "\\x{-r} \\x{+ 11} \\x{- s}",
+     "legal": "the middle one is a negative times a negative, so it turns positive",
+     "then": "Compare with the first line: every sign inside has turned around. Once you see why, you can write this in one step."
+    }
+   ],
+   "end": "Try $r=8$ and $s=6$: the first line gives $-(8-11+6)=-3$, and the open line gives $-8+11-6=-3$."
+  },
+  {
+   "title": "A minus outside a product",
+   "problem": "Simplify $-((-8)\\cdot t)$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the outside minus on the first factor only.",
+     "kind": "rewrite",
+     "before": "\\x{-((-8)\\cdot t)}",
+     "after": "\\x{(-(-8))\\cdot t}",
+     "legal": "the outside minus means multiplication by $-1$, so you can group that $-1$ with the first factor and leave $t$ alone"
+    },
+    {
+     "do": "Take the opposite of $-8$.",
+     "kind": "evaluate",
+     "before": "\\x{(-(-8))}\\cdot t",
+     "after": "\\x{8}\\cdot t",
+     "legal": "$8$ and $-8$ are opposites"
+    }
+   ],
+   "end": "Try $t=-6$: the first line gives $-(48)=-48$, and the last gives $8\\cdot(-6)=-48$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Simplify $-(-h)$.",
+   "lines": [
+    "-(-h)",
+    "\\x{(-1)\\cdot(-1)}\\cdot h",
+    "h"
+   ],
+   "move": "Two minus signs, one after the other. Write each one as $-1$ times, and they multiply to $+1$. This holds whatever $h$ is.",
+   "answers": []
+  },
+  {
+   "problem": "Work out $17+(-19)$.",
+   "lines": [
+    "17+(-19)",
+    "17\\x{-19}",
+    "-2"
+   ],
+   "move": "Here you are adding a negative. From $17$, that takes you left rather than right.",
+   "answers": []
+  },
+  {
+   "problem": "Work out $-6^2$.",
+   "lines": [
+    "-6^2",
+    "-\\x{(6\\cdot6)}",
+    "-36"
+   ],
+   "move": "Look just to the left of the raised $2$. With no parentheses around $-6$, only the $6$ is squared.",
+   "answers": []
+  },
+  {
+   "problem": "Write $k-(m-n)$ without parentheses.",
+   "lines": [
+    "k-(m-n)",
+    "k\\x{+(-1)(m-n)}",
+    "k-m+n"
+   ],
+   "move": "The $k$ is outside, so it stays. The minus belongs to both terms inside.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify $-(b\\cdot(-13))$.",
+   "lines": [
+    "-(b\\cdot(-13))",
+    "b\\cdot\\x{(-(-13))}",
+    "b\\cdot13"
+   ],
+   "move": "The group is a product. Put the outside minus on just one factor. Choosing the factor that already has a minus lets you take its opposite right away.",
+   "answers": []
+  },
+  {
+   "problem": "Your score was $-17$ points just before a round and $-8$ just after it. What was your change in points?",
+   "lines": [
+    "c=-8-(-17)",
+    "c=-8\\x{+17}",
+    "c=9"
+   ],
+   "move": "Let $c$ be your change in points. Write the ending score minus the starting score, keeping the starting score in parentheses.",
+   "answers": [
+    {
+     "c": "9"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $-(-x)=-21$.",
+   "lines": [
+    "-(-x)=-21",
+    "\\x{(-1)\\cdot(-1)}\\cdot x=-21",
+    "x=-21"
+   ],
+   "move": "Look at the left side before changing the equation. Both minus signs act on $x$, one after the other.",
+   "answers": [
+    {
+     "x": "-21"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "minus-parens",
+  "distribute",
+  "substitute"
+ ],
+ "paper": [
+  {
+   "problem": "Work out $-22-(-8)$.",
+   "level": "easy",
+   "hints": [
+    "Which sign tells you what to do, and which belongs to the number?",
+    "Keep $-22$ as your starting point. Which way do you move when you subtract a negative?"
+   ],
+   "answer": "$-14$",
+   "check": [
+    "-22-(-8)",
+    "-14"
+   ]
+  },
+  {
+   "problem": "Find $-p$ when $p=-19$.",
+   "level": "easy",
+   "hints": [
+    "Read $-p$ aloud as the opposite of $p$.",
+    "Put the given value in parentheses where the letter was. Keep the minus that was already there."
+   ],
+   "answer": "$19$",
+   "check": [
+    "-(-19)",
+    "19"
+   ]
+  },
+  {
+   "problem": "Work out $-11^2$.",
+   "level": "medium",
+   "hints": [
+    "Find the base before you multiply.",
+    "Write the square as two equal factors. Does the minus belong to either factor?"
+   ],
+   "answer": "$-121$",
+   "check": [
+    "-11^2",
+    "-121"
+   ]
+  },
+  {
+   "problem": "Write $-(u-v-w)$ without parentheses.",
+   "level": "medium",
+   "hints": [
+    "Trace the group all the way to its closing parenthesis.",
+    "Read each term with its own sign before you write its opposite."
+   ],
+   "answer": "$-u+v+w$",
+   "check": [
+    "-(u-v-w)",
+    "-u+v+w"
+   ]
+  },
+  {
+   "problem": "Solve $x=-((-6)\\cdot(-8))$.",
+   "level": "medium",
+   "hints": [
+    "You can leave the outside minus in place while you multiply.",
+    "Once you know the sign of the product, ask for its opposite."
+   ],
+   "answer": "$x=-48$",
+   "check": "x=-((-6)\\cdot(-8))",
+   "answers": [
+    {
+     "x": "-48"
+    }
+   ]
+  },
+  {
+   "problem": "Work out $(-6)^2-(-6^2)$.",
+   "level": "exam",
+   "hints": [
+    "Underline the base of each square separately.",
+    "In the second group, the closing parenthesis comes after the power. Find that group's value before you subtract it."
+   ],
+   "answer": "$72$",
+   "check": [
+    "(-6)^2-(-6^2)",
+    "72"
+   ]
+  },
+  {
+   "problem": "Write $-(a-(b-c)-d)$ without parentheses.",
+   "level": "contest",
+   "hints": [
+    "Find the smaller group inside the larger one.",
+    "Remove the inner parentheses first. Keep the outer pair on your page until you can read every term inside it."
+   ],
+   "answer": "$-a+b-c+d$",
+   "check": [
+    "-(a-(b-c)-d)",
+    "-a+b-c+d"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "What is the value?",
+   "problem": "$-17-(-6)$",
+   "choices": [
+    "$-23$",
+    "$11$",
+    "$-11$",
+    "$23$"
+   ],
+   "right": 3,
+   "why": "You start at $-17$ and add the opposite of $-6$. Moving six places right takes you to $-11$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line has the same value for every $p$, $q$ and $r$?",
+   "problem": "$-(p+q-r)$",
+   "choices": [
+    "$-p+q-r$",
+    "$-p-q+r$",
+    "$-p-q-r$",
+    "$p+q-r$"
+   ],
+   "right": 2,
+   "why": "The outside minus reaches all three terms. In particular, the opposite of the last term, $-r$, is $+r$."
+  },
+  {
+   "kind": "method",
+   "problem": "You want to write $-(m\\cdot n)$ as a product with no minus outside the parentheses. Which change keeps the value for every $m$ and $n$?",
+   "choices": [
+    "Change the sign of each factor.",
+    "Keep both factors as they are.",
+    "Change the sign of just the first factor.",
+    "Change the sign of whichever factors are negative."
+   ],
+   "right": 3,
+   "why": "The outside minus supplies one factor of $-1$. Group it with $m$ to get $(-m)\\cdot n$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What are the two values, in the order shown?",
+   "problem": "$(-8)^2$ and $-8^2$",
+   "choices": [
+    "$64$ and $64$",
+    "$-64$ and $64$",
+    "$-64$ and $-64$",
+    "$64$ and $-64$"
+   ],
+   "right": 4,
+   "why": "In the first square you multiply $-8$ by itself. In the second expression you square $8$ and then take the opposite."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value solves the equation?",
+   "problem": "$x=-(-13)-17$",
+   "choices": [
+    "$-4$",
+    "$-30$",
+    "$4$",
+    "$30$"
+   ],
+   "right": 1,
+   "why": "The opposite of $-13$ is $13$. Subtracting $17$ from there takes you four places below zero."
+  }
+ ]
+}

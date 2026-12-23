@@ -1,0 +1,368 @@
+{
+ "title": "The tangent line at a point",
+ "problem": "$$f(x) = x^2 \\quad \\text{at } x = 1$$",
+ "useful": {
+  "why": "A line needs a point and a slope. The function gives you the point, and its derivative gives you the slope.",
+  "when": "Reach for it when you want a simple stand-in for a curve close to one place.",
+  "where": [
+   [
+    "Estimating",
+    "What is $1.02^2$? The line says $2(1.02) - 1 = 1.04$. The true value is $1.0404$."
+   ]
+  ]
+ },
+ "answer": {
+  "html": "$$y = 2x - 1$$",
+  "say": "The tangent line is y equals two x, minus one. A line needs two things, a point and a slope. Let's get each one."
+ },
+ "equation": "$$\\p{y}{y} = \\p{fa}{f(a)} + \\p{m}{f'(a)}\\,(\\p{x}{x} - \\p{a}{a})$$",
+ "inwords": "Start at the point, then move along the slope.",
+ "symbols": [
+  {
+   "id": "f",
+   "tex": "f",
+   "name": "the curve",
+   "role": "function",
+   "means": "The rule you are given.",
+   "get": "It is in the problem.",
+   "value": "$x^2$",
+   "lean": "fun x => x ^ 2"
+  },
+  {
+   "id": "a",
+   "tex": "a",
+   "name": "the place",
+   "role": "input",
+   "means": "Where the line should touch.",
+   "get": "It is in the problem.",
+   "value": "$1$",
+   "lean": "1"
+  },
+  {
+   "id": "fa",
+   "tex": "f(a)",
+   "name": "the height there",
+   "role": "part",
+   "means": "How high the curve is at $a$. With $a$, it makes the point.",
+   "get": "Put $a$ into $f$.",
+   "value": "$1$",
+   "lean": "1 ^ 2"
+  },
+  {
+   "id": "fp",
+   "tex": "f'",
+   "name": "the slope rule",
+   "role": "function",
+   "means": "Gives the slope at any $x$.",
+   "get": "Differentiate $f$.",
+   "value": "$2x$",
+   "lean": "fun x => 2 * x",
+   "off": "it is a rule for every point. The picture shows it at one point only"
+  },
+  {
+   "id": "m",
+   "tex": "m",
+   "name": "the slope there",
+   "role": "part",
+   "means": "How steep the curve is at $a$: one number.",
+   "get": "Put $a$ into $f'$.",
+   "value": "$2$",
+   "lean": "2"
+  },
+  {
+   "id": "x",
+   "tex": "x",
+   "name": "any place on the line",
+   "role": "input",
+   "means": "It stays free. The line works for every $x$.",
+   "get": "Let it move.",
+   "value": "free",
+   "lean": "x",
+   "off": "it is every place along the bottom"
+  },
+  {
+   "id": "y",
+   "tex": "y",
+   "name": "the tangent line",
+   "role": "output",
+   "means": "The height of the line at $x$.",
+   "get": "Point and slope together.",
+   "value": "$2x - 1$",
+   "lean": "2 * x - 1"
+  }
+ ],
+ "relations": [
+  {
+   "to": "fa",
+   "from": [
+    "f",
+    "a"
+   ],
+   "how": "Put $a$ into the function: $f(1) = 1^2 = 1$."
+  },
+  {
+   "to": "fp",
+   "from": [
+    "f"
+   ],
+   "how": "Differentiate: $x^2$ becomes $2x$."
+  },
+  {
+   "to": "m",
+   "from": [
+    "fp",
+    "a"
+   ],
+   "how": "Put $a$ into the derivative: $f'(1) = 2$."
+  },
+  {
+   "to": "y",
+   "from": [
+    "a",
+    "fa",
+    "m",
+    "x"
+   ],
+   "how": "Point and slope: $y = f(a) + m(x - a)$."
+  }
+ ],
+ "back": [
+  {
+   "to": "m",
+   "from": [
+    "y"
+   ],
+   "how": "Read the number in front of $x$ in the line."
+  },
+  {
+   "to": "fa",
+   "from": [
+    "y",
+    "a"
+   ],
+   "how": "Put $a$ into the line. The curve and the line share that point."
+  }
+ ],
+ "visual": {
+  "type": "plot",
+  "caption": "The line touches the curve at $(1, 1)$ with slope $2$",
+  "x": [
+   -1.5,
+   3
+  ],
+  "y": [
+   -3,
+   7
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "sym": "f",
+    "label": "$x^2$",
+    "expr": "x**2"
+   },
+   {
+    "id": "t",
+    "sym": "y",
+    "label": "$2x - 1$",
+    "expr": "2*x - 1"
+   }
+  ],
+  "marks": [
+   {
+    "sym": "a",
+    "kind": "x",
+    "x": 1,
+    "to": 0,
+    "label": "$a = 1$"
+   },
+   {
+    "sym": "fa",
+    "kind": "point",
+    "x": 1,
+    "y": 1,
+    "label": "$(1, 1)$"
+   },
+   {
+    "sym": "m",
+    "kind": "span",
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     3
+    ],
+    "label": "$m$: up $2$"
+   }
+  ]
+ },
+ "geometry": "Zoom in on the point and you can’t tell the curve from the line. From $(1,1)$, go $1$ right and $2$ up, and you are still on the line.",
+ "steps": [
+  {
+   "title": "Get the point",
+   "math": "$$\\p{fa}{f(a)} = 1^2 = 1$$",
+   "why": "The line has to pass through $(1, 1)$.",
+   "say": "Step one. Get the point. Put one into the function. One squared is one, so the point is one, one.",
+   "swap": [
+    {
+     "kind": "plug in",
+     "before": "$$f(a) = \\x{a}^2$$",
+     "after": "$$f(a) = \\x{1}^2$$",
+     "legal": "the problem says $a = 1$"
+    },
+    {
+     "kind": "evaluate",
+     "before": "$$f(a) = \\x{1^2}$$",
+     "after": "$$f(a) = \\x{1}$$",
+     "legal": "$1 \\cdot 1 = 1$",
+     "then": "you have a point: $(1, 1)$"
+    }
+   ]
+  },
+  {
+   "title": "Get the slope rule",
+   "math": "$$\\p{fp}{f'}(x) = 2x$$",
+   "why": "The power rule: bring the power down, lower it by one.",
+   "say": "Step two. Get the slope rule. The derivative of x squared is two x.",
+   "rule": "power-rule",
+   "swap": {
+    "kind": "evaluate",
+    "before": "$$\\x{(x^2)'}$$",
+    "after": "$$\\x{2x}$$",
+    "legal": "the power $2$ comes down in front, and the power drops to $1$",
+    "then": "this gives a slope for every $x$, not one number yet"
+   }
+  },
+  {
+   "title": "Get the slope at the point",
+   "math": "$$\\p{m}{m} = 2(1) = 2$$",
+   "why": "A line has one slope, so the $x$ in the slope rule must be a number.",
+   "say": "Step three. Now make it one number. Put one in for x. The slope is two.",
+   "swap": [
+    {
+     "kind": "plug in",
+     "before": "$$m = 2\\x{x}$$",
+     "after": "$$m = 2\\x{(1)}$$",
+     "legal": "we want the slope at $x = 1$",
+     "then": "the rule has turned into one number"
+    },
+    {
+     "kind": "evaluate",
+     "before": "$$m = \\x{2(1)}$$",
+     "after": "$$m = \\x{2}$$",
+     "legal": "multiply"
+    }
+   ]
+  },
+  {
+   "title": "Put the point and the slope together",
+   "math": "$$\\p{y}{y} = 1 + 2(\\p{x}{x} - 1)$$",
+   "why": "Start at height $1$. For every step away from $1$, go up $2$.",
+   "say": "Step four. Put them together. Start at the height, one. Then add the slope, times how far you are from one.",
+   "rule": "tangent-line",
+   "swap": {
+    "kind": "plug in",
+    "before": "$$y = \\x{f(a)} + \\x{m}(x - \\x{a})$$",
+    "after": "$$y = \\x{1} + \\x{2}(x - \\x{1})$$",
+    "legal": "each letter equals the number we found",
+    "then": "only $x$ is still free, so this is a line"
+   }
+  },
+  {
+   "title": "Tidy up",
+   "math": "$$y = 2x - 1$$",
+   "why": "At $x = 1$ it gives $1$, as it should.",
+   "say": "Step five. Tidy up. You get y equals two x, minus one.",
+   "show": [
+    "t"
+   ],
+   "swap": [
+    {
+     "kind": "expand",
+     "before": "$$y = 1 + \\x{2(x - 1)}$$",
+     "after": "$$y = 1 + \\x{2x - 2}$$",
+     "legal": "multiply everything in the parentheses by $2$"
+    },
+    {
+     "kind": "rewrite",
+     "before": "$$y = \\x{1 + 2x - 2}$$",
+     "after": "$$y = \\x{2x - 1}$$",
+     "legal": "$1 - 2 = -1$"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "expr": "a**2+2*a*(x-a)",
+  "show": "$$y = a^2 + 2a(x - a)$$",
+  "x": [
+   -3,
+   3
+  ],
+  "y": [
+   -5,
+   9
+  ],
+  "letters": {
+   "a": {
+    "from": -2,
+    "to": 2,
+    "step": 0.25,
+    "start": 1,
+    "does": "Moves the touching point along x². The point and the slope both change"
+   }
+  }
+ },
+ "uses": [
+  "tangent-line",
+  "power-rule"
+ ],
+ "quiz": [
+  {
+   "id": "a",
+   "kind": "choose",
+   "ask": "Which line touches it there?",
+   "problem": "$f(x) = x^2$ at $x = 3$",
+   "choices": [
+    "$y = 6x - 9$",
+    "$y = 6x + 9$",
+    "$y = 2x + 3$",
+    "$y = 9x - 6$"
+   ],
+   "right": 1,
+   "why": "Point $(3, 9)$, slope $2 \\cdot 3 = 6$: $y = 9 + 6(x - 3) = 6x - 9$."
+  }
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "means": "Load the math library.",
+    "paper": ""
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example (x : ℝ) : x ^ 2 - (2 * x - 1) = (x - 1) ^ 2 := by",
+    "means": "Claim: the gap between the curve and the line is a square, so it is 0 only at x = 1.",
+    "paper": "$x^2 - (2x - 1) = (x-1)^2$",
+    "step": 5
+   },
+   {
+    "code": "  ring",
+    "means": "Expand and compare both sides.",
+    "paper": "algebra",
+    "step": 5
+   }
+  ],
+  "blank": {
+   "line": 4,
+   "word": "ring",
+   "hint": "The tactic for ordinary algebra."
+  }
+ }
+}

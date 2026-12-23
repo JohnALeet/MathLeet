@@ -1,0 +1,824 @@
+{
+ "sequence-limit": {
+  "big": "It says where an endless process is heading, so you don’t have to run it forever.",
+  "where": [
+   [
+    "Medicine",
+    "Take a pill every day and the amount in your blood settles at a level. The limit is that level, and it has to be a safe one."
+   ],
+   [
+    "Computing",
+    "A calculator finds a square root by improving a guess again and again. The limit is the true root, and that is how it knows when to stop."
+   ],
+   [
+    "Money",
+    "Compound interest more and more often and the total doesn’t explode. It closes in on a fixed amount, which is where $e$ comes from."
+   ]
+  ],
+  "without": "You would have to compute term after term and hope you had gone far enough."
+ },
+ "decreasing": {
+  "big": "Knowing that a list only goes down means one early term bounds everything after it.",
+  "where": [
+   [
+    "Error control",
+    "If each round of a method shrinks the error, you can stop as soon as it is small enough. It won’t come back."
+   ],
+   [
+    "Series",
+    "The alternating series test only works when the terms go down. This check comes first."
+   ],
+   [
+    "Cooling",
+    "Coffee readings taken every minute only fall. If one rises, something else is heating it or the thermometer is off."
+   ]
+  ],
+  "without": "You would have to check every later term, and there are endlessly many."
+ },
+ "monotone-bounded": {
+  "big": "It proves a limit exists before you know its value.",
+  "where": [
+   [
+    "Population",
+    "A herd that only grows, on land that can feed 500, has to level off."
+   ],
+   [
+    "Algorithms",
+    "If every step improves the answer and there is a best possible score, the process can’t improve forever by large amounts."
+   ],
+   [
+    "Proofs",
+    "It is how you show that $(1+\\frac1n)^n$ settles on a number at all, before naming it $e$."
+   ]
+  ],
+  "without": "You could only show a limit by guessing it first."
+ },
+ "series-sum": {
+  "big": "It gives a meaning to adding forever: watch the running total.",
+  "where": [
+   [
+    "Decimals",
+    "$0.333\\ldots$ is really $\\frac{3}{10} + \\frac{3}{100} + \\cdots$. The running total settles on $\\frac13$."
+   ],
+   [
+    "Sound",
+    "A note is a sum of simple waves. Adding enough of them rebuilds the sound."
+   ],
+   [
+    "Finance",
+    "The price of something that pays you forever is the total of all those payments, each worth less than the last."
+   ]
+  ],
+  "without": "“Add them all” would only make sense for a list that ends."
+ },
+ "geometric": {
+  "big": "One division replaces endless adding, whenever each step is the same fraction of the last.",
+  "where": [
+   [
+    "Loans",
+    "Equal monthly payments discounted at one rate form a geometric series. That is where the payment formula comes from."
+   ],
+   [
+    "Medicine",
+    "Each dose leaves a fraction behind. The leftovers from all past doses add up to a geometric series."
+   ],
+   [
+    "Bouncing ball",
+    "If each bounce reaches $80\\%$ of the last, the total distance is finite, and this gives it."
+   ]
+  ],
+  "without": "You would add terms one at a time and never be sure what was still missing."
+ },
+ "ratio-test": {
+  "big": "It tells you if an endless sum settles, by comparing each term with the one before.",
+  "where": [
+   [
+    "Power series",
+    "It finds which $x$ a series works for, so a calculator knows when the series can be trusted."
+   ],
+   [
+    "Computing",
+    "It predicts how fast the terms shrink, so how many you need."
+   ],
+   [
+    "Factorials",
+    "Terms with $n!$ or $2^n$ are hopeless to add but easy to divide, so this is the test for them."
+   ]
+  ],
+  "without": "You could add a thousand terms and still not know if the total was going to run away."
+ },
+ "taylor": {
+  "big": "It turns a hard function into a polynomial, built from what you know at one point.",
+  "where": [
+   [
+    "Physics",
+    "$\\sin\\theta \\approx \\theta$ for small swings is the first piece of this. It is why a pendulum keeps time."
+   ],
+   [
+    "Engineering",
+    "Software predicts a rocket’s next position from its position, speed and acceleration now: the first three pieces."
+   ],
+   [
+    "Computing",
+    "Methods that solve equations step by step keep a few pieces and use the next one to estimate the error."
+   ],
+   [
+    "Limits",
+    "Swap each function for its first few pieces, and many $\\frac00$ limits become simple algebra."
+   ]
+  ],
+  "without": "You would know a function’s value only where someone had already worked it out."
+ },
+ "maclaurin": {
+  "big": "It is a Taylor series centered at $0$, where the powers are simplest.",
+  "where": [
+   [
+    "Calculators",
+    "Approximations by polynomials, close relatives of this, are how $e^x$ and $\\sin x$ can be computed with only $+$ and $\\times$."
+   ],
+   [
+    "Impossible integrals",
+    "$e^{-x^2}$ has no simple antiderivative. Write it as a series and you can integrate every piece."
+   ],
+   [
+    "Complex numbers",
+    "Put $ix$ into the series for $e^x$ and out come $\\cos x$ and $\\sin x$. That link runs through all of electronics."
+   ],
+   [
+    "Physics",
+    "The low-speed formula $\\frac12 mv^2$ is the first piece of Einstein’s energy formula, opened up as a series."
+   ]
+  ],
+  "without": "There would be no way to compute $e^{0.3}$ by hand."
+ },
+ "derivative-definition": {
+  "big": "It measures how fast something changes at one instant.",
+  "where": [
+   [
+    "Driving",
+    "A speedometer shows the derivative of your position. Your average speed for the trip is a different number."
+   ],
+   [
+    "Business",
+    "The derivative of cost says what one more item adds. Make more while it sells for more than that."
+   ],
+   [
+    "Medicine",
+    "How fast a drug level is falling matters as much as the level: it decides when the next dose is due."
+   ],
+   [
+    "Machine learning",
+    "Training a model means following a slope downhill to a smaller error, millions of times."
+   ]
+  ],
+  "without": "You could only talk about average change between two moments."
+ },
+ "power-rule": {
+  "big": "It gives the slope of any power in one move, with no limit to work out.",
+  "where": [
+   [
+    "Falling",
+    "Distance is $4.9t^2$ meters, so speed is $9.8t$. This rule is the step between them."
+   ],
+   [
+    "Building",
+    "The area of a square is $s^2$. Its derivative, $2s$, says how much more area a slightly longer side buys."
+   ],
+   [
+    "Design",
+    "The strongest beam or the biggest box starts as a polynomial. This finds where its slope is $0$."
+   ]
+  ],
+  "without": "You would do the full limit for every power."
+ },
+ "product-rule": {
+  "big": "It handles two things that change at once and are multiplied.",
+  "where": [
+   [
+    "Business",
+    "Revenue is price times number sold. Raise the price and sales fall: both effects count, and this adds them."
+   ],
+   [
+    "Physics",
+    "A rocket gets faster while it burns fuel and gets lighter. Its momentum changes for both reasons."
+   ],
+   [
+    "Geometry",
+    "If a rectangle’s width and height both grow, the new area is a strip on each side: $u'v$ and $uv'$."
+   ]
+  ],
+  "without": "You would be tempted to multiply the two slopes, which gives the wrong answer."
+ },
+ "quotient-rule": {
+  "big": "It gives the slope of a ratio whose top and bottom both move.",
+  "where": [
+   [
+    "Averages",
+    "Cost per item is total cost over number made. This finds the number that makes it cheapest."
+   ],
+   [
+    "Medicine",
+    "The amount of a drug in the blood over the volume it is in gives a concentration. This finds when it peaks."
+   ],
+   [
+    "Sequences",
+    "To show that $\\frac{n}{2n^2+1}$ goes down, take the slope of the matching curve and look at its sign."
+   ]
+  ],
+  "without": "You would have to rewrite every fraction as a product first."
+ },
+ "chain-rule": {
+  "big": "It handles a change that passes through a middle step.",
+  "where": [
+   [
+    "Machine learning",
+    "A neural network is functions inside functions. Training applies this rule from the last layer to the first."
+   ],
+   [
+    "Balloons",
+    "Air goes in at a steady rate, the radius depends on the volume, and the surface depends on the radius. Multiply the rates."
+   ],
+   [
+    "Units",
+    "Miles per hour to feet per second is this rule with straight lines."
+   ]
+  ],
+  "without": "You could differentiate $x^{100}$, but not $(3x+1)^{100}$ without multiplying it all out."
+ },
+ "lhopital": {
+  "big": "When top and bottom both vanish, it compares how fast they do it.",
+  "where": [
+   [
+    "Growth",
+    "It shows that $e^x$ beats every power of $x$ in the long run, which is why exponential costs always win."
+   ],
+   [
+    "Computing",
+    "It helps decide which of two programs is faster for huge inputs."
+   ],
+   [
+    "Physics",
+    "A formula can give $\\frac00$ at one special angle or speed. This finds the value that belongs there."
+   ]
+  ],
+  "without": "$\\frac00$ would be a dead end, though the answer is often a plain number."
+ },
+ "ftc": {
+  "big": "It links the two halves of calculus: to add up a rate, find what it is the rate of.",
+  "where": [
+   [
+    "Driving",
+    "Add up your speed over the trip and you get how far your position moved."
+   ],
+   [
+    "Energy",
+    "A power meter shows a rate. The bill is the total, the area under it."
+   ],
+   [
+    "Probability",
+    "The chance of landing between two values is an area, found by subtracting two values of one function."
+   ]
+  ],
+  "without": "Every area would need its own limit of thin strips."
+ },
+ "u-sub": {
+  "big": "It renames a messy inside so the integral becomes one you know.",
+  "where": [
+   [
+    "Statistics",
+    "Turning any bell curve into the standard one, $z = \\frac{x-\\mu}{\\sigma}$, is this move. One table then serves them all."
+   ],
+   [
+    "Physics",
+    "Changing from time to angle, or from meters to any other unit, inside a total."
+   ],
+   [
+    "Checking",
+    "It runs the chain rule backwards, so differentiating your answer tests it."
+   ]
+  ],
+  "without": "You would have to recognize every antiderivative by sight."
+ },
+ "by-parts": {
+  "big": "It trades a product you can’t integrate for one you can.",
+  "where": [
+   [
+    "Statistics",
+    "The average wait of $\\int x\\,e^{-x}\\,dx$ is found this way."
+   ],
+   [
+    "Sound",
+    "The recipe that splits a sound into its notes needs integrals of $x\\sin(nx)$ and its relatives."
+   ],
+   [
+    "Everyday integrals",
+    "$\\int \\ln x\\,dx$ looks like one piece. Treat it as $\\ln x \\cdot 1$ and this solves it."
+   ]
+  ],
+  "without": "$\\int x e^x\\,dx$ would have no way in: there is nothing to substitute."
+ },
+ "polar-area": {
+  "big": "It measures shapes that spin around a point, using thin wedges.",
+  "where": [
+   [
+    "Radar",
+    "A sweeping beam covers wedges, so the area it scans is this integral."
+   ],
+   [
+    "Orbits",
+    "Planets sweep equal areas in equal times. This is that area."
+   ],
+   [
+    "Microphones",
+    "The pattern of where a microphone hears best is a heart shape, drawn and measured in polar form."
+   ]
+  ],
+  "without": "You would cut a flower shape into vertical strips and fight square roots."
+ },
+ "factor-pairs": {
+  "big": "It turns “when is this zero?” into two tiny questions.",
+  "where": [
+   [
+    "Throwing",
+    "Height is a quadratic in time. The factors give the two moments the ball is at ground level."
+   ],
+   [
+    "Business",
+    "Profit is zero at the break-even points. Factor and read them off."
+   ],
+   [
+    "Limits",
+    "Cancel a shared factor and a $\\frac00$ limit opens up."
+   ],
+   [
+    "Fractions",
+    "Splitting a hard integral into easy ones starts by factoring the bottom."
+   ]
+  ],
+  "without": "You would test values one by one, looking for zero."
+ },
+ "quadratic-formula": {
+  "big": "It solves every quadratic, tidy or not, and says in advance if there is an answer.",
+  "where": [
+   [
+    "Braking",
+    "Stopping distance grows with speed squared. Solve for the speed from the length of a skid mark."
+   ],
+   [
+    "Games",
+    "To see if a ray of light or a bullet hits a ball, put the line into the sphere. The piece under the root says hit or miss."
+   ],
+   [
+    "Architecture",
+    "Where does an arch reach a given height? Two answers, one on each side."
+   ]
+  ],
+  "without": "You would be stuck as soon as the numbers didn’t factor."
+ },
+ "complete-square": {
+  "big": "It rewrites a quadratic so its turning point shows.",
+  "where": [
+   [
+    "Best values",
+    "The lowest cost or greatest height is read straight off, with no calculus."
+   ],
+   [
+    "Circles",
+    "$x^2 + y^2 - 4x = 0$ hides a circle. This shows its center and radius."
+   ],
+   [
+    "Statistics",
+    "Combining two bell curves gives another one. The proof is this move."
+   ]
+  ],
+  "without": "You would need calculus or a graph to find the lowest point."
+ },
+ "log-rules": {
+  "big": "They turn multiplying into adding, and powers into multiplying.",
+  "where": [
+   [
+    "Earthquakes",
+    "Magnitude is a logarithm: one step up is $10$ times the shaking."
+   ],
+   [
+    "Computing",
+    "Multiplying a thousand small chances gives $0$ on a computer. Adding their logs doesn’t."
+   ],
+   [
+    "Money",
+    "How long until savings double? The time is stuck in the exponent, and a log brings it down."
+   ]
+  ],
+  "without": "You could never get a letter out of an exponent."
+ },
+ "pythagorean": {
+  "big": "It ties sine, cosine and the unit circle together: know one, and you nearly know the other.",
+  "where": [
+   [
+    "Navigation",
+    "A distance from how far east and how far north is this rule, scaled up."
+   ],
+   [
+    "Games",
+    "It keeps a character from running faster on the diagonal: the direction is scaled to length $1$."
+   ],
+   [
+    "Integrals",
+    "It clears roots such as $\\sqrt{1-x^2}$: put $x = \\sin t$ and the root is just $\\cos t$."
+   ],
+   [
+    "Physics",
+    "A push at an angle splits into an across part and an up part. This checks that they rebuild the whole."
+   ]
+  ],
+  "without": "You would have to measure every diagonal."
+ },
+ "implication": {
+  "big": "It is the shape of every rule, promise and theorem, and it shows the only way one can fail.",
+  "where": [
+   [
+    "Rules",
+    "“If you’re drinking, you’re over 21.” To check it, look at the drinkers and the people under 21. Nobody else can break it."
+   ],
+   [
+    "Code",
+    "<code>if</code> statements, contracts and tests all say: when this holds, that must hold."
+   ],
+   [
+    "Medicine",
+    "“If it’s measles, there is a rash.” A rash alone doesn’t prove measles: that is the converse."
+   ],
+   [
+    "Proofs",
+    "To prove it, assume the start and reach the end. To refute it, find one case with a true start and a false end."
+   ]
+  ],
+  "without": "You couldn’t say what counts as a counterexample."
+ },
+ "contrapositive": {
+  "big": "It says the same thing from the other end, which is often the easier end.",
+  "where": [
+   [
+    "Diagnosis",
+    "“If the battery were dead, the lights would be off.” The lights are on, so the battery isn’t dead."
+   ],
+   [
+    "Detective work",
+    "If they did it, they were in town. They weren’t in town, so they didn’t do it."
+   ],
+   [
+    "Proofs",
+    "To show “$n^2$ even gives $n$ even”, start from $n$ odd. It takes one line."
+   ],
+   [
+    "Science",
+    "A theory predicts a result. The result fails, so the theory needs fixing."
+   ]
+  ],
+  "without": "You would be forced to start from the side that gives you nothing to work with."
+ },
+ "de-morgan": {
+  "big": "It says how “not” passes through “and” and “or”: the sign flips.",
+  "where": [
+   [
+    "Code",
+    "<code>not (a and b)</code> is <code>not a or not b</code>. Getting this wrong is a very common bug."
+   ],
+   [
+    "Search",
+    "Leaving out “cats or dogs” means no cats and no dogs."
+   ],
+   [
+    "Circuits",
+    "Any circuit can be built from a single kind of gate, thanks to this rule."
+   ],
+   [
+    "Everyday",
+    "“Not both” doesn’t mean “neither”."
+   ]
+  ],
+  "without": "You would negate a long statement by guessing."
+ },
+ "set-builder": {
+  "big": "It describes a huge or endless set with one rule.",
+  "where": [
+   [
+    "Databases",
+    "<code>SELECT … WHERE age &gt; 18</code> is a set built from a rule."
+   ],
+   [
+    "Code",
+    "A Python line such as <code>{x for x in items if x &gt; 0}</code> is copied from this notation."
+   ],
+   [
+    "Functions",
+    "A domain is one of these: every $x$ that doesn’t break the formula."
+   ]
+  ],
+  "without": "You could only describe a set by listing it."
+ },
+ "subset": {
+  "big": "It is “if … then” for sets: everything in here is also in there.",
+  "where": [
+   [
+    "Permissions",
+    "An editor can do everything a viewer can, so the viewer’s rights are a subset."
+   ],
+   [
+    "Classification",
+    "Every square is a rectangle, so whatever you prove about rectangles covers squares."
+   ],
+   [
+    "Probability",
+    "A narrower event can’t be more likely than the wider one that contains it."
+   ],
+   [
+    "Proofs",
+    "Two sets are equal when each is inside the other. That is how it is always shown."
+   ]
+  ],
+  "without": "You would have to prove every fact again for each special case."
+ },
+ "union-intersection": {
+  "big": "They are “or” and “and” for sets.",
+  "where": [
+   [
+    "Search",
+    "Filters for “under \\$50” and “in stock” together give an intersection. Ticking two brands gives a union."
+   ],
+   [
+    "Calendars",
+    "A meeting needs a time in everyone’s free set: the intersection."
+   ],
+   [
+    "Probability",
+    "For the chance of A or B, add both, then take away the overlap you counted twice."
+   ]
+  ],
+  "without": "You would mix up “either” and “both”, which is where many counting mistakes come from."
+ },
+ "divides": {
+  "big": "It turns “goes in evenly” into an equation you can work with.",
+  "where": [
+   [
+    "Sharing",
+    "Can 60 seats be split into rows of 8? That asks if 8 divides 60."
+   ],
+   [
+    "Calendars",
+    "Leap years are decided by asking what divides the year."
+   ],
+   [
+    "Proofs",
+    "Write $b = ak$ and you can do algebra with a fact about whole numbers."
+   ]
+  ],
+  "without": "You would have nothing to substitute into a proof."
+ },
+ "division": {
+  "big": "Every whole number splits into full groups and a remainder, in exactly one way.",
+  "where": [
+   [
+    "Clocks",
+    "100 hours is 4 days and 4 hours."
+   ],
+   [
+    "Computing",
+    "Which page is item 57 on, with 10 per page, and where on it? Quotient and remainder."
+   ],
+   [
+    "Number systems",
+    "Writing a number in binary is this step, again and again."
+   ]
+  ],
+  "without": "“What’s left over” would have no firm meaning."
+ },
+ "gcd": {
+  "big": "It finds the biggest piece that fits evenly into two sizes.",
+  "where": [
+   [
+    "Tiling",
+    "The largest square tile that covers a 12 by 18 floor with no cutting has side $6$."
+   ],
+   [
+    "Fractions",
+    "Divide top and bottom by it, and the fraction is fully simplified in one go."
+   ],
+   [
+    "Encryption",
+    "Making a key starts with checking that a gcd is $1$."
+   ]
+  ],
+  "without": "You would try every possible divisor."
+ },
+ "prime-factors": {
+  "big": "Every whole number has one recipe made of primes, and only one.",
+  "where": [
+   [
+    "Encryption",
+    "Multiplying two huge primes is easy. Finding them again is so slow that it protects messages."
+   ],
+   [
+    "Fractions",
+    "Common denominators come straight from comparing recipes."
+   ],
+   [
+    "Cycles",
+    "Cicadas that come out every 13 or 17 years rarely meet enemies on shorter cycles. Primes share no smaller cycle."
+   ]
+  ],
+  "without": "You couldn’t be sure two factorings of one number agree."
+ },
+ "congruence": {
+  "big": "It treats numbers as the same when they land on the same spot of a cycle.",
+  "where": [
+   [
+    "Time",
+    "It is 10 o’clock. What time is it in 50 hours? Only the remainder matters."
+   ],
+   [
+    "Barcodes",
+    "The last digit is chosen so a sum lands on $0$ mod $10$. A mistyped digit gets caught."
+   ],
+   [
+    "Computing",
+    "Hash tables pick a drawer for each item by its remainder."
+   ]
+  ],
+  "without": "You would carry huge numbers around when only the remainder counts."
+ },
+ "residue-class": {
+  "big": "It packs endlessly many numbers into one spot on the clock.",
+  "where": [
+   [
+    "Weekdays",
+    "“Tuesday” is one: every date that lands on that spot."
+   ],
+   [
+    "Even and odd",
+    "These are the two classes mod $2$."
+   ],
+   [
+    "Proofs",
+    "To prove something about every whole number mod $5$, check five cases."
+   ]
+  ],
+  "without": "A claim about all whole numbers would need endlessly many checks."
+ },
+ "mod-arithmetic": {
+  "big": "Reduce whenever you like, and the answer on the clock stays the same.",
+  "where": [
+   [
+    "Last digits",
+    "The last digit of $7^{100}$ takes seconds, though the number has 85 digits."
+   ],
+   [
+    "Encryption",
+    "Computers raise numbers to enormous powers by reducing at every step."
+   ],
+   [
+    "Music",
+    "Notes repeat every 12 half steps, so changing key is adding mod $12$."
+   ]
+  ],
+  "without": "You would have to work out the giant number first."
+ },
+ "inverse-mod": {
+  "big": "It finds the number that undoes a multiplication on the clock.",
+  "where": [
+   [
+    "Encryption",
+    "A private key is the inverse of a public one."
+   ],
+   [
+    "Solving",
+    "For $3x \\equiv 2 \\pmod 7$ you can’t divide. Multiply by the inverse of $3$, which is $5$."
+   ],
+   [
+    "Codes",
+    "Decoding a multiplied message is multiplying by the inverse."
+   ]
+  ],
+  "without": "You could scramble a number but not get it back."
+ },
+ "crt": {
+  "big": "Several small remainders pin down one bigger number.",
+  "where": [
+   [
+    "Schedules",
+    "One bus comes every 4 days and one every 7. This says when they come together."
+   ],
+   [
+    "Computing",
+    "A huge calculation can be split into small ones that run at the same time, then joined."
+   ],
+   [
+    "Counting",
+    "Line people up in threes, then fives, then sevens. The leftovers give the total, up to $105$."
+   ]
+  ],
+  "without": "You would search for a number that fits every rule."
+ },
+ "euler": {
+  "big": "Powers on a clock repeat, and this says after how many steps.",
+  "where": [
+   [
+    "Encryption",
+    "It is the reason RSA decoding gives the original message back."
+   ],
+   [
+    "Big powers",
+    "To reduce $7^{222}$ mod $10$, only the exponent mod $4$ matters."
+   ],
+   [
+    "Random numbers",
+    "The length of a generator’s cycle comes from the same idea."
+   ]
+  ],
+  "without": "You would multiply step by step, waiting for the pattern to repeat."
+ },
+ "trig-wave": {
+  "big": "Four numbers describe anything that repeats smoothly.",
+  "where": [
+   [
+    "Sound",
+    "$A$ is loudness and $B$ is pitch. Noise-canceling headphones add the same wave, shifted half a turn."
+   ],
+   [
+    "Tides",
+    "Height, time between tides, time of high tide and average level are the four numbers."
+   ],
+   [
+    "Electricity",
+    "The power in a wall socket is one of these, 50 or 60 waves a second."
+   ],
+   [
+    "Daylight",
+    "Hours of sun through the year follow one, with the equinox as its middle line."
+   ]
+  ],
+  "without": "You would need a table of values for every wave."
+ },
+ "counting-on": {
+  "big": "Every sum is made of single steps, so any total can be checked.",
+  "where": [
+   [
+    "Money",
+    "Counting change up from the price is this."
+   ],
+   [
+    "Computing",
+    "A loop that adds $1$ is how a program counts anything."
+   ],
+   [
+    "Proofs",
+    "Induction is built on it: if a claim survives one more step, it survives them all."
+   ]
+  ],
+  "without": "A wrong total would have no way to be settled."
+ },
+ "squaring": {
+  "big": "It makes every number count as positive, and large ones count much more.",
+  "where": [
+   [
+    "Area",
+    "A pizza twice as wide is four times the food."
+   ],
+   [
+    "Driving",
+    "Twice the speed takes about four times the braking distance."
+   ],
+   [
+    "Statistics",
+    "Spread is measured with squares, so misses above and below don’t cancel."
+   ],
+   [
+    "Distance",
+    "Square, add, take the root: that is how a map app finds a straight line."
+   ]
+  ],
+  "without": "Misses of $+3$ and $-3$ would add up to “no error”."
+ },
+ "tangent-line": {
+  "big": "Close up, a smooth curve looks straight. This is that straight line.",
+  "where": [
+   [
+    "Estimates",
+    "$\\sqrt{4.1}$ without a calculator: walk along the tangent line at $4$, and get $2.025$."
+   ],
+   [
+    "Computing",
+    "Newton’s method slides down a tangent line to the axis, again and again, to find where a function is $0$."
+   ],
+   [
+    "Roads",
+    "When a car slides out of a bend, it leaves along the tangent line."
+   ],
+   [
+    "Taylor series",
+    "This line is the first two pieces of one."
+   ]
+  ],
+  "without": "You would need the full curve even for a rough guess nearby."
+ }
+}

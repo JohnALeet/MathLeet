@@ -1,0 +1,789 @@
+{
+ "kind": "section",
+ "section": "1.1",
+ "topic": "Isolation",
+ "skill": "isolating a variable",
+ "goal": "undo what was done to an unknown, one reversible step at a time, until it stands alone, and tell when an equation has no solution or works for every number.",
+ "useful": {
+  "why": "An equation usually hands you the unknown wrapped inside other things. Isolation unwraps it, one layer at a time.",
+  "when": "Reach for it when the letter you want is in one place, or can be gathered into one place.",
+  "where": [
+   [
+    "Money",
+    "A phone plan costs 15 dollars plus 2 dollars per gigabyte, and your bill was 31. Isolating the gigabytes tells you that you used 8."
+   ],
+   [
+    "Physics",
+    "You throw a ball straight up at 20 meters per second. Leaving out air resistance, its speed after $t$ seconds is $v = 20 - 9.8t$. At the top $v = 0$, and isolating $t$ gives $t = \\frac{20}{9.8}$, about 2 seconds."
+   ],
+   [
+    "Dose problems",
+    "In a nursing exercise the dose is $D = kw$: a fixed amount $k$ for each kilogram of weight $w$. If a vial holds $V$, solving $kw = V$ gives $w = \\frac{V}{k}$, the heaviest patient one vial covers."
+   ],
+   [
+    "Calculus",
+    "A circle grows, and $\\frac{dA}{dt} = 2\\pi r\\,\\frac{dr}{dt}$. You know how fast the area grows and what $r$ is now. Isolating $\\frac{dr}{dt}$ tells you how fast the radius grows."
+   ]
+  ],
+  "without": "You could try numbers until one fits, but you wouldn’t know whether there are others, and you would never get a formula you can use again."
+ },
+ "idea": "\\p{ax}{\\p{a}{a}\\,\\p{x}{x}} + \\p{b}{b} = \\p{c}{c}",
+ "inwords": "Something was done to $x$: first multiplied by $a$, then $b$ was added. Undo the last thing first, as you take off your shoes before your socks.",
+ "pieces": [
+  {
+   "id": "x",
+   "tex": "\\p{x}{x}",
+   "name": "the unknown",
+   "means": "The number you want alone."
+  },
+  {
+   "id": "a",
+   "tex": "\\p{a}{a}",
+   "name": "what multiplies it",
+   "means": "The layer closest to $x$, so it comes off last."
+  },
+  {
+   "id": "b",
+   "tex": "\\p{b}{b}",
+   "name": "what is added",
+   "means": "The outer layer, so it comes off first."
+  },
+  {
+   "id": "c",
+   "tex": "\\p{c}{c}",
+   "name": "the result",
+   "means": "What it all comes to."
+  },
+  {
+   "id": "ax",
+   "tex": "\\p{ax}{ax}",
+   "name": "x with one layer left",
+   "means": "What remains once $b$ is gone."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "ax",
+   "from": [
+    "c",
+    "b"
+   ],
+   "how": "Subtract $b$ from both sides: $ax = c - b$."
+  },
+  {
+   "to": "x",
+   "from": [
+    "ax",
+    "a"
+   ],
+   "how": "Divide both sides by $a$: $x = \\frac{c - b}{a}$. This needs $a \\ne 0$."
+  }
+ ],
+ "back": [
+  {
+   "to": "c",
+   "from": [
+    "a",
+    "x",
+    "b"
+   ],
+   "how": "Put your $x$ in: multiply by $a$, then add $b$. If you get $c$, your answer is right."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.6",
+   "why": "It explains which steps can be undone, so that no solution is lost and none sneaks in. Isolation uses it on every line."
+  },
+  {
+   "to": "1.2",
+   "why": "Once you know what a letter equals, you can put that in wherever the letter stands. Isolating it is how you find out."
+  },
+  {
+   "to": "2.4",
+   "why": "To find an inverse function, you isolate $x$ in $y = f(x)$. Example 5 below is one of those."
+  },
+  {
+   "to": "14.1",
+   "why": "When the unknown is under a square root, get the root alone before you square. Example 4 shows why the order matters."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One layer at a time",
+   "problem": "Solve $3x + 7 = 22$.",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "The $+7$ is the outer layer. Undo it by subtracting 7 from both sides.",
+     "kind": "both sides",
+     "before": "3x + 7 = 22",
+     "after": "3x + 7 \\x{- 7} = 22 \\x{- 7}",
+     "legal": "equal things stay equal when you take the same amount from both",
+     "op": "- 7"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "3x \\x{+ 7 - 7} = \\x{22 - 7}",
+     "after": "3x \\x{+ 0} = \\x{15}",
+     "legal": "$7 - 7 = 0$ and $22 - 7 = 15$. The $3x$ hasn’t been touched"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "3x \\x{+ 0} = 15",
+     "after": "3x = 15",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "The 3 multiplies $x$. Undo it by dividing both sides by 3.",
+     "kind": "both sides",
+     "before": "3x = 15",
+     "after": "\\frac{3x}{\\x{3}} = \\frac{15}{\\x{3}}",
+     "legal": "dividing both sides by the same number keeps them equal, as long as it isn’t 0",
+     "op": "\\div 3"
+    },
+    {
+     "do": "On the left, the 3s undo each other.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{3x}{3}} = \\frac{15}{3}",
+     "after": "\\x{x} = \\frac{15}{3}",
+     "legal": "$\\frac{3x}{3} = \\frac{3}{3} \\cdot x = 1 \\cdot x$, which is $x$"
+    },
+    {
+     "do": "On the right, divide.",
+     "kind": "evaluate",
+     "before": "x = \\x{\\frac{15}{3}}",
+     "after": "x = \\x{5}",
+     "legal": "$15 = 3 \\cdot 5$"
+    }
+   ],
+   "end": "Check it in the first line: $3 \\cdot 5 + 7 = 15 + 7 = 22$. It holds, so $x = 5$."
+  },
+  {
+   "title": "The unknown on both sides",
+   "problem": "Solve $5(x - 2) = 2x + 11$.",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Open the parentheses, so that you can see every $x$.",
+     "kind": "expand",
+     "before": "\\x{5(x - 2)} = 2x + 11",
+     "after": "\\x{5x - 10} = 2x + 11",
+     "legal": "the 5 multiplies everything inside: $5 \\cdot x$ and $5 \\cdot (-2)$"
+    },
+    {
+     "do": "Gather the $x$s on one side: subtract $2x$ from both.",
+     "kind": "both sides",
+     "before": "5x - 10 = 2x + 11",
+     "after": "5x \\x{- 2x} - 10 = 2x \\x{- 2x} + 11",
+     "legal": "$2x$ is a number too, so you may take it from both sides",
+     "op": "- 2x"
+    },
+    {
+     "do": "Combine the $x$ terms.",
+     "kind": "evaluate",
+     "before": "\\x{5x - 2x} - 10 = \\x{2x - 2x} + 11",
+     "after": "\\x{3x} - 10 = \\x{0} + 11",
+     "legal": "5 of something minus 2 of it is 3 of it, and $2x - 2x = 0$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "3x - 10 = \\x{0 +} 11",
+     "after": "3x - 10 = 11",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Undo the $-10$: add 10 to both sides.",
+     "kind": "both sides",
+     "before": "3x - 10 = 11",
+     "after": "3x - 10 \\x{+ 10} = 11 \\x{+ 10}",
+     "legal": "the same amount is added to both",
+     "op": "+ 10"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "3x \\x{- 10 + 10} = \\x{11 + 10}",
+     "after": "3x \\x{+ 0} = \\x{21}",
+     "legal": "$-10 + 10 = 0$ and $11 + 10 = 21$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "3x \\x{+ 0} = 21",
+     "after": "3x = 21",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Undo the 3: divide both sides by 3.",
+     "kind": "both sides",
+     "before": "3x = 21",
+     "after": "\\frac{3x}{\\x{3}} = \\frac{21}{\\x{3}}",
+     "legal": "3 isn’t 0, so you may divide by it",
+     "op": "\\div 3"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{3x}{3}} = \\x{\\frac{21}{3}}",
+     "after": "\\x{x} = \\x{7}",
+     "legal": "the 3s undo each other, and $21 = 3 \\cdot 7$"
+    }
+   ],
+   "end": "Check it: the left side is $5(7 - 2) = 25$ and the right side is $2 \\cdot 7 + 11 = 25$. They match, so $x = 7$."
+  },
+  {
+   "title": "When the unknown disappears",
+   "problem": "Solve $2(x + 3) = 2x + 5$.",
+   "answers": [],
+   "none": true,
+   "steps": [
+    {
+     "do": "Open the parentheses.",
+     "kind": "expand",
+     "before": "\\x{2(x + 3)} = 2x + 5",
+     "after": "\\x{2x + 6} = 2x + 5",
+     "legal": "the 2 multiplies everything inside: $2 \\cdot x$ and $2 \\cdot 3$"
+    },
+    {
+     "do": "Gather the $x$s: subtract $2x$ from both sides.",
+     "kind": "both sides",
+     "op": "- 2x",
+     "before": "2x + 6 = 2x + 5",
+     "after": "2x \\x{- 2x} + 6 = 2x \\x{- 2x} + 5",
+     "legal": "the same thing is taken from both"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "\\x{2x - 2x} + 6 = \\x{2x - 2x} + 5",
+     "after": "\\x{0} + 6 = \\x{0} + 5",
+     "legal": "anything minus itself is 0"
+    },
+    {
+     "do": "Drop the 0s.",
+     "kind": "cancel",
+     "before": "\\x{0 +} 6 = \\x{0 +} 5",
+     "after": "6 = 5",
+     "legal": "adding 0 changes nothing, so the 0s can go",
+     "then": "No $x$ is left. What remains is either always true or never true, and that is the answer."
+    }
+   ],
+   "end": "$6 = 5$ is false whatever $x$ is, so this equation has no solution. If a true line such as $6 = 6$ had been left, every number that the first line allows would solve it."
+  },
+  {
+   "title": "Isolate the root before you square",
+   "problem": "Solve $2\\sqrt{x + 1} - 3 = 7$.",
+   "answers": [
+    {
+     "x": "24"
+    }
+   ],
+   "steps": [
+    {
+     "do": "The $-3$ is the outer layer. Add 3 to both sides.",
+     "kind": "both sides",
+     "before": "2\\sqrt{x + 1} - 3 = 7",
+     "after": "2\\sqrt{x + 1} - 3 \\x{+ 3} = 7 \\x{+ 3}",
+     "legal": "the same amount is added to both",
+     "op": "+ 3"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "2\\sqrt{x + 1} \\x{- 3 + 3} = \\x{7 + 3}",
+     "after": "2\\sqrt{x + 1} \\x{+ 0} = \\x{10}",
+     "legal": "$-3 + 3 = 0$ and $7 + 3 = 10$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "2\\sqrt{x + 1} \\x{+ 0} = 10",
+     "after": "2\\sqrt{x + 1} = 10",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "The 2 multiplies the whole root. Divide both sides by 2.",
+     "kind": "both sides",
+     "before": "2\\sqrt{x + 1} = 10",
+     "after": "\\frac{2\\sqrt{x + 1}}{\\x{2}} = \\frac{10}{\\x{2}}",
+     "legal": "2 isn’t 0, so you may divide by it",
+     "op": "\\div 2"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{2\\sqrt{x + 1}}{2}} = \\x{\\frac{10}{2}}",
+     "after": "\\x{\\sqrt{x + 1}} = \\x{5}",
+     "legal": "the 2s undo each other, and $10 = 2 \\cdot 5$",
+     "then": "The root is alone now, so squaring will remove it cleanly. With the $-3$ still there, squaring would have made a longer line with the root still in it."
+    },
+    {
+     "do": "Square both sides to undo the root.",
+     "kind": "both sides",
+     "before": "\\sqrt{x + 1} = 5",
+     "after": "\\x{(}\\sqrt{x + 1}\\x{)^2} = 5\\x{^2}",
+     "legal": "if two things are equal, their squares are equal",
+     "op": "(\\ \\ )^2",
+     "then": "Squaring can hide a sign: $-5$ and $5$ have the same square. Here both sides are 0 or more, because a square root is never negative, so nothing false gets in. When you aren’t sure of the signs, the check at the end decides."
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{x + 1})^2} = \\x{5^2}",
+     "after": "\\x{x + 1} = \\x{25}",
+     "legal": "squaring undoes a square root wherever the root exists, and $5^2 = 25$"
+    },
+    {
+     "do": "Undo the $+1$: subtract 1 from both sides.",
+     "kind": "both sides",
+     "before": "x + 1 = 25",
+     "after": "x + 1 \\x{- 1} = 25 \\x{- 1}",
+     "legal": "the same amount is taken from both",
+     "op": "- 1"
+    },
+    {
+     "do": "Work out both sides.",
+     "kind": "evaluate",
+     "before": "x \\x{+ 1 - 1} = \\x{25 - 1}",
+     "after": "x \\x{+ 0} = \\x{24}",
+     "legal": "$1 - 1 = 0$ and $25 - 1 = 24$"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "x \\x{+ 0} = 24",
+     "after": "x = 24",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    }
+   ],
+   "end": "Check it in the first line: $2\\sqrt{24 + 1} - 3 = 2 \\cdot 5 - 3 = 7$. It holds, so $x = 24$. After squaring, make this a habit."
+  },
+  {
+   "title": "Letters instead of numbers",
+   "problem": "Solve $y = \\frac{2x + 1}{x - 3}$ for $x$.",
+   "answers": [
+    {
+     "x": "\\frac{3y + 1}{y - 2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "$x$ is under the fraction bar. Multiply both sides by $x - 3$ to free it.",
+     "kind": "both sides",
+     "before": "y = \\frac{2x + 1}{x - 3}",
+     "after": "y\\x{(x - 3)} = \\frac{2x + 1}{x - 3}\\x{(x - 3)}",
+     "legal": "the same thing multiplies both sides. The fraction already needs $x \\ne 3$, so $x - 3$ isn’t 0",
+     "op": "\\cdot\\, (x - 3)"
+    },
+    {
+     "do": "On the right, $x - 3$ undoes itself.",
+     "kind": "cancel",
+     "before": "y(x - 3) = \\x{\\frac{2x + 1}{x - 3}(x - 3)}",
+     "after": "y(x - 3) = \\x{2x + 1}",
+     "legal": "dividing by $x - 3$ and then multiplying by it brings you back"
+    },
+    {
+     "do": "Open the parentheses, so that every $x$ can move.",
+     "kind": "expand",
+     "before": "\\x{y(x - 3)} = 2x + 1",
+     "after": "\\x{yx - 3y} = 2x + 1",
+     "legal": "$y$ multiplies everything inside: $y \\cdot x$ and $y \\cdot (-3)$"
+    },
+    {
+     "do": "Gather the $x$ terms on the left: subtract $2x$ from both sides.",
+     "kind": "both sides",
+     "before": "yx - 3y = 2x + 1",
+     "after": "yx \\x{- 2x} - 3y = 2x \\x{- 2x} + 1",
+     "legal": "the same thing is taken from both",
+     "op": "- 2x"
+    },
+    {
+     "do": "On the right, $2x - 2x$ is 0.",
+     "kind": "evaluate",
+     "before": "yx - 2x - 3y = \\x{2x - 2x} + 1",
+     "after": "yx - 2x - 3y = \\x{0} + 1",
+     "legal": "anything minus itself is 0"
+    },
+    {
+     "do": "Drop the 0.",
+     "kind": "cancel",
+     "before": "yx - 2x - 3y = \\x{0 +} 1",
+     "after": "yx - 2x - 3y = 1",
+     "legal": "adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Move what has no $x$ to the right: add $3y$ to both sides.",
+     "kind": "both sides",
+     "before": "yx - 2x - 3y = 1",
+     "after": "yx - 2x - 3y \\x{+ 3y} = 1 \\x{+ 3y}",
+     "legal": "the same thing is added to both",
+     "op": "+ 3y"
+    },
+    {
+     "do": "On the left, $-3y + 3y$ is 0, so it goes.",
+     "kind": "cancel",
+     "before": "yx - 2x \\x{- 3y + 3y} = 1 + 3y",
+     "after": "yx - 2x = 1 + 3y",
+     "legal": "they add up to 0, and adding 0 changes nothing, so the 0 can go"
+    },
+    {
+     "do": "Both terms on the left hold an $x$. Take it out.",
+     "kind": "rewrite",
+     "before": "\\x{yx - 2x} = 1 + 3y",
+     "after": "\\x{(y - 2)x} = 1 + 3y",
+     "legal": "this is distributing, read backwards: $y$ of them minus 2 of them is $(y - 2)$ of them",
+     "then": "$x$ is now in one place only. That was the whole difficulty."
+    },
+    {
+     "do": "$y - 2$ multiplies $x$. Divide both sides by it.",
+     "kind": "both sides",
+     "before": "(y - 2)x = 1 + 3y",
+     "after": "\\frac{(y - 2)x}{\\x{y - 2}} = \\frac{1 + 3y}{\\x{y - 2}}",
+     "legal": "allowed as long as $y \\ne 2$. If $y$ were 2, the line before would say $0 = 7$, so no $x$ is lost",
+     "op": "\\div (y - 2)"
+    },
+    {
+     "do": "On the left, $y - 2$ undoes itself.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{(y - 2)x}{y - 2}} = \\frac{1 + 3y}{y - 2}",
+     "after": "\\x{x} = \\frac{1 + 3y}{y - 2}",
+     "legal": "multiplying by $y - 2$ and then dividing by it brings you back"
+    }
+   ],
+   "end": "So $x = \\frac{1 + 3y}{y - 2}$, with $y \\ne 2$. Try $y = 3$: it gives $x = 10$, and $\\frac{2 \\cdot 10 + 1}{10 - 3} = \\frac{21}{7} = 3$. It holds. And $x$ never comes out as the forbidden 3: that would need $1 + 3y = 3y - 6$, which is never true."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $4x - 9 = 19$.",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "lines": [
+    "4x - 9 = 19",
+    "4x - 9 \\x{+ 9} = 19 \\x{+ 9}",
+    "4x = 28",
+    "x = 7"
+   ],
+   "move": "The $-9$ is the outer layer, so it goes first. Write the $+9$ on both sides, even if you could do it in your head."
+  },
+  {
+   "problem": "Solve $\\frac{x}{5} + 2 = 6$.",
+   "answers": [
+    {
+     "x": "20"
+    }
+   ],
+   "lines": [
+    "\\frac{x}{5} + 2 = 6",
+    "\\frac{x}{5} + 2 \\x{- 2} = 6 \\x{- 2}",
+    "\\frac{x}{5} = 4",
+    "x = 20"
+   ],
+   "move": "The $+2$ was done last, so undo it first. The 5 waits."
+  },
+  {
+   "problem": "Solve $7 - 2x = 15$.",
+   "answers": [
+    {
+     "x": "-4"
+    }
+   ],
+   "lines": [
+    "7 - 2x = 15",
+    "7 - 2x \\x{- 7} = 15 \\x{- 7}",
+    "-2x = 8",
+    "x = -4"
+   ],
+   "move": "Take away the 7. The minus belongs to $2x$ and stays with it."
+  },
+  {
+   "problem": "Solve $6x + 1 = 2x + 21$.",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "lines": [
+    "6x + 1 = 2x + 21",
+    "6x \\x{- 2x} + 1 = 2x \\x{- 2x} + 21",
+    "4x + 1 = 21",
+    "4x = 20",
+    "x = 5"
+   ],
+   "move": "There is an $x$ on both sides. Gather them first: take $2x$ from both. The right side has no $x$ left, and the left keeps a positive number of them, $4x$."
+  },
+  {
+   "problem": "Solve $3(x + 4) = 27$.",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "lines": [
+    "3(x + 4) = 27",
+    "\\frac{3(x + 4)}{\\x{3}} = \\frac{27}{\\x{3}}",
+    "x + 4 = 9",
+    "x = 5"
+   ],
+   "move": "Here the 3 is the outer layer: it multiplies the whole parenthesis, and 27 divides evenly by it. Opening the parentheses works too, but takes one more line."
+  },
+  {
+   "problem": "A taxi costs 4 dollars, plus 3 dollars for each mile. Your ride cost 25 dollars. How many miles was it?",
+   "answers": [
+    {
+     "m": "7"
+    }
+   ],
+   "lines": [
+    "4 + 3m = 25",
+    "4 + 3m \\x{- 4} = 25 \\x{- 4}",
+    "3m = 21",
+    "m = 7"
+   ],
+   "move": "Name the unknown before anything else: let $m$ be the miles. Then say the story as math. The fixed cost is the outer layer."
+  },
+  {
+   "problem": "Solve $\\sqrt{x} + 4 = 9$.",
+   "answers": [
+    {
+     "x": "25"
+    }
+   ],
+   "lines": [
+    "\\sqrt{x} + 4 = 9",
+    "\\sqrt{x} + 4 \\x{- 4} = 9 \\x{- 4}",
+    "\\sqrt{x} = 5",
+    "x = 25"
+   ],
+   "move": "Get the root alone before you square. At the end, check: $\\sqrt{25} + 4 = 9$."
+  },
+  {
+   "problem": "Solve $P = 2l + 2w$ for $w$.",
+   "answers": [
+    {
+     "w": "\\frac{P - 2l}{2}"
+    }
+   ],
+   "lines": [
+    "P = 2l + 2w",
+    "P \\x{- 2l} = 2l + 2w \\x{- 2l}",
+    "P - 2l = 2w",
+    "\\frac{P - 2l}{2} = w"
+   ],
+   "move": "Point at the letter you want and treat the others as numbers. $2l$ is added to its term, so take it away."
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "both-divide",
+  "distribute",
+  "minus-parens",
+  "like-terms",
+  "clear-denominators",
+  "divide-letter",
+  "square-both-sides"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $5x + 8 = 43$.",
+   "level": "easy",
+   "check": "5x + 8 = 43",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "hints": [
+    "What was done to $x$ last?",
+    "Subtract 8 from both sides, and write it on both."
+   ],
+   "answer": "$x = 7$"
+  },
+  {
+   "problem": "Solve $\\frac{x}{3} - 4 = 2$.",
+   "level": "easy",
+   "check": "\\frac{x}{3} - 4 = 2",
+   "answers": [
+    {
+     "x": "18"
+    }
+   ],
+   "hints": [
+    "Which layer is on the outside, the 3 or the 4?",
+    "After adding 4 you have $\\frac{x}{3} = 6$. What undoes dividing by 3?"
+   ],
+   "answer": "$x = 18$"
+  },
+  {
+   "problem": "Solve $4(x - 1) = x + 14$.",
+   "level": "medium",
+   "check": "4(x - 1) = x + 14",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ],
+   "hints": [
+    "Where does $x$ appear? Can you gather it while one of them is inside parentheses?",
+    "After opening the parentheses, subtract $x$ from both sides."
+   ],
+   "answer": "$x = 6$"
+  },
+  {
+   "problem": "Solve $\\frac{2x - 5}{3} = 7$.",
+   "level": "medium",
+   "check": "\\frac{2x - 5}{3} = 7",
+   "answers": [
+    {
+     "x": "13"
+    }
+   ],
+   "hints": [
+    "The fraction bar works like parentheses: the whole top is divided by 3.",
+    "Multiply both sides by 3 first."
+   ],
+   "answer": "$x = 13$"
+  },
+  {
+   "problem": "The area of a triangle is $A = \\frac{1}{2}bh$. Solve for $h$.",
+   "level": "medium",
+   "check": "A = \\frac{1}{2}bh",
+   "answers": [
+    {
+     "h": "\\frac{2A}{b}"
+    }
+   ],
+   "hints": [
+    "Treat $\\frac{1}{2}$ and $b$ as numbers that multiply $h$.",
+    "What undoes multiplying by $\\frac{1}{2}$?"
+   ],
+   "answer": "$h = \\frac{2A}{b}$, where $b \\ne 0$"
+  },
+  {
+   "problem": "Solve $3\\sqrt{2x - 1} + 2 = 17$.",
+   "level": "exam",
+   "check": "3\\sqrt{2x - 1} + 2 = 17",
+   "answers": [
+    {
+     "x": "13"
+    }
+   ],
+   "hints": [
+    "Don’t square yet. What has to go first?",
+    "Get to $\\sqrt{2x - 1} = 5$, then square both sides."
+   ],
+   "answer": "$x = 13$. Did you check it in the first line?"
+  },
+  {
+   "problem": "Solve $y = \\frac{4x - 3}{x + 2}$ for $x$.",
+   "level": "exam",
+   "check": "y = \\frac{4x - 3}{x + 2}",
+   "answers": [
+    {
+     "x": "\\frac{2y + 3}{4 - y}"
+    }
+   ],
+   "hints": [
+    "Free $x$ from under the fraction bar, then open the parentheses.",
+    "Gather the two $x$ terms on one side and take $x$ out."
+   ],
+   "answer": "$x = \\frac{2y + 3}{4 - y}$, where $y \\ne 4$. The same with every sign flipped, $\\frac{-2y - 3}{y - 4}$, is right too."
+  },
+  {
+   "problem": "Solve $\\frac{1}{1 + \\frac{1}{x}} = \\frac{3}{4}$.",
+   "level": "contest",
+   "check": "\\frac{1}{1 + \\frac{1}{x}} = \\frac{3}{4}",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ],
+   "hints": [
+    "Work from the outside in. Neither side is 0. If two numbers are equal and not 0, what about 1 divided by each of them?",
+    "Flipping both sides gives $1 + \\frac{1}{x} = \\frac{4}{3}$."
+   ],
+   "answer": "$x = 3$"
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "What is $x$?",
+   "problem": "$9 - 2x = 1$",
+   "choices": [
+    "$-4$",
+    "$5$",
+    "$4$",
+    "$-5$"
+   ],
+   "right": 3,
+   "why": "Subtracting 9 gives $-2x = -8$, and dividing by $-2$ gives $x = 4$. Check: $9 - 8 = 1$."
+  },
+  {
+   "kind": "method",
+   "problem": "$5\\sqrt{x} - 2 = 13$",
+   "choices": [
+    "Square both sides, then add 2",
+    "Add 2, divide by 5, then square",
+    "Divide by 5, square, then add 2",
+    "Subtract 2, then square"
+   ],
+   "right": 2,
+   "why": "Undo the layers from the outside in: the $-2$, then the 5, then the root."
+  },
+  {
+   "kind": "choose",
+   "ask": "Both sides are multiplied by 4. What is the next line?",
+   "problem": "$\\frac{x}{4} + 3 = 5$",
+   "choices": [
+    "$x + 3 = 20$",
+    "$x + 12 = 5$",
+    "$4x + 12 = 20$",
+    "$x + 12 = 20$"
+   ],
+   "right": 4,
+   "why": "The 4 multiplies everything on both sides, so the 3 becomes 12 and the 5 becomes 20."
+  },
+  {
+   "kind": "choose",
+   "ask": "Solve for $x$, when $a \\ne c$.",
+   "problem": "$ax + b = cx$",
+   "choices": [
+    "$x = \\frac{b}{c - a}$",
+    "$x = \\frac{c - b}{a}$",
+    "$x = \\frac{b}{a + c}$",
+    "$x = \\frac{b}{a - c}$"
+   ],
+   "right": 1,
+   "why": "Gather the $x$ terms: $b = cx - ax = (c - a)x$. Then divide by $c - a$, which isn’t 0 because $a \\ne c$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which $x$ solves it?",
+   "problem": "$3(x - 2) = 3x + 1$",
+   "choices": [
+    "$x = 0$",
+    "$x = \\frac{7}{6}$",
+    "No $x$ does",
+    "Every $x$ does"
+   ],
+   "right": 3,
+   "why": "Opening the parentheses gives $3x - 6 = 3x + 1$. Taking $3x$ from both sides leaves $-6 = 1$. The $x$ is gone, and what is left is false, so no $x$ solves it."
+  }
+ ]
+}

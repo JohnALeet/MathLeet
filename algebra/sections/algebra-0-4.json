@@ -1,0 +1,573 @@
+{
+ "kind": "section",
+ "section": "0.4",
+ "topic": "Exponent Rules",
+ "skill": "count repeated factors",
+ "goal": "read what an exponent applies to and use the factors to explain each exponent rule.",
+ "useful": {
+  "why": "A small exponent can stand for a long product. If you lose track of a rule, you can write out a few factors and see what the rule counts.",
+  "when": "Look for a base that repeats, a power inside another power, or parentheses that tell you which factors repeat together.",
+  "where": [
+   [
+    "Printing",
+    "A square tile has side length $s$ centimeters. You triple each side in the print. Its new area is $(3s)^2=9s^2$ square centimeters, so you need nine times the area of paper."
+   ],
+   [
+    "Storage",
+    "A file has $2^{18}$ bytes. If you split it into blocks of $2^{12}$ bytes with no padding or overhead, the number of blocks is $2^{18}/2^{12}=2^6=64$."
+   ],
+   [
+    "Animation",
+    "A drawing program doubles a line's length at each zoom step. If the line is $48$ pixels long now and no rounding occurs, its length two steps earlier was $48\\cdot 2^{-2}=12$ pixels."
+   ]
+  ],
+  "without": "You might read a cube as three times a number, or cube a factor that was meant to appear only once."
+ },
+ "idea": "\\p{groups}{a^2\\cdot a^3}=\\p{factors}{a\\cdot a\\cdot a\\cdot a\\cdot a}=\\p{power}{a^5}",
+ "inwords": "You have two copies of the same factor, then three more. Count all five and keep the base.",
+ "pieces": [
+  {
+   "id": "groups",
+   "tex": "\\p{groups}{a^2\\cdot a^3}",
+   "name": "two groups",
+   "means": "Each exponent counts the factors in its own group."
+  },
+  {
+   "id": "factors",
+   "tex": "\\p{factors}{a\\cdot a\\cdot a\\cdot a\\cdot a}",
+   "name": "the factors",
+   "means": "Each place in the product holds one copy of the base."
+  },
+  {
+   "id": "power",
+   "tex": "\\p{power}{a^5}",
+   "name": "one power",
+   "means": "The base tells you what repeats. The exponent tells you how many copies you have."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "factors",
+   "from": [
+    "groups"
+   ],
+   "how": "Write two factors for the first power and three for the second. Keep multiplication between them."
+  },
+  {
+   "to": "power",
+   "from": [
+    "factors"
+   ],
+   "how": "Count the copies of $a$. Write the count above the base."
+  }
+ ],
+ "back": [
+  {
+   "to": "factors",
+   "from": [
+    "power"
+   ],
+   "how": "Write one copy of $a$ for each of the five factors."
+  },
+  {
+   "to": "groups",
+   "from": [
+    "factors"
+   ],
+   "how": "Split after the second factor. Write each group as a power."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.1",
+   "why": "In $(-x)^2$ the minus sign belongs to the base. In $-x^2$ you square only $x$, then take its opposite."
+  },
+  {
+   "to": "0.2",
+   "why": "When you divide powers, you cancel matching nonzero factors just as you do in a fraction."
+  },
+  {
+   "to": "0.3",
+   "why": "To square a sum, write two copies of the parentheses and distribute. That keeps the products you would miss by squaring each term alone."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Count along one row",
+   "problem": "Write $r^3\\cdot r^2$ as one power.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Open the first power.",
+     "kind": "expand",
+     "before": "\\x{r^3}\\cdot r^2",
+     "after": "\\x{r\\cdot r\\cdot r}\\cdot r^2",
+     "legal": "the cube stands for three factors of $r$"
+    },
+    {
+     "do": "Open the second power.",
+     "kind": "expand",
+     "before": "r\\cdot r\\cdot r\\cdot \\x{r^2}",
+     "after": "r\\cdot r\\cdot r\\cdot \\x{r\\cdot r}",
+     "legal": "the square stands for two factors of $r$"
+    },
+    {
+     "do": "Count the whole row.",
+     "kind": "compress",
+     "before": "\\x{r\\cdot r\\cdot r\\cdot r\\cdot r}",
+     "after": "\\x{r^5}",
+     "legal": "all five factors are $r$",
+     "then": "This is the rule for multiplying powers with the same base: add the exponents. Keep the base itself. Multiplying the bases as well would count factors twice."
+    }
+   ],
+   "end": "At $r=2$, the first line gives $8\\cdot4=32$, just as $2^5$ does."
+  },
+  {
+   "title": "Match the factors above and below",
+   "problem": "Simplify $\\frac{t^4}{t^2}$ for $t\\ne0$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the numerator as factors.",
+     "kind": "expand",
+     "before": "\\frac{\\x{t^4}}{t^2}",
+     "after": "\\frac{\\x{t\\cdot t\\cdot t\\cdot t}}{t^2}",
+     "legal": "the exponent counts four copies of $t$"
+    },
+    {
+     "do": "Write the denominator as factors.",
+     "kind": "expand",
+     "before": "\\frac{t\\cdot t\\cdot t\\cdot t}{\\x{t^2}}",
+     "after": "\\frac{t\\cdot t\\cdot t\\cdot t}{\\x{t\\cdot t}}",
+     "legal": "the exponent counts two copies of $t$"
+    },
+    {
+     "do": "Cancel one matching pair.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{t\\cdot t\\cdot t\\cdot t}{t\\cdot t}}",
+     "after": "\\x{\\frac{t\\cdot t\\cdot t}{t}}",
+     "legal": "$t$ is nonzero, so dividing top and bottom by $t$ preserves the fraction"
+    },
+    {
+     "do": "Cancel the other pair.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{t\\cdot t\\cdot t}{t}}",
+     "after": "\\x{t\\cdot t}",
+     "legal": "the last denominator factor $t$ is nonzero and matches a numerator factor"
+    },
+    {
+     "do": "Count what remains.",
+     "kind": "compress",
+     "before": "\\x{t\\cdot t}",
+     "after": "\\x{t^2}",
+     "legal": "two copies of $t$ remain",
+     "then": "This is the quotient rule for a common nonzero base. Subtract the bottom exponent from the top exponent: here the count is $4-2$."
+    }
+   ],
+   "end": "At $t=3$, the first line gives $81/9=9$, the value of $3^2$."
+  },
+  {
+   "title": "Count groups of the same size",
+   "problem": "Write $(b^3)^2$ as one power.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write two copies of the base of the square.",
+     "kind": "expand",
+     "before": "\\x{(b^3)^2}",
+     "after": "\\x{b^3\\cdot b^3}",
+     "legal": "the whole cube is the base of the square"
+    },
+    {
+     "do": "Show the factors in each copy.",
+     "kind": "expand",
+     "before": "\\x{b^3}\\cdot\\x{b^3}",
+     "after": "\\x{(b\\cdot b\\cdot b)}\\cdot\\x{(b\\cdot b\\cdot b)}",
+     "legal": "each cube contains three factors of $b$"
+    },
+    {
+     "do": "Count across the two groups.",
+     "kind": "compress",
+     "before": "\\x{(b\\cdot b\\cdot b)\\cdot(b\\cdot b\\cdot b)}",
+     "after": "\\x{b^6}",
+     "legal": "two groups of three give six factors of the same base",
+     "then": "This is the power of a power rule. Multiply the exponents: the inner one counts factors per group and the outer one counts groups."
+    }
+   ],
+   "end": "At $b=-2$, the first line gives $(-8)^2=64$, which matches $(-2)^6$."
+  },
+  {
+   "title": "See what the cube reaches",
+   "problem": "Simplify $(2x)^3$ and compare it with $2x^3$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the base three times.",
+     "kind": "expand",
+     "before": "\\x{(2x)^3}",
+     "after": "\\x{(2x)\\cdot(2x)\\cdot(2x)}",
+     "legal": "the parentheses put both factors inside the cube"
+    },
+    {
+     "do": "Gather matching factors.",
+     "kind": "rewrite",
+     "before": "\\x{(2x)\\cdot(2x)\\cdot(2x)}",
+     "after": "\\x{(2\\cdot2\\cdot2)(x\\cdot x\\cdot x)}",
+     "legal": "you may reorder and regroup factors in a product"
+    },
+    {
+     "do": "Count each kind of factor.",
+     "kind": "compress",
+     "before": "\\x{(2\\cdot2\\cdot2)}\\x{(x\\cdot x\\cdot x)}",
+     "after": "\\x{2^3}\\x{\\cdot x^3}",
+     "legal": "each group has three identical factors",
+     "then": "This is the power of a product rule. Each factor in the product gets the exponent."
+    },
+    {
+     "do": "Work out the number.",
+     "kind": "evaluate",
+     "before": "\\x{2^3}\\cdot x^3",
+     "after": "\\x{8}\\cdot x^3",
+     "legal": "$2\\cdot2\\cdot2=8$",
+     "then": "In $2x^3$ the base of the cube is just $x$. The factor $2$ appears once."
+    }
+   ],
+   "end": "At $x=3$, the original cube is $6^3=216$, which matches $8\\cdot27$, while $2x^3$ gives only $54$."
+  },
+  {
+   "title": "What an exponent of zero has to be",
+   "problem": "What is $x^0$, for $x \\ne 0$?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write 0 as 3 take away 3.",
+     "kind": "rewrite",
+     "before": "x^{\\x{0}}",
+     "after": "x^{\\x{3-3}}",
+     "legal": "$3 - 3 = 0$"
+    },
+    {
+     "do": "Read the quotient rule backwards.",
+     "kind": "rewrite",
+     "before": "\\x{x^{3-3}}",
+     "after": "\\x{\\frac{x^3}{x^3}}",
+     "legal": "subtracting exponents is what dividing does, and $x$ isn't zero. We want that rule to work here too",
+     "then": "This is the reason behind the answer. $x^0$ is given the one value that keeps the rule true."
+    },
+    {
+     "do": "Divide.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{x^3}{x^3}}",
+     "after": "\\x{1}",
+     "legal": "a number that isn't zero, divided by itself, is one"
+    }
+   ],
+   "end": "So $x^0 = 1$ for every $x \\ne 0$. It isn't $0$. No factors are left to multiply, and that leaves the $1$ you count from."
+  },
+  {
+   "title": "What a negative exponent has to be",
+   "problem": "What is $x^{-2}$, for $x \\ne 0$?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write $-2$ as 1 take away 3.",
+     "kind": "rewrite",
+     "before": "x^{\\x{-2}}",
+     "after": "x^{\\x{1-3}}",
+     "legal": "$1 - 3 = -2$"
+    },
+    {
+     "do": "Read the quotient rule backwards.",
+     "kind": "rewrite",
+     "before": "\\x{x^{1-3}}",
+     "after": "\\x{\\frac{x}{x^3}}",
+     "legal": "subtracting exponents is what dividing does, $x$ is the same as $x^1$, and $x$ isn't zero"
+    },
+    {
+     "do": "Write out the bottom.",
+     "kind": "expand",
+     "before": "\\frac{x}{\\x{x^3}}",
+     "after": "\\frac{x}{\\x{x\\cdot x\\cdot x}}",
+     "legal": "the exponent counts three copies of $x$"
+    },
+    {
+     "do": "Cancel the matching pair.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{x}{x\\cdot x\\cdot x}}",
+     "after": "\\x{\\frac{1}{x\\cdot x}}",
+     "legal": "$x$ isn't zero, so you may divide top and bottom by it. On top, $x$ divided by $x$ leaves $1$"
+    },
+    {
+     "do": "Count what is left on the bottom.",
+     "kind": "compress",
+     "before": "\\frac{1}{\\x{x\\cdot x}}",
+     "after": "\\frac{1}{\\x{x^2}}",
+     "legal": "two copies of $x$ are left",
+     "then": "In the same way, $x^{-n} = \\frac{1}{x^n}$ for a positive whole number $n$ and $x \\ne 0$."
+    }
+   ],
+   "end": "At $x = 3$ you get $3^{-2} = \\frac{1}{9}$. A negative exponent doesn't make the number negative. It counts factors on the bottom."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Simplify $p^4\\cdot p^3$.",
+   "lines": [
+    "p^4\\cdot p^3",
+    "\\x{p^{4+3}}",
+    "p^7"
+   ],
+   "move": "The bases match and the powers are multiplied. Count the two sets of factors together.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify $\\frac{v^3}{v^5}$ for $v\\ne0$ using positive exponents.",
+   "lines": [
+    "\\frac{v^3}{v^5}",
+    "\\frac{v^3}{\\x{v^3\\cdot v^2}}",
+    "\\frac{1}{v^2}"
+   ],
+   "move": "The bottom has more copies. Split off enough bottom factors to match the top.",
+   "answers": []
+  },
+  {
+   "problem": "Write $(h^2)^4$ as one power.",
+   "lines": [
+    "(h^2)^4",
+    "\\x{h^2\\cdot h^2\\cdot h^2\\cdot h^2}",
+    "h^{2+2+2+2}",
+    "h^8"
+   ],
+   "move": "Read the outer exponent first. It tells you how many copies of the inside to write.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify $(-x)^2$.",
+   "lines": [
+    "(-x)^2",
+    "\\x{(-x)(-x)}",
+    "x\\cdot x",
+    "x^2"
+   ],
+   "move": "The minus sign is inside the base, so each copy has one. In $-x^2$ only one minus sign sits outside the square.",
+   "answers": []
+  },
+  {
+   "problem": "Expand $(x+y)^2$.",
+   "lines": [
+    "(x+y)^2",
+    "\\x{(x+y)(x+y)}",
+    "x(x+y)+y(x+y)",
+    "x^2+xy+yx+y^2",
+    "x^2+2xy+y^2"
+   ],
+   "move": "The base is a sum. Write both copies before you distribute so that you keep the two mixed products.",
+   "answers": []
+  },
+  {
+   "problem": "Write $7^{-3}$ as a fraction.",
+   "lines": [
+    "7^{-3}",
+    "\\x{\\frac{1}{7^3}}",
+    "\\frac{1}{7\\cdot7\\cdot7}",
+    "\\frac{1}{343}"
+   ],
+   "move": "The base is nonzero. The negative exponent counts divisions starting at one.",
+   "answers": []
+  },
+  {
+   "problem": "A tray has eight rows with eight wells in every row. Each well holds eight beads. How many beads does the tray hold?",
+   "lines": [
+    "b=8\\cdot8\\cdot8",
+    "b=\\x{8^3}",
+    "b=512"
+   ],
+   "move": "Name the unknown: let $b$ be the total number of beads. Multiply rows by wells per row by beads per well, then look for the repeated factor.",
+   "answers": [
+    {
+     "b": "512"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "multiply-powers",
+  "cancel",
+  "power-of-power",
+  "power-of-product",
+  "negative-exponent",
+  "power-of-sum"
+ ],
+ "paper": [
+  {
+   "problem": "Write $9^3\\cdot9^4$ as one power of $9$.",
+   "level": "easy",
+   "hints": [
+    "What is the repeated factor in both groups?",
+    "Imagine the two groups in a row. Which operation counts their factors together?"
+   ],
+   "check": [
+    "9^3\\cdot9^4",
+    "9^7"
+   ],
+   "answer": "$9^7$"
+  },
+  {
+   "problem": "Evaluate $\\frac{6^7}{6^5}$.",
+   "level": "easy",
+   "hints": [
+    "Which factors match above and below?",
+    "Cross out one top factor for each bottom factor, then multiply what remains."
+   ],
+   "check": [
+    "\\frac{6^7}{6^5}",
+    "36"
+   ],
+   "answer": "$36$"
+  },
+  {
+   "problem": "Write $(11^2)^5$ as one power of $11$.",
+   "level": "medium",
+   "hints": [
+    "What does the outer exponent repeat?",
+    "Count the groups, then count the factors in each group."
+   ],
+   "check": [
+    "(11^2)^5",
+    "11^{10}"
+   ],
+   "answer": "$11^{10}$"
+  },
+  {
+   "problem": "Evaluate $(-6)^2-6^0$.",
+   "level": "medium",
+   "hints": [
+    "Which base includes a minus sign?",
+    "For the zero power, think about dividing the first power of six by six."
+   ],
+   "check": [
+    "(-6)^2-6^0",
+    "35"
+   ],
+   "answer": "$35$"
+  },
+  {
+   "problem": "Evaluate $4^3\\cdot 2^{-4}$.",
+   "level": "exam",
+   "hints": [
+    "The bases differ. Can you write both powers using the smaller base?",
+    "Write the negative power as a fraction before you cancel."
+   ],
+   "check": [
+    "4^3\\cdot 2^{-4}",
+    "4"
+   ],
+   "answer": "$4$"
+  },
+  {
+   "problem": "Evaluate $\\frac{(3\\cdot 7)^4}{3^5\\cdot7^2}$.",
+   "level": "exam",
+   "hints": [
+    "Which two factors repeat inside the fourth power?",
+    "Match threes only with threes and sevens only with sevens. Keep track of which side of the bar has leftovers."
+   ],
+   "check": [
+    "\\frac{(3\\cdot 7)^4}{3^5\\cdot7^2}",
+    "\\frac{49}{3}"
+   ],
+   "answer": "$\\frac{49}{3}$"
+  },
+  {
+   "problem": "Evaluate $\\frac{8^5\\cdot 4^{-2}}{2^{12}}$ without working out $8^5$.",
+   "level": "contest",
+   "hints": [
+    "Look for a base shared by eight, four, and two.",
+    "After you rewrite the numerator, count the factors of two above and below the bar."
+   ],
+   "check": [
+    "\\frac{8^5\\cdot 4^{-2}}{2^{12}}",
+    "\\frac{1}{2}"
+   ],
+   "answer": "$\\frac{1}{2}$"
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Which move applies directly to $c^4\\cdot c^6$ and gives one power with the correct factor count?",
+   "choices": [
+    "Keep the base and multiply the exponents.",
+    "Keep the base and add the exponents.",
+    "Multiply the bases and add the exponents.",
+    "Keep the base and subtract the exponents."
+   ],
+   "right": 2,
+   "why": "You have four factors of $c$ followed by six more. That makes ten factors of $c$, so the product is $c^{10}$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression always equals this product?",
+   "problem": "$a^2\\cdot b^3$",
+   "choices": [
+    "$(ab)^5$",
+    "$a^5$",
+    "$a\\cdot a\\cdot b\\cdot b\\cdot b$",
+    "$(ab)^6$"
+   ],
+   "right": 3,
+   "why": "You have two copies of $a$ and three of $b$. Adding the exponents into one power requires a common base."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression equals the square for all $x$ and $y$?",
+   "problem": "$(x+y)^2$",
+   "choices": [
+    "$x^2+y^2$",
+    "$x^2+xy+y^2$",
+    "$2x+2y$",
+    "$x^2+2xy+y^2$"
+   ],
+   "right": 4,
+   "why": "In $(x+y)(x+y)$ you get $xy$ from the first $x$ times the second $y$, and another $xy$ from the first $y$ times the second $x$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What do you get, in the order shown?",
+   "problem": "$2x^3$ and $(2x)^3$ at $x=2$",
+   "choices": [
+    "$16$ and $64$",
+    "$64$ and $64$",
+    "$16$ and $16$",
+    "$64$ and $16$"
+   ],
+   "right": 1,
+   "why": "The first value is $2\\cdot 8$. In the second expression the whole product is the base, so you get $4^3$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What do you get, in the order shown?",
+   "problem": "$(-x)^2$ and $-x^2$ at $x=7$",
+   "choices": [
+    "$-49$ and $-49$",
+    "$49$ and $49$",
+    "$49$ and $-49$",
+    "$-49$ and $49$"
+   ],
+   "right": 3,
+   "why": "The first square multiplies two negative factors. The second minus sign comes after you work out the square."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value is one division by $5$ below $5^0$?",
+   "problem": "$5^{-1}$",
+   "choices": [
+    "$-5$",
+    "$\\frac{1}{5}$",
+    "$0$",
+    "$-\\frac{1}{5}$"
+   ],
+   "right": 2,
+   "why": "Since $5$ is nonzero, $5^0=1$. Divide that value by $5$ to reach exponent $-1$."
+  }
+ ]
+}

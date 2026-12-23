@@ -1,0 +1,68 @@
+{
+ "title": "The Maclaurin series of eˣ",
+ "useful": {"why": "It turns a hard function into a polynomial, which only needs adding and multiplying.", "when": "Reach for it near $x = 0$, for estimates, limits and integrals with no simple answer."},
+ "problem": "$$e^{x} = \\text{ ? as a polynomial that never ends}$$",
+ "answer": {
+  "html": "$$e^{x} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}$$",
+  "say": "Here's the answer first. E to the x is one, plus x, plus x squared over two, and so on forever. Every piece is a power of x, over a factorial. Let me show you where each piece comes from."
+ },
+ "equation": "$$\\p{f}{f}(\\p{x}{x}) = \\p{sum}{\\sum_{\\p{n}{n}=0}^{\\infty}} \\frac{\\p{fn}{f^{(n)}(0)}}{\\p{nf}{n!}}\\,\\p{xn}{x^{n}}$$",
+ "inwords": "To copy a function near zero, add up endlessly many pieces. Piece number $n$ is the $n$th derivative at zero, divided by $n$ factorial, times $x$ to the $n$.",
+ "symbols": [
+  {"id": "f", "tex": "f", "name": "the function", "role": "function", "means": "The function we want to copy. Here it is $e^x$.", "brief": "given: $e^x$", "get": "It is given in the problem.", "value": "$e^x$", "lean": "Real.exp", "as": ["maclaurin:f"]},
+  {"id": "x", "tex": "x", "name": "the input", "role": "input", "means": "Where we want the value. It is any real number.", "brief": "you choose it", "get": "You choose it. In the picture it is $1.5$.", "value": "any number", "lean": "x", "as": ["maclaurin:x"]},
+  {"id": "sum", "tex": "\\sum", "name": "add them all", "role": "compression", "means": "One sign for the whole endless addition. It stands for $1+x+\\frac{x^2}{2!}+\\cdots$", "brief": "open it up, one $n$ at a time", "get": "Open it up: write the piece for $n=0$, then $1$, then $2$, with $+$ between them.", "value": "$e^x$ again", "lean": "∑'", "as": ["maclaurin:sum"], "off": "it adds the pieces up. The picture shows the totals so far, $T_1$ and $T_2$"},
+  {"id": "n", "tex": "n", "name": "which piece", "role": "counter", "means": "The counter. It says which piece we are on, how many derivatives to take, and which power to use.", "brief": "$0, 1, 2, 3, \\ldots$", "get": "Count: $0, 1, 2, 3, \\ldots$", "value": "each in turn", "lean": "n", "as": ["maclaurin:n"], "off": "it is a count, not a place. It is the small number in $T_1$ and $T_2$"},
+  {"id": "fn", "tex": "f^{(n)}(0)", "name": "nth derivative at 0", "role": "part", "means": "How the function is moving at zero: its height, slope, bend, and so on.", "brief": "differentiate $n$ times, then put in $0$", "get": "Differentiate $n$ times, then put in $0$. For $e^x$ nothing changes, so it is $e^0$.", "value": "$1$ every time", "lean": "iteratedDeriv n Real.exp 0", "as": ["maclaurin:fn"]},
+  {"id": "nf", "tex": "n!", "name": "n factorial", "role": "part", "means": "Undoes the numbers that come down when you differentiate $x^n$ over and over.", "brief": "$n(n-1)\\cdots 1$", "get": "Multiply $n \\cdot (n-1) \\cdots 2 \\cdot 1$. By agreement $0! = 1$.", "value": "$1, 1, 2, 6, 24, \\ldots$", "lean": "n.factorial", "as": ["maclaurin:nf"], "off": "it is a number you divide by, so it only makes each piece smaller"},
+  {"id": "xn", "tex": "x^{n}", "name": "power of x", "role": "part", "means": "How far the input is from zero, multiplied by itself $n$ times.", "brief": "$x$ times itself, $n$ times", "get": "Multiply $x$ by itself $n$ times. $x^0 = 1$.", "value": "$1, x, x^2, \\ldots$", "lean": "x ^ n", "as": ["maclaurin:xn"], "off": "each power is its own curve. Adding them up gives $T_1$ and $T_2$"},
+  {"id": "RN", "tex": "R_2", "name": "what is left over", "role": "output", "means": "The gap between the real function and the copy, when you stop at $n=2$.", "get": "Subtract: $R_2 = e^x - T_2(x)$. More pieces make it smaller.", "value": "$0.86$ at $x=1.5$", "lean": "Real.exp x - (1 + x + x ^ 2 / 2)"}
+ ],
+ "back": [{"to": "fn", "from": ["sum", "n"], "how": "Read the number in front of $x^n$ in the series, and multiply it by $n!$. A known series hands you every derivative at $0$."}],
+ "relations": [
+  {"to": "fn", "from": ["f", "n"], "how": "Differentiate $f$ a total of $n$ times. Then put in $0$."},
+  {"to": "nf", "from": ["n"], "how": "Multiply every whole number from $n$ down to $1$."},
+  {"to": "xn", "from": ["x", "n"], "how": "Multiply $x$ by itself $n$ times."},
+  {"to": "sum", "from": ["fn", "nf", "xn"], "how": "Make each piece, $\\frac{f^{(n)}(0)}{n!}x^n$, and add it to the running total."},
+  {"to": "RN", "from": ["f", "x", "sum"], "how": "Stop adding early, then subtract the total from the real value."}
+ ],
+ "visual": {
+  "type": "plot", "caption": "Each new piece makes the copy hug $e^x$ for longer", "x": [-2.6, 2.4], "y": [-1.2, 7.2],
+  "curves": [
+   {"id": "ex", "sym": "f", "label": "$e^x$", "expr": "exp(x)"},
+   {"id": "t1", "label": "$T_1 = 1+x$", "expr": "1 + x"},
+   {"id": "t2", "label": "$T_2 = 1+x+\\frac{x^2}{2}$", "expr": "1 + x + x**2/2"}
+  ],
+  "marks": [
+   {"sym": "f", "kind": "curve", "curve": "ex", "x": 1.85, "label": "$f = e^x$"},
+   {"sym": "fn", "kind": "point", "x": 0, "y": 1, "label": "$f(0) = 1$: they all start here", "id": "start"},
+   {"id": "slope", "label": "$f'(0) = 1$: same slope", "kind": "slope", "curve": "ex", "x": 0, "run": 0.9},
+   {"sym": "x", "kind": "x", "x": 1.5, "to": 4.48, "label": "$x = 1.5$"},
+   {"sym": "RN", "kind": "span", "from": [1.5, 3.625], "to": [1.5, 4.4817], "label": "$R_2 = 0.86$"},
+   {"id": "l1", "label": "$T_1$", "kind": "curve", "curve": "t1", "x": -1.9},
+   {"id": "l2", "label": "$T_2$", "kind": "curve", "curve": "t2", "x": -2.2}
+  ]
+ },
+ "geometry": "All three curves pass through the same point at $x=0$ with the same slope. $T_2$ also bends the same way there. Every new piece matches one more derivative, so the gap $R_n$ shrinks.",
+ "steps": [
+  {"title": "Name the function and the center", "still": "this line sets up or reads off a value. No piece has been replaced", "math": "$$\\p{f}{f}(\\p{x}{x}) = e^{x} \\qquad \\text{center } 0$$", "why": "“Maclaurin” means the center is $0$.", "rule": "maclaurin", "show": ["ex", "f"], "say": "Step one. Our function is e to the x, and Maclaurin means we copy it around zero."},
+  {"title": "Differentiate again and again", "swap": {"kind": "evaluate", "before": "$$f^{(n)}(x) = \\x{\\frac{d^n}{dx^n}\\, e^{x}}$$", "after": "$$f^{(n)}(x) = \\x{e^{x}}$$", "legal": "$e^x$ is its own derivative. Doing it once changes nothing, so doing it $n$ times changes nothing"}, "math": "$$f' = e^x \\quad f'' = e^x \\quad f''' = e^x$$", "rule": "derivative-definition", "say": "Step two. Take the derivative, again and again. E to the x is its own derivative, so nothing ever changes."},
+  {"title": "Put in 0", "math": "$$\\p{fn}{f^{(n)}(0)} = 1 \\text{ for every } \\p{n}{n}$$", "swap": [{"kind": "plug in", "before": "$$f^{(n)}(\\x{x}) = e^{\\x{x}}$$", "after": "$$f^{(n)}(\\x{0}) = e^{\\x{0}}$$", "legal": "the rule is true for every $x$, so it is true for $0$. Swap every copy, not just one"}, {"kind": "evaluate", "before": "$$f^{(n)}(0) = \\x{e^{0}}$$", "after": "$$f^{(n)}(0) = \\x{1}$$", "legal": "any number above $0$, to the power $0$, is $1$"}], "show": ["start", "slope"], "say": "Step three. Put in zero. E to the zero is one, so every derivative at zero is one. That's the height, the slope and the bend, all at once."},
+  {"title": "Put the pieces into the formula", "math": "$$e^{x} = \\p{sum}{\\sum_{n=0}^{\\infty}} \\frac{1}{\\p{nf}{n!}}\\,\\p{xn}{x^{n}}$$", "swap": {"kind": "plug in", "before": "$$\\sum_{n=0}^{\\infty} \\frac{\\x{f^{(n)}(0)}}{n!}\\,x^{n}$$", "after": "$$\\sum_{n=0}^{\\infty} \\frac{\\x{1}}{n!}\\,x^{n}$$", "legal": "step 3 showed they are the same number, for every $n$. Equal things can trade places"}, "rule": "maclaurin", "say": "Step four. Now swap that piece in the formula for what it equals. Everything else stays exactly where it was."},
+  {"title": "Open up the sum", "math": "$$\\sum_{n=0}^{\\infty} \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$$", "why": "Try it at $x = 1$, where the total should settle on $e$.", "unfold": {"sign": "\\sum_{n=0}^{\\infty} \\frac{1^n}{n!}", "index": "n", "from": 0, "to": 9, "infinite": true, "term": "1/factorial(n)", "show": "\\frac{1}{#!}", "settles": "It keeps going, but the total has settled near 2.71828. That number is e."}, "rule": "series-sum", "show": ["t1", "t2", "l1", "l2"], "say": "Step five. Open up the sum. That one sign was short for this whole list. Add the pieces one at a time, and watch the running total settle on e."},
+  {"title": "Check how good the copy is", "still": "this line sets up or reads off a value. No piece has been replaced", "math": "$$\\p{RN}{R_2} = e^{1.5} - \\left(1 + 1.5 + \\frac{1.5^2}{2}\\right) \\approx 4.48 - 3.63 = 0.86$$", "why": "It works for every $x$: the ratio of one piece to the last is $\\frac{x}{n+1}$, which goes to $0$.", "rule": "ratio-test", "show": ["x", "RN"], "say": "Step six. Check the copy. At one point five, stopping at x squared leaves a gap of about zero point eight six. Add more pieces, and the gap goes to zero."}
+ ],
+ "uses": ["maclaurin", "series-sum"],
+ "lean": {
+  "lines": [
+   {"code": "import Mathlib", "means": "Load the math library.", "paper": ""},
+   {"code": "", "means": ""},
+   {"code": "example (n : ℕ) : iteratedDeriv n Real.exp 0 = 1 := by", "means": "Let n be a counting number. Claim: the nth derivative of eˣ, at 0, equals 1. Here comes the proof.", "paper": "$f^{(n)}(0) = 1$", "step": 3},
+   {"code": "  simp [iteratedDeriv_eq_iterate]", "means": "Tidy up, using the fact that “n derivatives” means “take the derivative, n times over”.", "paper": "$e^0 = 1$", "step": 3},
+   {"code": "", "means": ""},
+   {"code": "example (x : ℝ) : Real.exp x = ∑' n : ℕ, x ^ n / n.factorial := by", "means": "Let x be a real number. Claim: eˣ equals the endless sum, over counting numbers n, of x to the n over n factorial.", "paper": "$\\displaystyle e^{x} = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}$", "step": 4},
+   {"code": "  rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]", "means": "Rewrite: swap eˣ for its definition as a series. Both sides are now the same, so it is done.", "paper": "swap equals for equals", "step": 4}
+  ],
+  "blank": {"line": 7, "word": "rw", "hint": "It means “rewrite”: swap a piece for something equal. Two letters."}
+ }
+}

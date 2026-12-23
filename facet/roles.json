@@ -1,0 +1,62 @@
+{
+ "parameter": [
+  "a setting. It stays fixed during the problem, but another value would give a different version of it",
+  "Does it hold still while the others move?"
+ ],
+ "input": [
+  "the value you feed in, free to vary",
+  "Could you put any number here and get an output?"
+ ],
+ "output": [
+  "what comes out once the inputs are chosen",
+  "Is it decided by the others?"
+ ],
+ "unknown": [
+  "one particular number you don't have yet. Solving means finding it",
+  "Is the question asking for it?"
+ ],
+ "constant": [
+  "a number that never changes",
+  "Is it the same in every problem?"
+ ],
+ "placeholder": [
+  "only holds a spot inside a sign such as ∑, ∫, ∀ or { … }. It has no value outside",
+  "If you rename it, does everything stay the same?"
+ ],
+ "counter": [
+  "steps through whole numbers and says which piece you are on",
+  "Does it go 0, 1, 2, 3 …?"
+ ],
+ "accumulator": [
+  "a running total. Each step adds to what it already holds",
+  "Is the new value the old value plus something?"
+ ],
+ "compression": [
+  "one short name for a bigger chunk. You can always open it back up",
+  "Could you swap it for something longer, and lose nothing?"
+ ],
+ "function": [
+  "a machine: each input gives one output",
+  "Does it act on something in parentheses?"
+ ],
+ "part": [
+  "a piece you work out, then use inside something bigger",
+  "Is it built from other symbols, and used by others?"
+ ],
+ "statement": [
+  "it is either true or false, and nothing else",
+  "Can you ask “is that true?”"
+ ],
+ "set": [
+  "a collection. All that matters is who is in it",
+  "Can something be “in” it?"
+ ],
+ "element": [
+  "one member of a set, or one spot on a clock",
+  "Which collection does it live in?"
+ ],
+ "modulus": [
+  "the size of the clock: how many steps until you are back at 0",
+  "Is it the number after “mod”?"
+ ]
+}

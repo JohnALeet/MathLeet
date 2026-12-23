@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modes · Math_Reps</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1f2d);--page:light-dark(#fbfaf6,#12151f);--ink:light-dark(#1b1f2a,#eef0f7);--mute:light-dark(#5d6478,#9aa3ba);--rule:light-dark(#d9dce7,#2c3347);--grid:light-dark(#e8e9f0,#1b2030);--hi:#ffdf5c;--blue:light-dark(#1d4fa3,#7eabff);--pink:light-dark(#ffb7d5,#8c3560)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;padding-bottom:90px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--page);color:var(--ink);font:17px/1.5 ui-rounded,system-ui,sans-serif;overflow-x:clip}
+.band{padding:26px max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+.math{font-family:"STIX Two Text","Iowan Old Style",Palatino,serif}
+button,input{font:600 16px ui-rounded,system-ui,sans-serif;min-height:44px;border-radius:11px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 14px}
+button{cursor:pointer}button:hover{border-color:var(--blue)}button[aria-pressed=true],button.go{background:#2459b8;border-color:#2459b8;color:#fff}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.band{padding-bottom:0}header a{display:inline-block;margin:0 14px 10px 0;color:var(--blue);font-weight:600}
+header p{font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font-size:clamp(15px,2.4vw,18px);font-weight:700;padding:10px clamp(8px,2.6vw,26px)}
+.paper{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:18px clamp(12px,3vw,28px);margin-bottom:14px}
+</style>
+<header class="band"><div class="wrap">
+<a href="/">☰ Menu</a><a href="/mypage">My page</a><a href="/cathedral">Enter the cathedral</a>
+<h1>See how it works</h1>
+<p>Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Mode">
+<button type="button" data-m="collapse">Collapse</button><button type="button" data-m="sub">Substitute</button><button type="button" data-m="relate">Relate</button><button type="button" data-m="sym">Symbols</button><button type="button" data-m="map">Floor plan</button>
+</div>
+<details id="givens"><summary><b>Givens</b> <span id="gsum" class="math"></span></summary>
+<p id="gintro">Say what each letter is before you start. Your coach reads this when checking your work.</p>
+<ul id="grows"></ul>
+<div class="row" id="gsym" role="group" aria-label="Add to the condition you were typing"><span>Add to conditions:</span></div>
+<div class="row"><button type="button" class="go" id="gadd">Add a letter</button><button type="button" id="gnew">New problem</button><button type="button" id="gundo" hidden>Undo</button><span id="gstate" role="status"></span></div>
+</details>
+</div></header>
+<style>
+#givens{margin-top:14px;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:10px 18px}
+#givens summary{cursor:pointer;min-height:30px;overflow-wrap:anywhere}#gsum{color:var(--mute);margin-left:6px}
+#givens p{font-size:16px;margin:8px 0 10px}#grows{list-style:none;margin:0;padding:0}
+#grows li{display:grid;grid-template-columns:84px minmax(0,230px) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
+#grows label{display:block;font-size:14px;color:var(--mute)}#grows input,#grows select{width:100%;font-size:17px}
+#givens select{font:600 16px ui-rounded,system-ui,sans-serif;min-height:44px;border-radius:11px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 10px}
+#grows .own{grid-column:2/-1}#gsym{color:var(--mute);font-size:15px}#gsym button{padding:6px 12px}#gstate{color:var(--mute);font-size:15px}
+@media(max-width:640px){#grows li{grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid var(--rule);padding-bottom:12px}#grows .cond{grid-column:1/-1}#grows .own{grid-column:1/-1}#grows li>button{grid-column:1/-1;justify-self:start}}
+</style>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}}
+#floor{width:100%;height:auto;display:block}
+#floor .w{fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}#floor .rib{stroke:var(--rule);stroke-width:1.5;fill:none}
+#floor .far{stroke-dasharray:7 4}#floor text{font:700 15px ui-rounded,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+#floor .cor{fill:none;stroke:var(--ink);stroke-width:12}#floor .in{fill:none;stroke:var(--bg);stroke-width:7}
+#floor g{cursor:pointer}#floor g:focus{outline:none}#floor g:focus-visible .w,#floor g:focus-visible .cor{stroke:var(--blue)}
+#floor .near .w{stroke:var(--blue);stroke-width:4}#floor .near .in{stroke:var(--blue)}
+#floor .on .w{fill:var(--hi)}#floor .on .in{stroke:var(--hi)}#floor .on text{fill:#15161a}#floor .on .rib{stroke:#15161a30}
+#doors{display:grid;gap:8px;margin:12px 0}#doors button{text-align:left;font-weight:400;line-height:1.35;padding:9px 14px}#doors b{display:block}
+#doors button[aria-pressed=true]{background:var(--hi);color:#15161a}
+#link{border-top:3px solid var(--ink);padding-top:12px}#link:empty{display:none}
+</style>
+<section class="band" id="map"><div class="wrap plan">
+<svg id="floor" viewBox="0 0 400 560" role="group" aria-label="Floor plan of mathematics as a cathedral"></svg>
+<div><h2 id="wn"></h2><p id="wd"></p><div id="link" aria-live="polite"></div><div id="doors"></div>
+<p style="color:var(--mute);font-size:15px">Dashed walls are other cathedrals: subjects next door that math has a corridor into. This is a starting set of links, not all of them.</p></div>
+</div></section>
+<style>
+.lines{list-style:none;margin:0;padding:0;font-size:clamp(20px,3.6vw,28px);line-height:1.45}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px 24px;padding:7px 0;align-items:baseline}
+.lines .why{font:16px/1.4 ui-rounded,system-ui,sans-serif;color:var(--mute)}
+.lines li:last-child .why{color:var(--ink)}
+.lines li:last-child{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.y{background:var(--hi);color:#15161a;border-radius:4px;padding:.04em .16em}
+.pk{background:var(--pink);border-radius:4px;padding:.04em .16em}
+.b{color:var(--blue);font-weight:600;border-bottom:3px solid var(--blue)}
+sup{font-size:.68em;line-height:0}
+.field{flex:1 1 260px;font-size:20px!important}
+#msg,.msg{min-height:1.5em;font-weight:600;margin:0 0 10px}
+@media(max-width:640px){.lines li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.shell.band{padding-block:0}.shell .band{padding-inline:0}
+@media(min-width:900px){.shell>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px}#mini{order:2;position:sticky;top:16px;align-self:start}}
+#mini{margin-top:26px;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:10px 14px}
+#mini summary{font-weight:700;cursor:pointer;min-height:30px}
+#mini ul{list-style:none;margin:6px 0 0;padding:0}
+#mini .how{font-size:15px;line-height:1.35;border-left:3px solid var(--blue);margin:0 0 0 18px;padding:7px 0 9px 12px}
+#mini .nd{display:block;width:100%;text-align:left;font-size:16px;line-height:1.25;border:2px solid var(--blue);border-radius:6px;padding:7px 11px}
+#mini .nd small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+#mini .here{background:var(--hi);color:#15161a;border-color:#15161a;font-weight:700}#mini .here small{color:#15161a}
+</style>
+<style>
+.core{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:14px 20px;margin:0 0 6px}.core p{margin:0;font-size:20px;line-height:1.35}
+#same{list-style:none;margin:0;padding:0}
+#same li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 28px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--rule)}
+#same .sg{font-size:28px;line-height:1.3}#same p{margin:0}
+#same button{min-height:44px;border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:16px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;gap:3px}.fr>:first-child{border-radius:4px 4px 0 0}.fr>i{display:block;height:2px;align-self:stretch;background:currentColor}
+#warn{margin:20px 0 0;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:12px 18px}#warn p{margin:4px 0}
+@media(max-width:560px){#same li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sym" hidden><div class="wrap">
+<h2>Same procedure, different symbols</h2>
+<p>Pick a move. Every row below does that same move in another part of math. Matching colours mark matching jobs.</p>
+<div class="row" id="moves"></div><div class="core"><p id="core"></p></div><ul id="same"></ul><div id="warn"></div>
+</div></section>
+<div class="shell band" id="shell" hidden><div class="wrap">
+<details id="mini" open><summary>How this connects</summary><ul id="mlist"></ul></details>
+<div>
+<section class="band" id="collapse"><div class="wrap">
+<h2>Each piece becomes its value inside the bigger expression</h2>
+<p>Yellow is the piece being worked out. Blue is the value that just took a piece's place.</p>
+<div class="row"><label for="ex">Expression</label><input id="ex" class="field math" autocomplete="off" spellcheck="false" maxlength="80"></div>
+<div class="row" id="exs"></div>
+<div class="row" id="vals"></div>
+<div class="row"><button type="button" id="ask" aria-pressed="false">Ask me each piece first</button></div>
+<div class="paper"><ol class="lines math" id="clines" aria-live="polite"></ol></div>
+<form class="row" id="gform" hidden><label for="guess">What does the yellow piece become?</label><input id="guess" autocomplete="off" size="6"><button class="go">Check</button><button type="button" id="reveal">Show me</button></form>
+<p id="msg" role="status"></p>
+<div class="row" id="cnav"><button type="button" id="cback">Back</button><button type="button" class="go" id="cnext">Next piece</button><button type="button" id="cplay">Play</button></div>
+</div></section>
+
+<section class="band" id="sub" hidden><div class="wrap">
+<h2>Name the messy chunk, work with the name, then swap it back</h2>
+<p>The same colour is the same thing all the way down, whether it is written out or shortened to a letter.</p>
+<div class="row" id="subs"></div>
+<div class="paper"><ol class="lines math" id="slines" aria-live="polite"></ol></div>
+<div class="row"><button type="button" id="sback">Back</button><button type="button" class="go" id="snext">Next step</button></div>
+<h2 style="margin-top:28px">Find a chunk in your own expression</h2>
+<p>This looks for the largest piece that appears more than once.</p>
+<div class="row"><label for="own">Expression</label><input id="own" class="field math" autocomplete="off" spellcheck="false" maxlength="80"></div>
+<div class="paper"><ol class="lines math" id="olines" aria-live="polite"></ol></div>
+</div></section>
+
+<style>
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:760px){.rel{grid-template-columns:minmax(0,1fr)}}
+#form{font-size:clamp(24px,4vw,34px);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+#form button{font:inherit;padding:2px 10px;background:var(--bg);color:var(--ink);border:1.5px dashed var(--mute)}
+#form button[aria-pressed=true],#say b.on{background:var(--hi);color:#15161a;border:1.5px solid #15161a}
+#say{font-size:19px}#say b{font-weight:600;border-radius:4px;padding:0 .15em}#say b.on{border:0}
+#pic{width:100%;height:auto;display:block}
+#pic text{font:600 15px ui-rounded,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#read{font-size:20px;font-weight:600}
+input[type=range]{width:100%;padding:0;border:0;accent-color:var(--blue)}
+dl{margin:0 0 14px}dt{font-weight:700;margin-top:8px}dd{margin:0}
+</style>
+<section class="band" id="relate" hidden><div class="wrap">
+<h2>One idea shown as symbols, a picture and a sentence</h2>
+<p>Tap a symbol to light it up in all three. Then move the slider and watch which parts respond.</p>
+<div class="row" id="rels"></div>
+<div class="rel"><div><div id="form" class="math"></div><p id="say"></p><dl id="part" aria-live="polite"></dl></div>
+<div><div class="paper" style="padding:10px"><svg id="pic" viewBox="0 0 360 270" role="img"></svg></div>
+<label for="sl" id="sll"></label><input type="range" id="sl"><p id="read" class="math"></p></div></div>
+</div></section>
+</div></div></div>
+
+<script nonce="__NONCE__" src="/map.js"></script>
+<script nonce="__NONCE__" src="/follow.js"></script>
+<script nonce="__NONCE__" src="/duck.js"></script>
+<script nonce="__NONCE__">
+"use strict";
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let st={m:'collapse',w:'calc',c:null,ex:'(p ∧ q) → ¬r',val:{},i:0,ask:false,sub:0,si:0,own:'(x+1)^2 - 5(x+1) + 6',rel:0,k:null,sv:[6,1,0,2],mv:0,seen:[]};
+/* ---------- values: true/false or exact fractions ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d=1)=>{if(!d)throw Error('That divides by zero, so it has no value.');const g=gcd(n,d)||1,s=d<0?-1:1;n=s*n/g;d=s*d/g;if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d))throw Error('Those numbers get too big for this page.');return{n:n||0,d}};
+const show=v=>typeof v==='boolean'?(v?'T':'F'):(v.n<0?'−':'')+Math.abs(v.n)+(v.d>1?'/'+v.d:'');
+const same=(a,b)=>typeof a==='boolean'||typeof b==='boolean'?a===b:a.n===b.n&&a.d===b.d;
+/* ---------- parser ---------- */
+const SYM={not:'¬',and:'∧',or:'∨',imp:'→',iff:'↔',add:'+',sub:'−',mul:'·',div:'/',neg:'−',pow:'^'};
+function parse(s){
+ s=s.replace(/<->|<=>/g,'↔').replace(/->|=>/g,'→').replace(/[~!]/g,'¬').replace(/&+/g,'∧').replace(/\|+/g,'∨').replace(/\*|×/g,'·').replace(/−/g,'-').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4');
+ const t=s.match(/\d+(?:\.\d+)?|\S/g)||[];if(!t.length)throw Error('Type an expression to start.');
+ const bad=t.find(x=>!/^(\d.*|[a-zTF¬∧∨→↔()+\-·\/^])$/.test(x));if(bad)throw Error(`I don't know the symbol "${bad}".`);
+ const ar=t.some(x=>/^[\d+\-·\/^]/.test(x)),lo=t.some(x=>/[¬∧∨→↔TF]/.test(x));if(ar&&lo)throw Error('Use either logic symbols or arithmetic, not both.');
+ let i=0;const E=()=>Error(i<t.length?`Something is missing before "${t[i]}".`:'The expression ends too early.');
+ const left=(ops,sub)=>()=>{let a=sub();while(t[i]in ops){const o=ops[t[i++]];a={t:o,a,b:sub()}}return a};
+ const atom=()=>{const x=t[i];if(x==='('){i++;const e=top();if(t[i]!==')')throw E();i++;return{...e,par:1}}
+  if(x&&/^[a-z]$/.test(x)){i++;return{t:'var',n:x}}if(x==='T'||x==='F'){i++;return{t:'con',v:x==='T'}}
+  if(x&&/^\d/.test(x)){i++;const k=(x.split('.')[1]||'').length;return{t:'con',v:fr(+x.replace('.',''),10**k)}}throw E()};
+ const not=()=>t[i]==='¬'?(i++,{t:'not',a:not()}):atom();
+ const or=left({'∨':'or'},left({'∧':'and'},not));
+ const imp=()=>{const a=or();return t[i]==='→'?(i++,{t:'imp',a,b:imp()}):a};
+ const pow=()=>{const a=atom();return t[i]==='^'?(i++,{t:'pow',a,b:un()}):a};
+ const un=()=>t[i]==='-'?(i++,{t:'neg',a:un()}):pow();
+ const term=()=>{let a=un();for(;;){if(t[i]==='·'||t[i]==='/'){const o=t[i++]==='·'?'mul':'div';a={t:o,a,b:un()}}else if(t[i]&&/^[\da-z(]/.test(t[i]))a={t:'mul',im:1,a,b:pow()};else return a}};
+ const top=lo||!ar?left({'↔':'iff'},imp):left({'+':'add','-':'sub'},term);
+ const e=top();if(i<t.length)throw Error(`"${t[i]}" isn't joined to anything.`);e.logic=lo||!ar;return e}
+const leaf=n=>n.t==='var'||n.t==='con';
+const walk=(n,f)=>{if(n.a)walk(n.a,f);if(n.b)walk(n.b,f);f(n)};
+/* mark: Map(node -> css class). Written parentheses are kept until the piece inside is a single value. */
+function html(n,mark,root=true){
+ let s;const c=mark?.get(n);
+ if(n.t==='var')s=`<i>${n.n}</i>`;
+ else if(n.t==='con'){s=show(n.v);if(!root&&typeof n.v!=='boolean'&&(n.v.n<0||n.v.d>1))s=`(${s})`}
+ else if(n.t==='not'||n.t==='neg')s=SYM[n.t]+html(n.a,mark,false);
+ else if(n.t==='pow')s=html(n.a,mark,false)+`<sup>${html(n.b,mark,true)}</sup>`;
+ else{const R=html(n.b,mark,false),tight=n.im&&!/^[\d−]/.test(R.replace(/<[^>]*>/g,''));s=html(n.a,mark,false)+(tight?'':` ${SYM[n.t]} `)+R}
+ if(n.par&&!leaf(n)&&!root)s=`(${s})`;
+ return c?`<span class="${c}">${s}</span>`:s}
+const RULE={not:'¬ flips the value',and:'∧ is T only when both sides are T',or:'∨ is F only when both sides are F',imp:'→ is F only when T leads to F',iff:'↔ is T when both sides match'};
+function apply(n){const a=n.a.v,b=n.b?.v;switch(n.t){
+ case'not':return!a;case'and':return a&&b;case'or':return a||b;case'imp':return!a||b;case'iff':return a===b;
+ case'neg':return fr(-a.n,a.d);case'add':return fr(a.n*b.d+b.n*a.d,a.d*b.d);case'sub':return fr(a.n*b.d-b.n*a.d,a.d*b.d);
+ case'mul':return fr(a.n*b.n,a.d*b.d);case'div':return fr(a.n*b.d,a.d*b.n);
+ case'pow':{if(b.d!==1||Math.abs(b.n)>12)throw Error('This page only handles whole-number powers up to 12.');const k=Math.abs(b.n);return b.n<0?fr(a.d**k,a.n**k):fr(a.n**k,a.d**k)}}}
+/* ---------- collapse: returns every line, the piece in play, and its value ---------- */
+function collapse(tree,val){
+ const out=[],vs=[];let fresh=new Map();
+ walk(tree,n=>{if(n.t==='var')vs.push(n)});
+ if(vs.length){out.push({h:html(tree,new Map(vs.map(n=>[n,'y']))),plug:1,why:'Start: these letters are waiting for values.'});vs.forEach(n=>{n.v=st.val[n.n];n.t='con';fresh.set(n,'b')})}
+ let why=vs.length?'Each letter is replaced by its value.':'Start.';
+ for(let g=0;g<60;g++){
+  walk(tree,n=>{if(n.t==='neg'&&n.a.t==='con'&&n.a.v.n>=0){const c=n.a;n.t='con';n.v=fr(-c.v.n,c.v.d);delete n.a;if(fresh.has(c))fresh.set(n,'b')}});
+  let r=null;walk(tree,n=>{if(!r&&!leaf(n)&&n.a.t==='con'&&(!n.b||n.b.t==='con'))r=n});
+  if(!r){out.push({h:html(tree,fresh),why:out.length>1?why+(leaf(tree)?' Nothing is left to work out.':''):why});break}
+  const v=apply(r),m=new Map(fresh);m.set(r,'y');[r.a,r.b].forEach(x=>x&&m.delete(x));
+  out.push({h:html(tree,m),why,v,rule:RULE[r.t]});
+  let p=null;walk(tree,n=>{if(n.a===r||n.b===r)p=n});
+  const said=html({...r,par:0});
+  const where=!p?'':` It is now ${!p.b?'what '+SYM[p.t]+' acts on':p.t==='pow'?(p.a===r?'the base of the power':'the exponent'):'the '+(p.a===r?'left':'right')+' side of '+SYM[p.t]}.`;
+  why=`<span class="math">${said}</span> becomes <b>${show(v)}</b>.${RULE[r.t]?' '+RULE[r.t]+'.':''}${where}`;
+  r.t='con';r.v=v;delete r.a;delete r.b;fresh=new Map([[r,'b']]);
+ }
+ return out}
+const EX=['(p ∧ q) → ¬r','¬(p ∨ q) ↔ (¬p ∧ ¬q)','(p → q) ∧ (q → r)','2(3 + 4)^2 - 5','(x + 1)^2 / (x - 5)'];
+let lines=[],timer=0,tries=0;
+function drawC(){
+ let logic=true,err='';lines=[];$('vals').innerHTML='';
+ try{const t=parse(st.ex);logic=t.logic;const V=new Set();walk(t,n=>n.t==='var'&&V.add(n.n));
+  const vs=[...V].sort();vs.forEach(x=>{const v=st.val[x];if(v===undefined||(typeof v==='boolean')!==logic)st.val[x]=logic?x!=='q':fr(3)});
+  $('vals').innerHTML=vs.map(x=>logic?`<button type="button" data-v="${x}">${x} = ${show(st.val[x])}</button>`:`<label>${x} = <input data-n="${x}" id="n-${x}" size="5" inputmode="text" value="${show(st.val[x]).replace('−','-')}"></label>`).join('');
+  lines=collapse(t,st.val)}catch(e){err=e.message}
+ st.i=Math.min(st.i,Math.max(0,lines.length-1));$('msg').textContent=err;tries=0;paint()}
+function paint(){
+ $('clines').innerHTML=lines.slice(0,st.i+1).map(l=>`<li><span>${l.h}</span><span class="why">${l.why}</span></li>`).join('');
+ const L=lines[st.i],end=!L||st.i===lines.length-1,q=st.ask&&!end&&!L.plug;
+ $('gform').hidden=!q;$('cnext').hidden=q;$('cplay').hidden=st.ask;$('cnext').disabled=end;$('cback').disabled=!st.i;
+ $('cnext').textContent=L?.plug?'Put the values in':'Next piece';$('cplay').textContent=timer?'Pause':'Play';$('ask').setAttribute('aria-pressed',st.ask);keep()}
+const halt=()=>{clearInterval(timer);timer=0};
+const go=d=>{st.i=Math.max(0,Math.min(lines.length-1,st.i+d));tries=0;$('guess').value='';paint()};
+function readVal(s){s=s.trim().replace('−','-');if(/^(t|true)$/i.test(s))return true;if(/^(f|false)$/i.test(s))return false;const m=s.match(/^(-?\d+)(?:\/(\d+)|\.(\d+))?$/);if(!m)return null;if(m[3])return fr(+s.replace('.',''),10**m[3].length);try{return fr(+m[1],+(m[2]||1))}catch{return null}}
+$('exs').innerHTML=EX.map((e,i)=>`<button type="button" class="math" data-e="${i}">${esc(e.replace('^2','²').replace(' - ',' − '))}</button>`).join('');
+$('exs').onclick=e=>{const b=e.target.closest('[data-e]');if(b){halt();st.ex=$('ex').value=EX[b.dataset.e];st.i=0;drawC()}};
+$('ex').oninput=()=>{halt();st.ex=$('ex').value;st.i=0;drawC()};
+$('vals').onclick=e=>{const x=e.target.dataset.v;if(x){halt();st.val[x]=!st.val[x];st.i=0;drawC();$('vals').querySelector(`[data-v="${x}"]`)?.focus()}};
+$('vals').onchange=e=>{const x=e.target.dataset.n;if(!x)return;const v=readVal(e.target.value);if(v===null||typeof v==='boolean'){$('msg').textContent='Use a whole number, a decimal or a fraction like 1/2.';return}halt();st.val[x]=v;st.i=0;drawC()};
+$('ask').onclick=()=>{halt();st.ask=!st.ask;$('msg').textContent='';paint()};
+$('cnext').onclick=()=>{halt();$('msg').textContent='';go(1)};$('cback').onclick=()=>{halt();$('msg').textContent='';go(-1)};
+$('cplay').onclick=()=>{if(timer){halt();paint();return}if(st.i>=lines.length-1)st.i=0;timer=setInterval(()=>{if(st.i>=lines.length-2)halt();go(1)},1600);paint()};
+$('gform').onsubmit=e=>{e.preventDefault();const L=lines[st.i],g=readVal($('guess').value);
+ if(g===null){$('msg').textContent=typeof L.v==='boolean'?'Type T or F.':'Type a number.';return}
+ if(same(g,L.v)){$('msg').textContent='Yes. Watch where it lands.';go(1);if(!$('gform').hidden)$('guess').focus()}
+ else{tries++;$('msg').textContent=tries>1&&L.rule?`Not that. The rule: ${L.rule}.`:'Not that. Look only at the yellow piece.'}};
+$('reveal').onclick=()=>{$('msg').textContent='';go(1)};
+/* ---------- substitute ---------- */
+const Y=s=>`<span class="y">${s}</span>`,K=s=>`<span class="pk">${s}</span>`,x2='<i>x</i><sup>2</sup>';
+const SUB=[
+ {n:'Algebra: x⁴ − 5x² + 4 = 0',s:[
+  ['<i>x</i><sup>4</sup> − 5<i>x</i><sup>2</sup> + 4 = 0','A fourth power looks new, but look for something familiar inside it.'],
+  [`(${Y(x2)})<sup>2</sup> − 5${Y(x2)} + 4 = 0`,'x⁴ is (x²)², so the same chunk appears twice.'],
+  [`${Y('<i>u</i>')}<sup>2</sup> − 5${Y('<i>u</i>')} + 4 = 0`,'Let u = x². Now it is an ordinary quadratic.'],
+  [`(${Y('<i>u</i>')} − 1)(${Y('<i>u</i>')} − 4) = 0`,'Factor as usual, so u = 1 or u = 4.'],
+  [`${Y(x2)} = 1 &nbsp;or&nbsp; ${Y(x2)} = 4`,'Swap back. The question was about x, so u = 1 is not the answer yet.'],
+  ['<i>x</i> = ±1 &nbsp;or&nbsp; <i>x</i> = ±2','Four solutions, which fits a fourth power.']]},
+ {n:'Logic: a repeated piece',s:[
+  ['(<i>p</i> ∧ <i>q</i>) → (<i>r</i> ∨ ¬(<i>p</i> ∧ <i>q</i>))','Three letters means eight rows in a truth table.'],
+  [`${Y('(<i>p</i> ∧ <i>q</i>)')} → (<i>r</i> ∨ ¬${Y('(<i>p</i> ∧ <i>q</i>)')})`,'The same piece appears twice, and p and q never appear without each other.'],
+  [`${Y('A')} → (<i>r</i> ∨ ¬${Y('A')})`,'Let A = p ∧ q. Two letters now, so four rows.'],
+  [`¬${Y('A')} ∨ <i>r</i> ∨ ¬${Y('A')}`,'An implication X → Z is the same as ¬X ∨ Z.'],
+  [`¬${Y('A')} ∨ <i>r</i>`,'¬A was listed twice. Once is enough.'],
+  [`¬${Y('(<i>p</i> ∧ <i>q</i>)')} ∨ <i>r</i>`,'Swap back. This matches the original in all eight rows.']]},
+ {n:'Integral: ∫ 2x cos(x²) dx',s:[
+  ['∫ 2<i>x</i> cos(<i>x</i><sup>2</sup>) <i>dx</i>','Look for a chunk whose derivative is also there.'],
+  [`∫ cos(${Y(x2)}) ${K('2<i>x</i> <i>dx</i>')}`,'x² is inside the cosine, and its derivative 2x is sitting outside.'],
+  [`∫ cos(${Y('<i>u</i>')}) ${K('<i>du</i>')}`,'Let u = x², so du = 2x dx. Both chunks swap and no x is left.'],
+  [`sin(${Y('<i>u</i>')}) + <i>C</i>`,'An integral you already know.'],
+  [`sin(${Y(x2)}) + <i>C</i>`,'Swap back. Differentiate it and the chain rule brings back the 2x.']]},
+ {n:'When it fails: ∫ cos(x²) dx',s:[
+  ['∫ cos(<i>x</i><sup>2</sup>) <i>dx</i>','This is almost the same as the last one, but the 2x is gone.'],
+  [`∫ cos(${Y(x2)}) ${K('<i>dx</i>')}`,'Try u = x² again. Then du = 2x dx, so dx = du / (2x).'],
+  [`∫ cos(${Y('<i>u</i>')}) ${K('<i>du</i> / (2<i>x</i>)')}`,'An x is left over. The swap is unfinished, so this is not a simpler integral.'],
+  [`∫ cos(${Y('<i>u</i>')}) ${K('<i>du</i> / (2√<i>u</i>)')}`,'For x > 0 you can force it with x = √u, but the result is harder than the start. This integral has no elementary antiderivative.']]}];
+function drawS(){const S=SUB[st.sub].s;st.si=Math.min(st.si,S.length-1);
+ $('subs').innerHTML=SUB.map((x,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===st.sub}">${x.n}</button>`).join('');
+ $('slines').innerHTML=S.slice(0,st.si+1).map(l=>`<li><span>${l[0]}</span><span class="why">${l[1]}</span></li>`).join('');
+ $('sback').disabled=!st.si;$('snext').disabled=st.si===S.length-1;keep()}
+$('subs').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.sub=+b.dataset.s;st.si=0;drawS()}};
+$('snext').onclick=()=>{st.si++;drawS()};$('sback').onclick=()=>{st.si--;drawS()};
+const key=n=>n.t==='var'?n.n:n.t==='con'?show(n.v):`[${key(n.a)} ${n.t}${n.b?' '+key(n.b):''}]`;
+function drawO(){let L;try{
+  const t=parse(st.own),g={};walk(t,n=>{if(!leaf(n))(g[key(n)]??=[]).push(n)});
+  const best=Object.entries(g).filter(([k,v])=>v.length>1&&/[a-z]\b/.test(k.replace(/\b(not|and|or|imp|iff|add|sub|mul|div|neg|pow)\b/g,''))).sort((a,b)=>b[0].length-a[0].length)[0];
+  if(!best)L=[[html(t),'No piece appears twice as written. It only compares exact shapes, so it misses hidden ones like x⁴ = (x²)².']];
+  else{const N=best[1],used=new Set();walk(t,n=>n.t==='var'&&used.add(n.n));const nm=t.logic?'A':[...'uwvzkmn'].find(c=>!used.has(c)),name=t.logic?nm:`<i>${nm}</i>`;
+   const chunk=html({...N[0],par:0});L=[[html(t,new Map(N.map(n=>[n,'y']))),`This piece appears ${N.length} times.`]];
+   N.forEach(n=>{delete n.a;delete n.b;delete n.par;n.t='var';n.n=nm});
+   L.push([html(t,new Map(N.map(n=>[n,'y']))),`Let ${name} = <span class="math">${chunk}</span>. Work with this, then swap back.`])}
+ }catch(e){L=[['',esc(e.message)]]}
+ $('olines').innerHTML=L.map(l=>`<li><span>${l[0]}</span><span class="why">${l[1]}</span></li>`).join('');keep()}
+$('own').oninput=()=>{st.own=$('own').value;drawO()};
+/* ---------- relate ---------- */
+const f=(n,k=3)=>n.toFixed(k),line=(a,b,c,d,s)=>`<line x1="${f(a,1)}" y1="${f(b,1)}" x2="${f(c,1)}" y2="${f(d,1)}" style="${s}"/>`,txt=(x,y,s,a='start')=>`<text x="${f(x,1)}" y="${f(y,1)}" text-anchor="${a}">${s}</text>`;
+const INK='stroke:var(--ink);stroke-width:2;fill:none',BL='stroke:var(--blue);stroke-width:3;fill:none',HOT='stroke:#15161a;stroke-width:9',HOT2='stroke:var(--hi);stroke-width:6';
+const hot=(a,b,c,d)=>line(a,b,c,d,HOT)+line(a,b,c,d,HOT2);
+const REL=[
+ {n:'Polar area',form:[['A ='],['int','∫'],['wedge','½ r² dθ']],extra:[['r','r'],['dth','dθ']],
+  say:'<b data-k="int">Add up</b> <b data-k="wedge">thin wedges</b>, each reaching out <b data-k="r">a distance r</b> and opening <b data-k="dth">a small angle dθ</b>.',
+  p:{int:['∫ adds up every wedge','It is a sum. More, thinner wedges fit the curve better, and the integral is where that sum settles.'],wedge:['½ r² dθ is the area of one wedge','A full circle has area πr². This wedge is dθ/2π of it, and the π cancels, leaving ½ r² dθ.'],r:['r is how far out the curve is','It changes with θ. It is squared because a wedge grows in both length and width as it reaches out.'],dth:['dθ is how wide one wedge opens','Move the slider: more wedges means a smaller dθ, while the total angle stays π.']},
+  sl:[2,40,1,'Number of wedges'],
+  draw(n,k){const O=[92,226],S=112,F=t=>1+Math.cos(t),P=(t,r)=>[O[0]+S*r*Math.cos(t),O[1]-S*r*Math.sin(t)],d=Math.PI/n,j=Math.min(n-1,Math.floor(n/5));let s='',sum=0;
+   for(let i=0;i<n;i++){const r=F(i*d);sum+=r*r*d/2;const a=P(i*d,r),b=P((i+1)*d,r),on=k==='int'||(k==='wedge'&&i===j);s+=`<path d="M${O} L${a} A${S*r} ${S*r} 0 0 0 ${b} Z" style="fill:${on?'var(--hi)':'var(--grid)'};stroke:var(--mute);stroke-width:1"/>`}
+   let c='';for(let i=0;i<=90;i++){const t=i*Math.PI/90;c+=(i?'L':'M')+P(t,F(t))}s+=`<path d="${c}" style="${BL}"/>`;
+   const r=F(j*d),e=P(j*d,r);if(k==='r')s+=hot(...O,...e)+txt((O[0]+e[0])/2+4,(O[1]+e[1])/2-12,'r');
+   if(k==='dth'){const q=.62*r,a=P(j*d,q),b=P((j+1)*d,q),m=P((j+.5)*d,q+.16);s+=`<path d="M${O} L${a} A${S*q} ${S*q} 0 0 0 ${b} Z" style="fill:var(--hi);stroke:#15161a;stroke-width:1.5"/>`+txt(m[0],m[1],'dθ')}
+   s+=txt(O[0]-6,O[1]+22,'pole','middle')+txt(352,24,'r = 1 + cos θ','end');
+   return[s,`${n} wedges add to ${f(sum)}. The exact area is 3π/4 ≈ ${f(3*Math.PI/4)}.`]}},
+ {n:'Derivative',form:[['lim','lim h→0'],['rise','f(x+h) − f(x)'],['/'],['h','h']],extra:[['slope','the whole fraction']],
+  say:'Step <b data-k="h">a little to the right</b>, see <b data-k="rise">how much f went up</b>, take <b data-k="slope">the steepness of that line</b>, then <b data-k="lim">shrink the step to nothing</b>.',
+  p:{h:['h is the step sideways','It is the bottom of a slope: the run.'],rise:['f(x+h) − f(x) is the change in height','It is the top of a slope: the rise. It shrinks as h shrinks, which is why neither one means much alone.'],slope:['The fraction is rise over run','It is the slope of the line through two points on the curve.'],lim:['The limit is where the slope is heading','You cannot set h = 0, since that gives 0/0. But the slopes still settle on one number.']},
+  sl:[.02,1.4,.02,'Size of the step h'],
+  draw(h,k){const X=x=>46+x*112,Yy=y=>240-y*38,a=[X(1),Yy(1)],b=[X(1+h),Yy((1+h)**2)],m=2+h;let c='';for(let i=0;i<=60;i++){const x=i*2.45/60;c+=(i?'L':'M')+f(X(x),1)+' '+f(Yy(x*x),1)}
+   const ln=(m,s)=>line(X(.55),Yy(1-m*.45),X(2.6),Yy(1+m*1.6),s);
+   let s=line(30,240,350,240,INK)+line(46,256,46,10,INK)+`<path d="${c}" style="${INK}"/>`;
+   if(k==='lim')s+=ln(2,HOT)+ln(2,HOT2)+txt(X(2.05),Yy(2.2),'tangent, slope 2');
+   s+=k==='slope'?ln(m,HOT)+ln(m,HOT2):ln(m,BL);
+   s+=k==='h'?hot(...a,b[0],a[1]):line(...a,b[0],a[1],INK+';stroke-dasharray:5 4');s+=k==='rise'?hot(b[0],a[1],...b):line(b[0],a[1],...b,INK+';stroke-dasharray:5 4');
+   s+=`<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="var(--ink)"/><circle cx="${b[0]}" cy="${b[1]}" r="5" fill="var(--ink)"/>`;
+   if(h>.25)s+=txt((a[0]+b[0])/2,a[1]+19,'h','middle')+txt(b[0]+9,(a[1]+b[1])/2+5,'rise');
+   return[s+txt(X(.08),26,'f(x) = x², at x = 1'),`rise ${f((1+h)**2-1)} ÷ run ${f(h,2)} = slope ${f(m,2)}. The limit is 2.`]}},
+ {n:'If p, then q',form:[['p','p'],['arrow','→'],['q','q']],extra:[],
+  say:'<b data-k="arrow">Nothing is allowed to be</b> <b data-k="p">inside P</b> while being outside <b data-k="q">Q</b>.',
+  p:{p:['p says the dot is inside circle P','It is the condition. When the dot is outside P, the promise was never tested.'],q:['q says the dot is inside circle Q','It is what was promised. It can be true for its own reasons, with p false.'],arrow:['→ rules out one region','Only the part of P that sticks out of Q breaks the promise. That region is the T, F row, the only F in the truth table.']},
+  sl:[0,3,1,'Move the dot through the four regions'],
+  draw(v,k){const at=[[180,135],[84,135],[276,135],[180,246]][v],p=v<2,q=v===0||v===2,ok=!p||q,C=(x,on)=>`<circle cx="${x}" cy="125" r="92" style="fill:${on?'var(--hi)':'none'};fill-opacity:.75;${INK.replace('fill:none','')}"/>`;
+   let s=C(130,k==='p')+C(230,k==='q');
+   if(k==='arrow')s+=`<path d="M180 ${125-77.2} A92 92 0 1 0 180 ${125+77.2} A92 92 0 0 1 180 ${125-77.2} Z" style="fill:var(--hi);stroke:#15161a;stroke-width:2"/>`+`<text x="88" y="86" text-anchor="middle" style="fill:#15161a;stroke:none">must be<tspan x="88" dy="17">empty</tspan></text>`;
+   s+=txt(52,34,'P')+txt(300,34,'Q')+`<circle cx="${at[0]}" cy="${at[1]}" r="10" style="fill:var(--blue);stroke:var(--bg);stroke-width:3"/>`;
+   return[s,`p = ${p?'T':'F'}, q = ${q?'T':'F'}, so p → q is ${ok?'T':'F'}.${ok?'':' The promise is broken here.'}`]}},
+ {n:'Integral and derivative',form:[['d','d/dx'],['int','∫₀ˣ f(t) dt'],['='],['f','f(x)']],extra:[],
+  say:'Collect <b data-k="int">the area under the curve so far</b>. Ask <b data-k="d">how fast that area is growing</b>, and you get back <b data-k="f">the height of the curve</b>.',
+  p:{int:['The integral is the area so far','As x moves right, more area is collected. The lower graph plots that running total.'],d:['The derivative is a slope','Here it is the slope of the lower graph: how fast area is being added at x.'],f:['f(x) is the height of the curve','A tall curve adds area quickly and a short one adds it slowly. So the growth rate of the area is the height, and the derivative undoes the integral.']},
+  sl:[.2,3,.05,'Move x'],
+  draw(x,k){const X=v=>40+v*100,T=v=>118-v*30,B=v=>256-v*23,A=x*x/2;let c='';for(let i=0;i<=60;i++){const v=i/20;c+=(i?'L':'M')+f(X(v),1)+' '+f(B(v*v/2),1)}
+   let s=`<path d="M${X(0)} ${T(0)}L${X(x)} ${T(x)}V${T(0)}Z" style="fill:${k==='int'?'var(--hi)':'var(--grid)'};stroke:var(--mute)"/>`+line(34,118,350,118,INK)+line(34,256,350,256,INK)+line(X(0),T(0),X(3),T(3),BL)+`<path d="${c}" style="${BL}"/>`;
+   s+=k==='f'?hot(X(x),T(0),X(x),T(x)):line(X(x),T(0),X(x),T(x),INK);s+=k==='int'?hot(X(x),B(0),X(x),B(A)):line(X(x),B(0),X(x),B(A),INK+';stroke-dasharray:5 4');
+   const w=Math.min(.55,.9/x),tg=st=>line(X(x-w),B(A-w*x),X(x+w),B(A+w*x),st);s+=k==='d'?tg(HOT)+tg(HOT2):tg(INK);
+   return[s+`<circle cx="${X(x)}" cy="${B(A)}" r="5" fill="var(--ink)"/>`+txt(44,24,'f(t) = t')+txt(44,156,'area so far'),`At x = ${f(x,2)}: area ${f(A)}, slope of the area graph ${f(x,2)}, height of f ${f(x,2)}.`]}}];
+function drawR(){const R=REL[st.rel];if(!R.p[st.k])st.k=Object.keys(R.p)[0];const k=st.k,btn=([a,b])=>b?`<button type="button" data-k="${a}" aria-pressed="${a===k}">${b}</button>`:`<span>${a}</span>`;
+ $('rels').innerHTML=REL.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===st.rel}">${r.n}</button>`).join('');
+ $('form').innerHTML=R.form.map(btn).join('')+(R.extra.length?`<span style="flex-basis:100%;height:0"></span><span style="font-size:.55em">Parts:</span>`+R.extra.map(btn).join(''):'');
+ $('say').innerHTML=R.say;$('say').querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ $('part').innerHTML=`<dt>${R.p[k][0]}</dt><dd>${R.p[k][1]}</dd>`;
+ const s=$('sl');s.min=R.sl[0];s.max=R.sl[1];s.step=R.sl[2];s.value=st.sv[st.rel];$('sll').textContent=R.sl[3];pic()}
+function pic(){const R=REL[st.rel],[s,t]=R.draw(+st.sv[st.rel],st.k);$('pic').innerHTML=s;$('pic').setAttribute('aria-label',R.n+'. '+t);$('read').textContent=t;keep()}
+$('rels').onclick=e=>{const b=e.target.closest('[data-r]');if(b){st.rel=+b.dataset.r;st.k=null;drawR()}};
+$('form').onclick=e=>{const b=e.target.closest('[data-k]');if(b){st.k=b.dataset.k;drawR();$('form').querySelector(`[data-k="${st.k}"]`)?.focus()}};
+$('sl').oninput=()=>{st.sv[st.rel]=+$('sl').value;pic()};
+/* ---------- cathedral map ---------- */
+const W=WINGS,C=CORRIDORS;   // home/map.js
+function drawM(){const c=C[st.c];$('floor').innerHTML=floorPlan(st.w,st.c);
+ $('wn').textContent=c?`${W[c[0]].n} ↔ ${W[c[1]].n}`:W[st.w].n;$('wd').textContent=c?'':W[st.w].t;$('wd').hidden=!!c;
+ $('link').innerHTML=c?`<h2>${c[3]}</h2><p>${c[4]}</p>${c[5]?`<button type="button" class="go" id="enter">${c[5][1]}</button>`:''}`:'';
+ $('doors').innerHTML=(c?`<button type="button" data-w="${c[0]}">Go into <b>${W[c[0]].n}</b></button><button type="button" data-w="${c[1]}">Go into <b>${W[c[1]].n}</b></button>`:C.map((k,i)=>k[0]===st.w||k[1]===st.w?`<button type="button" data-c="${i}"><b>To ${W[k[0]===st.w?k[1]:k[0]].n}</b>${k[3]}</button>`:'').join(''));keep()}
+const pick=e=>{const g=e.target.closest('[data-w],[data-c]');if(!g)return;if(g.dataset.w){st.w=g.dataset.w;st.c=null}else st.c=+g.dataset.c;const a=g.dataset.w?`[data-w="${st.w}"]`:null,m=$('floor').contains(g);drawM();if(m&&a)$('floor').querySelector(a).focus()};
+$('floor').onclick=$('doors').onclick=pick;$('floor').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+$('link').onclick=e=>{if(e.target.id==='enter'){history.replaceState(null,'','#'+C[st.c][5][0]);route();scrollTo(0,0)}};
+/* ---------- symbols: [wing key, name, symbol, meaning] ---------- */
+const F=(a,b)=>`<span class="fr"><span class="y">${a}</span><i></i><span class="pk">${b}</span></span>`;
+const MV=[
+ {n:'Slope',core:'Divide the change in the output by the change in the input. If the rate varies, shrink the input step.',s:[
+  ['alg','Slope of a line',`<i>m</i> = ${F('Δ<i>y</i>','Δ<i>x</i>')}`,'Rise over run. A straight line has one slope everywhere, so nothing needs to shrink.'],
+  ['geo','Tangent of an angle',`tan <i>θ</i> = ${F('opposite','adjacent')}`,'Rise over run again, inside a right triangle. A line tilted at angle θ has slope tan θ, so 45° gives slope 1.'],
+  ['calc','Derivative',`${F('<i>dy</i>','<i>dx</i>')} = <i>f</i>′(<i>x</i>)`,'Rise over run as the run shrinks to zero: the slope of the tangent line at one point.'],
+  ['phy','Velocity on a line',`<i>v</i> = ${F('<i>ds</i>','<i>dt</i>')}`,'Output is position, input is time. The sign is the direction: negative means moving backwards.'],
+  ['phy','Velocity in space',`<b>v</b> = ${F('<i>d</i><b>r</b>','<i>dt</i>')}`,'Position now has several coordinates, so take the derivative of each one. The answers together make an arrow with a size and a direction.'],
+  ['calc','Partial derivative',`${F('∂<i>f</i>','∂<i>x</i>')}`,'For a surface with several inputs, change only x and hold the rest still. It is the slope when you walk in the x direction.'],
+  ['calc','Directional derivative','∇<i>f</i> · <b>u</b>','The slope of that surface in any direction you choose. u is an arrow of length 1, and the dot product mixes the partial slopes in the right amounts.']],
+  w:'<b>Tangent has two meanings.</b> tan θ is a ratio and a tangent line is a line. They meet because the slope of the tangent line equals tan of the angle it makes with the x-axis.'},
+ {n:'Adding up',core:'Cut it into thin pieces, multiply each height by its width, and add them all.',s:[
+  ['alg','Sum',`Σ ${Y('<i>a<sub>k</sub></i>')}`,'Separate pieces, each counted once. The width is just 1.'],
+  ['calc','Integral',`∫ ${Y('<i>f</i>(<i>x</i>)')} ${K('<i>dx</i>')}`,'Height times a sliver of width: area under a curve. The ∫ is a stretched S for sum.'],
+  ['phy','Distance from velocity',`∫ ${Y('<i>v</i>')} ${K('<i>dt</i>')}`,'Speed times a moment of time is a bit of movement. Backwards movement subtracts, so this gives the net change in position.'],
+  ['phy','Work',`∫ ${Y('<i>F</i>')} ${K('<i>dx</i>')}`,'Force times a bit of distance is a bit of energy.'],
+  ['geo','Polar area',`∫ ${Y('½ <i>r</i><sup>2</sup>')} ${K('<i>dθ</i>')}`,'The pieces are wedges, so the width is a sliver of angle.'],
+  ['pro','Chance of a range',`∫ ${Y('<i>p</i>(<i>x</i>)')} ${K('<i>dx</i>')}`,'Density times a sliver of values is a sliver of probability. Over every value it adds to 1.']],
+  w:'<b>Slope and adding up undo each other.</b> That is the fundamental theorem of calculus, and Relate has a picture of it under Integral and derivative.'},
+ {n:'Undoing',core:'Find the thing that takes you back to where you started.',s:[
+  ['alg','Reciprocal',`${Y('<i>x</i>')}<sup>${K('−1')}</sup> = 1/<i>x</i>`,'Undoes multiplying by x. Needs x ≠ 0.'],
+  ['fun','Inverse function',`${Y('<i>f</i>')}<sup> ${K('−1')}</sup>(<i>y</i>)`,'Undoes f: give it the output and it returns the input. It exists only if no two inputs share an output.'],
+  ['geo','Inverse sine',`${Y('sin')}<sup>${K('−1')}</sup> <i>y</i>`,'Asks which angle, from −90° to 90°, has this sine.'],
+  ['lin','Inverse matrix',`${Y('<i>A</i>')}<sup>${K('−1')}</sup>`,'Undoes the move that A made, such as turning back a rotation. Some matrices flatten space and cannot be undone.']],
+  w:'<b>Same mark, different thing undone.</b> sin⁻¹ y is not 1 / sin y. The −1 on a number undoes multiplying, and the −1 on a function undoes the function. Yet sin² x does mean (sin x)², which is an inconsistency in the notation, not a mistake of yours.'},
+ {n:'Both at once',core:'Keep only what passes both tests.',s:[
+  ['log','And',`${Y('<i>p</i>')} ∧ ${K('<i>q</i>')}`,'T only when both are T.'],
+  ['log','Intersection of sets',`${Y('<i>A</i>')} ∩ ${K('<i>B</i>')}`,'x is in A ∩ B exactly when (x in A) ∧ (x in B). It is the same connective, applied to membership.'],
+  ['alg','Multiplying 0s and 1s',`${Y('<i>a</i>')} · ${K('<i>b</i>')}`,'Let 1 be T and 0 be F. The product is 1 only when both are 1.'],
+  ['pro','Both events happen',`${Y('<i>P</i>(<i>A</i>)')} · ${K('<i>P</i>(<i>B</i>)')}`,'The chance of A and B, but only when they are independent. Otherwise use P(A) · P(B given A).'],
+  ['cs','And in code',`${Y('a')} &amp;&amp; ${K('b')}`,'Same truth table. Many languages skip checking b when a is already false.']],
+  w:'<b>The shapes are a clue.</b> ∧ and ∩ both open downward and both mean “and”. ∨ and ∪ both open upward and both mean “or”.'},
+ {n:'Vertical bars',core:'Ask how big it is. The meaning of big depends on what is inside.',s:[
+  ['alg','Absolute value',`|${Y('<i>x</i>')}|`,'Distance from zero, so |−3| = 3.'],
+  ['phy','Length of an arrow',`|${Y('<b>v</b>')}|`,'Size without direction. For velocity, this is speed.'],
+  ['log','Size of a set',`|${Y('<i>S</i>')}|`,'How many elements it has.'],
+  ['lin','Determinant',`|${Y('<i>A</i>')}|`,'How much a matrix stretches area. Unlike the others it can be negative, which means space was flipped over.']],
+  w:'<b>One bar on its own is a different symbol.</b> 3 | 12 says “3 divides 12”, and P(A | B) says “the chance of A given B”. Neither one measures size.'}];
+function drawY(){const m=MV[st.mv];$('moves').innerHTML=MV.map((x,i)=>`<button type="button" data-y="${i}" aria-pressed="${i===st.mv}">${x.n}</button>`).join('');$('core').textContent=m.core;
+ $('same').innerHTML=m.s.map(([w,n,g,t])=>`<li><div class="sg math">${g}</div><div><p><b>${n}</b></p><p>${t}</p><button type="button" data-w="${w}">${W[w].n} on the map</button></div></li>`).join('');$('warn').innerHTML=`<p>${m.w}</p>`;keep()}
+$('moves').onclick=e=>{const b=e.target.closest('[data-y]');if(b){st.mv=+b.dataset.y;drawY()}};
+$('same').onclick=e=>{const w=e.target.dataset.w;if(w){st.w=w;st.c=null;st.m='map';drawM();mode();scrollTo(0,0)}};
+/* ---------- mini map: [title, [earlier module, how it connects]...]; keys that can be opened are in OPEN ---------- */
+const OPEN={r0:['relate',0],r1:['relate',1],r2:['relate',2],r3:['relate',3],s0:['sub',0],s1:['sub',1],s2:['sub',2],s3:['sub',3],cl:['collapse',0],ca:['collapse',3]};
+const MOD={r0:['Polar area',['r3','Same adding up, but with wedges around a point in place of strips along an axis.'],['Circle geometry','The area of a wedge is a fraction of πr².']],
+ r1:['Derivative',['Slope of a line','Rise over run, taken between two points on a curve.'],['Limits','The two points slide together, and the slope settles on one number.']],
+ r2:['If p, then q',['cl','p → q collapses to F in only one case: T → F.'],['And, or, not','p → q says the same thing as ¬(p ∧ ¬q).']],
+ r3:['Integral',['r1','The derivative gives slope. The integral collects area. Each one undoes the other.'],['Limits','Thinner and thinner strips settle on the exact area.']],
+ s0:['Substitution in algebra',['Factoring','Once the chunk is called u, you factor an ordinary quadratic.'],['Functions','x² is fed into u² − 5u + 4. Substitution names that inner function.']],
+ s1:['Substitution in logic',['cl','A chunk always collapses to one value, so one letter can stand in for it.'],['r2','The rewrite X → Z = ¬X ∨ Z comes from what → rules out.']],
+ s2:['u-substitution',['r1','The chain rule makes an inside derivative. This runs that step backwards.'],['r3','It is the same integral, measured in u where it is simpler.'],['s0','The same move as in algebra: name a chunk, work, swap back.']],
+ s3:['When substitution fails',['s2','It needs the derivative of the chunk to be there. Here the 2x is missing.'],['r3','The area still exists. There is just no simple formula for it.']],
+ cl:['Collapsing logic',['Truth tables','One collapse is one row of the table, worked from the inside out.'],['Functions','Each connective takes truth values in and gives one back.']],
+ ca:['Collapsing arithmetic',['Order of operations','Parentheses, then powers, then × and ÷, then + and −.'],['Functions','The whole expression is a rule. Change x and it gives a new value.']]};
+const cur=()=>st.m==='relate'?'r'+st.rel:st.m==='sub'?'s'+st.sub:lines[0]&&typeof lines[lines.length-1].v!=='boolean'&&lines.some(l=>typeof l.v==='object')?'ca':'cl';
+let last='',custom=null,done=new Set();
+function drawN(){if(st.m==='map'||st.m==='sym')return;const k=cur();if(!st.seen.includes(k))st.seen.push(k);if(k===last)return;if(last)custom=null;last=k;const[n,...p]=custom||MOD[k];
+ $('mlist').innerHTML=p.map(([a,h])=>`<li>${OPEN[a]?`<button type="button" class="nd" data-g="${a}">${MOD[a][0]}<small>${st.seen.includes(a)?'You have opened this':'Not opened yet'}</small></button>`:`<div class="nd" style="border-style:dashed">${a}<small>${done.has(a.toLowerCase())?'You finished this module':'Earlier idea'}</small></div>`}<div class="how">${h||''}</div></li>`).join('')+`<li><div class="nd here">${n}<small>You are here</small></div></li>`}
+$('mlist').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g)return;const[m,i]=OPEN[g];halt();if(m==='relate'){st.rel=i;st.k=null;drawR()}else if(m==='sub'){st.sub=i;st.si=0;drawS()}else{st.ex=$('ex').value=EX[i];st.i=0;drawC()}st.m=m;mode();$('mini').querySelector('summary').focus()};
+if(innerWidth<900)$('mini').open=false;
+let ready=false;
+/* ---------- modes and restore ---------- */
+function mode(){$('shell').hidden=st.m==='map'||st.m==='sym';$('sym').hidden=st.m!=='sym';for(const m of['map','collapse','sub','relate'])$(m).hidden=m!==st.m;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));keep()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){halt();st.m=b.dataset.m;mode();paint()}};
+function keep(){if(!ready)return;drawN();const now=JSON.stringify(st.seen);if(saved&&now!==saved){saved=now;fetch('/progress/modes',{method:'POST',headers:{'X-MathReps':'1'},body:JSON.stringify({seen:st.seen})}).catch(()=>{})}}
+/* ---------- links from the coach. Everything after # is data and is escaped before it is shown.
+   #collapse=(p∧q)→¬r&p=T&q=F&ask=1        ask=1 hides each value until it is guessed or revealed
+   #sub=(x+1)^2-5(x+1)+6                   finds the repeated chunk
+   #sub&step=LINE~WHY&step=LINE~WHY        your own steps: [chunk] is yellow, {second chunk} is pink, ^2 is a power
+   #relate=polar|derivative|implies|integral    #symbols=slope|sum|undo|both|bars    #map=calc|geo|...
+   Any of them can end with &now=MODULE&from=EARLIER MODULE~HOW IT CONNECTS (repeat from) to fill the side panel. */
+const RN={polar:0,derivative:1,implies:2,integral:3},SN={slope:0,sum:1,undo:2,both:3,bars:4};
+const mark=t=>esc(t).replace(/\^(\d+|&#40;.*?&#41;|\(.*?\))/g,(_,e)=>`<sup>${e.replace(/^\(|\)$/g,'')}</sup>`).replace(/\[(.*?)\]/g,(_,a)=>Y(a)).replace(/\{(.*?)\}/g,(_,a)=>K(a));
+function route(){
+ const q=new URLSearchParams(location.hash.slice(1).replace(/\+/g,'%2B')),m=[...q.keys()][0];if(!m)return;const v=q.get(m);halt();
+ custom=null;if(q.get('now'))custom=[esc(q.get('now')),...q.getAll('from').map(x=>x.split('~').map(esc))];
+ if(m==='collapse'){st.m=m;if(v){st.ex=v;for(const[k,x]of q)if(/^[a-z]$/.test(k)){const y=readVal(x);if(y!==null)st.val[k]=y}}st.i=0;st.ask=q.get('ask')==='1'}
+ else if(m==='sub'){st.m=m;const L=q.getAll('step').map(x=>{const[a,...b]=x.split('~');return[mark(a),esc(b.join('~'))]});if(SUB[0].mine)SUB.shift();if(L.length)SUB.unshift({mine:1,n:'Your problem',s:L});st.sub=st.si=0;if(v)st.own=v}
+ else if(m==='relate'){st.m=m;if(v in RN){st.rel=RN[v];st.k=null}}
+ else if(m==='symbols'){st.m='sym';if(v in SN)st.mv=SN[v]}
+ else if(m==='map'){st.m=m;if(v in W){st.w=v;st.c=null}}
+ else return;
+ all();if(m==='sub'&&v)$('own').scrollIntoView({block:'center'})}
+function all(){last='';$('ex').value=st.ex;$('own').value=st.own;mode();drawM();drawY();drawC();drawS();drawO();drawR();ready=true;keep()}
+/* What has been opened is kept with the other practice results, so the side panel remembers it. */
+let saved='';
+async function load(){try{const p=await(await fetch('/progress/modes')).json();if(Array.isArray(p.seen))st.seen=[...new Set([...p.seen,...st.seen])];saved=JSON.stringify(st.seen);const s=await(await fetch('/state')).json();done=new Set(s.modules.filter(m=>m.done).map(m=>esc(m.title).toLowerCase()))}catch{}last='';keep()}
+addEventListener('hashchange',route);all();route();load();
+/* ---------- givens: what each letter is. Saved in data/progress/givens.json, where the coach reads it.
+   This only records what was written. It must never suggest an assumption, since finding a missing one is the exercise. */
+{
+const KIND=[['real','real number, ℝ','∈ ℝ'],['integer','integer, ℤ','∈ ℤ'],['natural0','natural number from 0, ℕ','∈ ℕ (from 0)'],['natural1','natural number from 1, ℕ','∈ ℕ (from 1)'],['rational','rational number, ℚ','∈ ℚ'],['complex','complex number, ℂ','∈ ℂ'],['matrix','matrix','is a matrix'],['vector','vector','is a vector'],['function','function','is a function'],['set','set','is a set'],['statement','statement, T or F','is a statement'],['other','something else…','']];
+let G=[],before=null,field=null,loaded=false,dirty=false,busy=false,timer=0;
+const gsay=t=>$('gstate').textContent=t,blank=()=>({letter:'',kind:'real',other:'',conditions:''});
+const full=()=>G.filter(g=>g.letter.trim()).map(g=>({letter:g.letter.trim(),kind:g.kind,is:g.kind==='other'?g.other.trim():KIND.find(k=>k[0]===g.kind)[2],conditions:g.conditions.trim()}));
+function gsum(){const a=full();$('gsum').textContent=a.length?a.map(g=>[`${g.letter} ${g.is}`.trim(),g.conditions].filter(Boolean).join(', ')).join(' · '):'none yet'}
+function gdraw(){
+ $('grows').replaceChildren(...G.map((g,i)=>{const li=document.createElement('li');
+  const cell=(name,el,cls)=>{const l=document.createElement('label');l.textContent=name;l.className=cls||'';l.append(el);li.append(l);return el};
+  const text=(key,max,hint)=>{const e=document.createElement('input');e.value=g[key];e.maxLength=max;e.autocomplete='off';e.spellcheck=false;e.placeholder=hint;e.className='math';e.oninput=()=>{g[key]=e.value;changed()};return e};
+  cell('Letter',text('letter',8,'x'));
+  const s=document.createElement('select');s.append(...KIND.map(k=>new Option(k[1],k[0],false,k[0]===g.kind)));s.onchange=()=>{g.kind=s.value;changed();gdraw();$('grows').children[i].querySelector(g.kind==='other'?'.own input':'select').focus()};cell('What it is',s);
+  const c=cell('Conditions, if any',text('conditions',200,'none'),'cond');c.dataset.i=i;c.onfocus=()=>field=c;
+  const x=document.createElement('button');x.type='button';x.textContent='Remove';x.setAttribute('aria-label','Remove '+(g.letter||'this row'));x.onclick=()=>{before=G.map(g=>({...g}));G.splice(i,1);$('gundo').hidden=false;gdraw();changed();$('gundo').focus()};li.append(x);
+  if(g.kind==='other')cell('In your own words',text('other',120,'is the angle at the corner'),'own');
+  return li}));
+ field=null;$('gsym').hidden=!G.length;gsum()}
+function gput(t){const i=field?+field.dataset.i:G.length-1,e=$('grows').querySelector(`[data-i="${i}"]`);if(!e)return;
+ const short=t.length>1,a=field?e.selectionStart:e.value.length,b=field?e.selectionEnd:a,head=e.value.slice(0,a);
+ const add=short?(head.trim()&&!/,\s*$/.test(head)?', ':'')+(G[i].letter.trim()+' '+t).trim():(head&&!head.endsWith(' ')?' ':'')+t+' ';
+ e.setRangeText(add,a,b,'end');G[i].conditions=e.value;e.focus();changed()}
+for(const t of['≠','≤','≥','∈','≠ 0','> 0']){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>gput(t);$('gsym').append(b)}
+function changed(){dirty=true;gsum();gsay('Saving…');clearTimeout(timer);timer=setTimeout(gsave,400)}
+async function gsave(){
+ clearTimeout(timer);if(!loaded||busy||!dirty)return;busy=true;dirty=false;
+ try{const r=await fetch('/progress/givens',{method:'POST',keepalive:true,headers:{'X-MathReps':'1'},body:JSON.stringify({saved:new Date().toISOString(),givens:full()})});if(!r.ok)throw 0;
+  const names=full().map(g=>g.letter),twice=names.find((n,i)=>names.indexOf(n)!==i);
+  if(!dirty)gsay(G.some(g=>!g.letter.trim()&&(g.conditions.trim()||g.other.trim()))?'One row needs a letter before it can be saved.':twice?`Saved. ${twice} is listed twice.`:'Saved')}
+ catch{dirty=true;gsay('Not saved. Is Math_Reps still running? I’ll keep trying.');timer=setTimeout(gsave,5000)}
+ finally{busy=false}
+ if(dirty&&$('gstate').textContent==='Saving…')timer=setTimeout(gsave,400)}
+async function gload(){
+ try{const r=await fetch('/progress/givens');if(!r.ok)throw 0;const p=await r.json();if(dirty||busy)return;
+  const next=(Array.isArray(p.givens)?p.givens:[]).map(g=>({letter:String(g.letter||''),kind:KIND.some(k=>k[0]===g.kind)?g.kind:'other',other:g.kind==='other'?String(g.is||''):'',conditions:String(g.conditions||'')}));
+  if(!loaded||JSON.stringify(next)!==JSON.stringify(G)){G=next;gdraw()}loaded=true;$('gadd').disabled=$('gnew').disabled=false;if(/^Couldn/.test($('gstate').textContent))gsay('')}
+ catch{if(!loaded){gsay('Couldn’t load your givens. Is Math_Reps still running?');setTimeout(gload,5000)}}}
+$('gadd').onclick=()=>{G.push(blank());gdraw();$('grows').lastElementChild.querySelector('input').focus()};
+$('gnew').onclick=()=>{if(!G.length)return;before=G.map(g=>({...g}));G=[];$('gundo').hidden=false;gdraw();changed()};
+$('gundo').onclick=()=>{if(before)G=before;before=null;$('gundo').hidden=true;gdraw();changed();$('gadd').focus()};
+/* Another tab may have changed the list. Leave it alone while a row is being filled in here. */
+addEventListener('focus',()=>{if(loaded&&!dirty&&!$('grows').contains(document.activeElement)&&G.every(g=>g.letter.trim()))gload()});
+addEventListener('pagehide',()=>{if(dirty)gsave()});
+$('gadd').disabled=$('gnew').disabled=true;gdraw();gload();
+}
+}
+</script>
+<script nonce="__NONCE__" src="/jargon.js"></script>
+</body>
+</html>

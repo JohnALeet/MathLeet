@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Mistake log for Math_Reps. One JSON object per line in data/mistakes.jsonl.
+
+  mistakes.py add --topic T --type TYPE --problem P --where W --detail D [--mode check|continuous] [--sure yes|no]
+  mistakes.py quiz ID JSON      the question that brings this mistake back in the weekly quiz: {kind: "choose", ask, problem, choices, right, why}, with new numbers
+  mistakes.py open              the ones not corrected yet, one short line each
+  mistakes.py fixed ID          mark a mistake as corrected
+  mistakes.py remove ID         delete an entry that wasn't really a mistake
+  mistakes.py list [--days N]   entries as JSON lines, oldest first
+  mistakes.py summary [--days N]
+"""
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+from datetime import datetime, timedelta
+from pathlib import Path
+
+LOG = Path(os.environ.get("MATHREPS_LOG") or Path(__file__).resolve().parent.parent / "data" / "mistakes.jsonl")
+
+# A fixed list, so the same kind of mistake is always counted together.
+TYPES = {
+    "sign": "lost or flipped a sign",
+    "arithmetic": "calculated a number wrong",
+    "algebra": "invalid manipulation (distributing, cancelling, exponents)",
+    "concept": "wrong rule, theorem or definition",
+    "setup": "translated the problem into math wrongly",
+    "logic": "gap or invalid step in a proof or argument",
+    "notation": "notation that changes or obscures the meaning",
+    "copying": "miscopied the problem or an earlier line",
+    "incomplete": "missing case, solution, constant or condition",
+    "other": "none of the above",
+}
+
+
+def load():
+    if not LOG.exists():
+        return []
+    return [json.loads(line) for line in LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def save(entries):
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    temp = LOG.with_suffix(".tmp")
+    temp.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries), encoding="utf-8")
+    temp.replace(LOG)
+
+
+def recent(entries, days):
+    if days is None:
+        return entries
+    cutoff = datetime.now().astimezone() - timedelta(days=days)
+    return [e for e in entries if datetime.fromisoformat(e["time"]) >= cutoff]
+
+
+def add(a):
+    entries = load()
+    key = (a.problem, a.type, a.where)
+    for e in entries:
+        # Continuous mode sees the same uncorrected line many times: log it once.
+        if e["fixed"] is None and (e["problem"], e["type"], e["where"]) == key:
+            print(f"already logged as {e['id']}")
+            return
+    entry = {
+        "id": max((e["id"] for e in entries), default=0) + 1,
+        "time": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "topic": a.topic.strip().lower(),
+        "type": a.type,
+        "problem": a.problem,
+        "where": a.where,
+        "detail": a.detail,
+        "mode": a.mode,
+        "sure": {"yes": True, "no": False, None: None}[a.sure],
+        "fixed": None,
+    }
+    save(entries + [entry])
+    print(f"logged {entry['id']}")
+
+
+def fixed(a):
+    entries = load()
+    for e in entries:
+        if e["id"] == a.id:
+            e["fixed"] = e["fixed"] or datetime.now().astimezone().isoformat(timespec="seconds")
+            save(entries)
+            print(f"marked {a.id} fixed")
+            return
+    sys.exit(f"no mistake with id {a.id}")
+
+
+def quiz(a):
+    question, entries = json.loads(a.json), load()
+    if question.get("kind") != "choose" or not all(question.get(k) for k in ("ask", "problem", "choices", "right", "why")) or not 1 <= question["right"] <= len(question["choices"]):
+        sys.exit("a question needs kind choose, ask, problem, choices, right (counted from 1) and why")
+    for e in entries:
+        if e["id"] == a.id:
+            e["quiz"] = question
+            save(entries)
+            print(f"question saved for {a.id}")
+            return
+    sys.exit(f"no mistake with id {a.id}")
+
+
+def remove(a):
+    entries = load()
+    kept = [e for e in entries if e["id"] != a.id]
+    if len(kept) == len(entries):
+        sys.exit(f"no mistake with id {a.id}")
+    save(kept)
+    print(f"removed {a.id}")
+
+
+def list_(a):
+    for e in recent(load(), a.days):
+        print(json.dumps(e, ensure_ascii=False))
+
+
+def open_(a):
+    left = [e for e in load() if e["fixed"] is None]
+    print("\n".join(f"{e['id']}  {e['problem']}  ({e['where']})" for e in left) or "nothing open")
+
+
+def summary(a):
+    entries = recent(load(), a.days)
+    period = f"last {a.days} days" if a.days is not None else "all time"
+    print(f"{len(entries)} mistakes ({period}), {sum(e['fixed'] is not None for e in entries)} fixed")
+    sure = sum(e.get("sure") is True for e in entries)
+    if sure:
+        print(f"{sure} made while feeling sure: review these first")
+    for field in ("type", "topic"):
+        if entries:
+            print(f"by {field}: " + ", ".join(f"{k} {n}" for k, n in Counter(e[field] for e in entries).most_common()))
+
+
+parser = argparse.ArgumentParser(description="Math_Reps mistake log")
+commands = parser.add_subparsers(required=True)
+p = commands.add_parser("add", epilog="types: " + "; ".join(f"{k} = {v}" for k, v in TYPES.items()))
+for name in ("topic", "problem", "where", "detail"):
+    p.add_argument(f"--{name}", required=True)
+p.add_argument("--type", required=True, choices=TYPES)
+p.add_argument("--mode", default="check", choices=["check", "continuous"])
+p.add_argument("--sure", choices=["yes", "no"], help="was the user sure of the answer before it was checked?")
+p.set_defaults(run=add)
+for name, run in (("fixed", fixed), ("remove", remove)):
+    p = commands.add_parser(name)
+    p.add_argument("id", type=int)
+    p.set_defaults(run=run)
+commands.add_parser("open").set_defaults(run=open_)
+p = commands.add_parser("quiz")
+p.add_argument("id", type=int)
+p.add_argument("json")
+p.set_defaults(run=quiz)
+for name, run in (("list", list_), ("summary", summary)):
+    p = commands.add_parser(name)
+    p.add_argument("--days", type=int)
+    p.set_defaults(run=run)
+args = parser.parse_args()
+args.run(args)

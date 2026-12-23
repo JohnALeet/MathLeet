@@ -1,0 +1,641 @@
+{
+ "signs": {
+  "=": [
+   [
+    "alg",
+    "x + 1 = 5",
+    "a question: which x makes it true?"
+   ],
+   [
+    "geo",
+    "(a+b)² = a² + 2ab + b²",
+    "always true, for every a and b"
+   ],
+   [
+    "cs",
+    "x = x + 1",
+    "an order: put this value in x"
+   ]
+  ],
+  "→": [
+   [
+    "log",
+    "p → q",
+    "if p, then q"
+   ],
+   [
+    "calc",
+    "x → 0",
+    "x gets closer and closer to 0"
+   ],
+   [
+    "fun",
+    "f: ℝ → ℝ",
+    "takes a real number and gives one back"
+   ],
+   [
+    "phy",
+    "v with → on top",
+    "an arrow: size and direction"
+   ]
+  ],
+  "∧": [
+   [
+    "log",
+    "p ∧ q",
+    "both are true"
+   ],
+   [
+    "lin",
+    "u ∧ v",
+    "wedge product: the area two arrows span"
+   ]
+  ],
+  "∨": [
+   [
+    "log",
+    "p ∨ q",
+    "at least one is true"
+   ]
+  ],
+  "¬": [
+   [
+    "log",
+    "¬p",
+    "flips T and F"
+   ],
+   [
+    "cs",
+    "!p",
+    "the same flip, in code"
+   ],
+   [
+    "pro",
+    "1 − P(A)",
+    "the chance that A does not happen"
+   ]
+  ],
+  "′": [
+   [
+    "calc",
+    "f′(x)",
+    "the slope of f at x"
+   ],
+   [
+    "geo",
+    "A′",
+    "the point A after it has been moved"
+   ],
+   [
+    "pro",
+    "A′",
+    "everything that isn’t in A"
+   ]
+  ],
+  "∫": [
+   [
+    "calc",
+    "∫₀ᵇ v dt",
+    "adds tiny pieces: speed adds up to distance"
+   ],
+   [
+    "pro",
+    "∫ p(x) dx",
+    "a chance, as area under a curve"
+   ],
+   [
+    "phy",
+    "∫ F dx",
+    "work: force added up along a path"
+   ]
+  ],
+  "∑": [
+   [
+    "calc",
+    "∑ 1/2ⁿ",
+    "a series: endlessly many terms"
+   ],
+   [
+    "pro",
+    "∑ x·P(x)",
+    "the average you expect"
+   ],
+   [
+    "cs",
+    "for … total += x",
+    "the same sum, as a loop"
+   ]
+  ],
+  "∏": [
+   [
+    "pro",
+    "∏ P(xᵢ)",
+    "chances of independent events, multiplied"
+   ],
+   [
+    "num",
+    "n! = ∏ k",
+    "every whole number up to n, multiplied"
+   ]
+  ],
+  "±": [
+   [
+    "alg",
+    "x = ±3",
+    "two answers, from undoing a square"
+   ],
+   [
+    "phy",
+    "5.0 ± 0.1",
+    "one measurement, with how far off it might be"
+   ]
+  ],
+  "≡": [
+   [
+    "num",
+    "17 ≡ 2 (mod 5)",
+    "same remainder"
+   ],
+   [
+    "log",
+    "p → q ≡ ¬p ∨ q",
+    "always the same T or F"
+   ],
+   [
+    "geo",
+    "△ABC ≡ △DEF",
+    "in some books: same shape and size"
+   ]
+  ],
+  "∣": [
+   [
+    "num",
+    "3 ∣ 12",
+    "3 divides 12 evenly"
+   ],
+   [
+    "pro",
+    "P(A ∣ B)",
+    "the chance of A once you know B"
+   ],
+   [
+    "log",
+    "{x ∣ x > 0}",
+    "such that"
+   ]
+  ],
+  "∈": [
+   [
+    "log",
+    "x ∈ A",
+    "x is one of the things in A"
+   ],
+   [
+    "cs",
+    "x in list",
+    "the same question, in code"
+   ]
+  ],
+  "∪": [
+   [
+    "log",
+    "A ∪ B",
+    "in either set: the “or” of sets"
+   ],
+   [
+    "pro",
+    "P(A ∪ B)",
+    "the chance that at least one happens"
+   ]
+  ],
+  "∩": [
+   [
+    "log",
+    "A ∩ B",
+    "in both sets: the “and” of sets"
+   ],
+   [
+    "pro",
+    "P(A ∩ B)",
+    "the chance that both happen"
+   ],
+   [
+    "geo",
+    "line ∩ circle",
+    "the points where they meet"
+   ]
+  ],
+  "√": [
+   [
+    "alg",
+    "√9 = 3",
+    "undoes a square"
+   ],
+   [
+    "geo",
+    "√(a² + b²)",
+    "a length, from its two sides"
+   ],
+   [
+    "pro",
+    "√variance",
+    "the usual distance from the average"
+   ]
+  ],
+  "∞": [
+   [
+    "calc",
+    "x → ∞",
+    "grows past every number"
+   ],
+   [
+    "log",
+    "[1, ∞)",
+    "the interval never ends. ∞ itself is never included"
+   ]
+  ],
+  "π": [
+   [
+    "geo",
+    "2πr",
+    "once around a circle"
+   ],
+   [
+    "fun",
+    "sin(x + π)",
+    "half a turn, so the wave flips"
+   ],
+   [
+    "pro",
+    "1/√(2π)",
+    "keeps the bell curve’s area at 1"
+   ]
+  ],
+  "θ": [
+   [
+    "geo",
+    "θ",
+    "an angle"
+   ],
+   [
+    "pro",
+    "θ",
+    "an unknown setting you estimate from data"
+   ]
+  ],
+  "Δ": [
+   [
+    "calc",
+    "Δx",
+    "a change in x"
+   ],
+   [
+    "alg",
+    "Δ = b² − 4ac",
+    "the discriminant"
+   ],
+   [
+    "geo",
+    "△ABC",
+    "a triangle, which only looks alike"
+   ]
+  ],
+  "ε": [
+   [
+    "calc",
+    "|x − a| < ε",
+    "as close as you like"
+   ],
+   [
+    "pro",
+    "y = mx + ε",
+    "the error the line leaves over"
+   ]
+  ],
+  "sin": [
+   [
+    "geo",
+    "sin θ",
+    "up side ÷ longest side, or height on the unit circle"
+   ],
+   [
+    "fun",
+    "sin(2x)",
+    "the 2 multiplies the angle, so the wave repeats twice as fast"
+   ],
+   [
+    "fun",
+    "2 sin(x)",
+    "the 2 multiplies the height, so the wave is twice as tall"
+   ],
+   [
+    "phy",
+    "A sin(ωt)",
+    "something swinging: how far, and how fast"
+   ]
+  ],
+  "cos": [
+   [
+    "geo",
+    "cos θ",
+    "across side ÷ longest side"
+   ],
+   [
+    "fun",
+    "cos x = sin(x + π/2)",
+    "sine, started a quarter turn early"
+   ],
+   [
+    "lin",
+    "u · v = |u||v| cos θ",
+    "how much two arrows agree"
+   ]
+  ],
+  "mod": [
+   [
+    "num",
+    "17 mod 5 = 2",
+    "the remainder"
+   ],
+   [
+    "cs",
+    "17 % 5",
+    "the same thing, in code"
+   ]
+  ],
+  "ln": [
+   [
+    "alg",
+    "ln(ab) = ln a + ln b",
+    "turns multiplying into adding"
+   ],
+   [
+    "calc",
+    "∫ 1/x dx = ln|x| + C",
+    "the area under 1/x"
+   ]
+  ],
+  "lim": [
+   [
+    "calc",
+    "lim (1 + 1/n)ⁿ",
+    "the number the list closes in on"
+   ]
+  ],
+  "⊥": [
+   [
+    "geo",
+    "a ⊥ b",
+    "they meet at 90°"
+   ],
+   [
+    "log",
+    "⊥",
+    "in logic: false, always"
+   ],
+   [
+    "pro",
+    "X ⊥ Y",
+    "knowing one tells you nothing about the other"
+   ]
+  ],
+  "∀": [
+   [
+    "log",
+    "∀x, x² ≥ 0",
+    "true for every x"
+   ],
+   [
+    "cs",
+    "all(…)",
+    "the same check, in code"
+   ]
+  ],
+  "∃": [
+   [
+    "log",
+    "∃x, x² = 2",
+    "at least one x works"
+   ],
+   [
+    "cs",
+    "any(…)",
+    "the same check, in code"
+   ]
+  ],
+  "∂": [
+   [
+    "calc",
+    "∂f/∂x",
+    "slope in x, with y held still"
+   ],
+   [
+    "geo",
+    "∂D",
+    "the edge of a region"
+   ]
+  ],
+  "∅": [
+   [
+    "log",
+    "A ∩ B = ∅",
+    "nothing is in both"
+   ],
+   [
+    "alg",
+    "{x : x² = −1} = ∅",
+    "no real solutions"
+   ]
+  ]
+ },
+ "more": {
+  "( )": [
+   "groups, or feeds an input to a function",
+   "Order and input are the two things that change an answer most.",
+   [
+    [
+     "alg",
+     "2(x + 1)",
+     "multiply everything inside"
+    ],
+    [
+     "fun",
+     "f(x)",
+     "put x into f. This is not multiplying"
+    ],
+    [
+     "geo",
+     "(3, 4)",
+     "a point"
+    ],
+    [
+     "log",
+     "(1, 4)",
+     "every number between 1 and 4, without the ends"
+    ]
+   ]
+  ],
+  "x²": [
+   "a small raised number: a power",
+   "Powers describe area, volume, growth and falling.",
+   [
+    [
+     "alg",
+     "x²",
+     "x times x"
+    ],
+    [
+     "alg",
+     "x⁻¹",
+     "1 divided by x"
+    ],
+    [
+     "fun",
+     "f⁻¹(x)",
+     "the function that undoes f. This is not 1/f(x)"
+    ],
+    [
+     "geo",
+     "sin²x",
+     "(sin x)², the whole sine squared"
+    ],
+    [
+     "lin",
+     "Aᵀ",
+     "a flipped matrix, not a power"
+    ]
+   ]
+  ],
+  "aₙ": [
+   "a small lowered number: which one",
+   "It names endlessly many things with one letter.",
+   [
+    [
+     "calc",
+     "aₙ₊₁",
+     "the next term: the position moves by 1"
+    ],
+    [
+     "calc",
+     "aₙ + 1",
+     "this term, with 1 added to its value"
+    ],
+    [
+     "phy",
+     "v₀",
+     "speed at the start"
+    ],
+    [
+     "num",
+     "101₂",
+     "written in base 2"
+    ]
+   ]
+  ],
+  "| |": [
+   "how big",
+   "It turns “how far” and “how much” into a number that is never negative.",
+   [
+    [
+     "alg",
+     "|−3| = 3",
+     "distance from 0"
+    ],
+    [
+     "log",
+     "|S|",
+     "how many things are in S"
+    ],
+    [
+     "phy",
+     "|v|",
+     "length of an arrow: speed"
+    ],
+    [
+     "lin",
+     "|A|",
+     "determinant: how much area is stretched. This one can be negative"
+    ]
+   ]
+  ],
+  "dx": [
+   "a tiny change in x",
+   "It says which letter is moving.",
+   [
+    [
+     "calc",
+     "dy/dx",
+     "slope: tiny rise over tiny run"
+    ],
+    [
+     "calc",
+     "∫ f dx",
+     "the width of each thin strip"
+    ],
+    [
+     "de",
+     "dy = 2x dx",
+     "how a tiny step in x moves y"
+    ]
+   ]
+  ],
+  "e": [
+   "about 2.718",
+   "It is its own slope, so it describes growth in proportion to size.",
+   [
+    [
+     "calc",
+     "eˣ",
+     "the curve whose slope equals its height"
+    ],
+    [
+     "de",
+     "y = Ceᵏᵗ",
+     "growth or decay"
+    ],
+    [
+     "log",
+     "e ∈ S",
+     "just a letter: one element of S"
+    ]
+   ]
+  ],
+  "i": [
+   "a letter with two jobs",
+   "Check which one is meant before you compute.",
+   [
+    [
+     "alg",
+     "i² = −1",
+     "the imaginary unit"
+    ],
+    [
+     "cs",
+     "for i in 1…n",
+     "a counter"
+    ]
+   ]
+  ],
+  "!": [
+   "multiply all the way down, or not",
+   "It counts the ways to put things in order.",
+   [
+    [
+     "num",
+     "4! = 24",
+     "4 · 3 · 2 · 1"
+    ],
+    [
+     "pro",
+     "n!/(k!(n−k)!)",
+     "ways to choose k out of n"
+    ],
+    [
+     "cs",
+     "!p",
+     "not p"
+    ]
+   ]
+  ]
+ }
+}

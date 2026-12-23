@@ -1,0 +1,401 @@
+{
+ "words": {
+  "import Mathlib": [
+   "load Lean's math library: everything that has already been proved"
+  ],
+  "theorem": [
+   "name a fact, so it can be used later"
+  ],
+  "example": [
+   "a fact with no name: state it, prove it, move on"
+  ],
+  "lemma": [
+   "a small theorem on the way to a bigger one"
+  ],
+  "def": [
+   "give something a name"
+  ],
+  ":=": [
+   "“here it comes”: the proof or the value follows"
+  ],
+  "by": [
+   "start a proof made of steps, called tactics"
+  ],
+  "have": [
+   "prove a small fact first, and keep it"
+  ],
+  "show": [
+   "say out loud what is being proved now"
+  ],
+  "calc": [
+   "a chain of steps, each with its own reason, just like on paper"
+  ],
+  "_": [
+   "“the same as the line above”"
+  ],
+  "exact": [
+   "“this is exactly what was asked for”"
+  ],
+  "intro": [
+   "“let x be anything”, or “suppose it's true”"
+  ],
+  "apply": [
+   "use a fact whose end matches the goal. Its conditions become the new goals"
+  ],
+  "rw": [
+   "rewrite: swap a piece for something equal. This is a substitution"
+  ],
+  "simp": [
+   "tidy up with rules Lean already knows"
+  ],
+  "ring": [
+   "finish by plain algebra: expand, collect, compare"
+  ],
+  "norm_num": [
+   "finish by working out the numbers"
+  ],
+  "field_simp": [
+   "clear the fractions. It needs to know the bottoms aren't 0"
+  ],
+  "linarith": [
+   "finish by adding up inequalities you already have"
+  ],
+  "nlinarith": [
+   "like linarith, but it may also multiply them, and use squares ≥ 0"
+  ],
+  "positivity": [
+   "show that something is above 0"
+  ],
+  "omega": [
+   "finish whole-number arithmetic"
+  ],
+  "decide": [
+   "check every case by computing"
+  ],
+  "rfl": [
+   "both sides are the same thing"
+  ],
+  "constructor": [
+   "split an “and”, or an “exactly when”, into its two parts"
+  ],
+  "obtain": [
+   "open up a fact and name what is inside"
+  ],
+  "use": [
+   "give the example that shows “there is one”"
+  ],
+  "sorry": [
+   "a hole: “I'll prove this later”. Lean warns about it"
+  ],
+  "fun": [
+   "a function with no name: input, arrow, output"
+  ],
+  "↦": [
+   "“goes to”: the output of a function comes next",
+   "\\mapsto"
+  ],
+  "=>": [
+   "“goes to”: the output of a function comes next"
+  ],
+  "ℝ": [
+   "the real numbers. After a colon: “is a real number”",
+   "\\R"
+  ],
+  "ℕ": [
+   "the counting numbers from 0",
+   "\\N"
+  ],
+  "ℤ": [
+   "the whole numbers, negative ones too",
+   "\\Z"
+  ],
+  "ℚ": [
+   "fractions",
+   "\\Q"
+  ],
+  "ℂ": [
+   "complex numbers",
+   "\\C"
+  ],
+  "Prop": [
+   "the type of statements: things that are true or false"
+  ],
+  "ZMod": [
+   "the clock of a given size. ZMod 15 has the spots 0 to 14"
+  ],
+  "∑'": [
+   "an endless sum",
+   "\\sum'"
+  ],
+  "∑": [
+   "a sum that stops",
+   "\\sum"
+  ],
+  "∏": [
+   "a product",
+   "\\prod"
+  ],
+  "∫": [
+   "an integral",
+   "\\int"
+  ],
+  "∈": [
+   "is in",
+   "\\in"
+  ],
+  "⊆": [
+   "everything here is also there",
+   "\\sub"
+  ],
+  "∪": [
+   "in either one",
+   "\\cup"
+  ],
+  "∩": [
+   "in both",
+   "\\cap"
+  ],
+  "∀": [
+   "for every",
+   "\\all"
+  ],
+  "∃": [
+   "there is at least one",
+   "\\ex"
+  ],
+  "∧": [
+   "and",
+   "\\and"
+  ],
+  "∨": [
+   "or",
+   "\\or"
+  ],
+  "¬": [
+   "not",
+   "\\not"
+  ],
+  "→": [
+   "if … then. Also “goes to” for functions",
+   "\\to"
+  ],
+  "↔": [
+   "exactly when",
+   "\\iff"
+  ],
+  "≠": [
+   "is not equal to",
+   "\\ne"
+  ],
+  "≤": [
+   "is at most",
+   "\\le"
+  ],
+  "≥": [
+   "is at least",
+   "\\ge"
+  ],
+  "∣": [
+   "divides evenly. It isn't the | on your keyboard",
+   "\\|"
+  ],
+  "≡": [
+   "same spot on the clock",
+   "\\=="
+  ],
+  "Real.exp": [
+   "e to the power of"
+  ],
+  "Real.sin": [
+   "sine"
+  ],
+  "Real.cos": [
+   "cosine"
+  ],
+  "Real.log": [
+   "natural log, ln"
+  ],
+  "Real.sqrt": [
+   "square root"
+  ],
+  "Real.pi": [
+   "π"
+  ],
+  "Nat.factorial": [
+   "n!"
+  ],
+  "Finset.range": [
+   "the counting numbers below this: range 5 is 0, 1, 2, 3, 4",
+   ""
+  ],
+  "deriv": [
+   "the derivative of a function"
+  ],
+  "iteratedDeriv": [
+   "take the derivative this many times"
+  ],
+  "HasDerivAt": [
+   "“f has this slope at this point”"
+  ],
+  "Nat.gcd": [
+   "the greatest common divisor"
+  ],
+  "Nat.Coprime": [
+   "they share no factor"
+  ]
+ },
+ "signs": {
+  "≠": [
+   "a ≠ b",
+   "\\ne"
+  ],
+  "≤": [
+   "a ≤ b",
+   "\\le"
+  ],
+  "≥": [
+   "a ≥ b",
+   "\\ge"
+  ],
+  "→": [
+   "p → q",
+   "\\to"
+  ],
+  "⇒": [
+   "p → q",
+   "\\to"
+  ],
+  "⇔": [
+   "p ↔ q",
+   "\\iff"
+  ],
+  "∫": [
+   "∫ x in a..b, f x",
+   "\\int"
+  ],
+  "∑": [
+   "∑ n ∈ Finset.range N, a n",
+   "\\sum"
+  ],
+  "∏": [
+   "∏ n ∈ s, a n",
+   "\\prod"
+  ],
+  "∧": [
+   "p ∧ q",
+   "\\and"
+  ],
+  "∨": [
+   "p ∨ q",
+   "\\or"
+  ],
+  "¬": [
+   "¬p",
+   "\\not"
+  ],
+  "∈": [
+   "x ∈ s",
+   "\\in"
+  ],
+  "∉": [
+   "x ∉ s",
+   "\\notin"
+  ],
+  "∪": [
+   "s ∪ t",
+   "\\cup"
+  ],
+  "∩": [
+   "s ∩ t",
+   "\\cap"
+  ],
+  "⊆": [
+   "s ⊆ t",
+   "\\sub"
+  ],
+  "∀": [
+   "∀ x, p x",
+   "\\all"
+  ],
+  "∃": [
+   "∃ x, p x",
+   "\\ex"
+  ],
+  "∅": [
+   "∅",
+   "\\empty"
+  ],
+  "√": [
+   "√x",
+   "\\sqrt"
+  ],
+  "′": [
+   "deriv f x",
+   ""
+  ],
+  "π": [
+   "Real.pi",
+   ""
+  ],
+  "ℝ": [
+   "ℝ",
+   "\\R"
+  ],
+  "ℤ": [
+   "ℤ",
+   "\\Z"
+  ],
+  "ℕ": [
+   "ℕ",
+   "\\N"
+  ],
+  "ℚ": [
+   "ℚ",
+   "\\Q"
+  ],
+  "ℂ": [
+   "ℂ",
+   "\\C"
+  ],
+  "≡": [
+   "a ≡ b [ZMOD n]",
+   "\\=="
+  ],
+  "∣": [
+   "d ∣ n",
+   "\\|"
+  ],
+  "mod": [
+   "a % n",
+   ""
+  ],
+  "!": [
+   "Nat.factorial n",
+   ""
+  ],
+  "sin": [
+   "Real.sin x",
+   ""
+  ],
+  "cos": [
+   "Real.cos x",
+   ""
+  ],
+  "tan": [
+   "Real.tan x",
+   ""
+  ],
+  "ln": [
+   "Real.log x",
+   ""
+  ],
+  "exp": [
+   "Real.exp x",
+   ""
+  ],
+  "lim": [
+   "Filter.Tendsto f l (nhds L)",
+   ""
+  ]
+ }
+}

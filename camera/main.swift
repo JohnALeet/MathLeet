@@ -1,0 +1,260 @@
+// deskshot: photograph the page on the desk with Desk View, a webcam or a phone.
+import AppKit
+import AVFoundation
+import CoreImage
+
+let usage = """
+usage: deskshot OUTPUT.jpg [--whole]          guide the page into view, then save only the new work
+       deskshot --tap OUTPUT.jpg              wait while the user works; a double tap, or a drag that starts with one, takes the photo
+                                              (add --again to skip the greeting)
+       deskshot --tap --stay FOLDER           stay on and save every gesture in FOLDER as 1.jpg, 2.jpg and so on
+       deskshot --next FOLDER N               wait for gesture N from that camera, then print what it was
+       deskshot --tap --stay --practice VIDEO.mov FOLDER
+                                              film what the camera sees, people included, while Ava asks for about 95 gestures in 8 parts (17 minutes), to improve the
+                                              tap rules. Add --part N to start at part N. Space pauses, and closing the window keeps the film so far
+       deskshot --file PHOTO.jpg OUTPUT.jpg   do the same with a saved photo from any phone or camera
+       deskshot --palm on|off                 let an open palm held up for two seconds check the page too, like a double tap (off unless asked for)
+       deskshot --new-page                    forget the current page
+       deskshot --voice on|off                turn Ava's voice on or off
+       deskshot --camera                      list the cameras without turning one on, and say which is used
+       deskshot --camera NAME|auto            use this one from now on (part of its name is enough), or let deskshot choose: Desk View first, then a webcam
+--whole saves the whole page, even the parts already read.
+"""
+
+func fail(_ message: String, code: Int32 = 1) -> Never {
+    FileHandle.standardError.write(Data("deskshot: \(message)\n".utf8))
+    exit(code)
+}
+
+let data = ProcessInfo.processInfo.environment["MATHREPS_DATA"].map { URL(fileURLWithPath: $0) }
+    ?? (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]))
+        .resolvingSymlinksInPath().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data")
+let memory = PageMemory(file: data.appendingPathComponent("current-page.jpg"))
+let palmSetting = data.appendingPathComponent("palm")
+let voice = Voice(setting: data.appendingPathComponent("voice"))
+
+var args = Array(CommandLine.arguments.dropFirst())
+switch args.first {
+case nil, "--help": print(usage); exit(args.isEmpty ? 2 : 0)
+case "--list", "--camera":
+    if args == ["--camera", "--json"] { print(Cameras.json()) }
+    else if args.count > 1 { Cameras.choose(args.dropFirst().joined(separator: " ")) } else { print(Cameras.list()) }
+    exit(0)
+case "--new-page": memory.forget(); print("ready for a new page"); exit(0)
+case "--voice":
+    guard args.count == 2, ["on", "off"].contains(args[1]) else { fail("use --voice on or --voice off", code: 2) }
+    voice.on = args[1] == "on"; print("voice \(args[1])"); exit(0)
+case "--palm":
+    guard args.count == 2, ["on", "off"].contains(args[1]) else { fail("use --palm on or --palm off", code: 2) }
+    do { try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true); try "\(args[1])\n".write(to: palmSetting, atomically: true, encoding: .utf8) } catch { fail("could not save the setting") }
+    print("palm \(args[1]), from the next time the camera starts"); exit(0)
+case "--next":
+    guard args.count == 3, let n = Int(args[2]) else { fail("use --next FOLDER N", code: 2) }
+    let folder = URL(fileURLWithPath: args[1]), started = Date()
+    while true {
+        // Look at the camera first, so a gesture saved just before it closed is still found.
+        let pid = (try? String(contentsOf: folder.appendingPathComponent("pid"), encoding: .utf8)).flatMap { Int32($0) }
+        let gone = pid.map { kill($0, 0) != 0 } ?? (Date().timeIntervalSince(started) > 60)   // no pid yet: still starting
+        if let note = try? String(contentsOf: folder.appendingPathComponent("\(n).txt"), encoding: .utf8) { print(note); exit(0) }
+        if gone { fail("the camera is off", code: 6) }
+        Thread.sleep(forTimeInterval: 0.15)
+    }
+default: break
+}
+let whole = args.contains("--whole")
+args.removeAll { $0 == "--whole" }
+let again = args.contains("--again")   // the camera is coming back after a check, so it skips the greeting
+args.removeAll { $0 == "--again" }
+let tapMode = args.contains("--tap")
+args.removeAll { $0 == "--tap" }
+let stay = tapMode && args.contains("--stay")   // keep watching after each photo
+args.removeAll { $0 == "--stay" }
+// --webcam with --rehearse or --file means the picture isn't from Desk View.
+if args.contains("--webcam") { deskView = false; args.removeAll { $0 == "--webcam" } }
+// --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests.
+var rehearsal: String?
+if let i = args.firstIndex(of: "--rehearse"), i + 1 < args.count { rehearsal = args[i + 1]; args.removeSubrange(i...(i + 1)) }
+// --tap-log FILE saves "time x y confidence reach" for each frame, with four more numbers for a second hand, numbers only, to find out why taps are missed.
+// Lines starting with # say where the page was found and why a gesture was turned down.
+var tapLog: FileHandle?
+func note(_ s: String) { tapLog?.write(Data("# \(s)\n".utf8)) }
+if let i = args.firstIndex(of: "--tap-log"), i + 1 < args.count {
+    FileManager.default.createFile(atPath: args[i + 1], contents: nil)
+    tapLog = FileHandle(forWritingAtPath: args[i + 1])
+    args.removeSubrange(i...(i + 1))
+}
+var practice: URL?, firstPart = 1
+if let i = args.firstIndex(of: "--part"), i + 1 < args.count, let n = Int(args[i + 1]) { firstPart = n; args.removeSubrange(i...(i + 1)) }
+if let i = args.firstIndex(of: "--practice"), i + 1 < args.count { practice = URL(fileURLWithPath: args[i + 1]); args.removeSubrange(i...(i + 1)) }
+if args.first == "--tap-test" {   // reads "time x y" lines, with a second "x y" for a second hand, for the tests; "up" means the camera faces the user, as Desk View does.
+    // With "posture" each hand has four numbers: x y reach palm (see Tip)
+    var taps = Hands()
+    let facing = args.contains("up"), each = args.contains("posture") ? 4 : 2
+    if facing { taps.up = 1 }
+    while let line = readLine() {
+        let n = line.split(separator: " ").compactMap { Double($0) }
+        guard let t = n.first else { continue }
+        let seen = taps.add(stride(from: 1, to: n.count - each + 1, by: each).map { Tip(p: CGPoint(x: n[$0], y: n[$0 + 1]), reach: each > 2 ? n[$0 + 2] : 1, palm: each > 2 && n[$0 + 3] > 0) }, at: t, onPaper: { !facing || $0.y < 0.5 })   // a time alone means no hand is seen
+        if seen != nil { FileHandle.standardError.write(Data("\(t)\n".utf8)) }
+        switch seen {
+        case .tap(let p): print("tap", p.x, p.y)
+        case .drag(let a, let b): print("drag", a.x, a.y, b.x, b.y)
+        case .palm: print("palm")
+        case nil: break
+        }
+    }
+    exit(0)
+}
+var source: String?
+var testTap: CGPoint?, testSlide: CGPoint?   // --file PHOTO OUTPUT X Y [X Y], as fractions of the upright picture
+if args.count == 7, args[0] == "--file", let x = Double(args[5]), let y = Double(args[6]) { testSlide = CGPoint(x: x, y: y); args.removeLast(2) }
+if args.count == 5, args[0] == "--file", let x = Double(args[3]), let y = Double(args[4]) { testTap = CGPoint(x: x, y: y); args.removeLast(2) }
+if args.first == "--file", args.count == 3 { source = args[1]; args.removeFirst(2) }
+guard args.count == 1, !args[0].hasPrefix("-") else { fail("bad arguments\n\(usage)", code: 2) }
+let outputURL = URL(fileURLWithPath: args[0])
+var isFolder: ObjCBool = false
+if stay {
+    guard FileManager.default.fileExists(atPath: outputURL.path, isDirectory: &isFolder), isFolder.boolValue else { fail("--stay needs a folder that exists", code: 2) }
+    guard !FileManager.default.fileExists(atPath: outputURL.appendingPathComponent("pid").path) else { fail("that folder was already used; make a new one", code: 2) }
+}
+guard stay || !FileManager.default.fileExists(atPath: outputURL.path) else { fail("\(outputURL.path) already exists; choose another name", code: 2) }
+
+/// Saves the part worth reading. Only the page is ever saved, never the rest of the room. Returns what to tell the coach, and whether there is
+/// ink that wasn't in the last photo (nil when that can't be told), and whether this looks like another page than the last one.
+func finish(_ seen: Look, to outputURL: URL) -> (note: String, newInk: Bool?, otherPage: Bool) {
+    var newInk: Bool?, otherPage = false
+    let page = seen.upright.cropped(to: seen.crop)
+    var part = seen.crop, note = "whole page"
+    // A pointing hand hides ink and looks like new ink, so send the page as it is and don't memorize it.
+    if seen.pointing { note = "pointing: a hand is on the page; look for what it points at" }
+    else {
+        if !whole, seen.tap == nil, !seen.all {   // a tap asks about every step, and a drag needs the lines around it
+            switch memory.compare(page) {
+            case .wholePage: break
+            case .rows(let r):
+                part = r.intersection(seen.crop); note = "new work only, with the line above for context"
+            case .nothing: note = "nothing new since the last photo; whole page saved"
+            }
+        }
+        else if seen.tap != nil || seen.all {
+            switch memory.compare(page) {
+            case .wholePage: otherPage = true
+            case .rows: newInk = true
+            case .nothing: newInk = false; note += "; no new writing found since the last photo (a small change can be missed)"
+            }
+        }
+        do { try memory.remember(page) } catch { note += " (could not remember this page)" }
+    }
+    // Enlarging helps small writing survive being read.
+    let zoom = min(2, 2400 / max(part.width, part.height))
+    var picture = seen.upright
+    if let (area, sideways) = section(of: seen) {
+        // Tinting keeps the ink readable.
+        let band = CIImage(color: CIColor(red: 1, green: 0.62, blue: 0.84)).cropped(to: area)
+            .applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: picture]).cropped(to: area)
+        picture = band.composited(over: picture)
+        if sideways, let a = seen.tap, let b = seen.slide {   // where the finger really went, in case the band picked a neighbouring line
+            let path = CGRect(x: min(a.x, b.x), y: (a.y + b.y) / 2 - 2, width: abs(a.x - b.x), height: 4).intersection(picture.extent)
+            picture = CIImage(color: CIColor(red: 0.75, green: 0, blue: 0.45)).cropped(to: path).composited(over: picture)
+        }
+        note += sideways ? "; dragged along a line: the pink band marks the piece, and the thin dark line is where the finger went" : "; dragged down the page: the pink band marks the steps"
+    } else if let tap = seen.tap, part.contains(tap) {
+        // A ring shows where the page was tapped without covering it.
+        let r = max(34, part.width / 26)
+        func disc(_ radius: CGFloat) -> CIImage {
+            CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": CIVector(cgPoint: tap), "inputRadius0": radius, "inputRadius1": radius + 1,
+                "inputColor0": CIColor.white, "inputColor1": CIColor.black])!.outputImage!.cropped(to: picture.extent)
+        }
+        let ring = disc(r).applyingFilter("CIDifferenceBlendMode", parameters: [kCIInputBackgroundImageKey: disc(r - 5)])
+        // Tinted like a highlighter, so ink under the ring can still be read.
+        picture = CIImage(color: CIColor(red: 1, green: 0.4, blue: 0.8)).cropped(to: picture.extent)
+            .applyingFilter("CIMultiplyBlendMode", parameters: [kCIInputBackgroundImageKey: picture])
+            .applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: picture, kCIInputMaskImageKey: ring])
+        note += "; double tap: check every step so far (the pink ring marks the spot)"
+    }
+    if seen.all { note += "; raised palm: check every step so far" }
+    let image = picture.cropped(to: part).applyingFilter("CILanczosScaleTransform", parameters: ["inputScale": max(1, zoom)])
+    do { try writeJPEG(image, to: outputURL) } catch { fail("could not write \(outputURL.path)") }
+    // A second picture for reading small, faint writing: only the part around the tap, enlarged, light on dark.
+    if let tap = seen.tap {
+        let around = CGRect(x: tap.x - 420, y: tap.y - 170, width: 840, height: 340).intersection(seen.crop)
+        let close = blackboard(seen.upright.cropped(to: around), by: min(3, 2400 / max(around.width, 1)))
+        let url = outputURL.deletingPathExtension().appendingPathExtension("close.jpg")
+        if (try? writeJPEG(close, to: url)) != nil { note += "\nclose-up: \(url.path)" }
+    }
+    let lines = (["\(outputURL.path)", "sent: \(note)"] + (seen.wish.map { ["asked for: \($0)"] } ?? []) + (seen.problem.map { ["warning: \($0)"] } ?? [])).joined(separator: "\n")
+    return (lines, newInk, otherPage)
+}
+
+if let source {
+    // A phone notes which way it was held instead of turning the picture.
+    guard let taken = CIImage(contentsOf: URL(fileURLWithPath: source), options: [.applyOrientationProperty: true]) else { fail("could not open \(source)", code: 2) }
+    var photo = Turner.ready(taken, sideways: false)
+    let evener = Evener(), image = evener.even(photo, width: photo.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? photo
+    var seen = look(at: image)
+    if liesSideways(image, seen) { photo = Turner.ready(image, sideways: true); seen = look(at: photo) }
+    if let t = testTap { seen.tap = CGPoint(x: t.x * seen.upright.extent.width, y: t.y * seen.upright.extent.height) }
+    if let t = testSlide { seen.slide = CGPoint(x: t.x * seen.upright.extent.width, y: t.y * seen.upright.extent.height) }
+    if let p = seen.problem { fail(p, code: 7) }
+    if let t = seen.tap, !paperAt(t, in: seen) { fail("that tap isn't on paper", code: 8) }
+    print(finish(seen, to: outputURL).note)
+    exit(0)
+}
+
+func show(_ director: Director) {
+    let app = NSApplication.shared
+    app.setActivationPolicy(tapMode ? .accessory : .regular)   // an accessory doesn't come to the front by itself
+    app.delegate = director
+    if stay { do { try "\(getpid())".write(to: outputURL.appendingPathComponent("pid"), atomically: true, encoding: .utf8) } catch { fail("could not write in \(outputURL.path)") } }
+    withExtendedLifetime(director) { app.run() }   // both delegates are weak references
+}
+
+if let rehearsal {
+    guard let image = CIImage(contentsOf: URL(fileURLWithPath: rehearsal)) else { fail("could not open \(rehearsal)", code: 2) }
+    var made: CVPixelBuffer?
+    CVPixelBufferCreate(nil, Int(image.extent.width), Int(image.extent.height), kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &made)
+    guard let pixels = made else { fail("could not prepare \(rehearsal)") }
+    ciContext.render(image, to: pixels)
+    let frames = DispatchQueue(label: "deskshot.frames"), director = Director(session: AVCaptureSession(), voice: voice, tapMode: tapMode)
+    // Practice without a camera: nothing is filmed, and everything runs 50 times as fast.
+    if let practice { let run = Practice(film: AVCaptureMovieFileOutput(), to: practice, director: director); run.pace = 0.02; run.begin(); show(director) }
+    DispatchQueue(label: "deskshot.rehearsal").asyncAfter(deadline: .now() + 0.5) {
+        let start = ProcessInfo.processInfo.systemUptime
+        while let line = readLine() {
+            let n = line.split(separator: " ").compactMap { Double($0) }
+            guard let t = n.first else { continue }
+            let wait = start + t - ProcessInfo.processInfo.systemUptime
+            if wait > 0 { Thread.sleep(forTimeInterval: wait) } else if wait < -0.1 { continue }   // late frames are dropped, as the camera does
+            frames.sync { director.frame(pixels) { _ in n.count == 3 ? [Tip(p: CGPoint(x: n[1], y: n[2]))] : [] } }
+        }
+        exit(0)
+    }
+    show(director)
+    exit(0)
+}
+
+if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
+    let answered = DispatchSemaphore(value: 0)
+    AVCaptureDevice.requestAccess(for: .video) { _ in answered.signal() }
+    guard answered.wait(timeout: .now() + 60) == .success else { fail("no answer to the camera permission prompt", code: 3) }
+}
+guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
+    fail("camera access is off. Turn it on for your terminal app in System Settings > Privacy & Security > Camera, then reopen that app.", code: 3)
+}
+let camera = Cameras.find()
+let session = AVCaptureSession(), output = AVCaptureVideoDataOutput()
+guard let input = try? AVCaptureDeviceInput(device: camera), session.canAddInput(input), session.canAddOutput(output) else {
+    fail("could not open \(camera.localizedName). Another app may be using it.")
+}
+session.addInput(input)
+session.addOutput(output)
+output.alwaysDiscardsLateVideoFrames = true
+if !deskView, let line = output.connection(with: .video), line.isVideoMirroringSupported { (line.automaticallyAdjustsVideoMirroring, line.isVideoMirrored) = (false, false) }   // mirrored writing can't be read
+let film = AVCaptureMovieFileOutput()
+if practice != nil { guard session.canAddOutput(film) else { fail("this camera can't film") }; session.addOutput(film) }
+let frames = DispatchQueue(label: "deskshot.frames"), director = Director(session: session, voice: voice, tapMode: tapMode)
+output.setSampleBufferDelegate(director, queue: frames)
+session.startRunning()
+let filming = practice.map { Practice(film: film, to: $0, director: director) }
+filming?.start()
+show(director)

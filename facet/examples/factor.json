@@ -1,0 +1,316 @@
+{
+ "title": "Factor x² − x + 1",
+ "useful": {"why": "Factors show where an expression is zero, and that solves equations.", "when": "Try it first on a quadratic with small whole numbers. If no pair works, use the quadratic formula."},
+ "problem": "$$x^2 - x + 1 = (x + ?)(x - ?)$$",
+ "answer": {
+  "html": "$$x^2 - x + 1 \\ne (x+p)(x+q) \\quad \\text{for any } p, q \\in \\R$$",
+  "say": "Here's the answer first. x squared, minus x, plus one doesn't factor with real numbers. Let me show you why."
+ },
+ "equation": "$$x^2 + \\p{s}{s}\\,x + \\p{m}{m} = (x + \\p{p}{p})(x + \\p{q}{q})$$",
+ "inwords": "To factor, find two numbers that add to the middle number and multiply to the last one.",
+ "symbols": [
+  {
+   "id": "s",
+   "tex": "s",
+   "name": "the middle number",
+   "role": "parameter",
+   "means": "What $p$ and $q$ must add up to.",
+   "brief": "$p + q$",
+   "get": "Read the number in front of $x$, with its sign.",
+   "value": "$-1$",
+   "lean": "-1",
+   "as": [
+    "factor-pairs:s"
+   ]
+  },
+  {
+   "id": "m",
+   "tex": "m",
+   "name": "the last number",
+   "role": "parameter",
+   "means": "What $p$ and $q$ must multiply to. It is also the height where the curve meets the $y$-axis.",
+   "brief": "$p \\cdot q$",
+   "get": "Read the number with no $x$.",
+   "value": "$1$",
+   "lean": "1",
+   "as": [
+    "factor-pairs:m"
+   ]
+  },
+  {
+   "id": "p",
+   "tex": "p",
+   "name": "first number",
+   "role": "unknown",
+   "means": "A real factor $(x+p)$ would make the curve cross the axis at $-p$.",
+   "brief": "we look for it",
+   "get": "Solve $p^2 + p + 1 = 0$.",
+   "value": "no real number",
+   "lean": "p",
+   "as": [
+    "factor-pairs:p"
+   ],
+   "off": "the curve never crosses the axis, so there is no spot to mark. That is the whole point"
+  },
+  {
+   "id": "q",
+   "tex": "q",
+   "name": "second number",
+   "role": "unknown",
+   "means": "The partner of $p$.",
+   "brief": "$-1 - p$",
+   "get": "Take $p$ away from the sum: $q = -1 - p$.",
+   "value": "no real number",
+   "lean": "q",
+   "as": [
+    "factor-pairs:q"
+   ],
+   "off": "like $p$, it has no spot on this curve"
+  },
+  {
+   "id": "D",
+   "tex": "D",
+   "name": "the discriminant",
+   "role": "part",
+   "means": "The number under the square root. Below $0$ means no real answer.",
+   "get": "$b^2 - 4ac$",
+   "value": "$-3$",
+   "lean": "1 ^ 2 - 4 * 1 * 1",
+   "as": [
+    "quadratic-formula:D"
+   ],
+   "off": "it is a test on the numbers, not a place"
+  },
+  {
+   "id": "k",
+   "tex": "k",
+   "name": "the lowest height",
+   "role": "output",
+   "means": "How far the curve stays above the axis.",
+   "get": "Complete the square: $(x-\\frac12)^2 + k$.",
+   "value": "$\\frac34$",
+   "lean": "3 / 4",
+   "as": [
+    "complete-square:k"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "to": "s",
+   "from": [
+    "p",
+    "q"
+   ],
+   "how": "Add them: $p + q$."
+  },
+  {
+   "to": "m",
+   "from": [
+    "p",
+    "q"
+   ],
+   "how": "Multiply them: $p \\cdot q$."
+  },
+  {
+   "to": "D",
+   "from": [
+    "p"
+   ],
+   "how": "Take it from the equation for $p$."
+  },
+  {
+   "to": "k",
+   "from": [
+    "s",
+    "m"
+   ],
+   "how": "$m - \\frac{s^2}{4}$"
+  }
+ ],
+ "visual": {
+  "type": "plot",
+  "caption": "A real factor is a place where the curve crosses the $x$-axis",
+  "x": [
+   -3,
+   4
+  ],
+  "y": [
+   -7,
+   9
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "label": "$x^2 - x + 1$",
+    "expr": "x**2 - x + 1"
+   },
+   {
+    "id": "g",
+    "label": "$x^2 - x - 6$",
+    "expr": "x**2 - x - 6"
+   }
+  ],
+  "marks": [
+   {
+    "sym": "m",
+    "kind": "point",
+    "x": 0,
+    "y": 1,
+    "label": "$m = 1$"
+   },
+   {
+    "sym": "s",
+    "kind": "x",
+    "x": 0.5,
+    "to": 0,
+    "label": "$-\\frac{s}{2} = \\frac12$"
+   },
+   {
+    "sym": "k",
+    "kind": "span",
+    "from": [
+     0.5,
+     0
+    ],
+    "to": [
+     0.5,
+     0.75
+    ],
+    "label": "$k = \\frac34$"
+   },
+   {
+    "id": "r1",
+    "kind": "point",
+    "x": -2,
+    "y": 0,
+    "label": "$x = -2$"
+   },
+   {
+    "id": "r2",
+    "kind": "point",
+    "x": 3,
+    "y": 0,
+    "label": "$x = 3$"
+   }
+  ]
+ },
+ "geometry": "A factor $(x - r)$ means the curve touches the $x$-axis at $r$. This curve stays above the axis, so there is no such $r$.",
+ "steps": [
+  {
+   "title": "Write the goal", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$x^2 - x + 1 = (x + \\p{p}{p})(x + \\p{q}{q})$$",
+   "why": "Find $p$ and $q$.",
+   "say": "Step one. We want two numbers, p and q, that fill in the blanks."
+  },
+  {
+   "title": "Multiply out and match", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$\\p{p}{p} + \\p{q}{q} = \\p{s}{-1} \\qquad \\p{p}{p}\\p{q}{q} = \\p{m}{1}$$",
+   "why": "$(x+p)(x+q) = x^2 + (p+q)x + pq$. The middle number is the sum, and the last one is the product.",
+   "rule": "factor-pairs",
+   "say": "Step two. Multiply it out, and match the pieces. The two numbers add to negative one, and multiply to one."
+  },
+  {
+   "title": "Check the signs", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$pq = 1 > 0 \\Rightarrow \\text{same sign}$$",
+   "why": "One plus and one minus would make the last number negative, so $(x + ?)(x - ?)$ is ruled out.",
+   "say": "Step three. Look at the signs. The product is positive, so both numbers have the same sign. That rules out one plus, and one minus."
+  },
+  {
+   "title": "Try to solve for p",
+   "math": "$$p^2 + p + 1 = 0 \\qquad \\p{D}{D} = 1^2 - 4(1)(1) = -3 < 0$$",
+   "swap": {
+    "kind": "plug in",
+    "before": "$$p\\,\\x{q} = 1$$",
+    "after": "$$p\\,\\x{(-1-p)} = 1$$",
+    "legal": "step 2 says $p + q = -1$, so $q$ and $-1-p$ are the same number"
+   },
+   "why": "A negative discriminant means no real $p$.",
+   "rule": "quadratic-formula",
+   "say": "Step four. Put q into the product, and solve for p. The discriminant is negative three. That's below zero, so there's no real p."
+  },
+  {
+   "title": "See it in the picture", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$x^2 - x + 1 = \\left(x - \\tfrac12\\right)^2 + \\p{k}{\\tfrac34} \\ge \\tfrac34 > 0$$",
+   "why": "The lowest point is above the axis, so the curve never crosses it.",
+   "rule": "complete-square",
+   "show": [
+    "k"
+   ],
+   "say": "Step five. Now look at the picture. The lowest point sits three quarters above the axis. The curve never crosses, so there are no real factors."
+  },
+  {
+   "title": "Compare: when your pattern works", "still": "this line sets up or reads off a value. No piece has been replaced",
+   "math": "$$x^2 - x - 6 = (x + 2)(x - 3)$$",
+   "why": "$2 + (-3) = -1$ and $2 \\cdot (-3) = -6$. The last number is negative, so the signs can differ.",
+   "rule": "factor-pairs",
+   "show": [
+    "g",
+    "r1",
+    "r2"
+   ],
+   "say": "Step six. Here's one where your pattern does work. Change the plus one to minus six. Now the curve crosses twice, at negative two, and at three, and it factors."
+  }
+ ],
+ "uses": [
+  "factor-pairs",
+  "complete-square"
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "means": "Load the math library.",
+    "paper": ""
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example : ¬ ∃ x : ℝ, x ^ 2 - x + 1 = 0 := by",
+    "means": "There is no real number x that makes it zero. Here comes the proof.",
+    "paper": "$\\lnot\\exists x \\in \\R,\\ x^2 - x + 1 = 0$",
+    "step": 5
+   },
+   {
+    "code": "  rintro ⟨x, hx⟩",
+    "means": "Suppose there is one. Call it x, and call the fact that it works hx.",
+    "paper": "suppose there were such an $x$",
+    "step": 5
+   },
+   {
+    "code": "  nlinarith [sq_nonneg (x - 1 / 2)]",
+    "means": "But a square is never negative, and that contradicts hx.",
+    "paper": "$\\left(x-\\frac12\\right)^2 \\ge 0$",
+    "step": 5
+   },
+   {
+    "code": "",
+    "means": ""
+   },
+   {
+    "code": "example (x : ℝ) : x ^ 2 - x - 6 = (x + 2) * (x - 3) := by",
+    "means": "For every real x, the two sides are equal.",
+    "paper": "$x^2 - x - 6 = (x+2)(x-3)$",
+    "step": 6
+   },
+   {
+    "code": "  ring",
+    "means": "Multiply out both sides and compare.",
+    "paper": "algebra",
+    "step": 6
+   }
+  ],
+  "blank": {
+   "line": 3,
+   "word": "∃",
+   "also": [
+    "\\ex",
+    "exists",
+    "there exists"
+   ],
+   "hint": "It means “there is”. Type \\ex in Lean."
+  }
+ }
+}
