@@ -1,11 +1,16 @@
 # Math_Reps
 
-A study aid for people who do math on paper. You write as usual. When you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and the screen shows each of your lines and which one to look at again. You get a hint before you get an answer.
+A calm study aid for people who do math on paper. You write as usual. When you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and you hear and see which line to look at again. Finding out what went wrong stays with you, and you get a hint only when you ask for one.
 
-It also has algebra lessons where every change is shown in color, a trainer for legal rewrites, and new problems made from your own slips of the week.
+![After a double tap: the page as the camera saw it, line 1 marked "holds" and line 2 marked "look again", with a button for a hint](docs/check.png)
 
-This repository is also an experiment in **building software with several AI agents at once**: agents that inherit from each other, agents that deliberately start fresh, a model from another company that drafts and reviews, and one shared task graph in [Beads](https://github.com/gastownhall/beads) that all of them read from and write to. Most of this page is about that.
+*A practice run with a drawn page.*
 
+This repository is also an experiment in **building software with several AI agents at once**. The first part of this page is about the program, the second about the agents.
+
+- [What a student does](#what-a-student-does)
+- [Where it stands](#where-it-stands)
+- [What comes next](#what-comes-next)
 - [Two versions: study and game](#two-versions-study-and-game)
 - [Run it](#run-it)
 - [How the agents work together](#how-the-agents-work-together)
@@ -18,7 +23,47 @@ This repository is also an experiment in **building software with several AI age
   - [What went wrong](#7-what-went-wrong)
 - [Where things are](#where-things-are)
 - [Privacy](#privacy)
-- [Where it stands](#where-it-stands)
+
+## What a student does
+
+1. **Write** the problem and the steps on paper.
+2. **Double tap** the page. The photo shows at once, then each line as it is checked.
+3. **Hear where to look:** "Line one holds. Take another look at line two." It names the line, not the mistake. How much it says can be set from 1 to 4.
+4. **Fix the line and double tap again.** Every double tap is a new check, even if only one digit changed.
+5. **Stuck?** Ask for a hint. They come one at a time, mildest first. For the answer to one line, double tap, slide along the line, and hold still.
+
+If a symbol can't be read, it asks: "I can't tell whether that sign on line 2 is a plus or a minus. Which did you write?" That line isn't judged until it is clear, so it never counts as a mistake.
+
+Around that loop:
+
+| | |
+|---|---|
+| **Algebra lessons** | 27 of 98 so far. Every change in a worked example has a color and a reason, and each line is checked with numbers. |
+| **My week** | The slips of the last seven days, by kind. Each one comes back three times: with the spot marked, alone, and at least three days later. |
+| **Legal rewrites** | Two lines: is the second one allowed, and which rule says so? |
+| **Study anything** | Type a topic. A broad one becomes a map with a question for each part, a narrow one a lesson in small steps. |
+| **Mixed sets, weekly quiz, flashcards** | Practice in choosing the method, and a look back at what was missed. |
+
+## Where it stands
+
+It is a working prototype on one Mac. **No student other than its maker has used it yet.**
+
+**Works:** checking a page with Desk View, a new check after every correction, My week, legal rewrites, study plans, and the lessons in the list.
+
+**Lessons:** chapters 0, 1, 4, 13 and 14, and three of the four in chapter 2. The other chapters are in the menu without lessons.
+
+**Not tried yet:**
+- how often it reads real handwriting right. A test for adult volunteers is ready ([`tests/handwriting.py`](tests/handwriting.py)): 20 pages with a correction and 4 without, and it keeps apart whether a new check happened, what was read, and whether the feedback was right
+- real webcams, iPhones and Android phones
+- Intel Macs, and somebody new following the setup guide from the start
+
+**Known fault:** a small gray copy of the last page stays on the Mac after a check (`mr-ejl`).
+
+## What comes next
+
+1. **Stay on the page.** Everything by double tap: a written **?** asks for a hint and **next** for a new problem read aloud. Being built, not in this version yet.
+2. **The handwriting test,** then one worksheet with one teacher.
+3. **Without a Mac.** Today the camera, the voice and the typesetting need macOS. The plan is a website: lessons first, then checking a photo from any phone or laptop. Not started.
 
 ## Two versions: study and game
 
@@ -158,7 +203,7 @@ Claude writes most of the code. Lessons are now drafted by **GPT 6.2 Astra** thr
 
 It runs in an empty folder with every tool switched off. It gets the lesson format, the rules, an example and the brief, and never anything a student wrote.
 
-The first eight lessons it drafted:
+It has drafted 25 of the 27 lessons. These were the first eight:
 
 | Lesson | Credits | First check by the builder | What the reviewer changed |
 |---|---|---|---|
@@ -224,6 +269,7 @@ Each new Claude session also starts with the tasks in progress and the next thre
 - The lead once stopped the student's camera by mistake. Programs are now stopped only by their own id.
 - A script that made many tasks left out three without a word. Now they are counted afterwards.
 - Colors were swapped inside fractions for a while: the top of a fraction had the color of the note about the bottom. The tests were all green. It was found by looking at a lesson, and now a test covers it.
+- After a correction, the second tap sometimes brought a hint about the old line, because the camera program hadn't noticed that a 2 had become a 6. All tests were green: one of them even demanded that hint. It was found by walking through a session as a student. Now a tap is always a new check.
 - The page finder once took a T-shirt with large letters for a page (`mr-8q7`, still open).
 
 ## Where things are
@@ -246,9 +292,3 @@ Python's own library, plain HTML and JavaScript, and Swift. [KaTeX](https://kate
 Page photos go to Claude to be read. Everything a student makes is kept in `data/` on their own Mac, and git ignores that folder. [docs/SETUP.md](docs/SETUP.md#privacy) has the details, also about what Claude Code itself keeps.
 
 This repository starts from a clean copy of the files. The earlier history, the Beads database and the agents' sessions stay on the Mac where they were made. To use the same workflow in your own copy, install Beads and run `bd init`.
-
-## Where it stands
-
-Works: checking a page with Desk View, all of Chapter 0 and Chapter 1 of the algebra lessons, legal rewrites, My week.
-
-Not tried yet: real webcams and iPhones, Intel Macs, and somebody new following the setup guide from the start. The IT and senior roles have been started. The orchestrator hasn't, so the lead still does its job. Chapters 2 to 20 are listed in the menu and have no lessons yet.
