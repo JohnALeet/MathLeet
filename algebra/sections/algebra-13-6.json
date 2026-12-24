@@ -1,0 +1,614 @@
+{
+ "kind": "section",
+ "section": "13.6",
+ "topic": "Natural Logarithms and Exponential Decay",
+ "skill": "solve for decay time",
+ "goal": "use a natural log to recover an exponent and find an amount, an elapsed time, or a decay constant.",
+ "useful": {
+  "why": "A clock tells you how long something has been fading. Sometimes you have the faded amount instead. A natural log lets you work back to the clock.",
+  "when": "Look at where the unknown sits. If you know the exponent, you can evaluate the power. If the unknown is in the exponent, get the power alone first.",
+  "where": [
+   [
+    "Electronics",
+    "A capacitor starts at 12 volts. If its voltage decays exponentially with a constant rate of 0.08 per second, you can find its voltage after 6 seconds."
+   ],
+   [
+    "Lighting",
+    "A lamp fades from 90 lux to 30 lux. If its light level decays exponentially with a known constant rate and no background light, you can find how long it has been fading."
+   ],
+   [
+    "Physics",
+    "A sample has a half-life of 18 hours. If it decays exponentially at a constant rate, you can use that time to find the decay constant per hour."
+   ]
+  ],
+  "without": "You could try times until the amount looked close. You would still need a way to write the exact time."
+ },
+ "idea": "\\p{amount}{A}=\\p{initial}{A_0}\\p{factor}{e^{\\p{exponent}{-kt}}}",
+ "inwords": "Start with a positive amount. Multiply it by the fraction left after time $t$. With a constant decay rate $k>0$ and $t\\ge 0$, that fraction is $e^{-kt}$. The number $e$ is near 2.718. The natural log, $\\ln$, is the log with base $e$: it tells you which exponent gives a positive number.",
+ "pieces": [
+  {
+   "id": "initial",
+   "tex": "\\p{initial}{A_0}",
+   "name": "starting amount",
+   "means": "The positive amount at time zero."
+  },
+  {
+   "id": "amount",
+   "tex": "\\p{amount}{A}",
+   "name": "amount left",
+   "means": "What you measure after time $t$."
+  },
+  {
+   "id": "exponent",
+   "tex": "\\p{exponent}{-kt}",
+   "name": "exponent",
+   "means": "The minus sign belongs in the exponent. Use a positive decay constant $k$."
+  },
+  {
+   "id": "factor",
+   "tex": "\\p{factor}{e^{-kt}}",
+   "name": "fraction left",
+   "means": "The amount left divided by the starting amount. It equals 1 at the start and lies between 0 and 1 after that."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "exponent"
+   ],
+   "to": "factor",
+   "how": "Raise $e$ to the exponent. Keep the minus sign."
+  },
+  {
+   "from": [
+    "initial",
+    "factor"
+   ],
+   "to": "amount",
+   "how": "Multiply the starting amount by the fraction left."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "amount",
+    "initial"
+   ],
+   "to": "factor",
+   "how": "Divide what is left by what you started with."
+  },
+  {
+   "from": [
+    "factor"
+   ],
+   "to": "exponent",
+   "how": "Take the natural log of the positive fraction. You now have $-kt$. If you want the time, divide by $-k$."
+  }
+ ],
+ "links": [
+  {
+   "to": "13.5",
+   "why": "You already know how to switch between a log and a power. Here the base is $e$, so $e^u=v$ reads $u=\\ln v$ when $v>0$."
+  },
+  {
+   "to": "13.3",
+   "why": "The log power rule explains why taking the log of a reciprocal changes the sign."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Read the inverse in both directions",
+   "problem": "Find $u=\\ln(e^5)$ and $v=e^{\\ln 7}$. Both log inputs are positive: $e^5>0$ and $7>0$.",
+   "answers": [
+    {
+     "u": "5",
+     "v": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Read the first log as a question about a power.",
+     "kind": "rewrite",
+     "before": "\\x{u=\\ln(e^5)} \\\\ v=e^{\\ln 7}",
+     "after": "\\x{e^u=e^5} \\\\ v=e^{\\ln 7}",
+     "legal": "the natural log of a positive number names its exponent in base $e$"
+    },
+    {
+     "do": "Compare the exponents.",
+     "kind": "rewrite",
+     "before": "\\x{e^u=e^5} \\\\ v=e^{\\ln 7}",
+     "after": "\\x{u=5} \\\\ v=e^{\\ln 7}",
+     "legal": "powers of $e$ increase as their real exponents increase, so equal powers have equal exponents"
+    },
+    {
+     "do": "Read the second power in log form.",
+     "kind": "rewrite",
+     "before": "u=5 \\\\ \\x{v=e^{\\ln 7}}",
+     "after": "u=5 \\\\ \\x{\\ln v=\\ln 7}",
+     "legal": "the power is positive and its exponent is the natural log of its value"
+    },
+    {
+     "do": "Compare the inputs.",
+     "kind": "rewrite",
+     "before": "u=5 \\\\ \\x{\\ln v=\\ln 7}",
+     "after": "u=5 \\\\ \\x{v=7}",
+     "legal": "the natural log is one to one on positive inputs"
+    }
+   ],
+   "end": "Check both readings: 5 is the exponent that gives $e^5$, and $\\ln 7$ is the exponent that gives 7."
+  },
+  {
+   "title": "Get the whole exponent down",
+   "problem": "Solve $e^{2x}=9$. The target 9 is positive, so you can take its natural log.",
+   "answers": [
+    {
+     "x": "\\frac{\\ln 9}{2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Take the natural log of each side.",
+     "kind": "both sides",
+     "before": "e^{2x}=9",
+     "after": "\\x{\\ln(e^{2x})}=\\x{\\ln 9}",
+     "op": "\\ln",
+     "legal": "both sides are positive and the natural log is one to one there"
+    },
+    {
+     "do": "Read off the exponent on the left.",
+     "kind": "evaluate",
+     "before": "\\x{\\ln(e^{2x})}=\\ln 9",
+     "after": "\\x{2x}=\\ln 9",
+     "legal": "the natural log asks which exponent on $e$ gives this power"
+    },
+    {
+     "do": "Divide by the coefficient of $x$.",
+     "kind": "both sides",
+     "before": "2x=\\ln 9",
+     "after": "\\frac{2x}{\\x{2}}=\\frac{\\ln 9}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Cancel the factor of 2.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{2x}{2}}=\\frac{\\ln 9}{2}",
+     "after": "\\x{x}=\\frac{\\ln 9}{2}",
+     "legal": "multiplying and then dividing by 2 leaves $x$ unchanged"
+    }
+   ],
+   "end": "Check the first line: $e^{2(\\ln 9/2)}=e^{\\ln 9}=9$."
+  },
+  {
+   "title": "Find what is left",
+   "problem": "A signal starts at 84 units and decays exponentially at a constant rate of $1/8$ per minute. Find the amount $a$ after 6 minutes. Use $A=A_0e^{-kt}$ with a positive starting amount.",
+   "given": "a>0",
+   "answers": [
+    {
+     "a": "84e^{-3/4}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Multiply the rate by the time, keeping the minus sign.",
+     "kind": "rewrite",
+     "before": "a=84e^{-\\x{(1/8)\\cdot 6}}",
+     "after": "a=84e^{-\\x{6/8}}",
+     "legal": "six copies of one eighth make six eighths"
+    },
+    {
+     "do": "Reduce the fraction.",
+     "kind": "cancel",
+     "before": "a=84e^{-\\x{6/8}}",
+     "after": "a=84e^{-\\x{3/4}}",
+     "legal": "dividing the numerator and denominator by 2 keeps their ratio",
+     "then": "The exact amount is $84e^{-3/4}$ units, about 39.68 units. Keep the power until you want the rounded amount."
+    }
+   ],
+   "end": "Check the factor in the model: $e^{-(1/8)\\cdot 6}=e^{-3/4}<1$, so the signal has fallen from 84 units."
+  },
+  {
+   "title": "Find when the signal reaches a target",
+   "problem": "A signal starts at 84 units and decays exponentially at a constant rate of $1/8$ per minute. When does it reach 28 units? Write $t$ for elapsed minutes, so $t\\ge 0$. Both amounts are positive.",
+   "given": "t \\ge 0",
+   "answers": [
+    {
+     "t": "8\\ln 3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide out the starting amount.",
+     "kind": "both sides",
+     "before": "84e^{-t/8}=28",
+     "after": "\\frac{84e^{-t/8}}{\\x{84}}=\\frac{28}{\\x{84}}",
+     "op": "\\div 84",
+     "legal": "the starting amount is nonzero"
+    },
+    {
+     "do": "Cancel the starting amount on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{84e^{-t/8}}{84}}=\\frac{28}{84}",
+     "after": "\\x{e^{-t/8}}=\\frac{28}{84}",
+     "legal": "multiplying and dividing by 84 leaves the power unchanged"
+    },
+    {
+     "do": "Reduce the fraction left.",
+     "kind": "cancel",
+     "before": "e^{-t/8}=\\x{\\frac{28}{84}}",
+     "after": "e^{-t/8}=\\x{\\frac{1}{3}}",
+     "legal": "84 is three times 28"
+    },
+    {
+     "do": "Switch to log form.",
+     "kind": "rewrite",
+     "before": "\\x{e^{-t/8}=\\frac{1}{3}}",
+     "after": "\\x{-t/8=\\ln(1/3)}",
+     "legal": "one third is positive and the natural log gives its exponent in base $e$"
+    },
+    {
+     "do": "Write the reciprocal as a power.",
+     "kind": "rewrite",
+     "before": "-t/8=\\ln(\\x{1/3})",
+     "after": "-t/8=\\ln(\\x{3^{-1}})",
+     "legal": "a power of negative one gives the reciprocal of a nonzero base"
+    },
+    {
+     "do": "Bring down the exponent.",
+     "kind": "rewrite",
+     "before": "-t/8=\\x{\\ln(3^{-1})}",
+     "after": "-t/8=\\x{-\\ln 3}",
+     "legal": "the log power rule applies because 3 is positive"
+    },
+    {
+     "do": "Multiply each side by negative eight.",
+     "kind": "both sides",
+     "before": "-t/8=-\\ln 3",
+     "after": "\\x{(-8)(-t/8)}=\\x{(-8)(-\\ln 3)}",
+     "op": "\\times(-8)",
+     "legal": "multiplication by a nonzero number preserves the solutions"
+    },
+    {
+     "do": "Simplify the products.",
+     "kind": "evaluate",
+     "before": "\\x{(-8)(-t/8)}=\\x{(-8)(-\\ln 3)}",
+     "after": "\\x{t}=\\x{8\\ln 3}",
+     "legal": "the negative factors give a positive product on each side and the eights cancel on the left",
+     "then": "The time is about 8.79 minutes. The log of one third was negative, just like the exponent."
+    }
+   ],
+   "end": "Check the target: $84e^{-(8\\ln 3)/8}=84e^{-\\ln 3}=84/3=28$."
+  },
+  {
+   "title": "Read a rate from a half-life",
+   "problem": "A sample starts at 76 grams and has a half-life of 18 hours. Assume exponential decay with a constant $k>0$ per hour. After 18 hours, 38 grams remain. Find $k$.",
+   "given": "k>0",
+   "answers": [
+    {
+     "k": "\\frac{\\ln 2}{18}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide by the starting mass.",
+     "kind": "both sides",
+     "before": "76e^{-18k}=38",
+     "after": "\\frac{76e^{-18k}}{\\x{76}}=\\frac{38}{\\x{76}}",
+     "op": "\\div 76",
+     "legal": "76 is nonzero"
+    },
+    {
+     "do": "Cancel the common factor on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{76e^{-18k}}{76}}=\\frac{38}{76}",
+     "after": "\\x{e^{-18k}}=\\frac{38}{76}",
+     "legal": "the numerator and denominator share the nonzero factor 76"
+    },
+    {
+     "do": "Reduce the mass ratio.",
+     "kind": "cancel",
+     "before": "e^{-18k}=\\x{\\frac{38}{76}}",
+     "after": "e^{-18k}=\\x{\\frac{1}{2}}",
+     "legal": "38 is half of 76",
+     "then": "This is where the 2 comes from. Every half-life leaves this same fraction."
+    },
+    {
+     "do": "Write the fraction as a power of 2.",
+     "kind": "rewrite",
+     "before": "e^{-18k}=\\x{\\frac{1}{2}}",
+     "after": "e^{-18k}=\\x{2^{-1}}",
+     "legal": "the reciprocal of 2 is its power of negative one"
+    },
+    {
+     "do": "Read the equation in log form.",
+     "kind": "rewrite",
+     "before": "\\x{e^{-18k}=2^{-1}}",
+     "after": "\\x{-18k=\\ln(2^{-1})}",
+     "legal": "the target is positive and the natural log names its exponent in base $e$"
+    },
+    {
+     "do": "Bring the negative one down.",
+     "kind": "rewrite",
+     "before": "-18k=\\x{\\ln(2^{-1})}",
+     "after": "-18k=\\x{-\\ln 2}",
+     "legal": "the log power rule applies because 2 is positive"
+    },
+    {
+     "do": "Divide by the coefficient of $k$.",
+     "kind": "both sides",
+     "before": "-18k=-\\ln 2",
+     "after": "\\frac{-18k}{\\x{-18}}=\\frac{-\\ln 2}{\\x{-18}}",
+     "op": "\\div(-18)",
+     "legal": "negative eighteen is nonzero"
+    },
+    {
+     "do": "Cancel the factors and signs.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{-18k}{-18}}=\\x{\\frac{-\\ln 2}{-18}}",
+     "after": "\\x{k}=\\x{\\frac{\\ln 2}{18}}",
+     "legal": "the coefficient cancels on the left and the two minus signs cancel on the right",
+     "then": "The rate is about 0.0385 per hour. For any positive half-life $H$, the same fraction gives $k=(\\ln 2)/H$."
+    }
+   ],
+   "end": "Check the original mass equation: $76e^{-18(\\ln 2/18)}=76e^{-\\ln 2}=38$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Evaluate $\\ln(e^{-11})$. The input is positive even though the exponent is negative.",
+   "given": "e^{-11}>0",
+   "lines": [
+    "\\ln(e^{-11})",
+    "\\x{-11\\ln e}",
+    "-11\\cdot\\x{1}",
+    "\\x{-11}"
+   ],
+   "move": "Bring the exponent in front, with its sign. The log of $e$ itself is $1$, because $e^1=e$.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify $e^{2\\ln b}$ for $b>0$.",
+   "given": "b>0",
+   "lines": [
+    "e^{2\\ln b}",
+    "e^{\\x{\\ln(b^2)}}",
+    "\\x{b^2}"
+   ],
+   "move": "The $2$ stands in front of the log. Put it back as an exponent first. Then ask which number $e$ reaches with that exponent.",
+   "answers": []
+  },
+  {
+   "problem": "Solve $e^x+6=19$. The isolated power must be positive.",
+   "lines": [
+    "e^x+6=19",
+    "e^x+6\\x{-6}=19\\x{-6}",
+    "e^x=13",
+    "x=\\ln 13"
+   ],
+   "move": "The 6 is outside the power. Subtract it before switching to log form. A log does not split across a sum.",
+   "answers": [
+    {
+     "x": "\\ln 13"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\ln(x+8)=1$ where $x+8>0$.",
+   "given": "x+8>0",
+   "lines": [
+    "\\ln(x+8)=1",
+    "\\x{x+8=e^1}",
+    "x+8=e",
+    "x=e-8"
+   ],
+   "move": "Here the log is already alone. Use its entire input as the value of the power.",
+   "answers": [
+    {
+     "x": "e-8"
+    }
+   ]
+  },
+  {
+   "problem": "A light starts at 64 lux and fades exponentially at a constant rate of $1/12$ per second, with no background light. What positive light level remains after 9 seconds?",
+   "given": "a>0",
+   "lines": [
+    "a=64e^{-(1/12)\\cdot 9}",
+    "a=64e^{-\\x{9/12}}",
+    "a=64e^{-3/4}"
+   ],
+   "move": "Name the unknown: let $a$ be the light level in lux after 9 seconds. You know the time, so multiply the rate by the time in the exponent.",
+   "answers": [
+    {
+     "a": "64e^{-3/4}"
+    }
+   ]
+  },
+  {
+   "problem": "A sample decays exponentially at a constant rate $k>0$ per day. After 14 days one quarter remains. Find $k$.",
+   "given": "k>0",
+   "lines": [
+    "e^{-14k}=\\frac{1}{4}",
+    "\\x{-14k=\\ln(1/4)}",
+    "-14k=\\ln(4^{-1})",
+    "-14k=-\\ln 4",
+    "\\frac{-14k}{-14}=\\frac{-\\ln 4}{-14}",
+    "k=\\frac{\\ln 4}{14}"
+   ],
+   "move": "You already have the positive fraction left. Switch to log form without dividing by a starting amount.",
+   "answers": [
+    {
+     "k": "\\frac{\\ln 4}{14}"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "log-form",
+  "log-power",
+  "negative-exponent",
+  "both-divide",
+  "both-add",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "Evaluate $\\ln(e^{1/6})$. The input is positive.",
+   "given": "e^{1/6}>0",
+   "level": "easy",
+   "hints": [
+    "Which base does the natural log use?",
+    "Read the exponent on that base, keeping the fraction together."
+   ],
+   "answer": "$\\frac{1}{6}$",
+   "check": [
+    "\\ln(e^{1/6})",
+    "\\frac{1}{6}"
+   ]
+  },
+  {
+   "problem": "Evaluate $e^{\\ln(3/11)}$. The fraction inside the log is positive.",
+   "level": "easy",
+   "hints": [
+    "Read the inner operation first.",
+    "What number does the exponent $\\ln(3/11)$ ask a power of $e$ to reach?"
+   ],
+   "answer": "$\\frac{3}{11}$",
+   "check": [
+    "e^{\\ln(3/11)}",
+    "\\frac{3}{11}"
+   ]
+  },
+  {
+   "problem": "Solve $e^{6x}+4=21$. Check that the power has a positive target before taking its log.",
+   "level": "medium",
+   "hints": [
+    "Which term sits outside the power?",
+    "Once the power is alone, write the entire exponent on one side in log form."
+   ],
+   "answer": "$x=\\frac{\\ln 17}{6}$",
+   "check": "e^{6x}+4=21",
+   "answers": [
+    {
+     "x": "\\frac{\\ln 17}{6}"
+    }
+   ]
+  },
+  {
+   "problem": "A capacitor starts at 48 volts. Assume exponential decay at a constant rate of $1/16$ per second. Find its positive voltage $v$ after 12 seconds.",
+   "given": "v>0",
+   "level": "medium",
+   "hints": [
+    "Which number multiplies the power, and which numbers go inside the exponent?",
+    "Reduce the product in the exponent before you consider a decimal."
+   ],
+   "answer": "$v=48e^{-3/4}$ volts",
+   "check": "v=48e^{-(1/16)\\cdot 12}",
+   "answers": [
+    {
+     "v": "48e^{-3/4}"
+    }
+   ]
+  },
+  {
+   "problem": "A light fades from 96 lux to 12 lux. Assume exponential decay at a constant rate of $1/7$ per minute and no background light. Find the elapsed time $t\\ge 0$.",
+   "given": "t \\ge 0",
+   "level": "exam",
+   "hints": [
+    "What fraction of the starting light is left?",
+    "The log of that fraction is negative. What coefficient of time does it equal when you use log form?"
+   ],
+   "answer": "$t=7\\ln 8$ minutes",
+   "check": "96e^{-t/7}=12",
+   "answers": [
+    {
+     "t": "7\\ln 8"
+    }
+   ]
+  },
+  {
+   "problem": "A sample starts at 62 grams and has a half-life of 15 days. Assume exponential decay with a constant $k>0$ per day. Find $k$.",
+   "given": "k>0",
+   "level": "exam",
+   "hints": [
+    "How much of the sample is left after 15 days?",
+    "Divide by the starting mass before taking a log. Keep the minus sign when you isolate the rate."
+   ],
+   "answer": "$k=\\frac{\\ln 2}{15}$ per day",
+   "check": "62e^{-15k}=31",
+   "answers": [
+    {
+     "k": "\\frac{\\ln 2}{15}"
+    }
+   ]
+  },
+  {
+   "problem": "A sensor reads 54 units now and 14 units 11 minutes later. Each reading includes a constant background of 6 units. Only the signal above background decays exponentially, with a constant $k>0$ per minute. Find $k$.",
+   "given": "k>0",
+   "level": "contest",
+   "hints": [
+    "Which part of each reading can actually fade?",
+    "Form the ratio using only those two signal amounts. Use it as the value of the power after 11 minutes."
+   ],
+   "answer": "$k=\\frac{\\ln 6}{11}$ per minute",
+   "check": "6+(54-6)e^{-11k}=14",
+   "answers": [
+    {
+     "k": "\\frac{\\ln 6}{11}"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "In $e^{4x}+7=23$, which single operation on both sides leaves the power alone on the left?",
+   "choices": [
+    "Take the natural log",
+    "Divide by 4",
+    "Subtract 7",
+    "Divide by 7"
+   ],
+   "right": 3,
+   "why": "Subtracting 7 leaves $e^{4x}=16$. Taking a log first would put the whole sum inside the log."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which exponent describes this decay?",
+   "problem": "A signal follows $A=A_0e^{-kt}$ with a constant $k=1/9$ per hour. You wait 6 hours.",
+   "choices": [
+    "$2/3$",
+    "$-2/3$",
+    "$-3/2$",
+    "$-1/54$"
+   ],
+   "right": 2,
+   "why": "The exponent is $-(1/9)\\cdot 6=-2/3$. Its sign makes the fraction left smaller than 1."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value is exact?",
+   "problem": "Solve $e^{8x}=15$.",
+   "choices": [
+    "$\\ln(15/8)$",
+    "$8\\ln 15$",
+    "$0.34$",
+    "$\\frac{\\ln 15}{8}$"
+   ],
+   "right": 4,
+   "why": "Log form gives $8x=\\ln 15$. The division by 8 happens outside the log. The decimal is close, but it has been rounded."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which decay constant fits?",
+   "problem": "A sample decays exponentially at a constant rate and has a half-life of 22 days. Use $A=A_0e^{-kt}$ with $A_0>0$.",
+   "choices": [
+    "$\\frac{\\ln 2}{22}$ per day",
+    "$-\\frac{\\ln 2}{22}$ per day",
+    "$\\frac{22}{\\ln 2}$ per day",
+    "$\\frac{\\ln 22}{2}$ per day"
+   ],
+   "right": 1,
+   "why": "After 22 days, $e^{-22k}=1/2$. Its exponent is $\\ln(1/2)=-\\ln 2$, so division by negative 22 gives a positive rate."
+  }
+ ]
+}

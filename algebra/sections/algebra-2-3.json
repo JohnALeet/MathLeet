@@ -1,0 +1,585 @@
+{
+ "kind": "section",
+ "section": "2.3",
+ "topic": "Composition",
+ "skill": "compose two functions",
+ "goal": "Read a composition from the inside out, write its rule, and find the inputs that give a chosen output.",
+ "useful": {
+  "why": "Sometimes the number you have is not the number a rule needs. One function can give you the input for the next.",
+  "when": "Look for one function inside another, or for a second rule that acts on the result of the first.",
+  "where": [
+   [
+    "Shopping",
+    "You know the marked price and the coupon amount. If tax applies to the price after the coupon, use that smaller price to find the total."
+   ],
+   [
+    "Packing",
+    "You know the number of full trays and the number of jars per tray. Find the jar count first. If each jar needs one label, you can then use the price per label to find the label cost."
+   ],
+   [
+    "Geometry",
+    "You know the perimeter of a square tile. Divide by four to find its side length, then square that length to find its area."
+   ]
+  ],
+  "without": "If you put the marked price straight into the tax rule, you calculate tax on money you will not spend."
+ },
+ "idea": "\\p{out}{(f \\circ g)(x)} = \\p{outer}{f}(\\p{inner}{g(\\p{input}{x})})",
+ "inwords": "$(f \\circ g)(x)$ means $f(g(x))$. Start with $x$. Use $g$ first, then put its whole output in parentheses wherever $x$ appears in the rule for $f$. The input $x$ must be allowed in $g$, and the output $g(x)$ must be allowed in $f$.",
+ "pieces": [
+  {
+   "id": "input",
+   "tex": "\\p{input}{x}",
+   "name": "starting input",
+   "means": "The value you give to the inside function."
+  },
+  {
+   "id": "inner",
+   "tex": "\\p{inner}{g(x)}",
+   "name": "inside output",
+   "means": "The value that passes from the first rule to the second."
+  },
+  {
+   "id": "outer",
+   "tex": "\\p{outer}{f}",
+   "name": "outside function",
+   "means": "The rule that receives the inside output."
+  },
+  {
+   "id": "out",
+   "tex": "\\p{out}{(f \\circ g)(x)}",
+   "name": "final output",
+   "means": "The value after both rules have acted in order."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "inner",
+   "from": [
+    "input"
+   ],
+   "how": "Put the starting input into the rule for $g$."
+  },
+  {
+   "to": "out",
+   "from": [
+    "inner",
+    "outer"
+   ],
+   "how": "Put the inside output into every input place in $f$."
+  }
+ ],
+ "back": [
+  {
+   "to": "inner",
+   "from": [
+    "out",
+    "outer"
+   ],
+   "how": "Set the outside rule equal to the final output. Find every allowed input to that rule that gives this output."
+  },
+  {
+   "to": "input",
+   "from": [
+    "inner"
+   ],
+   "how": "For each inside output you need, set $g(x)$ equal to it and solve for the allowed starting inputs."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.1",
+   "why": "You evaluated a function at a number. Here the number or expression you put in comes from another function."
+  },
+  {
+   "to": "1.2",
+   "why": "Substitution keeps the whole replacement together, even when the outside rule squares it."
+  },
+  {
+   "to": "1.1",
+   "why": "Once you write a composition as an equation in one letter, isolation can help you recover the input."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Follow one number",
+   "problem": "Use $f(x) = x^2$ and $g(x) = x-8$. Find $f(g(2))$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "x-8"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Start where the 2 goes.",
+     "kind": "plug in",
+     "before": "f(\\x{g(2)})",
+     "after": "f(\\x{2-8})",
+     "legal": "$g$ subtracts eight from its input"
+    },
+    {
+     "do": "Finish the subtraction.",
+     "kind": "evaluate",
+     "before": "f(\\x{2-8})",
+     "after": "f(\\x{-6})",
+     "legal": "eight less than two is negative six",
+     "then": "The outside function receives $-6$. It never receives the original 2."
+    },
+    {
+     "do": "Put the signed number into the square.",
+     "kind": "plug in",
+     "before": "\\x{f(-6)}",
+     "after": "\\x{(-6)^2}",
+     "legal": "$f$ squares its whole input"
+    },
+    {
+     "do": "Work out the square.",
+     "kind": "evaluate",
+     "before": "\\x{(-6)^2}",
+     "after": "\\x{36}",
+     "legal": "$(-6)(-6)=36$"
+    }
+   ],
+   "end": "Check the route in $f(g(2))$: the 2 gives $-6$, and $-6$ gives 36."
+  },
+  {
+   "title": "Follow an expression",
+   "problem": "Use $f(x) = x^2$ and $g(x) = x-8$. Write $(f \\circ g)(x)$ using only $x$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "x-8"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the circle as a nested function.",
+     "kind": "rewrite",
+     "before": "\\x{(f \\circ g)(x)}",
+     "after": "\\x{f(g(x))}",
+     "legal": "the circle puts the function on its right inside the one on its left"
+    },
+    {
+     "do": "Fill in the inside output.",
+     "kind": "plug in",
+     "before": "f(\\x{g(x)})",
+     "after": "f(\\x{x-8})",
+     "legal": "$g(x)=x-8$"
+    },
+    {
+     "do": "Square everything that reached $f$.",
+     "kind": "plug in",
+     "before": "\\x{f(x-8)}",
+     "after": "\\x{(x-8)^2}",
+     "legal": "the input to the square is the entire difference",
+     "then": "You can leave the parentheses in your answer. They show what gets squared."
+    }
+   ],
+   "end": "At $x=2$, both $(f \\circ g)(2)$ and $(2-8)^2$ give 36."
+  },
+  {
+   "title": "Send the same input the other way",
+   "problem": "Keep $f(x) = x^2$ and $g(x) = x-8$. This time write $g(f(x))$ using only $x$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "x-8"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Read the name next to the starting input.",
+     "kind": "plug in",
+     "before": "g(\\x{f(x)})",
+     "after": "g(\\x{x^2})",
+     "legal": "$f$ sends $x$ to $x^2$"
+    },
+    {
+     "do": "Use that square as the input to $g$.",
+     "kind": "plug in",
+     "before": "\\x{g(x^2)}",
+     "after": "\\x{(x^2)-8}",
+     "legal": "$g$ subtracts eight from the value it receives"
+    },
+    {
+     "do": "Leave the square as one term.",
+     "kind": "rewrite",
+     "before": "\\x{(x^2)}-8",
+     "after": "\\x{x^2}-8",
+     "legal": "the exponent already applies only to $x$"
+    }
+   ],
+   "end": "At $x=2$, you get $g(f(2))=g(4)=-4$, while the other order gave 36."
+  },
+  {
+   "title": "Find the input from the output",
+   "problem": "Use $f(x) = x-8$ and $g(x) = 6x$. Solve $f(g(x))=34$.",
+   "functions": {
+    "f(x)": "x-8",
+    "g(x)": "6x"
+   },
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write what reaches $f$.",
+     "kind": "plug in",
+     "before": "f(\\x{g(x)})=34",
+     "after": "f(\\x{6x})=34",
+     "legal": "$g(x)=6x$"
+    },
+    {
+     "do": "Use the outside rule.",
+     "kind": "plug in",
+     "before": "\\x{f(6x)}=34",
+     "after": "\\x{(6x)-8}=34",
+     "legal": "the outside rule subtracts eight from its input"
+    },
+    {
+     "do": "Remove the parentheses around the product.",
+     "kind": "rewrite",
+     "before": "\\x{(6x)}-8=34",
+     "after": "\\x{6x}-8=34",
+     "legal": "the product is already one term"
+    },
+    {
+     "do": "Undo the subtraction.",
+     "kind": "both sides",
+     "before": "6x-8=34",
+     "after": "6x-8\\x{+8}=34\\x{+8}",
+     "op": "+8",
+     "legal": "adding the same amount to both sides preserves equality"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "\\x{6x-8+8}=34+8",
+     "after": "\\x{6x}=34+8",
+     "legal": "subtracting eight and adding it back leaves the product unchanged"
+    },
+    {
+     "do": "Find the output that $g$ had to give.",
+     "kind": "evaluate",
+     "before": "6x=\\x{34+8}",
+     "after": "6x=\\x{42}",
+     "legal": "thirty four plus eight is forty two"
+    },
+    {
+     "do": "Undo the multiplication.",
+     "kind": "both sides",
+     "before": "6x=42",
+     "after": "\\frac{6x}{\\x{6}}=\\frac{42}{\\x{6}}",
+     "op": "\\div 6",
+     "legal": "six is nonzero so division by six preserves equality"
+    },
+    {
+     "do": "Cancel the factor on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{6x}{6}}=\\frac{42}{6}",
+     "after": "\\x{x}=\\frac{42}{6}",
+     "legal": "six divided by six is one"
+    },
+    {
+     "do": "Read off the starting input.",
+     "kind": "evaluate",
+     "before": "x=\\x{\\frac{42}{6}}",
+     "after": "x=\\x{7}",
+     "legal": "$6\\cdot7=42$"
+    }
+   ],
+   "end": "Check in the first line: $f(g(7))=f(42)=34$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Use $f(x) = 14-x$ and $g(x) = x^2$. Find $f(g(-4))$.",
+   "functions": {
+    "f(x)": "14-x",
+    "g(x)": "x^2"
+   },
+   "lines": [
+    "f(g(-4))",
+    "f(\\x{(-4)^2})",
+    "f(\\x{16})",
+    "\\x{14-16}",
+    "\\x{-2}"
+   ],
+   "move": "The negative number enters $g$ first. Keep its sign inside the square.",
+   "answers": []
+  },
+  {
+   "problem": "Use $f(x) = x+13$ and $g(x) = 7x$. Write $(g \\circ f)(x)$ without function names.",
+   "functions": {
+    "f(x)": "x+13",
+    "g(x)": "7x"
+   },
+   "lines": [
+    "(g \\circ f)(x)",
+    "\\x{g(f(x))}",
+    "g(\\x{x+13})",
+    "\\x{7(x+13)}"
+   ],
+   "move": "Start with the function to the right of the circle. Its name goes next to $x$ when you write the parentheses.",
+   "answers": []
+  },
+  {
+   "problem": "Use $f(x) = x^2+x$ and $g(x) = x-11$. Write $f(g(x))$ without expanding.",
+   "functions": {
+    "f(x)": "x^2+x",
+    "g(x)": "x-11"
+   },
+   "lines": [
+    "f(g(x))",
+    "f(\\x{x-11})",
+    "\\x{(x-11)^2+(x-11)}"
+   ],
+   "move": "Read the inside output first. Then look for both input places in the outside rule. Each gets the same expression.",
+   "answers": []
+  },
+  {
+   "problem": "Use $f(x) = \\sqrt{x}$ and $g(x) = 17-x$. Find $f(g(17))$ over the real numbers.",
+   "functions": {
+    "f(x)": "\\sqrt{x}",
+    "g(x)": "17-x"
+   },
+   "lines": [
+    "f(g(17))",
+    "f(\\x{17-17})",
+    "f(\\x{0})",
+    "\\x{\\sqrt{0}}",
+    "\\x{0}"
+   ],
+   "move": "Find what will go under the square root. That number must be at least zero, even though the subtraction accepts any real input.",
+   "answers": []
+  },
+  {
+   "problem": "Use $f(x) = x^2$ and $g(x) = x+12$. Solve $f(g(x))=0$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "x+12"
+   },
+   "lines": [
+    "f(g(x))=0",
+    "f(\\x{x+12})=0",
+    "\\x{(x+12)^2}=0",
+    "\\x{x+12}=0",
+    "\\x{x}=\\x{-12}"
+   ],
+   "move": "Write down the inside output. Once you see what is squared, ask which real number has square zero.",
+   "answers": [
+    {
+     "x": "-12"
+    }
+   ]
+  },
+  {
+   "problem": "A coat is marked at 84 dollars. A coupon takes 14 dollars off, using $g(x) = x-14$. Sales tax is 8 percent of the discounted price, so use $f(x) = 1.08x$. There are no other charges. What do you pay?",
+   "functions": {
+    "f(x)": "1.08x",
+    "g(x)": "x-14"
+   },
+   "lines": [
+    "p=f(g(84))",
+    "p=f(\\x{84-14})",
+    "p=f(\\x{70})",
+    "p=\\x{1.08(70)}",
+    "p=\\x{75.60}"
+   ],
+   "move": "Name the amount you pay $p$, in dollars. Tax applies after the coupon, so the coupon rule goes inside.",
+   "answers": [
+    {
+     "p": "75.60"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Use $f(x) = x+19$ and $g(x) = 8x$. Find $f(g(-2))$.",
+   "functions": {
+    "f(x)": "x+19",
+    "g(x)": "8x"
+   },
+   "level": "easy",
+   "hints": [
+    "Which function receives the negative number?",
+    "Keep the sign of the product when you pass it to the addition rule."
+   ],
+   "check": [
+    "f(g(-2))",
+    "3"
+   ],
+   "answer": "$3$"
+  },
+  {
+   "problem": "Use $f(x) = 18-x$ and $g(x) = x^2$. Find $(g \\circ f)(11)$.",
+   "functions": {
+    "f(x)": "18-x",
+    "g(x)": "x^2"
+   },
+   "level": "easy",
+   "hints": [
+    "Write the circle using parentheses.",
+    "Does the square act on 11 or on the result of the subtraction?"
+   ],
+   "check": [
+    "(g \\circ f)(11)",
+    "49"
+   ],
+   "answer": "$49$"
+  },
+  {
+   "problem": "Use $f(x) = x^2$ and $g(x) = 13-x$. Write $f(g(x))$ without function names.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "13-x"
+   },
+   "level": "medium",
+   "hints": [
+    "Write the value that reaches the outside function.",
+    "Draw parentheses around the full input before adding the exponent."
+   ],
+   "check": [
+    "f(g(x))",
+    "(13-x)^2"
+   ],
+   "answer": "$(13-x)^2$"
+  },
+  {
+   "problem": "Use $f(x) = 8x+11$ and $g(x) = x-7$. Expand $g(f(x))$ and collect the constants.",
+   "functions": {
+    "f(x)": "8x+11",
+    "g(x)": "x-7"
+   },
+   "level": "medium",
+   "hints": [
+    "Which rule receives the original $x$?",
+    "Keep the inside output in parentheses while you write the subtraction."
+   ],
+   "check": [
+    "g(f(x))",
+    "8x+4"
+   ],
+   "answer": "$8x+4$"
+  },
+  {
+   "problem": "Use $f(x) = 7x$ and $g(x) = x-11$. Solve $f(g(x))=63$.",
+   "functions": {
+    "f(x)": "7x",
+    "g(x)": "x-11"
+   },
+   "level": "medium",
+   "hints": [
+    "What expression does the seven multiply?",
+    "Undo the outside multiplication before you undo the inside subtraction."
+   ],
+   "check": "f(g(x))=63",
+   "answers": [
+    {
+     "x": "20"
+    }
+   ],
+   "answer": "$x=20$"
+  },
+  {
+   "problem": "Use $f(x) = x^2$ and $g(x) = 2x-13$. Find every real input for which $f(g(x))=81$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "2x-13"
+   },
+   "level": "exam",
+   "hints": [
+    "Can two different inputs to the outside rule give the same square?",
+    "Make a separate equation for each possible value of the inside output."
+   ],
+   "check": "f(g(x))=81",
+   "answers": [
+    {
+     "x": "2"
+    },
+    {
+     "x": "11"
+    }
+   ],
+   "answer": "$x=2$ or $x=11$"
+  },
+  {
+   "problem": "Use $f(x) = x^2$ and $g(x) = x+14$. Find every real input where $f(g(x))=g(f(x))$.",
+   "functions": {
+    "f(x)": "x^2",
+    "g(x)": "x+14"
+   },
+   "level": "contest",
+   "hints": [
+    "Write the two routes separately. Which route squares a sum?",
+    "Expand that square as a product. Look for a term you can subtract from both sides."
+   ],
+   "check": "f(g(x))=g(f(x))",
+   "answers": [
+    {
+     "x": "-\\frac{13}{2}"
+    }
+   ],
+   "answer": "$x=-\\frac{13}{2}$"
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Use $f(x) = x+12$ and $g(x) = x^2$. Which move evaluates just the inside function in $(f \\circ g)(-3)$?",
+   "choices": [
+    "Add 12 to $-3$.",
+    "Square $-3$.",
+    "Multiply $f(-3)$ by $g(-3)$.",
+    "Square $f(-3)$."
+   ],
+   "right": 2,
+   "why": "The circle means $f(g(-3))$. The original input goes to $g$, so the inside step is $(-3)^2$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression keeps the whole inside output in its input place?",
+   "problem": "Use $f(x) = x^2$ and $g(x) = x+17$. Find $f(g(x))$.",
+   "choices": [
+    "$x^2+17$",
+    "$x^2(x+17)$",
+    "$x+17^2$",
+    "$(x+17)^2$"
+   ],
+   "right": 4,
+   "why": "The input to $f$ is $x+17$. Both terms go inside the parentheses before you square."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which condition gives exactly the allowed real inputs to $f(g(x))$?",
+   "problem": "Use $f(x) = \\sqrt{x}$ and $g(x) = 12-x$.",
+   "choices": [
+    "$x\\le 12$",
+    "$x\\ge 0$",
+    "$x<12$",
+    "$x\\ge 12$"
+   ],
+   "right": 1,
+   "why": "The subtraction accepts every real $x$. Its output must satisfy $12-x\\ge 0$ for the square root. At $x=12$, the square root receives zero, which is allowed."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which starting input gives the stated output?",
+   "problem": "Use $f(x) = 4x$ and $g(x) = x+7$. Solve $f(g(x))=68$.",
+   "choices": [
+    "$17$",
+    "$24$",
+    "$10$",
+    "$\\frac{61}{4}$"
+   ],
+   "right": 3,
+   "why": "The inside output must be $68/4=17$. You need $x+7=17$, so $x=10$. Going forward, 10 gives 17 and then 68."
+  }
+ ]
+}

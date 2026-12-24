@@ -71,7 +71,7 @@ let stay = tapMode && args.contains("--stay")   // keep watching after each phot
 args.removeAll { $0 == "--stay" }
 // --webcam with --rehearse or --file means the picture isn't from Desk View.
 if args.contains("--webcam") { deskView = false; args.removeAll { $0 == "--webcam" } }
-// --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests.
+// --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests. A line "page PHOTO" puts another photo of the same size in its place.
 var rehearsal: String?
 if let i = args.firstIndex(of: "--rehearse"), i + 1 < args.count { rehearsal = args[i + 1]; args.removeSubrange(i...(i + 1)) }
 // --tap-log FILE saves "time x y confidence reach" for each frame, with four more numbers for a second hand, numbers only, to find out why taps are missed.
@@ -210,17 +210,23 @@ func show(_ director: Director) {
 }
 
 if let rehearsal {
-    guard let image = CIImage(contentsOf: URL(fileURLWithPath: rehearsal)) else { fail("could not open \(rehearsal)", code: 2) }
-    var made: CVPixelBuffer?
-    CVPixelBufferCreate(nil, Int(image.extent.width), Int(image.extent.height), kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &made)
-    guard let pixels = made else { fail("could not prepare \(rehearsal)") }
-    ciContext.render(image, to: pixels)
+    func picture(_ path: String) -> CVPixelBuffer {
+        guard let image = CIImage(contentsOf: URL(fileURLWithPath: path)) else { fail("could not open \(path)", code: 2) }
+        var made: CVPixelBuffer?
+        CVPixelBufferCreate(nil, Int(image.extent.width), Int(image.extent.height), kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &made)
+        guard let pixels = made else { fail("could not prepare \(path)") }
+        ciContext.render(image, to: pixels)
+        return pixels
+    }
+    let first = picture(rehearsal)
     let frames = DispatchQueue(label: "deskshot.frames"), director = Director(session: AVCaptureSession(), voice: voice, tapMode: tapMode)
     // Practice without a camera: nothing is filmed, and everything runs 50 times as fast.
     if let practice { let run = Practice(film: AVCaptureMovieFileOutput(), to: practice, director: director); run.pace = 0.02; run.begin(); show(director) }
     DispatchQueue(label: "deskshot.rehearsal").asyncAfter(deadline: .now() + 0.5) {
         let start = ProcessInfo.processInfo.systemUptime
+        var pixels = first
         while let line = readLine() {
+            if line.hasPrefix("page ") { pixels = picture(String(line.dropFirst(5))); continue }
             let n = line.split(separator: " ").compactMap { Double($0) }
             guard let t = n.first else { continue }
             let wait = start + t - ProcessInfo.processInfo.systemUptime

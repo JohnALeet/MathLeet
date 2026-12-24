@@ -47,7 +47,7 @@ Good light and dark ink help.
 4. A window shows your photo, then each line as it is checked. It should tell you to look at line 2 again.
 5. Fix the line on paper. Double tap again.
 
-Stuck? Double tap the same spot for a hint. To get the answer for one line, double tap, slide along the line, and hold still.
+Every double tap is a new check. Stuck? Press **Get a hint** on the screen. To get the answer for one line, double tap, slide along the line, and hold still.
 
 In Settings, "How much help" goes from 1, only whether you are on track, to 4, which explains the idea. It starts at 2, which names the line.
 

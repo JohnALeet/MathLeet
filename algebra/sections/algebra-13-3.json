@@ -1,0 +1,504 @@
+{
+ "kind": "section",
+ "section": "13.3",
+ "topic": "Logarithmic Identities",
+ "skill": "rewrite logarithms",
+ "goal": "Use exponent rules to explain the product, quotient and power rules for logs. Change the base of a log and recognize when a log must stay together.",
+ "useful": {
+  "why": "A log tells you an exponent. If you know the exponents for two factors, you can find the exponent for their product without multiplying the factors first.",
+  "when": "Look just inside the log. Is the last operation a multiplication, a division or a power? If you see addition, keep the sum together. Before you split a log, check that each new log has a positive input.",
+  "where": [
+   [
+    "Sound",
+    "Two amplifier stages multiply signal power by 8 and then by 16. If no power is lost between stages, you can add their base 2 logs to find how many doublings the whole signal gains."
+   ],
+   [
+    "Photography",
+    "Two filters transmit one quarter and one eighth of the light that reaches them. If each keeps its stated transmission when stacked, their transmissions multiply. Adding their losses in stops tells you how many times you must double the exposure time to compensate, with all other settings fixed."
+   ],
+   [
+    "Savings",
+    "Suppose an account grows by a constant factor of $1.04$ each year, with no fees, deposits or withdrawals. To find the first year when the balance has doubled, you can calculate $\\log_{1.04}(2)$ using base 10 logs and round up to a whole year."
+   ]
+  ],
+  "without": "Knowing the log of each factor would still leave you with a separate calculation for the log of the whole product."
+ },
+ "idea": "\\p{product}{\\log_{7}(49\\cdot343)}=\\p{power}{\\log_{7}(7^{2+3})}=\\p{sum}{2+3}",
+ "inwords": "You can write each factor as a power of seven. Multiplying those powers adds their exponents. The log reads that sum back to you.",
+ "pieces": [
+  {
+   "id": "product",
+   "tex": "\\p{product}{\\log_{7}(49\\cdot343)}",
+   "name": "the log of the product",
+   "means": "You want the exponent for the two positive factors taken together."
+  },
+  {
+   "id": "power",
+   "tex": "\\p{power}{\\log_{7}(7^{2+3})}",
+   "name": "one power inside",
+   "means": "Both factors used the same base, so their exponents fit into one power."
+  },
+  {
+   "id": "sum",
+   "tex": "\\p{sum}{2+3}",
+   "name": "the sum of the logs",
+   "means": "The first exponent is the log of 49. The second is the log of 343."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "product"
+   ],
+   "to": "power",
+   "how": "Write 49 and 343 as powers of seven. Keep the base and add the exponents."
+  },
+  {
+   "from": [
+    "power"
+   ],
+   "to": "sum",
+   "how": "Read the exponent of seven. Leave the two contributions visible."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "sum"
+   ],
+   "to": "power",
+   "how": "Write the sum as the exponent of seven inside a base seven log."
+  },
+  {
+   "from": [
+    "power"
+   ],
+   "to": "product",
+   "how": "Split the power into $7^2\\cdot7^3$ and evaluate each factor."
+  }
+ ],
+ "links": [
+  {
+   "to": "13.2",
+   "why": "The definition of a log lets you pass from a positive number to its exponent and back."
+  },
+  {
+   "to": "0.4",
+   "why": "The rules for multiplying, dividing and raising powers explain the three corresponding log identities."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Multiply the powers, then read the exponent",
+   "problem": "Start with $49=7^2$ and $343=7^3$. Their product is $7^2\\cdot7^3=7^{2+3}$, so its base seven log is $2+3$. Now take $M>0$ and $N>0$, with $b>0$ and $b\\ne1$. Write $M=b^p$ and $N=b^q$. This means $p=\\log_b(M)$ and $q=\\log_b(N)$. Use those exponents to expand $\\log_b(MN)$.",
+   "given": "M>0, N>0, b>0, b\\ne1",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the first factor as a power.",
+     "kind": "plug in",
+     "before": "\\log_b(\\x{M}N)",
+     "after": "\\log_b(\\x{b^{\\log_b(M)}}N)",
+     "legal": "a positive number equals the base raised to its log when the base is positive and different from one"
+    },
+    {
+     "do": "Write the second factor as a power of the same base.",
+     "kind": "plug in",
+     "before": "\\log_b(b^{\\log_b(M)}\\x{N})",
+     "after": "\\log_b(b^{\\log_b(M)}\\x{b^{\\log_b(N)}})",
+     "legal": "the second factor is positive too, so its log gives its exponent"
+    },
+    {
+     "do": "Multiply the powers inside the log.",
+     "kind": "rewrite",
+     "before": "\\log_b(\\x{b^{\\log_b(M)}b^{\\log_b(N)}})",
+     "after": "\\log_b(\\x{b^{\\log_b(M)+\\log_b(N)}})",
+     "legal": "powers of the same positive base multiply by adding their exponents",
+     "then": "In the shorter names, you have $MN=b^pb^q=b^{p+q}$."
+    },
+    {
+     "do": "Read the exponent.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_b(b^{\\log_b(M)+\\log_b(N)})}",
+     "after": "\\x{\\log_b(M)+\\log_b(N)}",
+     "legal": "a log reads the exponent of its own valid base"
+    }
+   ],
+   "end": "Check the original product: $49\\cdot343=16807=7^5$, and the two logs give $2+3=5$."
+  },
+  {
+   "title": "Divide the powers in order",
+   "problem": "For $625=5^4$ and $25=5^2$, the quotient is $5^4/5^2=5^{4-2}$. Its log is $4-2$. Now let $M>0$ and $N>0$, with $b>0$ and $b\\ne1$. Expand $\\log_b(M/N)$.",
+   "given": "M>0, N>0, b>0, b\\ne1",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the numerator as a power.",
+     "kind": "plug in",
+     "before": "\\log_b(\\frac{\\x{M}}{N})",
+     "after": "\\log_b(\\frac{\\x{b^{\\log_b(M)}}}{N})",
+     "legal": "the numerator is positive and the log has a positive base different from one"
+    },
+    {
+     "do": "Write the denominator as a power.",
+     "kind": "plug in",
+     "before": "\\log_b(\\frac{b^{\\log_b(M)}}{\\x{N}})",
+     "after": "\\log_b(\\frac{b^{\\log_b(M)}}{\\x{b^{\\log_b(N)}}})",
+     "legal": "the denominator is positive, so its log gives its exponent in this base"
+    },
+    {
+     "do": "Divide the powers. Start with the exponent on top.",
+     "kind": "rewrite",
+     "before": "\\log_b(\\x{\\frac{b^{\\log_b(M)}}{b^{\\log_b(N)}}})",
+     "after": "\\log_b(\\x{b^{\\log_b(M)-\\log_b(N)}})",
+     "legal": "dividing powers of the same positive base subtracts the denominator exponent from the numerator exponent"
+    },
+    {
+     "do": "Read the exponent, including its minus sign.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_b(b^{\\log_b(M)-\\log_b(N)})}",
+     "after": "\\x{\\log_b(M)-\\log_b(N)}",
+     "legal": "a log reads the exponent of its own valid base"
+    }
+   ],
+   "end": "Check the original quotient: $625/25=25=5^2$, and $4-2=2$."
+  },
+  {
+   "title": "Raise a power to another power",
+   "problem": "Since $81=3^4$, you have $81^3=(3^4)^3=3^{4\\cdot3}$. Its base three log is $4\\cdot3$. Now take any real $r$ and any $M>0$, with $b>0$ and $b\\ne1$. Expand $\\log_b(M^r)$.",
+   "given": "M>0, b>0, b\\ne1",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the positive input as a power. Keep the outer exponent.",
+     "kind": "plug in",
+     "before": "\\log_b(\\x{M}^{r})",
+     "after": "\\log_b(\\x{(b^{\\log_b(M)})}^{r})",
+     "legal": "a positive number equals the base raised to its log for this positive base different from one"
+    },
+    {
+     "do": "Multiply the two exponents.",
+     "kind": "rewrite",
+     "before": "\\log_b(\\x{(b^{\\log_b(M)})^{r}})",
+     "after": "\\log_b(\\x{b^{r\\log_b(M)}})",
+     "legal": "raising a power of a positive base to a real power multiplies the exponents"
+    },
+    {
+     "do": "Read the whole exponent.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_b(b^{r\\log_b(M)})}",
+     "after": "\\x{r\\log_b(M)}",
+     "legal": "the log and the power use the same valid base"
+    }
+   ],
+   "end": "Check the original power: $81^3=531441=3^{12}$, and $3\\log_3(81)=3\\cdot4=12$."
+  },
+  {
+   "title": "Measure the same exponent in another base",
+   "problem": "To find $\\log_9(27)$ using base three, notice that $27=3^3$ and $9=3^2$. Each power of nine counts for two powers of three, so you need $3/2$ powers of nine. Now change $\\log_b(M)$ to base $c$. You need $M>0$. Both bases must be positive and different from one.",
+   "given": "M>0, b>0, b\\ne1, c>0, c\\ne1",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Multiply by a fraction equal to one.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_b(M)}",
+     "after": "\\x{\\log_b(M)\\frac{\\log_c(b)}{\\log_c(b)}}",
+     "legal": "both bases are valid and $b\\ne1$, so $\\log_c(b)$ exists and is not zero"
+    },
+    {
+     "do": "Write the multiplication in the numerator.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_b(M)\\frac{\\log_c(b)}{\\log_c(b)}}",
+     "after": "\\x{\\frac{\\log_b(M)\\log_c(b)}{\\log_c(b)}}",
+     "legal": "multiplying a fraction by a number multiplies its numerator"
+    },
+    {
+     "do": "Use the power rule backward in the numerator.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{\\log_b(M)\\log_c(b)}}{\\log_c(b)}",
+     "after": "\\frac{\\x{\\log_c(b^{\\log_b(M)})}}{\\log_c(b)}",
+     "legal": "the input $b$ is positive, so the coefficient can become its exponent"
+    },
+    {
+     "do": "Read the number named by that power.",
+     "kind": "rewrite",
+     "before": "\\frac{\\log_c(\\x{b^{\\log_b(M)}})}{\\log_c(b)}",
+     "after": "\\frac{\\log_c(\\x{M})}{\\log_c(b)}",
+     "legal": "raising the valid old base to the log of a positive input returns that input",
+     "then": "The old input stays on top. The old base goes below it. Both logs use the new base."
+    }
+   ],
+   "end": "Check the first log: $9^{3/2}=(\\sqrt{9})^3=27$, so the ratio $3/2$ gives the required exponent."
+  },
+  {
+   "title": "Test a plus sign",
+   "problem": "Does $\\log_2(8+8)$ equal $\\log_2(8)+\\log_2(8)$? Subtract the proposed sum of logs and see whether you get zero. All the inputs are positive, and two is a positive base different from one.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Add inside the first log.",
+     "kind": "evaluate",
+     "before": "\\log_2(\\x{8+8})-(\\log_2(8)+\\log_2(8))",
+     "after": "\\log_2(\\x{16})-(\\log_2(8)+\\log_2(8))",
+     "legal": "eight plus eight is sixteen"
+    },
+    {
+     "do": "Read the exponent for sixteen.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_2(16)}-(\\log_2(8)+\\log_2(8))",
+     "after": "\\x{4}-(\\log_2(8)+\\log_2(8))",
+     "legal": "$2^4=16$"
+    },
+    {
+     "do": "Read the same exponent in both remaining logs.",
+     "kind": "evaluate",
+     "before": "4-(\\x{\\log_2(8)}+\\x{\\log_2(8)})",
+     "after": "4-(\\x{3}+\\x{3})",
+     "legal": "$2^3=8$"
+    },
+    {
+     "do": "Add inside the parentheses.",
+     "kind": "evaluate",
+     "before": "4-(\\x{3+3})",
+     "after": "4-(\\x{6})",
+     "legal": "three plus three is six"
+    },
+    {
+     "do": "Find the difference.",
+     "kind": "evaluate",
+     "before": "\\x{4-(6)}",
+     "after": "\\x{-2}",
+     "legal": "four minus six is negative two"
+    }
+   ],
+   "end": "In the original comparison the log of the sum is four and the sum of the logs is six, so splitting at a plus sign fails."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Expand $\\log_{11}(121x)$ for $x>0$. Both factors are positive and eleven is a valid base.",
+   "given": "x>0",
+   "answers": [],
+   "lines": [
+    "\\log_{11}(121x)",
+    "\\x{\\log_{11}(121)+\\log_{11}(x)}",
+    "\\x{2}+\\log_{11}(x)"
+   ],
+   "move": "You see a product inside one log. Split it before you look for a known power."
+  },
+  {
+   "problem": "Simplify $\\log_7(x/343)$ for $x>0$. Seven is a valid base and both parts of the quotient are positive.",
+   "given": "x>0",
+   "answers": [],
+   "lines": [
+    "\\log_7(\\frac{x}{343})",
+    "\\x{\\log_7(x)-\\log_7(343)}",
+    "\\log_7(x)-\\x{3}"
+   ],
+   "move": "Keep the log of the numerator first. The denominator tells you which log to subtract."
+  },
+  {
+   "problem": "Write $\\log_5(x^{-4})$ as a multiple of a log for $x>0$. Five is a valid base.",
+   "given": "x>0",
+   "answers": [],
+   "lines": [
+    "\\log_5(x^{-4})",
+    "\\log_5(\\x{(5^{\\log_5(x)})}^{-4})",
+    "\\log_5(\\x{5^{-4\\log_5(x)}})",
+    "\\x{-4\\log_5(x)}"
+   ],
+   "move": "Write $x$ as $5$ raised to its own log. Then the two exponents multiply, and the minus sign comes along."
+  },
+  {
+   "problem": "Write $\\log_3(14)-\\log_3(7)$ as one log. Both inputs are positive and the valid bases match.",
+   "answers": [],
+   "lines": [
+    "\\log_3(14)-\\log_3(7)",
+    "\\x{\\log_3(\\frac{14}{7})}",
+    "\\log_3(\\x{2})"
+   ],
+   "move": "You see subtraction outside two logs. Read the quotient identity backward."
+  },
+  {
+   "problem": "Find $\\log_{25}(125)$ using base five. The input is positive and both bases are positive and different from one.",
+   "answers": [],
+   "lines": [
+    "\\log_{25}(125)",
+    "\\x{\\frac{\\log_5(125)}{\\log_5(25)}}",
+    "\\frac{\\x{3}}{\\log_5(25)}",
+    "\\frac{3}{\\x{2}}"
+   ],
+   "move": "You want a different base. Put the log of the old base in the denominator."
+  },
+  {
+   "problem": "A recording lasts 32 minutes and a second lasts 32 minutes. You play them in sequence with no gap or overlap. How many doublings take one minute to their total duration? The duration ratio is positive and two is a valid base.",
+   "answers": [
+    {
+     "d": "6"
+    }
+   ],
+   "lines": [
+    "d=\\log_2(32+32)",
+    "d=\\log_2(\\x{64})",
+    "d=\\x{6}"
+   ],
+   "move": "Name the doubling count $d$. The ratio to one minute is the sum of the two minute counts, so add before you take the log."
+  }
+ ],
+ "rewrites": [
+  "log-product",
+  "log-power",
+  "log-form",
+  "multiply-powers",
+  "power-of-power"
+ ],
+ "paper": [
+  {
+   "problem": "Evaluate $\\log_3(81\\cdot27)$. Both factors are positive and three is a valid base.",
+   "level": "easy",
+   "hints": [
+    "Which powers of three do you recognize?",
+    "When the powers multiply, what happens to their exponents?"
+   ],
+   "answer": "$7$",
+   "check": [
+    "\\log_3(81\\cdot27)",
+    "7"
+   ]
+  },
+  {
+   "problem": "Evaluate $\\log_5(25/625)$. Both inputs are positive and five is a valid base.",
+   "level": "easy",
+   "hints": [
+    "The fraction is less than one. What sign should its log have in base five?",
+    "Write the exponent for the numerator first, then subtract the exponent for the denominator."
+   ],
+   "answer": "$-2$",
+   "check": [
+    "\\log_5(\\frac{25}{625})",
+    "-2"
+   ]
+  },
+  {
+   "problem": "Expand $\\log_7(49x^3)$ for $x>0$. Seven is a valid base.",
+   "given": "x>0",
+   "level": "medium",
+   "hints": [
+    "What operation joins 49 to the rest of the input?",
+    "After you split the product, which log still contains a power?"
+   ],
+   "answer": "$2+3\\log_7(x)$",
+   "check": [
+    "\\log_7(49x^3)",
+    "2+3\\log_7(x)"
+   ]
+  },
+  {
+   "problem": "Write $2\\log_{11}(x)-\\log_{11}(13)$ as one log for $x>0$. Both inputs are positive and the valid bases match.",
+   "given": "x>0",
+   "level": "medium",
+   "hints": [
+    "Which coefficient can become an exponent?",
+    "Once both coefficients are one, use the sign between the logs to decide how to join their inputs."
+   ],
+   "answer": "$\\log_{11}(x^2/13)$",
+   "check": [
+    "2\\log_{11}(x)-\\log_{11}(13)",
+    "\\log_{11}(\\frac{x^2}{13})"
+   ]
+  },
+  {
+   "problem": "Evaluate $\\log_{125}(1/25)$ using base five. The input is positive and both bases are positive and different from one.",
+   "level": "exam",
+   "hints": [
+    "Which power of five is the old base?",
+    "The numerator of your change of base fraction uses the old input. Which power of five is less than one?"
+   ],
+   "answer": "$-\\frac{2}{3}$",
+   "check": [
+    "\\log_{125}(\\frac{1}{25})",
+    "-\\frac{2}{3}"
+   ]
+  },
+  {
+   "problem": "Find the exact value of $\\log_7(11)\\log_{11}(13)\\log_{13}(343)$. Every input is positive and every base is positive and different from one.",
+   "level": "contest",
+   "hints": [
+    "Can you write all three factors using the same base?",
+    "Look for a log that occurs above one fraction bar and below another. Check that it is nonzero."
+   ],
+   "answer": "$3$",
+   "check": [
+    "\\log_7(11)\\log_{11}(13)\\log_{13}(343)",
+    "3"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want to expand $\\log_7(49/x^4)$ for $x>0$. Which rule acts on the operation joining the entire numerator to the entire denominator?",
+   "choices": [
+    "The product rule",
+    "The power rule",
+    "The quotient rule",
+    "The change of base rule"
+   ],
+   "right": 3,
+   "why": "Division joins the two parts. The fourth power belongs only to the denominator, so its rule comes after the split."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression has the same value for every $x>0$?",
+   "problem": "$\\log_5(125x)$",
+   "choices": [
+    "$3\\log_5(x)$",
+    "$3+\\log_5(x)$",
+    "$125+\\log_5(x)$",
+    "$\\log_5(125+x)$"
+   ],
+   "right": 2,
+   "why": "The positive factors give a sum of logs, and $5^3=125$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression equals the given log?",
+   "problem": "$\\log_{11}(17)$",
+   "choices": [
+    "$\\frac{\\log_7(11)}{\\log_7(17)}$",
+    "$\\log_7(17)-\\log_7(11)$",
+    "$\\log_7(17/11)$",
+    "$\\frac{\\log_7(17)}{\\log_7(11)}$"
+   ],
+   "right": 4,
+   "why": "Use the same new base in both logs. Divide the log of the old input by the log of the old base."
+  },
+  {
+   "kind": "choose",
+   "ask": "For which value of $x$ are both expressions defined and equal?",
+   "problem": "$\\log_3(x^2)$ and $2\\log_3(x)$",
+   "choices": [
+    "$-9$",
+    "$0$",
+    "$\\frac{1}{9}$",
+    "$-\\frac{1}{9}$"
+   ],
+   "right": 3,
+   "why": "The second expression needs $x>0$. Only one choice is positive, and there the power rule applies."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the value?",
+   "problem": "$\\log_2(16+16)$",
+   "choices": [
+    "$5$",
+    "$8$",
+    "$32$",
+    "$4$"
+   ],
+   "right": 1,
+   "why": "Add inside first. You get $32=2^5$. Adding the two separate logs would give eight, the exponent for the product instead."
+  }
+ ]
+}

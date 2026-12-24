@@ -1,0 +1,523 @@
+{
+ "kind": "section",
+ "section": "4.2",
+ "topic": "Relating Roots and Coefficients",
+ "skill": "read root sums and products",
+ "goal": "find the sum and product of two real roots without solving, and use them to recover a missing root or build a quadratic.",
+ "useful": {
+  "why": "You might need the sum of two roots even when neither root is easy to write down. The coefficient of $x$ already tells you that sum once you account for the leading coefficient.",
+  "when": "Put the quadratic in the form $ax^2+bx+c=0$. If the question asks for something you can write using the sum or product of its roots, you can leave the roots unnamed.",
+  "where": [
+   [
+    "Geometry",
+    "A rectangular panel has area $31$ square meters. Its length and width in meters are the roots of $x^2-14x+31=0$. Their sum is $14$, so you need $28$ meters of trim for its perimeter, before allowing for waste."
+   ],
+   [
+    "Motion",
+    "A ball follows the height model $h=30t-5t^2$ in meters, with time in seconds. At $35$ meters the two times satisfy $-5t^2+30t-35=0$. Their sum is $6$, so the time halfway between the two crossings is $3$ seconds."
+   ],
+   [
+    "Drawing",
+    "You want a parabola that crosses the horizontal axis at $-4$ and $9$. If you choose a leading coefficient of $1$, their sum and product give the curve $y=x^2-5x-36$."
+   ]
+  ],
+  "without": "You might spend time finding two separate roots just to add them back together."
+ },
+ "idea": "\\p{sum}{r+s}=-\\frac{\\p{middle}{b}}{\\p{lead}{a}}\\qquad \\p{product}{rs}=\\frac{\\p{constant}{c}}{\\p{lead}{a}}",
+ "inwords": "For $ax^2+bx+c=0$ with $a\\ne0$ and real roots $r$ and $s$, divide the opposite of the middle coefficient by the leading coefficient to get the sum. Divide the constant by the leading coefficient to get the product. A double root counts twice: if both roots are $r$, the sum is $r+r$ and the product is $r\\cdot r$.",
+ "pieces": [
+  {
+   "id": "lead",
+   "tex": "\\p{lead}{a}",
+   "name": "leading coefficient",
+   "means": "The nonzero number multiplying $x^2$."
+  },
+  {
+   "id": "middle",
+   "tex": "\\p{middle}{b}",
+   "name": "middle coefficient",
+   "means": "The number multiplying $x$, with its sign. It is zero if there is no $x$ term."
+  },
+  {
+   "id": "constant",
+   "tex": "\\p{constant}{c}",
+   "name": "constant",
+   "means": "The term with no $x$, with its sign. It is zero if there is no constant term."
+  },
+  {
+   "id": "sum",
+   "tex": "\\p{sum}{r+s}",
+   "name": "root sum",
+   "means": "What you get when you add the two roots."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{rs}",
+   "name": "root product",
+   "means": "What you get when you multiply the two roots."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "sum",
+   "from": [
+    "middle",
+    "lead"
+   ],
+   "how": "Change the sign of $b$, then divide by $a$."
+  },
+  {
+   "to": "product",
+   "from": [
+    "constant",
+    "lead"
+   ],
+   "how": "Keep the sign of $c$ and divide by $a$."
+  }
+ ],
+ "back": [
+  {
+   "to": "middle",
+   "from": [
+    "sum",
+    "lead"
+   ],
+   "how": "Multiply the sum by $-a$ to get the coefficient of $x$."
+  },
+  {
+   "to": "constant",
+   "from": [
+    "product",
+    "lead"
+   ],
+   "how": "Multiply the product by $a$ to get the constant. If you just need one equation, you may choose $a=1$."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.1",
+   "why": "Factoring gives a factor $x-r$ for a root $r$. Here you multiply the factors back out to see where the roots appear in the coefficients."
+  },
+  {
+   "to": "8.3",
+   "why": "For higher degrees, Vieta’s formulas also connect the coefficients to sums of products of the roots."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Where the minus sign comes from",
+   "problem": "Start with leading coefficient $1$. Expand $(x-r)(x-s)$ and look for the sum and product.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Split the first factor into its two terms.",
+     "kind": "expand",
+     "before": "\\x{(x-r)(x-s)}",
+     "after": "\\x{x(x-s)-r(x-s)}",
+     "legal": "each term in the first factor multiplies the whole second factor"
+    },
+    {
+     "do": "Multiply the first copy of the parentheses by $x$.",
+     "kind": "expand",
+     "before": "\\x{x(x-s)}-r(x-s)",
+     "after": "\\x{x^2-sx}-r(x-s)",
+     "legal": "$x$ times $x$ gives $x^2$ and $x$ times $-s$ gives $-sx$"
+    },
+    {
+     "do": "Multiply the second copy by $-r$.",
+     "kind": "expand",
+     "before": "x^2-sx\\x{-r(x-s)}",
+     "after": "x^2-sx\\x{-rx+rs}",
+     "legal": "$(-r)x=-rx$ and $(-r)(-s)=rs$"
+    },
+    {
+     "do": "Collect the terms that carry $x$.",
+     "kind": "rewrite",
+     "before": "x^2\\x{-sx-rx}+rs",
+     "after": "x^2\\x{-(r+s)x}+rs",
+     "legal": "both terms contain $-x$ and $s+r=r+s$",
+     "then": "Compare with $x^2+bx+c$. The coefficient of $x$ is $b=-(r+s)$, so $r+s=-b$. The constant is $c=rs$."
+    }
+   ],
+   "end": "At $x=r$ or $x=s$, one factor in the first line is zero, so these are the roots of the expanded quadratic."
+  },
+  {
+   "title": "Let the leading coefficient change",
+   "problem": "Now expand $a(x-r)(x-s)$ with $a\\ne0$. Which coefficients does the $a$ change?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the product you just expanded.",
+     "kind": "rewrite",
+     "before": "a\\x{(x-r)(x-s)}",
+     "after": "a\\x{(x^2-(r+s)x+rs)}",
+     "legal": "the two factors expand to the expression in parentheses"
+    },
+    {
+     "do": "Multiply each term by $a$.",
+     "kind": "expand",
+     "before": "\\x{a(x^2-(r+s)x+rs)}",
+     "after": "\\x{ax^2-a(r+s)x+ars}",
+     "legal": "the distributive law applies to all three terms",
+     "then": "Compare like powers with $ax^2+bx+c$. You get $b=-a(r+s)$ from the $x$ term and $c=ars$ from the constant."
+    }
+   ],
+   "end": "Putting either root in the first line still gives zero, and multiplying by nonzero $a$ introduces no new root."
+  },
+  {
+   "title": "Read the two comparisons backwards",
+   "problem": "Use $b=-a(r+s)$ and $c=ars$ to isolate the sum and the product, with $a\\ne0$.",
+   "answers": [
+    {
+     "b": "-a(r+s)",
+     "c": "ars"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide the sum comparison by $-a$.",
+     "kind": "both sides",
+     "before": "b=-a(r+s) \\\\ c=ars",
+     "after": "\\frac{b}{\\x{-a}}=\\frac{-a(r+s)}{\\x{-a}} \\\\ c=ars",
+     "op": "\\div(-a)",
+     "legal": "$a\\ne0$ so $-a$ is also nonzero"
+    },
+    {
+     "do": "Bring the minus in the fraction out front.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{b}{-a}}=\\frac{-a(r+s)}{-a} \\\\ c=ars",
+     "after": "\\x{-\\frac{b}{a}}=\\frac{-a(r+s)}{-a} \\\\ c=ars",
+     "legal": "negating a nonzero denominator negates the quotient"
+    },
+    {
+     "do": "Cancel the common factor on the right.",
+     "kind": "cancel",
+     "before": "-\\frac{b}{a}=\\x{\\frac{-a(r+s)}{-a}} \\\\ c=ars",
+     "after": "-\\frac{b}{a}=\\x{r+s} \\\\ c=ars",
+     "legal": "the factor $-a$ is nonzero"
+    },
+    {
+     "do": "Divide the product comparison by $a$.",
+     "kind": "both sides",
+     "before": "-\\frac{b}{a}=r+s \\\\ c=ars",
+     "after": "-\\frac{b}{a}=r+s \\\\ \\frac{c}{\\x{a}}=\\frac{ars}{\\x{a}}",
+     "op": "\\div a",
+     "legal": "the leading coefficient is nonzero"
+    },
+    {
+     "do": "Cancel the common factor in the product.",
+     "kind": "cancel",
+     "before": "-\\frac{b}{a}=r+s \\\\ \\frac{c}{a}=\\x{\\frac{ars}{a}}",
+     "after": "-\\frac{b}{a}=r+s \\\\ \\frac{c}{a}=\\x{rs}",
+     "legal": "dividing by nonzero $a$ undoes multiplication by $a$"
+    }
+   ],
+   "end": "For $7x^2-77x+126=0$, the sum is $11$ and the product is $18$: back in the first line, $-7(11)=-77$ and $7(18)=126$."
+  },
+  {
+   "title": "Remove the extra products in a square",
+   "problem": "Show why $(r+s)^2-2rs$ gives you $r^2+s^2$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(r+s)^2}-2rs",
+     "after": "\\x{(r+s)(r+s)}-2rs",
+     "legal": "squaring means multiplying a number by itself"
+    },
+    {
+     "do": "Distribute the first factor.",
+     "kind": "expand",
+     "before": "\\x{(r+s)(r+s)}-2rs",
+     "after": "\\x{r(r+s)+s(r+s)}-2rs",
+     "legal": "both terms multiply the second factor"
+    },
+    {
+     "do": "Open the first parentheses.",
+     "kind": "expand",
+     "before": "\\x{r(r+s)}+s(r+s)-2rs",
+     "after": "\\x{r^2+rs}+s(r+s)-2rs",
+     "legal": "$r$ multiplies both terms"
+    },
+    {
+     "do": "Open the remaining parentheses.",
+     "kind": "expand",
+     "before": "r^2+rs+\\x{s(r+s)}-2rs",
+     "after": "r^2+rs+\\x{rs+s^2}-2rs",
+     "legal": "$sr=rs$ and $ss=s^2$"
+    },
+    {
+     "do": "Bring the matching products together.",
+     "kind": "rewrite",
+     "before": "r^2+rs+rs\\x{+s^2-2rs}",
+     "after": "r^2+rs+rs\\x{-2rs+s^2}",
+     "legal": "you can reorder added terms with their signs"
+    },
+    {
+     "do": "Count the copies of $rs$.",
+     "kind": "evaluate",
+     "before": "r^2+\\x{rs+rs-2rs}+s^2",
+     "after": "r^2+\\x{0}+s^2",
+     "legal": "two copies minus two copies leave zero"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "\\x{r^2+0}+s^2",
+     "after": "\\x{r^2}+s^2",
+     "legal": "adding zero leaves a number unchanged"
+    }
+   ],
+   "end": "For roots $-4$ and $9$, the first line gives $5^2-2(-36)=97$, which matches $(-4)^2+9^2$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the sum and product of the roots of $6x^2+42x-66=0$ without solving. Call the sum $u$ and the product $v$.",
+   "answers": [
+    {
+     "u": "-7",
+     "v": "-11"
+    }
+   ],
+   "lines": [
+    "u=-\\frac{42}{6} \\\\ v=\\frac{-66}{6}",
+    "u=\\x{-7} \\\\ v=\\frac{-66}{6}",
+    "u=-7 \\\\ v=\\x{-11}"
+   ],
+   "move": "Read the signed coefficients first. Put the extra minus on the sum only."
+  },
+  {
+   "problem": "One root of $4x^2-28x-120=0$ is $10$. Use the sum to find the other root $s$.",
+   "answers": [
+    {
+     "s": "-3"
+    }
+   ],
+   "lines": [
+    "10+s=-\\frac{-28}{4}",
+    "10+s=\\x{7}",
+    "s=\\x{7-10}",
+    "s=\\x{-3}"
+   ],
+   "move": "You know one part of a sum. Work out the whole sum before you subtract the known root."
+  },
+  {
+   "problem": "One root of $3x^2+12x-63=0$ is $-7$. Use the product to find $s$.",
+   "answers": [
+    {
+     "s": "3"
+    }
+   ],
+   "lines": [
+    "-7s=\\frac{-63}{3}",
+    "-7s=\\x{-21}",
+    "s=\\x{\\frac{-21}{-7}}",
+    "s=\\x{3}"
+   ],
+   "move": "The known root is not zero, so you can divide the product by it."
+  },
+  {
+   "problem": "Write an equation in expanded form with leading coefficient $1$ and roots $-8$ and $11$.",
+   "answers": [
+    {
+     "x": "-8"
+    },
+    {
+     "x": "11"
+    }
+   ],
+   "lines": [
+    "x^2-((-8)+11)x+(-8)(11)=0",
+    "x^2-\\x{3}x+(-8)(11)=0",
+    "x^2-3x\\x{-88}=0"
+   ],
+   "move": "Use the sum for the middle term and the product for the constant. Keep the minus outside the sum until you have added the roots."
+  },
+  {
+   "problem": "A square garden is $13$ meters wide and $13$ meters long. You write a quadratic with leading coefficient $1$ whose two roots are the width and the length. What is the product $p$ of its roots?",
+   "answers": [
+    {
+     "p": "169"
+    }
+   ],
+   "lines": [
+    "p=13\\cdot13",
+    "p=\\x{13^2}",
+    "p=\\x{169}"
+   ],
+   "move": "Both roots are the same number here. A double root still counts twice, so you multiply it by itself."
+  },
+  {
+   "problem": "The roots of $2x^2-18x+22=0$ are $r$ and $s$. Find $r^2+s^2$ without solving.",
+   "answers": [],
+   "lines": [
+    "\\left(-\\frac{-18}{2}\\right)^2-2\\left(\\frac{22}{2}\\right)",
+    "\\x{9}^2-2\\left(\\frac{22}{2}\\right)",
+    "9^2-2\\x{(11)}",
+    "\\x{81}-2(11)",
+    "81-\\x{22}",
+    "\\x{59}"
+   ],
+   "move": "Use $(r+s)^2-2rs$. The first fraction gives the sum, so square the whole fraction."
+  }
+ ],
+ "rewrites": [
+  "distribute",
+  "factor-out",
+  "divide-letter",
+  "cancel",
+  "substitute",
+  "power-of-sum",
+  "like-terms"
+ ],
+ "paper": [
+  {
+   "problem": "Find the sum of the roots of $9x^2-54x+7=0$ without solving.",
+   "level": "easy",
+   "check": [
+    "-\\frac{-54}{9}",
+    "6"
+   ],
+   "hints": [
+    "Which coefficient belongs to the first power of $x$?",
+    "Keep its sign when you write it into the sum formula."
+   ],
+   "answer": "The sum is $6$."
+  },
+  {
+   "problem": "Find the product of the roots of $-8x^2+17x+44=0$ without solving.",
+   "level": "easy",
+   "check": [
+    "\\frac{44}{-8}",
+    "-\\frac{11}{2}"
+   ],
+   "hints": [
+    "Look at the terms on either side of the middle term.",
+    "Check the sign of the number multiplying $x^2$ before you divide."
+   ],
+   "answer": "The product is $-\\frac{11}{2}$."
+  },
+  {
+   "problem": "One root of $5x^2-40x-165=0$ is $11$. Find the other root $s$ using the product.",
+   "level": "medium",
+   "check": "11s=\\frac{-165}{5}",
+   "answers": [
+    {
+     "s": "-3"
+    }
+   ],
+   "hints": [
+    "Write the product once using the roots and once using the coefficients.",
+    "What operation undoes multiplication by the known root?"
+   ],
+   "answer": "$s=-3$"
+  },
+  {
+   "problem": "Write an expanded equation with leading coefficient $1$ and roots $-12$ and $-7$.",
+   "level": "medium",
+   "check": [
+    "(x+12)(x+7)=0",
+    "x^2+19x+84=0"
+   ],
+   "hints": [
+    "Which factor vanishes at each negative root?",
+    "In the expanded equation the coefficient of $x$ is the opposite of the sum."
+   ],
+   "answer": "$x^2+19x+84=0$"
+  },
+  {
+   "problem": "The roots of $3x^2+21x-39=0$ are $r$ and $s$. Find $r^2+s^2$.",
+   "level": "exam",
+   "check": [
+    "\\left(-\\frac{21}{3}\\right)^2-2\\left(\\frac{-39}{3}\\right)",
+    "75"
+   ],
+   "hints": [
+    "What extra term appears when you square the sum of the roots?",
+    "Write the product in parentheses before you subtract twice its value."
+   ],
+   "answer": "$r^2+s^2=75$"
+  },
+  {
+   "problem": "The real roots $r$ and $s$ of $7x^2-35x-49=0$ are each increased by $4$. Find the product of the new roots without finding either root.",
+   "level": "contest",
+   "check": [
+    "\\frac{-49}{7}+4\\left(-\\frac{-35}{7}\\right)+4^2",
+    "29"
+   ],
+   "hints": [
+    "Write a factor for each increased root. What happens when you multiply them?",
+    "Look for two terms you can collect into a multiple of the old sum."
+   ],
+   "answer": "$(r+4)(s+4)=rs+4(r+s)+16=-7+20+16=29$."
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "One root of $8x^2-72x=0$ is $0$. Which calculation uses the coefficients to find the other root directly?",
+   "choices": [
+    "Divide the root product by the known root.",
+    "Subtract the known root from $-\\frac{b}{a}$.",
+    "Subtract the known root from $\\frac{b}{a}$.",
+    "Divide the constant by the leading coefficient."
+   ],
+   "right": 2,
+   "why": "The sum is $9$. Subtracting the known root leaves $9$. The product is zero, so it does not tell you the other root here, and division by zero is undefined."
+  },
+  {
+   "kind": "choose",
+   "ask": "What are the sum and product, in that order?",
+   "problem": "$-6x^2-24x+54=0$",
+   "choices": [
+    "$4,-9$",
+    "$-4,9$",
+    "$-4,-9$",
+    "$24,54$"
+   ],
+   "right": 3,
+   "why": "For the sum you get $-(-24)/(-6)=-4$. For the product you get $54/(-6)=-9$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which equation has these roots and leading coefficient $1$?",
+   "problem": "The roots are $-9$ and $4$.",
+   "choices": [
+    "$x^2-5x-36=0$",
+    "$x^2+5x+36=0$",
+    "$x^2-13x-36=0$",
+    "$x^2+5x-36=0$"
+   ],
+   "right": 4,
+   "why": "The sum is $-5$, so the middle coefficient is $5$. One root is negative and the other is positive, so the product is $-36$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What are the sum and product of the roots?",
+   "problem": "$(x+11)^2=0$",
+   "choices": [
+    "$-11,121$",
+    "$-22,121$",
+    "$22,121$",
+    "$-22,-121$"
+   ],
+   "right": 2,
+   "why": "Both factors are $x+11$. Count $-11$ twice when you add and twice when you multiply."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is $r^2+s^2$?",
+   "problem": "$r+s=-8$ and $rs=-17$.",
+   "choices": [
+    "$30$",
+    "$64$",
+    "$81$",
+    "$98$"
+   ],
+   "right": 4,
+   "why": "Squaring the sum gives $64$. That includes $2rs=-34$, so subtracting the extra term gives $64-(-34)=98$."
+  }
+ ]
+}

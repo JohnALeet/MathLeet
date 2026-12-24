@@ -1,0 +1,573 @@
+{
+ "kind": "section",
+ "section": "13.5",
+ "topic": "Switching Between Logs and Exponents",
+ "skill": "switch between forms",
+ "goal": "find an unknown exponent by taking a log, and find an unknown inside a log by writing a power.",
+ "useful": {
+  "why": "In $3^x=20$, you can tell that $x$ is between $2$ and $3$. A log gives you a name for the exact exponent. Going the other way lets you take an unknown out of a log and work with it directly.",
+  "when": "Look for where $x$ sits. If it is in the exponent, get the power alone. If it is inside a log, get the log alone and check that its input is positive.",
+  "where": [
+   [
+    "Sound",
+    "An intensity level is $10\\log_{10}(I/I_0)$ decibels for a fixed positive reference intensity $I_0$. If you know the level, you can write a power of ten to find the intensity ratio."
+   ],
+   [
+    "Light",
+    "Suppose each identical filter transmits half the light that reaches it, with no other losses. To leave one eighth of the original light, you need the exponent in $(1/2)^x=1/8$. It counts the filters."
+   ],
+   [
+    "Savings",
+    "Suppose a balance earns a fixed positive annual rate, with interest credited once a year and no fees or deposits. A log gives you the exponent for a target balance. Round up if you need the first whole year when the balance reaches or passes the target."
+   ]
+  ],
+  "without": "You might bracket an exponent between two integers and still have no way to write its exact value."
+ },
+ "idea": "\\p{power}{b^x=A}\\quad\\Longleftrightarrow\\quad\\p{log}{x=\\log_b(A)}",
+ "inwords": "For $b>0$, $b\\ne1$ and $A>0$, the log tells you exactly which exponent on $b$ gives $A$. The base stays the base when you switch forms.",
+ "pieces": [
+  {
+   "id": "power",
+   "tex": "\\p{power}{b^x=A}",
+   "name": "the power equation",
+   "means": "The exponent is on the base. The result is on the other side."
+  },
+  {
+   "id": "logged",
+   "tex": "\\p{logged}{\\log_b(b^x)=\\log_b(A)}",
+   "name": "a log on each side",
+   "means": "You ask which exponent produces each side, using the same base for both."
+  },
+  {
+   "id": "log",
+   "tex": "\\p{log}{x=\\log_b(A)}",
+   "name": "the exponent",
+   "means": "The log on the right names the exponent exactly."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "power"
+   ],
+   "to": "logged",
+   "how": "Both sides are positive. Take the log in base $b$ on each side."
+  },
+  {
+   "from": [
+    "logged"
+   ],
+   "to": "log",
+   "how": "The exponent that produces $b^x$ from $b$ is $x$, so simplify the left side."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "log"
+   ],
+   "to": "logged",
+   "how": "Write $x$ as $\\log_b(b^x)$. The input $b^x$ is positive for every real $x$."
+  },
+  {
+   "from": [
+    "logged"
+   ],
+   "to": "power",
+   "how": "Raise $b$ to each side. A power of $b$ with exponent $\\log_b(A)$ gives back the positive input $A$."
+  }
+ ],
+ "links": [
+  {
+   "to": "13.2",
+   "why": "The definition of a log tells you which number becomes the exponent when you switch forms."
+  },
+  {
+   "to": "13.3",
+   "why": "The power rule brings an exponent in front of a log. The product rule lets you turn two logs of positive inputs into one log."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Name the exact exponent",
+   "problem": "Solve $3^x=20$ exactly. The base $3$ is greater than one, and both $3^x$ and $20$ are positive.",
+   "answers": [
+    {
+     "x": "\\log_{3}(20)"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Take the log in base $3$ on each side.",
+     "kind": "both sides",
+     "before": "3^x=20",
+     "after": "\\x{\\log_{3}(3^x)}=\\x{\\log_{3}(20)}",
+     "op": "\\log_{3}(\\cdot)",
+     "legal": "both inputs are positive and the base three log takes different inputs to different values"
+    },
+    {
+     "do": "Bring the exponent in front of the log.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_{3}(3^x)}=\\log_{3}(20)",
+     "after": "\\x{x\\cdot\\log_{3}(3)}=\\log_{3}(20)",
+     "legal": "the power rule applies because the number being raised to a power is positive"
+    },
+    {
+     "do": "Find the exponent that takes $3$ to $3$.",
+     "kind": "evaluate",
+     "before": "x\\cdot\\x{\\log_{3}(3)}=\\log_{3}(20)",
+     "after": "x\\cdot\\x{1}=\\log_{3}(20)",
+     "legal": "$3^1=3$"
+    },
+    {
+     "do": "Drop the factor of one.",
+     "kind": "cancel",
+     "before": "\\x{x\\cdot1}=\\log_{3}(20)",
+     "after": "\\x{x}=\\log_{3}(20)",
+     "legal": "multiplying by one leaves the number unchanged",
+     "then": "You can stop here. A decimal would only approximate this exponent."
+    }
+   ],
+   "end": "Check in the first line: $3^{\\log_{3}(20)}=20$ by the meaning of the log."
+  },
+  {
+   "title": "Get the power alone",
+   "problem": "Solve $5\\cdot2^x=60$. The base $2$ is greater than one, and its powers are positive.",
+   "answers": [
+    {
+     "x": "\\log_{2}(12)"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide away the factor outside the power.",
+     "kind": "both sides",
+     "before": "5\\cdot2^x=60",
+     "after": "\\x{\\frac{5\\cdot2^x}{5}}=\\x{\\frac{60}{5}}",
+     "legal": "five is nonzero and you divide both sides by five",
+     "op": "\\div 5"
+    },
+    {
+     "do": "Cancel the factor of five.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{5\\cdot2^x}{5}}=\\frac{60}{5}",
+     "after": "\\x{2^x}=\\frac{60}{5}",
+     "legal": "the factor five in the numerator cancels its matching denominator"
+    },
+    {
+     "do": "Work out the quotient.",
+     "kind": "evaluate",
+     "before": "2^x=\\x{\\frac{60}{5}}",
+     "after": "2^x=\\x{12}",
+     "legal": "five times twelve is sixty"
+    },
+    {
+     "do": "Take the log in base $2$ on both sides.",
+     "kind": "both sides",
+     "before": "2^x=12",
+     "after": "\\x{\\log_{2}(2^x)}=\\x{\\log_{2}(12)}",
+     "legal": "both sides are positive and the base two log takes different inputs to different values",
+     "op": "\\log_{2}(\\cdot)"
+    },
+    {
+     "do": "Read the exponent on the left.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_{2}(2^x)}=\\log_{2}(12)",
+     "after": "\\x{x}=\\log_{2}(12)",
+     "legal": "the exponent on two that gives $2^x$ is $x$"
+    }
+   ],
+   "end": "Check in the first line: $5\\cdot2^{\\log_{2}(12)}=5\\cdot12=60$."
+  },
+  {
+   "title": "Take the input out of the log",
+   "problem": "Solve $\\log_{4}(x-6)=2$. You need $x>6$ so the input is positive. The base $4$ is greater than one.",
+   "given": "x > 6",
+   "answers": [
+    {
+     "x": "22"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use each side as an exponent on $4$.",
+     "kind": "both sides",
+     "before": "\\log_{4}(x-6)=2",
+     "after": "\\x{4^{\\log_{4}(x-6)}}=\\x{4^2}",
+     "op": "4^{(\\cdot)}",
+     "legal": "powers of four with different real exponents have different values"
+    },
+    {
+     "do": "Read what the exponent on the left tells you.",
+     "kind": "rewrite",
+     "before": "\\x{4^{\\log_{4}(x-6)}}=4^2",
+     "after": "\\x{x-6}=4^2",
+     "legal": "the input $x-6$ is positive and its log names the exponent that gives it back"
+    },
+    {
+     "do": "Square the base.",
+     "kind": "evaluate",
+     "before": "x-6=\\x{4^2}",
+     "after": "x-6=\\x{16}",
+     "legal": "four times four is sixteen",
+     "then": "The input is $16$. You still need the value of $x$."
+    },
+    {
+     "do": "Add six to both sides.",
+     "kind": "both sides",
+     "before": "x-6=16",
+     "after": "x-6\\x{+6}=16\\x{+6}",
+     "op": "+6",
+     "legal": "adding the same number to both sides preserves equality"
+    },
+    {
+     "do": "Undo the subtraction on the left.",
+     "kind": "cancel",
+     "before": "\\x{x-6+6}=16+6",
+     "after": "\\x{x}=16+6",
+     "legal": "adding six undoes subtracting six"
+    },
+    {
+     "do": "Add on the right.",
+     "kind": "evaluate",
+     "before": "x=\\x{16+6}",
+     "after": "x=\\x{22}",
+     "legal": "six more than sixteen is twenty two"
+    }
+   ],
+   "end": "Check in the first line: $\\log_{4}(22-6)=\\log_{4}(16)=2$."
+  },
+  {
+   "title": "Keep the original inputs in view",
+   "problem": "Solve $\\log_{4}(x-3)+\\log_{4}(x+3)=2$. Both inputs must be positive, so you need $x>3$. The base $4$ is greater than one.",
+   "given": "x > 3",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the product of the inputs inside one log.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_{4}(x-3)+\\log_{4}(x+3)}=2",
+     "after": "\\x{\\log_{4}((x-3)(x+3))}=2",
+     "legal": "the logs have the same base and both inputs are positive for $x>3$"
+    },
+    {
+     "do": "Write the log equation as a power equation.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_{4}((x-3)(x+3))=2}",
+     "after": "\\x{(x-3)(x+3)=4^2}",
+     "legal": "the log of this positive product names the exponent on four that gives the product"
+    },
+    {
+     "do": "Multiply the two factors.",
+     "kind": "expand",
+     "before": "\\x{(x-3)(x+3)}=4^2",
+     "after": "\\x{x^2-9}=4^2",
+     "legal": "the middle terms cancel and $(-3)(3)=-9$"
+    },
+    {
+     "do": "Evaluate the power.",
+     "kind": "evaluate",
+     "before": "x^2-9=\\x{4^2}",
+     "after": "x^2-9=\\x{16}",
+     "legal": "four squared is sixteen"
+    },
+    {
+     "do": "Add nine to both sides.",
+     "kind": "both sides",
+     "before": "x^2-9=16",
+     "after": "x^2-9\\x{+9}=16\\x{+9}",
+     "op": "+9",
+     "legal": "you add the same number to both sides"
+    },
+    {
+     "do": "Cancel the subtraction.",
+     "kind": "cancel",
+     "before": "\\x{x^2-9+9}=16+9",
+     "after": "\\x{x^2}=16+9",
+     "legal": "adding nine undoes subtracting nine"
+    },
+    {
+     "do": "Add on the right.",
+     "kind": "evaluate",
+     "before": "x^2=\\x{16+9}",
+     "after": "x^2=\\x{25}",
+     "legal": "sixteen plus nine is twenty five"
+    },
+    {
+     "do": "List the candidates from the square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2=25}",
+     "after": "\\x{x=5\\text{ or }x=-5}",
+     "legal": "five and negative five are the only real numbers whose square is twenty five"
+    },
+    {
+     "do": "Test the negative candidate in the original inputs.",
+     "kind": "rewrite",
+     "before": "\\x{x=5\\text{ or }x=-5}",
+     "after": "\\x{x=5}",
+     "legal": "at $x=-5$ the inputs are $-8$ and $-2$, and neither has a real log",
+     "then": "Their product is positive. Checking only the product would miss the problem."
+    }
+   ],
+   "end": "Check the remaining candidate in the first line: $\\log_{4}(5-3)+\\log_{4}(5+3)=\\log_{4}(2)+\\log_{4}(8)=\\frac{1}{2}+\\frac{3}{2}=2$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $7^x=19$ exactly. The base is greater than one and both sides are positive.",
+   "lines": [
+    "7^x=19",
+    "\\x{\\log_{7}(7^x)}=\\x{\\log_{7}(19)}",
+    "\\x{x}=\\log_{7}(19)"
+   ],
+   "move": "The power is alone. Use its base for the log so the left side gives you the exponent.",
+   "answers": [
+    {
+     "x": "\\log_{7}(19)"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $6\\cdot3^x=54$. The base is greater than one and its powers are positive.",
+   "lines": [
+    "6\\cdot3^x=54",
+    "\\x{\\frac{6\\cdot3^x}{6}}=\\x{\\frac{54}{6}}",
+    "\\x{3^x}=\\x{9}",
+    "3^x=\\x{3^2}",
+    "\\x{x=2}"
+   ],
+   "move": "The six is outside the power. Divide first, then look to see if you recognize the power on the right.",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $2^x+7=10$. The base is greater than one and its powers are positive.",
+   "lines": [
+    "2^x+7=10",
+    "2^x+7\\x{-7}=10\\x{-7}",
+    "\\x{2^x}=\\x{3}",
+    "\\x{x=\\log_{2}(3)}"
+   ],
+   "move": "The seven was added after taking the power. Subtract it before you switch forms.",
+   "answers": [
+    {
+     "x": "\\log_{2}(3)"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\log_{5}(x)=-2$. The base is greater than one and you need $x>0$.",
+   "given": "x > 0",
+   "lines": [
+    "\\log_{5}(x)=-2",
+    "\\x{x=5^{-2}}",
+    "x=\\x{\\frac{1}{5^2}}",
+    "x=\\x{\\frac{1}{25}}"
+   ],
+   "move": "The log is alone. Keep the minus sign on the exponent when you write the power.",
+   "answers": [
+    {
+     "x": "\\frac{1}{25}"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $3\\log_{2}(x)=15$. The base is greater than one and you need $x>0$.",
+   "given": "x > 0",
+   "lines": [
+    "3\\log_{2}(x)=15",
+    "\\x{\\frac{3\\log_{2}(x)}{3}}=\\x{\\frac{15}{3}}",
+    "\\x{\\log_{2}(x)}=\\x{5}",
+    "\\x{x=2^5}",
+    "x=\\x{32}"
+   ],
+   "move": "The three multiplies the whole log. Divide by three to see the exponent that belongs on two.",
+   "answers": [
+    {
+     "x": "32"
+    }
+   ]
+  },
+  {
+   "problem": "A drawing starts at width $11$ cm. Each enlargement doubles its width. How many enlargements give a width of $88$ cm? Widths are positive and you count whole enlargements.",
+   "given": "x \\ge 0",
+   "lines": [
+    "x=\\log_{2}\\left(\\frac{88}{11}\\right)",
+    "x=\\log_{2}\\left(\\x{8}\\right)",
+    "\\x{2^x=8}",
+    "2^x=\\x{2^3}",
+    "\\x{x=3}"
+   ],
+   "move": "Name the count $x$. Each enlargement contributes one factor of two, so the first line names $x$ as the base two log of the final width divided by the starting width.",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "log-form",
+  "log-power",
+  "log-product",
+  "both-divide",
+  "both-add",
+  "difference-of-squares",
+  "negative-exponent"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $6^x=17$ exactly. The base is greater than one and both sides are positive.",
+   "level": "easy",
+   "hints": [
+    "Where does the unknown sit?",
+    "Choose the log whose base matches the power."
+   ],
+   "answer": "$x=\\log_{6}(17)$",
+   "check": "6^x=17",
+   "answers": [
+    {
+     "x": "\\log_{6}(17)"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\log_{7}(x)=2$. The base is greater than one and you need $x>0$.",
+   "given": "x > 0",
+   "level": "easy",
+   "hints": [
+    "Which number names the base?",
+    "Write the input as a power with the number on the right as its exponent."
+   ],
+   "answer": "$x=49$",
+   "check": "\\log_{7}(x)=2",
+   "answers": [
+    {
+     "x": "49"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $8\\cdot5^x=104$ exactly. The base is greater than one and its powers are positive.",
+   "level": "medium",
+   "hints": [
+    "Which factor contains the exponent?",
+    "Divide away the other factor before taking a log."
+   ],
+   "answer": "$x=\\log_{5}(13)$",
+   "check": "8\\cdot5^x=104",
+   "answers": [
+    {
+     "x": "\\log_{5}(13)"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\log_{3}(2x-1)=3$. The base is greater than one and you need $x>\\frac{1}{2}$ for a positive input.",
+   "given": "x > 1/2",
+   "level": "medium",
+   "hints": [
+    "Which whole expression is the input?",
+    "After you write the power, undo the subtraction before the multiplication."
+   ],
+   "answer": "$x=14$",
+   "check": "\\log_{3}(2x-1)=3",
+   "answers": [
+    {
+     "x": "14"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $4^{2x+1}=11$ exactly. The base is greater than one and both sides are positive.",
+   "level": "exam",
+   "hints": [
+    "A log gives you the value of the whole exponent.",
+    "Once the exponent is on its own line, undo its addition and then its multiplication."
+   ],
+   "answer": "$x=\\frac{\\log_{4}(11)-1}{2}$",
+   "check": "4^{2x+1}=11",
+   "answers": [
+    {
+     "x": "\\frac{\\log_{4}(11)-1}{2}"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\log_{2}(x-2)+\\log_{2}(x-4)=3$. The base is greater than one and both inputs must be positive, so you need $x>4$.",
+   "given": "x > 4",
+   "level": "contest",
+   "hints": [
+    "What product would let you write one log instead of two?",
+    "After switching forms, expand the product and collect everything on one side. Test each candidate in the original inputs."
+   ],
+   "answer": "$x=6$. The other candidate, $0$, makes both inputs negative.",
+   "check": "\\log_{2}(x-2)+\\log_{2}(x-4)=3",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Which first move leaves $3^x$ alone on the left of $7\\cdot3^x=35$?",
+   "choices": [
+    "Subtract $7$ from both sides.",
+    "Take the base three log of both sides.",
+    "Divide both sides by $7$.",
+    "Divide both sides by $3$."
+   ],
+   "right": 3,
+   "why": "The seven multiplies the whole power. Dividing by seven cancels that factor and leaves $3^x=5$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line keeps the same base, exponent and input?",
+   "problem": "$\\log_{6}(x+1)=4$, with $x>-1$",
+   "choices": [
+    "$x+1=4^6$",
+    "$x+1=6^4$",
+    "$x=6^4$",
+    "$6=(x+1)^4$"
+   ],
+   "right": 2,
+   "why": "You raise the base $6$ to the exponent $4$. The result is the whole input $x+1$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which is the exact value of the exponent?",
+   "problem": "$5^x=23$",
+   "choices": [
+    "$\\log_{23}(5)$",
+    "$\\frac{23}{5}$",
+    "$\\log_{5}(23)$",
+    "$\\log_{5}(23/5)$"
+   ],
+   "right": 3,
+   "why": "You want the exponent on $5$ that gives $23$. That fixes the base and the input in that order."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which condition do you keep when you combine the logs?",
+   "problem": "$\\log_{3}(x-7)+\\log_{3}(x+2)=2$",
+   "choices": [
+    "$x>-2$",
+    "$x\\ge7$",
+    "$x<-2\\text{ or }x>7$",
+    "$x>7$"
+   ],
+   "right": 4,
+   "why": "Both original inputs must be positive. The first needs $x>7$, which also makes $x+2$ positive. At $7$ the first input is zero."
+  }
+ ]
+}

@@ -7,7 +7,7 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-101 A double tap with a finger saves one picture of the page, turned upright. Test: Tap.test_tap, Tap.test_turned_page
 - REQ-102 Writing, resting a hand or drumming fingers does not count as a double tap. Test: Tap.test_recorded_taps, Tap.test_recorded_posture
 - REQ-103 A tap that slides on picks out part of the page, and that part gets the answer. Test: Tap.test_drag, Tap.test_recorded_drags
-- REQ-104 A second tap on the same spot gives the next hint, not a new check. Test: Tap.test_same_spot
+- REQ-104 Every double tap is a new check, also on the same spot and when no change was noticed. A hint comes only when the student asks for one. Test: Tap.test_always_checks, Progress.test_tap_steps
 - REQ-105 The page is found on a desk of its own color, and the program says when the top may be missing. Test: Tap.test_same_color
 - REQ-106 Desk View, a webcam or an iPhone can be the camera, and the student chooses which. Test: Tap.test_webcam, Tap.test_choose_camera. By hand: with real ones, mr-dqr
 - REQ-107 The live screen shows the photo at once, then each line as it is settled. Test: Progress.test_tap_steps. By hand: with a real double tap, mr-uph

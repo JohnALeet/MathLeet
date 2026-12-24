@@ -225,35 +225,47 @@ class Tap(Case):
                 self.assertAlmostEqual(found[0][1], 0.6, delta=0.03)
         self.assertEqual(self.gestures(lambda t: (0.24, 0.17, 0.6, 0.4)), [], "both resting")
 
-    def test_same_spot(self):
-        """A second double tap on the same spot shows the hint that the coach prepared, in the lesson that is open."""
+    def test_always_checks(self):
+        """A double tap is always a new check. A corrected digit can go unnoticed, so the camera never answers with a hint about the old line."""
         (self.data / "voice").write_text("off\n")
         stub = self.data / "programs"
         stub.mkdir()
         (stub / "open").write_text(f'#!/bin/sh\necho "$*" >> "{self.data}/opened"\n')   # so a test never opens a real window
         (stub / "open").chmod(0o755)
         env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}"}
+        # The same page with one digit changed: the 6 of the last line in place of the 2 in the third.
+        fixed, bmp = self.data / "fixed.png", self.data / "page.bmp"
+        subprocess.run(["sips", "-s", "format", "bmp", ROOT / "tests/page.png", "--out", bmp], capture_output=True, check=True)
+        raw = bytearray(bmp.read_bytes())
+        at, wide, high, bits = (int.from_bytes(raw[a:b], "little", signed=True) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
+        step, row = bits // 8, (wide * bits + 31) // 32 * 4
+        place = lambda x, y: at + (high - 1 - y if high > 0 else y) * row + x * step
+        for y in range(44):
+            old, new = place(456, 345 + y), place(430, 669 + y)
+            raw[old:old + 38 * step] = raw[new:new + 38 * step]
+        bmp.write_bytes(raw)
+        subprocess.run(["sips", "-s", "format", "png", bmp, "--out", fixed], capture_output=True, check=True)
+        self.assertNotEqual(fixed.read_bytes(), (ROOT / "tests/page.png").read_bytes())
         def tap(t, at): return 0.4 + (0.03 * abs(math.sin(math.pi * (t - at) / 0.3)) if at < t < at + 0.6 else 0)
-        starts = {1: 0.3, 9: 0.3, 17: 0.3, 25: 0.55}   # three on one spot, then another problem
-        lines = "".join(next((f"{t / 30} {x} {tap(t / 30, s)}\n" for s, x in starts.items() if s - 0.8 < t / 30 < s + 1.6), f"{t / 30}\n") for t in range(32 * 30))
+        starts = {1: 0.3, 9: 0.3, 17: 0.3, 25: 0.55}   # one spot, again with a digit changed, again with nothing changed, then another problem
+        lines = "".join((f"page {fixed}\n" if t == 6 * 30 else "") + next((f"{t / 30} {x} {tap(t / 30, s)}\n" for s, x in starts.items() if s - 0.8 < t / 30 < s + 1.6), f"{t / 30}\n") for t in range(32 * 30))
         folder = self.data / "desk"
         folder.mkdir()
-        (folder / "hints.json").write_text(json.dumps({"gesture": 1, "page": "data/lessons/a.html", "say": ["Look at line two."]}))
         r = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--rehearse", ROOT / "tests/page.png", folder], input=lines, capture_output=True, text=True, env=env, timeout=90)
         self.assertEqual(r.returncode, 0, r.stderr)
         notes = [(folder / f"{n}.txt").read_text() for n in range(1, 5)]
-        self.assertNotIn("same spot", notes[0])
-        self.assertIn("same spot as gesture 1: showed hint 1 of 1", notes[1])
-        self.assertIn("same spot as gesture 1: wants a hint, but all 1 have been shown", notes[2])
-        self.assertNotIn("same spot", notes[3])
-        opened = (self.data / "opened").read_text()
-        self.assertIn("a.html#hint=1", opened)
-        self.assertIn("Facet.app", opened)
+        for n, before in ((1, 1), (2, 2)):
+            self.assertRegex(notes[n], f"same spot as gesture {before}.*check it again")
+        self.assertNotIn("same spot", notes[0] + notes[3])
+        for note in notes:
+            self.assertIn("check every step so far", note)
+            self.assertNotIn("hint", note)
+        self.assertFalse((self.data / "opened").exists(), "no page opens by itself")
         self.assertIn("close-up: ", notes[0])
         self.assertTrue((folder / "1.close.jpg").exists())
 
     def test_turned_page(self):
-        """The same spot on another page is another problem, so no hint for the old one may appear."""
+        """The same spot on another page is another problem, and the coach is told."""
         (self.data / "voice").write_text("off\n")
         stub = self.data / "programs"
         stub.mkdir()
@@ -264,7 +276,6 @@ class Tap(Case):
         lines = "".join(next((f"{t / 30} 0.3 {tap(t / 30, s)}\n" for s in (1, 11) if s - 0.8 < t / 30 < s + 1.6), f"{t / 30}\n") for t in range(18 * 30))
         folder = self.data / "desk"
         folder.mkdir()
-        (folder / "hints.json").write_text(json.dumps({"gesture": 1, "page": "data/lessons/a.html", "say": ["Look at line two."]}))
         run = subprocess.Popen([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--rehearse", ROOT / "tests/page.png", folder], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
         with ThreadPoolExecutor(1) as pool:
             end = pool.submit(run.communicate, lines, 60)
@@ -274,8 +285,8 @@ class Tap(Case):
             end.result()
         note = (folder / "2.txt").read_text()
         self.assertIn("same spot as gesture 1, but the page looks different", note)
-        self.assertNotIn("showed hint", note)
-        self.assertFalse((self.data / "opened").exists() and "#hint" in (self.data / "opened").read_text())
+        self.assertNotIn("hint", note)
+        self.assertFalse((self.data / "opened").exists())
 
     def test_stay(self):
         """One camera run answers one gesture after another, even when the page isn't framed well."""
@@ -562,10 +573,11 @@ class Pages(Case):
         item = {"math": "$2x = 6$", "status": "recheck", "here": True, "lesson": "whole", "lines": [{"math": "$2x = 6$", "status": "holds"}, {"math": "$x = 4$", "status": "recheck"}],
                 "hints": [{"text": "Look at line 2.", "say": "Look at line two."}]}
         page = {"brief": True, "title": "T", "problem": "$2x = 6$", "answer": {"title": "Check", "html": "<p>Line 2</p>", "say": "Line two."}, "work": {"items": [item]}}
-        card = self.made(page, "quick", True, "--hints", str(self.data / "3"))["work"]["html"]
+        card = self.made(page, "quick")["work"]["html"]
         self.assertIn("show me why", card)
         self.assertNotIn("whole.html", card)
-        self.assertEqual(json.loads((self.data / "hints.json").read_text(encoding="utf-8"))["say"], ["Look at line two."])
+        self.assertIn("Show a hint", card)
+        self.assertIn("Every double tap is a new check", card)
         self.assertEqual(len(list((self.data / "cache/voice").glob("*.m4a"))), 1 if self.inside("quick")["audio"] else 0)
         (self.data / "lessons/whole.html").write_text("x")
         self.assertIn('href="whole.html"', self.made(page, "quick")["work"]["html"])
@@ -584,15 +596,14 @@ class Pages(Case):
         page = self.example("check")
         page["lean"] = {"none": "not needed here"}
         page["words"] = {"zorn": "a made-up word"}
-        made = self.made(page, "p", True, "--hints", str(self.data / "4"))
+        made = self.made(page, "p")
         card = made["work"]["html"]
         self.assertIn("look here", card)
         self.assertEqual([s.get("status") for s in made["steps"]], ["holds", "recheck"])
         self.assertEqual([bool(s["covered"]) for s in made["steps"]], [False, True])
         self.assertEqual({s["id"]: s["wait"] for s in made["symbols"]}, {"g": 0, "fp": 2, "gp": 2, "dy": 2}, "what a closed step works out waits with it")
         self.assertIn("a made-up word", json.dumps(made["words"]))
-        hints = json.loads((self.data / "hints.json").read_text(encoding="utf-8"))
-        self.assertEqual((hints["gesture"], len(hints["say"])), (4, 2))
+        self.assertEqual(card.count('class="hint"'), 2)
         page["steps"].pop()   # a line of theirs that no step confirms
         self.made(page, "q", ok=False)
         page = self.example("check")
@@ -704,7 +715,10 @@ class Progress(Case):
         tap("done", "a-check", "--skill", "integrals", "--say", "Look at line three.", "--extra", given=json.dumps(extra))
         self.assertEqual((live()["stage"], live()["status"], live()["page"]), ("done", "recheck", "data/lessons/a-check.html"))
         self.assertTrue((self.data / "lessons/a-check.html").exists())
-        self.assertEqual(json.loads((desk / "hints.json").read_text())["gesture"], 1)
+        # A tap on an unchanged page says so, and the hints stay in reach.
+        tap("got", str(desk), "2")
+        tap("nothing", "Line three reads the same as before.")
+        self.assertEqual((live()["status"], live()["page"], live()["html"]["show"]), ("recheck", "data/lessons/a-check.html", "Line three reads the same as before."))
         self.assertEqual(json.loads((self.data / "solved.json").read_text()), {})       # not right yet, so it doesn't count
         # The next tap starts from the lines already read, but judges them again.
         self.assertIn("3 recheck: by $u=x^2$", tap("got", str(desk), "2"))
@@ -1534,6 +1548,57 @@ class Lines(unittest.TestCase):
         self.assertIsNone(lines.same("x^{-2}", r"\frac{1}{x^2}"))
         for before, after in (("x^0", "0"), ("0^0", "1"), ("x^{-2}", "-x^2")):
             self.assertTrue(lines.same(before, after), before)
+
+    def test_functions(self):
+        """A letter with a rule is a function. Any other letter before a parenthesis is multiplied."""
+        sys.path[:0] = [str(ROOT / "algebra")]
+        import lines
+        rules = {"f(x)": "2x+3", "g(x)": "x^2", "f^{-1}(x)": r"\frac{x-3}{2}"}
+        for before, after in (("f(3)", r"2 \cdot 3+3"), (r"(f \circ g)(x)", "2x^2+3"), ("g(f(x))", "(2x+3)^2"), ("f^{-1}(f(x))", "x"), ("f(x)=11", "2x+3=11")):
+            self.assertIsNone(lines.same(before, after, functions=rules), before)
+        for before, after in (("f(3)", "6"), (r"(f \circ g)(x)", "(2x+3)^2"), ("f(x+1)", "2x+4"), ("f^{-1}(x)", r"\frac{1}{2x+3}")):
+            self.assertTrue(lines.same(before, after, functions=rules), before)
+        self.assertIsNone(lines.same("k(x+1)", "kx+k"))
+        self.assertIsNone(lines.answered("f(x)=11", [{"x": "4"}], functions=rules))
+        self.assertTrue(lines.answered("f(x)=11", [{"x": "5"}], functions=rules))
+
+    def test_given(self):
+        """A rule with a condition holds there, and is refused without it."""
+        sys.path[:0] = [str(ROOT / "algebra")]
+        import lines
+        for before, after, given in ((r"\ln(ab)", r"\ln a+\ln b", "a>0, b>0"), (r"\sqrt{x^2}", "x", r"x \ge 0")):
+            self.assertIsNone(lines.same(before, after, given=given), before)
+            self.assertTrue(lines.same(before, after), before)
+        self.assertIsNone(lines.answered("x^2=9", [{"x": "3"}], given="x>0"))
+        self.assertTrue(lines.answered("x^2=9", [{"x": "-3"}], given="x>0"))
+        self.assertIsNone(lines.answered(r"y=\frac{1}{x-8}", [{"x": r"\frac{1}{y}+8"}], given=r"x \ne 8"))   # an answer with another letter in it
+
+    def test_named_and_vanishing(self):
+        """A letter can stand for a number, and two numbers near 0 are not equal because of that."""
+        sys.path[:0] = [str(ROOT / "algebra")]
+        import lines
+        named = r"a=\log_2(3), b=\log_2(5)"
+        self.assertIsNone(lines.same(r"\log_2(45)", "2a+b", given=named))
+        self.assertTrue(lines.same(r"\log_2(45)", "a+2b", given=named))
+        self.assertIsNone(lines.answered("27^{x-1}=9^{x+1}", [{"x": "5"}]))
+        self.assertTrue(lines.answered("x^2=9", [{"x": "3"}]))
+
+    def test_one_row(self):
+        """A box over two equations would print them as one."""
+        sys.path[:0] = [str(ROOT / "algebra")]
+        import section
+        section.one_row(r"\x{2<x} \\ \x{x<5}", "here")
+        with self.assertRaises(SystemExit):
+            section.one_row(r"\x{2<x \\ x<5}", "here")
+
+    def test_rule_shown(self):
+        """The problem has to say what the function does, and an inverse has to undo it."""
+        sys.path[:0] = [str(ROOT / "algebra")]
+        import section
+        section.shown({"problem": "Let $f(x) = 2x+3$.", "functions": {"f(x)": "2x+3", "f^{-1}(x)": r"\frac{x-3}{2}"}}, "here")
+        for problem, inverse in (("Find $f(3)$.", r"\frac{x-3}{2}"), ("Let $f(x) = 2x+3$.", r"\frac{x+3}{2}")):
+            with self.assertRaises(SystemExit):
+                section.shown({"problem": problem, "functions": {"f(x)": "2x+3", "f^{-1}(x)": inverse}}, "here")
 
 
 class Kiro(unittest.TestCase):

@@ -1,0 +1,717 @@
+{
+ "kind": "section",
+ "section": "2.4",
+ "topic": "Inverse Functions",
+ "skill": "find the input",
+ "goal": "Work back from an output, write the inverse rule, and check that it takes you back to your starting number.",
+ "useful": {
+  "why": "A function tells you what comes out. Sometimes you know what came out and want to know what went in.",
+  "when": "Look for a known output and a missing input. Check that two allowed inputs cannot give that same output.",
+  "where": [
+   [
+    "Weighing",
+    "A scale shows 73 grams for a jar and its contents together. If the empty jar weighs 28 grams and the scale reads exactly, you can subtract the jar's mass to find the mass inside."
+   ],
+   [
+    "Maps",
+    "A map uses 8 millimeters for every kilometer. If a straight route measures 68 millimeters on the map and the scale is constant along it, you can divide to find the route length in kilometers."
+   ],
+   [
+    "Billing",
+    "A studio charges 19 dollars to book and 12 dollars per hour. If a bill totals 103 dollars with no other charges or discounts, you can remove the booking fee before finding the hours."
+   ]
+  ],
+  "without": "You could try inputs until one fits. An inverse tells you which input fits each possible output."
+ },
+ "idea": "\\p{input}{x} \\xrightarrow{\\p{forward}{f}} \\p{output}{y} \\xrightarrow{\\p{inverse}{f^{-1}}} \\p{input}{x}",
+ "inwords": "You put an input into the rule. The inverse takes its output back to that input. Only a function that never gives the same output for two different allowed inputs has an inverse on its outputs. The notation $f^{-1}(x)$ names that return trip. It does not mean $\\frac{1}{f(x)}$.",
+ "pieces": [
+  {
+   "id": "input",
+   "tex": "\\p{input}{x}",
+   "name": "input",
+   "means": "The number you start with."
+  },
+  {
+   "id": "forward",
+   "tex": "\\p{forward}{f}",
+   "name": "forward rule",
+   "means": "The rule you apply to the input."
+  },
+  {
+   "id": "output",
+   "tex": "\\p{output}{y}",
+   "name": "output",
+   "means": "The number the forward rule gives you."
+  },
+  {
+   "id": "inverse",
+   "tex": "\\p{inverse}{f^{-1}}",
+   "name": "inverse rule",
+   "means": "The rule that recovers the one input that gave you this output."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "input",
+    "forward"
+   ],
+   "to": "output",
+   "how": "Put the input in the forward rule and work it out."
+  },
+  {
+   "from": [
+    "forward",
+    "output"
+   ],
+   "to": "inverse",
+   "how": "Write $y=f(x)$ and isolate $x$. If each possible $y$ gives you just one $x$, the expression for $x$ is your return rule."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "output",
+    "inverse"
+   ],
+   "to": "input",
+   "how": "Use the output as the argument of the inverse."
+  },
+  {
+   "from": [
+    "input",
+    "forward"
+   ],
+   "to": "output",
+   "how": "Check the input you recovered in the forward rule. You should see the output you started from."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.3",
+   "why": "Composition lets you check the return trip by putting one rule inside the other."
+  },
+  {
+   "to": "1.1",
+   "why": "Isolation lets you keep the output as a letter and recover the input for every allowed output at once."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Undo the last step first",
+   "problem": "For $f(x) = 6x+13$, which input gave the output 79?",
+   "functions": {
+    "f(x)": "6x+13",
+    "f^{-1}(x)": "\\frac{x-13}{6}"
+   },
+   "answers": [
+    {
+     "x": "11"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write out the forward rule.",
+     "kind": "plug in",
+     "before": "\\x{f(x)}=79",
+     "after": "\\x{6x+13}=79",
+     "legal": "this is the given rule"
+    },
+    {
+     "do": "Undo the addition first.",
+     "kind": "both sides",
+     "before": "6x+13=79",
+     "after": "6x+13\\x{-13}=79\\x{-13}",
+     "op": "-13",
+     "legal": "subtracting the same number preserves equality",
+     "then": "The 13 was added after the multiplication. Take it off before you divide."
+    },
+    {
+     "do": "Collect the constants on the left.",
+     "kind": "evaluate",
+     "before": "6x\\x{+13-13}=79-13",
+     "after": "6x\\x{+0}=79-13",
+     "legal": "$13-13=0$"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "\\x{6x+0}=79-13",
+     "after": "\\x{6x}=79-13",
+     "legal": "adding zero leaves the value alone"
+    },
+    {
+     "do": "Subtract on the right.",
+     "kind": "evaluate",
+     "before": "6x=\\x{79-13}",
+     "after": "6x=\\x{66}",
+     "legal": "$66+13=79$"
+    },
+    {
+     "do": "Undo the multiplication.",
+     "kind": "both sides",
+     "before": "6x=66",
+     "after": "\\frac{6x}{\\x{6}}=\\frac{66}{\\x{6}}",
+     "op": "\\div 6",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{6x}{6}}=\\frac{66}{6}",
+     "after": "\\x{x}=\\frac{66}{6}",
+     "legal": "six divided by six is one"
+    },
+    {
+     "do": "Read off the input.",
+     "kind": "evaluate",
+     "before": "x=\\x{\\frac{66}{6}}",
+     "after": "x=\\x{11}",
+     "legal": "$6\\cdot11=66$"
+    }
+   ],
+   "end": "Check the first line: $f(11)=6\\cdot11+13=79$, so $f^{-1}(79)=11$."
+  },
+  {
+   "title": "Keep the output as a letter",
+   "problem": "Find the inverse of $f(x) = 6x+13$.",
+   "functions": {
+    "f(x)": "6x+13",
+    "f^{-1}(x)": "\\frac{x-13}{6}"
+   },
+   "answers": [
+    {
+     "x": "\\frac{y-13}{6}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Call the output $y$ and write out its rule.",
+     "kind": "plug in",
+     "before": "y=\\x{f(x)}",
+     "after": "y=\\x{6x+13}",
+     "legal": "the rule gives the value of $f(x)$"
+    },
+    {
+     "do": "Take off the 13.",
+     "kind": "both sides",
+     "before": "y=6x+13",
+     "after": "y\\x{-13}=6x+13\\x{-13}",
+     "op": "-13",
+     "legal": "both sides lose the same amount"
+    },
+    {
+     "do": "Combine the opposite numbers.",
+     "kind": "evaluate",
+     "before": "y-13=6x\\x{+13-13}",
+     "after": "y-13=6x\\x{+0}",
+     "legal": "opposite numbers add to zero"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "y-13=\\x{6x+0}",
+     "after": "y-13=\\x{6x}",
+     "legal": "adding zero leaves the value alone"
+    },
+    {
+     "do": "Divide the whole output difference by 6.",
+     "kind": "both sides",
+     "before": "y-13=6x",
+     "after": "\\frac{y-13}{\\x{6}}=\\frac{6x}{\\x{6}}",
+     "op": "\\div 6",
+     "legal": "six is nonzero"
+    },
+    {
+     "do": "Cancel the factor of 6.",
+     "kind": "cancel",
+     "before": "\\frac{y-13}{6}=\\x{\\frac{6x}{6}}",
+     "after": "\\frac{y-13}{6}=\\x{x}",
+     "legal": "multiplying by six and dividing by six undo each other",
+     "then": "You can now read the input from the output: $f^{-1}(y)=\\frac{y-13}{6}$. If you call the argument of the inverse $x$, the same rule reads $f^{-1}(x)=\\frac{x-13}{6}$."
+    }
+   ],
+   "end": "Check in $y=f(x)$: an output of 1 gives an input of $-2$, and $f(-2)=-12+13=1$."
+  },
+  {
+   "title": "Check the return trip for every output",
+   "problem": "For $f(x) = 6x+13$, simplify $f(f^{-1}(x))$ using $f^{-1}(x)=\\frac{x-13}{6}$. You should get $x$ back.",
+   "functions": {
+    "f(x)": "6x+13",
+    "f^{-1}(x)": "\\frac{x-13}{6}"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write what the inner rule gives you.",
+     "kind": "plug in",
+     "before": "f(\\x{f^{-1}(x)})",
+     "after": "f(\\x{\\frac{x-13}{6}})",
+     "legal": "the inverse subtracts thirteen and then divides by six"
+    },
+    {
+     "do": "Apply the outer rule to the whole fraction.",
+     "kind": "plug in",
+     "before": "\\x{f(\\frac{x-13}{6})}",
+     "after": "\\x{6\\left(\\frac{x-13}{6}\\right)+13}",
+     "legal": "the forward rule multiplies its argument by six and adds thirteen"
+    },
+    {
+     "do": "Cancel the sixes.",
+     "kind": "cancel",
+     "before": "\\x{6\\left(\\frac{x-13}{6}\\right)}+13",
+     "after": "\\x{x-13}+13",
+     "legal": "the factor and the nonzero divisor are equal"
+    },
+    {
+     "do": "Combine the constants.",
+     "kind": "evaluate",
+     "before": "x\\x{-13+13}",
+     "after": "x\\x{+0}",
+     "legal": "opposite numbers add to zero"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "\\x{x+0}",
+     "after": "\\x{x}",
+     "legal": "adding zero leaves the value alone"
+    }
+   ],
+   "end": "The result is $x$ for every real $x$: the forward rule gives you back exactly the output you started with."
+  },
+  {
+   "title": "A fraction with one missing output",
+   "problem": "Find the inverse of $f(x) = \\frac{x+9}{x-8}$ and say which input each rule excludes.",
+   "functions": {
+    "f(x)": "\\frac{x+9}{x-8}",
+    "f^{-1}(x)": "\\frac{8x+9}{x-1}"
+   },
+   "given": "x\\ne8",
+   "answers": [
+    {
+     "x": "\\frac{8y+9}{y-1}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write out the quotient.",
+     "kind": "plug in",
+     "before": "y=\\x{f(x)}",
+     "after": "y=\\x{\\frac{x+9}{x-8}}",
+     "legal": "the denominator is nonzero on the given domain"
+    },
+    {
+     "do": "Multiply both sides by the denominator.",
+     "kind": "both sides",
+     "before": "y=\\frac{x+9}{x-8}",
+     "after": "y\\x{(x-8)}=\\frac{x+9}{x-8}\\x{(x-8)}",
+     "op": "\\times(x-8)",
+     "legal": "$x\\ne8$ so the multiplier is nonzero"
+    },
+    {
+     "do": "Cancel the denominator.",
+     "kind": "cancel",
+     "before": "y(x-8)=\\x{\\frac{x+9}{x-8}(x-8)}",
+     "after": "y(x-8)=\\x{x+9}",
+     "legal": "the same nonzero factor appears above and below"
+    },
+    {
+     "do": "Multiply $y$ into the parentheses.",
+     "kind": "expand",
+     "before": "\\x{y(x-8)}=x+9",
+     "after": "\\x{yx-8y}=x+9",
+     "legal": "the factor multiplies both terms"
+    },
+    {
+     "do": "Bring the plain $x$ to the left.",
+     "kind": "both sides",
+     "before": "yx-8y=x+9",
+     "after": "yx-8y\\x{-x}=x+9\\x{-x}",
+     "op": "-x",
+     "legal": "the same input is subtracted from both sides"
+    },
+    {
+     "do": "Collect the right side.",
+     "kind": "evaluate",
+     "before": "yx-8y-x=\\x{x+9-x}",
+     "after": "yx-8y-x=\\x{9}",
+     "legal": "the two input terms are opposites"
+    },
+    {
+     "do": "Put the terms with $x$ next to each other.",
+     "kind": "rewrite",
+     "before": "yx\\x{-8y-x}=9",
+     "after": "yx\\x{-x-8y}=9",
+     "legal": "signed terms may be added in either order"
+    },
+    {
+     "do": "Move the term without $x$ to the right.",
+     "kind": "both sides",
+     "before": "yx-x-8y=9",
+     "after": "yx-x-8y\\x{+8y}=9\\x{+8y}",
+     "op": "+8y",
+     "legal": "adding equal amounts preserves equality"
+    },
+    {
+     "do": "Combine the last two terms on the left.",
+     "kind": "evaluate",
+     "before": "yx-x\\x{-8y+8y}=9+8y",
+     "after": "yx-x\\x{+0}=9+8y",
+     "legal": "opposite terms add to zero"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "cancel",
+     "before": "yx\\x{-x+0}=9+8y",
+     "after": "yx\\x{-x}=9+8y",
+     "legal": "adding zero leaves the value alone"
+    },
+    {
+     "do": "Factor out the input.",
+     "kind": "rewrite",
+     "before": "\\x{yx-x}=9+8y",
+     "after": "\\x{x(y-1)}=9+8y",
+     "legal": "distributing the input gives back both terms",
+     "then": "Try $y=1$ here. You get $0=17$, so 1 was never an output. For every possible output, $y-1$ is nonzero."
+    },
+    {
+     "do": "Divide by the factor beside $x$.",
+     "kind": "both sides",
+     "before": "x(y-1)=9+8y",
+     "after": "\\frac{x(y-1)}{\\x{y-1}}=\\frac{9+8y}{\\x{y-1}}",
+     "op": "\\div(y-1)",
+     "legal": "no possible output equals one"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{x(y-1)}{y-1}}=\\frac{9+8y}{y-1}",
+     "after": "\\x{x}=\\frac{9+8y}{y-1}",
+     "legal": "the common factor is nonzero for every possible output",
+     "then": "The inverse is $f^{-1}(x)=\\frac{9+8x}{x-1}$. The forward rule excludes 8. The inverse excludes 1."
+    }
+   ],
+   "end": "Check the first line with output 18: the inverse gives $\\frac{153}{17}=9$, and $f(9)=\\frac{18}{1}=18$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For $f(x) = x-18$, find $f^{-1}(27)$.",
+   "functions": {
+    "f(x)": "x-18",
+    "f^{-1}(x)": "x+18"
+   },
+   "answers": [
+    {
+     "x": "45"
+    }
+   ],
+   "lines": [
+    "f(x)=27",
+    "\\x{x-18}=27",
+    "x-18\\x{+18}=27\\x{+18}",
+    "\\x{x}=27+18",
+    "x=\\x{45}"
+   ],
+   "move": "Read 27 as the output. Write the forward rule on the input side."
+  },
+  {
+   "problem": "A scale reads 86 grams with a sample in its pan. The empty pan weighs 29 grams. The reading is exact and includes only the pan and sample. What does the sample weigh? The scale rule is $f(x) = x+29$.",
+   "functions": {
+    "f(x)": "x+29",
+    "f^{-1}(x)": "x-29"
+   },
+   "answers": [
+    {
+     "x": "57"
+    }
+   ],
+   "lines": [
+    "x=f^{-1}(86)",
+    "x=\\x{86-29}",
+    "x=\\x{57}"
+   ],
+   "move": "Name the sample mass $x$. The first line says it is the input that gave the reading. To recover it, take off the pan mass."
+  },
+  {
+   "problem": "For $f(x) = \\frac{x-14}{7}$, recover the input when the output is 12.",
+   "functions": {
+    "f(x)": "\\frac{x-14}{7}",
+    "f^{-1}(x)": "7x+14"
+   },
+   "answers": [
+    {
+     "x": "98"
+    }
+   ],
+   "lines": [
+    "\\frac{x-14}{7}=12",
+    "\\x{7}\\frac{x-14}{7}=\\x{7\\cdot}12",
+    "\\x{x-14}=7\\cdot12",
+    "x-14=\\x{84}",
+    "x-14\\x{+14}=84\\x{+14}",
+    "\\x{x}=84+14",
+    "x=\\x{98}"
+   ],
+   "move": "The bar divides the whole difference by 7. Undo that division before you undo the subtraction."
+  },
+  {
+   "problem": "For $f(x) = 31-x$, express the input in terms of the output $y$.",
+   "functions": {
+    "f(x)": "31-x",
+    "f^{-1}(x)": "31-x"
+   },
+   "answers": [
+    {
+     "x": "31-y"
+    }
+   ],
+   "lines": [
+    "y=31-x",
+    "y\\x{+x}=31-x\\x{+x}",
+    "y+x=\\x{31}",
+    "y+x\\x{-y}=31\\x{-y}",
+    "\\x{x}=31-y"
+   ],
+   "move": "The input is being subtracted. Add it to both sides to get a positive $x$."
+  },
+  {
+   "problem": "For $f(x) = x^2$, recover the allowed input that gives 169.",
+   "functions": {
+    "f(x)": "x^2",
+    "f^{-1}(x)": "\\sqrt{x}"
+   },
+   "given": "x\\ge0",
+   "answers": [
+    {
+     "x": "13"
+    }
+   ],
+   "lines": [
+    "x^2=169",
+    "\\x{\\sqrt{x^2}}=\\x{\\sqrt{169}}",
+    "\\x{x}=\\sqrt{169}",
+    "x=\\x{13}"
+   ],
+   "move": "Look at the allowed inputs before taking the root. On all real inputs, 13 and $-13$ give the same square. On $x\\ge0$, each square has just one allowed input, so the inverse is the nonnegative square root."
+  },
+  {
+   "problem": "For $f(x) = 8x-17$, simplify $f^{-1}(f(x))$.",
+   "functions": {
+    "f(x)": "8x-17",
+    "f^{-1}(x)": "\\frac{x+17}{8}"
+   },
+   "answers": [],
+   "lines": [
+    "f^{-1}(f(x))",
+    "f^{-1}(\\x{8x-17})",
+    "\\x{\\frac{8x-17+17}{8}}",
+    "\\frac{8x\\x{+0}}{8}",
+    "\\frac{\\x{8x}}{8}",
+    "\\x{x}"
+   ],
+   "move": "Start inside. Keep the whole output together when you put it into the inverse."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-add",
+  "both-divide",
+  "clear-denominators",
+  "distribute",
+  "factor-out",
+  "divide-letter",
+  "root-of-square"
+ ],
+ "paper": [
+  {
+   "problem": "For $f(x) = x+38$, find the input that gives 91.",
+   "functions": {
+    "f(x)": "x+38",
+    "f^{-1}(x)": "x-38"
+   },
+   "level": "easy",
+   "hints": [
+    "Is 91 the starting number or the result?",
+    "What can you take off the result to leave the input?"
+   ],
+   "check": "f(x)=91",
+   "answers": [
+    {
+     "x": "53"
+    }
+   ],
+   "answer": "$x=53$"
+  },
+  {
+   "problem": "For $f(x) = 9x-16$, find $f^{-1}(47)$.",
+   "functions": {
+    "f(x)": "9x-16",
+    "f^{-1}(x)": "\\frac{x+16}{9}"
+   },
+   "level": "easy",
+   "hints": [
+    "Which operation happened after the multiplication?",
+    "Recover the value of $9x$ before you look for $x$."
+   ],
+   "check": [
+    "f^{-1}(47)",
+    "7"
+   ],
+   "answer": "$7$"
+  },
+  {
+   "problem": "Find the inverse rule for $f(x) = \\frac{x+23}{11}$.",
+   "functions": {
+    "f(x)": "\\frac{x+23}{11}",
+    "f^{-1}(x)": "11x-23"
+   },
+   "level": "medium",
+   "hints": [
+    "Write the output as $y$. What is the last thing the forward rule does?",
+    "Clear the fraction before you try to leave the old input alone."
+   ],
+   "check": "y=f(x)",
+   "answers": [
+    {
+     "x": "11y-23"
+    }
+   ],
+   "answer": "$f^{-1}(x)=11x-23$"
+  },
+  {
+   "problem": "For $f(x) = 37-6x$, simplify $f(f^{-1}(x))$.",
+   "functions": {
+    "f(x)": "37-6x",
+    "f^{-1}(x)": "\\frac{37-x}{6}"
+   },
+   "level": "medium",
+   "hints": [
+    "Use $y=37-6x$ to find the return rule first.",
+    "When the factor of 6 cancels, keep parentheses around the difference you are subtracting."
+   ],
+   "check": [
+    "f(f^{-1}(x))",
+    "x"
+   ],
+   "answer": "$37-(37-x)=x$"
+  },
+  {
+   "problem": "For $f(x) = x^2$, find the allowed input that gives 289.",
+   "functions": {
+    "f(x)": "x^2",
+    "f^{-1}(x)": "\\sqrt{x}"
+   },
+   "given": "x\\ge0",
+   "level": "medium",
+   "hints": [
+    "What operation takes you from a square back to its size?",
+    "Look at the input restriction before you choose a sign."
+   ],
+   "check": "f(x)=289",
+   "answers": [
+    {
+     "x": "17"
+    }
+   ],
+   "answer": "$x=17$"
+  },
+  {
+   "problem": "For $f(x) = \\frac{15}{x+12}-7$, find the inverse rule and its excluded input.",
+   "functions": {
+    "f(x)": "\\frac{15}{x+12}-7",
+    "f^{-1}(x)": "\\frac{15}{x+7}-12"
+   },
+   "given": "x\\ne-12",
+   "level": "exam",
+   "hints": [
+    "Write $y=f(x)$. Undo the subtraction outside the fraction first.",
+    "Can a fraction with numerator 15 equal zero? Use that to decide when you can divide by $y+7$."
+   ],
+   "check": "y=f(x)",
+   "answers": [
+    {
+     "x": "\\frac{15}{y+7}-12"
+    }
+   ],
+   "answer": "$f^{-1}(x)=\\frac{15}{x+7}-12$, with $x\\ne-7$."
+  },
+  {
+   "problem": "For $f(x) = \\frac{4x+11}{x-6}$, find every input for which $f(x)=f^{-1}(x)$.",
+   "functions": {
+    "f(x)": "\\frac{4x+11}{x-6}",
+    "f^{-1}(x)": "\\frac{6x+11}{x-4}"
+   },
+   "level": "contest",
+   "hints": [
+    "Find the inverse by collecting the terms with the old input. Which two numbers must you leave out when you compare the rules?",
+    "Clear both denominators and collect the terms. You can complete a square to solve what remains."
+   ],
+   "check": "f(x)=f^{-1}(x)",
+   "answers": [
+    {
+     "x": "-1"
+    },
+    {
+     "x": "11"
+    }
+   ],
+   "answer": "The rules exclude 6 and 4 respectively. Comparing them gives $x^2-10x-11=0$, so $x=-1$ or $x=11$."
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $f(x) = 12x+19$, which operation on the output undoes just the last step of the forward rule?",
+   "choices": [
+    "Divide by 12",
+    "Subtract 19",
+    "Add 19",
+    "Multiply by 12"
+   ],
+   "right": 2,
+   "why": "Adding 19 came last. Subtracting 19 leaves $12x$, ready for the division."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = x+24$",
+   "ask": "What does $f^{-1}(32)$ give you?",
+   "choices": [
+    "$56$",
+    "$\\frac{1}{56}$",
+    "$8$",
+    "$\\frac{1}{8}$"
+   ],
+   "right": 3,
+   "why": "You want the input that gives 32. Since $8+24=32$, that input is 8. The superscript names the inverse rule."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = x^2$",
+   "ask": "Which input restriction gives an inverse whose value at 81 is 9?",
+   "choices": [
+    "All real inputs",
+    "$x\\le0$",
+    "All inputs except zero",
+    "$x\\ge0$"
+   ],
+   "right": 4,
+   "why": "Nonnegative inputs keep 9 and leave out $-9$. Nonpositive inputs would give you $-9$ back. The other choices keep both inputs."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = \\frac{23}{x-14}+8$",
+   "ask": "Which number cannot be an input to the inverse?",
+   "choices": [
+    "$8$",
+    "$14$",
+    "$-8$",
+    "$0$"
+   ],
+   "right": 1,
+   "why": "The fraction cannot be zero because its numerator is 23. Adding 8 therefore never gives 8. For any other output $y$, you can recover the input as $14+\\frac{23}{y-8}$."
+  }
+ ]
+}

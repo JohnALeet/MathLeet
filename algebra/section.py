@@ -21,6 +21,7 @@ In a step, \\\\x{...} marks the piece that changes, in both lines. It keeps its 
 Every step starts from exactly the line the step before ended on, so nothing changes silently. Every line is worked out with numbers (lines.py).
 Two equations that hold together are written with \\\\ between them, and the page puts them under each other. Keep both in every line. "also" says what else changed, when it is more than the box.
 "gains": true on a step (or "gains": [2] on a start, counting lines) for a move that can add solutions, such as squaring: a later step must sort them out.
+"functions": {"f(x)": "2x+3"} and "given": "x > 0" on an example, a start or a paper problem (see lines.py). The problem must show each rule as the student needs it, $f(x) = 2x+3$, except an inverse. The page adds what is given by itself, so it has to name a letter: never a fact about numbers such as 3 > 0. A paper problem that nothing solves has "none": true.
 "unchecked": why, on a step, a start or a paper problem that numbers can't check: then work it out twice by hand.
 """
 import json
@@ -49,28 +50,53 @@ def book():
     return {f"{c['n']}.{i}": {"title": t, "chapter": c["title"], "name": f"algebra-{c['n']}-{i}"} for c in chapters for i, t in enumerate(c["sections"], 1)}
 
 
+def one_row(tex, where):
+    """The page puts each equation of a system on its own row, so a box can't reach over two of them."""
+    for m in re.finditer(r"\\x\{", tex):
+        depth, at = 1, m.end()
+        while depth and at < len(tex):
+            need(tex[at:at + 2] != "\\\\", f"{where}: a box reaches over two rows. Give each row its own box:\n  {tex}")
+            depth += {"{": 1, "}": -1}.get(tex[at], 0)
+            at += 1
+
+
 def tight(tex):
     return re.sub(r"\s", "", lines.bare(tex))
 
 
-def honest(before, after, answers, gains, where):
+def world(item):
+    return {k: item[k] for k in ("functions", "given") if item.get(k)}
+
+
+def shown(item, where):
+    need(not item.get("given") or lines.letters(item["given"]), f"{where}: given has no letter in it, so it tells the student nothing: {item.get('given')}")
+    """A function's rule has to stand in the problem. An inverse is usually what they look for, so it needn't."""
+    for name, rule in item.get("functions", {}).items():
+        need("^" in name or tight(f"{name}={rule}") in tight(item["problem"]), f"{where}: the problem doesn't say that {name} = {rule}")
+        if "^" in name:
+            honest(f"{name[0]}({name})", name[-2], [], False, f"{where}, the rule for {name}", item)
+
+
+def honest(before, after, answers, gains, where, item={}):
     try:
-        wrong = lines.same(before, after, answers, only=gains)
+        wrong = lines.same(before, after, answers, only=gains, **world(item))
     except lines.Unreadable as e:
         raise SystemExit(f"{where}: {e}\nWrite it so it can be checked, or say why it can't be: \"unchecked\"")
     need(not wrong, f"{where} doesn't hold: {wrong}\n  {before}\n  {after}")
 
 
-def solved(line, answers, where):
+def solved(line, answers, where, item={}):
     try:
-        wrong = lines.answered(line, answers)
+        wrong = lines.answered(line, answers, **world(item))
     except lines.Unreadable as e:
         raise SystemExit(f"{where}: {e}\nWrite it so it can be checked, or say why it can't be: \"unchecked\"")
     need(not wrong, f"{where}: {wrong}")
 
 
-def check_step(s, answers, where):
+def check_step(s, answers, where, item={}):
     need(all(s.get(k) for k in ("do", "kind", "before", "after", "legal")), f"{where} needs do, kind, before, after and legal")
+    for line in (s["before"], s["after"]):
+        one_row(line, where)
     old, new = moves.boxes(s["before"]), moves.boxes(s["after"])
     if s["kind"] == "both sides":
         need(s.get("op") and new[1], f"{where}: say what is done to both sides (op), and box it in the new line")
@@ -82,7 +108,7 @@ def check_step(s, answers, where):
         moves.swap(s, where)
         s["pairs"] = [list(p) for p in moves.pieces(s)]
     if not s.get("unchecked"):
-        honest(s["before"], s["after"], answers, s.get("gains", False), where)
+        honest(s["before"], s["after"], answers, s.get("gains", False), where, item)
 
 
 def check(p):
@@ -106,31 +132,37 @@ def check(p):
     for n, e in enumerate(p["examples"], 1):
         where = f"example {n}"
         need(e.get("title") and e.get("problem") and e.get("end") and len(e.get("steps", [])) >= 2 and "answers" in e, f"{where} needs title, problem, answers, end, and at least 2 steps")
+        shown(e, where)
         for i, s in enumerate(e["steps"], 1):
-            check_step(s, e["answers"], f"{where}, step {i}")
+            check_step(s, e["answers"], f"{where}, step {i}", e)
             if i > 1:
                 last = e["steps"][i - 2]["after"]
                 need(tight(last) == tight(s["before"]), f"{where}, step {i} doesn't start where step {i - 1} ended, so something changes silently:\n  {last}\n  {s['before']}")
         first = e["steps"][0]["before"]
-        need(e["answers"] or not lines.is_statement(first) or e.get("none") or e["steps"][0].get("unchecked"), f"{where}: give every answer, or \"none\": true")
+        plain = lines.is_statement(first) and not lines.letters(first) and lines.truth(first, {})   # a true line about numbers, such as 6^3 = 216
+        need(e["answers"] or not lines.is_statement(first) or plain or e.get("none") or e["steps"][0].get("unchecked"), f"{where}: give every answer, or \"none\": true")
         if (e["answers"] or e.get("none")) and not e["steps"][0].get("unchecked"):
-            solved(first, e["answers"], where)
+            solved(first, e["answers"], where, e)
     need(len(p.get("starts", [])) >= 6, "give at least 6 problems for the starting reps")
     for n, s in enumerate(p["starts"], 1):
         need(s.get("problem") and s.get("move") and len(s.get("lines", [])) >= 3, f"start {n} needs problem, move, and at least 3 lines")
+        shown(s, f"start {n}")
+        for line in s["lines"]:
+            one_row(line, f"start {n}")
         for i, (a, b) in enumerate(zip(s["lines"], s["lines"][1:]), 2):
             if not s.get("unchecked"):
-                honest(a, b, s.get("answers", []), i in s.get("gains", []), f"start {n}, line {i}")
+                honest(a, b, s.get("answers", []), i in s.get("gains", []), f"start {n}, line {i}", s)
     need(isinstance(p.get("rewrites"), list) and set(p["rewrites"]) <= set(rewrites.KINDS) and len(p["rewrites"]) != 1, f"rewrites names kinds from rewrites.py: {p.get('rewrites')}")
     need(len(p.get("paper", [])) >= 6 and p["paper"][0].get("level") == "easy", "give at least 6 problems for paper, the first one easy")
     for n, x in enumerate(p["paper"], 1):
         need(x.get("problem") and x.get("answer") and x.get("level") in LEVELS and len(x.get("hints", [])) == 2, f"paper problem {n} needs problem, level, two hints and answer")
         same = isinstance(x.get("check"), list) and len(x["check"]) == 2
-        need(x.get("unchecked") or same or x.get("check") and x.get("answers"), f"paper problem {n} needs check and answers, or why it is unchecked")
+        need(x.get("unchecked") or same or x.get("check") and (x.get("answers") or x.get("none")), f"paper problem {n} needs check and answers (or \"none\": true), or why it is unchecked")
+        shown(x, f"paper problem {n}")
         if same:
-            honest(*x["check"], [], False, f"paper problem {n}")
+            honest(*x["check"], [], False, f"paper problem {n}", x)
         elif not x.get("unchecked"):
-            solved(x["check"], x["answers"], f"paper problem {n}")
+            solved(x["check"], x.get("answers", []), f"paper problem {n}", x)
     need(len(p.get("final", [])) >= 4 and any(q.get("kind") == "method" for q in p["final"]), "the final check needs at least 4 questions, one of them a method question")
     p.update(chapter=here["chapter"])
 
@@ -156,14 +188,20 @@ def check_mixed(p):
 def page(p):
     """The section with every line of math between dollar signs, ready to typeset. What only the checker needs stays behind."""
     def big(t):   # equations that hold together stand under each other, joined by a brace
+        t = re.sub(r"\\text\{\s*or\s*\}", lambda m: rf"\allowbreak\htmlData{{or=1}}{{{m[0]}}}\allowbreak ", t)   # a phone puts "or" on a line of its own
         rows = [rf"\displaystyle {r.strip()}" for r in re.split(r"\\\\", t)]
         return f"$${t}$$" if len(rows) == 1 else r"$$\left\{\begin{array}{l}" + (r"\\[22pt]" if "frac" in t else r"\\[7pt]").join(rows) + r"\end{array}\right.$$"
+
+    def text(x):
+        """The problem, with its condition unless it says that already."""
+        parts = [g for g in lines.statements(x["given"])[0] if tight(g) not in tight(x["problem"])] if x.get("given") else []
+        return x["problem"] + (f" Here {' and '.join(f'${g}$' for g in parts)}." if parts else "")
 
     out = {k: v for k, v in p.items() if k != "rewrites"}
     out["idea"] = big(p["idea"])
     out["pieces"] = [{**x, "tex": f"${x['tex']}$"} for x in p["pieces"]]
-    out["examples"] = [{"title": e["title"], "problem": e["problem"], "end": e["end"], "steps": [
+    out["examples"] = [{"title": e["title"], "problem": text(e), "end": e["end"], "steps": [
         {**{k: s[k] for k in ("do", "kind", "legal", "then", "also", "verb", "about", "pairs", "gains") if k in s}, "before": big(s["before"]), "after": big(s["after"]), **({"op": f"${s['op']}$"} if s.get("op") else {})} for s in e["steps"]]} for e in p["examples"]]
-    out["starts"] = [{"problem": s["problem"], "move": s["move"], "lines": [big(x) for x in s["lines"]]} for s in p["starts"]]
-    out["paper"] = [{k: x[k] for k in ("problem", "level", "hints", "answer")} for x in p["paper"]]
+    out["starts"] = [{"problem": text(s), "move": s["move"], "lines": [big(x) for x in s["lines"]]} for s in p["starts"]]
+    out["paper"] = [{**{k: x[k] for k in ("level", "hints", "answer")}, "problem": text(x)} for x in p["paper"]]
     return out

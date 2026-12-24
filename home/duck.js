@@ -142,7 +142,7 @@ function landing(at) {
   return [x - home[0], y - home[1]];
 }
 function thoughts(s) {
-  const own = study(s), more = [{ why:QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)], think:true }, { why:"On your page, a double tap checks every step so far. Tap the same spot again for a hint." }];
+  const own = study(s), more = [{ why:QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)], think:true }, { why:"On your page, a double tap checks every step so far. The hint button is on the screen." }];
   if (typeof CORRIDORS !== "undefined") { const i = Math.floor(Math.random() * CORRIDORS.length), c = CORRIDORS[i]; more.unshift({ why:`${WINGS[c[0]].n} and ${WINGS[c[1]].n} are connected. ${c[3]}.`, corridor:i, at:"#map" }); }
   return own.flatMap((idea, i) => more[i] ? [idea, more[i]] : [idea]).concat(more.slice(own.length));   // something to do, then something to think about
 }

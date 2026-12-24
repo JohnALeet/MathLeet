@@ -1,0 +1,486 @@
+{
+ "kind": "section",
+ "section": "13.2",
+ "topic": "Introduction to Logarithms",
+ "skill": "find the exponent",
+ "goal": "read a logarithm as a question about an exponent, answer it using powers you know, and check that the base and input are allowed.",
+ "useful": {
+  "why": "If you know the base and the exponent, a power gives you the result. If you know the base and the result, a logarithm gives you the exponent.",
+  "when": "Look for a question like “How many doublings?” You know what each doubling does. You want the number of times it happened.",
+  "where": [
+   [
+    "Audio",
+    "A mixer halves the signal amplitude at each pass. If the input amplitude is positive and nothing else changes it, a final amplitude of one eighth of the original tells you the number of passes: $\\log_{1/2}(1/8)$."
+   ],
+   [
+    "Computing",
+    "A complete binary tree starts with one node at depth zero. Every node before the last level has two children. If the last level has 64 nodes, $\\log_2 64$ gives you its depth."
+   ],
+   [
+    "Savings",
+    "An account earns a fixed 3 percent each year, compounded annually, with no fees, deposits, withdrawals or rounding. If you know the balance at a year end is $R$ times the initial positive balance, $\\log_{1.03} R$ gives you the number of years."
+   ]
+  ],
+  "without": "You could list powers until you found a match, but the exponent you want might lie between two entries."
+ },
+ "idea": "\\p{b}{b}^{\\p{e}{e}}=\\p{a}{a}\\quad\\Longleftrightarrow\\quad\\log_{\\p{b}{b}}\\p{a}{a}=\\p{e}{e}",
+ "inwords": "Read $\\log_b a$ as “the exponent that $b$ needs to give $a$.” For real logarithms, you need $b>0$, $b\\ne1$ and $a>0$. A positive base has a real power for every real exponent. Zero has no negative powers, and a negative base has no real square root. Base 1 always gives 1, so you cannot recover a unique exponent. Every allowed base gives only positive results, and it reaches each positive result exactly once.",
+ "pieces": [
+  {
+   "id": "b",
+   "tex": "\\p{b}{b}",
+   "name": "base",
+   "means": "The number you raise to a power. It stays the base in both forms."
+  },
+  {
+   "id": "e",
+   "tex": "\\p{e}{e}",
+   "name": "exponent",
+   "means": "The number above the base in power form. It is the answer in log form."
+  },
+  {
+   "id": "a",
+   "tex": "\\p{a}{a}",
+   "name": "power result",
+   "means": "The positive number the power gives you. It goes inside the logarithm."
+  },
+  {
+   "id": "log",
+   "tex": "\\p{log}{\\log_b a}",
+   "name": "logarithm",
+   "means": "A way to name the missing exponent when you know the base and the result."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "b",
+    "a"
+   ],
+   "to": "log",
+   "how": "Keep the base below the log sign and put the power result after it."
+  },
+  {
+   "from": [
+    "log"
+   ],
+   "to": "e",
+   "how": "Ask which exponent on that base produces the input."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "b",
+    "e"
+   ],
+   "to": "a",
+   "how": "Raise the base to the exponent to find the power result."
+  },
+  {
+   "from": [
+    "a",
+    "b"
+   ],
+   "to": "log",
+   "how": "Put that result inside the log with the same base to recover the exponent you started with."
+  }
+ ],
+ "links": [
+  {
+   "to": "13.1",
+   "why": "Powers of an allowed base increase when the base exceeds 1 and decrease when it lies between 0 and 1. In either case, two different exponents cannot give the same result."
+  },
+  {
+   "to": "2.4",
+   "why": "Inverse functions exchange input and output. A logarithm takes the output of a power function and returns its input exponent."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Read a power in both directions",
+   "problem": "Write $6^3=216$ in log form, then read it back. The base 6 exceeds 1 and the result 216 is positive.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Keep 6 as the base. Ask which exponent gives 216.",
+     "kind": "rewrite",
+     "before": "\\x{6^3=216}",
+     "after": "\\x{\\log_6 216=3}",
+     "legal": "powers of 6 reach each positive number once, and the power line gives the exponent for 216"
+    },
+    {
+     "do": "Read the answer 3 back into the exponent position.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_6 216=3}",
+     "after": "\\x{6^3=216}",
+     "legal": "the log names the exponent on 6 that gives 216"
+    }
+   ],
+   "end": "You can check the first line by multiplication: $6\\cdot6\\cdot6=36\\cdot6=216$."
+  },
+  {
+   "title": "Count the factors",
+   "problem": "Evaluate $\\log_2 32$. The base 2 exceeds 1 and the input 32 is positive.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Ask what power of 2 gives 32. Write 32 as a product of twos.",
+     "kind": "rewrite",
+     "before": "\\log_2 \\x{32}",
+     "after": "\\log_2 \\x{(2\\cdot2\\cdot2\\cdot2\\cdot2)}",
+     "legal": "successive doublings from 1 give 2, 4, 8, 16 and 32"
+    },
+    {
+     "do": "Count the factors and write the product as a power.",
+     "kind": "rewrite",
+     "before": "\\log_2 \\x{(2\\cdot2\\cdot2\\cdot2\\cdot2)}",
+     "after": "\\log_2 \\x{(2^5)}",
+     "legal": "five factors of 2 make the fifth power of 2"
+    },
+    {
+     "do": "Read off the exponent.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_2 (2^5)}",
+     "after": "\\x{5}",
+     "legal": "the log asks for the unique exponent on 2 that gives this positive input"
+    }
+   ],
+   "end": "The answer to $\\log_2 32$ is 5 because $2^5=32$."
+  },
+  {
+   "title": "A reciprocal needs a negative exponent",
+   "problem": "Evaluate $\\log_5\\frac{1}{25}$. The base 5 exceeds 1 and the fraction is positive.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Find a power of 5 in the denominator.",
+     "kind": "rewrite",
+     "before": "\\log_5\\frac{1}{\\x{25}}",
+     "after": "\\log_5\\frac{1}{\\x{5^2}}",
+     "legal": "$5\\cdot5=25$"
+    },
+    {
+     "do": "Write the reciprocal as a power.",
+     "kind": "rewrite",
+     "before": "\\log_5\\x{\\frac{1}{5^2}}",
+     "after": "\\log_5\\x{(5^{-2})}",
+     "legal": "5 is nonzero, so a negative exponent gives the reciprocal of the corresponding positive power"
+    },
+    {
+     "do": "Read the exponent with its sign.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_5(5^{-2})}",
+     "after": "\\x{-2}",
+     "legal": "the base of the power matches the allowed log base"
+    }
+   ],
+   "end": "Put the exponent back on 5 to check the input: $5^{-2}=\\frac{1}{25}$."
+  },
+  {
+   "title": "Use a base you can see in both numbers",
+   "problem": "Find $\\log_8 4$ by solving $\\log_8 4=x$. The base 8 exceeds 1 and the input 4 is positive.",
+   "answers": [
+    {
+     "x": "\\frac{2}{3}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the unknown where the exponent goes.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_8 4=x}",
+     "after": "\\x{8^x=4}",
+     "legal": "for base 8 and positive input 4, the log names exactly this exponent"
+    },
+    {
+     "do": "Write 8 as a power of 2.",
+     "kind": "rewrite",
+     "before": "\\x{8}^x=4",
+     "after": "\\x{(2^3)}^x=4",
+     "legal": "$2^3=8$"
+    },
+    {
+     "do": "Write 4 with that same base.",
+     "kind": "rewrite",
+     "before": "(2^3)^x=\\x{4}",
+     "after": "(2^3)^x=\\x{2^2}",
+     "legal": "$2^2=4$"
+    },
+    {
+     "do": "Multiply the exponents on the left.",
+     "kind": "rewrite",
+     "before": "\\x{(2^3)^x}=2^2",
+     "after": "\\x{2^{3x}}=2^2",
+     "legal": "a power of a power multiplies the exponents for a positive base"
+    },
+    {
+     "do": "Match the exponents.",
+     "kind": "rewrite",
+     "before": "\\x{2^{3x}=2^2}",
+     "after": "\\x{3x=2}",
+     "legal": "powers of 2 increase with the exponent, so equal powers of 2 have equal exponents"
+    },
+    {
+     "do": "Divide both sides by 3.",
+     "kind": "both sides",
+     "before": "3x=2",
+     "after": "\\frac{3x}{\\x{3}}=\\frac{2}{\\x{3}}",
+     "op": "\\div 3",
+     "legal": "dividing both sides by the same nonzero number preserves equality"
+    },
+    {
+     "do": "Cancel the factor of 3 on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{3x}{3}}=\\frac{2}{3}",
+     "after": "\\x{x}=\\frac{2}{3}",
+     "legal": "3 divided by 3 is 1"
+    }
+   ],
+   "end": "Check $\\log_8 4=\\frac{2}{3}$ by taking the cube root of 8 and squaring it: $8^{2/3}=2^2=4$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $\\log_3 x=4$. The base 3 exceeds 1 and the input $x$ must be positive.",
+   "given": "x > 0",
+   "lines": [
+    "\\log_3 x=4",
+    "\\x{x=3^4}",
+    "x=\\x{81}"
+   ],
+   "move": "This time you already know the exponent. The missing input is the result of the power.",
+   "answers": [
+    {
+     "x": "81"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\log_x 49=2$. The input 49 is positive. The base $x$ must be positive and different from 1.",
+   "given": "x > 0 \\text{ and } x \\ne 1",
+   "lines": [
+    "\\log_x 49=2",
+    "\\x{x^2=49}",
+    "\\x{x=\\sqrt{49}}",
+    "x=\\x{7}"
+   ],
+   "move": "The unknown sits below the log sign. Square that base to get 49. When you go back from the square, keep only the positive root: $-7$ squares to 49 but cannot be the base.",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ]
+  },
+  {
+   "problem": "Find $\\log_2 8$. The base 2 exceeds 1 and the input 8 is positive.",
+   "lines": [
+    "\\log_2 8",
+    "\\log_2 \\x{(2\\cdot2\\cdot2)}",
+    "\\log_2 \\x{(2^3)}",
+    "\\x{3}"
+   ],
+   "move": "Look for factors of 2. Dividing 8 by 2 would tell you half of 8, not how many factors of 2 make 8.",
+   "answers": []
+  },
+  {
+   "problem": "Evaluate $\\log_{11}1$. The base 11 exceeds 1 and the input 1 is positive.",
+   "lines": [
+    "\\log_{11}1",
+    "\\log_{11}\\x{(11^0)}",
+    "\\x{0}"
+   ],
+   "move": "You want the exponent that gives 1. Recall what a nonzero base gives when its exponent is zero.",
+   "answers": []
+  },
+  {
+   "problem": "Evaluate $\\log_{1/3}27$. The base lies strictly between 0 and 1 and the input 27 is positive.",
+   "lines": [
+    "\\log_{1/3}27",
+    "\\log_{1/3}\\x{(3^3)}",
+    "\\log_{1/3}\\x{((1/3)^{-3})}",
+    "\\x{-3}"
+   ],
+   "move": "Write 27 as a power of 3 first. To use the reciprocal base, change the sign of its exponent.",
+   "answers": []
+  },
+  {
+   "problem": "A light filter passes one third of the incoming intensity. You stack identical filters. With positive starting intensity and no other losses, how many filters leave one eighty first of the light? The base is between 0 and 1 and the remaining fraction is positive.",
+   "lines": [
+    "n=\\log_{1/3}\\frac{1}{81}",
+    "\\x{(1/3)^n=\\frac{1}{81}}",
+    "(1/3)^n=\\x{\\frac{1}{3^4}}",
+    "(1/3)^n=\\x{(1/3)^4}",
+    "\\x{n=4}"
+   ],
+   "move": "Call the number of filters $n$. Each filter multiplies intensity by the same fraction, so $n$ is the exponent that takes you from the base to the remaining fraction.",
+   "answers": [
+    {
+     "n": "4"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "log-form",
+  "negative-exponent",
+  "power-of-power",
+  "both-divide",
+  "root-both-sides"
+ ],
+ "paper": [
+  {
+   "problem": "Evaluate $\\log_7 343$. The base exceeds 1 and the input is positive.",
+   "level": "easy",
+   "hints": [
+    "Which number stays the base?",
+    "Start at 1 and multiply by 7 until you reach the input. Count the multiplications."
+   ],
+   "check": [
+    "\\log_7 343",
+    "3"
+   ],
+   "answer": "$3$"
+  },
+  {
+   "problem": "Solve $\\log_{12} x=2$. The base exceeds 1 and $x$ must be positive.",
+   "given": "x > 0",
+   "level": "easy",
+   "hints": [
+    "Is the missing number the exponent or the power result?",
+    "Put the known exponent on the base."
+   ],
+   "check": "\\log_{12} x=2",
+   "answers": [
+    {
+     "x": "144"
+    }
+   ],
+   "answer": "$x=144$"
+  },
+  {
+   "problem": "Evaluate $\\log_4\\frac{1}{64}$. The base exceeds 1 and the fraction is positive.",
+   "level": "medium",
+   "hints": [
+    "Which power of 4 gives the denominator?",
+    "What happens to an exponent when you take the reciprocal of its power?"
+   ],
+   "check": [
+    "\\log_4\\frac{1}{64}",
+    "-3"
+   ],
+   "answer": "$-3$"
+  },
+  {
+   "problem": "Solve $\\log_x 121=2$. The input is positive. Keep only a positive base different from 1.",
+   "given": "x > 0 \\text{ and } x \\ne 1",
+   "level": "medium",
+   "hints": [
+    "Which number does the exponent belong on?",
+    "After you find the square roots, test each against the base conditions."
+   ],
+   "check": "\\log_x 121=2",
+   "answers": [
+    {
+     "x": "11"
+    }
+   ],
+   "answer": "$x=11$"
+  },
+  {
+   "problem": "Evaluate $\\log_{27}9$. The base exceeds 1 and the input is positive.",
+   "level": "exam",
+   "hints": [
+    "What smaller base can you use to write both numbers?",
+    "Call the missing exponent $t$. In $(3^3)^t=3^2$, what must be equal?"
+   ],
+   "check": [
+    "\\log_{27}9",
+    "\\frac{2}{3}"
+   ],
+   "answer": "$\\frac{2}{3}$"
+  },
+  {
+   "problem": "Solve $\\log_x\\frac{1}{16}=-\\frac{4}{3}$. The fraction inside the log is positive. The base must be positive and different from 1.",
+   "given": "x > 0 \\text{ and } x \\ne 1",
+   "level": "contest",
+   "hints": [
+    "Write the power equation first. Can you remove the negative exponent by taking reciprocals?",
+    "Think of $x^{4/3}$ as the fourth power of the positive cube root of $x$. Find that root before you find $x$."
+   ],
+   "check": "\\log_x\\frac{1}{16}=-\\frac{4}{3}",
+   "answers": [
+    {
+     "x": "8"
+    }
+   ],
+   "answer": "$x=8$, since the cube root of 8 is 2 and $2^{-4}=\\frac{1}{16}$."
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have $\\log_4 64=t$. Which power equation puts the unknown in the same role?",
+   "choices": [
+    "$t^4=64$",
+    "$4^t=64$",
+    "$64^t=4$",
+    "$4^{64}=t$"
+   ],
+   "right": 2,
+   "why": "The small 4 stays the base. The input 64 is the result, so $t$ goes in the exponent."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does the log give you?",
+   "problem": "$\\log_2 8$",
+   "choices": [
+    "$4$",
+    "$16$",
+    "$3$",
+    "$\\frac{1}{4}$"
+   ],
+   "right": 3,
+   "why": "$2^3=8$. Dividing 8 by 2 gives 4, but $2^4=16$, so 4 fails the power check."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which input gives a real logarithm?",
+   "problem": "$\\log_5 a$",
+   "choices": [
+    "$a=0$",
+    "$a=-5$",
+    "$a=-1$",
+    "$a=\\frac{1}{5}$"
+   ],
+   "right": 4,
+   "why": "Every real power of 5 is positive. No exponent gives zero or a negative number, but $5^{-1}=\\frac{1}{5}$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which answer survives the base check?",
+   "problem": "$\\log_x 169=2$",
+   "choices": [
+    "$x=13$",
+    "$x=-13$",
+    "$x=13$ or $x=-13$",
+    "$x=\\frac{169}{2}$"
+   ],
+   "right": 1,
+   "why": "The power equation is $x^2=169$. Both 13 and $-13$ square to 169, but only 13 is a positive base different from 1."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which exponent gives the input?",
+   "problem": "$\\log_{16}8$",
+   "choices": [
+    "$\\frac{4}{3}$",
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{4}$",
+    "$-\\frac{3}{4}$"
+   ],
+   "right": 3,
+   "why": "Write $16=2^4$ and $8=2^3$. The exponent $t$ must satisfy $4t=3$, so $t=\\frac{3}{4}$."
+  }
+ ]
+}

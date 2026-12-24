@@ -1,0 +1,454 @@
+{
+ "kind": "section",
+ "section": "13.4",
+ "topic": "Using Logarithm Identities",
+ "skill": "open and combine logs",
+ "goal": "choose which way to use a log identity so you can uncover a known value or write several logs as one.",
+ "useful": {
+  "why": "A log asks for an exponent. When you multiply powers of the same base, their exponents add. That is why a product inside one log can become a sum outside.",
+  "when": "Look at the operation before you move anything. Inside a log, look for a product, a quotient or a power. Outside, look for logs of the same base joined by addition or subtraction.",
+  "where": [
+   [
+    "Photography",
+    "At fixed aperture and sensitivity, suppose two filters transmit fractions $p$ and $q$ of the light, and their transmissions multiply. If you know the light loss of each filter in stops, you can add the losses: $-\\log_2(pq)=-\\log_2(p)-\\log_2(q)$."
+   ],
+   [
+    "Sound",
+    "Two sound intensities are measured against the same positive reference. If you know their levels in decibels, subtracting the levels gives $10\\log_{10}(I_2/I_1)$. A difference of 20 decibels tells you the second intensity is 100 times the first."
+   ],
+   [
+    "Computing",
+    "A fixed length binary code must name one choice from 16 colors and one from 32 shapes. If every pair is possible, you need $\\log_2(16)+\\log_2(32)=9$ bits per pair. Four bits name the color and five name the shape."
+   ]
+  ],
+  "without": "You might round two logs separately and miss that their sum is an exact whole number."
+ },
+ "idea": "\\p{one}{\\log_b(uv^r)}=\\p{split}{\\log_b(u)+\\log_b(v^r)}=\\p{open}{\\log_b(u)+r\\log_b(v)}",
+ "inwords": "Use a positive base other than one, with $u>0$ and $v>0$. Read to the right to open the product and bring the exponent out. Read to the left to put the exponent back and make one log.",
+ "pieces": [
+  {
+   "id": "one",
+   "tex": "\\p{one}{\\log_b(uv^r)}",
+   "name": "one log",
+   "means": "Its argument is a product. One factor is a power."
+  },
+  {
+   "id": "split",
+   "tex": "\\p{split}{\\log_b(u)+\\log_b(v^r)}",
+   "name": "one log per factor",
+   "means": "The plus sign separates the two logs. The exponent still belongs to the second argument."
+  },
+  {
+   "id": "open",
+   "tex": "\\p{open}{\\log_b(u)+r\\log_b(v)}",
+   "name": "the exponent outside",
+   "means": "The old exponent now multiplies just the log it came from."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "one"
+   ],
+   "to": "split",
+   "how": "Open the product with the product identity. Keep the same base on both logs."
+  },
+  {
+   "from": [
+    "split"
+   ],
+   "to": "open",
+   "how": "Open the power with the power identity. Bring its exponent in front of the second log."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "open"
+   ],
+   "to": "split",
+   "how": "Use the power identity backward. Put the coefficient on the argument as an exponent."
+  },
+  {
+   "from": [
+    "split"
+   ],
+   "to": "one",
+   "how": "Use the product identity backward. Multiply the two arguments inside one log."
+  }
+ ],
+ "links": [
+  {
+   "to": "13.3",
+   "why": "You learned the product, quotient and power identities there. Here the form you want tells you which direction to read them."
+  },
+  {
+   "to": "0.4",
+   "why": "Multiplying powers adds their exponents. Dividing powers subtracts them. The product and quotient identities record those same changes."
+  },
+  {
+   "to": "13.2",
+   "why": "Once the argument is a power of the base, the definition of a log gives you the exponent."
+  }
+ ],
+ "examples": [
+  {
+   "title": "See where the plus sign comes from",
+   "problem": "Open $\\log_7(11x)$ into two logs. Assume $x>0$, so both factors have logs in base seven.",
+   "given": "x>0",
+   "answers": [],
+   "steps": [
+    {
+     "do": "To see why the product identity opens a log, first write 11 as a power of seven.",
+     "kind": "rewrite",
+     "before": "\\log_7(\\x{11}\\cdot x)",
+     "after": "\\log_7(\\x{7^{\\log_7(11)}}\\cdot x)",
+     "legal": "the log of the positive number 11 tells you the exponent on seven that gives 11"
+    },
+    {
+     "do": "Write the other factor as a power of the same base.",
+     "kind": "rewrite",
+     "before": "\\log_7(7^{\\log_7(11)}\\cdot \\x{x})",
+     "after": "\\log_7(7^{\\log_7(11)}\\cdot \\x{7^{\\log_7(x)}})",
+     "legal": "$x>0$, so raising seven to its base seven log gives $x$ back"
+    },
+    {
+     "do": "Use the exponent product rule to combine the powers.",
+     "kind": "rewrite",
+     "before": "\\log_7(\\x{7^{\\log_7(11)}\\cdot 7^{\\log_7(x)}})",
+     "after": "\\log_7(\\x{7^{\\log_7(11)+\\log_7(x)}})",
+     "legal": "the powers have the same base, so multiplying them adds their exponents"
+    },
+    {
+     "do": "Read the exponent back out. This finishes the product identity in the opening direction.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_7(7^{\\log_7(11)+\\log_7(x)})}",
+     "after": "\\x{\\log_7(11)+\\log_7(x)}",
+     "legal": "the base seven log of a power of seven returns its exponent"
+    }
+   ],
+   "end": "Check at $x=49$: the first line asks for the exponent on seven that gives $11\\cdot49$, and $7^{\\log_7(11)+2}=11\\cdot49$."
+  },
+  {
+   "title": "Put the coefficient back first",
+   "problem": "Write $3\\log_7(x)-\\log_7(11)$ as one log. Here $x>0$, so both arguments are positive.",
+   "given": "x>0",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the power identity backward. Put the three on the argument as an exponent.",
+     "kind": "rewrite",
+     "before": "\\x{3\\log_7(x)}-\\log_7(11)",
+     "after": "\\x{\\log_7(x^3)}-\\log_7(11)",
+     "legal": "$x>0$, so the log of its cube is three times its log",
+     "then": "The three belongs on $x$. Putting $3x$ inside would mean multiplying by three instead of cubing."
+    },
+    {
+     "do": "Use the quotient identity backward. The subtracted log supplies the denominator.",
+     "kind": "compress",
+     "before": "\\x{\\log_7(x^3)-\\log_7(11)}",
+     "after": "\\x{\\log_7\\left(\\frac{x^3}{11}\\right)}",
+     "legal": "the logs have the same base seven and both arguments are positive"
+    }
+   ],
+   "end": "Check at $x=11$: the first line gives $2\\log_7(11)$, and the single log has argument $11^3/11=11^2$."
+  },
+  {
+   "title": "Find the whole number without rounding",
+   "problem": "Evaluate $\\log_3(12)+\\log_3(\\frac{27}{4})$. Both arguments are positive and both logs use base three.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the product identity backward to make one log.",
+     "kind": "compress",
+     "before": "\\x{\\log_3(12)+\\log_3\\left(\\frac{27}{4}\\right)}",
+     "after": "\\x{\\log_3\\left(12\\cdot\\frac{27}{4}\\right)}",
+     "legal": "the two positive arguments have logs in the same base three"
+    },
+    {
+     "do": "Multiply inside the log.",
+     "kind": "evaluate",
+     "before": "\\log_3\\left(\\x{12\\cdot\\frac{27}{4}}\\right)",
+     "after": "\\log_3\\left(\\x{81}\\right)",
+     "legal": "12 divided by four is three, and three times 27 is 81"
+    },
+    {
+     "do": "Write the argument as a power of the base.",
+     "kind": "rewrite",
+     "before": "\\log_3\\left(\\x{81}\\right)",
+     "after": "\\log_3\\left(\\x{3^4}\\right)",
+     "legal": "four factors of three give 81"
+    },
+    {
+     "do": "Read from the power to its exponent.",
+     "kind": "evaluate",
+     "before": "\\x{\\log_3\\left(3^4\\right)}",
+     "after": "\\x{4}",
+     "legal": "the base three log returns the exponent on three"
+    }
+   ],
+   "end": "Check by raising three to the original sum: you get $12\\cdot\\frac{27}{4}=81$, which is $3^4$."
+  },
+  {
+   "title": "Build 45 from the values you have",
+   "problem": "Find $\\log_2(45)$ in terms of $a=\\log_2(3)$ and $b=\\log_2(5)$. The given logs use base two and their arguments are positive.",
+   "given": "a=\\log_2(3) \\\\ b=\\log_2(5)",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Factor the argument so that three and five appear.",
+     "kind": "rewrite",
+     "before": "\\log_2(\\x{45})",
+     "after": "\\log_2(\\x{3^2\\cdot5})",
+     "legal": "nine times five is 45"
+    },
+    {
+     "do": "Use the product identity forward to open the log.",
+     "kind": "expand",
+     "before": "\\x{\\log_2(3^2\\cdot5)}",
+     "after": "\\x{\\log_2(3^2)+\\log_2(5)}",
+     "legal": "both factors are positive and the base is two"
+    },
+    {
+     "do": "Use the power identity forward to bring the exponent out.",
+     "kind": "rewrite",
+     "before": "\\x{\\log_2(3^2)}+\\log_2(5)",
+     "after": "\\x{2\\log_2(3)}+\\log_2(5)",
+     "legal": "three is positive, so the log of its square is twice its log"
+    },
+    {
+     "do": "Use the given name for the first log.",
+     "kind": "plug in",
+     "before": "2\\x{\\log_2(3)}+\\log_2(5)",
+     "after": "2\\x{a}+\\log_2(5)",
+     "legal": "$a$ is the given value of the base two log of three"
+    },
+    {
+     "do": "Use the given name for the second log.",
+     "kind": "plug in",
+     "before": "2a+\\x{\\log_2(5)}",
+     "after": "2a+\\x{b}",
+     "legal": "$b$ is the given value of the base two log of five"
+    }
+   ],
+   "end": "Check against the original argument: $2^{2a+b}=(2^a)^2\\cdot2^b=3^2\\cdot5=45$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Open $\\log_5(\\frac{125}{x})$ for $x>0$, so the numerator and denominator are positive.",
+   "given": "x>0",
+   "lines": [
+    "\\log_5\\left(\\frac{125}{x}\\right)",
+    "\\x{\\log_5(125)-\\log_5(x)}",
+    "\\x{3}-\\log_5(x)"
+   ],
+   "move": "You see division inside the log. Use the quotient identity forward, with the numerator's log first. Then look for a log you can read off.",
+   "answers": []
+  },
+  {
+   "problem": "Open $\\log_3(9(x+11)^4)$ for $x>0$, so both factors are positive.",
+   "given": "x>0",
+   "lines": [
+    "\\log_3(9(x+11)^4)",
+    "\\x{\\log_3(9)+\\log_3((x+11)^4)}",
+    "\\x{2}+\\log_3((x+11)^4)",
+    "2+\\x{4\\log_3(x+11)}"
+   ],
+   "move": "Open the product first, then bring the exponent out in front. Stop at the sum $x+11$. There is no product inside it to open.",
+   "answers": []
+  },
+  {
+   "problem": "Combine $\\log_6(13)+2\\log_6(x)$ for $x>0$. Both logs have positive arguments.",
+   "given": "x>0",
+   "lines": [
+    "\\log_6(13)+2\\log_6(x)",
+    "\\log_6(13)+\\x{\\log_6(x^2)}",
+    "\\x{\\log_6(13x^2)}"
+   ],
+   "move": "Use the power identity backward on the second term. Then use the product identity backward on the sum.",
+   "answers": []
+  },
+  {
+   "problem": "Evaluate $\\log_5(375)-\\log_5(3)$. Both arguments are positive and the bases match.",
+   "lines": [
+    "\\log_5(375)-\\log_5(3)",
+    "\\x{\\log_5\\left(\\frac{375}{3}\\right)}",
+    "\\log_5\\left(\\x{125}\\right)",
+    "\\log_5\\left(\\x{5^3}\\right)",
+    "\\x{3}"
+   ],
+   "move": "The subtraction is between logs. Use the quotient identity backward, simplify the quotient, then read the exponent on five.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify $\\frac{\\log_3(81)}{\\log_3(9)}$. Both arguments are positive, and the denominator is nonzero because nine is not one.",
+   "lines": [
+    "\\frac{\\log_3(81)}{\\log_3(9)}",
+    "\\frac{\\x{4}}{\\log_3(9)}",
+    "\\frac{4}{\\x{2}}",
+    "\\x{2}"
+   ],
+   "move": "You see division between logs. The quotient identity needs subtraction there. Instead, read each log as an exponent on three and divide the two values.",
+   "answers": []
+  },
+  {
+   "problem": "A recording grows by a factor of four and then by a factor of eleven. How many doublings would give the same total growth? Allow a fractional number of doublings and give the exact answer.",
+   "lines": [
+    "d=\\log_2(4\\cdot11)",
+    "d=\\x{\\log_2(4)+\\log_2(11)}",
+    "d=\\x{2}+\\log_2(11)"
+   ],
+   "move": "Call the number of doublings $d$. Two to the power $d$ must equal the product of the growth factors. Open that log, then read off the part that is a whole number.",
+   "answers": [
+    {
+     "d": "2+\\log_2(11)"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "log-product",
+  "log-power",
+  "log-form",
+  "multiply-powers",
+  "substitute"
+ ],
+ "paper": [
+  {
+   "problem": "Open $\\log_6(19x)$ for $x>0$, so both factors are positive.",
+   "given": "x>0",
+   "level": "easy",
+   "hints": [
+    "What operation joins 19 and $x$?",
+    "Read the product identity from one log to two. Which base stays on both?"
+   ],
+   "answer": "$\\log_6(19)+\\log_6(x)$",
+   "check": [
+    "\\log_6(19x)",
+    "\\log_6(19)+\\log_6(x)"
+   ]
+  },
+  {
+   "problem": "Write $4\\log_5(x)$ as one log with no coefficient. Assume $x>0$ so the log exists.",
+   "given": "x>0",
+   "level": "easy",
+   "hints": [
+    "Which identity can give you a number in front of a log?",
+    "Read that identity backward. Decide whether the four belongs on the base or on the argument."
+   ],
+   "answer": "$\\log_5(x^4)$",
+   "check": [
+    "4\\log_5(x)",
+    "\\log_5(x^4)"
+   ]
+  },
+  {
+   "problem": "Open $\\log_7(\\frac{x^3}{13})$ fully for $x>0$. The numerator and denominator are positive.",
+   "given": "x>0",
+   "level": "medium",
+   "hints": [
+    "Start with the operation joining the whole numerator to the denominator.",
+    "After opening the quotient, look for a power still inside a log."
+   ],
+   "answer": "$3\\log_7(x)-\\log_7(13)$",
+   "check": [
+    "\\log_7\\left(\\frac{x^3}{13}\\right)",
+    "3\\log_7(x)-\\log_7(13)"
+   ]
+  },
+  {
+   "problem": "Evaluate $\\log_4(40)+\\log_4(\\frac{8}{5})$ exactly. The logs have the same base and positive arguments.",
+   "level": "medium",
+   "hints": [
+    "Can you combine the logs before estimating either one?",
+    "In the product of the arguments, divide out the five before multiplying. Which power of four remains?"
+   ],
+   "answer": "$3$",
+   "check": [
+    "\\log_4(40)+\\log_4\\left(\\frac{8}{5}\\right)",
+    "3"
+   ]
+  },
+  {
+   "problem": "Write $\\log_2(75)$ in terms of $p=\\log_2(3)$ and $q=\\log_2(5)$. Both given logs have positive arguments and base two.",
+   "given": "p=\\log_2(3) \\\\ q=\\log_2(5)",
+   "level": "exam",
+   "hints": [
+    "Factor 75 using only the arguments whose logs you know.",
+    "Count the copies of each factor. Which log needs a coefficient?"
+   ],
+   "answer": "$p+2q$",
+   "check": [
+    "\\log_2(75)",
+    "p+2q"
+   ]
+  },
+  {
+   "problem": "Find the exact value of $2\\log_7(21)-\\log_7(9)+\\log_7(7)$. All three arguments are positive and the bases match.",
+   "level": "contest",
+   "hints": [
+    "What must you do with the coefficient before you can combine all three logs?",
+    "Write 21 as a product before you square it. Which factors disappear when you divide by nine?"
+   ],
+   "answer": "$3$",
+   "check": [
+    "2\\log_7(21)-\\log_7(9)+\\log_7(7)",
+    "3"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $x>0$, which single move removes the coefficient from $3\\log_5(x)$ while keeping the value and the base?",
+   "choices": [
+    "Use the product identity to put $3x$ inside the log.",
+    "Use the power identity backward to put the three on $x$ as an exponent.",
+    "Use the power identity forward to cube the whole log.",
+    "Use the quotient identity to put $x/3$ inside the log."
+   ],
+   "right": 2,
+   "why": "The power identity says $\\log_5(x^3)=3\\log_5(x)$ for positive $x$. Read it from right to left here."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression is equal to this one for every $x>0$?",
+   "problem": "$\\log_2(8(x+3))$",
+   "choices": [
+    "$3+\\log_2(x)+\\log_2(3)$",
+    "$3\\log_2(x+3)$",
+    "$3+\\log_2(x+3)$",
+    "$\\log_2(8x)+\\log_2(3)$"
+   ],
+   "right": 3,
+   "why": "The factors are eight and the whole sum $x+3$. The product identity gives a plus between their logs. It leaves $x+3$ together, and $\\log_2(8)=3$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression equals this quotient?",
+   "problem": "$\\frac{\\log_5(125)}{\\log_5(25)}$",
+   "choices": [
+    "$\\log_5(125/25)$",
+    "$\\frac{2}{3}$",
+    "$\\log_5(125-25)$",
+    "$\\frac{3}{2}$"
+   ],
+   "right": 4,
+   "why": "The logs are three and two. You are dividing their values. A log of the quotient would come from subtracting those logs."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value uses the given logs in the right places?",
+   "problem": "$s=\\log_3(2)$ and $t=\\log_3(7)$. Find $\\log_3(98)$.",
+   "choices": [
+    "$s+2t$",
+    "$2s+t$",
+    "$s+t^2$",
+    "$2st$"
+   ],
+   "right": 1,
+   "why": "Factor $98=2\\cdot7^2$. Open the product with a plus. The square belongs to seven, so its exponent becomes a coefficient on $t$."
+  }
+ ]
+}

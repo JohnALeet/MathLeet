@@ -1,0 +1,644 @@
+{
+ "kind": "section",
+ "section": "14.1",
+ "topic": "Raising Radicals to Powers",
+ "skill": "solve root equations",
+ "goal": "Get a root alone, raise both sides to the matching power, and use the first line to decide which answers to keep.",
+ "useful": {
+  "why": "A root tells you which power to use. Once the root is gone, you can work with the quantity inside it.",
+  "when": "Look for an unknown under a root sign. Before you use a power, see whether anything is added to the root or multiplies it.",
+  "where": [
+   [
+    "Tiling",
+    "A square floor has side length 9 meters. If its area is $a$ square meters, then $\\sqrt{a}=9$. Squaring gives the area you need to cover."
+   ],
+   [
+    "Packing",
+    "A box has a cubic interior. If its capacity is $v$ cubic centimeters, its inside edge measures $\\sqrt[3]{v}$ centimeters. An inside edge of 18 centimeters gives you the capacity by cubing."
+   ],
+   [
+    "Walking",
+    "On level ground, a straight path runs 8 meters east and some distance north. If the path is 17 meters long and $n$ is the distance north in meters, then $\\sqrt{8^2+n^2}=17$. Squaring lets you find the missing distance."
+   ]
+  ],
+  "without": "If you square too soon, you may have to expand a whole sum. If you stop at the squared equation, you may keep a number that fails the first line."
+ },
+ "idea": "\\p{root}{\\sqrt{a}}=\\p{side}{b}\\quad\\Longrightarrow\\quad\\p{power}{a=b^2}",
+ "inwords": "For $a\\ge 0$, the square root of $a$ is the nonnegative number whose square is $a$. If that root equals $b$, then $a=b^2$. To go back, you need to know that $b$ is nonnegative too.",
+ "pieces": [
+  {
+   "id": "root",
+   "tex": "\\p{root}{\\sqrt{a}}",
+   "name": "the isolated root",
+   "means": "The whole left side is a root. For a real square root, the quantity inside must be nonnegative."
+  },
+  {
+   "id": "side",
+   "tex": "\\p{side}{b}",
+   "name": "the other side",
+   "means": "Keep this side in one piece when you square it, even if it has two terms."
+  },
+  {
+   "id": "power",
+   "tex": "\\p{power}{a=b^2}",
+   "name": "the squared equation",
+   "means": "Every original solution reaches this line. A number that failed the first line can reach it too."
+  },
+  {
+   "id": "candidate",
+   "tex": "\\p{candidate}{x=c}",
+   "name": "a candidate",
+   "means": "A number that makes the squared equation true."
+  },
+  {
+   "id": "kept",
+   "tex": "\\p{kept}{\\sqrt{a}=b}",
+   "name": "the original check",
+   "means": "With the candidate in place, the two original sides must have the same value, including the sign."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "root",
+    "side"
+   ],
+   "to": "power",
+   "how": "Square each whole side. The square of the real square root gives you its contents."
+  },
+  {
+   "from": [
+    "power"
+   ],
+   "to": "candidate",
+   "how": "Solve the equation you have now. Write down every value you find."
+  },
+  {
+   "from": [
+    "candidate",
+    "root",
+    "side"
+   ],
+   "to": "kept",
+   "how": "Try each value in the first line. Keep it only if both sides are defined and equal."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "kept"
+   ],
+   "to": "candidate",
+   "how": "A number that passes the original check must also pass the squared equation: equal numbers have equal squares."
+  },
+  {
+   "from": [
+    "power",
+    "side"
+   ],
+   "to": "root",
+   "how": "Take the nonnegative square root of each side. You get $\\sqrt{a}=|b|$, so you recover $\\sqrt{a}=b$ only when $b\\ge 0$."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.5",
+   "why": "The definition of a root tells you why the matching power takes you back to the number inside."
+  },
+  {
+   "to": "1.1",
+   "why": "Use isolation on the whole root before you use a power."
+  },
+  {
+   "to": "4.1",
+   "why": "If squaring gives you a quadratic, factoring can reveal two candidates to check."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The root is already alone",
+   "problem": "Solve $\\sqrt{x+5}=4$. Work with $x\\ge -5$ so the square root is real.",
+   "given": "x\\ge -5",
+   "answers": [
+    {
+     "x": "11"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Square each whole side.",
+     "kind": "both sides",
+     "before": "\\sqrt{x+5}=4",
+     "after": "\\x{(\\sqrt{x+5})^2}=\\x{4^2}",
+     "op": "(\\cdot)^2",
+     "legal": "equal real numbers have equal squares",
+     "gains": true,
+     "then": "Squaring can hide a sign: $3$ and $-3$ have the same square. That is why you will check the first line."
+    },
+    {
+     "do": "Write the left square as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(\\sqrt{x+5})^2}=4^2",
+     "after": "\\x{\\sqrt{x+5}\\cdot\\sqrt{x+5}}=4^2",
+     "legal": "a square multiplies a number by itself"
+    },
+    {
+     "do": "Read what the two equal factors make.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{x+5}\\cdot\\sqrt{x+5}}=4^2",
+     "after": "\\x{x+5}=4^2",
+     "legal": "since $x+5\\ge 0$, its square root is the nonnegative factor that gives $x+5$ when multiplied by itself"
+    },
+    {
+     "do": "Work out the other square.",
+     "kind": "evaluate",
+     "before": "x+5=\\x{4^2}",
+     "after": "x+5=\\x{16}",
+     "legal": "$4\\cdot4=16$"
+    },
+    {
+     "do": "Subtract 5 from both sides.",
+     "kind": "both sides",
+     "before": "x+5=16",
+     "after": "x+5\\x{-5}=16\\x{-5}",
+     "op": "-5",
+     "legal": "taking the same amount from both sides preserves equality"
+    },
+    {
+     "do": "Cancel the added and subtracted 5.",
+     "kind": "cancel",
+     "before": "\\x{x+5-5}=16-5",
+     "after": "\\x{x}=16-5",
+     "legal": "subtraction undoes the addition"
+    },
+    {
+     "do": "Find the candidate.",
+     "kind": "evaluate",
+     "before": "x=\\x{16-5}",
+     "after": "x=\\x{11}",
+     "legal": "$16-5=11$"
+    }
+   ],
+   "end": "Check in the first line: $\\sqrt{11+5}=\\sqrt{16}=4$, so keep $11$."
+  },
+  {
+   "title": "Leave the addition outside",
+   "problem": "Solve $\\sqrt{x}+8=15$. You need $x\\ge 0$ for a real square root.",
+   "given": "x\\ge 0",
+   "answers": [
+    {
+     "x": "49"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract the 8 outside the root.",
+     "kind": "both sides",
+     "before": "\\sqrt{x}+8=15",
+     "after": "\\sqrt{x}+8\\x{-8}=15\\x{-8}",
+     "op": "-8",
+     "legal": "subtracting the same number preserves equality",
+     "then": "If you squared first, you would have to multiply $(\\sqrt{x}+8)(\\sqrt{x}+8)$. Squaring the terms separately would miss both cross terms."
+    },
+    {
+     "do": "Cancel the addition.",
+     "kind": "cancel",
+     "before": "\\x{\\sqrt{x}+8-8}=15-8",
+     "after": "\\x{\\sqrt{x}}=15-8",
+     "legal": "subtracting 8 undoes adding 8"
+    },
+    {
+     "do": "Work out the difference.",
+     "kind": "evaluate",
+     "before": "\\sqrt{x}=\\x{15-8}",
+     "after": "\\sqrt{x}=\\x{7}",
+     "legal": "$15-8=7$"
+    },
+    {
+     "do": "Now square both sides.",
+     "kind": "both sides",
+     "before": "\\sqrt{x}=7",
+     "after": "\\x{(\\sqrt{x})^2}=\\x{7^2}",
+     "op": "(\\cdot)^2",
+     "legal": "equal numbers have equal squares",
+     "gains": true
+    },
+    {
+     "do": "Read the square of the root.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{x})^2}=7^2",
+     "after": "\\x{x}=7^2",
+     "legal": "the real square root of $x$ squares to $x$ since $x\\ge 0$"
+    },
+    {
+     "do": "Work out the square.",
+     "kind": "evaluate",
+     "before": "x=\\x{7^2}",
+     "after": "x=\\x{49}",
+     "legal": "$7\\cdot7=49$"
+    }
+   ],
+   "end": "Check the line with the 8 still in it: $\\sqrt{49}+8=7+8=15$, so keep $49$."
+  },
+  {
+   "title": "Two candidates, one matching sign",
+   "problem": "Solve $\\sqrt{4x+12}=x$. Work with $x\\ge -3$ so the root is real.",
+   "given": "x\\ge -3",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Square both sides.",
+     "kind": "both sides",
+     "before": "\\sqrt{4x+12}=x",
+     "after": "\\x{(\\sqrt{4x+12})^2}=\\x{x^2}",
+     "op": "(\\cdot)^2",
+     "legal": "equal real numbers have equal squares",
+     "gains": true,
+     "then": "The right side used to be $x$. Its square no longer tells you whether $x$ was negative."
+    },
+    {
+     "do": "Read the square of the root.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{4x+12})^2}=x^2",
+     "after": "\\x{4x+12}=x^2",
+     "legal": "$4x+12\\ge 0$ on the given domain, so its square root squares to $4x+12$"
+    },
+    {
+     "do": "Subtract the whole left side.",
+     "kind": "both sides",
+     "before": "4x+12=x^2",
+     "after": "4x+12\\x{-(4x+12)}=x^2\\x{-(4x+12)}",
+     "op": "-(4x+12)",
+     "legal": "the same expression is subtracted on both sides"
+    },
+    {
+     "do": "Simplify the left side.",
+     "kind": "cancel",
+     "before": "\\x{4x+12-(4x+12)}=x^2-(4x+12)",
+     "after": "\\x{0}=x^2-(4x+12)",
+     "legal": "a number minus itself is zero"
+    },
+    {
+     "do": "Apply the minus to both terms.",
+     "kind": "expand",
+     "before": "0=x^2\\x{-(4x+12)}",
+     "after": "0=x^2\\x{-4x-12}",
+     "legal": "subtracting a sum subtracts each term"
+    },
+    {
+     "do": "Find two numbers with product $-12$ and sum $-4$.",
+     "kind": "rewrite",
+     "before": "0=\\x{x^2-4x-12}",
+     "after": "0=\\x{(x-6)(x+2)}",
+     "legal": "$(-6)(2)=-12$ and $-6+2=-4$"
+    },
+    {
+     "do": "Let either factor be zero.",
+     "kind": "rewrite",
+     "before": "\\x{0=(x-6)(x+2)}",
+     "after": "\\x{x-6=0\\text{ or }x+2=0}",
+     "legal": "a product of real numbers is zero exactly when at least one factor is zero"
+    },
+    {
+     "do": "Read the two candidates.",
+     "kind": "evaluate",
+     "before": "\\x{x-6=0}\\text{ or }\\x{x+2=0}",
+     "after": "\\x{x=6}\\text{ or }\\x{x=-2}",
+     "legal": "only 6 minus 6 is zero and only negative 2 plus 2 is zero",
+     "then": "Try $-2$ first: $\\sqrt{4(-2)+12}=\\sqrt{4}=2$. The first line needs this to equal $-2$, so cross out $-2$."
+    }
+   ],
+   "end": "Check the other candidate: $\\sqrt{4(6)+12}=\\sqrt{36}=6$, so $6$ is the only solution."
+  },
+  {
+   "title": "A cube keeps the sign",
+   "problem": "Solve $\\sqrt[3]{x}=-4$ over the real numbers.",
+   "answers": [
+    {
+     "x": "-64"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Cube each whole side.",
+     "kind": "both sides",
+     "before": "\\sqrt[3]{x}=-4",
+     "after": "\\x{(\\sqrt[3]{x})^3}=\\x{(-4)^3}",
+     "op": "(\\cdot)^3",
+     "legal": "equal numbers have equal cubes",
+     "then": "No two different real numbers have the same cube. You can take a real cube root to go back, so this step adds no solutions."
+    },
+    {
+     "do": "Use the meaning of a cube root.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt[3]{x})^3}=(-4)^3",
+     "after": "\\x{x}=(-4)^3",
+     "legal": "the real cube root of $x$ is the number whose cube is $x$"
+    },
+    {
+     "do": "Write the three factors.",
+     "kind": "rewrite",
+     "before": "x=\\x{(-4)^3}",
+     "after": "x=\\x{(-4)(-4)(-4)}",
+     "legal": "the exponent counts three factors of negative four"
+    },
+    {
+     "do": "Multiply the first two.",
+     "kind": "evaluate",
+     "before": "x=\\x{(-4)(-4)}(-4)",
+     "after": "x=\\x{16}(-4)",
+     "legal": "two negative factors have a positive product"
+    },
+    {
+     "do": "Multiply by the last factor.",
+     "kind": "evaluate",
+     "before": "x=\\x{16(-4)}",
+     "after": "x=\\x{-64}",
+     "legal": "$16\\cdot4=64$ and the factors have opposite signs"
+    }
+   ],
+   "end": "The first line holds: $\\sqrt[3]{-64}=-4$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $\\sqrt{x-13}=6$. You need $x\\ge 13$ for the root.",
+   "given": "x\\ge 13",
+   "lines": [
+    "\\sqrt{x-13}=6",
+    "\\x{(\\sqrt{x-13})^2}=\\x{6^2}",
+    "x-13=36",
+    "x=36+13",
+    "x=49"
+   ],
+   "gains": [
+    2
+   ],
+   "move": "The 13 is inside the root, so leave it there and square first. Check: $\\sqrt{49-13}=6$.",
+   "answers": [
+    {
+     "x": "49"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt{x}-9=2$ with $x\\ge 0$ so the root is real.",
+   "given": "x\\ge 0",
+   "lines": [
+    "\\sqrt{x}-9=2",
+    "\\sqrt{x}-9\\x{+9}=2\\x{+9}",
+    "\\sqrt{x}=11",
+    "(\\sqrt{x})^2=11^2",
+    "x=121"
+   ],
+   "gains": [
+    4
+   ],
+   "move": "The 9 is outside the root. Add it back before you square. Check: $\\sqrt{121}-9=11-9=2$.",
+   "answers": [
+    {
+     "x": "121"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $4\\sqrt{x}=28$ with $x\\ge 0$ so the root is real.",
+   "given": "x\\ge 0",
+   "lines": [
+    "4\\sqrt{x}=28",
+    "\\frac{4\\sqrt{x}}{\\x{4}}=\\frac{28}{\\x{4}}",
+    "\\sqrt{x}=7",
+    "(\\sqrt{x})^2=7^2",
+    "x=49"
+   ],
+   "gains": [
+    4
+   ],
+   "move": "The 4 multiplies the root. Divide by 4 to leave the root alone. Check: $4\\sqrt{49}=28$.",
+   "answers": [
+    {
+     "x": "49"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $14-\\sqrt{x}=5$. Work with $x\\ge 0$ for the square root.",
+   "given": "x\\ge 0",
+   "lines": [
+    "14-\\sqrt{x}=5",
+    "14-\\sqrt{x}\\x{+\\sqrt{x}}=5\\x{+\\sqrt{x}}",
+    "14=5+\\sqrt{x}",
+    "14-5=\\sqrt{x}",
+    "9=\\sqrt{x}",
+    "9^2=(\\sqrt{x})^2",
+    "81=x"
+   ],
+   "gains": [
+    6
+   ],
+   "move": "The root has a minus in front. Add the root to both sides to get a positive root on the right. Check: $14-\\sqrt{81}=5$.",
+   "answers": [
+    {
+     "x": "81"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt[3]{x+19}=-2$ over the real numbers.",
+   "lines": [
+    "\\sqrt[3]{x+19}=-2",
+    "\\x{(\\sqrt[3]{x+19})^3}=\\x{(-2)^3}",
+    "x+19=-8",
+    "x=-8-19",
+    "x=-27"
+   ],
+   "move": "Read the small 3 on the root sign. Cube both sides, keeping the minus inside the power. Check: $\\sqrt[3]{-27+19}=-2$.",
+   "answers": [
+    {
+     "x": "-27"
+    }
+   ]
+  },
+  {
+   "problem": "A square pane has a perimeter of 52 centimeters. What is its area in square centimeters? The area is nonnegative.",
+   "given": "a\\ge 0",
+   "lines": [
+    "4\\sqrt{a}=52",
+    "\\frac{4\\sqrt{a}}{\\x{4}}=\\frac{52}{\\x{4}}",
+    "\\sqrt{a}=13",
+    "(\\sqrt{a})^2=13^2",
+    "a=169"
+   ],
+   "gains": [
+    4
+   ],
+   "move": "Let $a$ be the area in square centimeters. Each side measures $\\sqrt{a}$ centimeters, so the first line counts four sides. Divide to find one side before you square. Check: $4\\sqrt{169}=52$.",
+   "answers": [
+    {
+     "a": "169"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "square-both-sides",
+  "both-add",
+  "both-divide",
+  "power-of-sum",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $\\sqrt{x+17}=8$. Work with $x\\ge -17$ for a real root.",
+   "given": "x\\ge -17",
+   "level": "easy",
+   "hints": [
+    "Is anything outside the root on the left?",
+    "Square both sides before you undo the addition inside."
+   ],
+   "answer": "$x=47$. Check: $\\sqrt{47+17}=8$.",
+   "check": "\\sqrt{x+17}=8",
+   "answers": [
+    {
+     "x": "47"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt{x-6}+4=13$. You need $x\\ge 6$ for the root.",
+   "given": "x\\ge 6",
+   "level": "easy",
+   "hints": [
+    "Which number is added after you take the root?",
+    "Undo that addition on both sides. Then square the whole remaining right side."
+   ],
+   "answer": "$x=87$. Check: $\\sqrt{87-6}+4=9+4=13$.",
+   "check": "\\sqrt{x-6}+4=13",
+   "answers": [
+    {
+     "x": "87"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $3\\sqrt[3]{x-7}=-15$ over the real numbers.",
+   "level": "medium",
+   "hints": [
+    "Which 3 is a multiplier, and which 3 names the root?",
+    "Undo the multiplier first. Keep the negative sign inside parentheses when you cube."
+   ],
+   "answer": "$x=-118$. Check: $3\\sqrt[3]{-118-7}=3(-5)=-15$.",
+   "check": "3\\sqrt[3]{x-7}=-15",
+   "answers": [
+    {
+     "x": "-118"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt{x+20}=x$. Work with $x\\ge -20$ so the root exists.",
+   "given": "x\\ge -20",
+   "level": "medium",
+   "hints": [
+    "After you square, bring the terms to one side.",
+    "Look for two factors whose constant terms multiply to $-20$ and add to $-1$. Test both candidates before you keep either."
+   ],
+   "answer": "$x=5$. At $5$, the first line gives $\\sqrt{25}=5$. At $-4$, it would need $\\sqrt{16}=-4$.",
+   "check": "\\sqrt{x+20}=x",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\sqrt{3x+1}+7=4$. Work with $x\\ge -\\frac{1}{3}$ for a real root.",
+   "given": "x\\ge -\\frac{1}{3}",
+   "level": "exam",
+   "hints": [
+    "Get the root alone and look at the sign across from it.",
+    "If you square, test your candidate in the line with the 7 still in it."
+   ],
+   "answer": "No solution. The isolated root would have to equal $-3$. Squaring gives $x=\\frac{8}{3}$, but the first left side then equals $3+7=10$, not $4$.",
+   "check": "\\sqrt{3x+1}+7=4",
+   "answers": [],
+   "none": true
+  },
+  {
+   "problem": "Solve $\\sqrt{6x-11}=x-1$. You need $x\\ge \\frac{11}{6}$ for a real root.",
+   "given": "x\\ge \\frac{11}{6}",
+   "level": "contest",
+   "hints": [
+    "When you square the right side, write it as two copies of the same factor.",
+    "Gather all terms on one side. Factor the quadratic and check each candidate against the unsquared right side."
+   ],
+   "answer": "$x=2$ or $x=6$. At $2$, both sides equal $1$. At $6$, both sides equal $5$.",
+   "check": "\\sqrt{6x-11}=x-1",
+   "answers": [
+    {
+     "x": "2"
+    },
+    {
+     "x": "6"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "In $\\sqrt{x+8}-6=11$, which single operation leaves the root alone?",
+   "choices": [
+    "Subtract 8 from both sides",
+    "Subtract 6 from both sides",
+    "Add 6 to both sides",
+    "Square both sides"
+   ],
+   "right": 3,
+   "why": "The subtraction of 6 happens after the root. Adding 6 undoes it without changing what is inside the root."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line do you get by squaring each whole side and expanding?",
+   "problem": "$\\sqrt{x+14}=x+2$, with $x\\ge -14$",
+   "choices": [
+    "$x+14=x^2+4$",
+    "$x+14=x^2+4x+4$",
+    "$x+196=x^2+4x+4$",
+    "$x+14=x^2+2x+4$"
+   ],
+   "right": 2,
+   "why": "The left square gives the quantity inside the root. The right square is $(x+2)(x+2)$. The two middle products each give $2x$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Squaring gives candidates $-3$ and $4$. Which pass the first line?",
+   "problem": "$\\sqrt{x+12}=x$",
+   "choices": [
+    "Both candidates",
+    "Only $-3$",
+    "Neither candidate",
+    "Only $4$"
+   ],
+   "right": 4,
+   "why": "At $-3$ the left side is $\\sqrt{9}=3$, which has the wrong sign. At $4$ the left side is $\\sqrt{16}=4$, which matches."
+  },
+  {
+   "kind": "choose",
+   "ask": "What value of $x$ makes this true?",
+   "problem": "$\\sqrt[3]{x}=-6$",
+   "choices": [
+    "$-216$",
+    "$216$",
+    "$36$",
+    "$-18$"
+   ],
+   "right": 1,
+   "why": "Cube the whole right side: $(-6)(-6)(-6)=-216$. Its real cube root is $-6$, so the first line holds."
+  }
+ ]
+}
