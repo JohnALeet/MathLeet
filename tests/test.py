@@ -734,6 +734,47 @@ class Progress(Case):
         self.assertEqual((live()["stage"], live()["html"]["show"], live()["lines"]), ("done", "Nothing new yet.", []))
         self.assertIn("3 holds: $x^3/3 + C$", tap("got", str(desk), "2"))
 
+    def test_unclear_symbol(self):
+        """A sign that can't be read is asked about, and its line can't be judged on a guess."""
+        desk = self.data / "desk"
+        desk.mkdir(parents=True)
+        (self.data / "voice").write_text("off")
+        for n in (1, 2): (desk / f"{n}.txt").write_text(f"{n}.jpg\nsent: double tap")
+        def tap(*args, given=None, code=0):
+            r = subprocess.run([sys.executable, "app/tap.py", *args], input=given, cwd=ROOT, env=self.env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+            return r.stdout + r.stderr
+        live = lambda: json.loads((self.data / "checking.json").read_text(encoding="utf-8"))
+        store = lambda name: json.loads((self.data / name).read_text(encoding="utf-8"))
+        question = "I can’t tell whether that sign on line 2 is a plus or a minus. Which did you write?"
+        rows = "3(x + 2) = 18\n3(x + 2) = 18\n3x \\mathbin{\\boxed{?}} 6 = 18\n3x = 12"
+        done = ("done", "sign", "--skill", "linear equations", "--say")
+        tap("got", str(desk), "1")
+        tap("read", given=rows)
+        for guess in ("2 holds", "1-2 holds", "2 recheck", "2 unclear", "2 unclear the sign is faint", "1 unclear Is it a 3?"):
+            tap("judge", guess, code=1)
+        tap("judge", "1 holds", "2 unclear " + question, "3 open")
+        tap(*done, "Line one holds.")
+        self.assertEqual((live()["status"], live()["show"]), ("unclear", "Line one holds. " + question), "it is asked even when the result forgets to")
+        page = lambda: json.loads(re.search(r'id="data">(.*?)</script>', (self.data / "lessons/sign.html").read_text(encoding="utf-8"), re.S)[1])["work"]["html"]
+        card = page()
+        self.assertIn(question, card)
+        self.assertIn("isn’t judged yet", card)
+        self.assertNotIn("holds so far", card)
+        self.assertEqual((store("solved.json"), store("review.json")), ({}, {}), "neither solved nor a miss")
+        # They answer in words: the line is read again and judged.
+        tap("read", given=rows.replace("\\mathbin{\\boxed{?}}", "+"))
+        tap("judge", "1-3 holds")
+        tap(*done, "All three hold.")
+        self.assertEqual(live()["status"], "holds")
+        self.assertNotIn(question, page())
+        # Another line that needs a second look keeps its hints, and the question is still asked once.
+        tap("got", str(desk), "2")
+        tap("read", given=rows)
+        tap("judge", "1 recheck", "2 unclear " + question, "3 open")
+        tap(*done, "Look at line one. " + question, "--extra", given=json.dumps({"hints": [{"text": "Look at line 1.", "say": "Look at line one."}]}))
+        self.assertEqual((live()["status"], live()["show"].count(question)), ("recheck", 1))
+
     def test_mastery(self):
         sys.path.insert(0, str(ROOT / "home"))
         import xp

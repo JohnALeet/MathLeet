@@ -492,7 +492,7 @@ if (!L.library) {
   const list = L.work ? L.work.list : [], here = list.findIndex(i => i.here), eq = here >= 0 ? list[here].math : L.work ? "" : L.problem || L.title;
   $("now").hidden = false; $("noweq").innerHTML = eq;
   $("nowkind").textContent = here >= 0 ? `Checking problem ${here + 1} of ${list.length}.` : L.work ? "Checking your whole page" : L.mistake ? "Explaining" : "Answer to";
-  $("nowall").append(...list.map((i, k) => make("a", { href: `#p${k + 1}`, textContent: `${k + 1} ${i.mark}`, className: i.status, title: { holds: "Holds", recheck: "Look again", open: "Open" }[i.status], ariaCurrent: i.here ? "true" : null })));
+  $("nowall").append(...list.map((i, k) => make("a", { href: `#p${k + 1}`, textContent: `${k + 1} ${i.mark}`, className: i.status, title: { holds: "Holds", recheck: "Look again", open: "Open", unclear: "Not judged yet" }[i.status], ariaCurrent: i.here ? "true" : null })));
   const old = remember("equation");
   if (eq && old && old !== eq) { $("nowwas").innerHTML = `New equation. Before this: ${old}`; $("nowwas").hidden = false; $("now").classList.add("new"); setTimeout(() => { $("nowwas").hidden = true; $("now").classList.remove("new"); }, 9000); }
   if (eq) remember("equation", eq);

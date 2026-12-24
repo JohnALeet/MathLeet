@@ -86,6 +86,7 @@ The user wants an answer quickly, and the depth only when they ask. For every do
 - **A drag** has asked for the answer: speak it first, then make the full page.
 - On a full page only the steps and the picture are open. The rest is one click away under "Want more?", so still fill it all in.
 - **"I fixed it":** when a tap comes on a problem with an open line (`python3 log/mistakes.py open`), or they say they fixed it, look at that line first and recheck only it and the lines after it. If it holds now, say so, run `python3 log/mistakes.py fixed ID`, set the line to `holds` on the page and rebuild it, and update `working-on`. If it doesn't, say so. The next hint is one press away.
+- **A symbol you can't read:** never guess, and never pick the reading that makes the line right or wrong. If line 2 might say + or −, write `3x \mathbin{\boxed{?}} 6 = 18` for it in `read`, and judge it with `'2 unclear I can’t tell whether that sign on line 2 is a plus or a minus. Which did you write?'`. Name the line, the symbol and what it might be, but not which one would be right. The line stays unjudged, and lines that depend on it are `open`. When they answer, send `read` again with what they said they wrote, then `judge` and `done`. If they tap again and it still can't be read, ask again.
 - **Nothing new on the page:** compare every line with the last check first. If it really is the same, say that in one line with `tap.py nothing`, and point at the open line. Don't rebuild anything.
 
 ## Show everything: Facet
@@ -104,7 +105,7 @@ Facet is the window that comes up after a gesture: one problem. After a double t
 - **Picture:** always, on every page, with every symbol labeled where it is.
 - **Lean:** translate the key claim, one plain sentence per line, so they learn to read it. Prefer a short claim they can follow to a complete proof they can't. Leave one word blank for them. If Lean isn't installed the page says "not checked": then don't say it was.
 - **Full check page.** When they ask to see why, set the answer's `title` to "Check" and fill in `work`: every problem on the page, the tapped one with `"here": true`. Another problem can name its own page in `lesson`.
-  - `lines` holds every line **exactly as the user wrote it**, mistakes included, each `holds`, `recheck` or `open`. Never tidy, simplify or correct a line there. If you can't read a symbol, or a hand covers it, mark the line `open`, say so in its `note` and ask.
+  - `lines` holds every line **exactly as the user wrote it**, mistakes included, each `holds`, `recheck` or `open`. Never tidy, simplify or correct a line there. If you can't read a symbol, mark the line `unclear`: see "A symbol you can't read" under Fast first. If a hand covers the line, mark it `open` and say so in its `note`.
   - Every item, whatever its status, needs a `lesson` that opens it with every step, a `spot` (the exact piece, boxed with `\x{}`, and one small hint to get started, at the feedback level) and `useful`.
   - A picture must not show what a closed step works out: put that part in a group with `data-layer`, and name it in that step's `show`.
   - If something needs another look, add two or three `hints`, mildest first. The first says where it goes wrong. The next fixes one part of the equation and leaves the rest. None gives the whole answer.

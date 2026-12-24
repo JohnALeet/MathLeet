@@ -12,6 +12,7 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-106 Desk View, a webcam or an iPhone can be the camera, and the student chooses which. Test: Tap.test_webcam, Tap.test_choose_camera. By hand: with real ones, mr-dqr
 - REQ-107 The live screen shows the photo at once, then each line as it is settled. Test: Progress.test_tap_steps. By hand: with a real double tap, mr-uph
 - REQ-108 Feedback names the line to recheck, and says no more than the chosen level allows. By hand: COACH.md, Feedback level
+- REQ-110 A symbol that can't be read is asked about by line, and its line stays unjudged: not right, not wrong, and not in the quiz. Test: Progress.test_unclear_symbol. By hand: with real handwriting
 - REQ-109 A page photo is deleted as soon as it has been read. Only a small gray copy of the last page stays, to find new writing. By hand: COACH.md, Seeing the page. Open: what Claude Code itself keeps, mr-ejl
 
 ## 2. Algebra Reps
