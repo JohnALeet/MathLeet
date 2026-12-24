@@ -119,7 +119,10 @@ if a.command == "got":
 if not live.get("shot"):
     raise SystemExit("run tap.py got FOLDER N first")
 if a.command == "nothing":
+    last = live.get("before", {})
     live.update(stage="done", status=None, problem="", lines=[], show=words(a.text))
+    if last.get("page") and any(x["status"] == "recheck" for x in last["lines"]):   # the open line is still open, so its hints stay in reach
+        live.update(status="recheck", page=last["page"])
     typeset(live)
     save(live)
     speak(a.text)
@@ -161,7 +164,7 @@ else:
             "lines": [{k: v for k, v in x.items() if v} for x in live["lines"]], **{k: extra[k] for k in ("hints", "spot") if extra.get(k)}}
     page.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(a.show or a.say)}</p>", "say": a.say},
                                 "work": {"items": [item]}}, ensure_ascii=False, indent=1), encoding="utf-8")
-    built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(page), str(page.with_suffix(".html")), "--hints", f"{live['folder']}/{live['shot'].split('/')[1]}"], capture_output=True, text=True)
+    built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(page), str(page.with_suffix(".html"))], capture_output=True, text=True)
     if built.returncode:
         raise SystemExit("the result is shown and spoken, but its page wasn't built: " + (built.stderr or built.stdout).strip()[-600:])
     live["page"] = f"data/lessons/{a.name}.html"

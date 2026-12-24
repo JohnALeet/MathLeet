@@ -63,9 +63,8 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     private var sideways = false, triedTurning = 0.0     // camera queue only; the page needs a quarter turn, and when that was last tried
     private var turned = deskView, aim: CGPoint?   // camera queue only; which way up the page was, and where it was tapped, as fractions
     private var count = 0, lastHand = Date()             // main thread only
-    private struct Hints: Decodable { let gesture: Int, page: String, say: [String] }
     private static let sameX = 0.045, sameY = 0.03      // fractions of the picture; repeated taps on film landed within 0.03 and 0.01
-    private var lastTap: (p: CGPoint, n: Int, first: Int, at: Date)?, hintsFor = 0, hintsShown = 0   // main thread only
+    private var lastTap: (p: CGPoint, n: Int, first: Int, at: Date)?   // main thread only
     private var asked = false, tapSpot: CGPoint?, slideEnd: CGPoint?, tapTime = Date.distantPast   // main thread only; fractions of the camera's picture
 
     init(session: AVCaptureSession, voice: Voice, tapMode: Bool) {
@@ -273,25 +272,17 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         setWaiting(true)
     }
 
-    /// Another double tap on the same spot asks for a hint. When the coach has left hints for it, the next one appears at once.
+    /// Every double tap asks for a new check. This only tells the coach that the spot is the same as before. It never shows a hint: one changed digit can go unnoticed here, and then the hint would be about a line that is fixed.
     private func sameSpot(_ seen: Look, _ newInk: Bool?, otherPage: Bool) -> String? {
         guard slideEnd == nil, let tap = seen.tap else { lastTap = nil; return nil }
         let size = seen.upright.extent.size, spot = CGPoint(x: tap.x / size.width, y: tap.y / size.height), before = lastTap
         lastTap = (spot, count, before?.first ?? count, Date())
         guard let before, abs(before.p.x - spot.x) < Self.sameX, abs(before.p.y - spot.y) < Self.sameY, Date().timeIntervalSince(before.at) < 900 else { lastTap?.first = count; return nil }
         let line = "same spot as gesture \(before.first)"
-        // The page was turned, so a hint for the old one would be about the wrong problem.
+        // The page was turned, so the last check was about another problem.
         if otherPage { lastTap?.first = count; return line + ", but the page looks different: check which problem it is" }
-        if newInk == true { lastTap?.first = count; return line + ", with new writing on the page: check it again" }
-        guard let data = try? Data(contentsOf: outputURL.appendingPathComponent("hints.json")), let hints = try? JSONDecoder().decode(Hints.self, from: data), hints.gesture == before.first else {
-            return line + ": wants a hint"
-        }
-        if hintsFor != hints.gesture { (hintsFor, hintsShown) = (hints.gesture, 0) }
-        guard hintsShown < hints.say.count else { return line + ": wants a hint, but all \(hints.say.count) have been shown" }
-        hintsShown += 1
-        do { try pages("--open", "\(hints.page)#hint=\(hintsShown)") } catch { return line + ": wants a hint (could not show it: \(error.localizedDescription))" }
-        voice.say(hints.say[hintsShown - 1], now: true)
-        return line + ": showed hint \(hintsShown) of \(hints.say.count)"
+        lastTap?.first = count
+        return line + (newInk == true ? ", with new writing on the page: check it again" : ": check it again. No change was noticed, but a small one can be missed, so compare every line with the last check")
     }
 
     private func pages(_ arguments: String...) throws {
@@ -327,7 +318,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
             let again = sameSpot(seen, sent.newInk, otherPage: sent.otherPage)
             if let again { note += "\n" + again }
             // Facet comes up at once and says the page is being read.
-            if asked, rehearsal == nil, again?.contains("showed hint") != true { try? pages("--busy", tapSpot == nil ? "palm" : slideEnd == nil ? "tap" : "drag", outputURL.appendingPathComponent("\(count).jpg").path) }
+            if asked, rehearsal == nil { try? pages("--busy", tapSpot == nil ? "palm" : slideEnd == nil ? "tap" : "drag", outputURL.appendingPathComponent("\(count).jpg").path) }
             // The note comes last, so whoever waits for it finds the photo complete.
             do { try note.write(to: outputURL.appendingPathComponent("\(count).txt"), atomically: true, encoding: .utf8) } catch { fail("could not write in \(outputURL.path)") }
             wish.selectedSegment = 0

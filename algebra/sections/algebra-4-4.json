@@ -1,0 +1,551 @@
+{
+ "kind": "section",
+ "section": "4.4",
+ "topic": "The Discriminant",
+ "skill": "count real roots",
+ "goal": "Use the quadratic formula to find real answers, or use just the part under the root to count them. Work backward to find a coefficient that gives exactly one real answer.",
+ "useful": {
+  "why": "Sometimes you only want to know whether an equation has an answer, or whether two answers meet. You can stop before taking a square root.",
+  "when": "Put all the terms on one side. If you have a quadratic with real coefficients and zero on the other side, read off the three coefficients with their signs.",
+  "where": [
+   [
+    "Drawing",
+    "A drawing program has a full straight line and a circle in a plane. Substituting a distance along the line into the circle equation gives a quadratic. Its discriminant tells you whether to mark two intersections, one, or none."
+   ],
+   [
+    "Motion",
+    "A ball rises from ground level and returns to ground level. Assume constant downward acceleration and no air resistance. For a target height above the ground, the height equation tells you whether the ball reaches it twice, just at the top, or never."
+   ],
+   [
+    "Design",
+    "You know the positive perimeter and area requested for a rectangle. Its two side lengths must be roots of the same quadratic. A positive discriminant gives two different lengths, zero calls for a square, and a negative value rules out the design."
+   ]
+  ],
+  "without": "You might spend time trying to factor a quadratic before you know whether it even has real roots."
+ },
+ "idea": "\\p{eq}{ax^2+bx+c=0},\\quad a\\ne0,\\qquad x=\\frac{-b\\pm\\sqrt{\\p{disc}{b^2-4ac}}}{2a}",
+ "inwords": "When $a\\ne0$, the whole numerator sits over $2a$. Call the part under the square root the discriminant. If it is positive, adding and subtracting its root give different answers. If it is zero, both choices give the same answer. If it is negative, no real number has that square.",
+ "pieces": [
+  {
+   "id": "eq",
+   "tex": "\\p{eq}{ax^2+bx+c=0}",
+   "name": "the quadratic",
+   "means": "You need real coefficients and $a\\ne0$. A missing middle or constant term has coefficient zero."
+  },
+  {
+   "id": "disc",
+   "tex": "\\p{disc}{b^2-4ac}",
+   "name": "the discriminant",
+   "means": "This number, often called $D$, keeps the signs of all three coefficients in the calculation."
+  },
+  {
+   "id": "count",
+   "tex": "\\p{count}{2,\\ 1,\\ 0}",
+   "name": "number of distinct real answers",
+   "means": "These counts go with a positive, zero, or negative discriminant, in that order."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "eq"
+   ],
+   "to": "disc",
+   "how": "Write down $a$, $b$, and $c$ with their signs. Square the entire value of $b$, then subtract the product $4ac$."
+  },
+  {
+   "from": [
+    "disc"
+   ],
+   "to": "count",
+   "how": "Compare the result with zero. You do not need to simplify a root to count the answers."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "count"
+   ],
+   "to": "disc",
+   "how": "If you want one real answer to a quadratic, require $D=0$. For two require $D>0$, and for none require $D<0$."
+  },
+  {
+   "from": [
+    "disc"
+   ],
+   "to": "eq",
+   "how": "Put the coefficients into the required condition and solve for the missing coefficient. Check separately any value that makes the squared term disappear."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.3",
+   "why": "Completing the square puts the quadratic into the form $(2ax+b)^2=b^2-4ac$. That is why this particular number controls the count."
+  },
+  {
+   "to": "0.1",
+   "why": "The parentheses in $(-3)^2$ put the minus inside the square. Without them, $-3^2$ means $-(3^2)$."
+  },
+  {
+   "to": "5.1",
+   "why": "Each distinct real root gives one place where the parabola meets the horizontal axis."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Keep the two minus signs straight",
+   "problem": "Solve $x^2-3x-1=0$. Write the coefficients first: $a=1$, $b=-3$, $c=-1$.",
+   "answers": [
+    {
+     "x": "\\frac{3+\\sqrt{13}}{2}"
+    },
+    {
+     "x": "\\frac{3-\\sqrt{13}}{2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the signed coefficients in the quadratic formula. Write out its two choices.",
+     "kind": "plug in",
+     "before": "\\x{x^2-3x-1=0}",
+     "after": "\\x{x=\\frac{-(-3)+\\sqrt{(-3)^2-4(1)(-1)}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{(-3)^2-4(1)(-1)}}{2(1)}}",
+     "legal": "the equation is in standard form and its leading coefficient is nonzero"
+    },
+    {
+     "do": "Start inside each root. Square the number in parentheses.",
+     "kind": "evaluate",
+     "before": "x=\\frac{-(-3)+\\sqrt{\\x{(-3)^2}-4(1)(-1)}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{\\x{(-3)^2}-4(1)(-1)}}{2(1)}",
+     "after": "x=\\frac{-(-3)+\\sqrt{\\x{9}-4(1)(-1)}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{\\x{9}-4(1)(-1)}}{2(1)}",
+     "legal": "both factors in $(-3)(-3)$ are negative"
+    },
+    {
+     "do": "Work out the product you subtract.",
+     "kind": "evaluate",
+     "before": "x=\\frac{-(-3)+\\sqrt{9-\\x{4(1)(-1)}}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{9-\\x{4(1)(-1)}}}{2(1)}",
+     "after": "x=\\frac{-(-3)+\\sqrt{9-\\x{(-4)}}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{9-\\x{(-4)}}}{2(1)}",
+     "legal": "one factor in the product is negative and the others are positive"
+    },
+    {
+     "do": "Finish the discriminant.",
+     "kind": "evaluate",
+     "before": "x=\\frac{-(-3)+\\sqrt{\\x{9-(-4)}}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{\\x{9-(-4)}}}{2(1)}",
+     "after": "x=\\frac{-(-3)+\\sqrt{\\x{13}}}{2(1)}\\text{ or }x=\\frac{-(-3)-\\sqrt{\\x{13}}}{2(1)}",
+     "legal": "subtracting $-4$ adds $4$",
+     "then": "You already know there are two real answers. The square root of 13 is positive, so adding it and subtracting it cannot give the same numerator."
+    },
+    {
+     "do": "Take the opposite of the middle coefficient.",
+     "kind": "evaluate",
+     "before": "x=\\frac{\\x{-(-3)}+\\sqrt{13}}{2(1)}\\text{ or }x=\\frac{\\x{-(-3)}-\\sqrt{13}}{2(1)}",
+     "after": "x=\\frac{\\x{3}+\\sqrt{13}}{2(1)}\\text{ or }x=\\frac{\\x{3}-\\sqrt{13}}{2(1)}",
+     "legal": "the opposite of $-3$ is $3$"
+    },
+    {
+     "do": "Finish the denominator. Leave the whole numerator above it.",
+     "kind": "evaluate",
+     "before": "x=\\frac{3+\\sqrt{13}}{\\x{2(1)}}\\text{ or }x=\\frac{3-\\sqrt{13}}{\\x{2(1)}}",
+     "after": "x=\\frac{3+\\sqrt{13}}{\\x{2}}\\text{ or }x=\\frac{3-\\sqrt{13}}{\\x{2}}",
+     "legal": "multiplying by one keeps the value"
+    }
+   ],
+   "end": "Check both in the first line: writing either answer as $(3+s)/2$ with $s^2=13$ gives $x^2-3x-1=(s^2-13)/4=0$."
+  },
+  {
+   "title": "See why a negative discriminant stops you",
+   "problem": "Does $2x^2+5x+4=0$ have a real answer? Complete the square so you can see where its discriminant comes from.",
+   "answers": [],
+   "none": true,
+   "steps": [
+    {
+     "do": "Multiply by $4a$, which is $8$ here.",
+     "kind": "both sides",
+     "before": "2x^2+5x+4=0",
+     "after": "\\x{8}(2x^2+5x+4)=\\x{8}(0)",
+     "op": "\\times 8",
+     "legal": "multiplying both sides by the same nonzero number preserves the solutions"
+    },
+    {
+     "do": "Multiply into the parentheses.",
+     "kind": "expand",
+     "before": "\\x{8(2x^2+5x+4)}=8(0)",
+     "after": "\\x{16x^2+40x+32}=8(0)",
+     "legal": "the factor multiplies every term"
+    },
+    {
+     "do": "Work out the right side.",
+     "kind": "evaluate",
+     "before": "16x^2+40x+32=\\x{8(0)}",
+     "after": "16x^2+40x+32=\\x{0}",
+     "legal": "a product with a zero factor is zero"
+    },
+    {
+     "do": "Make room for the square of $4x+5$. You need $25$ instead of $32$, so subtract $7$.",
+     "kind": "both sides",
+     "before": "16x^2+40x+32=0",
+     "after": "16x^2+40x+32\\x{-7}=0\\x{-7}",
+     "op": "-7",
+     "legal": "subtracting the same number keeps the sides equal"
+    },
+    {
+     "do": "Collect the constants on the left.",
+     "kind": "evaluate",
+     "before": "16x^2+40x+\\x{32-7}=0-7",
+     "after": "16x^2+40x+\\x{25}=0-7",
+     "legal": "$32-7=25$"
+    },
+    {
+     "do": "Read the number on the right.",
+     "kind": "evaluate",
+     "before": "16x^2+40x+25=\\x{0-7}",
+     "after": "16x^2+40x+25=\\x{-7}",
+     "legal": "subtracting seven from zero gives negative seven"
+    },
+    {
+     "do": "Write the left side as a square.",
+     "kind": "rewrite",
+     "before": "\\x{16x^2+40x+25}=-7",
+     "after": "\\x{(4x+5)^2}=-7",
+     "legal": "the square has first term $(4x)^2$, middle term $2(4x)(5)$ and last term $5^2$",
+     "then": "The right side is exactly $b^2-4ac=25-32$. No real square can equal it. If the right side were zero, only $4x+5=0$ would work. A positive right side would give two different values for $4x+5$, one of each sign."
+    }
+   ],
+   "end": "Check the first line: $2x^2+5x+4=((4x+5)^2+7)/8$ is positive for every real $x$."
+  },
+  {
+   "title": "Choose the constant so the answers meet",
+   "problem": "For which $k$ does $2x^2-12x+k=0$ have exactly one real answer?",
+   "answers": [
+    {
+     "k": "18"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Exactly one real answer means $b^2-4ac=0$. Put in $a=2$, $b=-12$ and $c=k$. That is the first line. Then multiply $4$ by $2$.",
+     "kind": "rewrite",
+     "before": "\\x{(-12)^2-4(2)(k)}=0",
+     "after": "\\x{(-12)^2-8k}=0",
+     "legal": "$4(2)=8$, and the condition itself applies because the leading coefficient $2$ is not zero"
+    },
+    {
+     "do": "Square the signed coefficient.",
+     "kind": "evaluate",
+     "before": "\\x{(-12)^2}-8k=0",
+     "after": "\\x{144}-8k=0",
+     "legal": "$(-12)(-12)=144$"
+    },
+    {
+     "do": "Add $8k$ to both sides.",
+     "kind": "both sides",
+     "before": "144-8k=0",
+     "after": "144-8k\\x{+8k}=0\\x{+8k}",
+     "op": "+8k",
+     "legal": "both sides gain the same amount"
+    },
+    {
+     "do": "Collect the opposite terms.",
+     "kind": "evaluate",
+     "before": "144\\x{-8k+8k}=0+8k",
+     "after": "144\\x{+0}=0+8k",
+     "legal": "a number and its opposite sum to zero"
+    },
+    {
+     "do": "Remove the added zeros.",
+     "kind": "evaluate",
+     "before": "\\x{144+0}=\\x{0+8k}",
+     "after": "\\x{144}=\\x{8k}",
+     "legal": "adding zero leaves each value unchanged"
+    },
+    {
+     "do": "Divide both sides by $8$.",
+     "kind": "both sides",
+     "before": "144=8k",
+     "after": "\\frac{144}{\\x{8}}=\\frac{8k}{\\x{8}}",
+     "op": "\\div 8",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Read the value of the constant.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{144}{8}}=\\x{\\frac{8k}{8}}",
+     "after": "\\x{18}=\\x{k}",
+     "legal": "$144=8(18)$ and dividing $8k$ by eight leaves $k$"
+    }
+   ],
+   "end": "Check $k=18$: the discriminant is $144-8(18)=0$, and the original equation becomes $2(x-3)^2=0$, with just the answer $x=3$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the discriminant of $3x^2-7x+2=0$ and count its real roots.",
+   "answers": [
+    {
+     "d": "25"
+    }
+   ],
+   "lines": [
+    "d=(-7)^2-4(3)(2)",
+    "d=\\x{49}-4(3)(2)",
+    "d=49-\\x{24}",
+    "d=\\x{25}"
+   ],
+   "move": "Name the discriminant $d$. Square the signed middle coefficient first. The positive result tells you there are two real roots."
+  },
+  {
+   "problem": "Find the discriminant of $11x^2+6=0$ and count its real roots.",
+   "answers": [
+    {
+     "d": "-264"
+    }
+   ],
+   "lines": [
+    "d=0^2-4(11)(6)",
+    "d=\\x{0}-4(11)(6)",
+    "d=0-\\x{264}",
+    "d=\\x{-264}"
+   ],
+   "move": "There is no middle term, so write $b=0$. The negative discriminant means there are no real roots."
+  },
+  {
+   "problem": "Solve $x^2+14x= -49$ over the reals.",
+   "answers": [
+    {
+     "x": "-7"
+    }
+   ],
+   "lines": [
+    "x^2+14x=-49",
+    "x^2+14x\\x{+49}=\\x{0}",
+    "\\x{(x+7)^2}=0",
+    "\\x{x+7}=0",
+    "\\x{x=-7}"
+   ],
+   "move": "Get zero on the right before reading the coefficients. Here $14^2-4(1)(49)=0$, so the square on the left will give just one answer."
+  },
+  {
+   "problem": "A number is multiplied by itself. Subtracting eleven times the number gives zero. What could the number be?",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "11"
+    }
+   ],
+   "lines": [
+    "x^2-11x=0",
+    "\\x{x(x-11)}=0",
+    "\\x{x=0\\text{ or }x-11=0}",
+    "x=0\\text{ or }\\x{x=11}"
+   ],
+   "move": "Name the number $x$ and write what the words say. There is no constant term, so you can take out $x$. The discriminant is $121$, so keep both roots."
+  },
+  {
+   "problem": "Choose $k$ so $kx^2+14x+7=0$ is quadratic and has just one real root.",
+   "answers": [
+    {
+     "k": "7"
+    }
+   ],
+   "lines": [
+    "14^2-4(k)(7)=0",
+    "14^2-\\x{28k}=0",
+    "\\x{196}-28k=0",
+    "\\x{196=28k}",
+    "\\x{7=k}"
+   ],
+   "move": "Check the leading coefficient first. You must leave out $k=0$ because the question asks for a quadratic. For $k\\ne0$, set the discriminant to zero."
+  },
+  {
+   "problem": "Solve $x^2-22=0$ in real numbers.",
+   "answers": [
+    {
+     "x": "\\sqrt{22}"
+    },
+    {
+     "x": "-\\sqrt{22}"
+    }
+   ],
+   "lines": [
+    "x^2-22=0",
+    "\\x{x^2=22}",
+    "\\x{x=\\sqrt{22}\\text{ or }x=-\\sqrt{22}}"
+   ],
+   "move": "Isolate the square. Its positive value needs both square root choices. The number $22$ has no square factor greater than one."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-add",
+  "both-divide",
+  "complete-square",
+  "root-both-sides",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Evaluate the discriminant $(-9)^2-4(2)(11)$ for $2x^2-9x+11=0$. How many real roots are there?",
+   "check": [
+    "(-9)^2-4(2)(11)",
+    "-7"
+   ],
+   "hints": [
+    "Where does the minus sign sit relative to the square?",
+    "Compare the square with the product before taking any root."
+   ],
+   "answer": "$D=-7$, so there are no real roots."
+  },
+  {
+   "level": "easy",
+   "problem": "Evaluate $18^2-4(3)(27)$, the discriminant of $3x^2+18x+27=0$. How many distinct real roots does it have?",
+   "check": [
+    "18^2-4(3)(27)",
+    "0"
+   ],
+   "hints": [
+    "Work out the square and the product separately.",
+    "Think about what happens to the two formula choices if their numerators agree."
+   ],
+   "answer": "$D=0$, so there is one distinct real root."
+  },
+  {
+   "level": "medium",
+   "problem": "Solve $3x^2-11x+6=0$.",
+   "check": "3x^2-11x+6=0",
+   "answers": [
+    {
+     "x": "3"
+    },
+    {
+     "x": "\\frac{2}{3}"
+    }
+   ],
+   "hints": [
+    "Write the signed coefficients before using the formula.",
+    "Keep the fraction bar under both terms while you work out each choice."
+   ],
+   "answer": "$x=3$ or $x=\\frac{2}{3}$."
+  },
+  {
+   "level": "medium",
+   "problem": "Solve $2x^2+8x-7=0$ in simplest radical form.",
+   "check": "2x^2+8x-7=0",
+   "answers": [
+    {
+     "x": "\\frac{-4+\\sqrt{30}}{2}"
+    },
+    {
+     "x": "\\frac{-4-\\sqrt{30}}{2}"
+    }
+   ],
+   "hints": [
+    "Check the sign of the product you subtract under the root.",
+    "Look for a square factor under the root before reducing the whole fraction."
+   ],
+   "answer": "$x=\\frac{-4+\\sqrt{30}}{2}$ or $x=\\frac{-4-\\sqrt{30}}{2}$."
+  },
+  {
+   "level": "exam",
+   "problem": "Find each $k$ for which $4x^2+kx+9=0$ has exactly one real root. Solve its discriminant condition $k^2-4(4)(9)=0$.",
+   "check": "k^2-4(4)(9)=0",
+   "answers": [
+    {
+     "k": "12"
+    },
+    {
+     "k": "-12"
+    }
+   ],
+   "hints": [
+    "Which coefficient is being squared?",
+    "One root in $x$ need not mean only one possible middle coefficient."
+   ],
+   "answer": "$k=12$ or $k=-12$."
+  },
+  {
+   "level": "contest",
+   "problem": "Find every $k$ for which $kx^2-16x+8=0$ has exactly one real solution in $x$. Include equations that stop being quadratic.",
+   "check": "k=0\\text{ or }(-16)^2-4(k)(8)=0",
+   "answers": [
+    {
+     "k": "0"
+    },
+    {
+     "k": "8"
+    }
+   ],
+   "hints": [
+    "Which values make the quadratic formula unavailable?",
+    "Test the equation that remains in that case. For every other value use the discriminant."
+   ],
+   "answer": "$k=0$ gives the linear equation $-16x+8=0$. For $k\\ne0$, the condition $256-32k=0$ gives $k=8$. Both values work."
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $7x^2-13x+c=0$, which condition is necessary and sufficient for exactly one real root?",
+   "choices": [
+    "$(-13)^2-4(7)c>0$",
+    "$(-13)^2-4(7)c=0$",
+    "$(-13)^2-4(7)c<0$",
+    "$c=0$"
+   ],
+   "right": 2,
+   "why": "The leading coefficient stays nonzero. The two formula choices meet precisely when the square root is zero."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which substitution keeps the signs and the whole fraction?",
+   "problem": "$3x^2-7x-1=0$",
+   "choices": [
+    "$x=\\frac{-7\\pm\\sqrt{49+12}}{6}$",
+    "$x=7\\pm\\frac{\\sqrt{49+12}}{6}$",
+    "$x=\\frac{7\\pm\\sqrt{49-12}}{6}$",
+    "$x=\\frac{7\\pm\\sqrt{49+12}}{6}$"
+   ],
+   "right": 4,
+   "why": "The opposite of $-7$ is $7$. You subtract a negative product under the root, and the denominator divides the whole numerator."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which is the discriminant?",
+   "problem": "$5x^2-3x+2=0$",
+   "choices": [
+    "$-49$",
+    "$49$",
+    "$-31$",
+    "$31$"
+   ],
+   "right": 3,
+   "why": "You need $(-3)^2-4(5)(2)=9-40=-31$. Writing $-3^2$ instead squares only the $3$ before applying the minus."
+  },
+  {
+   "kind": "choose",
+   "ask": "How many distinct real roots does this equation have?",
+   "problem": "$9x^2+30x+25=0$",
+   "choices": [
+    "One, since the root in the formula is zero.",
+    "Two, since the formula has two signs.",
+    "None, since the discriminant is not positive.",
+    "None, since all three coefficients are positive."
+   ],
+   "right": 1,
+   "why": "The discriminant is $900-900=0$. Both signs give $x=-\\frac{5}{3}$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What happens at $k=0$?",
+   "problem": "$kx^2+11x-4=0$",
+   "choices": [
+    "There are two real answers because $D=121$.",
+    "There are no answers because $2k=0$.",
+    "Every real number works because the squared term vanishes.",
+    "There is one real answer because $11x-4=0$ is linear."
+   ],
+   "right": 4,
+   "why": "Only the squared term disappears. You can still solve the remaining equation, which gives $x=\\frac{4}{11}$."
+  }
+ ]
+}

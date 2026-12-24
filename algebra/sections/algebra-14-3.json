@@ -1,0 +1,511 @@
+{
+ "kind": "section",
+ "section": "14.3",
+ "topic": "Radical Conjugates",
+ "skill": "use a conjugate",
+ "goal": "Clear a square root from a denominator and write a difference of roots as a fraction you can compare.",
+ "useful": {
+  "why": "A root can be easier to work with on top of a fraction. You can move to that form without rounding or changing the value.",
+  "when": "Look at the denominator. If it is a single square root, a second copy makes a square. If it has two terms, look for a pair of factors whose middle terms cancel.",
+  "where": [
+   [
+    "Cutting glass",
+    "A rectangular pane has area $11$ square meters and width $4+\\sqrt{5}$ meters. Its length is $\\frac{11}{4+\\sqrt{5}}$ meters. The conjugate lets you write the cut length as $4-\\sqrt{5}$ meters."
+   ],
+   [
+    "Travel",
+    "A ferry covers $13$ kilometers upstream. Its speed in still water is $5$ kilometers per hour, and the current is $\\sqrt{12}$ kilometers per hour directly against it. If both speeds stay constant, the trip takes $\\frac{13}{5-\\sqrt{12}}=5+\\sqrt{12}$ hours."
+   ],
+   [
+    "Measuring a gap",
+    "Two square tiles have areas $81$ and $82$ square centimeters. Their side lengths differ by $\\sqrt{82}-9$ centimeters. Writing the gap as $\\frac{1}{\\sqrt{82}+9}$ shows that it is less than $\\frac{1}{18}$ centimeter."
+   ]
+  ],
+  "without": "Subtracting rounded roots can hide a small gap. The fraction lets you bound that gap before you round."
+ },
+ "idea": "\\frac{n}{\\p{bottom}{a-b}}\\cdot\\frac{\\p{mate}{a+b}}{a+b}=\\frac{n(a+b)}{\\p{product}{a^2-b^2}}",
+ "inwords": "Keep the two terms and switch the sign between them. That gives you the conjugate. If the original denominator and its conjugate are both nonzero, you can multiply the top and bottom by the conjugate. You have multiplied the fraction by one.",
+ "pieces": [
+  {
+   "id": "bottom",
+   "tex": "\\p{bottom}{a-b}",
+   "name": "original denominator",
+   "means": "Keep track of both terms, including any coefficient on a root."
+  },
+  {
+   "id": "mate",
+   "tex": "\\p{mate}{a+b}",
+   "name": "conjugate",
+   "means": "The same terms with the other sign between them."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{a^2-b^2}",
+   "name": "new denominator",
+   "means": "The middle terms cancel in the product. If each term has a rational square, this denominator is rational."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "mate",
+   "from": [
+    "bottom"
+   ],
+   "how": "Change the minus between the terms to a plus."
+  },
+  {
+   "to": "product",
+   "from": [
+    "bottom",
+    "mate"
+   ],
+   "how": "Multiply the pair. The terms $ab$ and $-ab$ add to zero, leaving the first square minus the second."
+  }
+ ],
+ "back": [
+  {
+   "to": "bottom",
+   "from": [
+    "mate"
+   ],
+   "how": "Switch the sign between the terms once more."
+  },
+  {
+   "to": "mate",
+   "from": [
+    "product",
+    "bottom"
+   ],
+   "how": "Factor the difference of squares. Divide out the original denominator if it is nonzero."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.1",
+   "why": "You factored $a^2-b^2$ into $(a-b)(a+b)$. Here you choose the second factor so that you get those two squares."
+  },
+  {
+   "to": "14.2",
+   "why": "Once the middle terms are gone, you evaluate the squares of the roots. For instance, $(\\sqrt{11})^2=11$."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One root on the bottom",
+   "problem": "Write $\\frac{6}{\\sqrt{3}}$ with no root on the bottom. The root is positive, so you can divide by it.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Multiply by one in a form that supplies another root.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{6}{\\sqrt{3}}}",
+     "after": "\\x{\\frac{6}{\\sqrt{3}}\\cdot\\frac{\\sqrt{3}}{\\sqrt{3}}}",
+     "legal": "$\\sqrt{3}$ is nonzero, so the second fraction equals one"
+    },
+    {
+     "do": "Multiply the fractions.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{6}{\\sqrt{3}}\\cdot\\frac{\\sqrt{3}}{\\sqrt{3}}}",
+     "after": "\\x{\\frac{6\\sqrt{3}}{\\sqrt{3}\\cdot\\sqrt{3}}}",
+     "legal": "you multiply numerators together and denominators together"
+    },
+    {
+     "do": "Work out the bottom.",
+     "kind": "evaluate",
+     "before": "\\frac{6\\sqrt{3}}{\\x{\\sqrt{3}\\cdot\\sqrt{3}}}",
+     "after": "\\frac{6\\sqrt{3}}{\\x{3}}",
+     "legal": "the square root of three times itself is three"
+    },
+    {
+     "do": "Divide the coefficient by three.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{6\\sqrt{3}}{3}}",
+     "after": "\\x{2\\sqrt{3}}",
+     "legal": "$6=2\\cdot3$ and the common factor $3$ is nonzero"
+    }
+   ],
+   "end": "Multiply back by the original denominator to check: $(2\\sqrt{3})\\sqrt{3}=2\\cdot3=6$."
+  },
+  {
+   "title": "Watch the middle terms",
+   "problem": "Clear the root from $\\frac{4}{3-\\sqrt{5}}$. Since $3>\\sqrt{5}>0$, the difference and the sum are both positive.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Multiply the top and bottom by the conjugate.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{4}{3-\\sqrt{5}}}",
+     "after": "\\x{\\frac{4(3+\\sqrt{5})}{(3-\\sqrt{5})(3+\\sqrt{5})}}",
+     "legal": "the factor $3+\\sqrt{5}$ is nonzero, so its ratio to itself is one",
+     "then": "Keep the top in parentheses. You will be able to cancel a factor there later."
+    },
+    {
+     "do": "Let each term in the first parentheses multiply the second parentheses.",
+     "kind": "expand",
+     "before": "\\frac{4(3+\\sqrt{5})}{\\x{(3-\\sqrt{5})(3+\\sqrt{5})}}",
+     "after": "\\frac{4(3+\\sqrt{5})}{\\x{3(3+\\sqrt{5})-\\sqrt{5}(3+\\sqrt{5})}}",
+     "legal": "multiplication distributes over subtraction"
+    },
+    {
+     "do": "Distribute the three.",
+     "kind": "expand",
+     "before": "\\frac{4(3+\\sqrt{5})}{\\x{3(3+\\sqrt{5})}-\\sqrt{5}(3+\\sqrt{5})}",
+     "after": "\\frac{4(3+\\sqrt{5})}{\\x{3^2+3\\sqrt{5}}-\\sqrt{5}(3+\\sqrt{5})}",
+     "legal": "three multiplies both terms"
+    },
+    {
+     "do": "Distribute the negative root.",
+     "kind": "expand",
+     "before": "\\frac{4(3+\\sqrt{5})}{3^2+3\\sqrt{5}\\x{-\\sqrt{5}(3+\\sqrt{5})}}",
+     "after": "\\frac{4(3+\\sqrt{5})}{3^2+3\\sqrt{5}\\x{-3\\sqrt{5}-(\\sqrt{5})^2}}",
+     "legal": "the negative factor multiplies both positive terms"
+    },
+    {
+     "do": "Add the middle terms.",
+     "kind": "evaluate",
+     "before": "\\frac{4(3+\\sqrt{5})}{3^2\\x{+3\\sqrt{5}-3\\sqrt{5}}-(\\sqrt{5})^2}",
+     "after": "\\frac{4(3+\\sqrt{5})}{3^2\\x{+0}-(\\sqrt{5})^2}",
+     "legal": "the middle terms have equal sizes and opposite signs",
+     "then": "This is why you switched the sign. With two copies of the original denominator, both middle terms would be negative."
+    },
+    {
+     "do": "Leave out the zero.",
+     "kind": "rewrite",
+     "before": "\\frac{4(3+\\sqrt{5})}{\\x{3^2+0}-(\\sqrt{5})^2}",
+     "after": "\\frac{4(3+\\sqrt{5})}{\\x{3^2}-(\\sqrt{5})^2}",
+     "legal": "adding zero leaves a number unchanged"
+    },
+    {
+     "do": "Square the three.",
+     "kind": "evaluate",
+     "before": "\\frac{4(3+\\sqrt{5})}{\\x{3^2}-(\\sqrt{5})^2}",
+     "after": "\\frac{4(3+\\sqrt{5})}{\\x{9}-(\\sqrt{5})^2}",
+     "legal": "$3\\cdot3=9$"
+    },
+    {
+     "do": "Square the root.",
+     "kind": "evaluate",
+     "before": "\\frac{4(3+\\sqrt{5})}{9-\\x{(\\sqrt{5})^2}}",
+     "after": "\\frac{4(3+\\sqrt{5})}{9-\\x{5}}",
+     "legal": "five is nonnegative and squaring its square root gives five"
+    },
+    {
+     "do": "Subtract on the bottom.",
+     "kind": "evaluate",
+     "before": "\\frac{4(3+\\sqrt{5})}{\\x{9-5}}",
+     "after": "\\frac{4(3+\\sqrt{5})}{\\x{4}}",
+     "legal": "$9-5=4$"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{4(3+\\sqrt{5})}{4}}",
+     "after": "\\x{3+\\sqrt{5}}",
+     "legal": "four divided by four is one"
+    }
+   ],
+   "end": "The answer times the original denominator is $(3+\\sqrt{5})(3-\\sqrt{5})=9-5=4$, the original numerator."
+  },
+  {
+   "title": "A root in each term",
+   "problem": "Clear the roots from $\\frac{8}{\\sqrt{13}+\\sqrt{5}}$. Since $\\sqrt{13}>\\sqrt{5}>0$, their difference is safe to divide by.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Keep both roots and switch the plus to a minus.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{8}{\\sqrt{13}+\\sqrt{5}}}",
+     "after": "\\x{\\frac{8(\\sqrt{13}-\\sqrt{5})}{(\\sqrt{13}+\\sqrt{5})(\\sqrt{13}-\\sqrt{5})}}",
+     "legal": "the difference is positive, so multiplying top and bottom by it preserves the value"
+    },
+    {
+     "do": "Use the difference of squares on the bottom.",
+     "kind": "expand",
+     "before": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{(\\sqrt{13}+\\sqrt{5})(\\sqrt{13}-\\sqrt{5})}}",
+     "after": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{(\\sqrt{13})^2-(\\sqrt{5})^2}}",
+     "legal": "the two mixed products are opposites, just as in the previous example"
+    },
+    {
+     "do": "Evaluate the square of each root.",
+     "kind": "evaluate",
+     "before": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{(\\sqrt{13})^2}-\\x{(\\sqrt{5})^2}}",
+     "after": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{13}-\\x{5}}",
+     "legal": "both radicands are nonnegative, so squaring each root returns its radicand"
+    },
+    {
+     "do": "Subtract.",
+     "kind": "evaluate",
+     "before": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{13-5}}",
+     "after": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{8}}",
+     "legal": "$13-5=8$"
+    },
+    {
+     "do": "Cancel the eight.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{8(\\sqrt{13}-\\sqrt{5})}{8}}",
+     "after": "\\x{\\sqrt{13}-\\sqrt{5}}",
+     "legal": "the entire numerator has a factor of eight and eight is nonzero"
+    }
+   ],
+   "end": "Check against the first line: $(\\sqrt{13}-\\sqrt{5})(\\sqrt{13}+\\sqrt{5})=13-5=8$."
+  },
+  {
+   "title": "How small is the gap?",
+   "problem": "Write $\\sqrt{38}-\\sqrt{37}$ as a fraction to compare it with $\\frac{1}{12}$. Both roots exceed $6$ because both radicands exceed $36$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the conjugate on top and bottom.",
+     "kind": "rewrite",
+     "before": "\\x{\\sqrt{38}-\\sqrt{37}}",
+     "after": "\\x{\\frac{(\\sqrt{38}-\\sqrt{37})(\\sqrt{38}+\\sqrt{37})}{\\sqrt{38}+\\sqrt{37}}}",
+     "legal": "the sum of these positive roots is nonzero, so its ratio to itself equals one"
+    },
+    {
+     "do": "Use the conjugate product on top this time.",
+     "kind": "expand",
+     "before": "\\frac{\\x{(\\sqrt{38}-\\sqrt{37})(\\sqrt{38}+\\sqrt{37})}}{\\sqrt{38}+\\sqrt{37}}",
+     "after": "\\frac{\\x{(\\sqrt{38})^2-(\\sqrt{37})^2}}{\\sqrt{38}+\\sqrt{37}}",
+     "legal": "the mixed products cancel in a conjugate pair"
+    },
+    {
+     "do": "Evaluate the squares.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{(\\sqrt{38})^2}-\\x{(\\sqrt{37})^2}}{\\sqrt{38}+\\sqrt{37}}",
+     "after": "\\frac{\\x{38}-\\x{37}}{\\sqrt{38}+\\sqrt{37}}",
+     "legal": "the square of each root is its nonnegative radicand"
+    },
+    {
+     "do": "Subtract on top.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{38-37}}{\\sqrt{38}+\\sqrt{37}}",
+     "after": "\\frac{\\x{1}}{\\sqrt{38}+\\sqrt{37}}",
+     "legal": "$38-37=1$",
+     "then": "The denominator exceeds $6+6=12$. With one on top, a larger positive denominator gives a smaller fraction, so the gap is less than $\\frac{1}{12}$."
+    }
+   ],
+   "end": "Check by multiplying the original gap by the new denominator: the product is $38-37=1$, exactly the new numerator."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Clear the positive root from $\\frac{22}{\\sqrt{11}}$.",
+   "answers": [],
+   "lines": [
+    "\\frac{22}{\\sqrt{11}}",
+    "\\frac{22}{\\sqrt{11}}\\x{\\cdot\\frac{\\sqrt{11}}{\\sqrt{11}}}",
+    "\\frac{22\\sqrt{11}}{\\sqrt{11}\\cdot\\sqrt{11}}",
+    "\\frac{22\\sqrt{11}}{11}",
+    "2\\sqrt{11}"
+   ],
+   "move": "There is only one term on the bottom. A second copy of the root makes a square. Put it on top too, so the multiplier is one."
+  },
+  {
+   "problem": "Clear the root from $\\frac{7}{4+\\sqrt{2}}$. Since $4>\\sqrt{2}>0$, the conjugate is positive.",
+   "answers": [],
+   "lines": [
+    "\\frac{7}{4+\\sqrt{2}}",
+    "\\frac{7}{4+\\sqrt{2}}\\x{\\cdot\\frac{4-\\sqrt{2}}{4-\\sqrt{2}}}",
+    "\\frac{7(4-\\sqrt{2})}{(4+\\sqrt{2})(4-\\sqrt{2})}",
+    "\\frac{7(4-\\sqrt{2})}{16-2}",
+    "\\frac{7(4-\\sqrt{2})}{14}",
+    "\\frac{4-\\sqrt{2}}{2}"
+   ],
+   "move": "Keep the four and the root. Change the plus between them to a minus so that the middle products will cancel."
+  },
+  {
+   "problem": "Clear the root from $\\frac{3}{2\\sqrt{7}-5}$. Since $28>25$, the positive number $2\\sqrt{7}$ exceeds $5$, so neither the difference nor the sum is zero.",
+   "answers": [],
+   "lines": [
+    "\\frac{3}{2\\sqrt{7}-5}",
+    "\\frac{3}{2\\sqrt{7}-5}\\x{\\cdot\\frac{2\\sqrt{7}+5}{2\\sqrt{7}+5}}",
+    "\\frac{3(2\\sqrt{7}+5)}{(2\\sqrt{7})^2-5^2}",
+    "\\frac{3(2\\sqrt{7}+5)}{4\\cdot7-25}",
+    "\\frac{3(2\\sqrt{7}+5)}{3}",
+    "2\\sqrt{7}+5"
+   ],
+   "move": "The first term is all of $2\\sqrt{7}$. Keep the two attached when you form the conjugate and when you square the term."
+  },
+  {
+   "problem": "Clear both roots from $\\frac{2}{\\sqrt{3}+\\sqrt{7}}$. The roots are positive and $\\sqrt{3}<\\sqrt{7}$, so their difference is negative but nonzero.",
+   "answers": [],
+   "lines": [
+    "\\frac{2}{\\sqrt{3}+\\sqrt{7}}",
+    "\\frac{2}{\\sqrt{3}+\\sqrt{7}}\\x{\\cdot\\frac{\\sqrt{3}-\\sqrt{7}}{\\sqrt{3}-\\sqrt{7}}}",
+    "\\frac{2(\\sqrt{3}-\\sqrt{7})}{3-7}",
+    "\\frac{2(\\sqrt{3}-\\sqrt{7})}{-4}",
+    "\\frac{\\sqrt{3}-\\sqrt{7}}{-2}",
+    "\\frac{\\sqrt{7}-\\sqrt{3}}{2}"
+   ],
+   "move": "Keep the roots in their original order when you form the conjugate. A negative denominator is fine. You can tidy its sign at the end."
+  },
+  {
+   "problem": "A rectangular card has area $7$ square centimeters and width $\\sqrt{11}-2$ centimeters. Since $\\sqrt{11}>2$, the width is positive. What is the length in centimeters?",
+   "answers": [
+    {
+     "x": "\\sqrt{11}+2"
+    }
+   ],
+   "lines": [
+    "x=\\frac{7}{\\sqrt{11}-2}",
+    "x=\\frac{7}{\\sqrt{11}-2}\\x{\\cdot\\frac{\\sqrt{11}+2}{\\sqrt{11}+2}}",
+    "x=\\frac{7(\\sqrt{11}+2)}{11-4}",
+    "x=\\frac{7(\\sqrt{11}+2)}{7}",
+    "x=\\sqrt{11}+2"
+   ],
+   "move": "Call the length in centimeters $x$. Area divided by width gives $x$. Once you see the difference on the bottom, use the sum as its partner."
+  },
+  {
+   "problem": "Write $\\sqrt{51}-7$ as a fraction with an integer on top. The sum $\\sqrt{51}+7$ is positive.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{51}-7",
+    "\\x{\\frac{(\\sqrt{51}-7)(\\sqrt{51}+7)}{\\sqrt{51}+7}}",
+    "\\frac{(\\sqrt{51})^2-7^2}{\\sqrt{51}+7}",
+    "\\frac{51-49}{\\sqrt{51}+7}",
+    "\\frac{2}{\\sqrt{51}+7}"
+   ],
+   "move": "This time the difference is not in a denominator. Multiply and divide by the sum to make the two squares on top."
+  }
+ ],
+ "rewrites": [
+  "distribute",
+  "like-terms",
+  "difference-of-squares",
+  "power-of-product",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Clear the positive root from $\\frac{39}{\\sqrt{13}}$.",
+   "hints": [
+    "What factor would turn the bottom into a square?",
+    "Use that factor on the top as well, then look for a common factor."
+   ],
+   "answer": "$3\\sqrt{13}$",
+   "check": [
+    "\\frac{39}{\\sqrt{13}}",
+    "3\\sqrt{13}"
+   ]
+  },
+  {
+   "level": "easy",
+   "problem": "Clear the root from $\\frac{6}{4-\\sqrt{10}}$. The denominator is positive since $4>\\sqrt{10}$, and the sum is positive too.",
+   "hints": [
+    "Which sign in a second factor would give opposite middle terms?",
+    "Keep the top factored while you work out the bottom."
+   ],
+   "answer": "$4+\\sqrt{10}$",
+   "check": [
+    "\\frac{6}{4-\\sqrt{10}}",
+    "4+\\sqrt{10}"
+   ]
+  },
+  {
+   "level": "medium",
+   "problem": "Clear the roots from $\\frac{9}{\\sqrt{17}+\\sqrt{11}}$. Both roots are positive and $\\sqrt{17}>\\sqrt{11}$, so their difference is nonzero.",
+   "hints": [
+    "Keep the roots in order when you write the conjugate.",
+    "After you subtract the squares, look for a common numerical factor."
+   ],
+   "answer": "$\\frac{3(\\sqrt{17}-\\sqrt{11})}{2}$",
+   "check": [
+    "\\frac{9}{\\sqrt{17}+\\sqrt{11}}",
+    "\\frac{3(\\sqrt{17}-\\sqrt{11})}{2}"
+   ]
+  },
+  {
+   "level": "medium",
+   "problem": "Clear the root from $\\frac{14}{3\\sqrt{3}+2}$. Since $3\\sqrt{3}>2$, both the sum and the difference are positive.",
+   "hints": [
+    "Which two terms belong in the conjugate?",
+    "When you square the first term, square its coefficient too."
+   ],
+   "answer": "$\\frac{14(3\\sqrt{3}-2)}{23}$",
+   "check": [
+    "\\frac{14}{3\\sqrt{3}+2}",
+    "\\frac{14(3\\sqrt{3}-2)}{23}"
+   ]
+  },
+  {
+   "level": "exam",
+   "problem": "Write $\\sqrt{102}-\\sqrt{101}$ as a fraction and decide whether it is less than $\\frac{1}{20}$. Both roots exceed $10$, so their sum is positive.",
+   "hints": [
+    "What could you multiply the gap by to get a difference of whole numbers?",
+    "Once you have a fraction, compare its denominator with $10+10$."
+   ],
+   "answer": "$\\frac{1}{\\sqrt{102}+\\sqrt{101}}$. Its positive denominator exceeds $20$, so the gap is less than $\\frac{1}{20}$.",
+   "check": [
+    "\\sqrt{102}-\\sqrt{101}",
+    "\\frac{1}{\\sqrt{102}+\\sqrt{101}}"
+   ]
+  },
+  {
+   "level": "contest",
+   "problem": "Simplify $\\frac{2}{\\sqrt{19}+\\sqrt{17}}+\\frac{2}{\\sqrt{21}+\\sqrt{19}}$. The roots are positive and grow from $\\sqrt{17}$ to $\\sqrt{19}$ to $\\sqrt{21}$, so neither conjugate is zero.",
+   "hints": [
+    "Try clearing each denominator before you add.",
+    "Keep the roots in order. Which root appears once with each sign?"
+   ],
+   "answer": "$\\sqrt{21}-\\sqrt{17}$",
+   "check": [
+    "\\frac{2}{\\sqrt{19}+\\sqrt{17}}+\\frac{2}{\\sqrt{21}+\\sqrt{19}}",
+    "\\sqrt{21}-\\sqrt{17}"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $\\frac{7}{5-\\sqrt{6}}$, which move preserves the value and gives a rational denominator in one multiplication?",
+   "choices": [
+    "Multiply only the bottom by $5+\\sqrt{6}$.",
+    "Multiply top and bottom by $5-\\sqrt{6}$.",
+    "Multiply top and bottom by $5+\\sqrt{6}$.",
+    "Multiply top and bottom by $\\sqrt{6}$."
+   ],
+   "right": 3,
+   "why": "The sum is positive, so its ratio to itself is one. The conjugate product on the bottom is $25-6$. Using the same sign leaves a middle term, and using just the root leaves $5\\sqrt{6}-6$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expansion keeps all four products?",
+   "problem": "$(4-\\sqrt{7})^2$",
+   "choices": [
+    "$16-7$",
+    "$16-4\\sqrt{7}-4\\sqrt{7}+7$",
+    "$16+7$",
+    "$16+4\\sqrt{7}+4\\sqrt{7}+7$"
+   ],
+   "right": 2,
+   "why": "You have two copies of the difference. Both middle terms are negative. They would cancel only if the other factor had a plus."
+  },
+  {
+   "kind": "choose",
+   "ask": "What denominator do you get after multiplying by the conjugate shown?",
+   "problem": "$(2\\sqrt{5}-\\sqrt{3})(2\\sqrt{5}+\\sqrt{3})$",
+   "choices": [
+    "$7$",
+    "$23$",
+    "$8$",
+    "$17$"
+   ],
+   "right": 4,
+   "why": "The whole first term is squared: $(2\\sqrt{5})^2=4\\cdot5=20$. Subtract the second square to get $20-3=17$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which fraction equals the gap?",
+   "problem": "$\\sqrt{67}-8$",
+   "choices": [
+    "$\\frac{3}{\\sqrt{67}+8}$",
+    "$\\frac{1}{\\sqrt{67}+8}$",
+    "$\\frac{3}{\\sqrt{67}-8}$",
+    "$\\frac{\\sqrt{67}+8}{3}$"
+   ],
+   "right": 1,
+   "why": "Multiply the gap by the positive sum and you get $67-64=3$. Divide by that same sum to recover the gap."
+  }
+ ]
+}

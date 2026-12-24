@@ -1,0 +1,740 @@
+{
+ "kind": "section",
+ "section": "4.3",
+ "topic": "Completing the Square",
+ "skill": "complete a square",
+ "goal": "Turn a quadratic into a square so you can solve an equation or find the smallest value of an expression.",
+ "useful": {
+  "why": "When you see $x^2+6x$, it is hard to tell which values it can take. Write it as $(x+3)^2-9$ and you can see its lowest value: the square can reach zero, but it cannot go lower.",
+  "when": "Try it when you have a square term and a linear term in the same letter. It helps when you need exact roots or when you want to know where a quadratic turns.",
+  "where": [
+   [
+    "Distance",
+    "A sensor is at $(6,0)$ meters. A cart can stop anywhere on the straight track $y=x$. Its squared distance from the sensor is $(x-6)^2+x^2$. Completing the square tells you where to stop for the shortest distance."
+   ],
+   [
+    "Measurement",
+    "Two readings of the same length are 11 and 15 centimeters. If you give them equal weight and measure error by $(x-11)^2+(x-15)^2$, completing the square finds the estimate $x$ with the least total squared error."
+   ],
+   [
+    "Garden design",
+    "A rectangular bed has an area of 60 square meters. Its length is 4 meters more than its width. If you call the width $w$, you can solve $w^2+4w=60$ and keep the positive answer because a width must be positive."
+   ]
+  ],
+  "without": "If you look only for integer factors, you can get stuck even when the equation has two real answers."
+ },
+ "idea": "\\p{square}{(x+k)^2}=x^2+\\p{middle}{2k}x+\\p{last}{k^2}",
+ "inwords": "In $(x+k)(x+k)$, each bracket supplies one $kx$ when you multiply across. Together they give $2kx$. So you halve the coefficient of $x$ to find $k$. The last product is $k$ times $k$, which tells you what to add.",
+ "pieces": [
+  {
+   "id": "square",
+   "tex": "\\p{square}{(x+k)^2}",
+   "name": "the square",
+   "means": "Two copies of the same bracket multiplied together."
+  },
+  {
+   "id": "middle",
+   "tex": "\\p{middle}{2k}",
+   "name": "the middle coefficient",
+   "means": "The number multiplying $x$ after you make the coefficient of $x^2$ equal to one."
+  },
+  {
+   "id": "half",
+   "tex": "\\p{half}{k}",
+   "name": "the signed half",
+   "means": "The number that goes beside $x$ inside the bracket. Keep its sign."
+  },
+  {
+   "id": "last",
+   "tex": "\\p{last}{k^2}",
+   "name": "the missing term",
+   "means": "The product of the two constants when you multiply the brackets."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "half",
+   "from": [
+    "middle"
+   ],
+   "how": "Divide the middle coefficient by two."
+  },
+  {
+   "to": "last",
+   "from": [
+    "half"
+   ],
+   "how": "Square the signed half. Even a negative half gives a positive last term."
+  },
+  {
+   "to": "square",
+   "from": [
+    "middle",
+    "half",
+    "last"
+   ],
+   "how": "Put the last term after the linear term. Factor the three terms as two copies of the bracket with the signed half inside."
+  }
+ ],
+ "back": [
+  {
+   "to": "half",
+   "from": [
+    "square"
+   ],
+   "how": "Read the signed number beside $x$ inside the square."
+  },
+  {
+   "to": "middle",
+   "from": [
+    "half"
+   ],
+   "how": "Double that number to recover the coefficient of $x$."
+  },
+  {
+   "to": "last",
+   "from": [
+    "square"
+   ],
+   "how": "Multiply the constant in one bracket by the constant in the other."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.1",
+   "why": "You already know how to factor a quadratic. Here you choose a missing term so that the two factors match."
+  },
+  {
+   "to": "0.5",
+   "why": "Once a square is alone, square roots tell you the possible values inside the bracket."
+  },
+  {
+   "to": "4.4",
+   "why": "Completing the square gives the quadratic formula. The discriminant tells you how many real answers its square root allows."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Build two matching brackets",
+   "problem": "Solve $x^2+6x=7$ by completing the square.",
+   "answers": [
+    {
+     "x": "1"
+    },
+    {
+     "x": "-7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Split the middle term into equal parts.",
+     "kind": "rewrite",
+     "before": "x^2+\\x{6x}=7",
+     "after": "x^2+\\x{3x+3x}=7",
+     "legal": "three copies of $x$ and three more make six",
+     "then": "One $3x$ will come from each bracket. The missing product is $3\\cdot3$."
+    },
+    {
+     "do": "Add that product to both sides.",
+     "kind": "both sides",
+     "before": "x^2+3x+3x=7",
+     "after": "x^2+3x+3x\\x{+3\\cdot3}=7\\x{+3\\cdot3}",
+     "op": "+3\\cdot3",
+     "legal": "adding the same product to equal numbers keeps them equal"
+    },
+    {
+     "do": "Take $x$ out of the first pair.",
+     "kind": "rewrite",
+     "before": "\\x{x^2+3x}+3x+3\\cdot3=7+3\\cdot3",
+     "after": "\\x{x(x+3)}+3x+3\\cdot3=7+3\\cdot3",
+     "legal": "multiplying $x$ into the bracket gives the first two terms back"
+    },
+    {
+     "do": "Take 3 out of the second pair.",
+     "kind": "rewrite",
+     "before": "x(x+3)+\\x{3x+3\\cdot3}=7+3\\cdot3",
+     "after": "x(x+3)+\\x{3(x+3)}=7+3\\cdot3",
+     "legal": "each term in the pair contains a factor of three"
+    },
+    {
+     "do": "Collect the matching brackets.",
+     "kind": "rewrite",
+     "before": "\\x{x(x+3)+3(x+3)}=7+3\\cdot3",
+     "after": "\\x{(x+3)(x+3)}=7+3\\cdot3",
+     "legal": "both terms have $x+3$ as a factor"
+    },
+    {
+     "do": "Write the repeated factor as a square.",
+     "kind": "rewrite",
+     "before": "\\x{(x+3)(x+3)}=7+3\\cdot3",
+     "after": "\\x{(x+3)^2}=7+3\\cdot3",
+     "legal": "squaring means multiplying a number by itself"
+    },
+    {
+     "do": "Work out the product.",
+     "kind": "evaluate",
+     "before": "(x+3)^2=7+\\x{3\\cdot3}",
+     "after": "(x+3)^2=7+\\x{9}",
+     "legal": "three times three is nine"
+    },
+    {
+     "do": "Add.",
+     "kind": "evaluate",
+     "before": "(x+3)^2=\\x{7+9}",
+     "after": "(x+3)^2=\\x{16}",
+     "legal": "seven plus nine is sixteen"
+    },
+    {
+     "do": "Write both possible values inside the square.",
+     "kind": "rewrite",
+     "before": "\\x{(x+3)^2=16}",
+     "after": "\\x{x+3=4\\text{ or }x+3=-4}",
+     "legal": "four and negative four are the only real numbers whose square is sixteen",
+     "then": "The square root symbol gives the nonnegative root. When you solve a square equation with a positive right side, you also need its opposite."
+    },
+    {
+     "do": "Undo the addition in each case.",
+     "kind": "rewrite",
+     "before": "\\x{x+3=4}\\text{ or }\\x{x+3=-4}",
+     "after": "\\x{x=4-3}\\text{ or }\\x{x=-4-3}",
+     "legal": "subtracting three reverses adding three in each equation"
+    },
+    {
+     "do": "Subtract in each case.",
+     "kind": "evaluate",
+     "before": "x=\\x{4-3}\\text{ or }x=\\x{-4-3}",
+     "after": "x=\\x{1}\\text{ or }x=\\x{-7}",
+     "legal": "three below four is one and three below negative four is negative seven"
+    }
+   ],
+   "end": "Both values work in the first line: $1^2+6(1)=7$ and $(-7)^2+6(-7)=49-42=7$."
+  },
+  {
+   "title": "Keep the half as a fraction",
+   "problem": "Solve $x^2-5x=6$.",
+   "answers": [
+    {
+     "x": "6"
+    },
+    {
+     "x": "-1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Halve the signed coefficient, then add its square to both sides.",
+     "kind": "both sides",
+     "before": "x^2-5x=6",
+     "after": "x^2-5x\\x{+\\left(-\\frac{5}{2}\\right)^2}=6\\x{+\\left(-\\frac{5}{2}\\right)^2}",
+     "op": "+\\left(-\\frac{5}{2}\\right)^2",
+     "legal": "the same square is added to both sides",
+     "then": "Keep the minus inside the bracket you will factor. The added term itself is positive."
+    },
+    {
+     "do": "Square the fraction in both places.",
+     "kind": "evaluate",
+     "before": "x^2-5x+\\x{\\left(-\\frac{5}{2}\\right)^2}=6+\\x{\\left(-\\frac{5}{2}\\right)^2}",
+     "after": "x^2-5x+\\x{\\frac{25}{4}}=6+\\x{\\frac{25}{4}}",
+     "legal": "the numerator squares to twenty five and the denominator squares to four"
+    },
+    {
+     "do": "Factor the left side.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-5x+\\frac{25}{4}}=6+\\frac{25}{4}",
+     "after": "\\x{\\left(x-\\frac{5}{2}\\right)^2}=6+\\frac{25}{4}",
+     "legal": "two copies of $-\\frac{5}{2}x$ give $-5x$ and the constants multiply to $\\frac{25}{4}$"
+    },
+    {
+     "do": "Write six in quarters.",
+     "kind": "rewrite",
+     "before": "\\left(x-\\frac{5}{2}\\right)^2=\\x{6}+\\frac{25}{4}",
+     "after": "\\left(x-\\frac{5}{2}\\right)^2=\\x{\\frac{24}{4}}+\\frac{25}{4}",
+     "legal": "twenty four quarters equal six"
+    },
+    {
+     "do": "Add the quarters.",
+     "kind": "evaluate",
+     "before": "\\left(x-\\frac{5}{2}\\right)^2=\\x{\\frac{24}{4}+\\frac{25}{4}}",
+     "after": "\\left(x-\\frac{5}{2}\\right)^2=\\x{\\frac{49}{4}}",
+     "legal": "the denominators match so you add the numerators"
+    },
+    {
+     "do": "Write both root cases.",
+     "kind": "rewrite",
+     "before": "\\x{\\left(x-\\frac{5}{2}\\right)^2=\\frac{49}{4}}",
+     "after": "\\x{x-\\frac{5}{2}=\\frac{7}{2}\\text{ or }x-\\frac{5}{2}=-\\frac{7}{2}}",
+     "legal": "$\\frac{7}{2}$ and $-\\frac{7}{2}$ are the two real numbers whose square is $\\frac{49}{4}$"
+    },
+    {
+     "do": "Undo the subtraction in each case.",
+     "kind": "rewrite",
+     "before": "\\x{x-\\frac{5}{2}=\\frac{7}{2}}\\text{ or }\\x{x-\\frac{5}{2}=-\\frac{7}{2}}",
+     "after": "\\x{x=\\frac{7}{2}+\\frac{5}{2}}\\text{ or }\\x{x=-\\frac{7}{2}+\\frac{5}{2}}",
+     "legal": "adding five halves reverses subtracting five halves"
+    },
+    {
+     "do": "Count the halves.",
+     "kind": "evaluate",
+     "before": "x=\\x{\\frac{7}{2}+\\frac{5}{2}}\\text{ or }x=\\x{-\\frac{7}{2}+\\frac{5}{2}}",
+     "after": "x=\\x{\\frac{12}{2}}\\text{ or }x=\\x{-\\frac{2}{2}}",
+     "legal": "seven plus five is twelve and negative seven plus five is negative two"
+    },
+    {
+     "do": "Divide.",
+     "kind": "evaluate",
+     "before": "x=\\x{\\frac{12}{2}}\\text{ or }x=\\x{-\\frac{2}{2}}",
+     "after": "x=\\x{6}\\text{ or }x=\\x{-1}",
+     "legal": "twelve halves make six and two negative halves make negative one"
+    }
+   ],
+   "end": "Check the original left side: $6^2-5(6)=36-30=6$ and $(-1)^2-5(-1)=1+5=6$."
+  },
+  {
+   "title": "Make the leading coefficient one",
+   "problem": "Solve $3x^2+24x=-45$.",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "-5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide both sides by the coefficient of $x^2$.",
+     "kind": "both sides",
+     "before": "3x^2+24x=-45",
+     "after": "\\frac{3x^2+24x}{\\x{3}}=\\frac{-45}{\\x{3}}",
+     "op": "\\div 3",
+     "legal": "three is nonzero so division by three preserves equality"
+    },
+    {
+     "do": "Divide every term.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{3x^2+24x}{3}}=\\x{\\frac{-45}{3}}",
+     "after": "\\x{x^2+8x}=\\x{-15}",
+     "legal": "the coefficients and the right side are all multiples of three",
+     "then": "Now halve 8. The 24 belonged to the equation before you divided."
+    },
+    {
+     "do": "Add the square of four to both sides.",
+     "kind": "both sides",
+     "before": "x^2+8x=-15",
+     "after": "x^2+8x\\x{+16}=-15\\x{+16}",
+     "op": "+16",
+     "legal": "four is half of eight and adding its square to both sides keeps them equal"
+    },
+    {
+     "do": "Gather the left side into a square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2+8x+16}=-15+16",
+     "after": "\\x{(x+4)^2}=-15+16",
+     "legal": "the two cross terms are $4x$ each and the constants multiply to sixteen"
+    },
+    {
+     "do": "Add on the right.",
+     "kind": "evaluate",
+     "before": "(x+4)^2=\\x{-15+16}",
+     "after": "(x+4)^2=\\x{1}",
+     "legal": "sixteen is one more than fifteen"
+    },
+    {
+     "do": "Write the two root cases.",
+     "kind": "rewrite",
+     "before": "\\x{(x+4)^2=1}",
+     "after": "\\x{x+4=1\\text{ or }x+4=-1}",
+     "legal": "one and negative one are the two real numbers with square one"
+    },
+    {
+     "do": "Undo the addition of four.",
+     "kind": "rewrite",
+     "before": "\\x{x+4=1}\\text{ or }\\x{x+4=-1}",
+     "after": "\\x{x=1-4}\\text{ or }\\x{x=-1-4}",
+     "legal": "subtracting four reverses adding four in each case"
+    },
+    {
+     "do": "Subtract.",
+     "kind": "evaluate",
+     "before": "x=\\x{1-4}\\text{ or }x=\\x{-1-4}",
+     "after": "x=\\x{-3}\\text{ or }x=\\x{-5}",
+     "legal": "four below one is negative three and four below negative one is negative five"
+    }
+   ],
+   "end": "In the original equation, $x=-3$ gives $27-72=-45$ and $x=-5$ gives $75-120=-45$."
+  },
+  {
+   "title": "Leave the roots exact",
+   "problem": "Solve $x^2-2x=10$ without rounding.",
+   "answers": [
+    {
+     "x": "1+\\sqrt{11}"
+    },
+    {
+     "x": "1-\\sqrt{11}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Add the square of the signed half.",
+     "kind": "both sides",
+     "before": "x^2-2x=10",
+     "after": "x^2-2x\\x{+1}=10\\x{+1}",
+     "op": "+1",
+     "legal": "half of negative two is negative one and its square is one on both sides"
+    },
+    {
+     "do": "Factor the left side.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-2x+1}=10+1",
+     "after": "\\x{(x-1)^2}=10+1",
+     "legal": "expanding the bracket gives $x^2-x-x+1$"
+    },
+    {
+     "do": "Add on the right.",
+     "kind": "evaluate",
+     "before": "(x-1)^2=\\x{10+1}",
+     "after": "(x-1)^2=\\x{11}",
+     "legal": "ten plus one is eleven"
+    },
+    {
+     "do": "Write both roots without rounding.",
+     "kind": "rewrite",
+     "before": "\\x{(x-1)^2=11}",
+     "after": "\\x{x-1=\\sqrt{11}\\text{ or }x-1=-\\sqrt{11}}",
+     "legal": "eleven is positive so its positive square root and its opposite are distinct and both square to eleven"
+    },
+    {
+     "do": "Undo the subtraction in each case.",
+     "kind": "rewrite",
+     "before": "\\x{x-1=\\sqrt{11}}\\text{ or }\\x{x-1=-\\sqrt{11}}",
+     "after": "\\x{x=1+\\sqrt{11}}\\text{ or }\\x{x=1-\\sqrt{11}}",
+     "legal": "adding one to both sides of either case leaves $x$ alone"
+    }
+   ],
+   "end": "For either answer, the original left side is $x^2-2x=(x-1)^2-1=11-1=10$."
+  },
+  {
+   "title": "Read the smallest value",
+   "problem": "Write $x^2-12x+41$ as $(x+h)^2+k$ and find its smallest value for real $x$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Make room for the missing square without changing the expression.",
+     "kind": "rewrite",
+     "before": "x^2-12x\\x{+41}",
+     "after": "x^2-12x\\x{+36-36+41}",
+     "legal": "adding and subtracting thirty six changes the value by zero",
+     "then": "There is no other side here. Half of negative twelve is negative six, so you need its square, 36, and you must pay it back in the same expression."
+    },
+    {
+     "do": "Gather the first three terms.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-12x+36}-36+41",
+     "after": "\\x{(x-6)^2}-36+41",
+     "legal": "the two cross terms are $-6x$ each and the constant is $(-6)^2$"
+    },
+    {
+     "do": "Combine the constants outside the square.",
+     "kind": "evaluate",
+     "before": "(x-6)^2\\x{-36+41}",
+     "after": "(x-6)^2\\x{+5}",
+     "legal": "forty one minus thirty six is five",
+     "then": "The square cannot be negative for real $x$. You can make it zero by choosing $x=6$, so the smallest value is 5."
+    }
+   ],
+   "end": "Check the point where the square vanishes in the original expression: $6^2-12(6)+41=36-72+41=5$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $x^2-14x=15$.",
+   "move": "The coefficient of $x^2$ is already one. Halve the signed middle coefficient, then square that half.",
+   "lines": [
+    "x^2-14x=15",
+    "x^2-14x\\x{+49}=15\\x{+49}",
+    "(x-7)^2=15+49",
+    "(x-7)^2=64",
+    "x-7=8\\text{ or }x-7=-8",
+    "x=7+8\\text{ or }x=7-8",
+    "x=15\\text{ or }x=-1"
+   ],
+   "answers": [
+    {
+     "x": "15"
+    },
+    {
+     "x": "-1"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2+9x+18=0$.",
+   "move": "The constant is on the side where you want to build the square. Subtract it from both sides first.",
+   "lines": [
+    "x^2+9x+18=0",
+    "x^2+9x+18\\x{-18}=0\\x{-18}",
+    "x^2+9x=-18",
+    "x^2+9x+\\frac{81}{4}=-18+\\frac{81}{4}",
+    "\\left(x+\\frac{9}{2}\\right)^2=-\\frac{72}{4}+\\frac{81}{4}",
+    "\\left(x+\\frac{9}{2}\\right)^2=\\frac{9}{4}",
+    "x+\\frac{9}{2}=\\frac{3}{2}\\text{ or }x+\\frac{9}{2}=-\\frac{3}{2}",
+    "x=\\frac{3-9}{2}\\text{ or }x=\\frac{-3-9}{2}",
+    "x=-3\\text{ or }x=-6"
+   ],
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "-6"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $-4x^2+32x=64$.",
+   "move": "Divide by the signed leading coefficient. That makes the square term positive with coefficient one.",
+   "lines": [
+    "-4x^2+32x=64",
+    "\\frac{-4x^2+32x}{\\x{-4}}=\\frac{64}{\\x{-4}}",
+    "x^2-8x=-16",
+    "x^2-8x+16=-16+16",
+    "(x-4)^2=0",
+    "x-4=0",
+    "x=4"
+   ],
+   "answers": [
+    {
+     "x": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2+16x+64=19$.",
+   "move": "Check the constant before you add anything. It is already the square of half the middle coefficient.",
+   "lines": [
+    "x^2+16x+64=19",
+    "\\x{(x+8)^2}=19",
+    "x+8=\\sqrt{19}\\text{ or }x+8=-\\sqrt{19}",
+    "x=-8+\\sqrt{19}\\text{ or }x=-8-\\sqrt{19}"
+   ],
+   "answers": [
+    {
+     "x": "-8+\\sqrt{19}"
+    },
+    {
+     "x": "-8-\\sqrt{19}"
+    }
+   ]
+  },
+  {
+   "problem": "Write $x^2+10x+27$ as a square plus a constant.",
+   "move": "You have an expression, so you must keep its value. Split the constant into the part the square needs and the part left over.",
+   "lines": [
+    "x^2+10x+27",
+    "x^2+10x+\\x{25+2}",
+    "(x+5)^2+2"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "You think of a real number. Its square is 12 more than four times the number. What could your number be?",
+   "move": "Name your number $x$. Write what its square equals, then collect the terms containing $x$ on the left.",
+   "lines": [
+    "x^2=4x+12",
+    "x^2\\x{-4x}=4x+12\\x{-4x}",
+    "x^2-4x=12",
+    "x^2-4x+4=12+4",
+    "(x-2)^2=16",
+    "x-2=4\\text{ or }x-2=-4",
+    "x=2+4\\text{ or }x=2-4",
+    "x=6\\text{ or }x=-2"
+   ],
+   "answers": [
+    {
+     "x": "6"
+    },
+    {
+     "x": "-2"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "both-divide",
+  "factor-out",
+  "power-of-sum",
+  "complete-square",
+  "add-fractions",
+  "root-both-sides"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $x^2+12x=28$.",
+   "level": "easy",
+   "hints": [
+    "Which two equal linear terms would make the middle term?",
+    "Add the square of half the middle coefficient to both sides before you factor."
+   ],
+   "answer": "$x=2$ or $x=-14$",
+   "check": "x^2+12x=28",
+   "answers": [
+    {
+     "x": "2"
+    },
+    {
+     "x": "-14"
+    }
+   ]
+  },
+  {
+   "problem": "Write $x^2-18x+74$ as a square plus a constant. Find its smallest real value and where it occurs.",
+   "level": "easy",
+   "hints": [
+    "What signed number belongs beside $x$ in the bracket?",
+    "Subtract the constant supplied by the square from 74. When can the square reach zero?"
+   ],
+   "answer": "$(x-9)^2-7$, with smallest value $-7$ at $x=9$.",
+   "check": [
+    "x^2-18x+74",
+    "(x-9)^2-7"
+   ]
+  },
+  {
+   "problem": "Solve $x^2-7x=30$.",
+   "level": "medium",
+   "hints": [
+    "Keep the signed half as a fraction.",
+    "When you square the fraction, square its denominator too. Write the right side with that denominator."
+   ],
+   "answer": "$x=10$ or $x=-3$",
+   "check": "x^2-7x=30",
+   "answers": [
+    {
+     "x": "10"
+    },
+    {
+     "x": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $7x^2-42x=-56$.",
+   "level": "medium",
+   "hints": [
+    "Which coefficient do you want to make one?",
+    "After dividing every term, use the new coefficient of $x$ to build your square."
+   ],
+   "answer": "$x=2$ or $x=4$",
+   "check": "7x^2-42x=-56",
+   "answers": [
+    {
+     "x": "2"
+    },
+    {
+     "x": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Find the exact real solutions of $x^2+10x=-8$.",
+   "level": "exam",
+   "hints": [
+    "A negative right side now does not mean the finished square will be negative.",
+    "After completing the square, keep its two root cases separate as you isolate $x$."
+   ],
+   "answer": "$x=-5+\\sqrt{17}$ or $x=-5-\\sqrt{17}$",
+   "check": "x^2+10x=-8",
+   "answers": [
+    {
+     "x": "-5+\\sqrt{17}"
+    },
+    {
+     "x": "-5-\\sqrt{17}"
+    }
+   ]
+  },
+  {
+   "problem": "Find all real $x$ for which $(x-11)^2+(x-17)^2=18$.",
+   "level": "contest",
+   "hints": [
+    "Expand the two squares and collect terms before you try to make one square.",
+    "Divide out the common leading coefficient. If your finished square equals zero, how many values can its bracket take?"
+   ],
+   "answer": "$x=14$",
+   "check": "(x-11)^2+(x-17)^2=18",
+   "answers": [
+    {
+     "x": "14"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $6x^2-30x=42$, which first move keeps the same solutions and makes the coefficient of $x^2$ equal to one?",
+   "choices": [
+    "Divide only the left side by 6.",
+    "Divide both sides by 6.",
+    "Add 25 to both sides.",
+    "Divide both sides by 30."
+   ],
+   "right": 2,
+   "why": "Dividing every term by 6 gives $x^2-5x=7$. You can now use the middle coefficient without carrying a factor outside the square."
+  },
+  {
+   "kind": "choose",
+   "ask": "What must you add to both sides to make the left side a square?",
+   "problem": "$x^2-11x=13$",
+   "choices": [
+    "$-\\frac{11}{2}$",
+    "$\\frac{121}{2}$",
+    "$-\\frac{121}{4}$",
+    "$\\frac{121}{4}$"
+   ],
+   "right": 4,
+   "why": "The bracket needs $-\\frac{11}{2}$ beside $x$. Multiply that half by itself to get the missing constant."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line keeps exactly the same solutions?",
+   "problem": "$(x-7)^2=13$",
+   "choices": [
+    "$x=7+\\sqrt{13}$",
+    "$x=-7+\\sqrt{13}\\text{ or }x=-7-\\sqrt{13}$",
+    "$x=7+\\sqrt{13}\\text{ or }x=7-\\sqrt{13}$",
+    "$x=7+13\\text{ or }x=7-13$"
+   ],
+   "right": 3,
+   "why": "The bracket can equal either square root of 13. Add 7 in each case to find $x$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Where does this expression reach its smallest value, and what is that value?",
+   "problem": "$(x+8)^2-11$ for real $x$",
+   "choices": [
+    "At $x=-8$, the value is $-11$.",
+    "At $x=8$, the value is $-11$.",
+    "At $x=-8$, the value is zero.",
+    "At $x=-11$, the value is $-8$."
+   ],
+   "right": 1,
+   "why": "Choose $x=-8$ to make the square zero. The outside constant stays. Any other real $x$ adds a positive amount to it."
+  },
+  {
+   "kind": "choose",
+   "ask": "When you complete the square to get the quadratic formula, which coefficient do you halve after dividing through by the leading coefficient?",
+   "problem": "$ax^2+bx+c=0$, with $a\\ne0$",
+   "choices": [
+    "$b$",
+    "$\\frac{c}{a}$",
+    "$\\frac{a}{b}$",
+    "$\\frac{b}{a}$"
+   ],
+   "right": 4,
+   "why": "Dividing by $a$ makes the middle coefficient $\\frac{b}{a}$. Move the constant to the other side, then add the square of half that coefficient to both sides. Factor the square and solve for the letter inside. These are the same steps you used with numbers. Applied to $ax^2+bx+c=0$, they give the quadratic formula. In section 4.4 you will read the number under its square root to tell how many real answers there are."
+  }
+ ]
+}

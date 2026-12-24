@@ -1,0 +1,524 @@
+{
+ "kind": "section",
+ "section": "13.1",
+ "topic": "Exponential Function Basics",
+ "skill": "read exponential rules",
+ "goal": "Use a starting amount and a factor to write a rule, find an output, or find an exponent when the bases match.",
+ "useful": {
+  "why": "Start at $12$ and add $3$ each time. You get $12,15,18$. Start at $12$ and multiply by $3$ each time. You get $12,36,108$. A power keeps count of the multiplications.",
+  "when": "Look at equal steps. If each new amount is the previous amount times the same positive factor, you can use an exponential rule. For a changing amount, that factor must differ from $1$.",
+  "where": [
+   [
+    "Savings",
+    "An account starts with $600$ dollars and earns $2\\%$ on its current balance each year. If the rate stays fixed and there are no deposits, withdrawals, fees or intermediate rounding, $600(1.02)^t$ gives the balance after $t$ whole years."
+   ],
+   [
+    "Light",
+    "A meter reads $90$ units before you add any filters. If each filter transmits half the light that reaches it and no other light reaches the meter, $90(1/2)^n$ gives the reading through $n$ filters."
+   ],
+   [
+    "Paper folding",
+    "You start with one sheet. If every fold doubles the entire stack and you count layers where all of them overlap, $2^n$ gives the number of layers after $n$ folds."
+   ]
+  ],
+  "without": "You could work forward one step at a time, but you would have to keep track of how many times you had used the factor."
+ },
+ "idea": "\\p{out}{y}=\\p{start}{a}\\cdot\\p{power}{\\p{factor}{b}^{\\p{input}{x}}}",
+ "inwords": "Start at $a$ when $x=0$. Each time $x$ goes up by one, multiply the current output by $b$. Here $a$ is positive, and $b$ is positive and different from $1$.",
+ "pieces": [
+  {
+   "id": "start",
+   "tex": "a",
+   "name": "starting amount",
+   "means": "The output at input zero, before any steps."
+  },
+  {
+   "id": "factor",
+   "tex": "b",
+   "name": "factor for one step",
+   "means": "What you multiply the current amount by to get the next one."
+  },
+  {
+   "id": "input",
+   "tex": "x",
+   "name": "input",
+   "means": "For a whole number of steps forward, this counts how many times you use the factor."
+  },
+  {
+   "id": "power",
+   "tex": "b^x",
+   "name": "factor for the whole change",
+   "means": "The multiplier that takes you from the start to the output."
+  },
+  {
+   "id": "out",
+   "tex": "y",
+   "name": "output",
+   "means": "The amount at the input you chose."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "power",
+   "from": [
+    "factor",
+    "input"
+   ],
+   "how": "Raise the factor for one step to the input power."
+  },
+  {
+   "to": "out",
+   "from": [
+    "start",
+    "power"
+   ],
+   "how": "Multiply the starting amount by that power."
+  }
+ ],
+ "back": [
+  {
+   "to": "power",
+   "from": [
+    "out",
+    "start"
+   ],
+   "how": "Divide the output by the positive starting amount to find the multiplier for the whole change."
+  },
+  {
+   "to": "input",
+   "from": [
+    "power",
+    "factor"
+   ],
+   "how": "If you recognize the multiplier as a power of the factor, read its exponent. A positive base different from $1$ never gives the same power at two inputs."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.4",
+   "why": "The exponent rules let you count repeated factors and use a reciprocal for a negative exponent."
+  },
+  {
+   "to": "2.1",
+   "why": "You still put the input where the variable stands. In $f(x)=2^x$, that place is the exponent."
+  },
+  {
+   "to": "10.3",
+   "why": "At consecutive whole number inputs, the outputs form a geometric sequence with common ratio $b$."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Which number gets repeated?",
+   "problem": "Evaluate $3\\cdot2^4$. The exponent is the positive whole number $4$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write out the factors counted by the exponent.",
+     "kind": "expand",
+     "before": "3\\cdot\\x{2^4}",
+     "after": "3\\cdot\\x{(2\\cdot2\\cdot2\\cdot2)}",
+     "legal": "the positive whole exponent counts four factors of the base",
+     "then": "The base is $2$. The starting $3$ appears just once."
+    },
+    {
+     "do": "Multiply the first pair inside the parentheses.",
+     "kind": "evaluate",
+     "before": "3\\cdot(\\x{2\\cdot2}\\cdot2\\cdot2)",
+     "after": "3\\cdot(\\x{4}\\cdot2\\cdot2)",
+     "legal": "two times two is four"
+    },
+    {
+     "do": "Use the next factor.",
+     "kind": "evaluate",
+     "before": "3\\cdot(\\x{4\\cdot2}\\cdot2)",
+     "after": "3\\cdot(\\x{8}\\cdot2)",
+     "legal": "four times two is eight"
+    },
+    {
+     "do": "Finish the power.",
+     "kind": "evaluate",
+     "before": "3\\cdot\\x{(8\\cdot2)}",
+     "after": "3\\cdot\\x{16}",
+     "legal": "eight times two is sixteen"
+    },
+    {
+     "do": "Multiply by the start.",
+     "kind": "evaluate",
+     "before": "\\x{3\\cdot16}",
+     "after": "\\x{48}",
+     "legal": "three groups of sixteen make forty-eight"
+    }
+   ],
+   "end": "Check by doubling the starting $3$ four times: $3,6,12,24,48$."
+  },
+  {
+   "title": "Keep the amount you started with",
+   "problem": "A design starts at $75$ units wide. Each resize adds $8\\%$ of the current width, with no rounding. Write a rule for the width $w$ after $n$ resizes, where $n$ is a nonnegative whole number.",
+   "given": "n\\ge0",
+   "answers": [
+    {
+     "w": "75(1.08)^n"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the percent as a fraction of the old width.",
+     "kind": "rewrite",
+     "before": "w=75\\left(1+\\x{8\\cdot\\frac{1}{100}}\\right)^n",
+     "after": "w=75\\left(1+\\x{\\frac{8}{100}}\\right)^n",
+     "legal": "percent means per hundred",
+     "then": "The $1$ keeps one whole copy of the old width. The fraction adds the increase. The same multiplier acts once per resize, so it occurs $n$ times."
+    },
+    {
+     "do": "Write the fraction in hundredths as a decimal.",
+     "kind": "rewrite",
+     "before": "w=75\\left(1+\\x{\\frac{8}{100}}\\right)^n",
+     "after": "w=75\\left(1+\\x{0.08}\\right)^n",
+     "legal": "eight hundredths has an eight in the hundredths place"
+    },
+    {
+     "do": "Combine the part you keep and the part you add.",
+     "kind": "evaluate",
+     "before": "w=75\\left(\\x{1+0.08}\\right)^n",
+     "after": "w=75\\left(\\x{1.08}\\right)^n",
+     "legal": "one whole and eight hundredths make one hundred eight hundredths",
+     "then": "Using $0.08$ alone would give only the amount added in one resize."
+    }
+   ],
+   "end": "Check the first resize: the increase is $75\\cdot8/100=6$, and the rule gives $75(1.08)=81=75+6$."
+  },
+  {
+   "title": "Read the input from matching bases",
+   "problem": "Solve $7^x=343$. The base $7$ is greater than $1$.",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Take one factor of $7$ out of $343$.",
+     "kind": "rewrite",
+     "before": "7^x=\\x{343}",
+     "after": "7^x=\\x{49\\cdot7}",
+     "legal": "seven times forty-nine is three hundred forty-three"
+    },
+    {
+     "do": "Write the remaining $49$ using the same factor.",
+     "kind": "rewrite",
+     "before": "7^x=\\x{49}\\cdot7",
+     "after": "7^x=\\x{7\\cdot7}\\cdot7",
+     "legal": "seven times seven is forty-nine"
+    },
+    {
+     "do": "Count the factors.",
+     "kind": "compress",
+     "before": "7^x=\\x{7\\cdot7\\cdot7}",
+     "after": "7^x=\\x{7^3}",
+     "legal": "the product contains three sevens"
+    },
+    {
+     "do": "Read the exponents on the two sides.",
+     "kind": "rewrite",
+     "before": "\\x{7^x}=\\x{7^3}",
+     "after": "\\x{x}=\\x{3}",
+     "legal": "powers of seven increase strictly as the exponent increases, so different exponents cannot give equal powers",
+     "then": "For any positive base $b$, raising the exponent by $h>0$ multiplies the power by $b^h$. That multiplier is above $1$ if $b>1$ and below $1$ if $0<b<1$. Either way the output moves in just one direction. At $b=1$ it stays still."
+    }
+   ],
+   "end": "Put $3$ back in the first line: $7^3=49\\cdot7=343$."
+  },
+  {
+   "title": "One step back when the amount shrinks",
+   "problem": "A light model gives $f(x)=54(\\frac{1}{3})^x$. Its base $\\frac{1}{3}$ is between $0$ and $1$. Find $f(-2)$.",
+   "functions": {
+    "f(x)": "54(\\frac{1}{3})^x"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the input in the exponent.",
+     "kind": "plug in",
+     "before": "\\x{f(-2)}",
+     "after": "\\x{54(\\frac{1}{3})^{-2}}",
+     "legal": "the rule places the input in the exponent"
+    },
+    {
+     "do": "Use a reciprocal for the negative exponent.",
+     "kind": "rewrite",
+     "before": "54\\x{(\\frac{1}{3})^{-2}}",
+     "after": "54\\x{\\cdot\\frac{1}{(\\frac{1}{3})^2}}",
+     "legal": "the base is nonzero, so the negative power is the reciprocal of the positive power"
+    },
+    {
+     "do": "Square the fraction in the denominator.",
+     "kind": "evaluate",
+     "before": "54\\cdot\\frac{1}{\\x{(\\frac{1}{3})^2}}",
+     "after": "54\\cdot\\frac{1}{\\x{\\frac{1}{9}}}",
+     "legal": "one third times one third is one ninth"
+    },
+    {
+     "do": "Find how many ninths make one.",
+     "kind": "evaluate",
+     "before": "54\\cdot\\x{\\frac{1}{\\frac{1}{9}}}",
+     "after": "54\\cdot\\x{9}",
+     "legal": "nine ninths make one"
+    },
+    {
+     "do": "Multiply by the starting amount.",
+     "kind": "evaluate",
+     "before": "\\x{54\\cdot9}",
+     "after": "\\x{486}",
+     "legal": "nine groups of fifty-four make four hundred eighty-six"
+    }
+   ],
+   "end": "Check by moving forward from input $-2$ to input $0$: dividing $486$ by $3$ twice gives $162$, then $54$, the starting amount."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Evaluate $11\\cdot3^3$.",
+   "answers": [],
+   "lines": [
+    "11\\cdot3^3",
+    "11\\cdot\\x{(3\\cdot3\\cdot3)}",
+    "11\\cdot27",
+    "297"
+   ],
+   "move": "Look just below the positive whole exponent. Only the $3$ repeats."
+  },
+  {
+   "problem": "Find $f(6)$ for $f(x)=2^x$.",
+   "functions": {
+    "f(x)": "2^x"
+   },
+   "answers": [],
+   "lines": [
+    "f(6)",
+    "\\x{2^6}",
+    "64"
+   ],
+   "move": "The input goes in the exponent. Writing $6^2$ would use the rule for squaring the input."
+  },
+  {
+   "problem": "A roll holds $96$ meters of ribbon. Each cut removes half of what is left. How much remains after three cuts?",
+   "answers": [
+    {
+     "r": "12"
+    }
+   ],
+   "lines": [
+    "r=96(1-\\frac{1}{2})^3",
+    "r=96(\\x{\\frac{1}{2}})^3",
+    "r=96\\cdot\\frac{1}{8}",
+    "r=12"
+   ],
+   "move": "Name the remaining length $r$. Start its equation with $96$ and use the fraction kept at each cut. That fraction is positive and less than one."
+  },
+  {
+   "problem": "Solve $11^x=121$. The base is above $1$.",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ],
+   "lines": [
+    "11^x=121",
+    "11^x=\\x{11\\cdot11}",
+    "11^x=11^2",
+    "x=2"
+   ],
+   "move": "Look for factors of $11$ on the right. Once the bases match, this increasing power has just one possible exponent."
+  },
+  {
+   "problem": "Evaluate $13\\cdot5^{-2}$. The base $5$ is nonzero.",
+   "answers": [],
+   "lines": [
+    "13\\cdot5^{-2}",
+    "13\\cdot\\x{\\frac{1}{5^2}}",
+    "13\\cdot\\frac{1}{25}",
+    "\\frac{13}{25}"
+   ],
+   "move": "The minus is in the exponent. Take the reciprocal of the power and leave the starting amount in place."
+  },
+  {
+   "problem": "Solve $4^{x+1}=8^2$. Both bases are powers of $2$, a base above $1$.",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ],
+   "lines": [
+    "4^{x+1}=8^2",
+    "\\x{(2^2)}^{x+1}=8^2",
+    "(2^2)^{x+1}=(2^3)^2",
+    "2^{2(x+1)}=2^6",
+    "2(x+1)=6",
+    "x+1=3",
+    "x=2"
+   ],
+   "move": "Look for a base inside both $4$ and $8$. Keep each old exponent outside its parentheses."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "negative-exponent",
+  "power-of-power",
+  "both-divide",
+  "both-add"
+ ],
+ "paper": [
+  {
+   "problem": "Evaluate $14\\cdot3^4$.",
+   "level": "easy",
+   "hints": [
+    "Which number sits directly under the exponent?",
+    "Write the positive whole power as a product before you use the starting amount."
+   ],
+   "answer": "$1134$",
+   "check": [
+    "14\\cdot3^4",
+    "1134"
+   ]
+  },
+  {
+   "problem": "For $f(x)=5^x$, find $f(3)$.",
+   "functions": {
+    "f(x)": "5^x"
+   },
+   "level": "easy",
+   "hints": [
+    "Find the place where $x$ stands.",
+    "Keep the base fixed when you put in the input."
+   ],
+   "answer": "$125$",
+   "check": [
+    "f(3)",
+    "125"
+   ]
+  },
+  {
+   "problem": "A printer enlarges a width of $125$ millimeters by $8\\%$ of its current width on each pass, without rounding. Find the width after two passes.",
+   "level": "medium",
+   "hints": [
+    "What part of the width do you keep before adding the increase?",
+    "Use the same growth factor twice. The second increase uses the new width."
+   ],
+   "answer": "$145.8$ millimeters",
+   "check": [
+    "125(1+\\frac{8}{100})^2",
+    "145.8"
+   ]
+  },
+  {
+   "problem": "Solve $6^{x-1}=216$. The base is above $1$.",
+   "level": "medium",
+   "hints": [
+    "Can you write the right side using only factors of $6$?",
+    "The factor count matches the whole exponent on the left."
+   ],
+   "answer": "$x=4$",
+   "check": "6^{x-1}=216",
+   "answers": [
+    {
+     "x": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Evaluate $32(1/2)^{-3}$. The base is positive and less than $1$.",
+   "level": "exam",
+   "hints": [
+    "Does a step backward undo a doubling or a halving here?",
+    "Take the reciprocal of the positive power before multiplying by the start."
+   ],
+   "answer": "$256$",
+   "check": [
+    "32(\\frac{1}{2})^{-3}",
+    "256"
+   ]
+  },
+  {
+   "problem": "Solve $27^{x-1}=9^{x+1}$. Both bases are powers of $3$, which is greater than $1$.",
+   "level": "contest",
+   "hints": [
+    "Which factor repeats inside both bases?",
+    "When you raise a power to another power, multiply the exponents. Keep each sum or difference together."
+   ],
+   "answer": "$x=5$",
+   "check": "27^{x-1}=9^{x+1}",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which product writes out the rule at input $3$?",
+   "problem": "$f(x)=5\\cdot2^x$",
+   "choices": [
+    "$(5\\cdot2)(5\\cdot2)(5\\cdot2)$",
+    "$5\\cdot2\\cdot3$",
+    "$5\\cdot2\\cdot2\\cdot2$",
+    "$5\\cdot3\\cdot3$"
+   ],
+   "right": 3,
+   "why": "The exponent counts three factors of $2$. The $5$ is the start and appears once."
+  },
+  {
+   "kind": "method",
+   "problem": "In $25^x=125$, which rewrite preserves both sides and puts both in base $5$?",
+   "choices": [
+    "$(5^2)^x=5^3$",
+    "$5^{x+2}=5^3$",
+    "$(5^2)^x=5^2$",
+    "$5^x=5^3$"
+   ],
+   "right": 1,
+   "why": "You replace $25$ with $5^2$ and $125$ with $5^3$. The exponent $x$ still applies to the whole first power."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which factor gives the new amount?",
+   "problem": "You increase the current amount by $8\\%$.",
+   "choices": [
+    "$0.08$",
+    "$0.92$",
+    "$8$",
+    "$1.08$"
+   ],
+   "right": 4,
+   "why": "You keep one whole current amount and add another eight hundredths of it. The new amount is $1.08$ times the old one."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does the rule give at input $-2$?",
+   "problem": "$f(x)=(1/4)^x$",
+   "choices": [
+    "$-16$",
+    "$16$",
+    "$1/16$",
+    "$-1/16$"
+   ],
+   "right": 2,
+   "why": "At input zero the value is one. Going back one step undoes multiplication by one quarter, so the values going back are $1,4,16$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which rule gives the strip length in centimeters after $n$ cuts?",
+   "problem": "You start with a strip $80$ centimeters long. Each cut removes exactly $4$ centimeters. Consider only cuts you can make.",
+   "choices": [
+    "$80(1/4)^n$",
+    "$80-4n$",
+    "$80(0.96)^n$",
+    "$80+4n$"
+   ],
+   "right": 2,
+   "why": "Each cut subtracts the same length. After $n$ cuts you have removed $4n$ centimeters, so this rule uses repeated subtraction."
+  }
+ ]
+}

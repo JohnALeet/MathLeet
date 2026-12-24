@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a Facet page: one problem, shown in all its facets. make_facet.py PAGE.json OUTPUT.html [--hints FOLDER/N]   or   make_facet.py --library OUTPUT.html
+"""Make a Facet page: one problem, shown in all its facets. make_facet.py PAGE.json OUTPUT.html   or   make_facet.py --library OUTPUT.html
 
 examples/maclaurin.json (an answer), examples/check.json (the user's own lines) and examples/by_parts.json (a mistake) show every field. All math is LaTeX between
 dollar signs (see tex.py). \\p{id}{...} marks a piece of an equation as the symbol with that id: it is underlined in its own color and lights up everywhere.
@@ -37,7 +37,7 @@ dollar signs (see tex.py). \\p{id}{...} marks a piece of an equation as the symb
   brief               true on a quick check page: only title, problem, answer and work, with the lines, their status and the hints. A picture (visual) is optional. Nothing else is needed, so it is ready in seconds.
                       lesson, spot and useful are optional. If the lesson's page exists, "Show me why" opens it. If not, the page says how to ask for it.
   words               {"term": "meaning"} for anything not in words.json
-A curve or mark whose id is in a step's "show" stays hidden until that step. --hints hands the tapped problem's hints to the desk camera for gesture N.
+A curve or mark whose id is in a step's "show" stays hidden until that step.
 """
 import ast
 import base64
@@ -67,6 +67,7 @@ SLOTS = 8   # colors that stay easy to tell apart; later symbols are gray
 STATUS = {"holds": "✓", "recheck": "↻", "open": "?"}
 SPOT = {"holds": "What makes it work", "recheck": "It breaks down here", "open": "Start here"}
 TAPPED = '<b class="tapped">You tapped this one</b>'
+AGAIN = '<p class="lead">Changed a line? Double-tap your page. Every double tap is a new check.</p>'
 SIGNS = {"pm": "±", "ne": "≠", "neq": "≠", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "approx": "≈", "to": "→", "rightarrow": "→", "Rightarrow": "⇒", "implies": "⇒", "Leftrightarrow": "⇔", "iff": "⇔",
          "int": "∫", "sum": "∑", "prod": "∏", "land": "∧", "wedge": "∧", "lor": "∨", "vee": "∨", "neg": "¬", "lnot": "¬", "in": "∈", "notin": "∉", "cup": "∪", "cap": "∩", "subseteq": "⊆",
          "forall": "∀", "exists": "∃", "perp": "⊥", "angle": "∠", "pi": "π", "theta": "θ", "Delta": "Δ", "epsilon": "ε", "varepsilon": "ε", "infty": "∞", "partial": "∂", "nabla": "∇",
@@ -282,8 +283,7 @@ def problem_card(item, steps, n=1, brief=None):
         for i, hint in enumerate(item["hints"], 1):
             need(hint.get("text") and hint.get("say"), f"hint {i} needs text and say")
             hints += f'<div class="hint" hidden><strong>Hint {i}</strong>{hint.get("math", "")}<p>{hint["text"]}</p><dl class="words">{words_html(hint["key"])}</dl></div>'
-        ask = "Double-tap the same spot on your page for a hint" if here else "Want a hint?"
-        hints += f'<p class="ask"><span>{ask}</span> <button class="more">Show a hint</button></p>'
+        hints += f'<p class="ask"><span>Want a hint?</span> <button class="more">Show a hint</button></p>{AGAIN if here else ""}'
     see = "" if here else f'<a class="see" href="{item["lesson"]}.html">See every step, with the answer →</a>'
     return (f'<section id="p{n}" class="pick lines {item["status"]}{" here" if here else ""}"><header><span class="wrote">{TAPPED if here else ""}What you wrote</span>{note}</header>'
             f'<p class="count">{" · ".join(count)}</p>{photo}<ol class="wrote">{rows}</ol>{start}{hints}{see}</section>')
@@ -302,7 +302,7 @@ def brief_card(item, n, folder):
         need(h.get("text") and h.get("say"), f"hint {k} needs text and say")
         hints += f'<div class="hint" hidden><strong>Hint {k}</strong>{h.get("math", "")}<p>{h["text"]}</p><dl class="words">{words_html(h["key"])}</dl></div>'
     if hints:
-        hints += '<p class="ask"><span></span> <button class="more">Show a hint</button></p>'
+        hints += f'<p class="ask"><span>Want a hint?</span> <button class="more">Show a hint</button></p>{AGAIN if here else ""}'
     start = f'<div class="spot"><strong>{SPOT[item["status"]]}</strong>{spot["math"]}<p>{spot["text"]}</p></div>' if spot else ""
     use = f'<div class="use"><strong>Why it’s useful:</strong> {item["useful"]}</div>' if item.get("useful") else ""
     why = (f'<a class="see" href="{lesson}.html">Show me why: every step, with a picture →</a>' if lesson and (folder / f"{lesson}.html").is_file()
@@ -617,7 +617,6 @@ def main():
     if args[:1] == ["--library"] and len(args) == 2:
         make_library(Path(args[1]))
         return print(Path(args[1]).resolve())
-    desk = Path(args.pop(2)) if len(args) == 4 and args.pop(2) == "--hints" else None
     need(len(args) == 2, __doc__)
     lesson, out = json.loads(Path(args[0]).read_text(encoding="utf-8")), Path(args[1])
     contexts = read("contexts.json")["signs"]
@@ -625,8 +624,7 @@ def main():
     for item in lesson.get("work", {}).get("items", []):
         for hint in item.get("hints", []):
             hint["key"] = [w for w in key({k: v for k, v in hint.items() if k != "words"}, hint.get("words")) if w not in rows]
-    tapped = prepare(lesson, read("library.json"))
-    need(not desk or tapped, "--hints needs a check page with the tapped problem marked here")
+    prepare(lesson, read("library.json"))
     need(not lesson.get("back") or NAME.fullmatch(lesson["back"]), "back must be the name of a page")
     # Lean and the recordings take the longest, so they run while the rest is made.
     intro, pool, part = lesson.get("mistake") or lesson["answer"], ThreadPoolExecutor(2), lesson.get("lean") or {}
@@ -661,7 +659,6 @@ def main():
         collect(plain_items, out, lesson.get("uses"))
         lesson["work"]["html"] = "".join(problem_card(i, lesson["steps"], n, out.parent if lesson.get("brief") else None) for n, i in enumerate(items, 1))
         lesson["work"]["list"] = [{"math": i["math"], "status": i["status"], "mark": STATUS[i["status"]], "here": bool(i.get("here"))} for i in items]
-        say = [h["say"] for i in items if i.get("here") for h in i.get("hints", [])]
     lesson["audio"] = spoken.result()
     setting = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "voice"
     lesson["voiceOn"] = not setting.exists() or setting.read_text().strip() != "off"
@@ -670,10 +667,6 @@ def main():
     sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
     if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
         make_library(every)
-    if desk:
-        temp = desk.parent / "hints.tmp"
-        temp.write_text(json.dumps({"gesture": int(desk.name), "page": f"data/lessons/{out.name}", "say": say}, ensure_ascii=False), encoding="utf-8")
-        temp.replace(desk.parent / "hints.json")
     print(out.resolve())
 
 

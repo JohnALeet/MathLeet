@@ -1,0 +1,679 @@
+{
+ "kind": "section",
+ "section": "4.5",
+ "topic": "Quadratic Inequalities",
+ "skill": "test the intervals",
+ "goal": "Find every real number that makes a quadratic inequality true and decide whether to include each endpoint.",
+ "useful": {
+  "why": "The zeros tell you where to split the number line. One test in each open interval tells you which whole intervals to keep.",
+  "when": "Use this when you need to know where a quadratic is above, below or equal to a target.",
+  "where": [
+   [
+    "Garden design",
+    "You have 32 meters of edging for all four sides of a rectangle. If one side is $x$ meters, the next is $16-x$. With $0<x<16$, solving $x(16-x)\\ge 48$ gives the widths that enclose at least 48 square meters."
+   ],
+   [
+    "Motion",
+    "For the first four seconds of a flight, suppose a ball's height in meters is $h(t)=20t-5t^2$. Solving $20t-5t^2>15$ on $0\\le t\\le 4$ tells you when the ball is above a 15 meter roof."
+   ],
+   [
+    "Pricing",
+    "Suppose you sell every unit demanded, and daily demand at a price of $p$ dollars is exactly $80-4p$ units. If you use whole dollar prices from 0 to 20, solve $p(80-4p)>300$ and keep the whole dollar prices to find when daily revenue exceeds 300 dollars."
+   ]
+  ],
+  "without": "Solving only for equality finds the boundary points. It leaves you unsure which side of each boundary meets the target."
+ },
+ "idea": "\\p{prod}{(x-2)(x-5)}\\p{want}{<0}",
+ "inwords": "You want a negative product. Find where each factor is zero, then test the gaps. A linear factor cannot change sign within a gap that contains none of its zeros. If neither factor changes sign, neither does their product.",
+ "pieces": [
+  {
+   "id": "prod",
+   "tex": "\\p{prod}{(x-2)(x-5)}",
+   "name": "the product",
+   "means": "The quadratic written so you can see each factor."
+  },
+  {
+   "id": "want",
+   "tex": "\\p{want}{<0}",
+   "name": "the target sign",
+   "means": "You want values below zero. Equality does not count here."
+  },
+  {
+   "id": "cuts",
+   "tex": "\\p{cuts}{2,5}",
+   "name": "the boundary points",
+   "means": "At each of these numbers a factor is zero."
+  },
+  {
+   "id": "signs",
+   "tex": "\\p{signs}{+,-,+}",
+   "name": "the interval signs",
+   "means": "Read from left to right, leaving the boundary points out."
+  },
+  {
+   "id": "range",
+   "tex": "\\p{range}{2<x<5}",
+   "name": "the solution",
+   "means": "Every number between the two endpoints works."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "cuts",
+   "from": [
+    "prod"
+   ],
+   "how": "Set each factor equal to zero. Put the two numbers in order."
+  },
+  {
+   "to": "signs",
+   "from": [
+    "cuts",
+    "prod"
+   ],
+   "how": "Test $1$, $3$ and $6$, one in each gap. The products are $4$, $-2$ and $4$."
+  },
+  {
+   "to": "range",
+   "from": [
+    "signs",
+    "want",
+    "cuts"
+   ],
+   "how": "Keep the middle gap because its sign is negative. Leave both zeros out because the comparison is strict."
+  }
+ ],
+ "back": [
+  {
+   "to": "signs",
+   "from": [
+    "range",
+    "prod"
+   ],
+   "how": "Check a number inside the proposed range and one in each gap outside it. Compare the three product signs."
+  },
+  {
+   "to": "cuts",
+   "from": [
+    "range",
+    "prod"
+   ],
+   "how": "Check each endpoint in the original product. At $2$ the first factor vanishes. At $5$ the second does."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.1",
+   "why": "Factoring gives you the linear pieces whose zeros divide the number line."
+  },
+  {
+   "to": "0.1",
+   "why": "Once you know the sign of each factor, the sign rules tell you the sign of the product."
+  },
+  {
+   "to": "5.1",
+   "why": "On a graph, the same intervals show where the parabola lies above or below the horizontal axis."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Read the gaps between the zeros",
+   "problem": "Solve $(x-2)(x-5)<0$.",
+   "answers": [
+    {
+     "x": "3"
+    },
+    {
+     "x": "3.5"
+    },
+    {
+     "x": "4"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Mark $2$ and $5$ on the number line. Test $1$ on the left: $(-1)(-4)=4$. Test $3$ in the middle: $(1)(-2)=-2$. Test $6$ on the right: $(4)(1)=4$.",
+     "kind": "rewrite",
+     "before": "\\x{(x-2)(x-5)<0}",
+     "after": "\\x{x-5<0<x-2}",
+     "legal": "a negative product needs opposite signs, and $x-5$ is always the smaller factor",
+     "then": "Only the middle gap has opposite signs. The line shows both sign requirements at once. At either endpoint the product is zero."
+    },
+    {
+     "do": "Read the right comparison first. Add $2$ to both parts of $0<x-2$.",
+     "kind": "rewrite",
+     "before": "\\x{x-5<0<x-2}",
+     "after": "\\x{2<x \\text{ and } x-5<0}",
+     "legal": "a chain requires both comparisons and adding the same number keeps their order"
+    },
+    {
+     "do": "Add $5$ to both sides of the remaining comparison.",
+     "kind": "both sides",
+     "before": "2<x \\text{ and } x-5<0",
+     "after": "2<x \\text{ and } x-5\\x{+5}<0\\x{+5}",
+     "op": "+5",
+     "legal": "adding the same number keeps the order"
+    },
+    {
+     "do": "Work out each side.",
+     "kind": "evaluate",
+     "before": "2<x \\text{ and } \\x{x-5+5}<\\x{0+5}",
+     "after": "2<x \\text{ and } \\x{x}<\\x{5}",
+     "legal": "subtracting five and adding it back leaves $x$, and zero plus five is five"
+    },
+    {
+     "do": "Write the two bounds together.",
+     "kind": "rewrite",
+     "before": "\\x{2<x \\text{ and } x<5}",
+     "after": "\\x{2<x<5}",
+     "legal": "both comparisons must hold for the same $x$"
+    }
+   ],
+   "end": "Check $x=4$ in the first line: $(4-2)(4-5)=-2<0$, as the interval predicts."
+  },
+  {
+   "title": "Make zero appear first",
+   "problem": "Solve $x^2+x>12$.",
+   "answers": [
+    {
+     "x": "-6"
+    },
+    {
+     "x": "-5"
+    },
+    {
+     "x": "4"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract $12$ so you can compare one expression with zero.",
+     "kind": "both sides",
+     "before": "x^2+x>12",
+     "after": "x^2+x\\x{-12}>12\\x{-12}",
+     "op": "-12",
+     "legal": "subtracting the same number keeps the order"
+    },
+    {
+     "do": "Work out the right side.",
+     "kind": "evaluate",
+     "before": "x^2+x-12>\\x{12-12}",
+     "after": "x^2+x-12>\\x{0}",
+     "legal": "a number minus itself is zero"
+    },
+    {
+     "do": "Find two numbers with product $-12$ and sum $1$.",
+     "kind": "rewrite",
+     "before": "\\x{x^2+x-12}>0",
+     "after": "\\x{(x+4)(x-3)}>0",
+     "legal": "$4+(-3)=1$ and $4(-3)=-12$",
+     "then": "The cuts are $-4$ and $3$. Test $-5$: $(-1)(-8)=8$. Test $0$: $(4)(-3)=-12$. Test $4$: $(8)(1)=8$."
+    },
+    {
+     "do": "Keep the two positive gaps. Join them with “or” because either one works.",
+     "kind": "rewrite",
+     "before": "\\x{(x+4)(x-3)>0}",
+     "after": "\\x{x<-4 \\text{ or } x>3}",
+     "legal": "the factors keep their signs between zeros, and the product at either cut is zero"
+    }
+   ],
+   "end": "Check $x=-5$ in the first line: $25-5=20>12$."
+  },
+  {
+   "title": "Decide what to do with equality",
+   "problem": "Solve $x^2-8x\\le 0$.",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "4"
+    },
+    {
+     "x": "8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Take out the common factor $x$. Keep it where you can see it.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-8x}\\le 0",
+     "after": "\\x{x(x-8)}\\le 0",
+     "legal": "multiplying $x$ back in gives both original terms",
+     "then": "Dividing by $x$ here would need cases. At zero you cannot divide, and for negative $x$ you would have to reverse the comparison."
+    },
+    {
+     "do": "Test the gaps around $0$ and $8$. At $-1$ the product is $9$. At $4$ it is $-16$. At $9$ it is $9$. Now test the cuts: both give zero.",
+     "kind": "rewrite",
+     "before": "\\x{x(x-8)\\le 0}",
+     "after": "\\x{0\\le x\\le 8}",
+     "legal": "only the middle gap has negative product, and equality includes both zeros"
+    }
+   ],
+   "end": "Check the right endpoint in the first line: $8^2-8(8)=0$, so $8$ belongs."
+  },
+  {
+   "title": "Turn the comparison around",
+   "problem": "Solve $-x^2+36<0$.",
+   "answers": [
+    {
+     "x": "-8"
+    },
+    {
+     "x": "-7"
+    },
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Multiply by $-1$ to make the square term positive. Reverse the comparison in this same move.",
+     "kind": "both sides",
+     "before": "-x^2+36<0",
+     "after": "\\x{(-1)(-x^2+36)}>\\x{(-1)(0)}",
+     "op": "\\times(-1)",
+     "legal": "multiplication by a negative number reverses order",
+     "then": "Opposites sit on opposite sides of zero. For instance, $-13<0$ becomes $13>0$."
+    },
+    {
+     "do": "Negate both terms on the left.",
+     "kind": "expand",
+     "before": "\\x{(-1)(-x^2+36)}>(-1)(0)",
+     "after": "\\x{x^2-36}>(-1)(0)",
+     "legal": "the factor $-1$ multiplies each term"
+    },
+    {
+     "do": "Simplify the right side.",
+     "kind": "evaluate",
+     "before": "x^2-36>\\x{(-1)(0)}",
+     "after": "x^2-36>\\x{0}",
+     "legal": "any number times zero is zero"
+    },
+    {
+     "do": "Factor the difference of squares.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-36}>0",
+     "after": "\\x{(x+6)(x-6)}>0",
+     "legal": "the cross terms cancel and $6(-6)=-36$"
+    },
+    {
+     "do": "Use the cuts $-6$ and $6$. At $-7$, $0$ and $7$, the products are $13$, $-36$ and $13$. Keep the positive gaps.",
+     "kind": "rewrite",
+     "before": "\\x{(x+6)(x-6)>0}",
+     "after": "\\x{x<-6 \\text{ or } x>6}",
+     "legal": "each test gives the sign throughout its gap and the strict comparison excludes zero"
+    }
+   ],
+   "end": "Check $x=7$ before the sign change: $-49+36=-13<0$."
+  },
+  {
+   "title": "A zero where the sign stays the same",
+   "problem": "Solve $(x-7)^2\\ge 0$.",
+   "answers": [
+    {
+     "x": "6"
+    },
+    {
+     "x": "7"
+    },
+    {
+     "x": "8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the square as two factors.",
+     "kind": "rewrite",
+     "before": "\\x{(x-7)^2}\\ge 0",
+     "after": "\\x{(x-7)(x-7)}\\ge 0",
+     "legal": "squaring a number means multiplying it by itself"
+    },
+    {
+     "do": "There is one cut at $7$. Test $6$ on the left: $(-1)(-1)=1$. Test $8$ on the right: $(1)(1)=1$. At $7$, the product is zero.",
+     "kind": "rewrite",
+     "before": "\\x{(x-7)(x-7)\\ge 0}",
+     "after": "\\x{x\\le 7 \\text{ or } x>7}",
+     "legal": "the identical factors have matching signs on either side of seven and equality includes seven",
+     "then": "These two ranges cover every real number. A zero is a place where the sign can change. It need not change there."
+    }
+   ],
+   "end": "Check the cut in the first line: $(7-7)^2=0\\ge 0$, so there is no hole in the solution."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $(x+9)(x-1)<0$.",
+   "lines": [
+    "(x+9)(x-1)<0",
+    "\\x{x-1<0<x+9}",
+    "\\x{-9<x<1}"
+   ],
+   "move": "The factors are ready. Test $-10$, $0$ and $2$ around the zeros. The products are $11$, $-9$ and $11$. Which factor is negative in the middle?",
+   "answers": [
+    {
+     "x": "-8"
+    },
+    {
+     "x": "-4"
+    },
+    {
+     "x": "0"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2>81$.",
+   "lines": [
+    "x^2>81",
+    "x^2\\x{-81}>81\\x{-81}",
+    "x^2-81>\\x{0}",
+    "\\x{(x+9)(x-9)}>0",
+    "\\x{x<-9 \\text{ or } x>9}"
+   ],
+   "move": "Get zero on the right before looking for cuts. After factoring, test $-10$, $0$ and $10$. The products are $19$, $-81$ and $19$.",
+   "answers": [
+    {
+     "x": "-11"
+    },
+    {
+     "x": "-10"
+    },
+    {
+     "x": "10"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2+11x\\le 0$.",
+   "lines": [
+    "x^2+11x\\le 0",
+    "\\x{x(x+11)}\\le 0",
+    "\\x{-11\\le x\\le 0}"
+   ],
+   "move": "Both terms contain $x$. Factor it out rather than dividing by it. Test $-12$, $-1$ and $1$: the products are $12$, $-10$ and $12$. Check the zeros too.",
+   "answers": [
+    {
+     "x": "-11"
+    },
+    {
+     "x": "-1"
+    },
+    {
+     "x": "0"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $-x^2+49\\ge 0$.",
+   "lines": [
+    "-x^2+49\\ge 0",
+    "\\x{(-1)(-x^2+49)\\le (-1)(0)}",
+    "\\x{x^2-49}\\le \\x{0}",
+    "\\x{(x+7)(x-7)}\\le 0",
+    "\\x{-7\\le x\\le 7}"
+   ],
+   "move": "The leading sign is negative. If you multiply by $-1$, turn the comparison around. In the new product, tests at $-8$, $0$ and $8$ give $15$, $-49$ and $15$.",
+   "answers": [
+    {
+     "x": "-7"
+    },
+    {
+     "x": "0"
+    },
+    {
+     "x": "7"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(x+12)^2>0$.",
+   "lines": [
+    "(x+12)^2>0",
+    "\\x{(x+12)(x+12)}>0",
+    "\\x{x<-12 \\text{ or } x>-12}"
+   ],
+   "move": "Write the repeated factor twice. There is just one cut. At $-13$ and $-11$ the product is $1$. Decide separately whether the cut belongs.",
+   "answers": [
+    {
+     "x": "-14"
+    },
+    {
+     "x": "-13"
+    },
+    {
+     "x": "-11"
+    }
+   ]
+  },
+  {
+   "problem": "A rectangle has perimeter 36 meters. Which widths give it an area greater than 65 square meters?",
+   "given": "0<x<18",
+   "lines": [
+    "x(18-x)>65",
+    "x(18-x)\\x{-65}>65\\x{-65}",
+    "x(18-x)-65>\\x{0}",
+    "\\x{18x-x^2}-65>0",
+    "\\x{(x-5)(13-x)}>0",
+    "\\x{5<x<13}"
+   ],
+   "move": "Call the width in meters $x$. The width and length add to $18$, so the length is $18-x$. Write the area comparison, then subtract the target. Test widths $4$, $9$ and $14$ in the factored line: the products are $-9$, $16$ and $-9$.",
+   "answers": [
+    {
+     "x": "6"
+    },
+    {
+     "x": "9"
+    },
+    {
+     "x": "12"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "factor-out",
+  "difference-of-squares",
+  "flip-sign",
+  "distribute",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $(x-11)(x-4)<0$.",
+   "level": "easy",
+   "hints": [
+    "Where can either factor change sign?",
+    "Try a number below both cuts, one between them and one above both. Look for opposite signs."
+   ],
+   "answer": "$4<x<11$",
+   "check": "(x-11)(x-4)<0",
+   "answers": [
+    {
+     "x": "5"
+    },
+    {
+     "x": "7"
+    },
+    {
+     "x": "10"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(x+8)(x+3)\\ge 0$.",
+   "level": "easy",
+   "hints": [
+    "Put the two zeros in order, taking care with the minus signs.",
+    "Test one number from each gap. Then check what the comparison says about a zero product."
+   ],
+   "answer": "$x\\le -8 \\text{ or } x\\ge -3$",
+   "check": "(x+8)(x+3)\\ge 0",
+   "answers": [
+    {
+     "x": "-9"
+    },
+    {
+     "x": "-8"
+    },
+    {
+     "x": "-3"
+    },
+    {
+     "x": "0"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2-6x>27$.",
+   "level": "medium",
+   "hints": [
+    "Can you arrange the comparison so that the sign of one side decides it?",
+    "Look for two numbers with product $-27$ and sum $-6$. Use the factors to choose your test numbers."
+   ],
+   "answer": "$x<-3 \\text{ or } x>9$",
+   "check": "x^2-6x>27",
+   "answers": [
+    {
+     "x": "-5"
+    },
+    {
+     "x": "-4"
+    },
+    {
+     "x": "10"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $14x-2x^2\\ge 0$.",
+   "level": "medium",
+   "hints": [
+    "Can you keep the factor containing $x$ instead of dividing by it?",
+    "Take out $2x$. For each gap, write the sign of each remaining factor before deciding the product sign."
+   ],
+   "answer": "$0\\le x\\le 7$",
+   "check": "14x-2x^2\\ge 0",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "3"
+    },
+    {
+     "x": "7"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^2+18x+81>0$.",
+   "level": "exam",
+   "hints": [
+    "Look for a binomial whose square gives all three terms.",
+    "Test both sides of the repeated zero. Does the comparison allow the zero itself?"
+   ],
+   "answer": "$x<-9 \\text{ or } x>-9$",
+   "check": "x^2+18x+81>0",
+   "answers": [
+    {
+     "x": "-11"
+    },
+    {
+     "x": "-10"
+    },
+    {
+     "x": "-8"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(2x-1)^2\\le (x+5)^2$.",
+   "level": "contest",
+   "hints": [
+    "Bring the squares to one side. What factoring pattern lets you keep their parentheses?",
+    "Use the difference of the two bases as one factor and their sum as the other. Find both cuts before testing the gaps."
+   ],
+   "answer": "$-\\frac{4}{3}\\le x\\le 6$",
+   "check": "(2x-1)^2\\le (x+5)^2",
+   "answers": [
+    {
+     "x": "-4/3"
+    },
+    {
+     "x": "0"
+    },
+    {
+     "x": "6"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $(x+6)(x-4)<0$, which set gives you one test strictly inside each of the three gaps?",
+   "choices": [
+    "$-6,0,4$",
+    "$-7,-6,5$",
+    "$-7,0,5$",
+    "$-5,0,5$"
+   ],
+   "right": 3,
+   "why": "The cuts are $-6$ and $4$. You need a number below $-6$, one between the cuts and one above $4$. A cut tests equality rather than a gap."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which answer includes every solution?",
+   "problem": "$(x-8)(x+1)\\le 0$",
+   "choices": [
+    "$x=-1 \\text{ or } x=8$",
+    "$-1<x<8$",
+    "$x\\le -1 \\text{ or } x\\ge 8$",
+    "$-1\\le x\\le 8$"
+   ],
+   "right": 4,
+   "why": "Test $-2$, $0$ and $9$. The products are $10$, $-8$ and $10$. You need the middle gap and both zeros."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line results from multiplying both sides by $-1$?",
+   "problem": "$-x^2+64>0$",
+   "choices": [
+    "$x^2-64>0$",
+    "$x^2-64<0$",
+    "$x^2+64<0$",
+    "$x^2-64\\le 0$"
+   ],
+   "right": 2,
+   "why": "Negate both terms and reverse the comparison. A strict comparison stays strict."
+  },
+  {
+   "kind": "choose",
+   "ask": "Why would dividing by $x-3$ without checking its sign be unsafe?",
+   "problem": "$(x-3)(x+10)>0$",
+   "choices": [
+    "You might divide by zero or need to reverse the comparison.",
+    "Division always reverses a comparison.",
+    "Division by any nonzero factor keeps the comparison as written.",
+    "You can divide only when the product is zero."
+   ],
+   "right": 1,
+   "why": "At $x=3$ the divisor is zero. Below $3$ it is negative, and above $3$ it is positive. A single division rule cannot cover all three cases."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which values work?",
+   "problem": "$(x-14)^2<0$",
+   "choices": [
+    "$x=14$",
+    "$x<14$",
+    "$x<14 \\text{ or } x>14$",
+    "No real numbers."
+   ],
+   "right": 4,
+   "why": "Test $13$ and $15$: both squares equal $1$. At the cut the square equals $0$. A real square cannot be negative."
+  }
+ ]
+}

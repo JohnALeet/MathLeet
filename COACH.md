@@ -85,8 +85,8 @@ The user wants an answer quickly, and the depth only when they ask. For every do
 3. **"Show me why"** (or `/explain`, "every step", "the full page"): now make the full page described under Facet, with every facet. Nothing about it has changed. Name it in the quick page's `lesson` and rebuild that, so the link is there next time. If the full page already exists, open it.
 - **A drag** has asked for the answer: speak it first, then make the full page.
 - On a full page only the steps and the picture are open. The rest is one click away under "Want more?", so still fill it all in.
-- **"I fixed it":** when a tap comes on a problem with an open line (`python3 log/mistakes.py open`), or they say they fixed it, look at that line first and recheck only it and the lines after it. If it holds now, say so, run `python3 log/mistakes.py fixed ID`, set the line to `holds` on the page and rebuild it, and update `working-on`. If it doesn't, say so and move to the next hint.
-- **Nothing new on the page:** say that, in one line, and point at the open line. Don't rebuild anything.
+- **"I fixed it":** when a tap comes on a problem with an open line (`python3 log/mistakes.py open`), or they say they fixed it, look at that line first and recheck only it and the lines after it. If it holds now, say so, run `python3 log/mistakes.py fixed ID`, set the line to `holds` on the page and rebuild it, and update `working-on`. If it doesn't, say so. The next hint is one press away.
+- **Nothing new on the page:** compare every line with the last check first. If it really is the same, say that in one line with `tap.py nothing`, and point at the open line. Don't rebuild anything.
 
 ## Show everything: Facet
 Facet is the window that comes up after a gesture: one problem. After a double tap it shows the quick page (see Fast first). After a drag, an explanation, a math question or "show me why" it shows the full page, in all its facets, described here.
@@ -107,12 +107,12 @@ Facet is the window that comes up after a gesture: one problem. After a double t
   - `lines` holds every line **exactly as the user wrote it**, mistakes included, each `holds`, `recheck` or `open`. Never tidy, simplify or correct a line there. If you can't read a symbol, or a hand covers it, mark the line `open`, say so in its `note` and ask.
   - Every item, whatever its status, needs a `lesson` that opens it with every step, a `spot` (the exact piece, boxed with `\x{}`, and one small hint to get started, at the feedback level) and `useful`.
   - A picture must not show what a closed step works out: put that part in a group with `data-layer`, and name it in that step's `show`.
-  - If something needs another look, add two or three `hints`, mildest first. The first says where it goes wrong. The next fixes one part of the equation and leaves the rest. None gives the whole answer. Then build with `--hints FOLDER/N`, where N is the gesture you are answering.
+  - If something needs another look, add two or three `hints`, mildest first. The first says where it goes wrong. The next fixes one part of the equation and leaves the rest. None gives the whole answer.
   - The list, `lines` and caption follow the feedback level: at levels 1 to 3 they may not show the fix or name a missing assumption. Steps from the first line to recheck on stay closed by themselves, with everything they work out. Use `geometry_step` if the sentence under the picture would give it away. A hint may show its one part at any level, because the user asks for it, but still not name a missing assumption. Opening a closed step counts as asking for the answer. Tell them so.
-- **Same spot tapped again** means "give me a hint". What the camera tool prints says which case it is:
-  - `showed hint k of m`: the hint is already on screen and Ava has said it. Add nothing but one short line in the terminal.
-  - `wants a hint` (none prepared, or all shown): add a new hint to that problem's page, one part further than the last, rebuild it with `--hints` and open it at `#hint=K`. If the line holds, say that instead.
-  - `with new writing on the page`: they changed something. Check it again.
+- **Same spot tapped again** is a new check, like every double tap. Hints come only from the hint button, or when they ask in words. The camera tool may say that it noticed no change, but it misses small ones, such as one digit: read the photo and compare every line with the last check.
+  - A line changed: check it again.
+  - Nothing changed: end with `tap.py nothing`, saying which line reads the same as before, and that the hint button is there. Never give a hint they didn't ask for.
+  - They ask for a hint and all of them have been shown: add one to that problem's page, one part further than the last, rebuild it and open it at `#hint=K`.
 - **Every symbol and every piece of jargon you say, in speech, text or a hint, must be on the page with its meaning.** The page lists the ones in `facet/words.json` by itself. Add any other to the page's `words`, or to `words.json` if it will come up again. If it isn't on the page, use a plain word instead.
 - In the terminal, give only the result in symbols and one line on what opened.
 

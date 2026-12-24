@@ -20,7 +20,7 @@ main { max-width:1240px; margin:14px auto; display:grid; gap:20px; } h1 { font:4
 <main id="idle"><h1>Facet</h1><p id="more">Double-tap your page and you can follow every step of the check here.</p><p><a href="/data/lessons/library.html">Look at every equation while you wait</a></p></main>
 <main id="live" hidden><div><h1 id="what" role="status"></h1><p class="muted" id="sub"></p></div><ol id="stages"></ol>
 <div class="two" id="two"><section class="card" id="seen"><h2>Your page, as the camera saw it</h2><img id="photo" alt="The photo of your page, with a pink mark where you tapped"></section>
-<div style="display:grid;gap:20px;min-width:0"><section class="card" id="result" aria-live="polite" hidden><h2>Result</h2><p id="show"></p><a class="go" id="open" hidden>Open this check</a></section>
+<div style="display:grid;gap:20px;min-width:0"><section class="card" id="result" aria-live="polite" hidden><h2>Result</h2><p id="show"></p><a class="go" id="open" hidden>Open this check</a><p class="muted" id="again" style="font-size:16px" hidden>Changed a line? Double-tap your page. Every double tap is a new check.</p></section>
 <section class="card" id="work" hidden><h2>What you wrote, line by line</h2><p id="problem"></p><ol id="lines"></ol></section></div></div></main>
 <script nonce="__NONCE__">
 const $ = id => document.getElementById(id), GOT = { tap:"Got your double tap", palm:"Got your raised palm", drag:"Got your slide" };
@@ -42,7 +42,7 @@ function draw(now) {
     $("problem").innerHTML = live.html.problem; const next = live.lines.findIndex(l => !l.status);
     $("lines").replaceChildren(...live.lines.map((l, i) => { const li = document.createElement("li"), part = (c, h, raw) => { const s = document.createElement("span"); s.className = c; if (raw) s.innerHTML = h; else s.textContent = h; li.append(s); };
       li.className = l.status || (i === next && stage !== "done" ? "next" : ""); part("n", i + 1); part("math", live.html.lines[i].math, true); part("mark", l.status ? MARK[l.status] : i === next ? "checking…" : "to check"); if (l.note) part("why", live.html.lines[i].note, true); return li; }));
-    $("show").innerHTML = live.html.show; $("open").hidden = !live.page; if (live.page) { $("open").href = "/" + live.page; $("open").textContent = live.status === "recheck" ? "Get a hint" : "Open this check"; }
+    $("show").innerHTML = live.html.show; $("open").hidden = !live.page; const look = live.status === "recheck"; $("again").hidden = !look; if (live.page) { $("open").href = "/" + live.page + (look ? "#hint=1" : ""); $("open").textContent = look ? "Get a hint" : "Open this check"; }
   }
 }
 async function follow() {

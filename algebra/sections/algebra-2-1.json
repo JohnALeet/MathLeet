@@ -1,0 +1,628 @@
+{
+ "kind": "section",
+ "section": "2.1",
+ "topic": "Function Basics",
+ "skill": "read a function rule",
+ "goal": "find the output for an input, work back from an output, and tell which real inputs a rule allows.",
+ "useful": {
+  "why": "A function gives each allowed input exactly one output. You read $f(x)$ as the output at $x$. It does not mean $f$ times $x$.",
+  "when": "Look inside the parentheses. If you know the input, put it into the rule. If you know the output instead, use it to write an equation.",
+  "where": [
+   [
+    "Printing",
+    "A shop charges 40 cents to start a job and 6 cents per page, with no other charges. From the number of pages in one job, you can find the total in cents."
+   ],
+   [
+    "Packing",
+    "An empty tray weighs 80 grams. Each bead weighs 7 grams. If the tray holds only these beads, its total weight tells you how many beads are on it."
+   ],
+   [
+    "Measuring",
+    "You know the area of a square tile in square centimeters. Its side length in centimeters is the nonnegative square root of that area."
+   ]
+  ],
+  "without": "You could read the same zero two ways: $f(0)$ asks what comes out when zero goes in, while $f(x)=0$ asks which inputs make zero come out."
+ },
+ "idea": "\\p{rule}{f(x)=8x} \\qquad \\p{input}{x=6} \\qquad f(6)=\\p{placed}{8(6)}=\\p{output}{48}",
+ "inwords": "The input is six. Wherever the rule says $x$, put six. The rule multiplies it by eight, so the output is forty-eight.",
+ "pieces": [
+  {
+   "id": "rule",
+   "tex": "\\p{rule}{f(x)=8x}",
+   "name": "rule",
+   "means": "What you do to an allowed input."
+  },
+  {
+   "id": "input",
+   "tex": "\\p{input}{x=6}",
+   "name": "input",
+   "means": "The value you put in."
+  },
+  {
+   "id": "placed",
+   "tex": "\\p{placed}{8(6)}",
+   "name": "rule with the input in place",
+   "means": "The calculation you get before you work it out."
+  },
+  {
+   "id": "output",
+   "tex": "\\p{output}{48}",
+   "name": "output",
+   "means": "The value the rule gives you."
+  },
+  {
+   "id": "target",
+   "tex": "\\p{target}{8x=48}",
+   "name": "equation for the input",
+   "means": "The calculation has to give the output you know."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "placed",
+   "from": [
+    "rule",
+    "input"
+   ],
+   "how": "Put the input where the rule has $x$. Keep the multiplier."
+  },
+  {
+   "to": "output",
+   "from": [
+    "placed"
+   ],
+   "how": "Work out the product."
+  }
+ ],
+ "back": [
+  {
+   "to": "target",
+   "from": [
+    "rule",
+    "output"
+   ],
+   "how": "Set the expression in the rule equal to the known output."
+  },
+  {
+   "to": "input",
+   "from": [
+    "target"
+   ],
+   "how": "Here you can undo multiplication by eight. Divide both sides by eight."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.3",
+   "why": "In composition, the input you put into one rule is the output of another rule."
+  },
+  {
+   "to": "2.4",
+   "why": "If each output in the range comes from just one input, an inverse function tells you which input it came from."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Keep the sign with the input",
+   "problem": "For $f(x) = x^2+8$, find $f(-3)$.",
+   "functions": {
+    "f(x)": "x^2+8"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the whole input into the rule.",
+     "kind": "plug in",
+     "before": "\\x{f(-3)}",
+     "after": "\\x{(-3)^2+8}",
+     "legal": "the rule squares its input and then adds eight"
+    },
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(-3)^2}+8",
+     "after": "\\x{(-3)(-3)}+8",
+     "legal": "squaring uses the same factor twice"
+    },
+    {
+     "do": "Multiply the two negative factors.",
+     "kind": "evaluate",
+     "before": "\\x{(-3)(-3)}+8",
+     "after": "\\x{9}+8",
+     "legal": "two negative factors have a positive product"
+    },
+    {
+     "do": "Add eight.",
+     "kind": "evaluate",
+     "before": "\\x{9+8}",
+     "after": "\\x{17}",
+     "legal": "nine plus eight is seventeen"
+    }
+   ],
+   "end": "Check the order in $f(-3)$: squaring the input gives $9$, and adding $8$ gives $17$."
+  },
+  {
+   "title": "Put a whole expression in",
+   "problem": "For $f(x) = 6x+7$, simplify $f(a+2)$.",
+   "functions": {
+    "f(x)": "6x+7"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the sum as the input.",
+     "kind": "plug in",
+     "before": "\\x{f(a+2)}",
+     "after": "\\x{6(a+2)+7}",
+     "legal": "the parentheses in $f(a+2)$ name the whole input",
+     "then": "The extra two goes in before you multiply. Writing $f(a)+2$ would add it after the rule had finished."
+    },
+    {
+     "do": "Multiply each part of the input by six.",
+     "kind": "expand",
+     "before": "\\x{6(a+2)}+7",
+     "after": "\\x{6a+6\\cdot2}+7",
+     "legal": "multiplication distributes over addition"
+    },
+    {
+     "do": "Work out the second product.",
+     "kind": "evaluate",
+     "before": "6a+\\x{6\\cdot2}+7",
+     "after": "6a+\\x{12}+7",
+     "legal": "six times two is twelve"
+    },
+    {
+     "do": "Gather the numbers.",
+     "kind": "evaluate",
+     "before": "6a+\\x{12+7}",
+     "after": "6a+\\x{19}",
+     "legal": "you can group the two constants and add them"
+    }
+   ],
+   "end": "Try $a=0$: the original input is $2$, and $f(2)=19$ agrees with $6(0)+19$."
+  },
+  {
+   "title": "Start with the output",
+   "problem": "For $f(x) = x-8$, which $x$ gives $f(x)=11$?",
+   "functions": {
+    "f(x)": "x-8"
+   },
+   "answers": [
+    {
+     "x": "19"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the rule on the output side of the calculation, in place of $f(x)$.",
+     "kind": "plug in",
+     "before": "\\x{f(x)}=11",
+     "after": "\\x{x-8}=11",
+     "legal": "the rule says that $f(x)$ equals $x-8$",
+     "then": "The eleven stays where it is. You know what comes out, so the input is still a letter."
+    },
+    {
+     "do": "Add eight to undo the subtraction.",
+     "kind": "both sides",
+     "before": "x-8=11",
+     "after": "x-8\\x{+8}=11\\x{+8}",
+     "op": "+8",
+     "legal": "adding the same number to both sides preserves equality"
+    },
+    {
+     "do": "Pair the opposite numbers.",
+     "kind": "evaluate",
+     "before": "x\\x{-8+8}=11+8",
+     "after": "x\\x{+0}=11+8",
+     "legal": "negative eight and positive eight sum to zero"
+    },
+    {
+     "do": "Leave the input by itself.",
+     "kind": "cancel",
+     "before": "\\x{x+0}=11+8",
+     "after": "\\x{x}=11+8",
+     "legal": "adding zero leaves the input unchanged"
+    },
+    {
+     "do": "Find the sum.",
+     "kind": "evaluate",
+     "before": "x=\\x{11+8}",
+     "after": "x=\\x{19}",
+     "legal": "eleven plus eight is nineteen"
+    }
+   ],
+   "end": "Put the input back into the rule: $f(19)=19-8=11$."
+  },
+  {
+   "title": "Two inputs share an output",
+   "problem": "For $f(x) = x^2$, find every real input that gives $49$.",
+   "functions": {
+    "f(x)": "x^2"
+   },
+   "answers": [
+    {
+     "x": "-7"
+    },
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Set the square equal to the output.",
+     "kind": "plug in",
+     "before": "\\x{f(x)}=49",
+     "after": "\\x{x^2}=49",
+     "legal": "the output of this rule is the square of its input"
+    },
+    {
+     "do": "Write the output as a square too.",
+     "kind": "rewrite",
+     "before": "x^2=\\x{49}",
+     "after": "x^2=\\x{7^2}",
+     "legal": "seven times seven is forty-nine"
+    },
+    {
+     "do": "Read the two possible signs.",
+     "kind": "rewrite",
+     "before": "\\x{x^2=7^2}",
+     "after": "\\x{x=7\\text{ or }x=-7}",
+     "legal": "real numbers have equal squares exactly when they have the same absolute value",
+     "then": "Each input still gives just one output. A function may use the same output more than once."
+    }
+   ],
+   "end": "Both inputs check: $7\\cdot7=49$ and $(-7)(-7)=49$."
+  },
+  {
+   "title": "Find the missing input in the domain",
+   "problem": "For $f(x) = \\frac{13}{x+8}$, which real input makes the denominator zero?",
+   "functions": {
+    "f(x)": "\\frac{13}{x+8}"
+   },
+   "answers": [
+    {
+     "x": "-8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract eight from both sides of the denominator equation.",
+     "kind": "both sides",
+     "before": "x+8=0",
+     "after": "x+8\\x{-8}=0\\x{-8}",
+     "op": "-8",
+     "legal": "subtracting the same number from both sides preserves equality",
+     "then": "You are solving for the input to leave out. The domain is the set of inputs you can use."
+    },
+    {
+     "do": "Combine the constants on the left.",
+     "kind": "evaluate",
+     "before": "x\\x{+8-8}=0-8",
+     "after": "x\\x{+0}=0-8",
+     "legal": "eight minus eight is zero"
+    },
+    {
+     "do": "Drop the added zero.",
+     "kind": "cancel",
+     "before": "\\x{x+0}=0-8",
+     "after": "\\x{x}=0-8",
+     "legal": "adding zero changes nothing"
+    },
+    {
+     "do": "Read the excluded input.",
+     "kind": "evaluate",
+     "before": "x=\\x{0-8}",
+     "after": "x=\\x{-8}",
+     "legal": "subtracting eight from zero gives negative eight"
+    }
+   ],
+   "end": "At $x=-8$ the denominator is $-8+8=0$, so division is undefined there and every other real input is allowed."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For $f(x) = 14-x$, find $f(-6)$.",
+   "functions": {
+    "f(x)": "14-x"
+   },
+   "answers": [],
+   "lines": [
+    "f(-6)",
+    "\\x{14-(-6)}",
+    "14\\x{+6}",
+    "\\x{20}"
+   ],
+   "move": "The rule subtracts the input. Keep its negative sign inside parentheses so you can see both signs."
+  },
+  {
+   "problem": "For $f(x) = x^2+x$, find $f(-8)$.",
+   "functions": {
+    "f(x)": "x^2+x"
+   },
+   "answers": [],
+   "lines": [
+    "f(-8)",
+    "\\x{(-8)^2+(-8)}",
+    "\\x{64}+(-8)",
+    "\\x{56}"
+   ],
+   "move": "Count the places where the rule uses the input. You need the same number in both places."
+  },
+  {
+   "problem": "For $f(x) = 7x-6$, simplify $f(b-4)$.",
+   "functions": {
+    "f(x)": "7x-6"
+   },
+   "answers": [],
+   "lines": [
+    "f(b-4)",
+    "\\x{7(b-4)-6}",
+    "\\x{7b-28}-6",
+    "7b\\x{-34}"
+   ],
+   "move": "The parentheses after $f$ hold a difference. Put that difference in one pair of parentheses before you multiply."
+  },
+  {
+   "problem": "For $f(x) = 8x-24$, solve $f(x)=0$.",
+   "functions": {
+    "f(x)": "8x-24"
+   },
+   "answers": [
+    {
+     "x": "3"
+    }
+   ],
+   "lines": [
+    "f(x)=0",
+    "\\x{8x-24}=0",
+    "8x-24\\x{+24}=0\\x{+24}",
+    "\\x{8x}=\\x{24}",
+    "\\frac{8x}{\\x{8}}=\\frac{24}{\\x{8}}",
+    "\\x{x}=\\x{3}"
+   ],
+   "move": "The zero is outside the parentheses. Keep it as the output and write an equation for the input."
+  },
+  {
+   "problem": "For $f(x) = \\sqrt{18-x}$, find $f(18)$ over the real numbers.",
+   "functions": {
+    "f(x)": "\\sqrt{18-x}"
+   },
+   "answers": [],
+   "lines": [
+    "f(18)",
+    "\\x{\\sqrt{18-18}}",
+    "\\sqrt{\\x{0}}",
+    "\\x{0}"
+   ],
+   "move": "Put the input under the root where $x$ stands. Check the number under the root before taking its square root. Zero is allowed."
+  },
+  {
+   "problem": "A roll holds 72 blank labels. After you use $x$ labels, the number left is $f(x) = 72-x$. You use 17 labels and none are lost. How many are left?",
+   "functions": {
+    "f(x)": "72-x"
+   },
+   "answers": [
+    {
+     "n": "55"
+    }
+   ],
+   "lines": [
+    "n=f(17)",
+    "n=\\x{72-17}",
+    "n=\\x{55}"
+   ],
+   "move": "Call the unknown number left $n$. The 17 counts labels used, so name the unknown by writing $n=f(17)$."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "like-terms",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "For $f(x) = x^2-14$, find $f(-6)$.",
+   "level": "easy",
+   "functions": {
+    "f(x)": "x^2-14"
+   },
+   "check": [
+    "f(-6)",
+    "22"
+   ],
+   "hints": [
+    "Which number goes inside the square?",
+    "Write the square as two equal factors before you subtract."
+   ],
+   "answer": "$22$"
+  },
+  {
+   "problem": "For $f(x) = 31-7x$, find $f(0)$.",
+   "level": "easy",
+   "functions": {
+    "f(x)": "31-7x"
+   },
+   "check": [
+    "f(0)",
+    "31"
+   ],
+   "hints": [
+    "Is zero the input or the output here?",
+    "Only the term with $x$ contains a factor that becomes zero."
+   ],
+   "answer": "$31$"
+  },
+  {
+   "problem": "For $f(x) = 9-4x$, simplify $f(t+6)$.",
+   "level": "medium",
+   "functions": {
+    "f(x)": "9-4x"
+   },
+   "check": [
+    "f(t+6)",
+    "-4t-15"
+   ],
+   "hints": [
+    "What whole piece will replace $x$?",
+    "Keep the sign of the multiplier when you open the parentheses."
+   ],
+   "answer": "$-4t-15$"
+  },
+  {
+   "problem": "For $f(x) = 45-9x$, which input gives an output of zero?",
+   "level": "medium",
+   "functions": {
+    "f(x)": "45-9x"
+   },
+   "check": "f(x)=0",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "hints": [
+    "Which side of the equals sign can you fill with the known output?",
+    "Try adding $9x$ to both sides so the term with the unknown is positive."
+   ],
+   "answer": "$x=5$"
+  },
+  {
+   "problem": "For $f(x) = \\frac{8}{3x+21}$, find the real input to leave out of the domain.",
+   "level": "medium",
+   "functions": {
+    "f(x)": "\\frac{8}{3x+21}"
+   },
+   "check": "3x+21=0",
+   "answers": [
+    {
+     "x": "-7"
+    }
+   ],
+   "hints": [
+    "Which part of the fraction decides whether you can divide?",
+    "Write an equation for that part to be zero."
+   ],
+   "answer": "Leave out $x=-7$."
+  },
+  {
+   "problem": "For $f(x) = x^2-13$, find all real inputs that give an output of $51$.",
+   "level": "exam",
+   "functions": {
+    "f(x)": "x^2-13"
+   },
+   "check": "f(x)=51",
+   "answers": [
+    {
+     "x": "8"
+    },
+    {
+     "x": "-8"
+    }
+   ],
+   "hints": [
+    "Undo the subtraction before you look for a square.",
+    "What happens to a square if you change the sign of its input?"
+   ],
+   "answer": "$x=8$ or $x=-8$"
+  },
+  {
+   "problem": "For $f(x) = (x-9)^2$, find every $x$ for which $f(x)=f(x+6)$.",
+   "level": "contest",
+   "functions": {
+    "f(x)": "(x-9)^2"
+   },
+   "check": "f(x)=f(x+6)",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ],
+   "hints": [
+    "Write out the two quantities being squared. How far apart are they?",
+    "If two different real numbers have equal squares, what is their sum?"
+   ],
+   "answer": "$x=6$. The quantities being squared are $-3$ and $3$."
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "problem": "$f(x) = x^2+14$",
+   "ask": "What is $f(-3)$?",
+   "choices": [
+    "$5$",
+    "$23$",
+    "$8$",
+    "$-23$"
+   ],
+   "right": 2,
+   "why": "The square is $(-3)(-3)=9$. Add $14$ to get $23$."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = 8x-7$",
+   "ask": "Which expression equals $f(a+2)$ for every real $a$?",
+   "choices": [
+    "$8a-5$",
+    "$8a+16$",
+    "$8a+9$",
+    "$8a-23$"
+   ],
+   "right": 3,
+   "why": "The eight multiplies the whole input. You get $8(a+2)-7=8a+16-7=8a+9$."
+  },
+  {
+   "kind": "method",
+   "problem": "For $f(x) = 12-6x$, which first line asks for an input that gives zero?",
+   "choices": [
+    "$f(0)=12-6(0)$",
+    "$12-6x=0$",
+    "$12-6x=x$",
+    "$12-6(0)=x$"
+   ],
+   "right": 2,
+   "why": "You know the output is zero. Keep the input as $x$ and set its rule equal to zero."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = \\frac{x-14}{x+6}$",
+   "ask": "Which inputs must you leave out of the real domain?",
+   "choices": [
+    "Only fourteen",
+    "Only six",
+    "Both fourteen and negative six",
+    "Only negative six"
+   ],
+   "right": 4,
+   "why": "At negative six the denominator is zero. At fourteen only the numerator is zero, so the fraction has the allowed output zero."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = \\sqrt{17-x}$",
+   "ask": "In words, which real inputs can you use?",
+   "choices": [
+    "All numbers less than or equal to seventeen",
+    "All numbers less than seventeen",
+    "All numbers greater than or equal to seventeen",
+    "All nonnegative numbers"
+   ],
+   "right": 1,
+   "why": "The number under a real square root must be zero or positive. At seventeen it is zero. Above seventeen it is negative."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x) = x^2$",
+   "ask": "You find $f(-6)=36$ and $f(6)=36$. What do those results tell you?",
+   "choices": [
+    "The rule fails because an output repeats.",
+    "The input $36$ has two outputs.",
+    "Two different inputs each have the same single output.",
+    "Only the positive input belongs to the domain."
+   ],
+   "right": 3,
+   "why": "Look at one input at a time. Each gives exactly one output, as a function requires."
+  }
+ ]
+}

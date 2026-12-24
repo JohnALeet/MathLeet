@@ -539,7 +539,7 @@ function hint(card, upTo) {
   const left = every.filter(h => h.hidden).length, ask = card.querySelector(".ask");
   ask.querySelector("button").hidden = !left;
   ask.querySelector("span").textContent = !left ? steps.length ? "That was the last hint. The closed steps below show the rest." : "That was the last hint. Say “show me why” for the rest."
-    : card.classList.contains("here") ? `Double-tap the same spot on your page for ${left < every.length ? "another" : "a"} hint` : "Want a hint?";
+    : left < every.length ? "Want another hint?" : "Want a hint?";
   if (upTo) every[Math.min(upTo, every.length) - 1].scrollIntoView({ block: "center" });
 }
 all(".lines").forEach(card => {

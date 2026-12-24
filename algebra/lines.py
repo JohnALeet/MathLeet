@@ -3,6 +3,8 @@
   truth(line, values)      whether an equation, an inequality or several of them hold: "2x+3=11", "x=2 \\text{ or } x=-1", "x+y=3 \\\\ x-y=1"
   value(expression, values)
   same(before, after, answers)      whether both lines say the same, tried at the answers and at many other values
+"functions": {"f(x)": "2x+3", "f^{-1}(x)": "\\frac{x-3}{2}"} says which letters are functions. Then f(3), f(g(x)), (f \\circ g)(x) and f^{-1}(5) are worked out. Any other letter before a parenthesis is multiplied.
+"given": "x > 0" says where the lines are meant to hold. Numbers are tried only there. "a = \\log_2(3)" in it names a value, so a stands for that number.
 It reads the LaTeX the page shows, so the check and the page can't drift apart.
 """
 import cmath
@@ -25,6 +27,17 @@ MARK = re.compile(r"\\(?:p\{[\w:-]+\}|x)\{")
 
 class Unreadable(ValueError):
     pass
+
+
+def known(functions):
+    """{"f": ("x", "2x+3")} from {"f(x)": "2x+3"}. The names go in with the values of the letters."""
+    out = {}
+    for name, rule in (functions or {}).items():
+        m = re.fullmatch(r"([A-Za-z])(\^\{-1\})?\(([A-Za-z])\)", name.replace(" ", ""))
+        if not m or m[1] == m[3]:
+            raise Unreadable(f"write a function as f(x) or f^{{-1}}(x), not {name}")
+        out[m[1] + (m[2] or "")] = (m[3], rule)
+    return out
 
 
 def bare(tex):
@@ -112,6 +125,42 @@ class Reader:
             raise Unreadable("put a negative power in braces")
         return self.piece()
 
+    def function(self):
+        """The name of the function that comes next, or None. f^{-1} is the inverse, not 1 over f."""
+        t = self.peek()
+        if t is None or not any(k[0] == t and isinstance(v, tuple) for k, v in self.values.items()):
+            return None
+        name = self.take()
+        if self.t[self.at:self.at + 5] == ["^", "{", "-", "1", "}"]:
+            self.at += 5
+            name += "^{-1}"
+        if name not in self.values:
+            raise Unreadable(f"no rule is given for {name}")
+        return name
+
+    def apply(self, names):
+        if self.peek() != "(":
+            raise Unreadable(f"{names[-1]} is a function, so it needs parentheses after it: {' '.join(self.t)}")
+        v = self.group("(", ")")
+        for name in reversed(names):   # the one written last works first
+            letter, rule = self.values[name]
+            v = Reader(bare(rule), {**{k: f for k, f in self.values.items() if isinstance(f, tuple)}, letter: v}).all()
+        return v
+
+    def chain(self):
+        """The functions in (f \\circ g), or None if that isn't what comes next."""
+        start, names = self.at, []
+        self.take("(")
+        while name := self.function():
+            names.append(name)
+            if self.peek() != "\\circ":
+                break
+            self.take()
+        if len(names) > 1 and self.peek() == ")":
+            self.take()
+            return names
+        self.at = start
+
     def group(self, a, b):
         self.take(a)
         bars, self.bars = self.bars, 0
@@ -123,6 +172,10 @@ class Reader:
     def piece(self):
         t = self.peek()
         pairs = {"(": ")", "[": "]", "{": "}", "\\{": "\\}"}
+        if name := self.function():
+            return self.apply([name])
+        if t == "(" and "\\circ" in self.t and (names := self.chain()):
+            return self.apply(names)
         if t in pairs:
             return self.group(t, pairs[t])
         self.take()
@@ -250,32 +303,40 @@ def letters(tex):
     return sorted(set(re.findall(r"[A-Za-z](?:_(?:\w|\{\w+\}))?", tex)))
 
 
-def points(names, answers, seed=1, n=60):
-    """Values to try: every answer (its free letters filled in at random), numbers close to each answer, then others."""
+def points(names, answers, seed=1, n=60, functions=None, given=None):
+    """Values to try: every answer (its free letters filled in at random), numbers close to each answer, then others. Only where given holds."""
+    rules = known(functions)
     r = random.Random(seed)
     some = lambda: r.choice([r.randint(-9, 9), round(r.uniform(-9, 9), 3), round(r.uniform(0, 4), 3)])
     out = []
     for a, _ in itertools.product(answers, range(6)):
         p = {k: some() for k in names if k not in a}
         try:
-            full = {**p, **{k: value(str(v), p) for k, v in a.items()}}
+            full = {**p, **{k: value(str(v), {**p, **rules}) for k, v in a.items()}}
         except ZeroDivisionError:
             continue
         out.append(full)
         out += [{**full, k: full[k] + d} for k in a for d in (1, -1, 0.01, -0.01)]
     grid = [{names[0]: k} for k in range(-30, 31)] if n and len(names) == 1 else []
-    return out + grid + [{k: some() for k in names} for _ in range(n)]
+    out += grid + [{k: some() for k in names} for _ in range(n * (5 if given else 1))]
+    named = [m for part in statements(given)[0] if (m := re.fullmatch(r"([A-Za-z])\s*=(.+)", part))] if given else []
+    for p in out if named else []:
+        for m in named:
+            p[m[1]] = value(m[2], {**p, **rules})
+    return [p for p in out if truth(given, {**p, **rules})] if given else out
 
 
-def same(before, after, answers=(), only=False):
+def same(before, after, answers=(), only=False, functions=None, given=None):
     """None if both lines say the same everywhere we look, or a sentence about where they don't. only: the second may allow more (squaring)."""
-    names = sorted(set(letters(before)) | set(letters(after)) | {k for a in answers for k in a})
+    rules = known(functions)
+    names = sorted((set(letters(before)) | set(letters(after)) | (set(letters(given)) if given else set()) | {k for a in answers for k in a}) - {k[0] for k in rules})
     names = [n for n in names if not (n in ("i", "e") and not any(n in a for a in answers))]
     said, tried = is_statement(before), 0
     if said != is_statement(after):
         return "one line has an equals sign and the other doesn't"
-    for p in points(names, answers):
+    for p in points(names, answers, functions=functions, given=given):
         at = ", ".join(f"{k} = {v}" for k, v in p.items())
+        p = {**p, **rules}
         if said:
             a, b = truth(before, p), truth(after, p)
             if a and not b or b and not a and not only:
@@ -292,15 +353,28 @@ def same(before, after, answers=(), only=False):
     return None if tried else "there was no value at which both could be worked out"
 
 
-def answered(problem, answers):
+def vanishing(tex, values):
+    """27^{-41} and 9^{-39} are both nearly 0, but not equal. True if that is all that makes an equation look right."""
+    for sides, signs in (split(s) for group in statements(tex) for s in group):
+        if signs == ["="]:
+            a, b = (abs(Reader(side.replace("\\pm", "+"), values).all()) for side in sides)
+            if 0 < a < 1e-7 and 0 < b < 1e-7 and abs(a - b) > 1e-6 * max(a, b):
+                return True
+    return False
+
+
+def answered(problem, answers, functions=None, given=None):
     """None if the answers hold and no other simple number does, or a sentence about what is wrong."""
-    names = [n for n in letters(problem) if n not in ("i", "e")]
+    rules = known(functions)
+    names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
+    if given and not all(truth(given, {k: value(str(v), {}) for k, v in a.items()}) for a in answers if not any(letters(str(v)) for v in a.values())):
+        return f"an answer is outside {given}"
     for p in points(names, answers, n=0)[:: 1 + 4 * max(1, len(answers[0]) if answers else 1)]:
-        if not truth(problem, p):
+        if not truth(problem, {**p, **rules}):
             return f"{p} doesn't solve it"
     if len(names) == 1 and not re.search(r"[<>]|\\[lg]e", problem):
-        k, known = names[0], [value(str(a[names[0]]), {}) for a in answers]
+        k, right = names[0], [value(str(a[names[0]]), {}) for a in answers]
         for x in sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)}):
-            if truth(problem, {k: x}) and not any(close(x, v) for v in known):
+            if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x})) and not any(close(x, v) for v in right):
                 return f"{k} = {x} solves it too"
     return None

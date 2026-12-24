@@ -1,0 +1,547 @@
+{
+ "kind": "section",
+ "section": "14.2",
+ "topic": "Evaluating Expressions With Radicals",
+ "skill": "simplify nested roots",
+ "goal": "Find the exact value of a root inside a root by recognizing a square and choosing its nonnegative root.",
+ "useful": {
+  "why": "A decimal can hide a sum as simple as $1+\\sqrt{2}$. If you can write the expression under the outer root as a square, you can find its value without rounding.",
+  "when": "Look for a number plus or minus twice a square root, all under another root. Try to find two nonnegative numbers whose sum gives the plain number and whose product gives the number under the inner root.",
+  "where": [
+   [
+    "Tiling",
+    "A square tile has an exact area of $11+2\\sqrt{30}$ square centimeters. Recognizing the area as a square gives you the edge length, $\\sqrt{6}+\\sqrt{5}$ centimeters."
+   ],
+   [
+    "Motion",
+    "A cart of mass $2$ kilograms has translational kinetic energy $13-4\\sqrt{10}$ joules. From $E=\\frac{1}{2}mv^2$, its speed is $\\sqrt{8}-\\sqrt{5}$ meters per second. Speed is nonnegative even if the cart moves to the left."
+   ],
+   [
+    "Navigation",
+    "Two straight legs of a route have squared lengths $6+2\\sqrt{5}$ and $6-2\\sqrt{5}$ in square kilometers. If you travel each leg once, their lengths add to exactly $2\\sqrt{5}$ kilometers. You can find the total without rounding either length."
+   ]
+  ],
+  "without": "You could estimate each root, but you might miss two equal terms that cancel exactly."
+ },
+ "idea": "\\sqrt{\\p{sum}{a+b}+2\\sqrt{\\p{product}{ab}}}=\\sqrt{\\p{square}{(\\sqrt{a}+\\sqrt{b})^2}}=\\p{root}{\\sqrt{a}+\\sqrt{b}}",
+ "inwords": "For nonnegative $a$ and $b$, squaring the sum of their roots gives $a+b$ plus twice the root of their product. You can read the same pattern backwards. With a minus sign, put the larger root first so the answer is nonnegative.",
+ "pieces": [
+  {
+   "id": "sum",
+   "tex": "\\p{sum}{a+b}",
+   "name": "the sum",
+   "means": "The two square terms give the plain number."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{ab}",
+   "name": "the product",
+   "means": "After you write the middle term as twice a root, its radicand is the product you need."
+  },
+  {
+   "id": "square",
+   "tex": "\\p{square}{(\\sqrt{a}+\\sqrt{b})^2}",
+   "name": "the hidden square",
+   "means": "Its two cross terms are equal. Together they give $2\\sqrt{ab}$."
+  },
+  {
+   "id": "root",
+   "tex": "\\p{root}{\\sqrt{a}+\\sqrt{b}}",
+   "name": "the nonnegative root",
+   "means": "This is the number whose square you found. For a difference, check its sign first."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "sum",
+    "product"
+   ],
+   "to": "square",
+   "how": "For a whole number pair, list factor pairs of the product until one has the required sum. Use their roots inside the parentheses and copy the sign of the middle term."
+  },
+  {
+   "from": [
+    "square"
+   ],
+   "to": "root",
+   "how": "Take the outer root. A sum of two real square roots is nonnegative. For a difference, take the larger root minus the smaller."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "root"
+   ],
+   "to": "square",
+   "how": "Square the entire sum or difference, including its middle term."
+  },
+  {
+   "from": [
+    "square"
+   ],
+   "to": "sum",
+   "how": "Square each root separately and add those two terms to recover the plain number."
+  },
+  {
+   "from": [
+    "square"
+   ],
+   "to": "product",
+   "how": "Multiply the two radicands. The two cross terms give twice the root of that product, with the sign from the parentheses."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.5",
+   "why": "The square root symbol asks for the nonnegative number whose square is the radicand. That tells you which difference to keep."
+  },
+  {
+   "to": "14.1",
+   "why": "Squaring a sum of radicals gives you the pattern to look for under an outer root."
+  },
+  {
+   "to": "14.3",
+   "why": "Changing just the sign between the same two terms gives a conjugate. You will see such a pair in the last example."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Where the middle term comes from",
+   "problem": "Square $(\\sqrt{5}+\\sqrt{2})^2$. Both radicands are positive, so you can multiply their real roots.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(\\sqrt{5}+\\sqrt{2})^2}",
+     "after": "\\x{(\\sqrt{5}+\\sqrt{2})(\\sqrt{5}+\\sqrt{2})}",
+     "legal": "squaring means multiplying a number by itself"
+    },
+    {
+     "do": "Use each term in the first factor.",
+     "kind": "expand",
+     "before": "\\x{(\\sqrt{5}+\\sqrt{2})(\\sqrt{5}+\\sqrt{2})}",
+     "after": "\\x{\\sqrt{5}(\\sqrt{5}+\\sqrt{2})+\\sqrt{2}(\\sqrt{5}+\\sqrt{2})}",
+     "legal": "each term multiplies the whole second factor"
+    },
+    {
+     "do": "Open the first product.",
+     "kind": "expand",
+     "before": "\\x{\\sqrt{5}(\\sqrt{5}+\\sqrt{2})}+\\sqrt{2}(\\sqrt{5}+\\sqrt{2})",
+     "after": "\\x{(\\sqrt{5})^2+\\sqrt{5}\\sqrt{2}}+\\sqrt{2}(\\sqrt{5}+\\sqrt{2})",
+     "legal": "the factor $\\sqrt{5}$ multiplies both terms"
+    },
+    {
+     "do": "Open the other product.",
+     "kind": "expand",
+     "before": "(\\sqrt{5})^2+\\sqrt{5}\\sqrt{2}+\\x{\\sqrt{2}(\\sqrt{5}+\\sqrt{2})}",
+     "after": "(\\sqrt{5})^2+\\sqrt{5}\\sqrt{2}+\\x{\\sqrt{2}\\sqrt{5}+(\\sqrt{2})^2}",
+     "legal": "the factor $\\sqrt{2}$ multiplies both terms"
+    },
+    {
+     "do": "Read off the two squares.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{5})^2}+\\sqrt{5}\\sqrt{2}+\\sqrt{2}\\sqrt{5}+\\x{(\\sqrt{2})^2}",
+     "after": "\\x{5}+\\sqrt{5}\\sqrt{2}+\\sqrt{2}\\sqrt{5}+\\x{2}",
+     "legal": "the square of a real square root gives its radicand"
+    },
+    {
+     "do": "Collect the two cross terms.",
+     "kind": "rewrite",
+     "before": "5+\\x{\\sqrt{5}\\sqrt{2}+\\sqrt{2}\\sqrt{5}}+2",
+     "after": "5+\\x{2\\sqrt{5}\\sqrt{2}}+2",
+     "legal": "reversing the factors does not change their product"
+    },
+    {
+     "do": "Multiply the roots.",
+     "kind": "evaluate",
+     "before": "5+2\\x{\\sqrt{5}\\sqrt{2}}+2",
+     "after": "5+2\\x{\\sqrt{10}}+2",
+     "legal": "both radicands are nonnegative and $5\\cdot2=10$"
+    },
+    {
+     "do": "Collect the plain numbers.",
+     "kind": "evaluate",
+     "before": "\\x{5+2\\sqrt{10}+2}",
+     "after": "\\x{7+2\\sqrt{10}}",
+     "legal": "you can add the terms in any order and $5+2=7$",
+     "then": "The same two numbers gave you a sum of $7$ and a product of $10$."
+    }
+   ],
+   "end": "Check the original square: its end terms give $5+2=7$, and its two cross terms give $2\\sqrt{10}$."
+  },
+  {
+   "title": "Find the square from its middle term",
+   "problem": "Find $\\sqrt{7+4\\sqrt{3}}$. You need the nonnegative root.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Take out the factor of two you expect in a middle term.",
+     "kind": "rewrite",
+     "before": "\\sqrt{7+\\x{4\\sqrt{3}}}",
+     "after": "\\sqrt{7+\\x{2(2\\sqrt{3})}}",
+     "legal": "$4=2\\cdot2$"
+    },
+    {
+     "do": "Put the remaining factor inside the inner root.",
+     "kind": "rewrite",
+     "before": "\\sqrt{7+2\\x{(2\\sqrt{3})}}",
+     "after": "\\sqrt{7+2\\x{\\sqrt{12}}}",
+     "legal": "$2\\sqrt{3}$ is positive and its square is $4\\cdot3=12$",
+     "then": "You need a pair with product $12$ and sum $7$. The pairs $1,12$ and $2,6$ miss the sum. The pair $4,3$ fits."
+    },
+    {
+     "do": "Show the pair in both places.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{7}+2\\sqrt{\\x{12}}}",
+     "after": "\\sqrt{\\x{4+3}+2\\sqrt{\\x{4\\cdot3}}}",
+     "legal": "$4+3=7$ and $4\\cdot3=12$"
+    },
+    {
+     "do": "Read the inside as a square.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{4+3+2\\sqrt{4\\cdot3}}}",
+     "after": "\\sqrt{\\x{(\\sqrt{4}+\\sqrt{3})^2}}",
+     "legal": "the square terms give $4+3$ and the two cross terms give $2\\sqrt{4\\cdot3}$"
+    },
+    {
+     "do": "Take the outer root.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{(\\sqrt{4}+\\sqrt{3})^2}}",
+     "after": "\\x{\\sqrt{4}+\\sqrt{3}}",
+     "legal": "the sum of the two roots is nonnegative"
+    },
+    {
+     "do": "Evaluate the whole number root.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{4}}+\\sqrt{3}",
+     "after": "\\x{2}+\\sqrt{3}",
+     "legal": "2 is nonnegative and its square is 4"
+    }
+   ],
+   "end": "Check the original root: $2+\\sqrt{3}$ is positive and its square is $4+3+4\\sqrt{3}$."
+  },
+  {
+   "title": "Put the larger root first",
+   "problem": "Find $\\sqrt{11-2\\sqrt{28}}$. The square root must be nonnegative.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Look for factors of $28$ that add to $11$.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{11}-2\\sqrt{\\x{28}}}",
+     "after": "\\sqrt{\\x{7+4}-2\\sqrt{\\x{7\\cdot4}}}",
+     "legal": "$7+4=11$ and $7\\cdot4=28$"
+    },
+    {
+     "do": "Use a difference to get a negative middle term.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{7+4-2\\sqrt{7\\cdot4}}}",
+     "after": "\\sqrt{\\x{(\\sqrt{7}-\\sqrt{4})^2}}",
+     "legal": "the two square terms are positive and each cross term is $-\\sqrt{7}\\sqrt{4}$"
+    },
+    {
+     "do": "Keep the nonnegative difference.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{(\\sqrt{7}-\\sqrt{4})^2}}",
+     "after": "\\x{\\sqrt{7}-\\sqrt{4}}",
+     "legal": "$7>4$ gives $\\sqrt{7}>\\sqrt{4}$"
+    },
+    {
+     "do": "Evaluate the smaller root.",
+     "kind": "evaluate",
+     "before": "\\sqrt{7}-\\x{\\sqrt{4}}",
+     "after": "\\sqrt{7}-\\x{2}",
+     "legal": "2 is the nonnegative number whose square is 4"
+    }
+   ],
+   "end": "Check the original root: $\\sqrt{7}-2$ is positive and its square is $11-4\\sqrt{7}=11-2\\sqrt{28}$."
+  },
+  {
+   "title": "Read each outer root before you add",
+   "problem": "Find $\\sqrt{3+2\\sqrt{2}}+\\sqrt{3-2\\sqrt{2}}$. Each outer root asks for a nonnegative value.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Show the same pair in each plain number.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{3}+2\\sqrt{2}}+\\sqrt{\\x{3}-2\\sqrt{2}}",
+     "after": "\\sqrt{\\x{2+1}+2\\sqrt{2}}+\\sqrt{\\x{2+1}-2\\sqrt{2}}",
+     "legal": "$2+1=3$",
+     "then": "Their product is $2$. Since the root of $1$ is $1$, the two terms to put in parentheses are $\\sqrt{2}$ and $1$."
+    },
+    {
+     "do": "Find the square with the plus sign.",
+     "kind": "rewrite",
+     "before": "\\sqrt{\\x{2+1+2\\sqrt{2}}}+\\sqrt{2+1-2\\sqrt{2}}",
+     "after": "\\sqrt{\\x{(\\sqrt{2}+1)^2}}+\\sqrt{2+1-2\\sqrt{2}}",
+     "legal": "the two square terms give $2+1$ and the middle term is $2\\sqrt{2}$"
+    },
+    {
+     "do": "Find the square with the minus sign.",
+     "kind": "rewrite",
+     "before": "\\sqrt{(\\sqrt{2}+1)^2}+\\sqrt{\\x{2+1-2\\sqrt{2}}}",
+     "after": "\\sqrt{(\\sqrt{2}+1)^2}+\\sqrt{\\x{(\\sqrt{2}-1)^2}}",
+     "legal": "the square terms stay the same and subtracting gives the middle term $-2\\sqrt{2}$"
+    },
+    {
+     "do": "Take the two nonnegative roots.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{(\\sqrt{2}+1)^2}}+\\x{\\sqrt{(\\sqrt{2}-1)^2}}",
+     "after": "\\x{(\\sqrt{2}+1)}+\\x{(\\sqrt{2}-1)}",
+     "legal": "both quantities in parentheses are positive since $\\sqrt{2}>1$"
+    },
+    {
+     "do": "Group like terms.",
+     "kind": "rewrite",
+     "before": "\\x{(\\sqrt{2}+1)+(\\sqrt{2}-1)}",
+     "after": "\\x{(\\sqrt{2}+\\sqrt{2})+(1-1)}",
+     "legal": "you can regroup a sum while keeping each term with its sign"
+    },
+    {
+     "do": "Subtract the ones.",
+     "kind": "evaluate",
+     "before": "(\\sqrt{2}+\\sqrt{2})+\\x{(1-1)}",
+     "after": "(\\sqrt{2}+\\sqrt{2})+\\x{0}",
+     "legal": "$1-1=0$"
+    },
+    {
+     "do": "Drop the zero.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{2}+\\sqrt{2})+0}",
+     "after": "\\x{\\sqrt{2}+\\sqrt{2}}",
+     "legal": "adding zero leaves the sum unchanged"
+    },
+    {
+     "do": "Count the roots that remain.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{2}+\\sqrt{2}}",
+     "after": "\\x{2\\sqrt{2}}",
+     "legal": "the two terms are equal"
+    }
+   ],
+   "end": "Check against the two original roots: the positive numbers $\\sqrt{2}+1$ and $\\sqrt{2}-1$ square to $3+2\\sqrt{2}$ and $3-2\\sqrt{2}$, and their sum is $2\\sqrt{2}$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Expand $(\\sqrt{11}+\\sqrt{3})^2$. Both roots are real because their radicands are positive.",
+   "answers": [],
+   "lines": [
+    "(\\sqrt{11}+\\sqrt{3})^2",
+    "\\x{(\\sqrt{11})^2+2\\sqrt{11}\\sqrt{3}+(\\sqrt{3})^2}",
+    "11+2\\sqrt{11}\\sqrt{3}+3",
+    "11+2\\sqrt{33}+3",
+    "14+2\\sqrt{33}"
+   ],
+   "move": "The square is outside the parentheses. Write the two squares and the middle term before you simplify any roots."
+  },
+  {
+   "problem": "Find $\\sqrt{13+2\\sqrt{42}}$. Take the nonnegative root.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{13+2\\sqrt{42}}",
+    "\\sqrt{\\x{7+6}+2\\sqrt{\\x{7\\cdot6}}}",
+    "\\sqrt{(\\sqrt{7}+\\sqrt{6})^2}",
+    "\\sqrt{7}+\\sqrt{6}"
+   ],
+   "move": "Keep the outer root in place. Splitting it across the plus sign would give an extra cross term when you squared your answer. Look for a pair with product $42$ and sum $13$ instead."
+  },
+  {
+   "problem": "Find $\\sqrt{11+6\\sqrt{2}}$. Use the nonnegative root.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{11+6\\sqrt{2}}",
+    "\\sqrt{11+\\x{2(3\\sqrt{2})}}",
+    "\\sqrt{11+2\\x{\\sqrt{18}}}",
+    "\\sqrt{\\x{9+2}+2\\sqrt{\\x{9\\cdot2}}}",
+    "\\sqrt{\\x{(\\sqrt{9}+\\sqrt{2})^2}}",
+    "\\sqrt{9}+\\sqrt{2}",
+    "3+\\sqrt{2}"
+   ],
+   "move": "First show the factor of two. What is left is $3\\sqrt{2}$, which is $\\sqrt{18}$, so the product you need is $18$ and not $2$. The factor pairs of $18$ have sums $19$, $11$ and $9$. Keep the one with sum $11$."
+  },
+  {
+   "problem": "Simplify $\\sqrt{(3-\\sqrt{13})^2}$. The quantity being squared is negative.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{(3-\\sqrt{13})^2}",
+    "\\x{-(3-\\sqrt{13})}",
+    "\\sqrt{13}-3"
+   ],
+   "move": "Compare $3^2$ with $13$ first. The outer root gives the magnitude of the difference, so you need its opposite."
+  },
+  {
+   "problem": "A square patch has area $17-2\\sqrt{60}$ square meters. What is its side length in meters? A length is nonnegative.",
+   "given": "s>0",
+   "answers": [
+    {
+     "s": "\\sqrt{12}-\\sqrt{5}"
+    }
+   ],
+   "lines": [
+    "s=\\sqrt{17-2\\sqrt{60}}",
+    "s=\\sqrt{\\x{12+5}-2\\sqrt{\\x{12\\cdot5}}}",
+    "s=\\sqrt{(\\sqrt{12}-\\sqrt{5})^2}",
+    "s=\\sqrt{12}-\\sqrt{5}",
+    "s=2\\sqrt{3}-\\sqrt{5}"
+   ],
+   "move": "Name the side length $s$. Its square is the area, so write $s$ as the positive root of the area. Look for two factors of $60$ whose sum is $17$."
+  },
+  {
+   "problem": "Find $\\sqrt{14+2\\sqrt{33}}-\\sqrt{14-2\\sqrt{33}}$. Both roots mean the nonnegative value.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{14+2\\sqrt{33}}-\\sqrt{14-2\\sqrt{33}}",
+    "\\sqrt{\\x{11+3}+2\\sqrt{33}}-\\sqrt{\\x{11+3}-2\\sqrt{33}}",
+    "\\sqrt{(\\sqrt{11}+\\sqrt{3})^2}-\\sqrt{(\\sqrt{11}-\\sqrt{3})^2}",
+    "(\\sqrt{11}+\\sqrt{3})-(\\sqrt{11}-\\sqrt{3})",
+    "\\sqrt{11}+\\sqrt{3}-\\sqrt{11}+\\sqrt{3}",
+    "2\\sqrt{3}"
+   ],
+   "move": "The two radicands differ only in sign, so find the pair just once. Keep parentheses around the second root's value until you have applied the minus sign."
+  }
+ ],
+ "rewrites": [
+  "power-of-sum",
+  "distribute",
+  "like-terms",
+  "root-of-square",
+  "root-of-sum",
+  "minus-parens"
+ ],
+ "paper": [
+  {
+   "problem": "Expand $(\\sqrt{13}+\\sqrt{2})^2$. Both radicands are positive.",
+   "level": "easy",
+   "hints": [
+    "Which product occurs twice when you multiply the sum by itself?",
+    "Write the two square terms on either side of the doubled product."
+   ],
+   "answer": "$15+2\\sqrt{26}$",
+   "check": [
+    "(\\sqrt{13}+\\sqrt{2})^2",
+    "15+2\\sqrt{26}"
+   ]
+  },
+  {
+   "problem": "Find $\\sqrt{12+2\\sqrt{35}}$. Use the nonnegative root.",
+   "level": "easy",
+   "hints": [
+    "What product does the middle term tell you to look for?",
+    "List positive factor pairs of that product. Check their sums against the plain term."
+   ],
+   "answer": "$\\sqrt{7}+\\sqrt{5}$",
+   "check": [
+    "\\sqrt{12+2\\sqrt{35}}",
+    "\\sqrt{7}+\\sqrt{5}"
+   ]
+  },
+  {
+   "problem": "Find $\\sqrt{19-2\\sqrt{78}}$. Use the nonnegative root.",
+   "level": "medium",
+   "hints": [
+    "The minus sign tells you the sign of the cross terms. Does it change the sum of the square terms?",
+    "After you find the factor pair, compare its roots before choosing their order."
+   ],
+   "answer": "$\\sqrt{13}-\\sqrt{6}$",
+   "check": [
+    "\\sqrt{19-2\\sqrt{78}}",
+    "\\sqrt{13}-\\sqrt{6}"
+   ]
+  },
+  {
+   "problem": "Find $\\sqrt{14+6\\sqrt{5}}$. Use the nonnegative root.",
+   "level": "medium",
+   "hints": [
+    "The middle term needs a factor of two. What is left after you take it out?",
+    "Square what is left to find the product. Look for factors with the required sum."
+   ],
+   "answer": "$3+\\sqrt{5}$",
+   "check": [
+    "\\sqrt{14+6\\sqrt{5}}",
+    "3+\\sqrt{5}"
+   ]
+  },
+  {
+   "problem": "Find $\\sqrt{18+2\\sqrt{65}}+\\sqrt{18-2\\sqrt{65}}$. Both outer roots are nonnegative.",
+   "level": "exam",
+   "hints": [
+    "Can one factor pair account for both middle terms?",
+    "Write a nonnegative value for each root before you collect terms."
+   ],
+   "answer": "$2\\sqrt{13}$",
+   "check": [
+    "\\sqrt{18+2\\sqrt{65}}+\\sqrt{18-2\\sqrt{65}}",
+    "2\\sqrt{13}"
+   ]
+  },
+  {
+   "problem": "Find $\\sqrt{20-6\\sqrt{11}}+\\sqrt{12-2\\sqrt{11}}$. Each square root must be nonnegative.",
+   "level": "contest",
+   "hints": [
+    "For the first root, halve the magnitude of its middle term and square that amount. Which product do you get?",
+    "For each difference, compare the two roots before you remove the outer root. Then add the two differences."
+   ],
+   "answer": "$2\\sqrt{11}-4$",
+   "check": [
+    "\\sqrt{20-6\\sqrt{11}}+\\sqrt{12-2\\sqrt{11}}",
+    "2\\sqrt{11}-4"
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want to write $\\sqrt{17+4\\sqrt{15}}$ as $\\sqrt{a}+\\sqrt{b}$ with $a,b\\geq0$. Which sum and product must you match?",
+   "choices": [
+    "$a+b=17$, $ab=15$",
+    "$a+b=17$, $ab=60$",
+    "$a+b=17$, $ab=240$",
+    "$a+b=60$, $ab=17$"
+   ],
+   "right": 2,
+   "why": "The middle term is $2\\sqrt{ab}$. Half of $4\\sqrt{15}$ is $2\\sqrt{15}$, whose square is $60$. The plain term still gives the sum $17$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value has both the right square and the right sign?",
+   "problem": "$\\sqrt{15-2\\sqrt{44}}$",
+   "choices": [
+    "$2-\\sqrt{11}$",
+    "$\\sqrt{11}+2$",
+    "$\\sqrt{11}-2$",
+    "$\\sqrt{15}-\\sqrt{2\\sqrt{44}}$"
+   ],
+   "right": 3,
+   "why": "The pair is $11,4$. The minus sign gives a difference, and $\\sqrt{11}>2$. Reversing the difference gives the same square but a negative value."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expansion keeps all the products?",
+   "problem": "$(\\sqrt{17}+\\sqrt{3})^2$",
+   "choices": [
+    "$20$",
+    "$20+\\sqrt{51}$",
+    "$20+2\\sqrt{20}$",
+    "$20+2\\sqrt{51}$"
+   ],
+   "right": 4,
+   "why": "The squares give $17+3=20$. Each cross term is $\\sqrt{17}\\sqrt{3}=\\sqrt{51}$, and there are two."
+  },
+  {
+   "kind": "choose",
+   "ask": "What remains after you subtract?",
+   "problem": "$\\sqrt{10+2\\sqrt{21}}-\\sqrt{10-2\\sqrt{21}}$",
+   "choices": [
+    "$2\\sqrt{3}$",
+    "$2\\sqrt{7}$",
+    "$0$",
+    "$\\sqrt{3}$"
+   ],
+   "right": 1,
+   "why": "The roots are $\\sqrt{7}+\\sqrt{3}$ and $\\sqrt{7}-\\sqrt{3}$. Subtracting the second cancels the two copies of $\\sqrt{7}$ and adds the two copies of $\\sqrt{3}$."
+  }
+ ]
+}
