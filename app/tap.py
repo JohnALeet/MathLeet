@@ -5,6 +5,8 @@
   tap.py read [--keep K] <<'X'   first the problem, then every line as written, one on each row. --keep K takes over the first K lines of the last check, if they are unchanged.
                                  A row without a dollar sign is all LaTeX. Use dollar signs inside a sentence, and start a row that is only words with ".
   tap.py judge '1-2 holds NOTE' '3 recheck NOTE' '4 open'      as soon as some lines are settled. The note is optional and follows the feedback level.
+                                 '2 unclear QUESTION' when a symbol on line 2 can't be read: write \\boxed{?} for it in read, never a guess, and ask which it is.
+                                 Such a line stays unjudged, and the question is shown and spoken with the result.
   tap.py nothing TEXT            there is nothing to check (no new writing, or an accident): says so and ends it. The last check is kept.
   tap.py done NAME --skill S --say TEXT [--show TEXT] [--title T] [--unfinished] [--extra <<'X']
                                  speaks the result and shows it, then builds the quick check page data/lessons/NAME.html from the lines above.
@@ -24,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
 LIVE = DATA / "checking.json"
+UNREAD = r"\boxed{?}"   # stands for a symbol that can't be read
 sys.path.insert(0, str(ROOT / "facet"))
 import tex  # noqa: E402
 
@@ -67,13 +70,17 @@ def speak(text):
 
 def judge(live, verdicts):
     for v in verdicts:
-        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(holds|recheck|open)\b[\s:,.]*(.*)", v.strip(), re.S)
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(holds|recheck|open|unclear)\b[\s:,.]*(.*)", v.strip(), re.S)
         if not m:
-            raise SystemExit(f"write a verdict as '2 holds NOTE', '1-3 holds', '4 recheck' or '5 open', not {v!r}")
+            raise SystemExit(f"write a verdict as '2 holds NOTE', '1-3 holds', '4 recheck', '5 open' or '6 unclear QUESTION', not {v!r}")
         first, last = int(m[1]), int(m[2] or m[1])
         if not 1 <= first <= last <= len(live["lines"]):
             raise SystemExit(f"there are {len(live['lines'])} lines, so not {v!r}")
-        for line in live["lines"][first - 1:last]:
+        for n, line in enumerate(live["lines"][first - 1:last], first):
+            if UNREAD in line["math"] and m[3] not in ("unclear", "open"):
+                raise SystemExit(f"line {n} has a symbol that couldn't be read, so it can't be judged: ask, with '{n} unclear QUESTION'")
+            if m[3] == "unclear" and not (UNREAD in line["math"] and m[4].strip().endswith("?")):
+                raise SystemExit(f"for line {n}, write {UNREAD} in place of the symbol in read, and end with a question, such as 'Is that sign a plus or a minus?'")
             line.update(status=m[3], note=words(m[4].strip()))
 
 
@@ -153,16 +160,21 @@ else:
         raise SystemExit("name the page with letters, digits and dashes")
     extra = json.load(sys.stdin) if a.extra else {}
     states = {x["status"] for x in live["lines"]}
-    status = "recheck" if "recheck" in states else "open" if a.unfinished or "open" in states else "holds"
-    live.update(stage="done", status=status, show=words(a.show or a.say))
+    status = next((s for s in ("recheck", "unclear") if s in states), "open" if a.unfinished or "open" in states else "holds")
+    show, say = a.show or a.say, a.say
+    for line in live["lines"]:   # a question is always asked, also when the result forgets it
+        if line["status"] == "unclear":
+            question = html.unescape(line["note"])
+            show, say = (t if question in t else f"{t} {question}" for t in (show, say))
+    live.update(stage="done", status=status, show=words(show))
     typeset(live)
     save(live)   # on the screen first, then aloud, then the page
-    speak(a.say)
+    speak(say)
     page = DATA / "lessons" / f"{a.name}.json"
     page.parent.mkdir(parents=True, exist_ok=True)
-    item = {"math": live["problem"], "status": status, "skill": a.skill, "here": True, "note": {"holds": "every line holds", "recheck": "one line needs another look", "open": "holds so far, not finished"}[status],
+    item = {"math": live["problem"], "status": status, "skill": a.skill, "here": True, "note": {"holds": "every line holds", "recheck": "one line needs another look", "open": "holds so far, not finished", "unclear": "one symbol is hard to read, so its line isn’t judged yet"}[status],
             "lines": [{k: v for k, v in x.items() if v} for x in live["lines"]], **{k: extra[k] for k in ("hints", "spot") if extra.get(k)}}
-    page.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(a.show or a.say)}</p>", "say": a.say},
+    page.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(show)}</p>", "say": say},
                                 "work": {"items": [item]}}, ensure_ascii=False, indent=1), encoding="utf-8")
     built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(page), str(page.with_suffix(".html"))], capture_output=True, text=True)
     if built.returncode:

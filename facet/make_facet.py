@@ -30,7 +30,7 @@ dollar signs (see tex.py). \\p{id}{...} marks a piece of an equation as the symb
   quiz                [{id, kind: "choose", ask, problem, choices, right, why}]: the same idea with other numbers. The weekly quiz takes it from here if this one was missed or marked unsure.
   uses                library equations behind this problem (library.json). Those named by a rule are added by themselves.
   lean                {lines: [{code, means, paper: the same line in LaTeX, step}], blank: {line, word, also, hint}} or {"none": why}
-  work                a check page: {caption, items: [{math, status: holds|recheck|open, skill, note, lesson, spot: {math, text}, useful, here, photo, lines: [{math: exactly as written, status, note, notation}], hints: [{math, text, say}]}]}.
+  work                a check page: {caption, items: [{math, status: holds|recheck|open|unclear, skill, note, lesson, spot: {math, text}, useful, here, photo, lines: [{math: exactly as written, status, note, notation}], hints: [{math, text, say}]}]}.
                       "skill" is the type of problem in a few words, such as "radius of convergence": use the same words each time, because XP counts by type.
                       Each item opens lesson.html beside this page, or only says how it went if it has no lesson. "notation" says how a line could be written more carefully. Every item, right or wrong, needs a lesson to open,
                       a spot (the exact piece where it breaks down or, if it holds, that makes it work, boxed with \\x{...}, and one small hint to get started) and one line on why it is useful. A list alone (no lines) needs no other facet.
@@ -64,8 +64,8 @@ import tex
 HERE = Path(__file__).resolve().parent
 SAMPLES = 400
 SLOTS = 8   # colors that stay easy to tell apart; later symbols are gray
-STATUS = {"holds": "✓", "recheck": "↻", "open": "?"}
-SPOT = {"holds": "What makes it work", "recheck": "It breaks down here", "open": "Start here"}
+STATUS = {"holds": "✓", "recheck": "↻", "open": "?", "unclear": "?"}   # unclear: a symbol can't be read, so the line isn't judged
+SPOT = {"holds": "What makes it work", "recheck": "It breaks down here", "open": "Start here", "unclear": "One question first"}
 TAPPED = '<b class="tapped">You tapped this one</b>'
 AGAIN = '<p class="lead">Changed a line? Double-tap your page. Every double tap is a new check.</p>'
 SIGNS = {"pm": "±", "ne": "≠", "neq": "≠", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "approx": "≈", "to": "→", "rightarrow": "→", "Rightarrow": "⇒", "implies": "⇒", "Leftrightarrow": "⇔", "iff": "⇔",
@@ -602,6 +602,8 @@ def collect(items, out, uses=None):
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     solved(items, uses, data, now)
     for i in items:
+        if i["status"] == "unclear":
+            continue   # not judged, so it is neither a miss nor fixed
         old = saved.get(i["math"])
         if i["status"] != "holds":
             saved[i["math"]] = {"first": now, **(old or {}), "last": now, "status": i["status"], "lesson": i.get("lesson"), "spot": i.get("spot"), "note": i.get("note", ""), "held": None}
