@@ -1,0 +1,279 @@
+{
+ "kind": "mixed",
+ "chapter": 13,
+ "topic": "Mixed set: Exponents and Logarithms",
+ "items": [
+  {
+   "section": "13.1",
+   "skill": "read exponential rules",
+   "problem": "A ball rebounds to $\\frac{3}{4}$ of the height it fell from on each bounce. It first falls from $256$ cm. Find the peak height $h$ in centimeters after the third bounce.",
+   "check": "h=256(\\frac{3}{4})^3",
+   "answers": [
+    {
+     "h": "108"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 1,
+    "why": "The number of bounces is known. Each bounce acts on the height left by the previous one."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$h = 192$",
+     "$h = 144$",
+     "$h = 108$",
+     "$h = 64$"
+    ],
+    "right": 3,
+    "why": "The successive peaks in centimeters are $256(3/4)=192$, $192(3/4)=144$, and $144(3/4)=108$."
+   }
+  },
+  {
+   "section": "13.4",
+   "skill": "open and combine logs",
+   "problem": "Find the exact value of $x=\\log_6(14)+\\log_6(18)-\\log_6(7)$.",
+   "check": "x=\\log_6(14)+\\log_6(18)-\\log_6(7)",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 5,
+    "why": "The bases match. The plus and minus signs tell you which inputs to multiply and which to divide."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = 2$",
+     "$x = 3$",
+     "$x = 6$",
+     "$x = 36$"
+    ],
+    "right": 1,
+    "why": "The combined input is $14\\cdot18/7=36$. Since $6^2=36$, the log is $2$."
+   }
+  },
+  {
+   "section": "13.2",
+   "skill": "find the exponent",
+   "problem": "Find the real base $b$ for which $\\log_b(64)=-3$, with $b>0$ and $b\\ne1$.",
+   "check": "\\log_b(64)=-3 \\\\ b>0 \\\\ b\\ne1",
+   "answers": [
+    {
+     "b": "\\frac{1}{4}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 3,
+    "why": "The unknown is the base; the input and the exponent are already known."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$b = 4$",
+     "$b = \\frac{1}{8}$",
+     "$b = \\frac{1}{64}$",
+     "$b = \\frac{1}{4}$"
+    ],
+    "right": 4,
+    "why": "$b^{-3}=64$ gives $b^3=1/64$. Its cube root is $1/4$, a positive base different from one."
+   }
+  },
+  {
+   "section": "13.6",
+   "skill": "solve for decay time",
+   "problem": "A probe cools in a room held at $18$ degrees. Its temperature after $t$ minutes is $18+40e^{-t/9}$ degrees. When does it reach $34$ degrees? Find the exact time $t\\ge0$.",
+   "check": "18+40e^{-t/9}=34 \\\\ t\\ge0",
+   "answers": [
+    {
+     "t": "9\\ln(5/2)"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 6,
+    "why": "Only the temperature above room temperature decays. Subtract the room temperature before taking a log."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$t = 9\\ln(20/17)$",
+     "$t = 9\\ln(5/2)$",
+     "$t = 9\\ln(2/5)$",
+     "$t = \\ln(5/2)/9$"
+    ],
+    "right": 2,
+    "why": "The excess temperature falls from $40$ to $16$, so $e^{-t/9}=2/5$. Taking natural logs gives $t=-9\\ln(2/5)=9\\ln(5/2)$ minutes, which is positive."
+   }
+  },
+  {
+   "section": "13.1",
+   "skill": "read exponential rules",
+   "problem": "Solve $8^{x+2}=4^{2x-1}$.",
+   "check": "8^{x+2}=4^{2x-1}",
+   "answers": [
+    {
+     "x": "8"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 2,
+    "why": "Both sides are powers of two, even though neither side has a known numerical value."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = 4$",
+     "$x = 8$",
+     "$x = 5$",
+     "$x = -8$"
+    ],
+    "right": 2,
+    "why": "$2^{3(x+2)}=2^{2(2x-1)}$ gives $3x+6=4x-2$, so $x=8$."
+   }
+  },
+  {
+   "section": "13.3",
+   "skill": "rewrite logarithms",
+   "problem": "Find the exact value of $x=\\frac{\\log_5(19)}{\\log_{25}(19)}$.",
+   "check": "x=\\frac{\\log_5(19)}{\\log_{25}(19)}",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 4,
+    "why": "Both logs have input 19 but different bases. Changing to one base exposes a common factor."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = \\frac{1}{2}$",
+     "$x = 1$",
+     "$x = 2$",
+     "$x = 5$"
+    ],
+    "right": 3,
+    "why": "Change the denominator to $\\log_5(19)/\\log_5(25)$. Dividing cancels the nonzero $\\log_5(19)$ and leaves $\\log_5(25)=2$."
+   }
+  },
+  {
+   "section": "13.5",
+   "skill": "switch between forms",
+   "problem": "Solve $7\\cdot3^{2x-1}=98$ exactly.",
+   "check": "7\\cdot3^{2x-1}=98",
+   "answers": [
+    {
+     "x": "\\frac{1+\\log_3(14)}{2}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 6,
+    "why": "Dividing by seven leaves a power of three equal to fourteen. A base-three log gives the exponent exactly."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = \\frac{1+\\log_3(14)}{2}$",
+     "$x = \\frac{\\log_3(14)-1}{2}$",
+     "$x = 1+\\log_3(14)$",
+     "$x = \\frac{1+\\log_3(98)}{2}$"
+    ],
+    "right": 1,
+    "why": "$3^{2x-1}=14$ gives $2x-1=\\log_3(14)$. Add one before dividing by two."
+   }
+  },
+  {
+   "section": "13.4",
+   "skill": "open and combine logs",
+   "problem": "Solve $\\log_5(x+6)-\\log_5(x-2)=1$ for $x>2$.",
+   "check": "\\log_5(x+6)-\\log_5(x-2)=1 \\\\ x>2",
+   "answers": [
+    {
+     "x": "4"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Apply the multiplier once for each completed interval.",
+     "Rewrite both powers with the same base and compare exponents.",
+     "Turn a single logarithm with a known exponent into a power equation for its base.",
+     "Write logs of different bases as ratios of logs in one base.",
+     "Combine same-base logs into a single log using the product or quotient rule.",
+     "Isolate the exponential term, then take a logarithm to bring down the unknown exponent."
+    ],
+    "right": 5,
+    "why": "The unknown occurs in two log inputs. Their difference gives one log of a quotient."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = 3$",
+     "$x = 6$",
+     "$x = 8$",
+     "$x = 4$"
+    ],
+    "right": 4,
+    "why": "Both inputs are positive for $x>2$. The quotient rule gives $(x+6)/(x-2)=5$, so $x+6=5x-10$ and $x=4$. The inputs are then $10$ and $2$, whose ratio is $5$."
+   }
+  }
+ ]
+}

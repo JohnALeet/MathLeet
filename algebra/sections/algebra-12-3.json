@@ -1,0 +1,563 @@
+{
+ "kind": "section",
+ "section": "12.3",
+ "topic": "AM-GM Inequality with Two Variables",
+ "skill": "compare the average of two numbers with the square root of their product",
+ "goal": "Find a bound for the sum of two nonnegative numbers and check whether the numbers can reach it.",
+ "useful": {
+  "why": "If you know the product of two nonnegative numbers, its square root gives a lower bound for their average. Check whether the numbers can be equal to see whether they can reach that bound.",
+  "when": "Look for two nonnegative terms. If their product stays fixed while the terms change, you get the same lower bound for every sum.",
+  "where": [
+   [
+    "Framing",
+    "A rectangular picture has area $144$ square centimeters. If you can choose any positive side lengths, the least total length around its four edges is $48$ centimeters, reached with a $12$ by $12$ square."
+   ],
+   [
+    "Production",
+    "Starting a batch costs $18$ dollars. Making the items in it costs another $2q^2$ dollars for a batch of $q$ items. If these are the only costs, the cost per item is $18/q+2q$. For positive whole batch sizes, the least is $12$ dollars per item at $q=3$."
+   ],
+   [
+    "Growth",
+    "Two successive annual growth factors are positive and have arithmetic mean $1.05$. With no deposits or withdrawals, you multiply the factors to get the two year factor. It can be at most $1.05^2$, reached when both years have the same growth factor."
+   ]
+  ],
+  "without": "Trying a few pairs can suggest a smallest sum. It leaves open whether a pair you missed has a smaller one."
+ },
+ "idea": "\\p{arithmetic}{\\frac{a+b}{2}}\\ge\\p{geometric}{\\sqrt{ab}}",
+ "inwords": "For two nonnegative real numbers, the arithmetic mean is at least the geometric mean. They match exactly when the two numbers are equal.",
+ "pieces": [
+  {
+   "id": "arithmetic",
+   "tex": "\\p{arithmetic}{\\frac{a+b}{2}}",
+   "name": "arithmetic mean",
+   "means": "Add the two numbers, then halve the sum."
+  },
+  {
+   "id": "geometric",
+   "tex": "\\p{geometric}{\\sqrt{ab}}",
+   "name": "geometric mean",
+   "means": "Multiply the two nonnegative numbers, then take the nonnegative square root."
+  },
+  {
+   "id": "square",
+   "tex": "\\p{square}{(\\sqrt{a}-\\sqrt{b})^2}",
+   "name": "square of the difference",
+   "means": "This square cannot be negative. It is zero exactly when the roots match."
+  },
+  {
+   "id": "gap",
+   "tex": "\\p{gap}{\\frac{a+b}{2}-\\sqrt{ab}}",
+   "name": "gap between the means",
+   "means": "The arithmetic mean minus the geometric mean is half the square of the difference between the roots."
+  },
+  {
+   "id": "equal",
+   "tex": "\\p{equal}{a=b}",
+   "name": "equality condition",
+   "means": "This tells you which pair to try if you want to reach the bound."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "gap",
+   "from": [
+    "square"
+   ],
+   "how": "Expand the square to get $a+b-2\\sqrt{ab}$. Divide by two to get the gap."
+  },
+  {
+   "to": "arithmetic",
+   "from": [
+    "geometric",
+    "gap"
+   ],
+   "how": "Add the gap to the geometric mean. The gap is nonnegative, so the arithmetic mean cannot be smaller."
+  }
+ ],
+ "back": [
+  {
+   "to": "gap",
+   "from": [
+    "arithmetic",
+    "geometric"
+   ],
+   "how": "Subtract the geometric mean from the arithmetic mean to see how far apart they are."
+  },
+  {
+   "to": "equal",
+   "from": [
+    "gap",
+    "square"
+   ],
+   "how": "For a zero gap, the square must be zero. The two square roots then match, so squaring them gives $a=b$. Conversely, $a=b$ makes the square zero."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.5",
+   "why": "For nonnegative factors you can write the root of a product as the product of the roots. That explains the middle term when you expand the square."
+  },
+  {
+   "to": "12.2",
+   "why": "The square of a real number is nonnegative. Here you choose the difference between two roots as that number."
+  },
+  {
+   "to": "12.6",
+   "why": "A lower bound becomes a minimum once you find an allowed input that reaches it."
+  },
+  {
+   "to": "12.4",
+   "why": "Here you compare two numbers. The next section treats longer lists."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Two means for the same pair",
+   "problem": "Compare the arithmetic and geometric means of $4$ and $36$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Add the numbers above the fraction bar.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{4+36}}{2}\\ge\\sqrt{4\\cdot36}",
+     "after": "\\frac{\\x{40}}{2}\\ge\\sqrt{4\\cdot36}",
+     "legal": "the numerator is the sum of the two numbers"
+    },
+    {
+     "do": "Halve the sum.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{40}{2}}\\ge\\sqrt{4\\cdot36}",
+     "after": "\\x{20}\\ge\\sqrt{4\\cdot36}",
+     "legal": "half of $40$ is $20$"
+    },
+    {
+     "do": "Multiply inside the root.",
+     "kind": "evaluate",
+     "before": "20\\ge\\sqrt{\\x{4\\cdot36}}",
+     "after": "20\\ge\\sqrt{\\x{144}}",
+     "legal": "four lots of $36$ make $144$"
+    },
+    {
+     "do": "Take the nonnegative root.",
+     "kind": "evaluate",
+     "before": "20\\ge\\x{\\sqrt{144}}",
+     "after": "20\\ge\\x{12}",
+     "legal": "$12$ is nonnegative and $12^2=144$"
+    }
+   ],
+   "end": "You can check both means backward: $2\\cdot20=4+36$ and $12^2=4\\cdot36$."
+  },
+  {
+   "title": "One number is zero",
+   "problem": "Compare the means of $0$ and $18$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Start under the root this time.",
+     "kind": "evaluate",
+     "before": "\\frac{0+18}{2}\\ge\\sqrt{\\x{0\\cdot18}}",
+     "after": "\\frac{0+18}{2}\\ge\\sqrt{\\x{0}}",
+     "legal": "zero times any real number is zero"
+    },
+    {
+     "do": "Take the root.",
+     "kind": "evaluate",
+     "before": "\\frac{0+18}{2}\\ge\\x{\\sqrt{0}}",
+     "after": "\\frac{0+18}{2}\\ge\\x{0}",
+     "legal": "zero is its own nonnegative square root"
+    },
+    {
+     "do": "Add the numbers on the left.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{0+18}}{2}\\ge0",
+     "after": "\\frac{\\x{18}}{2}\\ge0",
+     "legal": "adding zero leaves the other number unchanged"
+    },
+    {
+     "do": "Halve their sum.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{18}{2}}\\ge0",
+     "after": "\\x{9}\\ge0",
+     "legal": "two nines make eighteen"
+    }
+   ],
+   "end": "Zero is allowed because it is nonnegative; for this pair the arithmetic mean is $9$, strictly greater than the geometric mean of $0$."
+  },
+  {
+   "title": "Why the comparison works",
+   "problem": "For nonnegative real $a$ and $b$, prove that $\\frac{a+b}{2}\\ge\\sqrt{ab}$. Use the same square to explain exactly when the means match.",
+   "given": "a\\ge0 \\\\ b\\ge0",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Start with the difference between the two roots. Its square is nonnegative. Open the square.",
+     "kind": "expand",
+     "before": "\\x{(\\sqrt{a}-\\sqrt{b})^2}\\ge0",
+     "after": "\\x{(\\sqrt{a})^2-2\\sqrt{a}\\sqrt{b}+(\\sqrt{b})^2}\\ge0",
+     "legal": "the roots are real and the square of a difference has middle term minus twice the product"
+    },
+    {
+     "do": "Square the first root.",
+     "kind": "evaluate",
+     "before": "\\x{(\\sqrt{a})^2}-2\\sqrt{a}\\sqrt{b}+(\\sqrt{b})^2\\ge0",
+     "after": "\\x{a}-2\\sqrt{a}\\sqrt{b}+(\\sqrt{b})^2\\ge0",
+     "legal": "$a$ is nonnegative"
+    },
+    {
+     "do": "Square the other root.",
+     "kind": "evaluate",
+     "before": "a-2\\sqrt{a}\\sqrt{b}+\\x{(\\sqrt{b})^2}\\ge0",
+     "after": "a-2\\sqrt{a}\\sqrt{b}+\\x{b}\\ge0",
+     "legal": "$b$ is nonnegative"
+    },
+    {
+     "do": "Put the product under one root.",
+     "kind": "rewrite",
+     "before": "a-2\\x{\\sqrt{a}\\sqrt{b}}+b\\ge0",
+     "after": "a-2\\x{\\sqrt{ab}}+b\\ge0",
+     "legal": "both factors are nonnegative"
+    },
+    {
+     "do": "Put the two plain terms together.",
+     "kind": "rewrite",
+     "before": "a\\x{-2\\sqrt{ab}+b}\\ge0",
+     "after": "a\\x{+b-2\\sqrt{ab}}\\ge0",
+     "legal": "you can reorder terms with their signs",
+     "then": "You now have the identity $a+b-2\\sqrt{ab}=(\\sqrt{a}-\\sqrt{b})^2$. The left side is zero exactly when the roots match."
+    },
+    {
+     "do": "Add the root term to both sides.",
+     "kind": "both sides",
+     "before": "a+b-2\\sqrt{ab}\\ge0",
+     "after": "a+b-2\\sqrt{ab}\\x{+2\\sqrt{ab}}\\ge0\\x{+2\\sqrt{ab}}",
+     "op": "+2\\sqrt{ab}",
+     "legal": "adding the same real number preserves order"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "\\x{a+b-2\\sqrt{ab}+2\\sqrt{ab}}\\ge0+2\\sqrt{ab}",
+     "after": "\\x{a+b}\\ge0+2\\sqrt{ab}",
+     "legal": "the two root terms add to zero"
+    },
+    {
+     "do": "Remove the zero on the right.",
+     "kind": "evaluate",
+     "before": "a+b\\ge\\x{0+2\\sqrt{ab}}",
+     "after": "a+b\\ge\\x{2\\sqrt{ab}}",
+     "legal": "adding zero leaves the root term unchanged"
+    },
+    {
+     "do": "Divide by two.",
+     "kind": "both sides",
+     "before": "a+b\\ge2\\sqrt{ab}",
+     "after": "\\frac{a+b}{\\x{2}}\\ge\\frac{2\\sqrt{ab}}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "two is positive so the inequality keeps its direction"
+    },
+    {
+     "do": "Cancel the factor of two.",
+     "kind": "cancel",
+     "before": "\\frac{a+b}{2}\\ge\\x{\\frac{2\\sqrt{ab}}{2}}",
+     "after": "\\frac{a+b}{2}\\ge\\x{\\sqrt{ab}}",
+     "legal": "dividing by two undoes multiplying by two"
+    }
+   ],
+   "end": "In the first line the square is zero exactly when $\\sqrt{a}=\\sqrt{b}$, so for every $a\\ge0$ the means match exactly when $b=a$."
+  },
+  {
+   "title": "A fixed product gives a least sum",
+   "problem": "For $x>0$, find the least value of $x+49/x$ and the input that reaches it.",
+   "given": "x>0",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Double both sides of the mean inequality to get $a+b\\ge2\\sqrt{ab}$. Use $x$ and $49/x$ as the two numbers, then write their product as one fraction.",
+     "kind": "rewrite",
+     "before": "x+\\frac{49}{x}\\ge2\\sqrt{\\x{x\\cdot\\frac{49}{x}}}",
+     "after": "x+\\frac{49}{x}\\ge2\\sqrt{\\x{\\frac{49x}{x}}}",
+     "legal": "both terms are positive for $x>0$ and multiplying a fraction by $x$ multiplies its numerator by $x$"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "x+\\frac{49}{x}\\ge2\\sqrt{\\x{\\frac{49x}{x}}}",
+     "after": "x+\\frac{49}{x}\\ge2\\sqrt{\\x{49}}",
+     "legal": "$x>0$ rules out a zero denominator"
+    },
+    {
+     "do": "Take the root of the fixed product.",
+     "kind": "evaluate",
+     "before": "x+\\frac{49}{x}\\ge2\\x{\\sqrt{49}}",
+     "after": "x+\\frac{49}{x}\\ge2\\x{(7)}",
+     "legal": "seven is nonnegative and its square is $49$"
+    },
+    {
+     "do": "Double the root.",
+     "kind": "evaluate",
+     "before": "x+\\frac{49}{x}\\ge\\x{2(7)}",
+     "after": "x+\\frac{49}{x}\\ge\\x{14}",
+     "legal": "twice seven is fourteen",
+     "then": "To reach $14$, the two terms must match: $x=49/x$. Multiply by $x$ to get $x^2=49$. Its roots are $7$ and $-7$, but only $7$ is positive."
+    }
+   ],
+   "end": "The bound holds for every $x>0$, and at $x=7$ the original sum is $7+49/7=7+7=14$, so the bound is reached."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the arithmetic mean of $11$ and $27$.",
+   "answers": [],
+   "lines": [
+    "\\frac{11+27}{2}",
+    "\\frac{\\x{38}}{2}",
+    "\\x{19}"
+   ],
+   "move": "Add above the bar first. Keep the denominator until you have halved the sum."
+  },
+  {
+   "problem": "Find the geometric mean of $8$ and $50$ without multiplying them first.",
+   "answers": [],
+   "lines": [
+    "\\sqrt{8\\cdot50}",
+    "\\sqrt{\\x{4\\cdot2\\cdot2\\cdot25}}",
+    "\\sqrt{\\x{4\\cdot4\\cdot25}}",
+    "\\x{2\\cdot2\\cdot5}",
+    "\\x{20}"
+   ],
+   "move": "Look for square factors of $8$ and $50$. The two factors left over also make a square."
+  },
+  {
+   "problem": "Find the gap between the means of $1$ and $9$ using the square of the difference between their roots.",
+   "answers": [],
+   "lines": [
+    "\\frac{1+9}{2}-\\sqrt{1\\cdot9}",
+    "\\x{\\frac{(\\sqrt{1}-\\sqrt{9})^2}{2}}",
+    "\\frac{(\\x{1-3})^2}{2}",
+    "\\frac{(\\x{-2})^2}{2}",
+    "\\frac{\\x{4}}{2}",
+    "\\x{2}"
+   ],
+   "move": "You want the gap, so use half the square. Keep the difference inside the parentheses."
+  },
+  {
+   "problem": "Two nonnegative numbers have geometric mean zero. One is $23$. What is the other?",
+   "given": "n\\ge0",
+   "answers": [
+    {
+     "n": "0"
+    }
+   ],
+   "lines": [
+    "\\sqrt{23n}=0",
+    "\\x{23n}=\\x{0^2}",
+    "23n=\\x{0}",
+    "\\x{n}=0"
+   ],
+   "move": "Name the missing number $n$. Write the root of its product with $23$, then square both nonnegative sides."
+  },
+  {
+   "problem": "For $t>0$, simplify the expression for the lower bound on the sum of $3t$ and $12/t$.",
+   "given": "t>0",
+   "answers": [],
+   "lines": [
+    "2\\sqrt{3t\\cdot\\frac{12}{t}}",
+    "2\\sqrt{\\x{3\\cdot12}}",
+    "2\\sqrt{\\x{36}}",
+    "2\\x{(6)}",
+    "\\x{12}"
+   ],
+   "move": "Look inside the product. Since $t$ is positive, you can cancel it before doing any arithmetic. The bound you get applies to the whole sum."
+  },
+  {
+   "problem": "For $s>0$, when do $4s$ and $81/s$ have equal arithmetic and geometric means?",
+   "given": "s>0",
+   "answers": [
+    {
+     "s": "\\frac{9}{2}"
+    }
+   ],
+   "lines": [
+    "4s=\\frac{81}{s}",
+    "\\x{4s^2}=\\x{81}",
+    "\\x{s^2}=\\x{\\frac{81}{4}}",
+    "\\x{s}=\\x{\\frac{9}{2}}"
+   ],
+   "move": "Set the two terms equal. Multiply by $s$ to clear the denominator, then use $s>0$ to choose the root."
+  }
+ ],
+ "rewrites": [
+  "power-of-sum",
+  "both-add",
+  "both-divide",
+  "cancel",
+  "root-of-square",
+  "root-both-sides"
+ ],
+ "paper": [
+  {
+   "problem": "Find the arithmetic mean of $13$ and $35$.",
+   "level": "easy",
+   "check": [
+    "\\frac{13+35}{2}",
+    "24"
+   ],
+   "hints": [
+    "Are you looking for half a sum or the root of a product?",
+    "Write the sum above a fraction bar before you add."
+   ],
+   "answer": "The mean is $(13+35)/2=48/2=24$."
+  },
+  {
+   "problem": "Find the geometric mean of $6$ and $54$.",
+   "level": "easy",
+   "check": [
+    "\\sqrt{6\\cdot54}",
+    "18"
+   ],
+   "hints": [
+    "Which operation goes inside the root?",
+    "Try writing $54$ as $6$ times a square."
+   ],
+   "answer": "You get $\\sqrt{6\\cdot6\\cdot9}=6\\cdot3=18$."
+  },
+  {
+   "problem": "By how much does the arithmetic mean of $0$ and $26$ exceed their geometric mean?",
+   "level": "easy",
+   "check": [
+    "\\frac{0+26}{2}-\\sqrt{0\\cdot26}",
+    "13"
+   ],
+   "hints": [
+    "Write each mean before finding the difference.",
+    "Check what the zero does in a sum and what it does in a product."
+   ],
+   "answer": "The arithmetic mean is $13$ and the geometric mean is $0$, so the difference is $13$."
+  },
+  {
+   "problem": "Two nonnegative numbers have product $121$. Find the pair whose sum is least.",
+   "level": "medium",
+   "given": "a\\ge0 \\\\ b\\ge0",
+   "check": "ab=121 \\\\ a=b",
+   "answers": [
+    {
+     "a": "11",
+     "b": "11"
+    }
+   ],
+   "hints": [
+    "What does the fixed product tell you about the geometric mean?",
+    "For the smallest possible sum, check whether equal factors fit the product."
+   ],
+   "answer": "The sum is at least $2\\sqrt{121}=22$. The pair $11,11$ has the required product and reaches $22$."
+  },
+  {
+   "problem": "A rectangle has perimeter $52$ centimeters. You may choose any positive side lengths. Find the lengths that give the greatest area.",
+   "level": "medium",
+   "given": "u>0 \\\\ v>0",
+   "check": "2(u+v)=52 \\\\ u=v",
+   "answers": [
+    {
+     "u": "13",
+     "v": "13"
+    }
+   ],
+   "hints": [
+    "How much of the perimeter belongs to one length and one width?",
+    "With their average fixed, how large can the square root of their product be?"
+   ],
+   "answer": "The sides sum to $26$, so $\\sqrt{uv}\\le13$. Both sides of that inequality are nonnegative, so $uv\\le169$. Sides of $13$ centimeters each reach $169$ square centimeters."
+  },
+  {
+   "problem": "For $x>2$, show that $\\frac{x^2+21}{x-2}$ is at least $14$. Find the value of $x$ for which the fraction equals $14$.",
+   "level": "exam",
+   "given": "x>2",
+   "check": "\\frac{x^2+21}{x-2}=14",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "hints": [
+    "Which part of the fraction is guaranteed to be positive by $x>2$?",
+    "Try $t=x-2$. Write $x$ in terms of $t$, expand the numerator, and divide each term by $t$."
+   ],
+   "answer": "Write $t=x-2>0$. The numerator becomes $(t+2)^2+21=t^2+4t+25$. After division you have $4+t+25/t\\ge4+2\\sqrt{25}=14$. Equality needs $t^2=25$ with $t>0$, so $t=5$ and $x=7$. Indeed, $(49+21)/(7-2)=14$.",
+   "think": {
+    "understand": [
+     "What does $x>2$ tell you about the denominator $x-2$?",
+     "It is positive, so you can use it as a positive variable."
+    ],
+    "plan": [
+     "How could you write $x^2+21$ so division by $x-2$ leaves a term and a multiple of its reciprocal?",
+     "Put $t=x-2$. Then $x=t+2$, so the numerator is $t^2+4t+25$."
+    ],
+    "carry": [
+     "Why can you compare $t$ and $25/t$ and leave the $4$ aside?",
+     "Both terms are positive and their product is $25$. Adding the same $4$ to every sum shifts the bound by $4$."
+    ],
+    "look": [
+     "Can you check the bound of $14$ directly in $x$?",
+     "Subtract $14$. The difference is $(x^2+21-14x+28)/(x-2)=(x-7)^2/(x-2)$. It is nonnegative for $x>2$ and zero at $7$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which pair gives the arithmetic mean first and the geometric mean second?",
+   "problem": "$9$ and $25$",
+   "choices": [
+    "$34,15$",
+    "$17,\\sqrt{34}$",
+    "$17,15$",
+    "$15,17$"
+   ],
+   "right": 3,
+   "why": "Half the sum is $34/2=17$. The root belongs to the product: $\\sqrt{225}=15$."
+  },
+  {
+   "kind": "method",
+   "problem": "For $r>0$, which calculation gives the fixed product you need for the sum bound on $5r+20/r$?",
+   "choices": [
+    "$5r\\cdot(20/r)=100$",
+    "$(5r+20/r)/2$",
+    "$\\sqrt{5r+20/r}$",
+    "$5r\\cdot(20/r)=100r$"
+   ],
+   "right": 1,
+   "why": "In the product the factor $r$ cancels because $r>0$. The sum is therefore at least $2\\sqrt{100}=20$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which inputs reach the lower bound of $14$?",
+   "problem": "$x+49/x$ for $x>0$",
+   "choices": [
+    "$7$ and $-7$",
+    "$14$ only",
+    "$49$ only",
+    "$7$ only"
+   ],
+   "right": 4,
+   "why": "Equality requires $x=49/x$. Although both $7$ and $-7$ square to $49$, only $7$ is in the domain."
+  },
+  {
+   "kind": "choose",
+   "ask": "When do the two means match?",
+   "problem": "$a\\ge0$ and $b\\ge0$",
+   "choices": [
+    "Exactly when $ab=0$",
+    "Exactly when $a=b$",
+    "Whenever $a>0$ and $b>0$",
+    "Only when $a=b=0$"
+   ],
+   "right": 2,
+   "why": "The gap is half of $(\\sqrt{a}-\\sqrt{b})^2$. It vanishes exactly when the roots match, including when both numbers are zero."
+  }
+ ]
+}

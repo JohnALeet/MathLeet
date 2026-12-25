@@ -1,5 +1,5 @@
 # Math_Reps. Type `make` to start, or `make help` for everything else.
-COMMANDS := desk check legal explain show reps mixed find-mistake teach-back flashcards problem practice myweek study weekly-test exam duck
+COMMANDS := desk check legal explain show reps mixed find-mistake teach-back flashcards problem practice myweek study stuck weekly-test exam duck
 
 .PHONY: run build test home help clean helper it senior orchestrator $(COMMANDS)
 

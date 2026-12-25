@@ -6,7 +6,7 @@
  "goal": "write a quadratic as a product and use the factors to find every solution when the product equals zero.",
  "useful": {
   "why": "When you multiply two brackets, two terms can collect into one middle term. Factoring lets you recover the brackets. Once you have them, you can see what makes the product zero.",
-  "when": "Look for a squared term. Check first for a factor shared by every term. If you are solving an equation, collect the terms on one side so the other side is zero.",
+  "when": "Look for a squared term. Check first for a factor shared by every term. If you are solving an equation, collect the terms on one side so the other side is zero. For $x^2+bx+c$, try integer factors of $c$ whose sum is $b$. If no pair works, it doesn't factor into two brackets with integers.",
   "where": [
    [
     "Garden design",
@@ -24,7 +24,7 @@
   "without": "The expanded form tells you how to calculate a value at a chosen input. It can be harder to see which inputs give zero."
  },
  "idea": "\\p{f}{(x+3)(x+5)}=x^2+\\p{s}{8}x+\\p{c}{15}",
- "inwords": "The two constants each multiply an $x$, so their sum gives the coefficient of $x$. They also multiply each other, so their product gives the constant term.",
+ "inwords": "Here both brackets start with $x$, so each constant multiplies an $x$, and their sum gives the coefficient of $x$. They also multiply each other, so their product gives the constant term.",
  "pieces": [
   {
    "id": "f",
@@ -141,7 +141,7 @@
      "legal": "five copies of $x$ and three more make eight"
     },
     {
-     "do": "Now go back. List the positive pairs for $15$: $1,15$ and $3,5$. Use the pair that adds to $8$.",
+     "do": "Now go back. List the positive whole number pairs that multiply to $15$: $1,15$ and $3,5$. Use the pair that adds to $8$.",
      "kind": "rewrite",
      "before": "x^2+\\x{8x}+15",
      "after": "x^2+\\x{5x+3x}+15",
@@ -315,7 +315,7 @@
      "before": "\\x{x^2}-49=0",
      "after": "\\x{x^2+7x-7x}-49=0",
      "legal": "$7x-7x=0$",
-     "then": "The pair $7,-7$ has sum zero and product $-49$. This is the difference of two squares."
+     "then": "The pair $7,-7$ has sum zero and product $-49$. The expression $x^2-49$ is a difference of two squares, because $49=7^2$."
     },
     {
      "do": "Take $x$ out of the first pair.",
@@ -336,7 +336,8 @@
      "kind": "rewrite",
      "before": "\\x{x(x+7)-7(x+7)}=0",
      "after": "\\x{(x-7)(x+7)}=0",
-     "legal": "both terms contain $x+7$"
+     "legal": "both terms contain $x+7$",
+     "then": "The same cancellation gives $A^2-B^2=(A-B)(A+B)$ for any two squares."
     },
     {
      "do": "Write the two ways the product can be zero.",
@@ -431,7 +432,7 @@
     "x=0 \\text{ or } x-11=0",
     "x=0 \\text{ or } x=11"
    ],
-   "move": "Call the number $x$, so the words give $x^2=11x$. Subtract $11x$ to get a zero side. Dividing by $x$ would assume $x$ is nonzero and lose the answer $0$.",
+   "move": "Call the number $x$, so the words give $x^2=11x$. Subtract $11x$ to get a zero side. Before dividing by $x$, you would have to know that $x\\ne0$. Subtracting needs no such assumption.",
    "answers": [
     {
      "x": "0"
@@ -501,8 +502,8 @@
     }
    ],
    "hints": [
-    "What factor can you take out of both terms?",
-    "Keep that factor in front of the bracket. Check what makes each factor zero."
+    "Besides a number, what letter appears in both terms?",
+    "Take out the largest factor the terms share, including the letter. What makes the outside factor zero? What makes the bracket zero?"
    ],
    "answer": "$x=0$ or $x=-9$"
   },

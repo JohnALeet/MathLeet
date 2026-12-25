@@ -1,6 +1,6 @@
 # Set up and use Math_Reps
 
-You work on paper, as usual. When you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and the screen shows each line you wrote and which one to look at again. You get a hint before you get an answer.
+You work on paper, as usual. By default, when you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and the screen shows each line you wrote and which one to look at again. You get a hint before you get an answer.
 
 It also has algebra lessons, short practice sets, and new problems made from your own slips.
 
@@ -33,6 +33,18 @@ The first time, Claude Code asks whether you trust the folder, and asks before i
 
 Good light and dark ink help.
 
+**Choose how to ask for a check:** Open Settings → Ask for a check, or use one of the commands below. Close and restart the desk camera to use your choice.
+
+| Choice | How to ask |
+|---|---|
+| `bin/deskshot --trigger tap` (default) | Double-tap the page with a finger. To pick just one part, slide from the second tap and hold still. |
+| `bin/deskshot --trigger palm` | Hold up one open palm, still, for two seconds. Lower it before asking again. Taps and Space do nothing. |
+| `bin/deskshot --trigger key` | Click the camera window, then press the Space bar. Neither taps nor raised palms take a photo. |
+
+If you already use `bin/deskshot --palm on`, your palm still works alongside double taps in tap mode. To use taps without palms, turn off **Also accept a raised palm** or run `bin/deskshot --palm off`. This switch does not change palm-only or Space-only mode.
+
+**Compare small writing:** Close any running camera window, connect the cameras you want to try, and run `python3 tests/camera_compare.py`. Write the six lines once. Use the same page and light for each photo. For this comparison, aim the iPhone straight down and use Space if it can’t see a tap. Your usual camera choice stays in place. In the printed `data/handwriting/` folder, read each numbered photo before checking `key.json`. See which camera lost the fewest small signs or exponents.
+
 ## Your first problem
 
 1. Write this on a blank page, one line under the other, with the mistake in it:
@@ -55,9 +67,26 @@ In Settings, "How much help" goes from 1, only whether you are on track, to 4, w
 
 To stop, close the camera window and type `/exit`. Next time, open Terminal in the folder and type `make`.
 
+## Ava’s handwriting session
+
+To try the handwriting test, run `python3 tests/ava_session.py`. Before the first line, Ava asks you to open your notebook. If the camera says part of the page is missing, she tells you how to move it. If a tap doesn’t produce a photo, listen for the reason and try again.
+
+To stop, type `q` and press Return. To continue, run `python3 tests/ava_session.py --resume FOLDER`, replacing `FOLDER` with the session folder printed when you stopped. Ava gives you the next unfinished step with the same lines. Earlier photos keep their numbers.
+
+The stress test, `python3 tests/ava_session.py --stress`, takes about fourteen minutes. Ava asks for what has fooled the camera before: the trackpad, taps at the edges, two double taps close together, and ordinary work. **It films what the camera sees,** and the film stays in `data/`. Space pauses, and closing the camera window stops. `python3 tests/recording_report.py FOLDER` then lists every miss and false tap.
+
+For the second recording, run `python3 tests/ava_session.py --second`. It takes two parts of about five minutes, with a break. Have your notebook, yellow pad, black, blue, red and green pens and a pencil ready, and cover other notes. Everything runs by the clock:
+
+- **Writing:** copy each line that shows up. No tapping.
+- **Movements:** do what Ava says, such as turning the page. No tapping.
+- **Double taps:** once at each bell, where she says. If you miss one, carry on with the next.
+- **Pages:** when she says "Hands off the page," the photo takes itself.
+
+It saves the photos, `key.json` and how your fingertip moved, as numbers. There is no film. If you stop it, start a new one. After finishing, `python3 tests/recording_report.py FOLDER` shows what went wrong where, and which photos to read. Add `--answers` only after reading them.
+
 ## The Practice tab
 
-- **Algebra Reps:** pick a chapter, then a section. A lesson shows worked examples, then you do the first line, then two lines, then whole problems. Chapter 0 (foundations) and Chapter 1 (linear equations and systems) are ready, with a short mixed set. For the others you can ask Claude to write the lesson.
+- **Algebra Reps:** pick a chapter, then a section. A lesson shows worked examples, then you do the first line, then two lines, then whole problems. All 98 lessons in 21 chapters are ready, each chapter with a mixed set.
 - **Legal rewrites:** you see two lines and decide whether the second follows from the first, and by which rule.
 - **My week:** the slips of your last 7 days, with new problems like them. Each comes three times, the last one at least 3 days later. It is empty until you have had something checked.
 
@@ -65,14 +94,14 @@ Type `/duck` to Claude to see every command.
 
 ## Privacy
 
-- **Page photos go to Claude to be read.** So does what you type. Keep anything private off the page.
+- **Page photos go to Claude to be read.** So does what you type. While the camera is on, it also takes a picture when you pause after new writing, at most one every 75 seconds, so that the next check is quicker. Nothing is said about it. Keep anything private off the page.
 - Claude is told to delete each photo from the Mac once it has been read. One small gray picture of your last page stays in `data/`, so that new writing can be found. `bin/deskshot --new-page` deletes it.
 - Your answers, mistakes, settings and pages are kept in `data/` on this Mac. There is no Math_Reps account or server. Claude reads what it needs from there to coach you, such as your recent mistakes and where you stopped.
 - **Claude Code keeps its own history of your conversations on this Mac**, outside this folder, in `~/.claude/projects`. The page pictures it has read are in there too, also after the photo itself is deleted. It clears old conversations by itself after a while.
 - If you explain a step out loud, the sound is turned into text on this Mac. Only the text goes to Claude.
 - **The second writer** is an optional tool for the people who write the lessons. It sends lessons, and the rules for writing them, to another company's model, which drafts new ones and reviews them. It never gets your photos, your work or anything in `data/`. You don't need it.
 
-To erase your work, delete the `data` folder. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
+To erase your work, close the study tabs, quit Math_Reps, then delete the `data` folder (or the folder set by `MATHREPS_DATA`). Older quizzes and quizzes opened as files can also keep answers in your browser. In each browser profile you used, clear site data for the local Math_Reps addresses and any quiz files you opened. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
 
 ## When something doesn't work
 

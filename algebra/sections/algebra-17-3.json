@@ -1,0 +1,544 @@
+{
+ "kind": "section",
+ "section": "17.3",
+ "topic": "Sums of Polynomial Series",
+ "skill": "find a formula for a running total of polynomial terms",
+ "goal": "Find a running total and check that it adds exactly the right term at every step.",
+ "useful": {
+  "why": "A term tells you what goes in now. A total tells you how much has gone in so far. If you know a formula for the total, you can stop at any index without adding all the terms again.",
+  "when": "Use this when the terms are given by a polynomial in consecutive integers starting at 1. Look for a total whose change from one index to the next is that polynomial.",
+  "where": [
+   [
+    "Packing",
+    "Tray $k$ holds $k^2$ jars in a square and two spare jars. If you fill each tray once, the running total tells you how many jars to set out for the first $n$ trays."
+   ],
+   [
+    "Stage lighting",
+    "Row $k$ needs $4k$ lamps. If rows start at 1 and no lamp is shared, the total through row $n$ gives the number of lamps to order."
+   ],
+   [
+    "Storage",
+    "An archive starts empty. On day $k$ you add $k^2$ new files and delete none. The total gives the file count after day $n$; its increase gives just that day's count."
+   ]
+  ],
+  "without": "A formula for the last tray, row or day would still leave you with all the earlier ones to count."
+ },
+ "idea": "\\p{zero}{S(0)=0}\\qquad \\p{change}{S(k)-S(k-1)}=\\p{term}{a_k}\\qquad \\p{total}{S(n)=\\sum_{k=1}^{n}a_k}",
+ "inwords": "Start with an empty total at 0. If the change at each positive integer index equals the term there, adding those changes gives the running total.",
+ "pieces": [
+  {
+   "id": "zero",
+   "tex": "S(0)=0",
+   "name": "empty total",
+   "means": "Before term 1 you have added nothing."
+  },
+  {
+   "id": "change",
+   "tex": "S(k)-S(k-1)",
+   "name": "one change",
+   "means": "Subtract the whole previous total from the current one. The change is negative if the total went down, and zero if it stayed the same."
+  },
+  {
+   "id": "term",
+   "tex": "a_k",
+   "name": "one term",
+   "means": "This is the amount that belongs at index $k$."
+  },
+  {
+   "id": "total",
+   "tex": "S(n)=\\sum_{k=1}^{n}a_k",
+   "name": "running total",
+   "means": "This counts every term from 1 through $n$ once."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "term"
+   ],
+   "to": "change",
+   "how": "For a linear term such as $2k+3$, try $S(n)=An^2+Bn$. Leaving out a constant makes $S(0)=0$. Its change is $A(k^2-(k-1)^2)+B(k-(k-1))=A(2k-1)+B$. Match the $k$ terms first: $2A=2$, so $A=1$. Then match the constants: $-1+B=3$, so $B=4$. Your total is $n^2+4n$. For a quadratic term, try $An^3+Bn^2+Cn$ and match the coefficients in its change the same way."
+  },
+  {
+   "from": [
+    "change",
+    "zero"
+   ],
+   "to": "total",
+   "how": "Once the changes match, add them. In $(S(1)-S(0))+(S(2)-S(1))$, the two copies of $S(1)$ cancel. Continuing through $n$ leaves $S(n)-S(0)=S(n)$."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "total"
+   ],
+   "to": "zero",
+   "how": "Set $n=0$ in the proposed formula. Check that it counts no terms."
+  },
+  {
+   "from": [
+    "total"
+   ],
+   "to": "change",
+   "how": "Write the formula twice, once at $k$ and once at $k-1$. Put parentheses around the second copy before subtracting."
+  },
+  {
+   "from": [
+    "change"
+   ],
+   "to": "term",
+   "how": "Cancel what both totals already count. Only the term at $k$ remains."
+  }
+ ],
+ "links": [
+  {
+   "to": "10.2",
+   "why": "For a linear term such as $4k$, the arithmetic series formula gives you a total to try."
+  },
+  {
+   "to": "17.2",
+   "why": "Adding consecutive changes is a telescoping sum. Each interior total occurs once with each sign."
+  },
+  {
+   "to": "17.5",
+   "why": "Here you subtract two polynomial values directly. In 17.5 you organize repeated changes in a difference table."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Four more lamps in each row",
+   "problem": "Sum $4k$ from 1 through 5. To find the total through $n$, write the row counts once forward and once backward. Pair the entries in each position. The first pair gives $4+4n$. In each later pair the forward entry gains 4 and the backward entry loses 4, so every pair gives $4+4n$. The $n$ pairs count the total twice. Halving gives $s(n)=2n(n+1)$ because $n(4+4n)/2=2n(n+1)$. Its empty value is $2(0)(0+1)=0$. Check its change before you use it.",
+   "functions": {
+    "s(n)": "2n(n+1)"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write out the two totals.",
+     "kind": "plug in",
+     "before": "\\x{s(k)}-\\x{s(k-1)}",
+     "after": "\\x{2k(k+1)}-\\x{2(k-1)((k-1)+1)}",
+     "legal": "each input replaces every copy of the index in the rule"
+    },
+    {
+     "do": "Simplify the last factor.",
+     "kind": "evaluate",
+     "before": "2k(k+1)-2(k-1)\\x{((k-1)+1)}",
+     "after": "2k(k+1)-2(k-1)\\x{k}",
+     "legal": "subtracting one and adding one returns you to $k$"
+    },
+    {
+     "do": "Take out the factor both products share.",
+     "kind": "rewrite",
+     "before": "\\x{2k(k+1)-2(k-1)k}",
+     "after": "\\x{2k((k+1)-(k-1))}",
+     "legal": "both products contain the factor $2k$"
+    },
+    {
+     "do": "Open the parentheses after the minus.",
+     "kind": "expand",
+     "before": "2k((k+1)\\x{-(k-1)})",
+     "after": "2k((k+1)\\x{-k+1})",
+     "legal": "subtracting $k-1$ subtracts $k$ and adds one"
+    },
+    {
+     "do": "Collect inside the parentheses.",
+     "kind": "evaluate",
+     "before": "2k(\\x{(k+1)-k+1})",
+     "after": "2k(\\x{2})",
+     "legal": "the two copies of $k$ cancel and the two ones add"
+    },
+    {
+     "do": "Multiply.",
+     "kind": "evaluate",
+     "before": "\\x{2k(2)}",
+     "after": "\\x{4k}",
+     "legal": "twice $2k$ is $4k$",
+     "then": "The formula starts at zero and adds the right row each time. Through row 5 it gives $2(5)(5+1)=60$."
+    }
+   ],
+   "end": "You can check the total by rows: $4+8+12+16+20=60$, and the last increase is $60-40=20$."
+  },
+  {
+   "title": "Two extras on every tray",
+   "problem": "Sum $k^2+2$ from 1 through 4. Try $s(n)=\\frac{n(n+1)(2n+1)}{6}+2n$. The first part is a proposed total for the squares. The second counts two extras on each of $n$ trays. Both parts vanish at zero.",
+   "functions": {
+    "s(n)": "\\frac{n(n+1)(2n+1)}{6}+2n"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the previous total in parentheses.",
+     "kind": "plug in",
+     "before": "\\x{s(k)}-\\x{s(k-1)}",
+     "after": "\\x{\\frac{k(k+1)(2k+1)}{6}+2k}-\\x{(\\frac{(k-1)((k-1)+1)(2(k-1)+1)}{6}+2(k-1))}",
+     "legal": "the minus subtracts everything counted through the previous tray"
+    },
+    {
+     "do": "Simplify the shifted factors.",
+     "kind": "evaluate",
+     "before": "\\frac{k(k+1)(2k+1)}{6}+2k-(\\frac{(k-1)\\x{((k-1)+1)}\\x{(2(k-1)+1)}}{6}+2(k-1))",
+     "after": "\\frac{k(k+1)(2k+1)}{6}+2k-(\\frac{(k-1)\\x{k}\\x{(2k-1)}}{6}+2(k-1))",
+     "legal": "$(k-1)+1=k$ and $2(k-1)+1=2k-2+1$"
+    },
+    {
+     "do": "Apply the minus to both parts.",
+     "kind": "expand",
+     "before": "\\frac{k(k+1)(2k+1)}{6}+2k\\x{-(\\frac{(k-1)k(2k-1)}{6}+2(k-1))}",
+     "after": "\\frac{k(k+1)(2k+1)}{6}+2k\\x{-\\frac{(k-1)k(2k-1)}{6}-2(k-1)}",
+     "legal": "subtracting a sum subtracts each part"
+    },
+    {
+     "do": "Group the square counts and the extras separately.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{k(k+1)(2k+1)}{6}+2k-\\frac{(k-1)k(2k-1)}{6}-2(k-1)}",
+     "after": "\\x{\\frac{k(k+1)(2k+1)}{6}-\\frac{(k-1)k(2k-1)}{6}+(2k-2(k-1))}",
+     "legal": "you can reorder signed terms when you keep their signs"
+    },
+    {
+     "do": "Count the new tray's extras.",
+     "kind": "evaluate",
+     "before": "\\frac{k(k+1)(2k+1)}{6}-\\frac{(k-1)k(2k-1)}{6}+\\x{(2k-2(k-1))}",
+     "after": "\\frac{k(k+1)(2k+1)}{6}-\\frac{(k-1)k(2k-1)}{6}+\\x{2}",
+     "legal": "$2k-(2k-2)=2$"
+    },
+    {
+     "do": "Take out the common factor from the fractions.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{k(k+1)(2k+1)}{6}-\\frac{(k-1)k(2k-1)}{6}}+2",
+     "after": "\\x{\\frac{k((k+1)(2k+1)-(k-1)(2k-1))}{6}}+2",
+     "legal": "both terms have the factor $k/6$"
+    },
+    {
+     "do": "Multiply the two pairs of factors.",
+     "kind": "expand",
+     "before": "\\frac{k(\\x{(k+1)(2k+1)}-\\x{(k-1)(2k-1)})}{6}+2",
+     "after": "\\frac{k(\\x{2k^2+3k+1}-\\x{(2k^2-3k+1)})}{6}+2",
+     "legal": "the middle terms are $k+2k$ in the first product and $-k-2k$ in the second"
+    },
+    {
+     "do": "Subtract the whole second polynomial.",
+     "kind": "expand",
+     "before": "\\frac{k(2k^2+3k+1\\x{-(2k^2-3k+1)})}{6}+2",
+     "after": "\\frac{k(2k^2+3k+1\\x{-2k^2+3k-1})}{6}+2",
+     "legal": "the minus reverses all three signs"
+    },
+    {
+     "do": "Collect the terms inside.",
+     "kind": "evaluate",
+     "before": "\\frac{k(\\x{2k^2+3k+1-2k^2+3k-1})}{6}+2",
+     "after": "\\frac{k(\\x{6k})}{6}+2",
+     "legal": "the squares and constants cancel and the linear terms add"
+    },
+    {
+     "do": "Simplify the square count.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{k(6k)}{6}}+2",
+     "after": "\\x{k^2}+2",
+     "legal": "six divided by six is one and $k$ times $k$ is $k^2$",
+     "then": "You have the required change. The verified formula gives $s(4)=4(5)(9)/6+2(4)=30+8=38$."
+    }
+   ],
+   "end": "The tray counts give the same total, $3+6+11+18=38$, with a last increase of $38-20=18$."
+  },
+  {
+   "title": "Find the total inside a cube",
+   "problem": "Find the total of $3k^2-3k+1$ from 1 through $n$, then through 4. Try consecutive cubes: each cube contains the previous one, and $0^3=0$. What does the larger cube add?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Split the smaller cube into a square and a factor.",
+     "kind": "rewrite",
+     "before": "k^3-\\x{(k-1)^3}",
+     "after": "k^3-\\x{(k-1)^2(k-1)}",
+     "legal": "a cube is three copies of the same factor"
+    },
+    {
+     "do": "Expand the square.",
+     "kind": "expand",
+     "before": "k^3-\\x{(k-1)^2}(k-1)",
+     "after": "k^3-\\x{(k^2-2k+1)}(k-1)",
+     "legal": "the two middle products in the square are both $-k$"
+    },
+    {
+     "do": "Multiply by $k$ and by $-1$.",
+     "kind": "expand",
+     "before": "k^3-\\x{(k^2-2k+1)(k-1)}",
+     "after": "k^3-\\x{(k^3-2k^2+k-k^2+2k-1)}",
+     "legal": "each term in the first factor multiplies both terms in the second"
+    },
+    {
+     "do": "Collect inside the parentheses.",
+     "kind": "evaluate",
+     "before": "k^3-(k^3\\x{-2k^2+k-k^2+2k}-1)",
+     "after": "k^3-(k^3\\x{-3k^2+3k}-1)",
+     "legal": "the square terms have coefficient $-3$ and the linear terms have coefficient 3"
+    },
+    {
+     "do": "Subtract the smaller cube.",
+     "kind": "expand",
+     "before": "k^3\\x{-(k^3-3k^2+3k-1)}",
+     "after": "k^3\\x{-k^3+3k^2-3k+1}",
+     "legal": "the minus reverses each sign inside the parentheses"
+    },
+    {
+     "do": "Cancel the cubes.",
+     "kind": "cancel",
+     "before": "\\x{k^3-k^3+3k^2}-3k+1",
+     "after": "\\x{3k^2}-3k+1",
+     "legal": "the two opposite cube terms sum to zero",
+     "then": "Each term is the increase from $(k-1)^3$ to $k^3$. Adding from 1 through $n$ leaves $n^3-0^3=n^3$."
+    }
+   ],
+   "end": "At $k=4$ the cube difference is $64-27=37$, and all four terms give $1+7+19+37=64$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "A display starts empty. You put six tiles in row one, twelve in row two and eighteen in row three. How many tiles did you use?",
+   "lines": [
+    "t=6+12+18",
+    "t=\\x{18}+18",
+    "t=\\x{36}"
+   ],
+   "move": "Name the total $t$. Each row stays in the display, so include every row before adding.",
+   "answers": [
+    {
+     "t": "36"
+    }
+   ]
+  },
+  {
+   "problem": "The total through $n$ is $s(n)=n^2$. Find just the ninth term.",
+   "functions": {
+    "s(n)": "n^2"
+   },
+   "lines": [
+    "s(9)-s(8)",
+    "\\x{9^2}-\\x{8^2}",
+    "\\x{81}-\\x{64}",
+    "\\x{17}"
+   ],
+   "move": "The ninth total includes the first eight terms. Subtract what you already had.",
+   "answers": []
+  },
+  {
+   "problem": "A proposed total is $s(n)=n(n+3)+7$. Find its empty value to decide whether it can be the total from 1.",
+   "functions": {
+    "s(n)": "n(n+3)+7"
+   },
+   "lines": [
+    "s(0)",
+    "\\x{0(0+3)+7}",
+    "\\x{0}+7",
+    "\\x{7}"
+   ],
+   "move": "Try the index before the first term. The formula gives $s(0)=7$, but an empty total is $0$, so this cannot be the running-total formula.",
+   "answers": []
+  },
+  {
+   "problem": "The first six squares sum to 91. Find the total if you add five to each square.",
+   "lines": [
+    "91+5+5+5+5+5+5",
+    "91+\\x{6\\cdot5}",
+    "91+\\x{30}",
+    "\\x{121}"
+   ],
+   "move": "Look for the repeated extra. Count one copy for each square.",
+   "answers": []
+  },
+  {
+   "problem": "For a total $s(n)=n^2+3n$, simplify the change at $k$.",
+   "functions": {
+    "s(n)": "n^2+3n"
+   },
+   "lines": [
+    "s(k)-s(k-1)",
+    "\\x{k^2+3k}-\\x{((k-1)^2+3(k-1))}",
+    "k^2+3k-(\\x{k^2-2k+1}+\\x{3k-3})",
+    "k^2+3k-(\\x{k^2+k-2})",
+    "k^2+3k\\x{-k^2-k+2}",
+    "\\x{2k+2}"
+   ],
+   "move": "Write the earlier total as one piece. The minus reaches its square and its linear term.",
+   "answers": []
+  },
+  {
+   "problem": "Simplify the total of the first three increases between consecutive fourth powers, starting at $0^4$.",
+   "lines": [
+    "(1^4-0^4)+(2^4-1^4)+(3^4-2^4)",
+    "\\x{2^4-0^4}+(3^4-2^4)",
+    "\\x{3^4-0^4}",
+    "\\x{81}"
+   ],
+   "move": "Before taking powers, find the total that enters the first pair with a plus and the next pair with a minus.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "minus-parens",
+  "distribute",
+  "like-terms",
+  "factor-out",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "Find the total of $7k$ as $k$ runs through the integers from 1 to 6.",
+   "level": "easy",
+   "hints": [
+    "What are the first and last terms?",
+    "Pair the outside terms and work toward the middle."
+   ],
+   "check": [
+    "7+14+21+28+35+42",
+    "147"
+   ],
+   "answer": "Each outside pair sums to 49. Three pairs give $147$."
+  },
+  {
+   "problem": "Find the total of $k^2+4$ as $k$ runs through the integers from 1 to 5.",
+   "level": "easy",
+   "hints": [
+    "Keep the squares separate from the extras.",
+    "How many copies of 4 go with five squares?"
+   ],
+   "check": [
+    "(1^2+4)+(2^2+4)+(3^2+4)+(4^2+4)+(5^2+4)",
+    "75"
+   ],
+   "answer": "The squares give 55 and the extras give 20, for a total of $75$."
+  },
+  {
+   "problem": "The running total of the first $n$ terms of a sequence is $2n^2+n$. Find a simplified formula for the term at index $k$.",
+   "level": "medium",
+   "hints": [
+    "Which part of the expression counts the terms before index $k$?",
+    "Expand the square inside the parentheses before applying the outer minus."
+   ],
+   "check": [
+    "2k^2+k-(2(k-1)^2+(k-1))",
+    "4k-1"
+   ],
+   "answer": "The earlier total is $2k^2-3k+1$. Subtract it from $2k^2+k$ to get $4k-1$."
+  },
+  {
+   "problem": "A proposed formula for the running total of $2k+3$ from $k=1$ through $n$ is $n^2+4n+c$. Find the value of $c$ that gives an empty total of zero. Check that the total increases by $2k+3$ at each positive integer $k$.",
+   "level": "medium",
+   "hints": [
+    "Which parts survive at $n=0$?",
+    "In the change, what happens to a constant that occurs in both totals?"
+   ],
+   "check": "0^2+4(0)+c=0 \\\\ k^2+4k+c-((k-1)^2+4(k-1)+c)=2k+3",
+   "answers": [
+    {
+     "c": "0"
+    }
+   ],
+   "answer": "$c=0$. The earlier total is $(k-1)^2+4(k-1)=k^2+2k-3$. Subtracting it from $k^2+4k$ leaves $2k+3$."
+  },
+  {
+   "problem": "Find $a$ so that $an^3$ is the running total of $6k^2-6k+2$ from $k=1$ through $n$. Give the resulting formula and check that it starts at zero and adds the correct term at every positive integer $k$.",
+   "level": "medium",
+   "hints": [
+    "Do the coefficients of $6k^2-6k+2$ have a common factor?",
+    "Compare what remains with the change between consecutive cubes."
+   ],
+   "check": "ak^3-a(k-1)^3=6k^2-6k+2 \\\\ a(0)^3=0",
+   "answers": [
+    {
+     "a": "2"
+    }
+   ],
+   "answer": "The change in $ak^3$ is $a(k^3-(k-1)^3)=a(3k^2-3k+1)$. The term is $2(3k^2-3k+1)$, so $a=2$. The total is $2n^3$, and $2(0)^3=0$."
+  },
+  {
+   "problem": "Batch $j$ contains $2j-1$ beads. You count each batch from 1 through 9 once, then accidentally count one whole batch again. Your tally is 94 beads. Which batch did you count twice?",
+   "level": "exam",
+   "hints": [
+    "What would the tally have been before the repeat?",
+    "Compare the excess with the size of a batch, rather than with a running total."
+   ],
+   "check": "1+3+5+7+9+11+13+15+17+(2j-1)=94",
+   "answers": [
+    {
+     "j": "7"
+    }
+   ],
+   "answer": "Since $k^2-(k-1)^2=2k-1$, the correct tally is $9^2=81$. The extra 13 beads came from batch 7.",
+   "think": {
+    "understand": [
+     "Does 94 count ten different batches?",
+     "No. It counts nine different batches, with one of those nine included twice."
+    ],
+    "plan": [
+     "What two counts can you compare to isolate the repeated batch in the tally of 94?",
+     "Compare 94 with the total of the first nine odd numbers."
+    ],
+    "carry": [
+     "Why can you subtract $9^2$ even if the repeated batch came early?",
+     "The 81 beads account for one copy of every batch from 1 through 9. Removing those copies leaves only the extra copy."
+    ],
+    "look": [
+     "What would your tally be if you repeated batch 8 instead?",
+     "Batch 8 contains $2(8)-1=15$ beads. The tally would be $81+15=96$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You propose a polynomial $s(n)$ as the total of $k^2+6$ from 1 through $n$. Which check proves it for every positive integer $n$?",
+   "choices": [
+    "Check $s(0)=0$ and $s(1)=7$.",
+    "Check only that $s(k)-s(k-1)=k^2+6$ for every positive integer $k$.",
+    "Check $s(0)=0$ and $s(k)-s(k-1)=k^2+6$ for every positive integer $k$.",
+    "Check that $s(k)=k^2+6$ for every positive integer $k$."
+   ],
+   "right": 3,
+   "why": "The empty value fixes where you start. The change fixes what you add each time. Without the empty value, a constant offset could pass every change check."
+  },
+  {
+   "kind": "choose",
+   "ask": "How much do the extras add to the total?",
+   "problem": "Each of the first eight terms is a square plus 3.",
+   "choices": [
+    "$3$",
+    "$24$",
+    "$11$",
+    "$8$"
+   ],
+   "right": 2,
+   "why": "You add 3 at each of eight indices, so the extra contribution is $8\\cdot3=24$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line subtracts the whole previous total from the current one?",
+   "problem": "$s(n)=n^2+5n$",
+   "choices": [
+    "$k^2+5k-(k-1)^2+5(k-1)$",
+    "$k^2+5k-(k^2+5k-1)$",
+    "$k^2+5k-((k+1)^2+5(k+1))$",
+    "$k^2+5k-((k-1)^2+5(k-1))$"
+   ],
+   "right": 4,
+   "why": "Replace both copies of the index with $k-1$. Put the whole result after the minus in parentheses."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the fifth term?",
+   "problem": "The running total through $n$ is $n^3$.",
+   "choices": [
+    "$61$",
+    "$125$",
+    "$64$",
+    "$91$"
+   ],
+   "right": 1,
+   "why": "The fifth total is 125. The first four terms already account for 64, so the fifth term contributes $125-64=61$."
+  }
+ ]
+}

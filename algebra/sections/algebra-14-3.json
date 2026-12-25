@@ -6,7 +6,7 @@
  "goal": "Clear a square root from a denominator and write a difference of roots as a fraction you can compare.",
  "useful": {
   "why": "A root can be easier to work with on top of a fraction. You can move to that form without rounding or changing the value.",
-  "when": "Look at the denominator. If it is a single square root, a second copy makes a square. If it has two terms, look for a pair of factors whose middle terms cancel.",
+  "when": "Look at the denominator. If it is a single square root, a second copy makes a square. If it has two terms, look for a pair of factors whose middle terms cancel. To compare the difference of two unequal square roots with a number, multiply and divide by their sum, which is positive: the top becomes a difference of squares.",
   "where": [
    [
     "Cutting glass",
@@ -128,7 +128,7 @@
   },
   {
    "title": "Watch the middle terms",
-   "problem": "Clear the root from $\\frac{4}{3-\\sqrt{5}}$. Since $3>\\sqrt{5}>0$, the difference and the sum are both positive.",
+   "problem": "Write $\\frac{4}{3-\\sqrt{5}}$ with no square root in the denominator. Since $3>\\sqrt{5}>0$, the difference and the sum are both positive.",
    "answers": [],
    "steps": [
     {
@@ -208,7 +208,7 @@
   },
   {
    "title": "A root in each term",
-   "problem": "Clear the roots from $\\frac{8}{\\sqrt{13}+\\sqrt{5}}$. Since $\\sqrt{13}>\\sqrt{5}>0$, their difference is safe to divide by.",
+   "problem": "Write $\\frac{8}{\\sqrt{13}+\\sqrt{5}}$ with no square root in the denominator. Since $\\sqrt{13}>\\sqrt{5}>0$, their difference is safe to divide by.",
    "answers": [],
    "steps": [
     {
@@ -230,7 +230,7 @@
      "kind": "evaluate",
      "before": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{(\\sqrt{13})^2}-\\x{(\\sqrt{5})^2}}",
      "after": "\\frac{8(\\sqrt{13}-\\sqrt{5})}{\\x{13}-\\x{5}}",
-     "legal": "both radicands are nonnegative, so squaring each root returns its radicand"
+     "legal": "the numbers under the root signs, 13 and 5, are called radicands. Both are nonnegative, so squaring each root gives back the number under its sign"
     },
     {
      "do": "Subtract.",
@@ -289,7 +289,7 @@
  ],
  "starts": [
   {
-   "problem": "Clear the positive root from $\\frac{22}{\\sqrt{11}}$.",
+   "problem": "Write $\\frac{22}{\\sqrt{11}}$ with no square root in the denominator.",
    "answers": [],
    "lines": [
     "\\frac{22}{\\sqrt{11}}",
@@ -301,7 +301,7 @@
    "move": "There is only one term on the bottom. A second copy of the root makes a square. Put it on top too, so the multiplier is one."
   },
   {
-   "problem": "Clear the root from $\\frac{7}{4+\\sqrt{2}}$. Since $4>\\sqrt{2}>0$, the conjugate is positive.",
+   "problem": "Write $\\frac{7}{4+\\sqrt{2}}$ with no square root in the denominator. Since $4>\\sqrt{2}>0$, the conjugate is positive.",
    "answers": [],
    "lines": [
     "\\frac{7}{4+\\sqrt{2}}",
@@ -314,7 +314,7 @@
    "move": "Keep the four and the root. Change the plus between them to a minus so that the middle products will cancel."
   },
   {
-   "problem": "Clear the root from $\\frac{3}{2\\sqrt{7}-5}$. Since $28>25$, the positive number $2\\sqrt{7}$ exceeds $5$, so neither the difference nor the sum is zero.",
+   "problem": "Write $\\frac{3}{2\\sqrt{7}-5}$ with no square root in the denominator. Since $28>25$, the positive number $2\\sqrt{7}$ exceeds $5$, so neither the difference nor the sum is zero.",
    "answers": [],
    "lines": [
     "\\frac{3}{2\\sqrt{7}-5}",
@@ -327,7 +327,7 @@
    "move": "The first term is all of $2\\sqrt{7}$. Keep the two attached when you form the conjugate and when you square the term."
   },
   {
-   "problem": "Clear both roots from $\\frac{2}{\\sqrt{3}+\\sqrt{7}}$. The roots are positive and $\\sqrt{3}<\\sqrt{7}$, so their difference is negative but nonzero.",
+   "problem": "Write $\\frac{2}{\\sqrt{3}+\\sqrt{7}}$ with no square root in the denominator. The roots are positive and $\\sqrt{3}<\\sqrt{7}$, so their difference is negative but nonzero.",
    "answers": [],
    "lines": [
     "\\frac{2}{\\sqrt{3}+\\sqrt{7}}",
@@ -378,7 +378,7 @@
  "paper": [
   {
    "level": "easy",
-   "problem": "Clear the positive root from $\\frac{39}{\\sqrt{13}}$.",
+   "problem": "Write $\\frac{39}{\\sqrt{13}}$ with no square root in the denominator.",
    "hints": [
     "What factor would turn the bottom into a square?",
     "Use that factor on the top as well, then look for a common factor."
@@ -391,7 +391,7 @@
   },
   {
    "level": "easy",
-   "problem": "Clear the root from $\\frac{6}{4-\\sqrt{10}}$. The denominator is positive since $4>\\sqrt{10}$, and the sum is positive too.",
+   "problem": "Write $\\frac{6}{4-\\sqrt{10}}$ with no square root in the denominator. The denominator is positive since $4>\\sqrt{10}$, and the sum is positive too.",
    "hints": [
     "Which sign in a second factor would give opposite middle terms?",
     "Keep the top factored while you work out the bottom."
@@ -404,7 +404,7 @@
   },
   {
    "level": "medium",
-   "problem": "Clear the roots from $\\frac{9}{\\sqrt{17}+\\sqrt{11}}$. Both roots are positive and $\\sqrt{17}>\\sqrt{11}$, so their difference is nonzero.",
+   "problem": "Write $\\frac{9}{\\sqrt{17}+\\sqrt{11}}$ with no square root in the denominator. Both roots are positive and $\\sqrt{17}>\\sqrt{11}$, so their difference is nonzero.",
    "hints": [
     "Keep the roots in order when you write the conjugate.",
     "After you subtract the squares, look for a common numerical factor."
@@ -417,7 +417,7 @@
   },
   {
    "level": "medium",
-   "problem": "Clear the root from $\\frac{14}{3\\sqrt{3}+2}$. Since $3\\sqrt{3}>2$, both the sum and the difference are positive.",
+   "problem": "Write $\\frac{14}{3\\sqrt{3}+2}$ with no square root in the denominator. Since $3\\sqrt{3}>2$, both the sum and the difference are positive.",
    "hints": [
     "Which two terms belong in the conjugate?",
     "When you square the first term, square its coefficient too."
@@ -430,7 +430,7 @@
   },
   {
    "level": "exam",
-   "problem": "Write $\\sqrt{102}-\\sqrt{101}$ as a fraction and decide whether it is less than $\\frac{1}{20}$. Both roots exceed $10$, so their sum is positive.",
+   "problem": "Write $\\sqrt{102}-\\sqrt{101}$ as a fraction and decide whether it is less than $\\frac{1}{20}$. Both roots are positive, so their sum is not zero.",
    "hints": [
     "What could you multiply the gap by to get a difference of whole numbers?",
     "Once you have a fraction, compare its denominator with $10+10$."
@@ -470,7 +470,7 @@
   },
   {
    "kind": "choose",
-   "ask": "Which expansion keeps all four products?",
+   "ask": "Which line shows all four products with their correct signs?",
    "problem": "$(4-\\sqrt{7})^2$",
    "choices": [
     "$16-7$",
@@ -483,7 +483,7 @@
   },
   {
    "kind": "choose",
-   "ask": "What denominator do you get after multiplying by the conjugate shown?",
+   "ask": "What is the value of this conjugate product?",
    "problem": "$(2\\sqrt{5}-\\sqrt{3})(2\\sqrt{5}+\\sqrt{3})$",
    "choices": [
     "$7$",

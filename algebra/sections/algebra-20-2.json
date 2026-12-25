@@ -1,0 +1,742 @@
+{
+ "kind": "section",
+ "section": "20.2",
+ "topic": "Substitution for Simplification",
+ "skill": "give a repeated expression a shorter name, then recover the original unknown",
+ "goal": "You can turn a repeated expression into one letter, solve the shorter equation, and find every real value of the original unknown.",
+ "useful": {
+  "why": "A square and a first power of the same expression make a quadratic in disguise. A short name lets you see what to factor without opening the square.",
+  "when": "Look at what is being squared. Does that whole piece appear again? Sometimes you need to write a power another way to see the match.",
+  "where": [
+   [
+    "Picture framing",
+    "A square frame has outside side length $x$ cm and a border 2 cm wide on all four sides. If the opening has area 81 square cm, call its side $s=x-4$. Its length is positive, so $s=9$ gives the outside length $x=13$ cm."
+   ],
+   [
+    "Calibration",
+    "A sensor has the exact response $r=(v-6)^2$ for input voltages from 0 to 12. A reading of 16 gives two possible offsets from 6, namely $-4$ and $4$. The input could be 2 or 10 volts."
+   ],
+   [
+    "Ordering tiles",
+    "A square panel uses $n$ whole tiles along each side, with no cuts or gaps. An order contains two such panels and one spare tile per panel, 100 tiles in all. Call the tiles in one panel $t=n^2$. Then $2(t+1)=100$ gives $t=49$, so you need 7 tiles along each side."
+   ]
+  ],
+  "without": "If you expand first, you can turn a short quadratic into a long equation of degree four and hide the factors you need."
+ },
+ "idea": "\\p{name}{t=x^2} \\\\ \\p{original}{(x^2)^2-5x^2=14}",
+ "inwords": "When $t=x^2$, each real $x$ gives one $t$. Going back, a positive $t$ gives two real values of $x$, zero gives one, and a negative $t$ gives none. For a different short name, use its defining equation to go back.",
+ "pieces": [
+  {
+   "id": "name",
+   "tex": "\\p{name}{t=x^2}",
+   "name": "the short name",
+   "means": "Keep this equation. You will use it in both directions."
+  },
+  {
+   "id": "original",
+   "tex": "\\p{original}{(x^2)^2-5x^2=14}",
+   "name": "the original equation",
+   "means": "The same square appears twice."
+  },
+  {
+   "id": "short",
+   "tex": "\\p{short}{t^2-5t=14}",
+   "name": "the shorter equation",
+   "means": "Both copies have their new name. The outer square stays."
+  },
+  {
+   "id": "candidates",
+   "tex": "\\p{candidates}{t=7\\text{ or }t=-2}",
+   "name": "the candidates",
+   "means": "These solve the shorter equation. You still need to see which can be squares."
+  },
+  {
+   "id": "roots",
+   "tex": "\\p{roots}{x=-\\sqrt{7}\\text{ or }x=\\sqrt{7}}",
+   "name": "the original answers",
+   "means": "These are all the real numbers whose squares are candidates."
+  },
+  {
+   "id": "check7",
+   "tex": "\\p{check7}{(-\\sqrt{7})^2=(\\sqrt{7})^2=7}",
+   "name": "the check on both signs",
+   "means": "The two answers give the same value of the short name."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "short",
+   "from": [
+    "original",
+    "name"
+   ],
+   "how": "Put $t$ in both places where you see $x^2$."
+  },
+  {
+   "to": "candidates",
+   "from": [
+    "short"
+   ],
+   "how": "Subtract 14 and factor. The product $(t-7)(t+2)$ is zero."
+  },
+  {
+   "to": "roots",
+   "from": [
+    "name",
+    "candidates"
+   ],
+   "how": "Solve $x^2=7$ and $x^2=-2$ separately. Only the first has real solutions."
+  }
+ ],
+ "back": [
+  {
+   "to": "check7",
+   "from": [
+    "roots",
+    "name"
+   ],
+   "how": "Square each proposed $x$. Both give the candidate 7."
+  },
+  {
+   "to": "original",
+   "from": [
+    "short",
+    "name"
+   ],
+   "how": "Put $x^2$ back for each $t$. You get the original equation, including its outer square."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.2",
+   "why": "You used an equation to replace a letter by an equal expression. Here you first use that same move in reverse."
+  },
+  {
+   "to": "4.1",
+   "why": "Once the long piece has a name, you can use the usual quadratic factors to find its possible values."
+  },
+  {
+   "to": "20.4",
+   "why": "A factor in the short variable can give several roots in the original variable. Those roots can in turn tell you how to build a polynomial."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Name the part inside the square",
+   "problem": "Solve $3(x-4)^2+2(x-4)=5$. Set $t=x-4$.",
+   "answers": [
+    {
+     "x": "\\frac{7}{3}",
+     "t": "-\\frac{5}{3}"
+    },
+    {
+     "x": "5",
+     "t": "1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Replace both copies of the difference.",
+     "kind": "plug in",
+     "before": "t=x-4 \\\\ 3\\x{(x-4)}^2+2\\x{(x-4)}=5",
+     "after": "t=x-4 \\\\ 3\\x{t}^2+2\\x{t}=5",
+     "legal": "the first row gives the value of each copy",
+     "then": "Read it backward to check: $3t^2+2t$ becomes $3(x-4)^2+2(x-4)$."
+    },
+    {
+     "do": "Make room for a zero on the right.",
+     "kind": "both sides",
+     "before": "t=x-4 \\\\ 3t^2+2t=5",
+     "after": "t=x-4 \\\\ 3t^2+2t\\x{-5}=5\\x{-5}",
+     "op": "-5",
+     "legal": "you subtract the same number from both sides"
+    },
+    {
+     "do": "Work out the difference.",
+     "kind": "evaluate",
+     "before": "t=x-4 \\\\ 3t^2+2t-5=\\x{5-5}",
+     "after": "t=x-4 \\\\ 3t^2+2t-5=\\x{0}",
+     "legal": "a number minus itself is zero"
+    },
+    {
+     "do": "Factor the quadratic.",
+     "kind": "rewrite",
+     "before": "t=x-4 \\\\ \\x{3t^2+2t-5}=0",
+     "after": "t=x-4 \\\\ \\x{(3t+5)(t-1)}=0",
+     "legal": "the cross terms are $-3t$ and $5t$, which add to $2t$, and the constants multiply to $-5$"
+    },
+    {
+     "do": "Read the two ways to make zero.",
+     "kind": "rewrite",
+     "before": "t=x-4 \\\\ \\x{(3t+5)(t-1)=0}",
+     "after": "t=x-4 \\\\ \\x{3t+5=0\\text{ or }t-1=0}",
+     "legal": "a product of real numbers is zero exactly when at least one factor is zero"
+    },
+    {
+     "do": "Undo the constant in each case.",
+     "kind": "rewrite",
+     "before": "t=x-4 \\\\ \\x{3t+5=0}\\text{ or }\\x{t-1=0}",
+     "after": "t=x-4 \\\\ \\x{3t=-5}\\text{ or }\\x{t=1}",
+     "legal": "subtracting 5 on both sides of the first case and adding 1 on both sides of the second preserves each equality"
+    },
+    {
+     "do": "Finish isolating the first candidate.",
+     "kind": "rewrite",
+     "before": "t=x-4 \\\\ \\x{3t=-5}\\text{ or }t=1",
+     "after": "t=x-4 \\\\ \\x{t=-\\frac{5}{3}}\\text{ or }t=1",
+     "legal": "the coefficient 3 is nonzero, so you may divide by it"
+    },
+    {
+     "do": "Read both candidates as values of the difference.",
+     "kind": "plug in",
+     "before": "t=x-4 \\\\ \\x{t}=-\\frac{5}{3}\\text{ or }\\x{t}=1",
+     "after": "t=x-4 \\\\ \\x{x-4}=-\\frac{5}{3}\\text{ or }\\x{x-4}=1",
+     "legal": "the first row still says what $t$ equals"
+    },
+    {
+     "do": "Undo the subtraction in each case.",
+     "kind": "rewrite",
+     "before": "t=x-4 \\\\ \\x{x-4=-\\frac{5}{3}}\\text{ or }\\x{x-4=1}",
+     "after": "t=x-4 \\\\ \\x{x=-\\frac{5}{3}+4}\\text{ or }\\x{x=1+4}",
+     "legal": "adding 4 to both sides undoes subtracting 4"
+    },
+    {
+     "do": "Work out the two sums.",
+     "kind": "evaluate",
+     "before": "t=x-4 \\\\ x=\\x{-\\frac{5}{3}+4}\\text{ or }x=\\x{1+4}",
+     "after": "t=x-4 \\\\ x=\\x{\\frac{7}{3}}\\text{ or }x=\\x{5}",
+     "legal": "four is twelve thirds, and one plus four is five"
+    }
+   ],
+   "end": "In the first equation, $x=\\frac{7}{3}$ gives $3(-\\frac{5}{3})^2+2(-\\frac{5}{3})=\\frac{25}{3}-\\frac{10}{3}=5$, and $x=5$ gives $3(1)^2+2(1)=5$."
+  },
+  {
+   "title": "One candidate gives two answers",
+   "problem": "Solve $(x^2-4)^2+(x^2-4)=12$ over the reals. Use $t=x^2-4$.",
+   "answers": [
+    {
+     "x": "-\\sqrt{7}",
+     "t": "3"
+    },
+    {
+     "x": "\\sqrt{7}",
+     "t": "3"
+    },
+    {
+     "x": "0",
+     "t": "-4"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Keep the outer square when you replace its base.",
+     "kind": "plug in",
+     "before": "t=x^2-4 \\\\ \\x{(x^2-4)}^2+\\x{(x^2-4)}=12",
+     "after": "t=x^2-4 \\\\ \\x{t}^2+\\x{t}=12",
+     "legal": "both copies have the value named in the first row",
+     "then": "Check the rewrite by putting $x^2-4$ back into $t^2+t$. You get $(x^2-4)^2+(x^2-4)$."
+    },
+    {
+     "do": "Subtract 12.",
+     "kind": "both sides",
+     "before": "t=x^2-4 \\\\ t^2+t=12",
+     "after": "t=x^2-4 \\\\ t^2+t\\x{-12}=12\\x{-12}",
+     "op": "-12",
+     "legal": "both sides lose the same amount"
+    },
+    {
+     "do": "Work out the right side.",
+     "kind": "evaluate",
+     "before": "t=x^2-4 \\\\ t^2+t-12=\\x{12-12}",
+     "after": "t=x^2-4 \\\\ t^2+t-12=\\x{0}",
+     "legal": "a number minus itself is zero"
+    },
+    {
+     "do": "Factor the left side.",
+     "kind": "rewrite",
+     "before": "t=x^2-4 \\\\ \\x{t^2+t-12}=0",
+     "after": "t=x^2-4 \\\\ \\x{(t-3)(t+4)}=0",
+     "legal": "the constants $-3$ and $4$ add to $1$ and multiply to $-12$"
+    },
+    {
+     "do": "Find the value that makes each factor zero.",
+     "kind": "rewrite",
+     "before": "t=x^2-4 \\\\ \\x{(t-3)(t+4)=0}",
+     "after": "t=x^2-4 \\\\ \\x{t=3\\text{ or }t=-4}",
+     "legal": "a real product is zero exactly when a factor is zero, and these factors vanish at $3$ and $-4$ respectively"
+    },
+    {
+     "do": "Put the original expression back.",
+     "kind": "plug in",
+     "before": "t=x^2-4 \\\\ \\x{t}=3\\text{ or }\\x{t}=-4",
+     "after": "t=x^2-4 \\\\ \\x{x^2-4}=3\\text{ or }\\x{x^2-4}=-4",
+     "legal": "each $t$ stands for the whole difference",
+     "then": "Keep the negative candidate for now. The difference $x^2-4$ can be negative."
+    },
+    {
+     "do": "Isolate the square in each case.",
+     "kind": "rewrite",
+     "before": "t=x^2-4 \\\\ \\x{x^2-4=3}\\text{ or }\\x{x^2-4=-4}",
+     "after": "t=x^2-4 \\\\ \\x{x^2=3+4}\\text{ or }\\x{x^2=-4+4}",
+     "legal": "adding 4 to each side undoes the subtraction"
+    },
+    {
+     "do": "Work out the two values of the square.",
+     "kind": "evaluate",
+     "before": "t=x^2-4 \\\\ x^2=\\x{3+4}\\text{ or }x^2=\\x{-4+4}",
+     "after": "t=x^2-4 \\\\ x^2=\\x{7}\\text{ or }x^2=\\x{0}",
+     "legal": "three plus four is seven, and opposite numbers sum to zero"
+    },
+    {
+     "do": "List every real number with either square.",
+     "kind": "rewrite",
+     "before": "t=x^2-4 \\\\ \\x{x^2=7}\\text{ or }\\x{x^2=0}",
+     "after": "t=x^2-4 \\\\ \\x{x=-\\sqrt{7}\\text{ or }x=\\sqrt{7}}\\text{ or }\\x{x=0}",
+     "legal": "seven has two real square roots and zero has just one"
+    }
+   ],
+   "end": "Either sign of $\\sqrt{7}$ gives $(7-4)^2+(7-4)=9+3=12$, and zero gives $(-4)^2+(-4)=16-4=12$."
+  },
+  {
+   "title": "One candidate gives no real answer",
+   "problem": "Solve $x^4+2x^2=15$ over the reals. Set $t=x^2$.",
+   "given": "x^2\\ge 0",
+   "answers": [
+    {
+     "x": "-\\sqrt{3}",
+     "t": "3"
+    },
+    {
+     "x": "\\sqrt{3}",
+     "t": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the fourth power as a square.",
+     "kind": "rewrite",
+     "before": "t=x^2 \\\\ \\x{x^4}+2x^2=15",
+     "after": "t=x^2 \\\\ \\x{(x^2)^2}+2x^2=15",
+     "legal": "squaring $x^2$ multiplies its exponent by two"
+    },
+    {
+     "do": "Replace both copies of the inner square.",
+     "kind": "plug in",
+     "before": "t=x^2 \\\\ \\x{(x^2)}^2+2\\x{x^2}=15",
+     "after": "t=x^2 \\\\ \\x{t}^2+2\\x{t}=15",
+     "legal": "the first row gives the same value for both copies",
+     "then": "Check: $t^2+2t$ becomes $(x^2)^2+2x^2=x^4+2x^2$."
+    },
+    {
+     "do": "Subtract 15.",
+     "kind": "both sides",
+     "before": "t=x^2 \\\\ t^2+2t=15",
+     "after": "t=x^2 \\\\ t^2+2t\\x{-15}=15\\x{-15}",
+     "legal": "you subtract the same number from both sides",
+     "op": "-15"
+    },
+    {
+     "do": "Work out the right side.",
+     "kind": "evaluate",
+     "before": "t=x^2 \\\\ t^2+2t-15=\\x{15-15}",
+     "after": "t=x^2 \\\\ t^2+2t-15=\\x{0}",
+     "legal": "fifteen minus fifteen is zero"
+    },
+    {
+     "do": "Factor the quadratic.",
+     "kind": "rewrite",
+     "before": "t=x^2 \\\\ \\x{t^2+2t-15}=0",
+     "after": "t=x^2 \\\\ \\x{(t-3)(t+5)}=0",
+     "legal": "the constants $-3$ and $5$ multiply to $-15$ and add to $2$"
+    },
+    {
+     "do": "Read off the candidates.",
+     "kind": "rewrite",
+     "before": "t=x^2 \\\\ \\x{(t-3)(t+5)=0}",
+     "after": "t=x^2 \\\\ \\x{t=3\\text{ or }t=-5}",
+     "legal": "the real product is zero exactly when $t-3$ or $t+5$ is zero"
+    },
+    {
+     "do": "Ask what each candidate requires of the square.",
+     "kind": "plug in",
+     "before": "t=x^2 \\\\ \\x{t}=3\\text{ or }\\x{t}=-5",
+     "after": "t=x^2 \\\\ \\x{x^2}=3\\text{ or }\\x{x^2}=-5",
+     "legal": "the first row defines $t$ to be the square itself"
+    },
+    {
+     "do": "Remove the impossible case.",
+     "kind": "rewrite",
+     "before": "t=x^2 \\\\ \\x{x^2=3\\text{ or }x^2=-5}",
+     "after": "t=x^2 \\\\ \\x{x^2=3}",
+     "legal": "the square of a real number cannot be negative"
+    },
+    {
+     "do": "Recover both signs.",
+     "kind": "rewrite",
+     "before": "t=x^2 \\\\ \\x{x^2=3}",
+     "after": "t=x^2 \\\\ \\x{x=-\\sqrt{3}\\text{ or }x=\\sqrt{3}}",
+     "legal": "the positive number 3 has exactly two real square roots"
+    }
+   ],
+   "end": "For either sign of $\\sqrt{3}$, the original left side is $3^2+2(3)=9+6=15$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $(x+6)^2=4(x+6)$ using $t=x+6$.",
+   "lines": [
+    "t=x+6 \\\\ (x+6)^2=4(x+6)",
+    "t=x+6 \\\\ \\x{t}^2=4\\x{t}",
+    "t=x+6 \\\\ t^2-4t=0",
+    "t=x+6 \\\\ t(t-4)=0",
+    "t=x+6 \\\\ t=0\\text{ or }t=4",
+    "t=x+6 \\\\ x+6=0\\text{ or }x+6=4",
+    "t=x+6 \\\\ x=-6\\text{ or }x=-2"
+   ],
+   "move": "The same sum appears on both sides. Name it before moving terms. Factoring lets you keep the case where that sum is zero.",
+   "answers": [
+    {
+     "x": "-6",
+     "t": "0"
+    },
+    {
+     "x": "-2",
+     "t": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(7-x)^2-6(7-x)=-8$. Use $t=7-x$.",
+   "lines": [
+    "t=7-x \\\\ (7-x)^2-6(7-x)=-8",
+    "t=7-x \\\\ \\x{t}^2-6\\x{t}=-8",
+    "t=7-x \\\\ t^2-6t+8=0",
+    "t=7-x \\\\ (t-2)(t-4)=0",
+    "t=7-x \\\\ t=2\\text{ or }t=4",
+    "t=7-x \\\\ 7-x=2\\text{ or }7-x=4",
+    "t=7-x \\\\ x=5\\text{ or }x=3"
+   ],
+   "move": "Keep the order in $7-x$. Reversing the difference would change the term outside the square.",
+   "answers": [
+    {
+     "x": "5",
+     "t": "2"
+    },
+    {
+     "x": "3",
+     "t": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x^6-9x^3=-8$ over the reals. Use $t=x^3$.",
+   "given": "x^2\\ge 0",
+   "lines": [
+    "t=x^3 \\\\ x^6-9x^3=-8",
+    "t=x^3 \\\\ \\x{(x^3)^2}-9x^3=-8",
+    "t=x^3 \\\\ t^2-9t=-8",
+    "t=x^3 \\\\ t^2-9t+8=0",
+    "t=x^3 \\\\ (t-1)(t-8)=0",
+    "t=x^3 \\\\ t=1\\text{ or }t=8",
+    "t=x^3 \\\\ x^3=1\\text{ or }x^3=8",
+    "t=x^3 \\\\ x=1\\text{ or }x=2"
+   ],
+   "move": "Six is twice three. Write the sixth power as a square so you can see the cube in both terms.",
+   "answers": [
+    {
+     "x": "1",
+     "t": "1"
+    },
+    {
+     "x": "2",
+     "t": "8"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $|x+2|^2+|x+2|=6$ over the reals. Call the distance $t=|x+2|$.",
+   "given": "x^2\\ge 0",
+   "lines": [
+    "t=|x+2| \\\\ |x+2|^2+|x+2|=6",
+    "t=|x+2| \\\\ \\x{t}^2+\\x{t}=6",
+    "t=|x+2| \\\\ t^2+t-6=0",
+    "t=|x+2| \\\\ (t-2)(t+3)=0",
+    "t=|x+2| \\\\ t=2\\text{ or }t=-3",
+    "t=|x+2| \\\\ t=2",
+    "t=|x+2| \\\\ |x+2|=2",
+    "t=|x+2| \\\\ x+2=-2\\text{ or }x+2=2",
+    "t=|x+2| \\\\ x=-4\\text{ or }x=0"
+   ],
+   "move": "Name everything between the bars together with the bars. A distance cannot be negative.",
+   "answers": [
+    {
+     "x": "-4",
+     "t": "2"
+    },
+    {
+     "x": "0",
+     "t": "2"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(2x+1)(2x+3)=35$. Use $t=2x+1$.",
+   "lines": [
+    "t=2x+1 \\\\ (2x+1)(2x+3)=35",
+    "t=2x+1 \\\\ (2x+1)\\x{((2x+1)+2)}=35",
+    "t=2x+1 \\\\ t(t+2)=35",
+    "t=2x+1 \\\\ t^2+2t=35",
+    "t=2x+1 \\\\ t^2+2t-35=0",
+    "t=2x+1 \\\\ (t-5)(t+7)=0",
+    "t=2x+1 \\\\ t=5\\text{ or }t=-7",
+    "t=2x+1 \\\\ 2x+1=5\\text{ or }2x+1=-7",
+    "t=2x+1 \\\\ 2x=4\\text{ or }2x=-8",
+    "t=2x+1 \\\\ x=2\\text{ or }x=-4"
+   ],
+   "move": "The second factor is two more than the first. Write it that way before using the short name.",
+   "answers": [
+    {
+     "x": "2",
+     "t": "5"
+    },
+    {
+     "x": "-4",
+     "t": "-7"
+    }
+   ]
+  },
+  {
+   "problem": "You think of a number and subtract nine. The square of that difference equals the difference itself. Which numbers could you have started with?",
+   "lines": [
+    "t=x-9 \\\\ (x-9)^2=x-9",
+    "t=x-9 \\\\ \\x{t}^2=\\x{t}",
+    "t=x-9 \\\\ t^2-t=0",
+    "t=x-9 \\\\ t(t-1)=0",
+    "t=x-9 \\\\ t=0\\text{ or }t=1",
+    "t=x-9 \\\\ x-9=0\\text{ or }x-9=1",
+    "t=x-9 \\\\ x=9\\text{ or }x=10"
+   ],
+   "move": "Name your starting number $x$ and the difference $t=x-9$. The word “itself” refers to the difference, not to your starting number.",
+   "answers": [
+    {
+     "x": "9",
+     "t": "0"
+    },
+    {
+     "x": "10",
+     "t": "1"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "power-of-power",
+  "both-add",
+  "factor-out",
+  "zero-product",
+  "root-of-square"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $(x-8)^2+(x-8)=20$.",
+   "level": "easy",
+   "hints": [
+    "What is the base of the square?",
+    "In the shorter quadratic, look for two constants with product $-20$ and sum 1."
+   ],
+   "check": "(x-8)^2+(x-8)=20",
+   "answers": [
+    {
+     "x": "12"
+    },
+    {
+     "x": "3"
+    }
+   ],
+   "answer": "Calling the difference $t$ gives $(t-4)(t+5)=0$. Adding 8 to each candidate gives $x=12$ or $x=3$."
+  },
+  {
+   "problem": "Solve $(3x-2)^2=9(3x-2)$.",
+   "level": "easy",
+   "hints": [
+    "What could be zero on both sides?",
+    "Move everything to one side so you can factor without dividing by the repeated piece."
+   ],
+   "check": "(3x-2)^2=9(3x-2)",
+   "answers": [
+    {
+     "x": "\\frac{2}{3}"
+    },
+    {
+     "x": "\\frac{11}{3}"
+    }
+   ],
+   "answer": "With $t=3x-2$, you get $t(t-9)=0$. Solve $3x-2=0$ and $3x-2=9$ to get $x=\\frac{2}{3}$ or $x=\\frac{11}{3}$."
+  },
+  {
+   "problem": "Solve $x^4-13x^2+36=0$ over the reals.",
+   "level": "medium",
+   "hints": [
+    "Which power appears both alone and squared?",
+    "For each positive value of that power, check how many real inputs give it."
+   ],
+   "check": "x^4-13x^2+36=0",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "-2"
+    },
+    {
+     "x": "2"
+    },
+    {
+     "x": "3"
+    }
+   ],
+   "answer": "With $t=x^2$, the equation is $(t-4)(t-9)=0$. Both candidates are positive, so $x$ can be $-3,-2,2,3$."
+  },
+  {
+   "problem": "Solve $(x^2+6)^2-7(x^2+6)+10=0$ over the reals.",
+   "level": "medium",
+   "given": "x^2\\ge 0",
+   "hints": [
+    "How small can the repeated piece be?",
+    "Factor in the new letter, then compare each candidate with that lower bound."
+   ],
+   "check": "(x^2+6)^2-7(x^2+6)+10=0",
+   "none": true,
+   "answers": [],
+   "answer": "With $t=x^2+6$, the equation is $(t-2)(t-5)=0$. For real $x$, you have $x^2\\ge 0$, so $t\\ge 6$. Neither 2 nor 5 is possible. There is no real solution."
+  },
+  {
+   "problem": "Solve $(x^2-1)^2=8(x^2-1)$ over the reals.",
+   "level": "medium",
+   "hints": [
+    "Could the piece you want to divide by be zero?",
+    "Keep its zero case by moving both terms to one side and factoring."
+   ],
+   "check": "(x^2-1)^2=8(x^2-1)",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "-1"
+    },
+    {
+     "x": "1"
+    },
+    {
+     "x": "3"
+    }
+   ],
+   "answer": "With $t=x^2-1$, you get $t(t-8)=0$. Thus $x^2=1$ or $x^2=9$, giving $x=-3,-1,1,3$."
+  },
+  {
+   "problem": "Find every real $x$ for which $x(x+1)(x+4)(x+5)=60$.",
+   "level": "contest",
+   "given": "x^2\\ge 0",
+   "hints": [
+    "Try pairing the four factors so both products have the same linear term.",
+    "Compare $x(x+5)$ with $(x+1)(x+4)$. How far apart are those products?"
+   ],
+   "check": "x(x+1)(x+4)(x+5)=60",
+   "answers": [
+    {
+     "x": "-6"
+    },
+    {
+     "x": "1"
+    }
+   ],
+   "answer": "Set $t=x(x+5)=x^2+5x$. The other pair gives $(x+1)(x+4)=x^2+5x+4=t+4$. Now $t(t+4)=60$, so $t^2+4t-60=0$ and $(t-6)(t+10)=0$. For $t=6$, you need $x^2+5x-6=0$. Factoring gives $(x-1)(x+6)=0$. For $t=-10$, you need $x^2+5x=-10$. Add $(5/2)^2$ to both sides to get $(x+5/2)^2=-10+25/4=-15/4$. A real square cannot be negative. The answers are $1$ and $-6$.",
+   "think": {
+    "understand": [
+     "If you find a value of $x(x+5)$, what does the question about 60 still ask for?",
+     "Every real input $x$ giving that product and satisfying the equation with all four factors."
+    ],
+    "plan": [
+     "How could you rewrite $x(x+1)(x+4)(x+5)$ so that one short name helps?",
+     "Group $x(x+5)$ and $(x+1)(x+4)$. The products are $x^2+5x$ and $x^2+5x+4$, so naming the first also shortens the second."
+    ],
+    "carry": [
+     "Why can you replace the inside product by $t+4$ even when $x(x+5)$ is negative?",
+     "The difference $(x+1)(x+4)-x(x+5)=4$ holds for every real $x$. No division or square root is involved."
+    ],
+    "look": [
+     "How can you check both $1$ and $-6$ in the four original factors without multiplying twice?",
+     "At 1 the product is $1\\cdot2\\cdot5\\cdot6=60$. At $-6$ the factors are the same sizes in reverse order, and the four minus signs cancel."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Which choice of $t$ turns $x^8+3x^4=18$ directly into $t^2+3t=18$ for every real $x$?",
+   "choices": [
+    "$t=x^2$",
+    "$t=x^4$",
+    "$t=x^8$",
+    "$t=3x^4$"
+   ],
+   "right": 2,
+   "why": "Match the term $3t$ with $3x^4$. Then check the square: $(x^4)^2=x^8$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line uses the new letter for every copy and keeps the outer square?",
+   "problem": "$(x+7)^2-4(x+7)=11$, with $t=x+7$",
+   "choices": [
+    "$t^2-4(x+7)=11$",
+    "$t-4t=11$",
+    "$t^2-4t=11$",
+    "$t^2-4=11$"
+   ],
+   "right": 3,
+   "why": "The first copy is squared and the second is multiplied by 4. Only $t^2-4t=11$ keeps both operations and finishes both replacements."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which list gives all the original values of $x$?",
+   "problem": "$t=x-6$, with candidates $t=-2$ and $t=5$",
+   "choices": [
+    "$-2,5$",
+    "$-8,-1$",
+    "$4,11$",
+    "$4,5$"
+   ],
+   "right": 3,
+   "why": "Use $x=t+6$ for each candidate. The two values are $-2+6=4$ and $5+6=11$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which list contains every real solution and nothing else?",
+   "problem": "$t=x^2$, with candidates $t=-9$ and $t=16$",
+   "choices": [
+    "$-9,16$",
+    "$4$",
+    "$-4,-3,3,4$",
+    "$-4,4$"
+   ],
+   "right": 4,
+   "why": "No real square is $-9$. Both $-4$ and $4$ square to 16."
+  },
+  {
+   "kind": "choose",
+   "ask": "How many distinct real values of $x$ do these candidates give?",
+   "problem": "$t=x^2-8$, with candidates $t=-8$ and $t=1$",
+   "choices": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "right": 3,
+   "why": "Add 8 first. You get $x^2=0$ or $x^2=9$. Zero gives just $x=0$, while nine gives $x=-3$ and $x=3$."
+  }
+ ]
+}

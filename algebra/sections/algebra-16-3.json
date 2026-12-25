@@ -1,0 +1,625 @@
+{
+ "kind": "section",
+ "section": "16.3",
+ "topic": "Graphing Absolute Value",
+ "skill": "draw an absolute value graph from its turning point",
+ "goal": "Plot the turning point, find a matching pair of heights, and draw each ray on its own side.",
+ "useful": {
+  "why": "Once you know where the distance is zero and how the height changes per unit of distance, you can draw the whole graph.",
+  "when": "Use this when the input appears inside bars as $|x-h|$ and the height changes by a fixed amount for each unit you move away from $h$.",
+  "where": [
+   [
+    "Travel",
+    "On a straight trail with kilometer posts, a water tap is at post 6. At post $x$, your walking distance back to the tap is $|x-6|$ kilometers. Draw only the part of the graph covered by the trail."
+   ],
+   [
+    "Timing",
+    "A game awards 12 points for stopping a clock at 8 seconds. Suppose it deducts 3 points per second early or late, including fractions of a second. For stops within 4 seconds of the target, $12-3|t-8|$ gives your score."
+   ],
+   [
+    "Workshop measurements",
+    "A strip should be 24 centimeters long. If either kind of error counts equally, the graph of $e=|L-24|$ shows the size of the error for each measured length $L\\ge 0$."
+   ]
+  ],
+  "without": "A table gives you separate dots. It can miss the turn entirely if you never try the input that makes the inside zero."
+ },
+ "idea": "y=\\p{rate}{a}\\p{distance}{|x-h|}+\\p{height}{k}",
+ "inwords": "Start at height $k$ when $x=h$. For every unit you move away from $h$ in either direction, add $a$ to the height.",
+ "pieces": [
+  {
+   "id": "distance",
+   "tex": "\\p{distance}{|x-h|}",
+   "name": "distance from the center",
+   "means": "This is zero at $h$. Moving equally far left or right gives the same distance."
+  },
+  {
+   "id": "height",
+   "tex": "\\p{height}{k}",
+   "name": "starting height",
+   "means": "At distance zero, this is all that remains."
+  },
+  {
+   "id": "rate",
+   "tex": "\\p{rate}{a}",
+   "name": "change per unit away",
+   "means": "A positive value takes you up. A negative value takes you down."
+  },
+  {
+   "id": "vertex",
+   "tex": "\\p{vertex}{(h,k)}",
+   "name": "turning point",
+   "means": "For real inputs and $a\\ne 0$, the two rays meet here. If $a=0$, the graph is the horizontal line $y=k$ and has no turn."
+  },
+  {
+   "id": "pair",
+   "tex": "\\p{pair}{(h-1,k+a),\\ (h+1,k+a)}",
+   "name": "neighboring points",
+   "means": "Each point is one horizontal unit from the center."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "distance",
+    "height"
+   ],
+   "to": "vertex",
+   "how": "Set the inside of the bars to zero to find $h$. Plot $(h,k)$. This is the vertex when $a\\ne 0$."
+  },
+  {
+   "from": [
+    "vertex",
+    "rate"
+   ],
+   "to": "pair",
+   "how": "Step one unit left and one unit right. On each side add $a$ to the starting height. Start at the vertex, draw straight through the left point, and keep going left. Do the same through the right point, continuing right. Each of these paths is a ray."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "pair",
+    "vertex"
+   ],
+   "to": "rate",
+   "how": "Subtract the vertex height from the height one unit to its right. Keep the sign."
+  },
+  {
+   "from": [
+    "vertex"
+   ],
+   "to": "distance",
+   "how": "Read the horizontal coordinate $h$ of the turn. Write $|x-h|$."
+  },
+  {
+   "from": [
+    "vertex"
+   ],
+   "to": "height",
+   "how": "Read the vertical coordinate of the turn."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.2",
+   "why": "Use input and output as the two coordinates of a point. Here you choose inputs on both sides of the turn."
+  },
+  {
+   "to": "16.2",
+   "why": "The sign of the expression inside the bars tells you which line to draw on each side."
+  },
+  {
+   "to": "5.3",
+   "why": "When $a<0$, the vertex gives the maximum height, as on a parabola that opens downward. When $a>0$, it gives the minimum height. Here $5-2|x+3|$ has maximum 5 because the distance term can only subtract from 5, and it subtracts nothing at $x=-3$."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Start with distance from zero",
+   "problem": "Draw $y=|x|$. Plot $(0,0)$ first. Find the height at $x=-2$, then use the matching point on the right.",
+   "answers": [
+    {
+     "x": "-2",
+     "y": "2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the left input inside the bars.",
+     "kind": "plug in",
+     "before": "y=|\\x{x}| \\\\ x=-2",
+     "after": "y=|\\x{-2}| \\\\ x=-2",
+     "legal": "the second row gives the value of $x$"
+    },
+    {
+     "do": "Count the distance to zero.",
+     "kind": "evaluate",
+     "before": "y=\\x{|-2|} \\\\ x=-2",
+     "after": "y=\\x{2} \\\\ x=-2",
+     "legal": "negative two is two units from zero",
+     "then": "Plot $(-2,2)$. The input $2$ is just as far from zero, so plot $(2,2)$ too. From the origin, draw a ray through each point."
+    }
+   ],
+   "end": "Check both rays in the original rule: $|-2|=2$ and $|2|=2$, while $|0|=0$ at the turn."
+  },
+  {
+   "title": "Move the turn left and up",
+   "problem": "Draw $y=|x+3|+1$. Set $x+3=0$. Subtract 3 from both sides to get $x=-3$. There the height is $|0|+1=1$, so plot $(-3,1)$. Find the heights $u$ and $v$ at $-4$ and $-2$.",
+   "answers": [
+    {
+     "u": "2",
+     "v": "2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Work out what is inside each pair of bars.",
+     "kind": "evaluate",
+     "before": "u=|\\x{-4+3}|+1 \\\\ v=|\\x{-2+3}|+1",
+     "after": "u=|\\x{-1}|+1 \\\\ v=|\\x{1}|+1",
+     "legal": "adding three puts the left input one below zero and the right input one above"
+    },
+    {
+     "do": "Read both distances.",
+     "kind": "evaluate",
+     "before": "u=\\x{|-1|}+1 \\\\ v=\\x{|1|}+1",
+     "after": "u=\\x{1}+1 \\\\ v=\\x{1}+1",
+     "legal": "both numbers are one unit from zero"
+    },
+    {
+     "do": "Add the height outside the bars.",
+     "kind": "evaluate",
+     "before": "u=\\x{1+1} \\\\ v=\\x{1+1}",
+     "after": "u=\\x{2} \\\\ v=\\x{2}",
+     "legal": "one unit above one is two",
+     "then": "Plot $(-4,2)$ and $(-2,2)$. Draw from $(-3,1)$ through each point and continue outward."
+    }
+   ],
+   "end": "At the plotted inputs, $|-4+3|+1=2$, $|-3+3|+1=1$, and $|-2+3|+1=2$."
+  },
+  {
+   "title": "Keep the turn and change the heights",
+   "problem": "Draw $y=5-2|x+3|$. Plot $(-3,5)$ since $5-2|0|=5$. Find the heights $u$ and $v$ one unit to either side.",
+   "answers": [
+    {
+     "u": "3",
+     "v": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Find the signed offsets from the center.",
+     "kind": "evaluate",
+     "before": "u=5-2|\\x{-4+3}| \\\\ v=5-2|\\x{-2+3}|",
+     "after": "u=5-2|\\x{-1}| \\\\ v=5-2|\\x{1}|",
+     "legal": "the inputs are one unit left and right of negative three"
+    },
+    {
+     "do": "Turn each offset into a distance.",
+     "kind": "evaluate",
+     "before": "u=5-2\\x{|-1|} \\\\ v=5-2\\x{|1|}",
+     "after": "u=5-2\\x{(1)} \\\\ v=5-2\\x{(1)}",
+     "legal": "the distance is one on either side"
+    },
+    {
+     "do": "Double each distance.",
+     "kind": "evaluate",
+     "before": "u=5-\\x{2(1)} \\\\ v=5-\\x{2(1)}",
+     "after": "u=5-\\x{2} \\\\ v=5-\\x{2}",
+     "legal": "twice one is two"
+    },
+    {
+     "do": "Subtract from the starting height.",
+     "kind": "evaluate",
+     "before": "u=\\x{5-2} \\\\ v=\\x{5-2}",
+     "after": "u=\\x{3} \\\\ v=\\x{3}",
+     "legal": "two below five is three",
+     "then": "Draw from $(-3,5)$ through $(-4,3)$ to the left and through $(-2,3)$ to the right. The 5 stays outside the bars. It sets the height, not the center."
+    }
+   ],
+   "end": "Both neighboring points check in the rule: $5-2|-4+3|=3$ and $5-2|-2+3|=3$."
+  },
+  {
+   "title": "Check the whole left ray",
+   "problem": "Simplify the height $5-2|x+3|$ on the side where $x<-3$ to find the line for the left ray.",
+   "given": "x < -3",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Take the opposite of the inside.",
+     "kind": "rewrite",
+     "before": "5-2\\x{|x+3|}",
+     "after": "5-2\\x{(-(x+3))}",
+     "legal": "when $x<-3$, the sum $x+3$ is negative, so its opposite is its distance from zero"
+    },
+    {
+     "do": "Collect the two minus signs.",
+     "kind": "rewrite",
+     "before": "5\\x{-2(-(x+3))}",
+     "after": "5\\x{+2(x+3)}",
+     "legal": "subtracting twice the opposite adds twice the original amount"
+    },
+    {
+     "do": "Multiply both terms by 2.",
+     "kind": "expand",
+     "before": "5+\\x{2(x+3)}",
+     "after": "5+\\x{2x+6}",
+     "legal": "the factor multiplies both terms in the sum"
+    },
+    {
+     "do": "Add the constants.",
+     "kind": "evaluate",
+     "before": "\\x{5+2x+6}",
+     "after": "\\x{2x+11}",
+     "legal": "addition can be reordered and five plus six is eleven",
+     "then": "Use $y=2x+11$ for the part with $x<-3$. It also gives 5 at $x=-3$. Include that shared point when you draw the right ray. The left ray rises as you move right toward the turn."
+    }
+   ],
+   "end": "At $x=-5$, the line gives $2(-5)+11=1$, just as $5-2|-5+3|=1$."
+  },
+  {
+   "title": "Check the turn and the right ray",
+   "problem": "Simplify the height $5-2|x+3|$ where $x\\ge -3$ to find the line for the right ray.",
+   "given": "x \\ge -3",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Keep the inside as it is.",
+     "kind": "rewrite",
+     "before": "5-2\\x{|x+3|}",
+     "after": "5-2\\x{(x+3)}",
+     "legal": "when $x\\ge -3$, the sum $x+3$ is nonnegative and equals its absolute value"
+    },
+    {
+     "do": "Multiply both terms by negative two.",
+     "kind": "expand",
+     "before": "5\\x{-2(x+3)}",
+     "after": "5\\x{-2x-6}",
+     "legal": "the negative factor multiplies both terms"
+    },
+    {
+     "do": "Collect the constants.",
+     "kind": "evaluate",
+     "before": "\\x{5-2x-6}",
+     "after": "\\x{-2x-1}",
+     "legal": "five minus six is negative one",
+     "then": "Use $y=-2x-1$ starting at $x=-3$. Extend this line only to the right. Together the two line rules account for every real input."
+    }
+   ],
+   "end": "At the join, $-2(-3)-1=5$ agrees with $5-2|-3+3|=5$."
+  }
+ ],
+ "graph": {
+  "rule": "y = 5-2*abs(x+3)",
+  "x": [
+   -8,
+   2
+  ],
+  "y": [
+   -5,
+   6
+  ],
+  "equal": true,
+  "caption": "The rays meet at the highest point. Each unit you move away from the turn lowers the height by two.",
+  "points": [
+   {
+    "name": "Turn",
+    "x": -3,
+    "y": 5
+   },
+   {
+    "name": "One unit left",
+    "x": -4,
+    "y": 3
+   },
+   {
+    "name": "One unit right",
+    "x": -2,
+    "y": 3
+   }
+  ]
+ },
+ "starts": [
+  {
+   "problem": "Find the vertex of $y=|x+8|-6$.",
+   "move": "Set the inside to zero. The outside subtraction stays where it is.",
+   "lines": [
+    "x+8=0 \\\\ y=|x+8|-6",
+    "\\x{x=-8} \\\\ y=|x+8|-6",
+    "x=-8 \\\\ y=|\\x{-8+8}|-6",
+    "x=-8 \\\\ y=|\\x{0}|-6",
+    "x=-8 \\\\ y=\\x{0}-6",
+    "x=-8 \\\\ y=\\x{-6}"
+   ],
+   "answers": [
+    {
+     "x": "-8",
+     "y": "-6"
+    }
+   ]
+  },
+  {
+   "problem": "On $y=9-4|x-7|$, find the height at $x=6$.",
+   "move": "Use the given input inside the bars first. Leave the subtraction from 9 until last.",
+   "lines": [
+    "x=6 \\\\ y=9-4|x-7|",
+    "x=6 \\\\ y=9-4|\\x{6}-7|",
+    "x=6 \\\\ y=9-4|\\x{-1}|",
+    "x=6 \\\\ y=9-4\\x{(1)}",
+    "x=6 \\\\ y=9-\\x{4}",
+    "x=6 \\\\ y=\\x{5}"
+   ],
+   "answers": [
+    {
+     "x": "6",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "A cart is at the 9 meter mark on a straight track. A sensor is at the 14 meter mark. How far apart are they?",
+   "move": "Call the distance in meters $d$. Write the difference of the positions inside bars so that their order cannot change the distance.",
+   "lines": [
+    "d=|9-14|",
+    "d=|\\x{-5}|",
+    "d=\\x{5}"
+   ],
+   "answers": [
+    {
+     "d": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Simplify the height $3|x-8|$ on the left ray of $y=3|x-8|$.",
+   "given": "x < 8",
+   "move": "On this side, $x-8$ is negative. Take its opposite before multiplying by 3.",
+   "lines": [
+    "3|x-8|",
+    "3\\x{(-(x-8))}",
+    "3\\x{(8-x)}",
+    "\\x{24-3x}"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "What remains of $y=0|x+7|+9$?",
+   "move": "Look at the multiplier before finding any points. It makes the distance term zero at every real input.",
+   "lines": [
+    "y=0|x+7|+9",
+    "y=\\x{0}+9",
+    "y=\\x{9}"
+   ],
+   "answers": [
+    {
+     "y": "9"
+    }
+   ]
+  },
+  {
+   "problem": "The point $(10,1)$ lies on $y=a|x-8|+7$. Find the change $a$ per unit away from the turn.",
+   "move": "The point gives both coordinates. Work out its horizontal distance from 8 before you solve for the multiplier.",
+   "lines": [
+    "1=a|10-8|+7",
+    "1=a|\\x{2}|+7",
+    "1=a\\x{(2)}+7",
+    "1=\\x{2a}+7",
+    "\\x{-6}=\\x{2a}",
+    "\\x{a=-3}"
+   ],
+   "answers": [
+    {
+     "a": "-3"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "absolute-value",
+  "substitute",
+  "minus-parens",
+  "distribute",
+  "like-terms",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Sketch $y=|x-9|+4$. On your graph, label the vertex and mark the three points whose $x$-coordinates satisfy $(x-8)(x-9)(x-10)=0$.",
+   "level": "easy",
+   "hints": [
+    "A product is zero when one of its factors is zero. Which inputs will you use?",
+    "Which input makes the distance zero? Compare the other two distances before drawing the rays."
+   ],
+   "answer": "Plot $(9,4)$, $(8,5)$, and $(10,5)$. From the vertex $(9,4)$ draw a ray through each neighbor.",
+   "check": "y=|x-9|+4 \\\\ (x-8)(x-9)(x-10)=0",
+   "answers": [
+    {
+     "x": "8",
+     "y": "5"
+    },
+    {
+     "x": "9",
+     "y": "4"
+    },
+    {
+     "x": "10",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Sketch $y=8-3|x+6|$. Mark the three points where $(x+7)(x+6)(x+5)=0$. Label the maximum and draw the two rays.",
+   "level": "easy",
+   "hints": [
+    "Try the input that makes each factor zero. Where does the height rule subtract nothing from 8?",
+    "For the neighboring points, use a distance of one and keep the subtraction."
+   ],
+   "answer": "The maximum is 8 at $(-6,8)$. Draw the rays from there through $(-7,5)$ and $(-5,5)$.",
+   "check": "y=8-3|x+6| \\\\ (x+7)(x+6)(x+5)=0",
+   "answers": [
+    {
+     "x": "-7",
+     "y": "5"
+    },
+    {
+     "x": "-6",
+     "y": "8"
+    },
+    {
+     "x": "-5",
+     "y": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Where does the graph of $y=2|x-7|-6$ meet the horizontal axis $y=0$?",
+   "level": "medium",
+   "hints": [
+    "Use the height of the axis in the graph rule. What equation is left for $x$?",
+    "Find the distance from 7 first. Where can you go that distance on the number line?"
+   ],
+   "answer": "$2|x-7|=6$ gives a distance of 3 from 7. The points are $(4,0)$ and $(10,0)$.",
+   "check": "y=2|x-7|-6 \\\\ y=0",
+   "answers": [
+    {
+     "x": "4",
+     "y": "0"
+    },
+    {
+     "x": "10",
+     "y": "0"
+    }
+   ]
+  },
+  {
+   "problem": "What is the simplified equation of the line containing the left ray of $y=4|x+7|-9$?",
+   "given": "x < -7",
+   "level": "medium",
+   "hints": [
+    "What sign does $x+7$ have on this ray?",
+    "Keep the whole sum in parentheses when you take its opposite."
+   ],
+   "answer": "For $x<-7$, you get $y=-4(x+7)-9=-4x-37$. Draw this part only to the left of $-7$.",
+   "check": [
+    "4|x+7|-9",
+    "-4x-37"
+   ]
+  },
+  {
+   "problem": "The graph of $y=a|x-6|-8$ has vertex $(6,-8)$ and passes through $(9,7)$. Find $a$ and sketch the graph.",
+   "level": "medium",
+   "hints": [
+    "How far horizontally is the known point from the turn?",
+    "Compare the change in height with that horizontal distance."
+   ],
+   "answer": "The height rises 15 over a distance of 3, so $a=5$. Draw rays from $(6,-8)$ through $(9,7)$ and its matching point $(3,7)$.",
+   "check": "7=a|9-6|-8",
+   "answers": [
+    {
+     "a": "5"
+    }
+   ]
+  },
+  {
+   "problem": "The graph of $y=k-3|x-h|$ passes through $(-7,2)$ and $(5,2)$. Find the vertex $(h,k)$.",
+   "level": "exam",
+   "hints": [
+    "Mark the two given points. What does their common height tell you about their distances from the turn?",
+    "Find the center between the inputs. Then work back from either point to the height at the center."
+   ],
+   "answer": "The midpoint of the inputs is $h=-1$. Each point is 6 units from the turn, so $2=k-18$ and the vertex is $(-1,20)$.",
+   "check": "2=k-3|-7-h| \\\\ 2=k-3|5-h|",
+   "answers": [
+    {
+     "h": "-1",
+     "k": "20"
+    }
+   ],
+   "think": {
+    "understand": [
+     "What does the shared height 2 tell you in $k-3|x-h|$?",
+     "The same amount was subtracted from $k$ at both inputs. Their distances from $h$ must match."
+    ],
+    "plan": [
+     "Where on the number line could $h$ be equally far from $-7$ and 5?",
+     "It must be halfway along the 12 units between them, at $-1$."
+    ],
+    "carry": [
+     "Why do you add 18 to 2 to find $k$?",
+     "From $-1$ to 5 you travel 6 units away from the turn. The height drops by $3\\cdot6=18$, so you add that drop back."
+    ],
+    "look": [
+     "If both marked heights were 8 instead of 2, what would move?",
+     "The equal heights still put the center at $-1$. Now $8=k-18$, so the vertex would rise to $(-1,26)$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $y=5-2|x+3|$, which equation finds the horizontal coordinate of the turn by setting the distance to zero?",
+   "choices": [
+    "$x-3=0$",
+    "$x+3=0$",
+    "$5-2|x+3|=0$",
+    "$x+3+5=0$"
+   ],
+   "right": 2,
+   "why": "The distance is $|x+3|$, so its inside must be zero. Setting the whole height to zero would find the points on the horizontal axis."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which point belongs one unit to the right of the turn?",
+   "problem": "$y=5-2|x+3|$",
+   "choices": [
+    "$(-2,7)$",
+    "$(4,3)$",
+    "$(-2,3)$",
+    "$(-4,3)$"
+   ],
+   "right": 3,
+   "why": "One unit right of $-3$ is $-2$. The height drops from 5 to 3 because the multiplier is negative."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which rule keeps the distance from $-3$ unchanged and raises every height of $y=-2|x+3|$ by 5?",
+   "problem": "Place the added 5.",
+   "choices": [
+    "$y=-2|x+3+5|$",
+    "$y=5-2|x+3|$",
+    "$y=-2(|x+3|+5)$",
+    "$y=-2|x+3|-5$"
+   ],
+   "right": 2,
+   "why": "Add 5 to the finished height. Putting it inside the bars would move the turn, and multiplying it by $-2$ would change the size and direction of the shift."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which description covers the whole graph?",
+   "problem": "$y=0|x-6|-4$",
+   "choices": [
+    "An upward V with vertex $(6,-4)$",
+    "The horizontal line $y=0$",
+    "The vertical line $x=6$",
+    "The horizontal line $y=-4$"
+   ],
+   "right": 4,
+   "why": "The zero multiplier removes the distance term for every real input. The outside height stays at $-4$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Where does the line $y=2x+11$ give the same height as the absolute value rule?",
+   "problem": "$y=5-2|x+3|$",
+   "choices": [
+    "Only for $x\\ge -3$",
+    "For every real $x$",
+    "Exactly for $x\\le -3$",
+    "Only at $x=-3$"
+   ],
+   "right": 3,
+   "why": "The left ray follows $2x+11$. That line also gives 5 at the join. To the right of the join the line keeps rising, while the absolute value graph falls."
+  }
+ ]
+}

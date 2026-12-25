@@ -11,6 +11,7 @@
       any other question with one right choice
 Text can hold LaTeX between dollar signs. Items can have "graph": ["x^2"] for a "Graph this" link after answering.
 """
+import html
 import json
 import os
 import secrets
@@ -18,10 +19,17 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import choice_key
+
+import source_file
+
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
 source = Path(sys.argv[1])
-quiz = json.loads(source.read_text(encoding="utf-8"))
+if source.stem.lower().startswith("plan-"):
+    raise SystemExit("Lesson plans use this name. Choose a quiz name that does not start with plan-.")
+text = source.read_text(encoding="utf-8")
+quiz = json.loads(text)
 items = quiz.get("items")
 if not quiz.get("title") or not items:
     raise SystemExit("quiz needs a title and items")
@@ -29,8 +37,11 @@ if len({i["id"] for i in items}) != len(items):
     raise SystemExit("two items share an id")
 for i in items:
     options, answer = (i["lines"], i["wrong"]) if i["kind"] == "find" else (i["choices"], i["right"])
-    if not 1 <= answer <= len(options) or not i.get("why") or (i["kind"] == "find" and not i.get("fix")):
+    choice_key.check(options, answer, numbered_lines=i["kind"] == "find")
+    if not i.get("why") or (i["kind"] == "find" and not i.get("fix")):
         raise SystemExit(f"item {i['id']} needs a valid answer and an explanation")
+    if i.get("ask"):
+        i["ask"] = html.escape(i["ask"], quote=False)   # only the typeset math is markup
     if i.get("graph"):
         i["graph"] = "../../graph/graph.html#" + urllib.parse.urlencode([("f", f) for f in i["graph"]], quote_via=urllib.parse.quote)
 fonts = ""
@@ -43,5 +54,6 @@ page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
 page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("__QUIZ__", json.dumps(quiz, ensure_ascii=False).replace("<", "\\u003c"))
 out = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data") / "quizzes" / f"{source.stem}.html"
 out.parent.mkdir(parents=True, exist_ok=True)
+source_file.keep(source, text, out)
 out.write_text(page, encoding="utf-8")
 print(out)

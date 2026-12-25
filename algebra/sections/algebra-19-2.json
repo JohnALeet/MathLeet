@@ -1,0 +1,670 @@
+{
+ "kind": "section",
+ "section": "19.2",
+ "topic": "Finding Functions with Substitution",
+ "skill": "choose an input that reveals the formula for f",
+ "goal": "Find $f(t)$ by choosing an input that puts $t$ inside the parentheses. Say exactly which values of $t$ you can reach. Throughout this lesson, each function takes real numbers to real numbers, and each given identity holds for every real $x$.",
+ "useful": {
+  "why": "Knowing $f(x-6)$ lets you find $f(0)$: choose $x=6$. If you ask the same question about $t$ instead of 0, you get a formula rather than a single value.",
+  "when": "Use this when you know the output in terms of $x$, but the argument inside $f$ is an expression such as $x-6$ or $x^2$.",
+  "where": [
+   [
+    "Calibration",
+    "On a calibration bench, the dial reads $x-6$ when the reference reads $x$. If the output is $4x+1$ throughout the tested range, you can predict the output at a dial reading $t$ whenever the reference reading $t+6$ is in that range."
+   ],
+   [
+    "Timing",
+    "A cart travels at a constant 3 meters per second from the moment a test begins. A recorder starts 12 seconds later and shows zero at that moment. At recorder time $t\\geq0$, the cart has traveled $3(t+12)$ meters since the test began."
+   ],
+   [
+    "Geometry",
+    "For a square of side $x\\geq0$, the border has length $4x$. If you know the area $t$ instead, the side is $\\sqrt{t}$ and the border has length $4\\sqrt{t}$. A negative area has no matching square."
+   ]
+  ],
+  "without": "You might put $t$ where $x$ stands and still have $f(t-6)$ when you wanted $f(t)$."
+ },
+ "idea": "\\p{rule}{f(x-6)=4x+1}\\qquad\\p{target}{x-6=t}\\qquad\\p{input}{x=t+6}\\qquad\\p{output}{f(t)=4t+25}",
+ "inwords": "Name the argument you want $t$. Find an allowed $x$ that produces it. Then read the output at that $x$. The identity determines $f(t)$ exactly where such an $x$ exists.",
+ "pieces": [
+  {
+   "id": "rule",
+   "tex": "\\p{rule}{f(x-6)=4x+1}",
+   "name": "the given identity",
+   "means": "The same $x$ sets the argument on the left and the output on the right."
+  },
+  {
+   "id": "target",
+   "tex": "\\p{target}{x-6=t}",
+   "name": "the target argument",
+   "means": "This equation says what you want to see inside $f$."
+  },
+  {
+   "id": "input",
+   "tex": "\\p{input}{x=t+6}",
+   "name": "an input that works",
+   "means": "This choice of $x$ produces the target."
+  },
+  {
+   "id": "output",
+   "tex": "\\p{output}{f(t)=4t+25}",
+   "name": "the output rule",
+   "means": "You can now read the output using $t$ alone."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "input",
+   "from": [
+    "target"
+   ],
+   "how": "Add 6 to each side. The result is real for every real $t$."
+  },
+  {
+   "to": "output",
+   "from": [
+    "input",
+    "rule"
+   ],
+   "how": "Use $t+6$ for $x$. The argument becomes $t$, and the output becomes $4(t+6)+1$."
+  }
+ ],
+ "back": [
+  {
+   "to": "target",
+   "from": [
+    "input"
+   ],
+   "how": "Subtract 6 from both sides of $x=t+6$ to recover the argument."
+  },
+  {
+   "to": "rule",
+   "from": [
+    "output",
+    "target"
+   ],
+   "how": "Use $x-6$ for $t$. The output is $4(x-6)+25=4x+1$."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.1",
+   "why": "The argument is the whole expression inside the parentheses. Equal arguments have the same output."
+  },
+  {
+   "to": "2.4",
+   "why": "Undoing the argument rule finds an input. You need just one input for each target, even if the rule has no inverse on all the reals."
+  },
+  {
+   "to": "16.2",
+   "why": "Absolute value lets you write two rules that agree at every nonnegative argument but differ at a negative one."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Undo a shift",
+   "problem": "Suppose $f(x-6)=4x+1$. A proposed rule is $f(x) = 4x+25$. Starting from the identity, find the input that reaches $t$ and use it to see whether that rule is forced for every real $t$.",
+   "functions": {
+    "f(x)": "4x+25"
+   },
+   "answers": [
+    {
+     "x": "t+6"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "both sides",
+     "do": "Set the argument equal to $t$. Add 6 to both sides of that row.",
+     "before": "x-6=t\\\\f(x-6)=4x+1",
+     "after": "x-6\\x{+6}=t\\x{+6}\\\\f(x-6)=4x+1",
+     "op": "+6",
+     "legal": "adding the same number preserves equality"
+    },
+    {
+     "kind": "cancel",
+     "do": "Cancel the shift.",
+     "before": "\\x{x-6+6}=t+6\\\\f(x-6)=4x+1",
+     "after": "\\x{x}=t+6\\\\f(x-6)=4x+1",
+     "legal": "subtracting 6 and adding it back leaves the input unchanged"
+    },
+    {
+     "kind": "plug in",
+     "do": "Use that input in both places.",
+     "before": "x=t+6\\\\f(\\x{x}-6)=4\\x{x}+1",
+     "after": "x=t+6\\\\f(\\x{(t+6)}-6)=4\\x{(t+6)}+1",
+     "legal": "the first row gives the same value for both copies of $x$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the argument you reached.",
+     "before": "x=t+6\\\\f(\\x{(t+6)-6})=4(t+6)+1",
+     "after": "x=t+6\\\\f(\\x{t})=4(t+6)+1",
+     "legal": "taking away the 6 you added leaves $t$"
+    },
+    {
+     "kind": "expand",
+     "do": "Multiply both terms by 4.",
+     "before": "x=t+6\\\\f(t)=\\x{4(t+6)}+1",
+     "after": "x=t+6\\\\f(t)=\\x{4t+24}+1",
+     "legal": "multiplication distributes over addition"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Add the constants.",
+     "before": "x=t+6\\\\f(t)=4t+\\x{24+1}",
+     "after": "x=t+6\\\\f(t)=4t+\\x{25}",
+     "legal": "24 plus 1 is 25",
+     "then": "Check the given argument: $f(x-6)=4(x-6)+25=4x+1$."
+    }
+   ],
+   "end": "Every real $t$ is reached by $x=t+6$, so the identity forces $f(t)=4t+25$ for every real $t$."
+  },
+  {
+   "title": "Keep the whole difference over 2",
+   "problem": "Suppose $f(7-2x)=3x-5$. A proposed rule is $f(x) = \\frac{11-3x}{2}$. Find the input that reaches $t$ and use it to decide whether the rule is forced for every real $t$.",
+   "functions": {
+    "f(x)": "\\frac{11-3x}{2}"
+   },
+   "answers": [
+    {
+     "x": "\\frac{7-t}{2}"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "rewrite",
+     "do": "Name the argument $t$. Read the first row as a subtraction fact.",
+     "before": "\\x{7-2x=t}\\\\f(7-2x)=3x-5",
+     "after": "\\x{2x=7-t}\\\\f(7-2x)=3x-5",
+     "legal": "if subtracting $2x$ from 7 leaves $t$, subtracting $t$ from 7 leaves $2x$"
+    },
+    {
+     "kind": "both sides",
+     "do": "Divide both sides of the first row by 2.",
+     "before": "2x=7-t\\\\f(7-2x)=3x-5",
+     "after": "\\frac{2x}{\\x{2}}=\\frac{7-t}{\\x{2}}\\\\f(7-2x)=3x-5",
+     "op": "\\div 2",
+     "legal": "2 is nonzero",
+     "then": "The fraction bar goes under all of $7-t$."
+    },
+    {
+     "kind": "cancel",
+     "do": "Cancel the factor of 2.",
+     "before": "\\x{\\frac{2x}{2}}=\\frac{7-t}{2}\\\\f(7-2x)=3x-5",
+     "after": "\\x{x}=\\frac{7-t}{2}\\\\f(7-2x)=3x-5",
+     "legal": "doubling and then halving returns the original number"
+    },
+    {
+     "kind": "plug in",
+     "do": "Put the fraction in both places.",
+     "before": "x=\\frac{7-t}{2}\\\\f(7-2\\x{x})=3\\x{x}-5",
+     "after": "x=\\frac{7-t}{2}\\\\f(7-2\\x{(\\frac{7-t}{2})})=3\\x{(\\frac{7-t}{2})}-5",
+     "legal": "the fraction equals $x$ by the first row and is real for every real $t$"
+    },
+    {
+     "kind": "cancel",
+     "do": "Cancel the 2 inside the argument.",
+     "before": "x=\\frac{7-t}{2}\\\\f(7-\\x{2(\\frac{7-t}{2})})=3(\\frac{7-t}{2})-5",
+     "after": "x=\\frac{7-t}{2}\\\\f(7-\\x{(7-t)})=3(\\frac{7-t}{2})-5",
+     "legal": "twice half of the difference is the whole difference"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the argument.",
+     "before": "x=\\frac{7-t}{2}\\\\f(\\x{7-(7-t)})=3(\\frac{7-t}{2})-5",
+     "after": "x=\\frac{7-t}{2}\\\\f(\\x{t})=3(\\frac{7-t}{2})-5",
+     "legal": "$7-(7-t)=7-7+t=t$"
+    },
+    {
+     "kind": "expand",
+     "do": "Multiply the numerator by 3.",
+     "before": "x=\\frac{7-t}{2}\\\\f(t)=\\x{3(\\frac{7-t}{2})}-5",
+     "after": "x=\\frac{7-t}{2}\\\\f(t)=\\x{\\frac{21-3t}{2}}-5",
+     "legal": "three copies of $7-t$ make $21-3t$"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Write 5 in halves.",
+     "before": "x=\\frac{7-t}{2}\\\\f(t)=\\frac{21-3t}{2}-\\x{5}",
+     "after": "x=\\frac{7-t}{2}\\\\f(t)=\\frac{21-3t}{2}-\\x{\\frac{10}{2}}",
+     "legal": "ten halves equal five"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Subtract the numerators.",
+     "before": "x=\\frac{7-t}{2}\\\\f(t)=\\x{\\frac{21-3t}{2}-\\frac{10}{2}}",
+     "after": "x=\\frac{7-t}{2}\\\\f(t)=\\x{\\frac{21-3t-10}{2}}",
+     "legal": "both fractions count halves"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Collect the constants.",
+     "before": "x=\\frac{7-t}{2}\\\\f(t)=\\frac{\\x{21-3t-10}}{2}",
+     "after": "x=\\frac{7-t}{2}\\\\f(t)=\\frac{\\x{11-3t}}{2}",
+     "legal": "taking 10 from 21 leaves 11",
+     "then": "Check the original argument: $f(7-2x)=\\frac{11-3(7-2x)}{2}=\\frac{6x-10}{2}=3x-5$."
+    }
+   ],
+   "end": "Every real $t$ is reached by $x=\\frac{7-t}{2}$, so the identity forces $f(t)=\\frac{11-3t}{2}$ for every real $t$."
+  },
+  {
+   "title": "Which arguments can a square reach?",
+   "problem": "Suppose $f(x^2)=2x^2+7$. A proposed rule is $f(x) = 2x+7$. Start with a nonnegative target $t$ and choose the nonnegative input that reaches it. Find exactly which arguments have to follow the proposed rule.",
+   "functions": {
+    "f(x)": "2x+7"
+   },
+   "given": "t\\geq0",
+   "answers": [
+    {
+     "x": "\\sqrt{t}"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "plug in",
+     "do": "To reach $t$, you need $x^2=t$. Choose $x=\\sqrt{t}$ and use it in the identity.",
+     "before": "x=\\sqrt{t}\\\\f(\\x{x}^2)=2\\x{x}^2+7",
+     "after": "x=\\sqrt{t}\\\\f(\\x{(\\sqrt{t})}^2)=2\\x{(\\sqrt{t})}^2+7",
+     "legal": "the identity holds at every real input and $\\sqrt{t}$ is real for $t\\geq0$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the argument.",
+     "before": "x=\\sqrt{t}\\\\f(\\x{(\\sqrt{t})^2})=2(\\sqrt{t})^2+7",
+     "after": "x=\\sqrt{t}\\\\f(\\x{t})=2(\\sqrt{t})^2+7",
+     "legal": "the real square root of a nonnegative number squares to that number"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the output at that argument.",
+     "before": "x=\\sqrt{t}\\\\f(t)=2\\x{(\\sqrt{t})^2}+7",
+     "after": "x=\\sqrt{t}\\\\f(t)=2\\x{t}+7",
+     "legal": "the same square occurs on the output side",
+     "then": "No real $x$ has a negative square. The identity never asks for a value there."
+    }
+   ],
+   "end": "Every $x^2$ is nonnegative, so using $t=x^2$ in the forced rule gives $f(x^2)=2x^2+7$."
+  },
+  {
+   "title": "Try one rule on all the reals",
+   "problem": "Test the candidate $f(x) = 2x+7$ in $f(x^2)=2x^2+7$. Check the identity for every real $x$. What value does this candidate give at $-1$?",
+   "functions": {
+    "f(x)": "2x+7"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "kind": "plug in",
+     "do": "Use the whole square as the candidate's argument. Keep $f(-1)$ on its own row so you can evaluate it separately.",
+     "before": "\\x{f(x^2)}=2x^2+7\\\\f(-1)=f(-1)",
+     "after": "\\x{2(x^2)+7}=2x^2+7\\\\f(-1)=f(-1)",
+     "legal": "the candidate doubles its argument and adds 7"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Compare the two outputs.",
+     "before": "2\\x{(x^2)}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "after": "2\\x{x^2}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "legal": "the parentheses enclose just one power"
+    },
+    {
+     "kind": "plug in",
+     "do": "Now use $-1$ as the argument of the candidate.",
+     "before": "2x^2+7=2x^2+7\\\\f(-1)=\\x{f(-1)}",
+     "after": "2x^2+7=2x^2+7\\\\f(-1)=\\x{2(-1)+7}",
+     "legal": "the proposed rule is defined at every real argument"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read this candidate's value at $-1$.",
+     "before": "2x^2+7=2x^2+7\\\\f(-1)=\\x{2(-1)+7}",
+     "after": "2x^2+7=2x^2+7\\\\f(-1)=\\x{5}",
+     "legal": "two copies of $-1$ added to 7 give 5"
+    }
+   ],
+   "end": "The identity holds for every real $x$, and this candidate gives $f(-1)=2(-1)+7=5$."
+  },
+  {
+   "title": "Try a rule that bends at zero",
+   "problem": "Test a different candidate, $f(x) = x+|x|+7$, in $f(x^2)=2x^2+7$. Check the identity for every real $x$. Find $f(-1)$. Does the identity force the previous value at $-1$?",
+   "functions": {
+    "f(x)": "x+|x|+7"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "kind": "plug in",
+     "do": "Put the square into both places in the new rule.",
+     "before": "\\x{f(x^2)}=2x^2+7\\\\f(-1)=f(-1)",
+     "after": "\\x{x^2+|x^2|+7}=2x^2+7\\\\f(-1)=f(-1)",
+     "legal": "the candidate adds its argument, its absolute value and 7"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the sign before opening the absolute value.",
+     "before": "x^2+\\x{|x^2|}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "after": "x^2+\\x{x^2}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "legal": "a real square is nonnegative, so its absolute value equals the square"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Collect the two squares.",
+     "before": "\\x{x^2+x^2}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "after": "\\x{2x^2}+7=2x^2+7\\\\f(-1)=f(-1)",
+     "legal": "adding two copies doubles the term"
+    },
+    {
+     "kind": "plug in",
+     "do": "Use the same negative argument as before.",
+     "before": "2x^2+7=2x^2+7\\\\f(-1)=\\x{f(-1)}",
+     "after": "2x^2+7=2x^2+7\\\\f(-1)=\\x{-1+|-1|+7}",
+     "legal": "the proposed rule is defined at every real argument"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Take the absolute value.",
+     "before": "2x^2+7=2x^2+7\\\\f(-1)=-1+\\x{|-1|}+7",
+     "after": "2x^2+7=2x^2+7\\\\f(-1)=-1+\\x{1}+7",
+     "legal": "$-1$ is one unit from zero"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Read the output.",
+     "before": "2x^2+7=2x^2+7\\\\f(-1)=\\x{-1+1+7}",
+     "after": "2x^2+7=2x^2+7\\\\f(-1)=\\x{7}",
+     "legal": "adding $-1$ and 1 leaves 7 unchanged"
+    }
+   ],
+   "end": "Both rules pass the original check, but this one gives $f(-1)=7$ instead of 5, so the identity does not determine $f(-1)$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Suppose $f(x+8)=2x$. Find the input that reaches $t$ and use it to check the proposed rule $f(x) = 2x-16$.",
+   "functions": {
+    "f(x)": "2x-16"
+   },
+   "answers": [
+    {
+     "x": "t-8"
+    }
+   ],
+   "lines": [
+    "x+8=t\\\\f(x+8)=2x",
+    "\\x{x=t-8}\\\\f(x+8)=2x",
+    "x=t-8\\\\f(\\x{t})=2\\x{(t-8)}",
+    "x=t-8\\\\f(t)=\\x{2t-16}"
+   ],
+   "move": "You want the whole sum $x+8$ to be $t$. Undo the addition before using the output rule."
+  },
+  {
+   "problem": "Suppose $f(-x)=x+13$. Choose an input that lets you check the proposed rule $f(x) = -x+13$ at any target $t$.",
+   "functions": {
+    "f(x)": "-x+13"
+   },
+   "answers": [
+    {
+     "x": "-t"
+    }
+   ],
+   "lines": [
+    "-x=t\\\\f(-x)=x+13",
+    "\\x{x=-t}\\\\f(-x)=x+13",
+    "x=-t\\\\f(\\x{-(-t)})=\\x{-t}+13",
+    "x=-t\\\\f(\\x{t})=-t+13"
+   ],
+   "move": "Look at the sign inside $f$. Choose the number whose opposite is $t$."
+  },
+  {
+   "problem": "Suppose $f(x/4)=x^2$. Find the input for $t$ and use it to check the coefficient in the proposed rule $f(x) = 16x^2$.",
+   "functions": {
+    "f(x)": "16x^2"
+   },
+   "answers": [
+    {
+     "x": "4t"
+    }
+   ],
+   "lines": [
+    "\\frac{x}{4}=t\\\\f(\\frac{x}{4})=x^2",
+    "\\x{x=4t}\\\\f(\\frac{x}{4})=x^2",
+    "x=4t\\\\f(\\x{t})=\\x{(4t)}^2",
+    "x=4t\\\\f(t)=\\x{16t^2}"
+   ],
+   "move": "The argument is a quarter of $x$. Work back from the quarter to the whole before you square."
+  },
+  {
+   "problem": "Suppose $f(3x+8)=6x-1$. A proposed rule is $f(x) = 2x-17$. Work back from $t$ to find the input and check the rule.",
+   "functions": {
+    "f(x)": "2x-17"
+   },
+   "answers": [
+    {
+     "x": "\\frac{t-8}{3}"
+    }
+   ],
+   "lines": [
+    "3x+8=t\\\\f(3x+8)=6x-1",
+    "\\x{3x=t-8}\\\\f(3x+8)=6x-1",
+    "\\x{x=\\frac{t-8}{3}}\\\\f(3x+8)=6x-1",
+    "x=\\frac{t-8}{3}\\\\f(\\x{t})=6\\x{(\\frac{t-8}{3})}-1",
+    "x=\\frac{t-8}{3}\\\\f(t)=\\x{2(t-8)}-1",
+    "x=\\frac{t-8}{3}\\\\f(t)=\\x{2t-16}-1",
+    "x=\\frac{t-8}{3}\\\\f(t)=2t\\x{-17}"
+   ],
+   "move": "Undo the addition first. Then divide the entire difference by 3."
+  },
+  {
+   "problem": "Suppose $f(|x|)=x^2+9$. Choose the nonnegative input that reaches $t\\geq0$. Show why the proposed rule $f(x) = x^2+9$ must give the right output at each such target.",
+   "functions": {
+    "f(x)": "x^2+9"
+   },
+   "given": "t\\geq0",
+   "answers": [
+    {
+     "x": "t"
+    }
+   ],
+   "lines": [
+    "x=t\\\\f(|x|)=x^2+9",
+    "x=t\\\\f(|\\x{t}|)=\\x{t}^2+9",
+    "x=t\\\\f(\\x{t})=t^2+9"
+   ],
+   "move": "You only need one input. Try the target itself. Since $t\\geq0$, what will the absolute value do to it?"
+  },
+  {
+   "problem": "A display adds eleven to each real dial setting. An output meter shows twice the setting plus one. What output goes with a displayed number $t$?",
+   "answers": [
+    {
+     "x": "t-11",
+     "y": "2t-21"
+    }
+   ],
+   "lines": [
+    "t=x+11\\\\y=2x+1",
+    "\\x{x=t-11}\\\\y=2x+1",
+    "x=t-11\\\\y=2\\x{(t-11)}+1",
+    "x=t-11\\\\y=\\x{2t-22}+1",
+    "x=t-11\\\\y=2t\\x{-21}"
+   ],
+   "move": "Name the unknown setting $x$ and the meter output $y$. The display tells you how to recover the setting before you read the meter."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-add",
+  "both-divide",
+  "distribute",
+  "like-terms",
+  "absolute-value"
+ ],
+ "paper": [
+  {
+   "problem": "You know $f(x-9)=x+4$. What value of $x$ gives 11 as the argument of $f$, and what is $y=f(11)$?",
+   "level": "easy",
+   "check": "x-9=11\\\\y=x+4",
+   "answers": [
+    {
+     "x": "20",
+     "y": "24"
+    }
+   ],
+   "hints": [
+    "In $f(x-9)$, which expression must equal 11: $x$ or $x-9$?",
+    "Work back from 11 before you add 4."
+   ],
+   "answer": "Use $x=20$. Then $f(11)=20+4=24$."
+  },
+  {
+   "problem": "You know $f(12-x)=3x$. Find the input that reaches $t$ and the output $y=f(t)$.",
+   "level": "easy",
+   "check": "12-x=t\\\\y=3x",
+   "answers": [
+    {
+     "x": "12-t",
+     "y": "36-3t"
+    }
+   ],
+   "hints": [
+    "What must you subtract from 12 to leave $t$?",
+    "Keep your expression for $x$ together when you triple it."
+   ],
+   "answer": "Use $x=12-t$. Then $f(t)=3(12-t)=36-3t$ for every real $t$."
+  },
+  {
+   "problem": "You know $f(5x-8)=2x+9$. Find the input for $t$ and the output $y=f(t)$.",
+   "level": "medium",
+   "check": "5x-8=t\\\\y=2x+9",
+   "answers": [
+    {
+     "x": "\\frac{t+8}{5}",
+     "y": "\\frac{2t+61}{5}"
+    }
+   ],
+   "hints": [
+    "Undo the subtraction before undoing the multiplication.",
+    "When you collect the output into one fraction, how many fifths make 9?"
+   ],
+   "answer": "Use $x=\\frac{t+8}{5}$. Then $f(t)=\\frac{2(t+8)+45}{5}=\\frac{2t+61}{5}$ for every real $t$."
+  },
+  {
+   "problem": "You know $f(2-x)=x^2+6$. Find the input for $t$ and the output $y=f(t)$. Leave the square in parentheses.",
+   "level": "medium",
+   "check": "2-x=t\\\\y=x^2+6",
+   "answers": [
+    {
+     "x": "2-t",
+     "y": "(2-t)^2+6"
+    }
+   ],
+   "hints": [
+    "First find the number that leaves $t$ when you subtract it from 2.",
+    "Which part of the output rule gets squared?"
+   ],
+   "answer": "Use $x=2-t$. Then $f(t)=(2-t)^2+6$ for every real $t$."
+  },
+  {
+   "problem": "You know $f(3-x^2)=8+x^2$. Find $f(t)$ wherever the identity determines it. Which endpoint is included? Find the input $x$ and output $y$ at that endpoint.",
+   "level": "medium",
+   "check": "3-x^2=3\\\\y=8+x^2",
+   "answers": [
+    {
+     "x": "0",
+     "y": "8"
+    }
+   ],
+   "hints": [
+    "Can subtracting a real square ever increase 3?",
+    "For a reachable $t$, express the square itself in terms of $t$."
+   ],
+   "answer": "The argument equation gives $x^2=3-t$. For $t\\leq3$ you can take $x=\\sqrt{3-t}$, giving $f(t)=8+(3-t)=11-t$. The endpoint 3 is reached at $x=0$, with $f(3)=8$. No larger argument is reached. Check the formula at any real input $u$: $11-(3-u^2)=8+u^2$."
+  },
+  {
+   "problem": "You know $f(x^2-8x+18)=2x^2-16x+9$. What is the least argument $t$ whose output is forced, and what is the formula on the whole forced range? Find the input $x$ and output $y$ at the least argument.",
+   "level": "exam",
+   "check": "x^2-8x+18=2\\\\y=2x^2-16x+9",
+   "answers": [
+    {
+     "x": "4",
+     "y": "-23"
+    }
+   ],
+   "hints": [
+    "Look for a square with middle term $-8x$.",
+    "To read the output, compare its first two terms with twice the argument."
+   ],
+   "answer": "The argument is $(x-4)^2+2$, so its least value is 2. For every $t\\geq2$, choose $x=4+\\sqrt{t-2}$. Twice the argument exceeds the output by 27, so $f(t)=2t-27$ on exactly that range. At $t=2$, the input is $x=4$ and the output is $-23$. Check at any real input $u$: $2(u^2-8u+18)-27=2u^2-16u+36-27=2u^2-16u+9$.",
+   "think": {
+    "understand": [
+     "For $x^2-8x+18$, what must you show about a proposed least value?",
+     "Show that some real $x$ gives that value and that no real $x$ gives a smaller one."
+    ],
+    "plan": [
+     "How could you write $x^2-8x+18$ so its lower bound is visible?",
+     "Use $x^2-8x+16=(x-4)^2$ and account for the remaining 2."
+    ],
+    "carry": [
+     "Why does $4+\\sqrt{t-2}$ reach every $t\\geq2$ here?",
+     "The root is real there. Subtracting 4 and squaring gives $t-2$, so the argument becomes $t$."
+    ],
+    "look": [
+     "At the least argument, does $2t-27$ match the original output?",
+     "The least argument is 2 at $x=4$. The original output is $32-64+9=-23$, and the new rule gives $4-27=-23$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You know $f(x-14)=3x+2$. Which choice puts $t$ inside $f$ for every real $t$?",
+   "choices": [
+    "$x=t-14$",
+    "$x=t+14$",
+    "$x=14-t$",
+    "$x=t$"
+   ],
+   "right": 2,
+   "why": "With $x=t+14$, the argument is $(t+14)-14=t$."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(9-4x)=x+8$",
+   "ask": "Which input reaches $t$ for every real $t$?",
+   "choices": [
+    "$9-\\frac{t}{4}$",
+    "$\\frac{t-9}{4}$",
+    "$\\frac{9-t}{4}$",
+    "$\\frac{9}{4}-t$"
+   ],
+   "right": 3,
+   "why": "From $9-4x=t$ you get $4x=9-t$. Divide the whole difference by 4."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x^2+6)=3x^2$",
+   "ask": "On exactly which arguments is $f(t)=3(t-6)$ forced?",
+   "choices": [
+    "All real $t$",
+    "$t>6$",
+    "$t\\geq0$",
+    "$t\\geq6$"
+   ],
+   "right": 4,
+   "why": "You need $x^2=t-6$. A real square reaches every nonnegative value, including zero."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x^2)=2x^2+7$",
+   "ask": "What can you conclude about $f(-1)$?",
+   "choices": [
+    "It must be 5.",
+    "It must be 7.",
+    "It can be any real number.",
+    "It is undefined."
+   ],
+   "right": 3,
+   "why": "The function is defined at $-1$, but no real square equals $-1$. You can change just that output without changing either side of the identity."
+  }
+ ]
+}

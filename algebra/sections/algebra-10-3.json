@@ -1,0 +1,545 @@
+{
+ "kind": "section",
+ "section": "10.3",
+ "topic": "Geometric Sequences",
+ "skill": "find a term by counting repeated multiplications",
+ "goal": "Find a term from its position, the first term, and the number you multiply by at each step.",
+ "useful": {
+  "why": "If you know how many times the multiplier acts, you can find one term without writing out all the terms before it.",
+  "when": "Use this when each move to the next position multiplies the current term by the same number.",
+  "where": [
+   [
+    "Drawing",
+    "The first square has side length 80 mm. Each new square has half the side length of the previous one. The fourth square has side length $80(1/2)^3=10$ mm."
+   ],
+   [
+    "Saving",
+    "Your first balance is 400 dollars. You record a new balance each year just after exactly 5 percent interest is credited. With no deposits, withdrawals, fees, or rounding, your third balance is $400(1.05)^2=441$ dollars."
+   ],
+   [
+    "Stage design",
+    "The first row has 6 lights. If each new row has twice as many lights as the row before, you need $6(2^4)=96$ lights for the fifth row alone."
+   ]
+  ],
+  "without": "You could still list the terms, but you would need to keep track of where to stop. One extra multiplication gives you the next position instead."
+ },
+ "idea": "\\p{term}{a_n}=\\p{first}{a_1}\\,\\p{ratio}{r}^{\\p{count}{\\p{position}{n}-1}}\\qquad(n\\ge 2)",
+ "inwords": "You start at position 1 with the first term already in hand. Each move adds one factor of $r$ to the product. To reach position $n$, you make $n-1$ moves. At position 1, just use the given term, even when the multiplier is zero.",
+ "pieces": [
+  {
+   "id": "position",
+   "tex": "n",
+   "name": "position",
+   "means": "The whole number that tells you which term you want, counting from 1."
+  },
+  {
+   "id": "first",
+   "tex": "a_1",
+   "name": "first term",
+   "means": "The value you have before you make a move."
+  },
+  {
+   "id": "ratio",
+   "tex": "r",
+   "name": "common ratio",
+   "means": "The fixed number you multiply by to get the next term."
+  },
+  {
+   "id": "count",
+   "tex": "n-1",
+   "name": "number of moves",
+   "means": "The number of gaps from position 1 to your position."
+  },
+  {
+   "id": "term",
+   "tex": "a_n",
+   "name": "wanted term",
+   "means": "The value at your position."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "count",
+   "from": [
+    "position"
+   ],
+   "how": "Subtract 1 from the position. For position 4, you cross the gaps from 1 to 2, from 2 to 3, and from 3 to 4."
+  },
+  {
+   "to": "term",
+   "from": [
+    "first",
+    "ratio",
+    "count"
+   ],
+   "how": "Start with the first term. Multiply by the ratio once for each gap. If there are no gaps, keep the first term."
+  }
+ ],
+ "back": [
+  {
+   "to": "position",
+   "from": [
+    "count"
+   ],
+   "how": "Add 1 to the number of moves because you began at position 1."
+  },
+  {
+   "to": "first",
+   "from": [
+    "term",
+    "ratio",
+    "count"
+   ],
+   "how": "If there were no moves, the term you have is the first term. Otherwise, if the ratio is nonzero, divide by it once for each move. If at least one move used a zero ratio, the later term does not tell you the first term."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.4",
+   "why": "A positive whole exponent counts equal factors. Here it counts copies of the multiplier, while the first term stays outside the power."
+  },
+  {
+   "to": "13.1",
+   "why": "For a positive ratio, the terms are values of $f(x)=a_1r^{x-1}$ at $x=1,2,3,\\ldots$. A step of 1 in the input multiplies the output by $r$."
+  },
+  {
+   "to": "10.4",
+   "why": "Here you find one term. When you need to add geometric terms, you use a geometric series."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Count the gaps to the fourth term",
+   "problem": "Start at 7 and triple each time. Find the fourth term, $x$.",
+   "answers": [
+    {
+     "x": "189"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "rewrite",
+     "do": "Read the product from left to right. Write the three tripling steps as a power.",
+     "before": "x=7\\cdot\\x{3\\cdot3\\cdot3}",
+     "after": "x=7\\cdot\\x{3^3}",
+     "legal": "each of the three gaps contributes one factor of 3",
+     "then": "At position 1 you have 7. At position 2 you have $7\\cdot3$. Position 3 gives $7\\cdot3\\cdot3$, and position 4 gives $7\\cdot3\\cdot3\\cdot3$."
+    },
+    {
+     "kind": "evaluate",
+     "do": "Work out the power before multiplying by 7.",
+     "before": "x=7\\cdot\\x{3^3}",
+     "after": "x=7\\cdot\\x{27}",
+     "legal": "$3\\cdot3=9$ and $9\\cdot3=27$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Multiply by the first term.",
+     "before": "x=\\x{7\\cdot27}",
+     "after": "x=\\x{189}",
+     "legal": "$7\\cdot27=189$"
+    }
+   ],
+   "end": "Check the original product one move at a time: $7,21,63,189$."
+  },
+  {
+   "title": "Halve from the first position to the fifth",
+   "problem": "Start at 48 and halve each time. Find the fifth term, $x$.",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "evaluate",
+     "do": "Count the gaps from 1 to 5.",
+     "before": "x=48\\left(\\frac{1}{2}\\right)^{\\x{5-1}}",
+     "after": "x=48\\left(\\frac{1}{2}\\right)^{\\x{4}}",
+     "legal": "the first halving takes you to position 2 and the fourth takes you to position 5"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Apply the fourth power to the whole fraction.",
+     "before": "x=48\\x{\\left(\\frac{1}{2}\\right)^{4}}",
+     "after": "x=48\\x{\\left(\\frac{1^4}{2^4}\\right)}",
+     "legal": "four copies of the fraction put four ones on top and four twos underneath"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Work out the fraction.",
+     "before": "x=48\\left(\\x{\\frac{1^4}{2^4}}\\right)",
+     "after": "x=48\\left(\\x{\\frac{1}{16}}\\right)",
+     "legal": "four ones multiply to 1 and $2\\cdot2\\cdot2\\cdot2=16$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Take one sixteenth of 48.",
+     "before": "x=\\x{48\\left(\\frac{1}{16}\\right)}",
+     "after": "x=\\x{3}",
+     "legal": "$16\\cdot3=48$"
+    }
+   ],
+   "end": "Check by halving at each gap: $48,24,12,6,3$."
+  },
+  {
+   "title": "Keep the minus sign with its factor",
+   "problem": "Start at 11 and multiply by $-2$ each time. Find the fourth term, $x$.",
+   "answers": [
+    {
+     "x": "-88"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "evaluate",
+     "do": "Count the moves. Keep the parentheses around the multiplier.",
+     "before": "x=11(-2)^{\\x{4-1}}",
+     "after": "x=11(-2)^{\\x{3}}",
+     "legal": "position 4 is three moves from position 1"
+    },
+    {
+     "kind": "expand",
+     "do": "Write one signed factor for each move.",
+     "before": "x=11\\x{(-2)^{3}}",
+     "after": "x=11\\x{(-2)(-2)(-2)}",
+     "legal": "the exponent counts copies of everything inside the parentheses"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Multiply the first two negative factors.",
+     "before": "x=11\\x{(-2)(-2)}(-2)",
+     "after": "x=11\\x{(4)}(-2)",
+     "legal": "$(-2)(-2)=4$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Include the last negative factor.",
+     "before": "x=11\\x{(4)(-2)}",
+     "after": "x=11\\x{(-8)}",
+     "legal": "$4(-2)=-8$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Multiply by 11.",
+     "before": "x=\\x{11(-8)}",
+     "after": "x=\\x{-88}",
+     "legal": "$11\\cdot8=88$ and the factors have opposite signs"
+    }
+   ],
+   "end": "Check the sign at each position: $11,-22,44,-88$."
+  },
+  {
+   "title": "Use the pair that starts with 9",
+   "problem": "A sequence starts $9,0,0$ and uses one fixed multiplier $r$. Find $r$ and the fourth term, $x$.",
+   "answers": [
+    {
+     "r": "0",
+     "x": "0"
+    }
+   ],
+   "steps": [
+    {
+     "kind": "both sides",
+     "do": "Use the move from 9 to 0. Divide both sides of its equation by 9.",
+     "before": "9r=0 \\\\ x=0\\cdot r",
+     "after": "\\frac{9r}{\\x{9}}=\\frac{0}{\\x{9}} \\\\ x=0\\cdot r",
+     "op": "\\div 9",
+     "legal": "the divisor 9 is nonzero",
+     "then": "The other known move gives $0r=0$, which holds for every $r$. Dividing the third term by the second would give $0/0$, which is undefined."
+    },
+    {
+     "kind": "cancel",
+     "do": "Cancel the factor of 9 on the left.",
+     "before": "\\x{\\frac{9r}{9}}=\\frac{0}{9} \\\\ x=0\\cdot r",
+     "after": "\\x{r}=\\frac{0}{9} \\\\ x=0\\cdot r",
+     "legal": "$9/9=1$"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Work out the quotient on the right.",
+     "before": "r=\\x{\\frac{0}{9}} \\\\ x=0\\cdot r",
+     "after": "r=\\x{0} \\\\ x=0\\cdot r",
+     "legal": "$9\\cdot0=0$ and the divisor is nonzero"
+    },
+    {
+     "kind": "plug in",
+     "do": "Use that same multiplier after the third term.",
+     "before": "r=0 \\\\ x=0\\cdot \\x{r}",
+     "after": "r=0 \\\\ x=0\\cdot \\x{0}",
+     "legal": "the first row gives the fixed multiplier"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Find the fourth term.",
+     "before": "r=0 \\\\ x=\\x{0\\cdot 0}",
+     "after": "r=0 \\\\ x=\\x{0}",
+     "legal": "a product with a zero factor is zero"
+    }
+   ],
+   "end": "Check from the given 9: $9\\cdot0=0$ gives the second term, and $0\\cdot0=0$ gives both the third and the fourth."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "A border has 5 tiles in its first row. Each new row has twice as many tiles as the previous row. How many tiles are in row 6?",
+   "lines": [
+    "t=5\\cdot2^{6-1}",
+    "t=5\\cdot2^{\\x{5}}",
+    "t=5\\cdot32",
+    "t=160"
+   ],
+   "move": "Call the tile count in row 6 $t$. You already have the first row, so count the moves from row 1 before you work out the power.",
+   "answers": [
+    {
+     "t": "160"
+    }
+   ]
+  },
+  {
+   "problem": "Start at 81 and multiply by $1/3$ each time. Find term 4.",
+   "lines": [
+    "x=81(1/3)^3",
+    "x=81\\x{(1/27)}",
+    "x=81/27",
+    "x=3"
+   ],
+   "move": "Keep the fraction together. Three factors of $1/3$ give a denominator of $3\\cdot3\\cdot3$.",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ]
+  },
+  {
+   "problem": "Start at 6 and multiply by $-3$ each time. Find term 3.",
+   "lines": [
+    "x=6(-3)^2",
+    "x=6\\x{(-3)(-3)}",
+    "x=6(9)",
+    "x=54"
+   ],
+   "move": "Open the square as a product so you can see both minus signs. Writing $-3^2$ would leave one minus sign outside the square.",
+   "answers": [
+    {
+     "x": "54"
+    }
+   ]
+  },
+  {
+   "problem": "The second term is 15 and the ratio is 2. Find term 5.",
+   "lines": [
+    "x=15\\cdot2^{5-2}",
+    "x=15\\cdot2^{\\x{3}}",
+    "x=15\\cdot8",
+    "x=120"
+   ],
+   "move": "This time you know position 2. Count only the gaps from there to position 5.",
+   "answers": [
+    {
+     "x": "120"
+    }
+   ]
+  },
+  {
+   "problem": "The first two terms are $14,-7$. Find the fixed multiplier $r$.",
+   "lines": [
+    "14r=-7",
+    "\\frac{14r}{\\x{14}}=\\frac{-7}{\\x{14}}",
+    "r=\\frac{-7}{14}",
+    "r=-\\frac{1}{2}"
+   ],
+   "move": "Ask what multiplies 14 to give $-7$. Divide by the earlier term, which is nonzero.",
+   "answers": [
+    {
+     "r": "-1/2"
+    }
+   ]
+  },
+  {
+   "problem": "The first term is 23 and the multiplier is 0. Find the second term.",
+   "lines": [
+    "x=23\\cdot0^{2-1}",
+    "x=23\\cdot0^{\\x{1}}",
+    "x=23\\cdot0",
+    "x=0"
+   ],
+   "move": "Keep 23 as the given first term. The second position is the first place you use the zero multiplier.",
+   "answers": [
+    {
+     "x": "0"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-divide",
+  "cancel",
+  "multiply-powers"
+ ],
+ "paper": [
+  {
+   "problem": "The first term is 8, and each term after it is triple the one before it. What is the third term? Explain the exponent you would use for the factor of 3.",
+   "level": "easy",
+   "check": [
+    "8\\cdot3^{3-1}",
+    "72"
+   ],
+   "hints": [
+    "Write 8 under position 1.",
+    "Mark each gap on the way to position 3. How many factors of 3 do you need?"
+   ],
+   "answer": "You cross two gaps, so term 3 is $8\\cdot3^2=72$."
+  },
+  {
+   "problem": "The first term is 96, and each term after it is half the one before it. What is the sixth term?",
+   "level": "easy",
+   "check": [
+    "96(1/2)^{6-1}",
+    "3"
+   ],
+   "hints": [
+    "Does the 96 come before or after your first halving?",
+    "For each gap, put one more factor of 2 in the denominator."
+   ],
+   "answer": "$96(1/2)^5=96/32=3$."
+  },
+  {
+   "problem": "A geometric sequence has first term $-5$ and common ratio $-4$. What is the third term?",
+   "level": "medium",
+   "check": [
+    "-5(-4)^{3-1}",
+    "-80"
+   ],
+   "hints": [
+    "Which negative number repeats, and which one appears only once?",
+    "Work out the sign of the power before you multiply by the first term."
+   ],
+   "answer": "$-5(-4)^2=-5(16)=-80$."
+  },
+  {
+   "problem": "The first two terms of a geometric sequence are 45 and 30, in that order. Find the multiplier $r$ and the third term $x$.",
+   "level": "medium",
+   "check": "45r=30 \\\\ x=30r",
+   "answers": [
+    {
+     "r": "2/3",
+     "x": "20"
+    }
+   ],
+   "hints": [
+    "What number scales 45 down to 30?",
+    "Divide the later term by the earlier one. Apply that fraction to 30."
+   ],
+   "answer": "$r=30/45=2/3$, so $x=30(2/3)=20$."
+  },
+  {
+   "problem": "A sequence has a fixed multiplier $r$. Its first term is 17 and its second term is 0. Find $r$ and the eighth term $x$.",
+   "level": "medium",
+   "check": "17r=0 \\\\ x=17r^{8-1}",
+   "answers": [
+    {
+     "r": "0",
+     "x": "0"
+    }
+   ],
+   "hints": [
+    "Which known term can you safely use as a divisor?",
+    "Count the gaps to position 8. Does the product have a zero factor?"
+   ],
+   "answer": "$r=0/17=0$, so $x=17\\cdot0^7=0$."
+  },
+  {
+   "problem": "In a real geometric sequence, term 2 is 12 and term 4 is 108. Find every possible multiplier $r$ and its term 6, $x$.",
+   "level": "contest",
+   "check": "12r^2=108 \\\\ x=108r^2",
+   "answers": [
+    {
+     "r": "3",
+     "x": "972"
+    },
+    {
+     "r": "-3",
+     "x": "972"
+    }
+   ],
+   "hints": [
+    "Mark positions 2, 4, and 6. Compare the gaps between the marks.",
+    "The factor from 12 to 108 covers two moves. Which signed multipliers could produce it?"
+   ],
+   "answer": "From term 2 to term 4, $12r^2=108$. From term 4 to term 6, $x=108r^2$. Thus $r^2=108/12=9$, so $r=3$ or $r=-3$. In both cases $x=108\\cdot9=972$.",
+   "think": {
+    "understand": [
+     "Does $108/12$ describe one move after term 2?",
+     "No. $108/12$ is the factor for two moves together: from term 2 to term 3, then from term 3 to term 4."
+    ],
+    "plan": [
+     "What can you carry from positions 2 and 4 to positions 4 and 6?",
+     "Both stretches contain two multiplications by the same $r$, so both scale the starting value by $r^2$."
+    ],
+    "carry": [
+     "Once you have $r^2=108/12$, why do you need to consider both signs for $r$?",
+     "The quotient is 9. Both $3$ and $-3$ square to 9, so each takes 12 to 108 in two moves."
+    ],
+    "look": [
+     "What if you wanted term 5 instead of term 6 after the 108?",
+     "There is only one gap. The two choices now give different terms: $108(3)=324$ and $108(-3)=-324$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which expression gives term 7?",
+   "problem": "The first term is 13 and each move doubles the term.",
+   "choices": [
+    "$13\\cdot2^7$",
+    "$13\\cdot2^6$",
+    "$13^6\\cdot2$",
+    "$13+6\\cdot2$"
+   ],
+   "right": 2,
+   "why": "You start at 13 and cross six gaps. Each gap contributes a factor of 2."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is term 5?",
+   "problem": "The first term is 3 and the ratio is $-2$.",
+   "choices": [
+    "$-48$",
+    "$-96$",
+    "$16$",
+    "$48$"
+   ],
+   "right": 4,
+   "why": "Four factors of $-2$ give $(-2)^4=16$. The first term stays outside the power, so you get $3\\cdot16=48$."
+  },
+  {
+   "kind": "method",
+   "problem": "A fixed multiplier gives the terms $26,0,0$. Which division is defined and gives the multiplier?",
+   "choices": [
+    "$0/0$",
+    "$26/0$",
+    "$0/26$",
+    "$26/26$"
+   ],
+   "right": 3,
+   "why": "Use the second term divided by the first. The divisor 26 is nonzero, and $26(0/26)=0$ checks the move."
+  },
+  {
+   "kind": "choose",
+   "ask": "What do you write at position 1?",
+   "problem": "The first term is 31 and the ratio is 0.",
+   "choices": [
+    "$31$",
+    "$0$",
+    "$1$",
+    "Undefined because of $0^0$"
+   ],
+   "right": 1,
+   "why": "The first term is given. You have made no moves, so you can write 31 directly without evaluating a power of zero."
+  }
+ ]
+}

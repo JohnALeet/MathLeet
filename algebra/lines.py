@@ -1,10 +1,11 @@
-"""Works out lines of algebra with real numbers, so a lesson can't show a step that isn't true.
+"""Works out lines of algebra with numbers, so a lesson can't show a step that isn't true.
 
   truth(line, values)      whether an equation, an inequality or several of them hold: "2x+3=11", "x=2 \\text{ or } x=-1", "x+y=3 \\\\ x-y=1"
   value(expression, values)
   same(before, after, answers)      whether both lines say the same, tried at the answers and at many other values
 "functions": {"f(x)": "2x+3", "f^{-1}(x)": "\\frac{x-3}{2}"} says which letters are functions. Then f(3), f(g(x)), (f \\circ g)(x) and f^{-1}(5) are worked out. Any other letter before a parenthesis is multiplied.
 "given": "x > 0" says where the lines are meant to hold. Numbers are tried only there. "a = \\log_2(3)" in it names a value, so a stands for that number.
+"complex": "z w" on a problem tries z and w at complex numbers too. Other free letters stay real. Use \\overline{z}, \\operatorname{Re}(z) and \\operatorname{Im}(z) for the conjugate, real part and imaginary part. Compare sizes such as |z-2| < 3; only real numbers can be ordered.
 It reads the LaTeX the page shows, so the check and the page can't drift apart.
 """
 import cmath
@@ -12,16 +13,25 @@ import itertools
 import math
 import random
 import re
+from fractions import Fraction
 
-def log(v):
+def quotient(a, b):
+    if isinstance(a, (int, Fraction)) and isinstance(b, (int, Fraction)):
+        return Fraction(a, b)
+    return a / b
+
+
+def log(v, complex_ok=False):
     if v == 0:
         raise ZeroDivisionError("the log of 0")
+    if not complex_ok and (complex(v).imag or v.real < 0):
+        raise ZeroDivisionError("a real log needs a positive argument")
     return cmath.log(v)
 
 
 FUNCTIONS = {"sin": cmath.sin, "cos": cmath.cos, "tan": cmath.tan, "ln": log, "exp": cmath.exp}
-RELATIONS = {"=": "=", "<": "<", ">": ">", "\\le": "≤", "\\leq": "≤", "\\ge": "≥", "\\geq": "≥", "\\ne": "≠", "\\neq": "≠"}
-TOKEN = re.compile(r"\s+|(\d+\.\d+|\d+|\\[A-Za-z]+|\\[\\{}|]|[A-Za-z]|.)", re.S)
+RELATIONS = {"\\lt": "<", "\\gt": ">", "=": "=", "<": "<", ">": ">", "\\le": "≤", "\\leq": "≤", "\\ge": "≥", "\\geq": "≥", "\\ne": "≠", "\\neq": "≠"}
+TOKEN = re.compile(r"\s+|(\d*\.\d+|\d+|\\[A-Za-z]+|\\[\\{}|]|[A-Za-z]|.)", re.S)
 MARK = re.compile(r"\\(?:p\{[\w:-]+\}|x)\{")
 
 
@@ -29,9 +39,9 @@ class Unreadable(ValueError):
     pass
 
 
-def known(functions):
+def known(functions, complex_names=()):
     """{"f": ("x", "2x+3")} from {"f(x)": "2x+3"}. The names go in with the values of the letters."""
-    out = {}
+    out = {"_complex_domain": True} if complex_names else {}
     for name, rule in (functions or {}).items():
         m = re.fullmatch(r"([A-Za-z])(\^\{-1\})?\(([A-Za-z])\)", name.replace(" ", ""))
         if not m or m[1] == m[3]:
@@ -43,6 +53,7 @@ def known(functions):
 def bare(tex):
     """The line without our own marks, sizes and spaces, which don't change what it says."""
     tex = tex.replace("$", "")
+    tex = re.sub(r"\\operatorname\s*\{(Re|Im)\}", r"\\\1 ", tex)
     while m := MARK.search(tex):   # a mark has no parentheses on the page, so it gets none here
         depth, end = 1, m.end()
         while depth:
@@ -60,6 +71,7 @@ class Reader:
     def __init__(self, tex, values):
         self.t = [m[1] for m in TOKEN.finditer(tex) if m[1]]
         self.at, self.values, self.bars = 0, values, 0
+        self.complex_ok = values.get("_complex") or values.get("_complex_domain") or "i" in self.t or any(isinstance(v, complex) and v.imag for v in values.values())
 
     def peek(self):
         return self.t[self.at] if self.at < len(self.t) else None
@@ -92,7 +104,7 @@ class Reader:
 
     def starts(self):
         t = self.peek()
-        return t is not None and (re.fullmatch(r"[\d.]+|[A-Za-z]", t) or t in ("(", "[", "{", "\\{", "\\frac", "\\sqrt", "\\pi", "\\log", "\\lfloor", "\\lceil") or t[1:] in FUNCTIONS or (t == "|" and not self.bars) or t == "\\lvert")
+        return t is not None and (re.fullmatch(r"[\d.]+|[A-Za-z]", t) or t in ("(", "[", "{", "\\{", "\\frac", "\\sqrt", "\\pi", "\\log", "\\lfloor", "\\lceil", "\\overline", "\\Re", "\\Im") or t[1:] in FUNCTIONS or (t == "|" and not self.bars) or t == "\\lvert")
 
     def product(self):
         v = self.power()
@@ -102,7 +114,7 @@ class Reader:
                 v = v * self.power()
             elif self.peek() in ("/", "\\div"):
                 self.take()
-                v = v / self.power()
+                v = quotient(v, self.power())
             elif self.starts():
                 v = v * self.power()
             else:
@@ -112,6 +124,10 @@ class Reader:
         v = self.piece()
         if self.peek() == "^":
             self.take()
+            # TeX takes a single token for an unbraced superscript.
+            token = self.peek() or ""
+            if len(token) > 1 and token[0].isdigit():
+                self.t[self.at:self.at+1] = [token[0], token[1:]]
             n = self.argument()
             if v == 0 and n == 0:
                 raise ZeroDivisionError("0 to the power 0")   # undefined there, like dividing by 0
@@ -144,7 +160,7 @@ class Reader:
         v = self.group("(", ")")
         for name in reversed(names):   # the one written last works first
             letter, rule = self.values[name]
-            v = Reader(bare(rule), {**{k: f for k, f in self.values.items() if isinstance(f, tuple)}, letter: v}).all()
+            v = Reader(bare(rule), {**{k: f for k, f in self.values.items() if isinstance(f, tuple)}, letter: v, "_complex": self.complex_ok}).all()
         return v
 
     def chain(self):
@@ -179,8 +195,8 @@ class Reader:
         if t in pairs:
             return self.group(t, pairs[t])
         self.take()
-        if t is not None and re.fullmatch(r"[\d.]+", t):
-            return float(t) if "." in t else int(t)
+        if t is not None and re.fullmatch(r"\d*\.\d+|\d+", t):
+            return Fraction(t) if "." in t else int(t)
         if t == "|" or t == "\\lvert":
             self.bars += 1
             v = self.sum()
@@ -191,14 +207,21 @@ class Reader:
             v = self.sum()
             self.take("\\r" + t[2:])
             return (math.floor if t == "\\lfloor" else math.ceil)(real(v) + (1e-9 if t == "\\lfloor" else -1e-9))
+        if t in ("\\overline", "\\Re", "\\Im"):
+            v = self.group("{", "}") if t == "\\overline" else self.group("(", ")")
+            if isinstance(v, Polynomial):
+                raise TypeError("complex parts need a numeric value")
+            return v.conjugate() if t == "\\overline" else v.real if t == "\\Re" else v.imag
         if t == "\\frac":
             a, b = self.argument(), self.argument()
-            return a / b
+            return quotient(a, b)
         if t == "\\sqrt":
             n = self.group("[", "]") if self.peek() == "[" else 2
             v = complex(self.argument())
             if abs(v.imag) < 1e-12 and v.real < 0 and n % 2 == 1:
                 return -((-v.real) ** (1 / n))   # the real odd root
+            if not self.complex_ok and (v.imag or v.real < 0):
+                raise ZeroDivisionError("the root is not real")
             return v ** (1 / n)
         if t == "\\pi":
             return math.pi
@@ -207,7 +230,9 @@ class Reader:
             if self.peek() == "_":
                 self.take()
                 base = self.argument()
-            return log(self.power()) / log(base)
+            return log(self.power(), self.complex_ok) / log(base, self.complex_ok)
+        if t == "\\ln":
+            return log(self.power(), self.complex_ok)
         if t[1:] in FUNCTIONS:
             return FUNCTIONS[t[1:]](self.power())
         if re.fullmatch(r"[A-Za-z]", t):
@@ -232,6 +257,8 @@ class Reader:
 
 
 def real(v):
+    if isinstance(v, (int, float, Fraction)):
+        return v
     v = complex(v)
     if abs(v.imag) > 1e-7 * max(1, abs(v)):
         raise ZeroDivisionError("not a real number")
@@ -256,13 +283,21 @@ def split(tex):
     return [*parts, tex[start:]], signs
 
 
+def label(v):
+    return str(v).replace("j", "i").strip("()") if isinstance(v, complex) else str(v)
+
+
 def close(a, b):
-    return abs(a - b) <= 1e-7 * max(1, abs(a), abs(b))
+    if isinstance(a, (int, Fraction)) and isinstance(b, (int, Fraction)):
+        return a == b
+    return abs(a - b) <= 1e-9 * max(1, abs(a), abs(b))   # powers and logs lose a few digits, and a right step must not fail for that
 
 
-def holds(a, sign, b):
+def holds(a, sign, b, complex_domain=False):
     if sign in "=≠":
         return close(a, b) == (sign == "=")
+    if complex_domain and (a.imag or b.imag):
+        raise Unreadable("Only real numbers can be ordered. Compare their sizes instead.")
     a, b = real(a), real(b)
     if close(a, b):
         return sign in "≤≥"
@@ -270,9 +305,10 @@ def holds(a, sign, b):
 
 
 def statements(tex):
-    """[[line, ...], ...]: one of the groups holds if all its lines do."""
-    either = re.split(r"\\text\{\s*or\s*\}|\\lor(?![a-z])", bare(tex))
-    return [[s.strip() for s in re.split(r"\\\\|\\text\{\s*and\s*\}|\\land(?![a-z])|,", part) if s.strip()] for part in either]
+    """[[line, ...], ...]: one of the groups holds if all its lines do. Rows under each other all hold, so an "or" reaches no further than its own row."""
+    rows = [[[s.strip() for s in re.split(r"\\text\{\s*and\s*\}|\\land(?![a-z])|,", part) if s.strip()] for part in re.split(r"\\text\{\s*or\s*\}|\\lor(?![a-z])", row)]
+            for row in re.split(r"\\\\", bare(tex)) if row.strip()]
+    return [sum(choice, []) for choice in itertools.product(*rows)] if rows else [[]]
 
 
 def is_statement(tex):
@@ -281,13 +317,17 @@ def is_statement(tex):
 
 def truth(tex, values):
     """Whether the line holds. A side with no value there (division by 0) makes it false."""
+    if "i" in tex and "i" in letters(tex):
+        values = {**values, "_complex": True}
     def one(s):
+        if m := re.fullmatch(r"([A-Za-z])\s*\\in\s*\\mathbb\{R\}", s):
+            return not complex(values[m[1]]).imag
         sides, signs = split(s)
         if not signs:
             raise Unreadable(f"{s} says nothing that can be true or false")
         try:
             found = [Reader(side.replace("\\pm", "+"), values).all() for side in sides]
-            return all(holds(a, sign, b) for a, sign, b in zip(found, signs, found[1:]))
+            return all(holds(a, sign, b, values.get("_complex_domain")) for a, sign, b in zip(found, signs, found[1:]))
         except (ZeroDivisionError, OverflowError):
             return False
     out = []
@@ -299,18 +339,22 @@ def truth(tex, values):
 
 
 def letters(tex):
-    tex = re.sub(r"\\text\{[^}]*\}|\\[A-Za-z]+", " ", bare(tex))
+    tex = re.sub(r"\\text\{[^}]*\}|\\\\|\\[A-Za-z]+", " ", bare(tex).replace(r"\mathbb{R}", ""))   # \\ first: in "\\y" the y is a letter, not part of a command
     return sorted(set(re.findall(r"[A-Za-z](?:_(?:\w|\{\w+\}))?", tex)))
 
 
-def points(names, answers, seed=1, n=60, functions=None, given=None):
+def points(names, answers, seed=1, n=60, functions=None, given=None, extra=(), complex_names=()):
     """Values to try: every answer (its free letters filled in at random), numbers close to each answer, then others. Only where given holds."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     r = random.Random(seed)
-    some = lambda: r.choice([r.randint(-9, 9), round(r.uniform(-9, 9), 3), round(r.uniform(0, 4), 3)])
+    far = 1 if seed < 11 else 5   # later seeds look further out: an answer may have no value near zero
+    number = lambda: r.choice([r.randint(-9*far, 9*far), round(r.uniform(-9*far, 9*far), 3), round(r.uniform(0, 4), 3)])
+    def some(k):
+        return complex(number(), number()) if k in complex_names else number()
+
     out = []
     for a, _ in itertools.product(answers, range(6)):
-        p = {k: some() for k in names if k not in a}
+        p = {k: some(k) for k in names if k not in a}
         try:
             full = {**p, **{k: value(str(v), {**p, **rules}) for k, v in a.items()}}
         except ZeroDivisionError:
@@ -318,7 +362,9 @@ def points(names, answers, seed=1, n=60, functions=None, given=None):
         out.append(full)
         out += [{**full, k: full[k] + d} for k in a for d in (1, -1, 0.01, -0.01)]
     grid = [{names[0]: k} for k in range(-30, 31)] if n and len(names) == 1 else []
-    out += grid + [{k: some() for k in names} for _ in range(n * (5 if given else 1))]
+    if grid and names[0] in complex_names:
+        grid += [{names[0]: k*1j} for k in range(-30, 31) if k]
+    out += list(extra) + grid + [{k: some(k) for k in names} for _ in range(n * (5 if given else 1))]
     named = [m for part in statements(given)[0] if (m := re.fullmatch(r"([A-Za-z])\s*=(.+)", part))] if given else []
     for p in out if named else []:
         for m in named:
@@ -326,30 +372,124 @@ def points(names, answers, seed=1, n=60, functions=None, given=None):
     return [p for p in out if truth(given, {**p, **rules})] if given else out
 
 
-def same(before, after, answers=(), only=False, functions=None, given=None):
+def inequality_points(texs, name, rules):
+    """For linear comparisons the change in the gap gives the exact boundary.
+    For other comparisons it only suggests extra places to try."""
+    cuts = set()
+    for tex in filter(None, texs):
+        for group in statements(tex):
+            for s in group:
+                sides, signs = split(s)
+                for a, sign, b in zip(sides, signs, sides[1:]):
+                    if sign not in "<>≤≥":
+                        continue
+                    try:
+                        gaps = [real(value(a, {**rules, name: x}) - value(b, {**rules, name: x})) for x in (0, 1)]
+                        cuts.add(gaps[0] / (gaps[0] - gaps[1]))
+                    except (ArithmeticError, Unreadable):
+                        continue
+    cuts = sorted(x for x in cuts if math.isfinite(x))
+    if cuts:
+        return [{name: x} for x in [*cuts, cuts[0]-1, cuts[-1]+1, *((a+b)/2 for a, b in zip(cuts, cuts[1:]))]]
+    return []
+
+
+def number_points(texs, name):
+    """A gap or a turn far from 0 is near a number in the line: (x-100)/(x-100) at 100, and 2x-100 at 50."""
+    big = {float(c) for tex in filter(None, texs) for c in re.findall(r"\d+(?:\.\d+)?", bare(tex)) if 30 < float(c) <= 1e6}
+    return [{name: sign * (c / k + d)} for c in sorted(big) for k in (1, 2, 3, 4, 5) for d in (0, .5, -.5, 1.5, -1.5) for sign in (1, -1)]
+
+
+def curve_points(texs, names, rules):
+    """Slice each curve in both directions. Fit a quadratic to each slice;
+    same() checks the candidate points on the actual equations."""
+    for tex in texs:
+        for group in statements(tex):
+            for line in group:
+                sides, signs = split(line)
+                if signs != ["="]:
+                    continue
+                for x, y in (names, names[::-1]):
+                    def coefficients(t):
+                        gaps = []
+                        for u in (-1, 0, 1):
+                            p = {**rules, x: t, y: u}
+                            gaps.append(real(value(sides[0], p) - value(sides[1], p)))
+                        lo, c, hi = gaps
+                        return (hi + lo) / 2 - c, (hi - lo) / 2, c
+
+                    ts = [0, 1, -1, 2, -2, .5, -.5, 5, -5]
+                    try:
+                        # The discriminant reaches its peak inside an ellipse,
+                        # even if none of the ordinary slices cross it.
+                        ds = [b*b - 4*a*c for a,b,c in map(coefficients, (-1, 0, 1))]
+                        curvature = (ds[0]+ds[2])/2 - ds[1]
+                        center = (ds[0]-ds[2]) / (4*curvature)
+                        ts.append(center)
+                        a, b, c = coefficients(center)
+                        if curvature < 0 and (peak := b*b - 4*a*c) > 0:
+                            radius = math.sqrt(peak / -curvature)
+                            ts.extend([center-radius/2, center+radius/2])
+                    except (ArithmeticError, Unreadable):
+                        pass
+                    for t in ts:
+                        try:
+                            a, b, c = coefficients(t)
+                            if a and (d := b*b - 4*a*c) >= 0:
+                                for sign in (-1, 1):
+                                    yield {x: t, y: (-b + sign*math.sqrt(d))/(2*a)}
+                            elif not a and b:
+                                yield {x: t, y: -c/b}
+                        except (ArithmeticError, Unreadable):
+                            continue
+
+
+def same(before, after, answers=(), only=False, functions=None, given=None, none=False, complex_names=()):
     """None if both lines say the same everywhere we look, or a sentence about where they don't. only: the second may allow more (squaring)."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     names = sorted((set(letters(before)) | set(letters(after)) | (set(letters(given)) if given else set()) | {k for a in answers for k in a}) - {k[0] for k in rules})
     names = [n for n in names if not (n in ("i", "e") and not any(n in a for a in answers))]
     said, tried = is_statement(before), 0
     if said != is_statement(after):
         return "one line has an equals sign and the other doesn't"
-    for p in points(names, answers, functions=functions, given=given):
-        at = ", ".join(f"{k} = {v}" for k, v in p.items())
+    extra = inequality_points((before, after, given), names[0], rules) if said and len(names) == 1 else []
+    if len(names) == 1:
+        extra += number_points((before, after, given), names[0])
+    curve = said and len(names) == 2 and any("=" in split(line)[1] for group in statements(before) for line in group)
+    complex_ok = "i" in letters(before) or "i" in letters(after)
+    witnessed = False
+    if curve and (not answers or given):   # a condition can rule out every value filled in for a free letter
+        extra = curve_points((before, after), names, rules)
+    for p in points(names, answers, functions=functions, given=given, extra=extra, complex_names=complex_names):
+        at = ", ".join(f"{k} = {label(v)}" for k, v in p.items())
         p = {**p, **rules}
+        if complex_ok:
+            p["_complex"] = True
         if said:
             a, b = truth(before, p), truth(after, p)
+            witnessed |= a
             if a and not b or b and not a and not only:
                 return f"at {at} the first line is {'true' if a else 'false'} and the next is {'true' if b else 'false'}"
             tried += 1
         else:
             try:
-                a, b = value(before, p), value(after, p)
-            except (ZeroDivisionError, OverflowError):
+                def side(tex):
+                    try:
+                        return value(tex, p)
+                    except ZeroDivisionError:
+                        return None
+                a, b = side(before), side(after)
+            except OverflowError:
+                continue
+            if a is None or b is None:
+                if a is not b:
+                    return f"at {at} only the {'second' if a is None else 'first'} line has a value"
                 continue
             if not close(a, b):
                 return f"at {at} the first is {a:.6g} and the next is {b:.6g}"
             tried += 1
+    if curve and not witnessed and not none:
+        return "No point tried satisfies the first equation."
     return None if tried else "there was no value at which both could be worked out"
 
 
@@ -363,18 +503,165 @@ def vanishing(tex, values):
     return False
 
 
-def answered(problem, answers, functions=None, given=None):
+class Polynomial:
+    """Coefficients in ascending powers. Let Reader do the same arithmetic on
+    coefficients that it does on numbers; other expressions keep the grid check."""
+    def __init__(self, *coeffs):
+        c = list(coeffs)
+        while len(c) > 1 and not c[-1]:
+            c.pop()
+        self.c = c
+
+    def __add__(self, other):
+        b = other.c if isinstance(other, Polynomial) else [other]
+        return Polynomial(*(a+b for a, b in itertools.zip_longest(self.c, b, fillvalue=0)))
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Polynomial(*(-a for a in self.c))
+
+    def __sub__(self, other):
+        return self + -other
+
+    def __rsub__(self, other):
+        return -self + other
+
+    def __mul__(self, other):
+        b = other.c if isinstance(other, Polynomial) else [other]
+        out = [0] * (len(self.c) + len(b) - 1)
+        for i, a in enumerate(self.c):
+            for j, v in enumerate(b):
+                out[i+j] += a*v
+        return Polynomial(*out)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        if isinstance(other, Polynomial):
+            return NotImplemented
+        return Polynomial(*(a/other for a in self.c))
+
+    def __pow__(self, n):
+        if not isinstance(n, int) or n < 0:
+            return NotImplemented
+        if len(self.c) == 1:
+            return Polynomial(self.c[0] ** n)
+        if n * (len(self.c)-1) > 256:
+            raise Unreadable("The polynomial degree is too large to check.")
+        result = Polynomial(1)
+        for _ in range(n):
+            result *= self
+        return result
+
+
+def divide_root(c, x):
+    """Synthetic division by (X-x), with its remainder."""
+    q = [c[-1]]
+    for a in reversed(c[1:-1]):
+        q.append(a + x*q[-1])
+    return q[::-1], c[0] + x*q[-1]
+
+
+def one_root(c):
+    """Laguerre iteration on the polynomial and its first two derivatives."""
+    n = len(c)-1
+    if n == 1:
+        return -c[0]/c[1]
+    x = 0j
+    for step in range(120):
+        p, dp, half_ddp = c[-1], 0, 0
+        for a in reversed(c[:-1]):
+            half_ddp = x*half_ddp + dp
+            dp = x*dp + p
+            p = x*p + a
+        if not p:
+            return x
+        delta = cmath.sqrt((n-1)*((n-1)*dp**2 - 2*n*p*half_ddp))
+        divisor = max((dp+delta, dp-delta), key=abs)
+        if not divisor:  # a symmetric starting point, as in x^4 = 1
+            x += 1 + .5j
+            continue
+        change = n*p/divisor
+        x -= change
+        if abs(change) <= 1e-13 * max(1, abs(x)):
+            return x
+    raise Unreadable("The roots could not be separated accurately.")
+
+
+def polynomial_answers(problem, k, rules, right, given, real_only):
+    sides, signs = split(bare(problem))
+    if signs != ["="]:
+        return False, None
+    p = {**rules, k: Polynomial(0, 1)}
+    try:
+        poly = value(sides[0], p) - value(sides[1], p)
+    except (TypeError, ZeroDivisionError):  # not a polynomial in k
+        return False, None
+    if not isinstance(poly, Polynomial) or len(poly.c) == 1:
+        return False, None
+    c = poly.c
+    # Remove the stated roots first, including repetitions. This avoids
+    # asking a numerical solver to separate copies of the same root.
+    for root in right:
+        while len(c) > 1:
+            q, remainder = divide_root(c, root)
+            scale = sum(abs(a)*abs(root)**j for j, a in enumerate(c))
+            if abs(remainder) > 1e-14*scale:
+                break
+            c = q
+    while len(c) > 1:
+        x = complex(one_root(c))
+        c, _ = divide_root(c, x)
+        if abs(x.imag) <= 1e-12 * abs(x):
+            x = x.real
+        elif real_only:
+            continue
+        try:
+            for side in sides:  # x^0 still excludes zero in the original line
+                value(side, {**rules, k: x})
+        except ZeroDivisionError:
+            continue
+        if (not given or truth(given, {**rules, k: x})) and not any(close(x, v) for v in right):
+            label = f"{x:.8g}".replace("j", "i").strip("()")
+            return True, f"{k} = {label} solves it too"
+    return True, None
+
+
+def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=()):
     """None if the answers hold and no other simple number does, or a sentence about what is wrong."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
-    if given and not all(truth(given, {k: value(str(v), {}) for k, v in a.items()}) for a in answers if not any(letters(str(v)) for v in a.values())):
-        return f"an answer is outside {given}"
-    for p in points(names, answers, n=0)[:: 1 + 4 * max(1, len(answers[0]) if answers else 1)]:
-        if not truth(problem, {**p, **rules}):
-            return f"{p} doesn't solve it"
-    if len(names) == 1 and not re.search(r"[<>]|\\[lg]e", problem):
-        k, right = names[0], [value(str(a[names[0]]), {}) for a in answers]
-        for x in sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)}):
-            if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x})) and not any(close(x, v) for v in right):
-                return f"{k} = {x} solves it too"
+    if given:
+        constants = {"i", "e"} if complex_names else set()
+        for a in answers:
+            if not any(set(letters(str(v))) - constants for v in a.values()):
+                p = {k: value(str(v), rules) for k, v in a.items()}
+                if set(letters(given)) <= {*p, *constants} and not truth(given, {**rules, **p}):   # a condition on another letter is tried below
+                    return f"an answer is outside {given}"
+    tried, stride = False, 1 + 4 * max(1, len(answers[0]) if answers else 1)
+    for seed in range(1, 21):   # a root such as sqrt(x^2 - 64) has no value for most of what is tried first
+        for p in points(names, answers, seed=seed, n=0, complex_names=complex_names)[::stride]:
+            if given and set(letters(given)) <= {*p, *rules} and not truth(given, {**p, **rules}):
+                continue   # a free letter fell outside the stated condition
+            tried = True
+            if not truth(problem, {**p, **rules}):
+                return f"{p} doesn't solve it"
+        if tried:
+            break
+    if answers and names and not tried:
+        return "no answer could be tried" + (f" where {given} holds" if given else "")
+    if len(names) == 1 and (names[0] in complex_names or not re.search(r"[<>]|\\[lg]e", problem)):
+        k, right = names[0], [value(str(a[names[0]]), rules) for a in answers]
+        if real_only and any(complex(v).imag for v in right):
+            return "An answer is not real."
+        checked, wrong = polynomial_answers(problem, k, rules, right, given, real_only)
+        if checked:
+            return wrong
+        samples = sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)})
+        if k in complex_names:
+            samples.extend(p[k] for p in points(names, [], complex_names=complex_names))
+        for x in samples:
+            if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x, **rules})) and not any(close(x, v) for v in right):
+                return f"{k} = {label(x)} solves it too"
     return None

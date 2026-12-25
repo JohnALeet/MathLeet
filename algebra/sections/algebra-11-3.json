@@ -1,0 +1,455 @@
+{
+ "kind": "section",
+ "section": "11.3",
+ "topic": "Induction",
+ "skill": "prove a claim at every whole-number index from a starting point",
+ "goal": "Check the starting case and show why any true case carries you to the next one.",
+ "useful": {
+  "why": "You can check a claim at a hundred indices and still have no reason it must hold at the next one. Induction gives you a reason that works at every step.",
+  "when": "Use it when the indices are consecutive whole numbers and you can build the next case from the current one.",
+  "where": [
+   [
+    "Packing",
+    "The first tray holds 6 cups. Each new tray adds exactly 6 more, and you remove none. You can prove that after any positive number $n$ of trays you have $6n$ cups."
+   ],
+   [
+    "Programming",
+    "A counter starts at zero. A loop adds one for each record it reads. Nothing else changes the counter, and it does not overflow. You can prove that after any $n$ records the counter reads $n$."
+   ],
+   [
+    "Paper folding",
+    "A sheet starts with one layer. Suppose each fold covers the whole stack and doubles its layers. You can prove that after $n$ such folds you have $2^n$ layers, for as many folds as you can make."
+   ]
+  ],
+  "without": "You might know where a pattern starts and still have no reason it must continue."
+ },
+ "idea": "\\p{base}{P(1)}\\qquad \\p{step}{P(k)\\Rightarrow P(k+1)\\quad(k=1,2,\\ldots)}\\qquad\\Longrightarrow\\qquad\\p{all}{P(n)\\quad(n=1,2,\\ldots)}",
+ "inwords": "Write $P(n)$ for the claim at index $n$. The arrow in $P(k)\\Rightarrow P(k+1)$ means “if the claim is true at $k$, then it is true at $k+1$.” Once you know the first case is true, there can be no first failure. If there were one, the case just before it would be true, so your step would make the supposed failure true too.",
+ "pieces": [
+  {
+   "id": "base",
+   "tex": "P(1)",
+   "name": "base case",
+   "means": "Check the claim itself at the starting index. Use the stated start if it differs from 1."
+  },
+  {
+   "id": "old",
+   "tex": "P(k)",
+   "name": "induction hypothesis",
+   "means": "Choose any integer $k$ from the start onward. For the step only, suppose the claim holds there."
+  },
+  {
+   "id": "next",
+   "tex": "P(k+1)",
+   "name": "next case",
+   "means": "Put $k+1$ wherever the claim uses $n$ to select the case. For example, $\\sum_{i=1}^{n}6$ becomes $\\sum_{i=1}^{k+1}6$. The counting letter $i$ stays the same."
+  },
+  {
+   "id": "step",
+   "tex": "P(k)\\Rightarrow P(k+1)",
+   "name": "induction step",
+   "means": "Show how the hypothesis gives the next case without choosing a particular $k$."
+  },
+  {
+   "id": "all",
+   "tex": "P(n)\\quad(n=1,2,\\ldots)",
+   "name": "conclusion",
+   "means": "The claim holds at every integer index from the start onward."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "old",
+    "next"
+   ],
+   "to": "step",
+   "how": "Write out what changes at the next index. Use the hypothesis on the part you already know, then work toward the next case."
+  },
+  {
+   "from": [
+    "base",
+    "step"
+   ],
+   "to": "all",
+   "how": "Start at the checked case. The step reaches its neighbor, then that neighbor's neighbor, up to any index you choose."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "all"
+   ],
+   "to": "base",
+   "how": "To plan the proof, read off the smallest index your conclusion promises. That is where you need a check."
+  },
+  {
+   "from": [
+    "step"
+   ],
+   "to": "next",
+   "how": "Read the right side of the implication. Write that case out separately so you can see your target without assuming it."
+  }
+ ],
+ "links": [
+  {
+   "to": "10.5",
+   "why": "If $S_k=a_1+\\cdots+a_k$ is the sum of the first $k$ terms of a sequence, then $S_{k+1}=S_k+a_{k+1}$. You can use the hypothesis on $S_k$ and keep the new term separate."
+  },
+  {
+   "to": "11.4",
+   "why": "For the binomial theorem, multiplying the expansion of $(a+b)^k$ by $a+b$ builds the next power."
+  },
+  {
+   "to": "17.3",
+   "why": "Once you have a proposed formula for a sum of polynomial terms, induction can check it. Section 17.3 takes up those formulas."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One more copy of 6",
+   "problem": "Prove that $n$ copies of 6 add to $6n$ for every integer $n\\ge1$. Start at $n=1$: one copy gives $6=6$. You can see the pattern at $n=3$: $6+6+6=18$. Now take any integer $k\\ge1$. Call the total of the first $k$ copies $s$ and suppose $s=6k$.",
+   "given": "s=6k",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the total for one more copy, then use the hypothesis on the old total.",
+     "kind": "plug in",
+     "before": "\\x{s}+6",
+     "after": "\\x{6k}+6",
+     "legal": "the hypothesis says the first $k$ copies total $6k$"
+    },
+    {
+     "do": "Show the factor in the last copy.",
+     "kind": "rewrite",
+     "before": "6k+\\x{6}",
+     "after": "6k+\\x{6\\cdot1}",
+     "legal": "multiplying 6 by 1 leaves it unchanged"
+    },
+    {
+     "do": "Take 6 out of both terms.",
+     "kind": "rewrite",
+     "before": "\\x{6k+6\\cdot1}",
+     "after": "\\x{6(k+1)}",
+     "legal": "distributing 6 gives back both terms",
+     "then": "You have shown $6k+6=6(k+1)$. This works for any allowed $k$, not just for the move from two copies to three."
+    }
+   ],
+   "end": "One copy totals 6, and the step carries the formula from any $k\\ge1$ to $k+1$. By induction, $n$ copies total $6n$ for every integer $n\\ge1$. Check the addition at $k=3$: $18+6=24=6(3+1)$."
+  },
+  {
+   "title": "Find the old multiple inside the next power",
+   "problem": "Prove that $8^n-1$ is a multiple of 7 for every integer $n\\ge1$. The base gives $8^1-1=7=7\\cdot1$. For any integer $k\\ge1$, suppose $8^k-1=7q$ for an integer $q$. Start with the next power and look for exactly $8^k-1$.",
+   "given": "8^k-1=7q",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Separate the new factor of 8.",
+     "kind": "rewrite",
+     "before": "\\x{8^{k+1}}-1",
+     "after": "\\x{8\\cdot8^k}-1",
+     "legal": "adding 1 to the exponent adds one factor of 8"
+    },
+    {
+     "do": "Write the last subtraction so you can take out an 8.",
+     "kind": "rewrite",
+     "before": "8\\cdot8^k\\x{-1}",
+     "after": "8\\cdot8^k\\x{-8+7}",
+     "legal": "$-8+7=-1$"
+    },
+    {
+     "do": "Factor the first two terms only.",
+     "kind": "rewrite",
+     "before": "\\x{8\\cdot8^k-8}+7",
+     "after": "\\x{8(8^k-1)}+7",
+     "legal": "8 multiplies both $8^k$ and $-1$ inside the parentheses"
+    },
+    {
+     "do": "Use the old case inside the parentheses.",
+     "kind": "plug in",
+     "before": "8(\\x{8^k-1})+7",
+     "after": "8(\\x{7q})+7",
+     "legal": "the hypothesis gives $8^k-1=7q$"
+    },
+    {
+     "do": "Move the factor 7 to the front.",
+     "kind": "rewrite",
+     "before": "\\x{8(7q)}+7",
+     "after": "\\x{7(8q)}+7",
+     "legal": "you can reorder and regroup factors in a product"
+    },
+    {
+     "do": "Take out 7.",
+     "kind": "rewrite",
+     "before": "\\x{7(8q)+7}",
+     "after": "\\x{7(8q+1)}",
+     "legal": "distributing 7 gives back $7(8q)+7$",
+     "then": "Since $q$ is an integer, $8q+1$ is an integer. You have the required multiple for the next case."
+    }
+   ],
+   "end": "The first difference is 7, and the step shows that the next difference is a multiple of 7 whenever the current one is. By induction, 7 divides $8^n-1$ for every integer $n\\ge1$. Check the first transition: $q=1$ gives the new multiplier $8(1)+1=9$, and $8^2-1=63=7\\cdot9$."
+  },
+  {
+   "title": "Start where the rule starts",
+   "problem": "A sequence begins at index 4 with $a_4=5$. Each next term is the old term plus 3. Prove $a_n=3n-7$ for every integer $n\\ge4$. At the start, $3(4)-7=5$. For an arbitrary integer $k\\ge4$, call the current term $t$ and suppose $t=3k-7$.",
+   "given": "t=3k-7",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the current term in the rule for the next one.",
+     "kind": "plug in",
+     "before": "\\x{t}+3",
+     "after": "\\x{(3k-7)}+3",
+     "legal": "the hypothesis gives the value of the current term"
+    },
+    {
+     "do": "Bring the extra 3 next to the term with $k$.",
+     "kind": "rewrite",
+     "before": "\\x{(3k-7)+3}",
+     "after": "\\x{3k+3-7}",
+     "legal": "reordering the three signed terms preserves their sum"
+    },
+    {
+     "do": "Group the two terms with a factor of 3.",
+     "kind": "rewrite",
+     "before": "\\x{3k+3}-7",
+     "after": "\\x{3(k+1)}-7",
+     "legal": "distributing 3 gives $3k+3$"
+    }
+   ],
+   "end": "The formula gives $a_4=5$, and adding 3 gives the formula at $k+1$ whenever it holds at $k$. By induction, $a_n=3n-7$ for every integer $n\\ge4$. Check the first new term: the rule gives $5+3=8$, and the formula gives $3(5)-7=8$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "A claim about $3^n-1$ begins at $n=2$. Work out the base value.",
+   "lines": [
+    "3^2-1",
+    "\\x{3\\cdot3}-1",
+    "\\x{9}-1",
+    "\\x{8}"
+   ],
+   "move": "Use the stated starting index, even when it is not 1. Open the square before subtracting.",
+   "answers": []
+  },
+  {
+   "problem": "A sum gains 11 at each step. At index $k$ its total is $s=11k$. Write the next total as a product.",
+   "given": "s=11k",
+   "lines": [
+    "s+11",
+    "\\x{11k}+11",
+    "11k+\\x{11\\cdot1}",
+    "\\x{11(k+1)}"
+   ],
+   "move": "The new total has an old part and one new term. Only the old part is covered by the hypothesis.",
+   "answers": []
+  },
+  {
+   "problem": "The proposed term at index $n$ is $4n-9$. Write its value at $k+1$ and simplify.",
+   "lines": [
+    "4(k+1)-9",
+    "\\x{4k+4}-9",
+    "4k\\x{-5}"
+   ],
+   "move": "Put the successor in parentheses first. The 4 must reach the whole index.",
+   "answers": []
+  },
+  {
+   "problem": "Expose $6^k-1$ inside $6^{k+1}-1$.",
+   "lines": [
+    "6^{k+1}-1",
+    "\\x{6\\cdot6^k}-1",
+    "6\\cdot6^k\\x{-6+5}",
+    "\\x{6(6^k-1)}+5"
+   ],
+   "move": "Separate one factor of 6. To make the old difference inside parentheses, you will need to subtract 6 outside them.",
+   "answers": []
+  },
+  {
+   "problem": "A printer has finished four sheets of labels, with 13 labels on each. It prints one more identical sheet. How many labels has it printed now?",
+   "lines": [
+    "t=4\\cdot13+13",
+    "t=\\x{13(4+1)}",
+    "t=13\\cdot\\x{5}",
+    "t=\\x{65}"
+   ],
+   "move": "Name the new total $t$. Write it as the count already printed plus one sheet, then count the sheets together.",
+   "answers": [
+    {
+     "t": "65"
+    }
+   ]
+  },
+  {
+   "problem": "A proof needs the increase from $k^2$ to $(k+1)^2$. Simplify the difference.",
+   "lines": [
+    "(k+1)^2-k^2",
+    "\\x{(k+1)(k+1)}-k^2",
+    "\\x{k^2+2k+1}-k^2",
+    "\\x{2k+1}"
+   ],
+   "move": "Write the square as a product. Keeping both factors helps you see the middle term.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "multiply-powers",
+  "factor-out",
+  "distribute",
+  "like-terms",
+  "power-of-sum"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "A claim about $5^n+2$ starts at $n=2$. What is the value of the expression at the starting index?",
+   "check": [
+    "5^2+2",
+    "27"
+   ],
+   "hints": [
+    "Which part of the expression is squared?",
+    "Write the square as a product before you add the last 2."
+   ],
+   "answer": "At $n=2$ you get $5^2+2=25+2=27$."
+  },
+  {
+   "level": "easy",
+   "problem": "The proposed formula for term $n$ of a sequence is $9n+4$. By how much does the proposed term increase from index $k$ to index $k+1$?",
+   "check": [
+    "9(k+1)+4-(9k+4)",
+    "9"
+   ],
+   "hints": [
+    "Which expression gives the term at index $k+1$, and which gives the term at index $k$?",
+    "Subtract the whole current term, including its constant."
+   ],
+   "answer": "The difference is $9k+9+4-9k-4=9$. A rule that adds 9 would give the required step."
+  },
+  {
+   "level": "medium",
+   "problem": "Prove that $n$ copies of 14 add to $14n$ for every integer $n\\ge1$. Give the total for $k+1$ copies as a product.",
+   "check": [
+    "14k+14",
+    "14(k+1)"
+   ],
+   "hints": [
+    "What does the sum contain at the starting index?",
+    "Separate the last copy from the copies covered by the hypothesis."
+   ],
+   "answer": "At 1 the sum is $14=14\\cdot1$. For any integer $k\\ge1$, suppose the first $k$ copies total $14k$. One more gives $14k+14=14(k+1)$. Induction proves the claim."
+  },
+  {
+   "level": "medium",
+   "problem": "A sequence starts with $b_3=17$ and adds 4 at each step. Prove that $b_n=4n+5$ for every integer $n\\ge3$. Give $b_{k+1}$ in terms of $k+1$.",
+   "check": [
+    "(4k+5)+4",
+    "4(k+1)+5"
+   ],
+   "hints": [
+    "Use the term the problem actually gives you for the base.",
+    "In the next term, which two summands can you group to make a multiple of $k+1$?"
+   ],
+   "answer": "At 3 the formula gives $4(3)+5=17$. Take any integer $k\\ge3$ and suppose $b_k=4k+5$. Then $b_{k+1}=(4k+5)+4=(4k+4)+5=4(k+1)+5$. The base and step prove the formula from 3 onward."
+  },
+  {
+   "level": "medium",
+   "problem": "Suppose $12^k-1=11q$ for an integer $q$ and a positive integer $k$. What expression in $q$ can you multiply by 11 to get $12^{k+1}-1$?",
+   "given": "12^k-1=11q",
+   "check": [
+    "\\frac{12^{k+1}-1}{11}",
+    "12q+1"
+   ],
+   "hints": [
+    "Separate one factor of 12 from the next power.",
+    "If you subtract 12 to expose the old difference, how much must you put back?"
+   ],
+   "answer": "Write $12^{k+1}-1=12\\cdot12^k-12+11=12(12^k-1)+11$. Substitution gives $12(11q)+11=11(12q+1)$. The multiplier is $12q+1$."
+  },
+  {
+   "level": "exam",
+   "problem": "Prove that $9^n-4^n$ is divisible by 5 for every positive integer $n$.",
+   "check": [
+    "9^{k+1}-4^{k+1}",
+    "9(9^k-4^k)+5\\cdot4^k"
+   ],
+   "hints": [
+    "In the next difference, write each power as its old power times one new factor. Which factors differ?",
+    "Try making nine copies of the old difference. Compare the coefficient of $4^k$ with the one you actually need."
+   ],
+   "answer": "At 1 the difference is $9-4=5$. For any integer $k\\ge1$, suppose $9^k-4^k=5q$ with $q$ an integer. Then $9^{k+1}-4^{k+1}=9\\cdot9^k-4\\cdot4^k=9\\cdot9^k-9\\cdot4^k+5\\cdot4^k=9(9^k-4^k)+5\\cdot4^k=5(9q+4^k)$. The last factor is an integer, so the step and the base prove divisibility.",
+   "think": {
+    "understand": [
+     "What must you know about the quotient of $9^n-4^n$ by 5?",
+     "It must be an integer at each positive integer index."
+    ],
+    "plan": [
+     "How could you make $9^k-4^k$ appear when the next powers bring in different factors, 9 and 4?",
+     "Start with nine copies of the old difference and work out the correction on the $4^k$ term."
+    ],
+    "carry": [
+     "Why may you put back $5\\cdot4^k$ after subtracting $9\\cdot4^k$?",
+     "Together those terms subtract $4\\cdot4^k$, exactly the required next power."
+    ],
+    "look": [
+     "What happens if you use four copies of $9^k-4^k$ instead of nine?",
+     "The correction is $5\\cdot9^k$. The new difference is $4(5q)+5\\cdot9^k=5(4q+9^k)$, again a multiple of 5."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have proved $P(4)$. Which additional statement completes an induction proof for every integer $n\\ge4$?",
+   "choices": [
+    "$P(4)$ implies $P(5)$.",
+    "For every integer $k\\ge4$, $P(k)$ implies $P(k+1)$.",
+    "For every integer $k\\ge4$, $P(k+1)$ implies $P(k)$.",
+    "For every integer $k\\ge4$, $P(k)$ implies $P(k+2)$."
+   ],
+   "right": 2,
+   "why": "Only the second statement carries you forward from each index to its immediate neighbor. A jump of two from 4 misses 5."
+  },
+  {
+   "kind": "choose",
+   "ask": "What may you assume for the induction step?",
+   "problem": "You want to prove that $10^n-1$ is a multiple of 9 for all positive integers $n$. Take an arbitrary positive integer $k$.",
+   "choices": [
+    "$10^{k+1}-1=9q$ for some integer $q$.",
+    "$10^k-1=9q$ for every integer $q$.",
+    "$10^k-1=9q$ for some integer $q$.",
+    "$10^k=9q$ for some integer $q$."
+   ],
+   "right": 3,
+   "why": "The current case gives one integer multiplier for the current difference. Assuming a multiplier for the next difference would assume your target."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is missing?",
+   "problem": "The goal is to prove $a_n=2n$ for every positive integer $n$. A proof shows that for any positive integer $k$, if $a_k=2k$, then $a_{k+1}=2(k+1)$. The proof ends there.",
+   "choices": [
+    "A check that $a_1=2$.",
+    "A check that $2(k+1)=2k+1$.",
+    "An assumption that $a_{k+1}=2(k+1)$ before doing the step.",
+    "Nothing, since $k$ was arbitrary."
+   ],
+   "right": 1,
+   "why": "The step tells you what follows from a true case. You still need a true case at the starting index."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which multiplier of 7 does the next case give?",
+   "problem": "For an integer $q$, suppose $8^k-1=7q$. You have rewritten $8^{k+1}-1$ as $8(8^k-1)+7$.",
+   "choices": [
+    "$8q+7$",
+    "$q+1$",
+    "$8(q+1)$",
+    "$8q+1$"
+   ],
+   "right": 4,
+   "why": "Substitute first: $8(7q)+7=7(8q+1)$. The last 7 contributes one more group of 7."
+  }
+ ]
+}

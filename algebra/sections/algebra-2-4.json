@@ -6,7 +6,7 @@
  "goal": "Work back from an output, write the inverse rule, and check that it takes you back to your starting number.",
  "useful": {
   "why": "A function tells you what comes out. Sometimes you know what came out and want to know what went in.",
-  "when": "Look for a known output and a missing input. Check that two allowed inputs cannot give that same output.",
+  "when": "Look for a known output and a missing input. To use an inverse rule, check that no two allowed inputs give the same output.",
   "where": [
    [
     "Weighing",
@@ -390,7 +390,7 @@
      "before": "\\x{\\frac{x(y-1)}{y-1}}=\\frac{9+8y}{y-1}",
      "after": "\\x{x}=\\frac{9+8y}{y-1}",
      "legal": "the common factor is nonzero for every possible output",
-     "then": "The inverse is $f^{-1}(x)=\\frac{9+8x}{x-1}$. The forward rule excludes 8. The inverse excludes 1."
+     "then": "The input you get back is $8+\\frac{17}{y-1}$. That fraction is never zero, so the input is never 8, and every output except 1 works. The inverse is $f^{-1}(x)=\\frac{9+8x}{x-1}$. The forward rule excludes 8. The inverse excludes 1."
     }
    ],
    "end": "Check the first line with output 18: the inverse gives $\\frac{153}{17}=9$, and $f(9)=\\frac{18}{1}=18$."
@@ -475,10 +475,10 @@
     "y+x\\x{-y}=31\\x{-y}",
     "\\x{x}=31-y"
    ],
-   "move": "The input is being subtracted. Add it to both sides to get a positive $x$."
+   "move": "Add $x$ to both sides. On the right, $-x+x$ cancels. On the left, you now have $y+x$."
   },
   {
-   "problem": "For $f(x) = x^2$, recover the allowed input that gives 169.",
+   "problem": "For $f(x) = x^2$ with inputs restricted to $x\\ge0$, recover the input that gives 169.",
    "functions": {
     "f(x)": "x^2",
     "f^{-1}(x)": "\\sqrt{x}"
@@ -495,7 +495,7 @@
     "\\x{x}=\\sqrt{169}",
     "x=\\x{13}"
    ],
-   "move": "Look at the allowed inputs before taking the root. On all real inputs, 13 and $-13$ give the same square. On $x\\ge0$, each square has just one allowed input, so the inverse is the nonnegative square root."
+   "move": "Take the nonnegative square root of both sides. Since $x\\ge0$, $\\sqrt{x^2}=x$. Now find the nonnegative number whose square is 169."
   },
   {
    "problem": "For $f(x) = 8x-17$, simplify $f^{-1}(f(x))$.",
@@ -512,7 +512,7 @@
     "\\frac{\\x{8x}}{8}",
     "\\x{x}"
    ],
-   "move": "Start inside. Keep the whole output together when you put it into the inverse."
+   "move": "Start inside by replacing $f(x)$ with $8x-17$. The forward rule multiplies by 8 and then subtracts 17, so the inverse adds 17 and then divides by 8. Do that to the whole output."
   }
  ],
  "rewrites": [

@@ -304,11 +304,12 @@ def brief_card(item, n, folder):
     if hints:
         hints += f'<p class="ask"><span>Want a hint?</span> <button class="more">Show a hint</button></p>{AGAIN if here else ""}'
     start = f'<div class="spot"><strong>{SPOT[item["status"]]}</strong>{spot["math"]}<p>{spot["text"]}</p></div>' if spot else ""
+    look = f'<details class="use look"><summary>One more look, if you like</summary><p>{item["look"]}</p></details>' if item.get("look") else ""
     use = f'<div class="use"><strong>Why it’s useful:</strong> {item["useful"]}</div>' if item.get("useful") else ""
     why = (f'<a class="see" href="{lesson}.html">Show me why: every step, with a picture →</a>' if lesson and (folder / f"{lesson}.html").is_file()
            else '<p class="lead">Want every step, a picture and the rest? Say “show me why”.</p>')
     return (f'<section id="p{n}" class="pick lines {item["status"]}{" here" if here else ""}"><header><span class="wrote">{TAPPED if here else ""}{item["math"]}</span>'
-            f'<span class="note">{STATUS[item["status"]]} {item.get("note") or item["status"]}</span></header>{f"""<ol class="wrote">{rows}</ol>""" if rows else ""}{start}{use}{hints}{why}</section>')
+            f'<span class="note">{STATUS[item["status"]]} {item.get("note") or item["status"]}</span></header>{f"""<ol class="wrote">{rows}</ol>""" if rows else ""}{start}{use}{hints}{look}{why}</section>')
 
 
 def library_cards(names, library, symbols):
@@ -415,9 +416,20 @@ def prepare_play(play):
         l["tex"] = f"${l.get('tex', name)}$"
 
 
+def check_look(question, status, lines):
+    need(status == "holds" and lines and all(x.get("status") == "holds" for x in lines),
+         "look is for a finished problem where every line holds")
+    need(isinstance(question, str) and re.fullmatch(r"[^?]+\?", question.strip()),
+         "look needs one question")
+
+
 def prepare(lesson, library):
     """Check that every facet is there and complete, and put the pieces together."""
     work = lesson.get("work", {}).get("items", [])
+    need(sum("look" in item for item in work) <= 1, "offer at most one look back on the page")
+    for item in work:
+        if "look" in item:
+            check_look(item["look"], item.get("status"), item.get("lines"))
     tapped = [i for i in work if i.get("here")]
     need(len(tapped) < 2, "only one problem can be the one that was tapped")
     lines = tapped[0].get("lines", []) if tapped else []
@@ -572,6 +584,12 @@ def write(lesson, out):
     temp.replace(out)
 
 
+def ensure_library(every):
+    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
+    if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
+        make_library(every)
+
+
 def make_library(out):
     library = read("library.json")
     cards = library_cards(list(library), library, [])
@@ -602,8 +620,8 @@ def collect(items, out, uses=None):
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     solved(items, uses, data, now)
     for i in items:
-        if i["status"] == "unclear":
-            continue   # not judged, so it is neither a miss nor fixed
+        if i["status"] in ("unclear", "open"):
+            continue   # unread or unfinished work is neither a miss nor fixed
         old = saved.get(i["math"])
         if i["status"] != "holds":
             saved[i["math"]] = {"first": now, **(old or {}), "last": now, "status": i["status"], "lesson": i.get("lesson"), "spot": i.get("spot"), "note": i.get("note", ""), "held": None}
@@ -666,9 +684,7 @@ def main():
     lesson["voiceOn"] = not setting.exists() or setting.read_text().strip() != "off"
     write(lesson, out)
     every = out.with_name("library.html")   # every equation is one click away from any page
-    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
-    if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
-        make_library(every)
+    ensure_library(every)
     print(out.resolve())
 
 

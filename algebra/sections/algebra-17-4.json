@@ -1,0 +1,682 @@
+{
+ "kind": "section",
+ "section": "17.4",
+ "topic": "Arithmetico-Geometric Series",
+ "skill": "sum evenly changing weights times successive powers",
+ "goal": "Line up a finite sum with a shifted copy so you can replace changing weights with one common difference.",
+ "useful": {
+  "why": "In $3+5\\cdot2+7\\cdot4$, the powers double, but the terms do not. In the doubled copy, $5\\cdot2$ becomes $5\\cdot4$. Subtract that from the original $7\\cdot4$ to get $(7-5)\\cdot4=2\\cdot4$.",
+  "when": "Look for finitely many terms. The weights must change by a fixed amount, and the factors beside them must be successive powers of a fixed ratio. If the ratio is 1, just sum the weights.",
+  "where": [
+   [
+    "Saving",
+    "Starting with an empty account, you deposit 90, 80 and 70 dollars, one year apart. At a fixed annual rate of 4%, with annual compounding and no fees or withdrawals, your balance just after the last deposit is $70+80(1.04)+90(1.04)^2$ dollars."
+   ],
+   [
+    "Packing",
+    "A display has one box on its first shelf, two on its second and four on its third. Each box contains 6, 9 or 12 cards according to its shelf. You can find the total number of cards from $6+9\\cdot2+12\\cdot4$."
+   ],
+   [
+    "Lighting",
+    "Three lamps would deliver 12, 16 and 20 units of light to a sensor without filters. They shine through zero, one and two filters respectively. If each filter transmits half the incoming light and the readings add, you can find the combined reading from $12+16/2+20/4$."
+   ]
+  ],
+  "without": "You could add the terms one by one. With a long sum, you would keep multiplying by a different weight even though the gap between weights never changes."
+ },
+ "idea": "\\p{left}{S-rS}=\\p{first}{a}+\\p{middle}{d(r+r^2+\\cdots+r^{n-1})}-\\p{tail}{br^n}",
+ "inwords": "For $n\\ge2$ terms, start with weight $a$, add $d$ for each new weight, and call the last weight $b$. Subtract the shifted sum from the original. The first term stays, each shared power gets weight $d$, and the shifted last term is taken away.",
+ "pieces": [
+  {
+   "id": "sum",
+   "tex": "S=a+(a+d)r+\\cdots+br^{n-1}",
+   "name": "original sum",
+   "means": "Start at exponent zero. The last weight is $b=a+(n-1)d$."
+  },
+  {
+   "id": "shift",
+   "tex": "rS=ar+(a+d)r^2+\\cdots+br^n",
+   "name": "shifted copy",
+   "means": "Multiplying by $r$ keeps each weight unchanged and raises the exponent of $r$ by one. Write each shifted term under its new exponent, one column to the right."
+  },
+  {
+   "id": "first",
+   "tex": "a",
+   "name": "first end term",
+   "means": "The shifted copy has no term in the exponent-zero position."
+  },
+  {
+   "id": "middle",
+   "tex": "d(r+\\cdots+r^{n-1})",
+   "name": "shared powers",
+   "means": "At each shared exponent, subtract the earlier weight in the shifted copy from the next weight in the original."
+  },
+  {
+   "id": "tail",
+   "tex": "br^n",
+   "name": "shifted end term",
+   "means": "Only the shifted copy reaches exponent $n$. Subtract this whole term, including its sign."
+  },
+  {
+   "id": "left",
+   "tex": "S-rS",
+   "name": "difference of sums",
+   "means": "You have $(1-r)S$, so the order of subtraction matters."
+  },
+  {
+   "id": "total",
+   "tex": "S",
+   "name": "total",
+   "means": "The value of the original finite sum."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "shift",
+   "from": [
+    "sum"
+   ],
+   "how": "Multiply every term by $r$. Follow the last weight one power beyond the original sum."
+  },
+  {
+   "to": "middle",
+   "from": [
+    "sum",
+    "shift"
+   ],
+   "how": "Match exponents 1 through $n-1$. Subtract the two weights in each position and take their common difference outside parentheses."
+  },
+  {
+   "to": "left",
+   "from": [
+    "first",
+    "middle",
+    "tail"
+   ],
+   "how": "Add the first term and the geometric middle, then subtract the shifted end term. For a long middle with $r\\ne1$, use $r+r^2+\\cdots+r^{n-1}=\\frac{r(1-r^{n-1})}{1-r}$, then multiply by $d$."
+  },
+  {
+   "to": "total",
+   "from": [
+    "left"
+   ],
+   "how": "Divide the difference by $1-r$ if $r\\ne1$. If $r=1$, use the original list of weights instead."
+  }
+ ],
+ "back": [
+  {
+   "to": "left",
+   "from": [
+    "total"
+   ],
+   "how": "If $r\\ne1$, multiply your answer by $1-r$ and compare it with the difference of the two sums. If $r=1$, check your answer by adding the original weights."
+  },
+  {
+   "to": "middle",
+   "from": [
+    "left",
+    "first",
+    "tail"
+   ],
+   "how": "Take away the first term and add back the shifted end term. Compare what remains with the shared powers."
+  }
+ ],
+ "links": [
+  {
+   "to": "10.2",
+   "why": "The weights form an arithmetic sequence. At $r=1$ their arithmetic sum is the whole answer."
+  },
+  {
+   "to": "10.4",
+   "why": "After subtraction, the shared terms have one weight. You can use the finite geometric sum for their powers."
+  },
+  {
+   "to": "17.2",
+   "why": "In telescoping, neighboring terms cancel. Here you first shift by one power so neighboring weights meet and subtract."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Match the powers of two",
+   "problem": "Find $S=3+5\\cdot2+7\\cdot4$ by subtracting twice the sum.",
+   "answers": [
+    {
+     "S": "41"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Make room for the sum minus two copies of itself.",
+     "kind": "both sides",
+     "before": "S=3+5\\cdot2+7\\cdot4",
+     "after": "\\x{(1-2)S}=\\x{(1-2)(3+5\\cdot2+7\\cdot4)}",
+     "op": "\\times(1-2)",
+     "legal": "the multiplier is the same nonzero number on both sides"
+    },
+    {
+     "do": "Write out the original and the copy you are taking away.",
+     "kind": "expand",
+     "before": "\\x{(1-2)S}=\\x{(1-2)(3+5\\cdot2+7\\cdot4)}",
+     "after": "\\x{S-2S}=\\x{3+5\\cdot2+7\\cdot4-2(3+5\\cdot2+7\\cdot4)}",
+     "legal": "multiplication distributes over subtraction"
+    },
+    {
+     "do": "Double each power in the copy. Keep its weight.",
+     "kind": "expand",
+     "before": "S-2S=3+5\\cdot2+7\\cdot4-\\x{2(3+5\\cdot2+7\\cdot4)}",
+     "after": "S-2S=3+5\\cdot2+7\\cdot4-\\x{(3\\cdot2+5\\cdot4+7\\cdot8)}",
+     "legal": "doubling the factors 1, 2 and 4 gives 2, 4 and 8"
+    },
+    {
+     "do": "Carry the minus to every term in the copy.",
+     "kind": "expand",
+     "before": "S-2S=3+5\\cdot2+7\\cdot4\\x{-(3\\cdot2+5\\cdot4+7\\cdot8)}",
+     "after": "S-2S=3+5\\cdot2+7\\cdot4\\x{-3\\cdot2-5\\cdot4-7\\cdot8}",
+     "legal": "subtracting a sum subtracts each term"
+    },
+    {
+     "do": "Collect the twos together and the fours together.",
+     "kind": "rewrite",
+     "before": "S-2S=3+\\x{5\\cdot2+7\\cdot4-3\\cdot2-5\\cdot4}-7\\cdot8",
+     "after": "S-2S=3+\\x{(5-3)\\cdot2+(7-5)\\cdot4}-7\\cdot8",
+     "legal": "each pair has a shared power that you can factor out",
+     "then": "Nothing else has the factor 8 in this alignment. Keep the last term with its minus sign."
+    },
+    {
+     "do": "Subtract the neighboring weights.",
+     "kind": "evaluate",
+     "before": "S-2S=3+\\x{(5-3)}\\cdot2+\\x{(7-5)}\\cdot4-7\\cdot8",
+     "after": "S-2S=3+\\x{2}\\cdot2+\\x{2}\\cdot4-7\\cdot8",
+     "legal": "both gaps are 2"
+    },
+    {
+     "do": "Work out the products.",
+     "kind": "evaluate",
+     "before": "S-2S=3+\\x{2\\cdot2}+\\x{2\\cdot4}-\\x{7\\cdot8}",
+     "after": "S-2S=3+\\x{4}+\\x{8}-\\x{56}",
+     "legal": "the first two products double 2 and 4, and seven eights make 56"
+    },
+    {
+     "do": "Add the signed numbers.",
+     "kind": "evaluate",
+     "before": "S-2S=\\x{3+4+8-56}",
+     "after": "S-2S=\\x{-41}",
+     "legal": "the positive terms total 15 and $15-56=-41$"
+    },
+    {
+     "do": "Collect the copies on the left.",
+     "kind": "evaluate",
+     "before": "\\x{S-2S}=-41",
+     "after": "\\x{-S}=-41",
+     "legal": "one copy minus two copies leaves minus one copy"
+    },
+    {
+     "do": "Multiply both sides by minus one.",
+     "kind": "both sides",
+     "before": "-S=-41",
+     "after": "\\x{(-1)(-S)}=\\x{(-1)(-41)}",
+     "op": "\\times(-1)",
+     "legal": "minus one is nonzero"
+    },
+    {
+     "do": "Work out the signs.",
+     "kind": "evaluate",
+     "before": "\\x{(-1)(-S)}=\\x{(-1)(-41)}",
+     "after": "\\x{S}=\\x{41}",
+     "legal": "two minus signs in a product cancel"
+    }
+   ],
+   "end": "Check in the first line: $3+5\\cdot2+7\\cdot4=3+10+28=41$."
+  },
+  {
+   "title": "Follow the last fraction",
+   "problem": "Find $S=4+6/2+8/4+10/8$ using the ratio $1/2$.",
+   "answers": [
+    {
+     "S": "\\frac{41}{4}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Prepare to take away half the sum.",
+     "kind": "both sides",
+     "before": "S=4+6/2+8/4+10/8",
+     "after": "\\x{(1-1/2)S}=\\x{(1-1/2)(4+6/2+8/4+10/8)}",
+     "op": "\\times(1-1/2)",
+     "legal": "the common multiplier is one half, which is nonzero"
+    },
+    {
+     "do": "Separate the sum from its half.",
+     "kind": "expand",
+     "before": "\\x{(1-1/2)S}=\\x{(1-1/2)(4+6/2+8/4+10/8)}",
+     "after": "\\x{S-S/2}=\\x{4+6/2+8/4+10/8-(4+6/2+8/4+10/8)/2}",
+     "legal": "multiplication by one minus one half gives a whole copy minus half a copy"
+    },
+    {
+     "do": "Halve each term in the copy.",
+     "kind": "expand",
+     "before": "S-S/2=4+6/2+8/4+10/8-\\x{(4+6/2+8/4+10/8)/2}",
+     "after": "S-S/2=4+6/2+8/4+10/8-\\x{(4/2+6/4+8/8+10/16)}",
+     "legal": "doubling a nonzero denominator halves the fraction"
+    },
+    {
+     "do": "Open the subtracted parentheses.",
+     "kind": "expand",
+     "before": "S-S/2=4+6/2+8/4+10/8\\x{-(4/2+6/4+8/8+10/16)}",
+     "after": "S-S/2=4+6/2+8/4+10/8\\x{-4/2-6/4-8/8-10/16}",
+     "legal": "the minus applies to all four fractions"
+    },
+    {
+     "do": "Pair the halves, the quarters and the eighths.",
+     "kind": "rewrite",
+     "before": "S-S/2=4+\\x{6/2+8/4+10/8-4/2-6/4-8/8}-10/16",
+     "after": "S-S/2=4+\\x{(6-4)/2+(8-6)/4+(10-8)/8}-10/16",
+     "legal": "fractions with the same denominator subtract by their numerators"
+    },
+    {
+     "do": "Take the differences.",
+     "kind": "evaluate",
+     "before": "S-S/2=4+\\x{(6-4)}/2+\\x{(8-6)}/4+\\x{(10-8)}/8-10/16",
+     "after": "S-S/2=4+\\x{2}/2+\\x{2}/4+\\x{2}/8-10/16",
+     "legal": "each weight is two more than the previous weight"
+    },
+    {
+     "do": "Count everything in eighths.",
+     "kind": "rewrite",
+     "before": "S-S/2=\\x{4+2/2+2/4+2/8-10/16}",
+     "after": "S-S/2=\\x{(32+8+4+2-5)/8}",
+     "legal": "the five terms contain 32, 8, 4, 2 and minus 5 eighths respectively"
+    },
+    {
+     "do": "Add the numerator.",
+     "kind": "evaluate",
+     "before": "S-S/2=\\x{(32+8+4+2-5)}/8",
+     "after": "S-S/2=\\x{41}/8",
+     "legal": "the positive counts total 46 before you subtract 5"
+    },
+    {
+     "do": "Collect the halves on the left.",
+     "kind": "rewrite",
+     "before": "\\x{S-S/2}=41/8",
+     "after": "\\x{S/2}=41/8",
+     "legal": "one whole minus one half leaves one half"
+    },
+    {
+     "do": "Double both sides.",
+     "kind": "both sides",
+     "before": "S/2=41/8",
+     "after": "\\x{2\\cdot S/2}=\\x{2\\cdot41/8}",
+     "op": "\\times2",
+     "legal": "doubling is reversible"
+    },
+    {
+     "do": "Cancel the common factors.",
+     "kind": "cancel",
+     "before": "\\x{2\\cdot S/2}=\\x{2\\cdot41/8}",
+     "after": "\\x{S}=\\x{41/4}",
+     "legal": "the factor 2 cancels against each even denominator"
+    }
+   ],
+   "end": "Check in quarters: $4+3+2+5/4=(16+12+8+5)/4=41/4$."
+  },
+  {
+   "title": "Shift an alternating sum",
+   "problem": "Find $S=2-5+8-11$ by shifting the powers of $-1$. Read the sum as $2(-1)^0+5(-1)^1+8(-1)^2+11(-1)^3$. Match terms by exponent, even when two powers have the same value.",
+   "answers": [
+    {
+     "S": "-6"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use one minus the ratio as your multiplier.",
+     "kind": "both sides",
+     "before": "S=2-5+8-11",
+     "after": "\\x{(1-(-1))S}=\\x{(1-(-1))(2-5+8-11)}",
+     "op": "\\times(1-(-1))",
+     "legal": "the common multiplier equals 2 and is nonzero"
+    },
+    {
+     "do": "Write the difference with the shifted copy last.",
+     "kind": "expand",
+     "before": "\\x{(1-(-1))S}=\\x{(1-(-1))(2-5+8-11)}",
+     "after": "\\x{S-(-S)}=\\x{2-5+8-11-(-1)(2-5+8-11)}",
+     "legal": "multiplication distributes over the difference"
+    },
+    {
+     "do": "Shift each term by multiplying it by minus one.",
+     "kind": "expand",
+     "before": "S-(-S)=2-5+8-11-\\x{(-1)(2-5+8-11)}",
+     "after": "S-(-S)=2-5+8-11-\\x{(-2+5-8+11)}",
+     "legal": "multiplication by minus one reverses each sign",
+     "then": "The shifted $-2$ meets $-5$ at exponent 1. The shifted $+11$ has exponent 4 and no partner."
+    },
+    {
+     "do": "Subtract the signed terms in the copy.",
+     "kind": "expand",
+     "before": "S-(-S)=2-5+8-11\\x{-(-2+5-8+11)}",
+     "after": "S-(-S)=2-5+8-11\\x{+2-5+8-11}",
+     "legal": "subtracting each signed term reverses its sign"
+    },
+    {
+     "do": "Group terms from the same exponent.",
+     "kind": "rewrite",
+     "before": "S-(-S)=2\\x{-5+8-11+2-5+8}-11",
+     "after": "S-(-S)=2\\x{-(5-2)+(8-5)-(11-8)}-11",
+     "legal": "the shared powers have signs minus, plus and minus in that order"
+    },
+    {
+     "do": "Find the common weight difference.",
+     "kind": "evaluate",
+     "before": "S-(-S)=2-\\x{(5-2)}+\\x{(8-5)}-\\x{(11-8)}-11",
+     "after": "S-(-S)=2-\\x{3}+\\x{3}-\\x{3}-11",
+     "legal": "each neighboring pair differs by 3"
+    },
+    {
+     "do": "Add the signed terms.",
+     "kind": "evaluate",
+     "before": "S-(-S)=\\x{2-3+3-3-11}",
+     "after": "S-(-S)=\\x{-12}",
+     "legal": "the middle terms total minus 3 and the ends total minus 9"
+    },
+    {
+     "do": "Count the copies on the left.",
+     "kind": "rewrite",
+     "before": "\\x{S-(-S)}=-12",
+     "after": "\\x{2S}=-12",
+     "legal": "subtracting the negative of a number adds that number"
+    },
+    {
+     "do": "Divide by two.",
+     "kind": "both sides",
+     "before": "2S=-12",
+     "after": "\\x{2S/2}=\\x{-12/2}",
+     "op": "\\div2",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Work out the quotients.",
+     "kind": "evaluate",
+     "before": "\\x{2S/2}=\\x{-12/2}",
+     "after": "\\x{S}=\\x{-6}",
+     "legal": "division by two undoes doubling"
+    }
+   ],
+   "end": "Check by pairing the original terms: $(2-5)+(8-11)=-3-3=-6$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find $T=9+7\\cdot3+5\\cdot9$. Watch the direction in which the weights change.",
+   "answers": [
+    {
+     "T": "75"
+    }
+   ],
+   "lines": [
+    "T=9+7\\cdot3+5\\cdot9",
+    "\\x{T-3T}=\\x{9+7\\cdot3+5\\cdot9-(9\\cdot3+7\\cdot9+5\\cdot27)}",
+    "T-3T=9+(7-9)\\cdot3+(5-7)\\cdot9-5\\cdot27",
+    "-2T=9-6-18-135",
+    "-2T=-150",
+    "T=75"
+   ],
+   "move": "The powers triple while the weights fall. Shift by 3, then subtract the earlier weight from the later one."
+  },
+  {
+   "problem": "Find $H=6+9/3+12/9$.",
+   "answers": [
+    {
+     "H": "\\frac{31}{3}"
+    }
+   ],
+   "lines": [
+    "H=6+9/3+12/9",
+    "\\x{H-H/3}=\\x{6+9/3+12/9-(6/3+9/9+12/27)}",
+    "H-H/3=6+(9-6)/3+(12-9)/9-12/27",
+    "2H/3=6+1+1/3-4/9",
+    "2H/3=62/9",
+    "H=31/3"
+   ],
+   "move": "The denominators triple. To move one place to the right, divide the whole sum by 3."
+  },
+  {
+   "problem": "Find $A=7-18+44$. Read the weights as 7, 9 and 11.",
+   "answers": [
+    {
+     "A": "33"
+    }
+   ],
+   "lines": [
+    "A=7-18+44",
+    "A=7\\x{+9(-2)}+\\x{11(-2)^2}",
+    "A-(-2A)=7+9(-2)+11(-2)^2-(7(-2)+9(-2)^2+11(-2)^3)",
+    "3A=7+(9-7)(-2)+(11-9)(-2)^2-11(-2)^3",
+    "3A=7-4+8+88",
+    "A=33"
+   ],
+   "move": "Expose the powers before you shift. The factor beside 9 is negative, but the factor beside 11 is positive."
+  },
+  {
+   "problem": "Find $B=5+9\\cdot1+13\\cdot1^2+17\\cdot1^3$.",
+   "answers": [
+    {
+     "B": "44"
+    }
+   ],
+   "lines": [
+    "B=5+9\\cdot1+13\\cdot1^2+17\\cdot1^3",
+    "B=5+\\x{9}+\\x{13}+\\x{17}",
+    "B=(5+17)+(9+13)",
+    "B=44"
+   ],
+   "move": "Here every power is 1. A shift would give you $B-B=0$, so pair the weights instead."
+  },
+  {
+   "problem": "You pack 4 trays with 5 rolls each, 2 trays with 8 rolls each, and 1 tray with 11 rolls. How many rolls do you pack?",
+   "answers": [
+    {
+     "R": "47"
+    }
+   ],
+   "lines": [
+    "R=4\\cdot5+2\\cdot8+1\\cdot11",
+    "R=\\x{11+8\\cdot2+5\\cdot4}",
+    "R-2R=11+8\\cdot2+5\\cdot4-(11\\cdot2+8\\cdot4+5\\cdot8)",
+    "-R=11+(8-11)\\cdot2+(5-8)\\cdot4-5\\cdot8",
+    "-R=11-6-12-40",
+    "R=47"
+   ],
+   "move": "Name the total $R$. Put the single tray first so the tray counts read 1, 2, 4."
+  },
+  {
+   "problem": "Finish this subtraction without losing the last term: $F-2F=1+4\\cdot2+7\\cdot4-(1\\cdot2+4\\cdot4+7\\cdot8)$.",
+   "answers": [
+    {
+     "F": "37"
+    }
+   ],
+   "lines": [
+    "F-2F=1+4\\cdot2+7\\cdot4-(1\\cdot2+4\\cdot4+7\\cdot8)",
+    "F-2F=1+4\\cdot2+7\\cdot4\\x{-1\\cdot2-4\\cdot4-7\\cdot8}",
+    "-F=1+(4-1)\\cdot2+(7-4)\\cdot4-7\\cdot8",
+    "-F=1+6+12-56",
+    "F=37"
+   ],
+   "move": "The shifted copy is already there. Open its parentheses first so the minus reaches the term with factor 8."
+  }
+ ],
+ "rewrites": [
+  "distribute",
+  "minus-parens",
+  "factor-out",
+  "like-terms",
+  "add-fractions",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Find $2+6\\cdot2+10\\cdot4$.",
+   "level": "easy",
+   "hints": [
+    "Which factors are successive powers of 2?",
+    "In the shifted copy, which weight lands beside the original 10?"
+   ],
+   "answer": "$54$",
+   "check": [
+    "2+6\\cdot2+10\\cdot4",
+    "54"
+   ]
+  },
+  {
+   "problem": "Find $15+12/2+9/4+6/8$.",
+   "level": "easy",
+   "hints": [
+    "Track the weights separately from the denominators.",
+    "When halves meet halves, is the weight difference positive or negative?"
+   ],
+   "answer": "$24$",
+   "check": [
+    "15+12/2+9/4+6/8",
+    "24"
+   ]
+  },
+  {
+   "problem": "Find $4+7(-2)+10(-2)^2+13(-2)^3$.",
+   "level": "medium",
+   "hints": [
+    "Track the sign of each power after shifting.",
+    "The shifted last term uses exponent 4. What sign does it have before you subtract it?"
+   ],
+   "answer": "$-74$",
+   "check": [
+    "4+7(-2)+10(-2)^2+13(-2)^3",
+    "-74"
+   ]
+  },
+  {
+   "problem": "You have three payments due: 140 dollars now, 160 dollars one year from now and 180 dollars two years from now. The annual discount factor is fixed at $3/4$, and there are no fees. What is the combined value of the payments now, in dollars?",
+   "level": "medium",
+   "hints": [
+    "Which payment needs no discount?",
+    "Use the discount factor once for each year you move a payment back."
+   ],
+   "answer": "$140+120+405/4=1445/4$ dollars.",
+   "check": [
+    "140+160(3/4)+180(3/4)^2",
+    "1445/4"
+   ]
+  },
+  {
+   "problem": "The first weight on the powers $1,3,9,27$ is $p$. Each weight after the first is 4 greater than the one before it. The weighted sum is 648. Find $p$.",
+   "level": "medium",
+   "hints": [
+    "Separate the part of each term that contains $p$.",
+    "What sum of powers multiplies $p$, and what total remains when you set $p=0$?"
+   ],
+   "answer": "$40p+408=648$, so $p=6$.",
+   "check": "p+(p+4)\\cdot3+(p+8)\\cdot9+(p+12)\\cdot27=648",
+   "answers": [
+    {
+     "p": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Five stacks start with 3, 6, 9, 12 and 15 counters. You remove one stack before the first round. In each of four rounds, you double every stack still on the table and then remove one stack. What is the greatest total number of counters you can remove? Give an order that achieves this total and show why no other order gives more.",
+   "level": "exam",
+   "hints": [
+    "Compare two removal times. Which stack gains more from the extra doubling?",
+    "Suppose a larger stack goes before a smaller one. Compare their combined counts before and after you swap their removal times."
+   ],
+   "answer": "If $a<b$ are starting counts and $u<v$ are multipliers, swapping the larger stack into the later spot gains $(au+bv)-(bu+av)=(b-a)(v-u)>0$. So a greatest total must use the stacks from smallest to largest. You remove $3+12+36+96+240=387$ counters.",
+   "check": [
+    "3+6\\cdot2+9\\cdot4+12\\cdot8+15\\cdot16",
+    "387"
+   ],
+   "think": {
+    "understand": [
+     "What happens to a stack left for all four doubling rounds?",
+     "Its initial count is multiplied by $2^4=16$."
+    ],
+    "plan": [
+     "If the stack of 15 goes before the stack of 6, how could you test that order?",
+     "Swap just those two removal times and compare their combined counts."
+    ],
+    "carry": [
+     "Why does moving the stack of 15 from multiplier $u$ to a later multiplier $v$ pay for moving the stack of 6 back?",
+     "You gain $15(v-u)$ counters on the larger stack and lose $6(v-u)$ on the smaller one. The net gain is $9(v-u)>0$."
+    ],
+    "look": [
+     "If you remove the stack of 15 before round one, what is the greatest total still possible?",
+     "Leave the remaining stacks in increasing order. You get $15+3\\cdot2+6\\cdot4+9\\cdot8+12\\cdot16=309$ counters."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "For $T=6+10\\cdot3+14\\cdot9$, which copy starts at power $3^1$ and keeps every weight unchanged?",
+   "choices": [
+    "$4T$",
+    "$3T$",
+    "$T/3$",
+    "$9T$"
+   ],
+   "right": 2,
+   "why": "Multiplying by 3 advances each exponent by exactly one. The 4 is a gap between weights."
+  },
+  {
+   "kind": "choose",
+   "ask": "When you line up the exponents, what is the coefficient of $5^2$ in $U-5U$?",
+   "problem": "$U=8+11\\cdot5+14\\cdot5^2$",
+   "choices": [
+    "$14$",
+    "$-3$",
+    "$0$",
+    "$3$"
+   ],
+   "right": 4,
+   "why": "The original weight at $5^2$ is 14. The shifted weight there is 11, so you have $14-11=3$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which unpaired term comes from the shifted last weight when you form $V-V/2$?",
+   "problem": "$V=1+6/2+11/4$",
+   "choices": [
+    "$-11/8$",
+    "$+11/8$",
+    "$-11/4$",
+    "$-5/8$"
+   ],
+   "right": 1,
+   "why": "Halving moves $11/4$ to $11/8$. You subtract the shifted copy, and there is no original term with denominator 8 to pair with it."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is $W$?",
+   "problem": "$W-4W=-81$",
+   "choices": [
+    "$-27$",
+    "$81/4$",
+    "$27$",
+    "$-81/5$"
+   ],
+   "right": 3,
+   "why": "The left side is $(1-4)W=-3W$. Divide $-81$ by $-3$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does subtraction tell you when $r=1$?",
+   "problem": "$J=4+7\\cdot1+10\\cdot1^2$",
+   "choices": [
+    "$J=0$",
+    "$0=0$, so you still need to sum the weights.",
+    "$2J=21$",
+    "$J=4-10$"
+   ],
+   "right": 2,
+   "why": "The shifted copy equals the original, so their difference gives no information about $J$. The original line gives $J=4+7+10=21$."
+  }
+ ]
+}

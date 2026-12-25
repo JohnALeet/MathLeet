@@ -1,0 +1,544 @@
+{
+ "kind": "section",
+ "section": "18.3",
+ "topic": "When Formulas Fail",
+ "skill": "tell whether a bound can actually be reached",
+ "goal": "Prove a lower bound, then check whether an allowed input gives exactly that value.",
+ "useful": {
+  "why": "A lower bound tells you that no value falls below it. To call it a minimum, you also need an input that reaches it.",
+  "when": "Use this check when you set a square equal to zero, when a problem restricts the input, or when two terms depend on the same letter.",
+  "where": [
+   [
+    "Scheduling",
+    "You may start a test any real number of minutes after noon, but no earlier than minute 12. If the timing penalty is $(t-9)^2$, the least penalty is 9, at minute 12."
+   ],
+   [
+    "Measurement",
+    "You can choose any real reading $r$ to represent marks at 11 and 15 on the same scale. With equal weight on both squared errors, their sum is $2(r-13)^2+8$. A reading of 13 reaches the least total error, 8."
+   ],
+   [
+    "Machine settings",
+    "A dial accepts only whole numbers from 0 through 20. If the loss is $(2d-17)^2$, the ideal setting $8.5$ is unavailable. The nearest settings, 8 and 9, both give the least loss, 1."
+   ]
+  ],
+  "without": "You might promise a value that no allowed setting gives, even though your inequality is true."
+ },
+ "idea": "\\p{domain}{x\\geq 2}\\qquad \\p{bound}{(x-5)^2+7\\geq 7}\\qquad \\p{input}{x=5}\\qquad \\p{hit}{(5-5)^2+7=7}",
+ "inwords": "Every allowed input gives at least 7. You can use 5, and it gives exactly 7. That makes 7 the minimum.",
+ "pieces": [
+  {
+   "id": "domain",
+   "tex": "\\p{domain}{x\\geq 2}",
+   "name": "allowed inputs",
+   "means": "Check the input against this condition before you use it."
+  },
+  {
+   "id": "bound",
+   "tex": "\\p{bound}{(x-5)^2+7\\geq 7}",
+   "name": "lower bound",
+   "means": "No allowed input gives less than the number on the right."
+  },
+  {
+   "id": "input",
+   "tex": "\\p{input}{x=5}",
+   "name": "equality input",
+   "means": "This choice is allowed and makes the square zero."
+  },
+  {
+   "id": "hit",
+   "tex": "\\p{hit}{(5-5)^2+7=7}",
+   "name": "attained value",
+   "means": "The original expression gives the bound at the input you chose."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "bound",
+    "domain"
+   ],
+   "to": "input",
+   "how": "Ask when the square is zero. Check that 5 belongs to the domain."
+  },
+  {
+   "from": [
+    "input",
+    "bound"
+   ],
+   "to": "hit",
+   "how": "Substitute 5 into the expression and compare its value with the lower bound."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "hit"
+   ],
+   "to": "input",
+   "how": "Read the substitution backward to see which input gave 7."
+  },
+  {
+   "from": [
+    "hit",
+    "input",
+    "domain"
+   ],
+   "to": "bound",
+   "how": "The substitution proves you can reach 7. To check the other half, leave the input free and show that its square term cannot be negative."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.3",
+   "why": "Completing the square puts the part that can vanish in one place."
+  },
+  {
+   "to": "12.6",
+   "why": "A minimum needs both a lower bound and an input that attains it."
+  },
+  {
+   "to": "18.1",
+   "why": "When you use a chain of inequalities, the same input must give equality at every link to reach the bound at the end."
+  },
+  {
+   "to": "5.3",
+   "why": "That section gives the general quadratic minimum formula. Here you check whether the input you need is allowed."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The square can vanish",
+   "problem": "For $x\\geq 2$, find the minimum of $(x-5)^2+7$ and an input that reaches it.",
+   "given": "x\\geq 2",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "A real square is at least zero. Use the first row for the bound and the second to find when the square reaches zero. Add 7 to both sides of the first row.",
+     "kind": "both sides",
+     "before": "(x-5)^2\\geq 0 \\\\ (x-5)^2=0",
+     "after": "(x-5)^2\\x{+7}\\geq 0\\x{+7} \\\\ (x-5)^2=0",
+     "op": "+7",
+     "legal": "adding the same number to both sides preserves the inequality"
+    },
+    {
+     "do": "Read off the lower bound.",
+     "kind": "evaluate",
+     "before": "(x-5)^2+7\\geq \\x{0+7} \\\\ (x-5)^2=0",
+     "after": "(x-5)^2+7\\geq \\x{7} \\\\ (x-5)^2=0",
+     "legal": "zero plus seven is seven"
+    },
+    {
+     "do": "Find what has to vanish for equality.",
+     "kind": "rewrite",
+     "before": "(x-5)^2+7\\geq 7 \\\\ \\x{(x-5)^2}=0",
+     "after": "(x-5)^2+7\\geq 7 \\\\ \\x{x-5}=0",
+     "legal": "a real number has square zero exactly when the number is zero"
+    },
+    {
+     "do": "Read the input and check the domain.",
+     "kind": "rewrite",
+     "before": "(x-5)^2+7\\geq 7 \\\\ \\x{x-5=0}",
+     "after": "(x-5)^2+7\\geq 7 \\\\ \\x{x=5}",
+     "legal": "the difference is zero exactly when the two numbers are equal",
+     "then": "The input is allowed because $5\\geq 2$."
+    }
+   ],
+   "end": "Substituting in the original expression gives $(5-5)^2+7=7$, so the minimum is 7."
+  },
+  {
+   "title": "Only the domain changes",
+   "problem": "For $x\\geq 8$, find the minimum of the same expression, $(x-5)^2+7$.",
+   "given": "x\\geq 8",
+   "answers": [
+    {
+     "x": "8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Measure from 5. The first row covers every allowed input. Keep the left endpoint on the second row so you can test it.",
+     "kind": "both sides",
+     "before": "x\\geq 8 \\\\ x=8",
+     "after": "x\\x{-5}\\geq 8\\x{-5} \\\\ x=8",
+     "op": "-5",
+     "legal": "subtracting the same number from both sides preserves their order"
+    },
+    {
+     "do": "Work out the distance on the right.",
+     "kind": "evaluate",
+     "before": "x-5\\geq \\x{8-5} \\\\ x=8",
+     "after": "x-5\\geq \\x{3} \\\\ x=8",
+     "legal": "eight minus five is three"
+    },
+    {
+     "do": "Square the two distances.",
+     "kind": "rewrite",
+     "before": "\\x{x-5}\\geq \\x{3} \\\\ x=8",
+     "after": "\\x{(x-5)^2}\\geq \\x{3^2} \\\\ x=8",
+     "legal": "both sides are nonnegative on this domain, where squaring preserves their order"
+    },
+    {
+     "do": "Evaluate the square on the right.",
+     "kind": "evaluate",
+     "before": "(x-5)^2\\geq \\x{3^2} \\\\ x=8",
+     "after": "(x-5)^2\\geq \\x{9} \\\\ x=8",
+     "legal": "three times three is nine"
+    },
+    {
+     "do": "Put back the constant.",
+     "kind": "both sides",
+     "before": "(x-5)^2\\geq 9 \\\\ x=8",
+     "after": "(x-5)^2\\x{+7}\\geq 9\\x{+7} \\\\ x=8",
+     "op": "+7",
+     "legal": "adding seven to both sides preserves the inequality"
+    },
+    {
+     "do": "Find the new bound.",
+     "kind": "evaluate",
+     "before": "(x-5)^2+7\\geq \\x{9+7} \\\\ x=8",
+     "after": "(x-5)^2+7\\geq \\x{16} \\\\ x=8",
+     "legal": "nine plus seven is sixteen",
+     "then": "The old bound of 7 is still true. It is loose: every value is at least 16. Equality at 16 needs $x-5=3$."
+    }
+   ],
+   "end": "At the allowed endpoint the original expression gives $(8-5)^2+7=16$, so 16 is the minimum."
+  },
+  {
+   "title": "Two squares share one input",
+   "problem": "Let $x$ be any real number. Find the minimum of $(x-2)^2+(x-8)^2$. The first square is zero at $x=2$ and the second at $x=8$. You cannot use both inputs at once.",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Try the midpoint of 2 and 8 on the second row. To check whether it works, keep the first row valid for every real input. Open the first square on the right.",
+     "kind": "expand",
+     "before": "(x-2)^2+(x-8)^2=\\x{(x-2)^2}+(x-8)^2 \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=\\x{x^2-4x+4}+(x-8)^2 \\\\ x=5",
+     "legal": "the two cross terms in $(x-2)(x-2)$ are both $-2x$"
+    },
+    {
+     "do": "Open the second square.",
+     "kind": "expand",
+     "before": "(x-2)^2+(x-8)^2=x^2-4x+4+\\x{(x-8)^2} \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=x^2-4x+4+\\x{x^2-16x+64} \\\\ x=5",
+     "legal": "the two cross terms are both $-8x$ and the constant is $(-8)^2$"
+    },
+    {
+     "do": "Collect like terms.",
+     "kind": "evaluate",
+     "before": "(x-2)^2+(x-8)^2=\\x{x^2-4x+4+x^2-16x+64} \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=\\x{2x^2-20x+68} \\\\ x=5",
+     "legal": "the square terms add to $2x^2$, the linear terms to $-20x$, and the constants to $68$"
+    },
+    {
+     "do": "Take 2 out of the terms with $x$.",
+     "kind": "rewrite",
+     "before": "(x-2)^2+(x-8)^2=\\x{2x^2-20x}+68 \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=\\x{2(x^2-10x)}+68 \\\\ x=5",
+     "legal": "multiplying the parentheses by two gives back both terms"
+    },
+    {
+     "do": "Split 68 so you can put 25 inside the parentheses.",
+     "kind": "rewrite",
+     "before": "(x-2)^2+(x-8)^2=2(x^2-10x)+\\x{68} \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=2(x^2-10x)+\\x{50+18} \\\\ x=5",
+     "legal": "half of $-10$ is $-5$, its square is $25$, and $68=2\\cdot25+18$"
+    },
+    {
+     "do": "Bring the 50 inside the factor of 2.",
+     "kind": "rewrite",
+     "before": "(x-2)^2+(x-8)^2=\\x{2(x^2-10x)+50}+18 \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=\\x{2(x^2-10x+25)}+18 \\\\ x=5",
+     "legal": "$2\\cdot25=50$"
+    },
+    {
+     "do": "Close the square.",
+     "kind": "rewrite",
+     "before": "(x-2)^2+(x-8)^2=2\\x{(x^2-10x+25)}+18 \\\\ x=5",
+     "after": "(x-2)^2+(x-8)^2=2\\x{(x-5)^2}+18 \\\\ x=5",
+     "legal": "$(x-5)(x-5)=x^2-10x+25$",
+     "then": "This identity holds for every real $x$. Twice a real square is nonnegative, so the sum is at least 18. It equals 18 only when $x-5=0$."
+    }
+   ],
+   "end": "Using 5 in both places gives $(5-2)^2+(5-8)^2=9+9=18$, so you reach the bound."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For $x\\geq 6$, which input reaches the lower bound 13 for $(x-11)^2+13$?",
+   "given": "x\\geq 6",
+   "lines": [
+    "(x-11)^2+13=13",
+    "\\x{(x-11)^2=0}",
+    "\\x{x-11=0}",
+    "\\x{x=11}"
+   ],
+   "move": "Test equality with the stated bound. Removing the constant tells you what the square must do.",
+   "answers": [
+    {
+     "x": "11"
+    }
+   ]
+  },
+  {
+   "problem": "For $x\\geq 14$, prove that $(x-10)^2$ is at least 16 and say where equality holds.",
+   "given": "x\\geq 14",
+   "lines": [
+    "x\\geq 14 \\\\ (x-10)^2=16",
+    "\\x{x-10\\geq 14-10} \\\\ (x-10)^2=16",
+    "x-10\\geq \\x{4} \\\\ (x-10)^2=16",
+    "\\x{(x-10)^2\\geq 4^2} \\\\ (x-10)^2=16",
+    "(x-10)^2\\geq \\x{16} \\\\ (x-10)^2=16",
+    "(x-10)^2\\geq 16 \\\\ \\x{x-10=4}",
+    "(x-10)^2\\geq 16 \\\\ \\x{x=14}"
+   ],
+   "move": "The center 10 is too far left. Measure from 10 to the allowed endpoint. Both distances are nonnegative, so you can square them. When does $x-10$ equal the distance on the right?",
+   "answers": [
+    {
+     "x": "14"
+    }
+   ]
+  },
+  {
+   "problem": "For $x\\leq -3$, find the largest lower bound for $(x+1)^2$ and prove that no larger bound works.",
+   "given": "x\\leq -3",
+   "lines": [
+    "x\\leq -3 \\\\ x=-3",
+    "\\x{x+1\\leq -2} \\\\ x=-3",
+    "\\x{-(x+1)\\geq 2} \\\\ x=-3",
+    "\\x{(x+1)^2\\geq 4} \\\\ x=-3"
+   ],
+   "move": "Add 1 to both sides. Then multiply both sides by $-1$, reversing the inequality so you can compare nonnegative distances. Which allowed input gives equality and rules out a larger bound?",
+   "answers": [
+    {
+     "x": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "For real $x$, can $(x-12)^2+19$ equal 17?",
+   "lines": [
+    "(x-12)^2+19=17",
+    "\\x{(x-12)^2=17-19}",
+    "(x-12)^2=\\x{-2}"
+   ],
+   "move": "Subtract 19 from both sides to isolate the square. Can a real square have the sign you get on the right?",
+   "answers": [],
+   "none": true
+  },
+  {
+   "problem": "Which real input attains the lower bound 11 for $x^2-18x+92$?",
+   "lines": [
+    "x^2-18x+92=11",
+    "x^2-18x+\\x{81+11}=11",
+    "\\x{(x-9)^2}+11=11",
+    "\\x{(x-9)^2=0}",
+    "\\x{x-9=0}",
+    "\\x{x=9}"
+   ],
+   "move": "Halve the coefficient of $x$, then square that half. Use the result as the first part of 92 so the first three terms form a square.",
+   "answers": [
+    {
+     "x": "9"
+    }
+   ]
+  },
+  {
+   "problem": "A scoring rule adds six to the square of the difference between your setting and fourteen. Any real setting is allowed. Which setting gives a score of six?",
+   "lines": [
+    "s=(x-14)^2+6 \\\\ s=6",
+    "\\x{6}=(x-14)^2+6 \\\\ s=6",
+    "\\x{0=(x-14)^2} \\\\ s=6",
+    "\\x{0=x-14} \\\\ s=6",
+    "\\x{x=14} \\\\ s=6"
+   ],
+   "move": "Name the score $s$ and the setting $x$. Write the rule and the requested score. Then put the score into the rule.",
+   "answers": [
+    {
+     "x": "14",
+     "s": "6"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "square-both-sides",
+  "power-of-sum",
+  "like-terms",
+  "factor-out",
+  "complete-square",
+  "substitute"
+ ],
+ "paper": [
+  {
+   "problem": "For $x\\geq -9$, which input gives $(x+6)^2+12$ its lower bound of 12?",
+   "given": "x\\geq -9",
+   "level": "easy",
+   "check": "(x+6)^2+12=12",
+   "answers": [
+    {
+     "x": "-6"
+    }
+   ],
+   "hints": [
+    "Which part can change?",
+    "What must be true inside the square for the constant to be the whole value?"
+   ],
+   "answer": "$x=-6$ is allowed and gives $0+12=12$."
+  },
+  {
+   "problem": "For $x\\geq 13$, someone says 4 is a false lower bound for $(x-9)^2+4$ because no input gives 4. Is the bound false? Can equality hold?",
+   "given": "x\\geq 13",
+   "level": "easy",
+   "check": "(x-9)^2+4=4",
+   "none": true,
+   "answers": [],
+   "hints": [
+    "Does a lower bound say that some value equals it?",
+    "Compare the input that would remove the square with the allowed endpoint."
+   ],
+   "answer": "The bound is true because the square is nonnegative. Equality would need $x=9$, which is outside the domain. In fact, $x-9\\geq 4$, so the least value is 20, reached at 13."
+  },
+  {
+   "problem": "For $x\\leq 6$, show why 34 is the minimum of $(x-11)^2+9$ and find every input that reaches it.",
+   "given": "x\\leq 6",
+   "level": "medium",
+   "check": "(x-11)^2+9=34",
+   "answers": [
+    {
+     "x": "6"
+    }
+   ],
+   "hints": [
+    "Which side of 11 contains all the allowed inputs?",
+    "Write the distance from 11 so that it is positive before you square it."
+   ],
+   "answer": "$11-x\\geq 5$, so $(x-11)^2=(11-x)^2\\geq 25$. Adding 9 gives at least 34. Only $x=6$ gives distance 5."
+  },
+  {
+   "problem": "For $x>12$, is 7 a minimum of $(x-12)^2+7$, or a lower bound that no input reaches?",
+   "given": "x > 12",
+   "level": "medium",
+   "check": "(x-12)^2+7=7",
+   "none": true,
+   "answers": [],
+   "hints": [
+    "Read the endpoint sign carefully.",
+    "For equality, how far would the input have to be from 12?"
+   ],
+   "answer": "It is a lower bound that no input reaches. Equality requires $x=12$. There is no minimum: halfway from any allowed input to 12 is another allowed input with a smaller square."
+  },
+  {
+   "problem": "For real $x$, find all inputs that attain 32 for $(x-7)^2+(x-15)^2$. Explain why no smaller value occurs.",
+   "level": "medium",
+   "check": "(x-7)^2+(x-15)^2=32",
+   "answers": [
+    {
+     "x": "11"
+    }
+   ],
+   "hints": [
+    "Where is the midpoint of the two centers?",
+    "Measure from that midpoint. What happens to the two cross terms when you add the squares?"
+   ],
+   "answer": "Write $u=x-11$. The sum is $(u+4)^2+(u-4)^2=2u^2+32$. Only $u=0$ gives 32, so the input is $x=11$."
+  },
+  {
+   "problem": "For real $x$, prove that $(x^2-3)^2+(x^2-15)^2$ is at least 72. Find every input that reaches 72.",
+   "level": "exam",
+   "check": "(x^2-3)^2+(x^2-15)^2=72",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "3"
+    }
+   ],
+   "hints": [
+    "What quantity has to play the same part in both squares?",
+    "Measure that quantity from the midpoint of 3 and 15. Which terms cancel when you expand?"
+   ],
+   "answer": "Set $u=x^2-9$. The sum becomes $(u+6)^2+(u-6)^2=2u^2+72$. Equality needs $x^2=9$, so both $x=-3$ and $x=3$ reach 72.",
+   "think": {
+    "understand": [
+     "Could the first term use $x^2=3$ while the second uses $x^2=15$?",
+     "No. You choose one input, so both terms use the same value of $x^2$."
+    ],
+    "plan": [
+     "What could you subtract from $x^2$ to put the targets 3 and 15 equally far away?",
+     "Their midpoint is 9. Relative to 9, the offsets are $-6$ and $6$."
+    ],
+    "carry": [
+     "Why can the square left in $2(x^2-9)^2+72$ actually vanish?",
+     "Its inside vanishes at $x^2=9$, and 9 is the square of each of two real inputs."
+    ],
+    "look": [
+     "If you now require $x\\geq 4$, does 72 survive as the minimum?",
+     "No. Now $x^2-9\\geq 7$, so the least value is $2\\cdot49+72=170$. At $x=4$ the original sum gives $13^2+1^2=170$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have proved $f(x)\\geq 21$ for every allowed input. Which check, on its own, finishes the proof that 21 is the minimum?",
+   "choices": [
+    "Find an allowed input where $f(x)>21$.",
+    "Find an allowed input where $f(x)=21$.",
+    "Find an input outside the domain where $f(x)=21$.",
+    "Show that $f(x)\\geq 20$ as well."
+   ],
+   "right": 2,
+   "why": "The inequality already rules out smaller values. You still need to reach 21 inside the domain."
+  },
+  {
+   "kind": "choose",
+   "ask": "How should you describe 10?",
+   "problem": "For $x\\geq 17$, consider $(x-13)^2+10$.",
+   "choices": [
+    "It is the minimum.",
+    "It is too large to be a lower bound.",
+    "It is a lower bound that no allowed input reaches.",
+    "It is the input that gives the minimum."
+   ],
+   "right": 3,
+   "why": "The square is at least 16 on this domain. The minimum is 26 at $x=17$, so 10 remains a valid lower bound."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which input attains the minimum?",
+   "problem": "$(x-4)^2+(x-14)^2=2(x-9)^2+50$ for every real $x$.",
+   "choices": [
+    "$x=4$",
+    "$x=14$",
+    "$x=50$",
+    "$x=9$"
+   ],
+   "right": 4,
+   "why": "At 9 the square on the right vanishes. At 4 or 14 only one square on the left vanishes. The number 50 is the minimum value."
+  },
+  {
+   "kind": "choose",
+   "ask": "What changes if you replace $x\\geq 11$ with $x>11$?",
+   "problem": "The expression is $(x-11)^2+6$.",
+   "choices": [
+    "6 stays a lower bound, but is no longer reached.",
+    "6 stops being a lower bound.",
+    "The minimum becomes 7.",
+    "6 is still the minimum."
+   ],
+   "right": 1,
+   "why": "Equality needs the excluded endpoint. You may choose $x$ as close to 11 as you like, so no larger number becomes the minimum."
+  }
+ ]
+}

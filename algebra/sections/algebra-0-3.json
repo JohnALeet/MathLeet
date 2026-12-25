@@ -21,10 +21,29 @@
     "You rent 6 tables at the same daily price of $r$ dollars each. Delivery costs 11 dollars per table. With one day of rent and no other charges, $6(r+11)=6r+66$ separates the rent from the delivery bill."
    ]
   ],
-  "without": "If you multiply only the first term, you count the second part of just one group. If you collect unlike terms, you lose track of what you counted."
+  "without": "If you multiply only the first term, the second term stays as it was when it should be multiplied by the outside factor too. If you collect unlike terms, you lose track of what you counted."
  },
  "idea": "\\p{group}{a(b+c)}=\\p{left}{ab}+\\p{right}{ac}",
  "inwords": "Picture a rectangle of height $a$ cut into strips of widths $b$ and $c$. Both strips keep the full height. Their areas add to the area of the whole rectangle. The picture uses positive lengths; the distributive rule also holds for zero and for negative numbers.",
+ "lean": {
+  "lines": [
+   {
+    "code": "example : 3 * (4 + 2) = 3 * 4 + 3 * 2 :=",
+    "paper": "$3(4+2)=3\\cdot4+3\\cdot2$",
+    "means": "Three multiplies each part of the sum."
+   },
+   {
+    "code": "  by decide",
+    "paper": "$18=18$",
+    "means": "Ask Lean to compare the two numbers."
+   }
+  ],
+  "blank": {
+   "line": 1,
+   "word": "example",
+   "hint": "Start with the word for an unnamed fact."
+  }
+ },
  "pieces": [
   {
    "id": "group",
@@ -91,7 +110,7 @@
   },
   {
    "to": "4.1",
-   "why": "Opening two brackets shows you where the terms of a quadratic come from. Factoring a quadratic goes the other way."
+   "why": "When you multiply two brackets such as $(x+7)(x+9)$, the $x$ in one multiplies the $x$ in the other to give $x^2$. Factoring that quadratic takes you back to the two brackets."
   }
  ],
  "examples": [
@@ -517,7 +536,7 @@
     "$11r^2+15r$"
    ],
    "right": 4,
-   "why": "Only the last two terms count copies of $r$. Add their coefficients and keep their letter part."
+   "why": "The terms $7r$ and $8r$ count copies of $r$. Their coefficients, the numbers that multiply $r$, add to $15$, so together they give $15r$. The $11r^2$ stays separate."
   },
   {
    "kind": "choose",

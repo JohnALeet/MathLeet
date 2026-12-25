@@ -10,7 +10,7 @@
 :root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
 body { margin:0; min-height:100vh; padding:20px 28px 120px; color:var(--ink); font:17px/1.6 system-ui, sans-serif; background:radial-gradient(ellipse at 80% 0%,#3a3170a0,#0000 45%) fixed, radial-gradient(ellipse at 10% 80%,#4b1b4a66,#0000 45%) fixed, #05050c; }
-main { max-width:820px; margin:auto; display:grid; gap:20px; } h1,h2,h3,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:400 24px/1.3 var(--serif); color:var(--gold); } h3 { font:400 20px/1.3 var(--serif); } main > * { min-width:0; }
+main div, main section, main p, main ol, main li { min-width:0; } main { max-width:820px; margin:auto; display:grid; gap:20px; } h1,h2,h3,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:400 24px/1.3 var(--serif); color:var(--gold); } h3 { font:400 20px/1.3 var(--serif); } main > * { min-width:0; }
 nav { display:flex; gap:22px; } a { color:var(--gold); } nav a { color:var(--ink); text-decoration:none; padding:8px 0; } header { display:grid; gap:10px; padding:26px 0 6px; } .muted { color:var(--muted); } .small { font-size:15px; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; display:grid; gap:14px; } .card > * { min-width:0; } .card.done { border-color:#7fd6a466; } .card.here { border-color:var(--gold); }
 button { font:inherit; font-weight:600; font-size:16px; padding:10px 18px; border-radius:30px; border:1px solid var(--line); background:#14152a; color:var(--ink); cursor:pointer; } button:hover { border-color:var(--gold); } button:disabled { cursor:default; } .go { background:var(--gold); border-color:var(--gold); color:#201703; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
@@ -18,13 +18,23 @@ button { font:inherit; font-weight:600; font-size:16px; padding:10px 18px; borde
 .choices { display:grid; gap:8px; } .choices button { text-align:left; border-radius:12px; font-weight:400; } .choices .right { border-color:var(--good); background:#12392a; } .choices .wrong { border-color:var(--bad); background:#42201f; }
 .checks { list-style:none; margin:0; padding:0; display:grid; gap:6px; } .checks li::before { content:"○"; color:var(--muted); display:inline-block; width:1.6em; } .checks .ok::before { content:"✓"; color:var(--good); font-weight:700; } .tag { font-size:14px; border:1px solid var(--line); border-radius:20px; padding:2px 11px; color:var(--muted); } .tag.on { color:var(--gold); border-color:var(--gold); } .head { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; }
 @media (max-width:560px) { body { padding-inline:16px; } .card { padding:20px 18px; } h1 { font-size:32px; } }
+/*LEAN_STYLE*/.lesson-graph { margin:0; display:grid; gap:8px; overflow-wrap:anywhere; } .lesson-graph svg { width:100%; max-width:560px; height:auto; margin:auto; } .lesson-graph text { fill:currentColor; font:14px system-ui,sans-serif; } .lesson-graph .tag-point { paint-order:stroke; stroke:var(--card); stroke-width:3px; font-weight:bold; } .lesson-graph ul { margin:0; padding-left:1.5em; }
 /* A section of Algebra Reps. A piece that changes has one color, before and after. */
 .section { --p1:#62b0ff; --p2:#ff9a62; --p3:#5fd9b4; --p4:#f48ac0; --p5:#b9a2ff; --p6:#d9d36a; --s1:var(--p1); --s2:var(--p2); --s7:var(--p3); --s4:var(--p4); } .section main { max-width:900px; } .jump { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow-x:auto; padding:10px 0; background:#0a0a16f2; } .jump a { white-space:nowrap; color:var(--ink); text-decoration:none; font-size:15px; padding:6px 13px; border:1px solid var(--line); border-radius:20px; } .jump a:hover { border-color:var(--gold); } .section .card { scroll-margin-top:66px; }
 .katex [data-sym] { display:inline-block; padding-bottom:2px; border-bottom:3px solid var(--k); } .katex [data-box] { display:inline-block; padding:1px 4px; margin:0 3px; border-radius:7px; border:2px dashed var(--k,var(--p1)); background:color-mix(in srgb,var(--k,var(--p1)) 13%,transparent); } .to .katex [data-box], .now .katex [data-box] { border-style:solid; background:color-mix(in srgb,var(--k,var(--p1)) 30%,transparent); }
 .turn .katex [data-box]:has(.mfrac) { padding-block:5px; } .katex-display { margin:0; overflow-x:auto; overflow-y:hidden; padding:6px 0 11px; text-align:left; } .katex-display > .katex { text-align:left; font-size:1.3em; } @media (max-width:600px) { .katex-display > .katex { font-size:1.15em; } .katex-display .katex-base:has(> [data-or]) { display:block; width:auto; margin:4px 0; } .lines { padding-left:16px; } } .cases { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px 24px; } .cases dt { font-weight:700; } .cases dd { margin:0; color:var(--muted); }
 .moves { list-style:none; margin:0; padding:0; display:grid; gap:14px; } .move { border-left:3px solid var(--line); padding:2px 0 2px 18px; display:grid; gap:8px; } .move > * { min-width:0; } .turn { background:#c9cdf00f; border-radius:14px; padding:10px 18px; display:grid; gap:2px; } .turn > * { min-width:0; } .turn .by { color:var(--muted); font-size:15px; } .turn .by b { color:var(--p1); font-weight:600; } .pairs { display:flex; flex-wrap:wrap; gap:8px 12px; } .pairs > span { border:1.5px solid var(--k); border-radius:12px; padding:4px 12px; background:color-mix(in srgb,var(--k) 10%,transparent); } .end { border-left:3px solid var(--good); padding-left:14px; }
-.have { display:flex; flex-wrap:wrap; gap:8px; } .have button { border:2px solid var(--k); min-width:52px; } .have button[aria-pressed=true] { background:color-mix(in srgb,var(--k) 38%,#14152a); } .have [data-sym], .rung [data-sym] { border:0; padding:0; } .rung { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr); gap:6px 20px; align-items:center; padding:12px 16px; border-radius:14px; background:#c9cdf00f; border:2px solid transparent; } .rung.ready { border-color:var(--gold); } .rung.got { opacity:.6; } .chip { display:inline-block; border:2px solid var(--k); border-radius:12px; padding:1px 10px; margin:2px; } @media (max-width:640px) { .rung { grid-template-columns:minmax(0,1fr); } }
-.links { margin:0; padding:0; list-style:none; display:grid; gap:10px; } .written { display:grid; gap:2px; background:#c9cdf00f; border-radius:14px; padding:12px 18px; } .written .mine { opacity:.62; } .written > * { min-width:0; } .dots { display:flex; gap:7px; } .dots i { width:13px; height:13px; border-radius:50%; border:2px solid var(--gold); } .dots .on { background:var(--gold); } .sheet { display:grid; gap:12px; border-top:1px solid var(--line); padding-top:16px; } .sheet .problem { font-size:19px; } .stagebar { display:flex; flex-wrap:wrap; gap:8px; } .stagebar button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); }
+.have { display:flex; flex-wrap:wrap; gap:8px; } .have button { border:2px solid var(--k); min-width:52px; } .have button[aria-pressed=true] { background:color-mix(in srgb,var(--k) 38%,#14152a); } .have [data-sym], .rung [data-sym] { border:0; padding:0; } .rung { display:grid; grid-template-columns:fit-content(38%) minmax(0,1fr) fit-content(38%); gap:6px 20px; align-items:center; padding:12px 16px; border-radius:14px; background:#c9cdf00f; border:2px solid transparent; } .rung.ready { border-color:var(--gold); } .rung.got { opacity:.6; } .chip { display:inline-block; max-width:100%; box-sizing:border-box; overflow-x:auto; overflow-y:hidden; vertical-align:middle; border:2px solid var(--k); border-radius:12px; padding:1px 10px; margin:2px; } @media (max-width:640px) { .rung { grid-template-columns:minmax(0,1fr); } }
+.think { border-top:1px solid var(--line); padding-top:10px; } .think summary { cursor:pointer; color:var(--gold); padding:6px 0; } .think > div { display:grid; gap:6px; margin:12px 0; } .think h3 { margin:0; }
+.links { margin:0; padding:0; list-style:none; display:grid; gap:10px; } .written { display:grid; gap:2px; background:#c9cdf00f; border-radius:14px; padding:12px 18px; } .written .mine { opacity:.62; } .written > * { min-width:0; } .dots { display:flex; gap:7px; } .dots i { width:13px; height:13px; border-radius:50%; border:2px solid var(--gold); } .dots .on { background:var(--gold); } .sheet { display:grid; gap:12px; border-top:1px solid var(--line); padding-top:16px; } .sheet .problem { font-size:19px; overflow-x:auto; overflow-y:hidden; }
+.katex { position:relative; }
+.have button { max-width:100%; overflow-x:auto; overflow-y:hidden; } .stagebar { display:flex; flex-wrap:wrap; gap:8px; } .stagebar button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); }
+.division { border-spacing:0; width:100%; max-width:34rem; table-layout:fixed; font-variant-numeric:tabular-nums; }
+.division caption { text-align:left; padding-bottom:.4em; } .division th, .division td { text-align:center; padding:.15em; overflow-wrap:anywhere; } .division th:first-child { width:6.9em; text-align:left; font-size:.9em; }
+.division .rule td { border-top:1px solid currentColor; } .division .bracket td:first-of-type { border-left:2px solid currentColor; }
+.division td.new { border-block:2px solid var(--gold); } .division td.first { border-left:2px solid var(--gold); } .division td.last { border-right:2px solid var(--gold); }
+.division math { math-style:normal; } .division mfrac > mn { font-size:1rem; }
+.division .spoken { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 @media (prefers-reduced-motion:no-preference) { .move.fresh .to [data-box] { animation:land .7s ease-out; } @keyframes land { from { transform:scale(1.2); background:color-mix(in srgb,var(--k) 60%,transparent); } } }
 </style>
 </head>
@@ -46,7 +56,7 @@ function question(q, after) {
   const show = (pick, fresh) => { [...list.children].forEach((b, i) => { b.disabled = true; if (i + 1 === q.right) b.classList.add("right"); else if (i + 1 === pick) b.classList.add("wrong"); });
     const p = rich("p", "", `<b>${pick === q.right ? "Right." : "Not this time."}</b> ${q.why}`); end.replaceChildren(p, ...(pick === q.right ? [] : [btn("Try it again", "", () => { [...list.children].forEach(b => { b.disabled = false; b.className = ""; }); end.replaceChildren(); })])); end.style.cssText = "display:grid;gap:10px;justify-items:start"; if (fresh) after?.(); };
   if (q.photo) box.append(q.photo); box.append(rich("div", "problem", q.problem), rich("p", "muted small", q.ask || "Which method fits best? Choose before you solve it."), list, end);
-  q.choices.forEach((c, i) => { const b = rich("button", "", c); b.type = "button"; b.onclick = () => { saved.answers.push({ id:q.id, at:Date.now(), ok:i + 1 === q.right, sure:i + 1 === q.right, pick:i + 1 }); store(); show(i + 1, true); }; list.append(b); });
+  q.choices.forEach((c, i) => { const b = rich("button", "", c); b.type = "button"; b.onclick = () => { saved.answers.push({ attempt:crypto.randomUUID(), id:q.id, at:Date.now(), ok:i + 1 === q.right, sure:i + 1 === q.right, pick:i + 1 }); store(); show(i + 1, true); }; list.append(b); });
   if (before) show(before.pick); return box;
 }
 
@@ -91,19 +101,157 @@ if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then
   app.append(el("header", "", el("p", "muted", `Algebra Reps · Chapter ${P.section.split(".")[0]}: ${P.chapter}`), el("h1", "", `${P.section} ${P.topic}`), rich("p", "", `<b>By the end you can</b> ${P.goal}`)));
   const jump = el("nav", "jump", ...spots.map(([id, t]) => { const a = el("a", "", t); a.href = "#" + id; return a; })); jump.setAttribute("aria-label", "On this page"); app.append(jump);
 
-  const U = P.useful; app.append(card("why", "Why this is useful", rich("p", "", U.why), rich("p", "", `<b>When to reach for it:</b> ${U.when.replace(/^Reach for it /, "")}`), el("dl", "cases", ...U.where.map(([f, c]) => el("div", "", el("dt", "", f), rich("dd", "", c)))), rich("p", "", `<b>Without it:</b> ${U.without}`)));
+  const U = P.useful; app.append(card("why", "Why this is useful", rich("p", "", U.why), rich("p", "", `<b>When to reach for it:</b> ${U.when.replace(/^Reach for it /, "")}`), el("dl", "cases", ...U.where.map(([f, c]) => el("div", "", rich("dt", "", f), rich("dd", "", c)))), rich("p", "", `<b>Without it:</b> ${U.without}`)));
 
   // The ladder: mark what you have, and see what you can get.
   const have = new Set(), rungs = [...P.ladder, ...(P.back || [])], made = new Set(P.ladder.map(r => r.to)), goal = P.ladder.at(-1).to, word = t => el("span", "muted small", t);
   const row = r => el("div", "rung", el("div", "", word("If you have "), ...r.from.map(chip)), rich("div", "", r.how), el("div", "", word("you get "), chip(r.to), rich("span", "small", " " + sym(r.to).name))), rows = rungs.map(row);
   const keys = P.pieces.map(p => { const b = rich("button", "", p.tex); b.type = "button"; b.title = p.name; b.style.setProperty("--k", hue.get(p.id)); b.onclick = () => { have.has(p.id) ? have.delete(p.id) : have.add(p.id); paint(); }; return b; }), next = el("p", ""); next.setAttribute("role", "status");
   const paint = () => { keys.forEach((b, i) => b.setAttribute("aria-pressed", have.has(P.pieces[i].id))); const ready = rungs.filter(r => !have.has(r.to) && r.from.every(f => have.has(f))); rows.forEach((e, i) => { e.classList.toggle("ready", ready.includes(rungs[i])); e.classList.toggle("got", have.has(rungs[i].to)); }); next.innerHTML = have.has(goal) ? "You have what you were after." : ready.length ? `You can get ${sym(ready[0].to).name} now. Do the marked step, then press it.` : "Press the pieces you already have."; }; paint();
-  const list = el("dl", "cases", ...P.pieces.map(p => el("div", "", el("dt", "", chip(p.id), " " + p.name), rich("dd", "", p.means))));
+  const list = el("dl", "cases", ...P.pieces.map(p => el("div", "", el("dt", "", chip(p.id), rich("span", "", " " + p.name)), rich("dd", "", p.means))));
   const links = el("ul", "links", ...P.links.map(l => { const a = el("a", "", `${l.to} ${l.title}`); a.href = "/algebra/" + l.to; return el("li", "", el("span", "muted small", l.earlier ? "Builds on " : "Leads to "), a, rich("span", "", ": " + l.why)); }));
   app.append(card("pieces", "If you have this piece, you can get that piece", rich("div", "", P.idea), rich("p", "", P.inwords), list, el("h3", "", "What do you have?"), el("div", "have", ...keys), next, ...rows.slice(0, P.ladder.length), ...(P.back?.length ? [el("h3", "", "It runs the other way too"), ...rows.slice(P.ladder.length)] : []), el("h3", "", "Where it fits"), links));
 
+  if (P.graph) {
+    const g = P.graph, [x0, x1] = g.x, [y0, y1] = g.y, dx = x1-x0, dy = y1-y0;
+    const unit = Math.min(288/dx, 208/dy), w = g.equal ? dx*unit : 288, h = g.equal ? dy*unit : 208;
+    const left = 48+(288-w)/2, top = 16, X = x => left+(x-x0)/dx*w, Y = y => top+(y1-y)/dy*h;
+    const fig = el("figure", "lesson-graph"), legend = el("ul");
+    const draw = (tag, attrs, parent, text) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); if (text != null) n.textContent = text; parent.append(n); return n; };
+    const caption = el("figcaption", "", rich("b", "", g.shown), rich("span", "", ". " + g.caption)); caption.id = "graph-caption";
+    const svg = draw("svg", {viewBox:`0 0 360 ${top+h+34}`, role:"img", "aria-labelledby":caption.id}, fig);
+    const label = (x,y,text,anchor="middle",cls="") => draw("text", {x,y,"text-anchor":anchor,class:cls}, svg, text);
+    const rect = {x:left,y:top,width:w,height:h};
+    draw("rect", {...rect, fill:"none",stroke:"var(--muted)"}, svg);
+    draw("rect", rect, draw("clipPath", {id:"lesson-window"}, svg));
+    const inside = draw("g", {"clip-path":"url(#lesson-window)"}, svg);
+    const path = (pts, attrs) => draw("path", {d:pts.map(([x,y],i) => `${i ? 'L' : 'M'}${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(""), fill:"none", ...attrs}, inside);
+/*COMPLEX*/    if (g.plane === "complex") {
+      caption.replaceChildren(rich("span", "", g.caption));
+      svg.setAttribute("viewBox", "16 -18 362 266");
+      const mathLabel = (x,y,width,html) => {
+        const box = draw("foreignObject", {x,y,width,height:22}, svg);
+        const tag = rich("span", "", html); tag.style.cssText = "background:#0d0e1d;border-radius:4px;padding:0 2px";
+        box.style.cssText = "text-align:center;font:16px/21px serif"; box.append(tag);
+      };
+      const xy = ([x,y]) => `${X(x)},${Y(y)}`;
+      const field = `M${left},${top}h${w}v${h}h-${w}Z`;
+      const outlines = [];
+      let regions = 0;
+      for (const s of g.shapes) {
+        let edge, area;
+        if (s.center) {
+          const [x,y] = s.center, r = s.radius*unit;
+          edge = `M${X(x)-r},${Y(y)}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+          area = (s.exterior ? field : "") + edge;
+        } else {
+          edge = "M" + s.edge.map(xy).join("L"); area = "M" + s.polygon.map(xy).join("L") + "Z";
+        }
+        const row = el("li", "", s.name + ": ", rich("span", "", s.shown));
+        if (s.region) {
+          const i = regions++, id = i ? `plane-shade-${i}` : "plane-shade", gap = 8+2*Math.floor(i/4);
+          const angle = [-45,45,0,90][i%4];
+          const hatch = draw("pattern", {id,patternUnits:"userSpaceOnUse",width:gap,height:gap,patternTransform:`rotate(${angle})`},svg);
+          draw("path", {d:`M0,2h${gap}`,stroke:"var(--muted)",opacity:0.65},hatch);
+          const fill = `url(#${id})`;
+          draw("path", {d:area,fill,"fill-rule":"evenodd"},inside);
+          const key = draw("svg", {viewBox:"0 0 28 16","aria-hidden":"true",style:"width:28px;height:16px;vertical-align:middle;margin-right:6px"},row);
+          draw("rect", {x:.5,y:.5,width:27,height:15,fill,stroke:"var(--muted)"},key);
+          row.prepend(key);
+        }
+        outlines.push({d:edge, fill:"none",stroke:"currentColor","stroke-width":2,"stroke-dasharray":s.dashed ? "5 4" : "none"});
+        const note = s.region ? `Hatched side. The ${s.dashed ? 'dashed edge is excluded' : 'solid edge is included'}.` : "Solid boundary.";
+        row.append(". " + note); legend.append(row);
+      }
+      for (const [lo,hi,horizontal] of [[x0,x1,true],[y0,y1,false]]) {
+        for (let i=Math.ceil(lo/g.grid); i<=Math.floor(hi/g.grid); i++) {
+          const v = i*g.grid;
+          path(horizontal ? [[v,y0],[v,y1]] : [[x0,v],[x1,v]], {stroke:i ? "var(--line)" : "var(--muted)","stroke-width":i ? 1 : 1.5});
+        }
+      }
+      outlines.forEach(attrs => draw("path",attrs,inside));
+      mathLabel(left+w+2,Y(0)-11,34,g.real); mathLabel(X(0)-17,top-33,34,g.imag);
+      const marker = draw("marker", {id:"plane-head",viewBox:"0 0 10 10",refX:10,refY:5,markerWidth:5,markerHeight:5,orient:"auto"},svg);
+      draw("path", {d:"M0,0 L10,5 L0,10 Z",fill:"var(--gold)"},marker);
+      for (const a of g.arrows) {
+        path(a.ends,{stroke:"var(--gold)","stroke-width":2.6,"marker-end":"url(#plane-head)"});
+        legend.append(rich("li","",a.shown));
+      }
+      // Fit labels in the drawing. Search outwards and use a leader for a distant tag.
+      const dots = g.points.map(p => [X(p.x),Y(p.y)]), boxes = [[left+w+19,Y(0)], [X(0),top-22]];
+      for (const [i,p] of g.points.entries()) {
+        const [x,y] = dots[i], sites = [];
+        for (let v=top+12; v<=top+208-12; v+=22) for (let u=48+12; u<=336-12; u+=24) sites.push([u,v]);
+        sites.unshift([x+18,y-11],[x-18,y-11],[x+18,y+11],[x-18,y+11]);
+        const free = ([u,v]) => u>=30 && u<=336 && v>=top+11 && v<=top+216 &&
+          dots.every(([a,b])=>Math.abs(a-u)>16 || Math.abs(b-v)>15) &&
+          boxes.every(([a,b])=>Math.abs(a-u)>=30 || Math.abs(b-v)>=22);
+        const nearest = sites.filter(free).sort(([a,b],[c,d])=>Math.hypot(a-x,b-y)-Math.hypot(c-x,d-y))[0];
+        const [u,v] = nearest || [48+i*25,top+244];
+        if (!nearest) svg.setAttribute("viewBox","16 -18 362 300");
+        boxes.push([u,v]);
+        if (Math.hypot(u-x,v-y)>25) draw("line", {x1:x,y1:y,x2:u,y2:v,stroke:"var(--muted)"},svg);
+        mathLabel(u-12,v-11,24,p.tag);
+        legend.append(rich("li","",p.at));
+      }
+      dots.forEach(([cx,cy]) => draw("circle", {cx,cy,r:3,fill:"currentColor",stroke:"var(--card)"},svg));
+      legend.id = "plane-key"; svg.setAttribute("aria-describedby",legend.id);
+      fig.prepend(caption); fig.append(rich("p","muted small",g.scale));
+    } else {
+/*END_COMPLEX*/    // As in Facet, pick tick steps of 1, 2 or 5 times a power of ten.
+    for (const [lo, hi, horizontal] of [[x0,x1,true],[y0,y1,false]]) {
+      const raw = (hi-lo)/Math.max(1, Math.floor((horizontal ? w : h)/50)), power = 10**Math.floor(Math.log10(raw));
+      const step = [1,2,5,10].map(m => m*power).find(n => n >= raw);
+      for (let i=0; i<8; i++) {
+        const v = Number(((Math.ceil(lo/step)+i)*step).toPrecision(12)); if (!(lo <= v && v <= hi)) break;
+        path(horizontal ? [[v,y0],[v,y1]] : [[x0,v],[x1,v]], {stroke:v ? "var(--line)" : "var(--muted)"});
+        if (horizontal) label(X(v),top+h+18,v); else label(left-6,Y(v)+4,v,"end");
+      }
+    }
+    label(left+w+9,top+h+18,"x"); label(left-8,top-4,"y","end");
+    g.guides.forEach(line => { path(line.ends,{stroke:"currentColor","stroke-width":1.5,"stroke-dasharray":"5 4"}); legend.append(el("li","",`${line.name} (dashed): `, rich("span", "", line.shown))); });
+    g.paths.forEach(pts => path(pts,{class:"curve",stroke:"currentColor","stroke-width":2.4,"stroke-linejoin":"round"}));
+    for (const [x,y] of g.open) draw("circle", {cx:X(x),cy:Y(y),r:3.5,stroke:"currentColor",fill:"var(--card)"},svg);
+    (g.points || []).forEach((p,i) => {
+      const x = X(p.x), y = Y(p.y), room = Math.max(x-left,left+w-x)-8;
+      const numbered = p.name.length*10 > room, tag = numbered ? String(i+1) : p.name;
+      const flip = x+7+tag.length*10 > left+w, below = y < top+16 || (i%2 && y < top+h-16);
+      if (p.off) draw("path", {d:`M${x-4},${y-4}l8,8m0,-8l-8,8`,stroke:"currentColor","stroke-width":2.5},svg);
+      else draw("circle", {cx:x,cy:y,r:4,fill:"currentColor"},svg);
+      label(x+(flip ? -7 : 7),y+(below ? 15 : -6),tag,flip ? "end" : "start","tag-point");
+      legend.append(el("li","",`${numbered ? tag+'. ' : ''}${p.name}: `, rich("span", "", p.at), p.off ? ", off the curve (cross)." : ", on the curve (dot)."));
+    });
+    fig.prepend(caption); fig.append(el("p","muted small",`Window: x from ${x0} to ${x1}; y from ${y0} to ${y1}.${g.equal ? ' One unit has the same length on both axes.' : ''}`));
+    if (g.gaps.length) fig.append(el("p","",`The curve has no point at ${g.gaps.map(x => 'x = '+x).join(', ')}.`));
+/*COMPLEX*/    }
+/*END_COMPLEX*/    if (legend.children.length) fig.append(legend);
+    app.append(card("lesson-graph", "Read the graph", fig));
+  }
+
   // Worked examples, one move at a time.
-  const move = (s, n) => { const pairs = (s.pairs || []).filter(([a, b]) => a !== b), t = el("div", "turn", rich("div", "from", s.before), rich("div", "by", s.op ? `↓ do this to both sides: <b>${s.op}</b>` : "↓"), rich("div", "to", s.after)), strip = el("div", "pairs", ...pairs.map(([a, b], i) => { const e = rich("span", "", `${a} becomes ${b}`); e.style.setProperty("--k", tint(i)); return e; }));
+  const coefficient = value => {
+    if (!value?.includes("/")) return value;
+    const math = name => document.createElementNS("http://www.w3.org/1998/Math/MathML", name);
+    const fraction = math("mfrac"), expr = math("math");
+    for (const part of value.split("/")) { const num = math("mn"); num.textContent = part; fraction.append(num); }
+    expr.setAttribute("aria-label", value.replace("/", " over ")); expr.append(fraction); return expr;
+  };
+  const divisionMove = (s, n) => {
+    const {rows, divisor, c, new: [at, start, size], answer} = s.table, synthetic = c != null;
+    const th = (scope, text) => { const h = el("th", "", text); h.scope = scope; return h; };
+    const head = rows[0].cells.map((_, i, a) => { const power = a.length - 1 - i;
+      return th("col", synthetic ? String(i + 1) : power > 1 ? el("span", "", "x", el("sup", "", String(power))) : power ? "x" : "1"); });
+    const table = el("table", "division", rich("caption", "", synthetic ? `Synthetic division by ${divisor}. Multiply by ${c}. The last result is the remainder.` : `Long division by ${divisor}. Line up the coefficients by power.`),
+      el("thead", "", el("tr", "", th("col", synthetic ? "Column" : "Power"), ...head)));
+    const body = el("tbody"); rows.forEach(({label, cells}, r) => {
+      const tr = el("tr", ({Dividend: synthetic ? "bracket" : "bracket rule", Result:"rule", Left:"rule", Remainder:"rule"})[label], th("row", label === "Dividend" ? el("span", "", el("span", "spoken", synthetic ? "Dividend coefficients. Multiply by " : "Dividend coefficients. Divide by "), synthetic ? coefficient(c) : rich("span", "", divisor)) : label));
+      cells.forEach((v, i) => { const fresh = r === at && i >= start && i < start + size;
+        const cell = el("td", "", fresh ? el("span", "spoken", "New: ") : null, coefficient(v));
+        if (fresh) { cell.classList.add("new"); cell.classList.toggle("first", i === start); cell.classList.toggle("last", i === start + size - 1); }
+        tr.append(cell); }); body.append(tr); }); table.append(body);
+    return el("li", "move", rich("h3", "", `${n}. ${s.do}`), table, rich("p", "", `<b>Allowed because</b> ${s.legal}.`), answer ? rich("p", "", answer) : null);
+  };
+  const move = (s, n) => { if (s.table) return divisionMove(s, n); const pairs = (s.pairs || []).filter(([a, b]) => a !== b), t = el("div", "turn", rich("div", "from", s.before), rich("div", "by", s.op ? `↓ do this to both sides: <b>${s.op}</b>` : "↓"), rich("div", "to", s.after)), strip = el("div", "pairs", ...pairs.map(([a, b], i) => { const e = rich("span", "", `${a} becomes ${b}`); e.style.setProperty("--k", tint(i)); return e; }));
     return color(el("li", "move", rich("h3", "", `${n}. ${s.do}`), t, pairs.length ? strip : null, rich("p", "", `<b>Allowed because</b> ${s.legal}.`), s.also ? rich("p", "", `<b>New here:</b> ${s.also}`) : null, s.gains ? rich("p", "muted", "This kind of move can bring in an answer that doesn’t solve the first line. That’s why there is a check at the end.") : null, s.then ? rich("p", "", `<b>From here on:</b> ${s.then}`) : null)); };
   const example = (e, k) => { const l = el("ol", "moves"), bar = el("div", "row"), end = el("div"); let at = 0;
     const more = n => { while (at < e.steps.length && n--) { const m = move(e.steps[at], ++at); if (n <= 0) m.classList.add("fresh"); l.append(m); } draw(); }, draw = () => { const left = e.steps.length - at; if (left) bar.replaceChildren(btn(at ? "Next step" : "Show the first step", "go", () => more(1)), btn("Show all", "", () => more(99)), el("span", "muted small", at ? `${at} of ${e.steps.length}` : `${e.steps.length} steps. Try to say each one before you open it.`)); else { bar.replaceChildren(btn("Start over", "", () => { l.replaceChildren(); end.replaceChildren(); at = 0; draw(); })); end.replaceChildren(rich("p", "end", e.end)); } }; draw();
@@ -115,7 +263,7 @@ if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then
   const run = s => { let n = 0; for (const r of saved.starts.filter(r => r.stage === s).reverse()) { if (!r.ok) break; n++; } return n; }; while (stage < 2 && run(stage) >= 3) stage++;
   const bar = el("div", "stagebar"), rep = () => { const s = P.starts[turn % P.starts.length], began = Date.now(), shown = stage === 2 ? s.lines.length : stage + 2, dots = el("div", "dots", ...[0, 1, 2].map(i => el("i", i < run(stage) ? "on" : ""))); dots.setAttribute("role", "img"); dots.setAttribute("aria-label", `${Math.min(3, run(stage))} of 3 in a row`);
     bar.replaceChildren(...STAGES.map(([t], i) => { const b = btn(t, "", () => { stage = i; rep(); }); b.setAttribute("aria-pressed", i === stage); return b; }));
-    const answer = el("div"), go = el("div", "row", btn("I wrote it. Compare", "go", () => { const took = Math.round((Date.now() - began) / 1000), done = ok => { saved.starts.push({ i:turn % P.starts.length, stage, ok, s:took, at:Date.now() }); store(); turn++; if (ok && run(stage) >= 3 && stage < 2) stage++; rep(); };
+    const answer = el("div"), go = el("div", "row", btn("I wrote it. Compare", "go", () => { const took = Math.round((Date.now() - began) / 1000), done = ok => { saved.starts.push({ attempt:crypto.randomUUID(), i:turn % P.starts.length, stage, ok, s:took, at:Date.now() }); store(); turn++; if (ok && run(stage) >= 3 && stage < 2) stage++; rep(); };
       const w = el("div", "written", ...s.lines.slice(0, shown).map((x, i) => rich("div", i ? "now" : "mine", x))); answer.append(w, rich("p", "", s.move), el("p", "muted small", `${took} seconds. Does yours say the same, on both sides?`), el("div", "row", btn("Mine matches", "go", () => done(true)), btn("Not yet", "", () => done(false)))); answer.style.cssText = "display:grid;gap:12px"; go.remove(); }));
     place.replaceChildren(rich("div", "problem", s.problem), el("p", "", STAGES[stage][1]), go, answer, el("div", "row", dots, el("span", "muted small", stage < 2 ? "Three in a row moves you on." : "Three in a row and you’re warm. Go on as long as you like."))); }; rep();
   app.append(card("start", "Starting reps", el("p", "", "Most of the trouble is in getting started. So practice only that: how to write the problem down, and the first line."), bar, place));
@@ -125,10 +273,12 @@ if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then
     const keep = a => { saving = saving.then(async () => { const now = await (await fetch("/progress/algebra-rewrites")).json(); await fetch("/progress/algebra-rewrites", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ ...now, answers:[...(now.answers || []), a].slice(-500) }) }); }).catch(() => {}); };
     mountRewrites(spot, P.rewrites.items, { onAnswer:a => { if (web) keep(a); }, moreText:"8 more", more:web ? async () => (await (await fetch("/rewrites.json?n=8&kinds=" + P.rewrites.kinds.join(","))).json()).items : null }); }
 
-  const paper = P.paper.map((x, i) => { const more = el("div"), shown = [...x.hints.map((h, k) => [k ? "Another hint" : "Hint", h]), ["Show the answer", x.answer]]; let n = 0; const b = btn("Hint", "", () => { const [t, h] = shown[n++]; more.append(rich("p", n > x.hints.length ? "end" : "", h)); if (n < shown.length) b.textContent = shown[n][0]; else b.remove(); }); more.style.cssText = "display:grid;gap:8px"; return el("div", "sheet", el("div", "head", el("b", "", `${i + 1}.`), el("span", "tag", x.level)), rich("div", "problem", x.problem), more, el("div", "row", b)); });
+  // Four stages of one problem. Each question stands open, and one way to answer it waits behind a click.
+  const think = parts => el("details", "think", el("summary", "", "Think it through"), ...parts.map(([name, ask, way]) => el("div", "", el("h3", "", name), rich("p", "", ask), el("details", "", el("summary", "", "One way to answer"), rich("p", "", way)))), el("p", "small muted", "These questions draw on George Pólya’s How to Solve It."));
+  const paper = P.paper.map((x, i) => { const more = el("div"), shown = [...x.hints.map((h, k) => [k ? "Another hint" : "Hint", h]), ["Show the answer", x.answer]]; let n = 0; const b = btn("Hint", "", () => { const [t, h] = shown[n++]; more.append(rich("p", n > x.hints.length ? "end" : "", h)); if (n < shown.length) b.textContent = shown[n][0]; else b.remove(); }); more.style.cssText = "display:grid;gap:8px"; return el("div", "sheet", el("div", "head", el("b", "", `${i + 1}.`), el("span", "tag", x.level)), rich("div", "problem", x.problem), more, el("div", "row", b), ...(x.think ? [think(x.think)] : [])); });
   app.append(card("paper", "On paper", el("p", "", "Write these out, one line at a time. With the desk camera on, double-tap your page and Claude checks every step."), ...paper));
   app.append(card("final", "Final check", el("p", "muted", "Mixed questions. One asks which method fits, because knowing when to use something is part of knowing it."), ...P.final.map(q => question(q))));
-  const m = mastery(); m.id = "mastery"; app.append(m); color(app); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const m = mastery(); m.id = "mastery"; app.append(m); /*LEAN_READING*/color(app); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } else if (P.kind === "overview") {
   app.append(el("header", "", el("h1", "", P.topic), rich("p", "", P.big)));
   const place = el("section", "card"), cards = P.parts.map((p, i) => { const spot = el("div"), c = el("section", "card", el("div", "head", rich("h2", "", `${i + 1}. ${p.title}`), meter(p.skill)), rich("p", "", p.what), rich("p", "muted", p.why), el("div", "row", btn("Teach me this", "", () => teach(p.ask, spot))), spot); return c; });

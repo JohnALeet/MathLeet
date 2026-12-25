@@ -1,0 +1,276 @@
+{
+ "kind": "mixed",
+ "chapter": 4,
+ "topic": "Mixed set: Quadratics",
+ "items": [
+  {
+   "section": "4.1",
+   "skill": "factor a quadratic",
+   "problem": "A rectangle has width $w$ cm, length $w+3$ cm, and area $154$ square cm. Find its width.",
+   "check": "w(w+3)=154 \\\\ w>0",
+   "answers": [
+    {
+     "w": "11"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 1,
+    "why": "The area gives a product. Look for integer factors of $154$ that differ by $3$."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$w = 14$",
+     "$w = 11$",
+     "$w = -14$",
+     "$w = 7$"
+    ],
+    "right": 2,
+    "why": "Subtract the area: $w^2+3w-154=(w-11)(w+14)=0$. Only $w=11$ is positive."
+   }
+  },
+  {
+   "section": "4.2",
+   "skill": "read root sums and products",
+   "problem": "The roots of $4x^2+kx-78=0$ are $3$ and $s$. Find $s$ and $k$.",
+   "check": "4x^2+kx-78=4(x-3)(x-s)",
+   "answers": [
+    {
+     "s": "-\\frac{13}{2}",
+     "k": "14"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 2,
+    "why": "The constant and leading coefficients give the root product even though the middle coefficient is missing."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$s = -\\frac{13}{2}$, $k = -14$",
+     "$s = -26$, $k = 92$",
+     "$s = -\\frac{13}{2}$, $k = 14$",
+     "$s = \\frac{13}{2}$, $k = -38$"
+    ],
+    "right": 3,
+    "why": "The product is $3s=-78/4$, so $s=-13/2$. The sum is $3-13/2=-7/2=-k/4$, giving $k=14$."
+   }
+  },
+  {
+   "section": "4.5",
+   "skill": "test the intervals",
+   "problem": "Which integer $n$ satisfies $(3n-13)(2n-11)<0$?",
+   "check": "(3n-13)(2n-11)<0 \\\\ n=\\lfloor n\\rfloor",
+   "answers": [
+    {
+     "n": "5"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 5,
+    "why": "The two factors change sign at different numbers. A negative product needs opposite signs."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$n = 4$",
+     "$n = 6$",
+     "$n = 13$",
+     "$n = 5$"
+    ],
+    "right": 4,
+    "why": "The zeros are $13/3$ and $11/2$. The product is positive outside them and negative between them, so the only integer is $5$."
+   }
+  },
+  {
+   "section": "4.3",
+   "skill": "complete a square",
+   "problem": "For real $x$, the expression $x^2-18x+97$ reaches its minimum $m$ at $x=h$. Find $h$ and $m$.",
+   "check": "x^2-18x+97=(x-h)^2+m",
+   "answers": [
+    {
+     "h": "9",
+     "m": "16"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 3,
+    "why": "A square with a positive coefficient has a known minimum: zero. Look for the shift that puts the expression in that form."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$h = 9$, $m = 16$",
+     "$h = -9$, $m = 16$",
+     "$h = 9$, $m = 97$",
+     "$h = 18$, $m = 97$"
+    ],
+    "right": 1,
+    "why": "Use half of $-18$: $x^2-18x+97=(x-9)^2+16$. The square vanishes only at $9$, so the minimum is $16$."
+   }
+  },
+  {
+   "section": "4.4",
+   "skill": "count real roots",
+   "problem": "For which $k$ does $5x^2-30x+k=0$ have exactly one real root? Give $k$ and that root $x$.",
+   "check": "5x^2-30x+k=0 \\\\ (-30)^2-4(5)k=0",
+   "answers": [
+    {
+     "k": "45",
+     "x": "3"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 4,
+    "why": "Exactly one real root means the discriminant is zero."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$k = 45$, $x = -3$",
+     "$k = 45$, $x = 3$",
+     "$k = 9$, $x = 3$",
+     "$k = 180$, $x = 6$"
+    ],
+    "right": 2,
+    "why": "Set the discriminant to zero: $900-20k=0$ gives $k=45$. The repeated root is $30/(2\\cdot5)=3$."
+   }
+  },
+  {
+   "section": "4.1",
+   "skill": "factor a quadratic",
+   "problem": "Find the nonzero solution of $7t^2=39t+3t^2$.",
+   "check": "7t^2=39t+3t^2 \\\\ t\\ne 0",
+   "answers": [
+    {
+     "t": "\\frac{39}{4}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 1,
+    "why": "Every term contains the unknown as a factor. Pull it out to separate the zero and nonzero cases."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$t = \\frac{39}{10}$",
+     "$t = 0$",
+     "$t = \\frac{4}{39}$",
+     "$t = \\frac{39}{4}$"
+    ],
+    "right": 4,
+    "why": "Gather terms: $4t^2-39t=t(4t-39)=0$. Discard $t=0$; the other factor gives $t=39/4$."
+   }
+  },
+  {
+   "section": "4.2",
+   "skill": "read root sums and products",
+   "problem": "Double each root of $3x^2+8x-17=0$. The resulting numbers are the roots of $3y^2+by+c=0$. Find $b$ and $c$.",
+   "check": "3(2x)^2+b(2x)+c=4(3x^2+8x-17)",
+   "answers": [
+    {
+     "b": "16",
+     "c": "-68"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 2,
+    "why": "Both roots are scaled by the same number. Track how that changes their sum and their product without solving for either root."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$b = 16$, $c = -68$",
+     "$b = 16$, $c = -34$",
+     "$b = -16$, $c = -68$",
+     "$b = 4$, $c = -17$"
+    ],
+    "right": 1,
+    "why": "The original sum and product are $-8/3$ and $-17/3$. Doubling both roots doubles the sum to $-16/3=-b/3$ and quadruples the product to $-68/3=c/3$."
+   }
+  },
+  {
+   "section": "4.5",
+   "skill": "test the intervals",
+   "problem": "A tray with integer width $w$ cm and length $19-w$ cm must have area strictly greater than $78$ square cm. Find the smallest allowed width $a$ and the largest $b$.",
+   "check": "0<a\\le b<19 \\\\ a=\\lfloor a\\rfloor \\\\ b=\\lfloor b\\rfloor \\\\ a(19-a)>78 \\\\ b(19-b)>78 \\\\ (a-1)(20-a)\\le 78 \\\\ (b+1)(18-b)\\le 78",
+   "answers": [
+    {
+     "a": "7",
+     "b": "12"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Write the quadratic as a product. For a zero product, set each factor equal to zero.",
+     "Use the coefficients to track the sum and product of the roots.",
+     "Rewrite the expression as a square plus a constant to see where it turns.",
+     "Use the discriminant to tell when the roots coincide.",
+     "Split the number line at the zeros and test the sign in each interval."
+    ],
+    "right": 5,
+    "why": "The area must exceed a target. The equality points split the possible widths into intervals, and strict inequality excludes the boundaries."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$a = 6$, $b = 13$",
+     "$a = 6$, $b = 12$",
+     "$a = 7$, $b = 12$",
+     "$a = 7$, $b = 13$"
+    ],
+    "right": 3,
+    "why": "Subtract the target: $w(19-w)-78=(w-6)(13-w)$. This is positive only for $6<w<13$, so the integer widths run from $7$ through $12$."
+   }
+  }
+ ]
+}

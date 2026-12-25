@@ -1,0 +1,263 @@
+{
+ "kind": "mixed",
+ "chapter": 10,
+ "topic": "Mixed set: Sequences and Series",
+ "items": [
+  {
+   "section": "10.1",
+   "skill": "find a term by counting equal steps",
+   "problem": "In an arithmetic sequence, term 5 is $18$ and term 11 is $3$. Find the first term, $a$.",
+   "check": "a+(5-1)\\frac{3-18}{11-5}=18",
+   "answers": [
+    {
+     "a": "28"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 1,
+    "why": "The sequence is arithmetic. The change from term 5 to term 11 is spread over six equal steps."
+   },
+   "solve": {
+    "ask": "Find the first term on paper, then choose.",
+    "choices": [
+     "$a = 8$",
+     "$a = 30.5$",
+     "$a = 28$",
+     "$a = 20.5$"
+    ],
+    "right": 3,
+    "why": "The sequence drops by $15$ in six steps, so each step drops by $2.5$. Go back four steps from $18$ to get $28$. Check forward: $28-4(2.5)=18$ and $28-10(2.5)=3$."
+   }
+  },
+  {
+   "section": "10.2",
+   "skill": "add equally spaced terms using the two ends",
+   "problem": "A list starts at $-23$ and goes up by $4$ until it reaches $37$. Find the sum $s$, including both ends.",
+   "check": "s=-23-19-15-11-7-3+1+5+9+13+17+21+25+29+33+37",
+   "answers": [
+    {
+     "s": "112"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 1,
+    "why": "Each entry is four more than the one before it. That makes the two ends useful for finding the sum."
+   },
+   "solve": {
+    "ask": "Find the sum on paper, then choose.",
+    "choices": [
+     "$s = 105$",
+     "$s = 112$",
+     "$s = 224$",
+     "$s = 120$"
+    ],
+    "right": 2,
+    "why": "The distance between the ends is $60$, so there are $15$ steps and $16$ terms. Write the list above its reverse. Each column totals $14$, and the two rows contain the sum twice. Thus $s=16(14)/2=112$. In a single row, the same terms make eight pairs of $14$."
+   }
+  },
+  {
+   "section": "10.3",
+   "skill": "find a term by counting repeated multiplications",
+   "problem": "Term 2 of a geometric sequence is $-54$. Each term is the previous term times $-\\frac{2}{3}$. Find term 6, $x$.",
+   "check": "x=-54\\left(-\\frac{2}{3}\\right)^{6-2}",
+   "answers": [
+    {
+     "x": "-\\frac{32}{3}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 2,
+    "why": "Each move to the next position multiplies the current term by the same fraction."
+   },
+   "solve": {
+    "ask": "Find term 6 on paper, then choose.",
+    "choices": [
+     "$x = 16$",
+     "$x = \\frac{32}{3}$",
+     "$x = \\frac{64}{9}$",
+     "$x = -\\frac{32}{3}$"
+    ],
+    "right": 4,
+    "why": "There are four moves from term 2 to term 6. The four multipliers give a positive factor of $16/81$, so the result is still negative. Check one move at a time: after $-54$ come $36$, $-24$, $16$, and $-\\frac{32}{3}$."
+   }
+  },
+  {
+   "section": "10.4",
+   "skill": "add terms that share a multiplier",
+   "problem": "A list starts at $96$. Multiply by $-\\frac{1}{2}$ at each step. Find the sum $s$ of the first six terms.",
+   "check": "s=96+96(-0.5)+96(-0.5)^2+96(-0.5)^3+96(-0.5)^4+96(-0.5)^5",
+   "answers": [
+    {
+     "s": "63"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 2,
+    "why": "The list gives a starting term and a multiplier. The total stops after six terms."
+   },
+   "solve": {
+    "ask": "Find the six-term sum on paper, then choose.",
+    "choices": [
+     "$s = 63$",
+     "$s = 64$",
+     "$s = 66$",
+     "$s = 189$"
+    ],
+    "right": 1,
+    "why": "Pair the terms in order: $(96-48)+(24-12)+(6-3)=48+12+3=63$. The finite sum formula gives the same total: $96(1-(-0.5)^6)/(1+0.5)=63$."
+   }
+  },
+  {
+   "section": "10.5",
+   "skill": "read which terms to take and what to do with them",
+   "problem": "Find $p=\\prod_{k=2}^{4}(k^2-5)$.",
+   "check": "p=(2^2-5)(3^2-5)(4^2-5)",
+   "answers": [
+    {
+     "p": "-44"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 3,
+    "why": "There is one product symbol. Its limits tell you which values of $k$ supply the factors."
+   },
+   "solve": {
+    "ask": "Work out the product on paper, then choose.",
+    "choices": [
+     "$p = 14$",
+     "$p = -4$",
+     "$p = -44$",
+     "$p = 44$"
+    ],
+    "right": 3,
+    "why": "Use $k=2,3,4$ to get the factors $-1$, $4$, and $11$. Their product is $-44$. Check the sign separately: the magnitudes multiply to $44$, and exactly one factor is negative."
+   }
+  },
+  {
+   "section": "10.6",
+   "skill": "read a nested expression one row at a time",
+   "problem": "Find $p=\\prod_{i=2}^{4}\\sum_{j=1}^{i}(i+j)$.",
+   "check": "p=((2+1)+(2+2))((3+1)+(3+2)+(3+3))((4+1)+(4+2)+(4+3)+(4+4))",
+   "answers": [
+    {
+     "p": "2730"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 4,
+    "why": "The sum sits inside a product. Its upper limit is $i$, so each new value of $i$ changes the row length."
+   },
+   "solve": {
+    "ask": "Work out the rows on paper, then choose.",
+    "choices": [
+     "$p = 48$",
+     "$p = 2730$",
+     "$p = 105$",
+     "$p = 693$"
+    ],
+    "right": 2,
+    "why": "The row totals are $3+4=7$, $4+5+6=15$, and $5+6+7+8=26$. Multiply to get $7(15)(26)=2730$. To check the row lengths, use each row's average times its count: $3.5(2)=7$, $5(3)=15$, and $6.5(4)=26$."
+   }
+  },
+  {
+   "section": "10.2",
+   "skill": "add equally spaced terms using the two ends",
+   "problem": "Thirteen equally spaced terms have a sum of $195$. The last term is $-9$. Find the first term, $a$.",
+   "check": "13\\frac{a+(-9)}{2}=195",
+   "answers": [
+    {
+     "a": "39"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 1,
+    "why": "The terms are equally spaced, so the average of the two ends equals the average of the whole list."
+   },
+   "solve": {
+    "ask": "Find the missing end on paper, then choose.",
+    "choices": [
+     "$a = 21$",
+     "$a = 15$",
+     "$a = 24$",
+     "$a = 39$"
+    ],
+    "right": 4,
+    "why": "The average is $195/13=15$. The last term is $24$ below that average, so the first is $24$ above it: $a=39$. Check with pairs: six end pairs total $6(39-9)=180$, and the middle term adds $15$."
+   }
+  },
+  {
+   "section": "10.4",
+   "skill": "add terms that share a multiplier",
+   "problem": "A geometric list continues forever with multiplier $-\\frac{1}{4}$. Its limiting total is $36$. Find the first term, $a$.",
+   "check": "\\frac{a}{1-(-\\frac{1}{4})}=36",
+   "answers": [
+    {
+     "a": "45"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Use the fixed amount added at each step",
+     "Use the fixed multiplier between terms",
+     "Read the index limits on a single sum or product",
+     "Finish each inner row before using the outer symbol"
+    ],
+    "right": 2,
+    "why": "Every term uses the same multiplier. Its magnitude is less than one, so the infinite list has a limiting total."
+   },
+   "solve": {
+    "ask": "Find the first term on paper, then choose.",
+    "choices": [
+     "$a = 45$",
+     "$a = 27$",
+     "$a = 28.8$",
+     "$a = 36$"
+    ],
+    "right": 1,
+    "why": "The limiting total is the first term divided by $1-(-1/4)=5/4$. Thus $a=36(5/4)=45$. Check by removing the first term: the remaining list is the original list times $-1/4$, so its total is $-9$. Adding $45$ gives $36$."
+   }
+  }
+ ]
+}

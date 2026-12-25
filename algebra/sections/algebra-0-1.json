@@ -6,7 +6,7 @@
  "goal": "tell what a minus sign belongs to and keep the value the same when you remove parentheses.",
  "useful": {
   "why": "The minus in $-8$ tells you to take the opposite of $8$. The minus in $11-8$ tells you to subtract. In $11-(-8)$ you can see both jobs in one line.",
-  "when": "When you see a minus, pause before you calculate. Look for the number, letter or whole group that follows it.",
+  "when": "When you see a minus, pause before you calculate. Read what comes before it and what follows it. In $11-8$, you subtract $8$ from $11$. In $-8$, there is nothing to subtract from, so you take the opposite of $8$.",
   "where": [
    [
     "Temperature",
@@ -24,13 +24,13 @@
   "without": "If you miss which sign is inside a group, you can turn a rise into a fall even when you remember the numbers."
  },
  "idea": "\\p{group}{-(a-b+c)} = \\p{times}{(-1)(a-b+c)} = \\p{open}{-a+b-c}",
- "inwords": "A minus in front of parentheses multiplies everything inside by $-1$. So every term turns into its opposite, also one that already has a minus.",
+ "inwords": "Read $a-b+c$ as three terms: $a$, $-b$ and $+c$. A minus in front of the parentheses takes the opposite of each whole term, also one that already has a minus.",
  "pieces": [
   {
    "id": "group",
    "tex": "\\p{group}{-(a-b+c)}",
    "name": "the opposite of a group",
-   "means": "The closing parenthesis tells you where the outside minus stops."
+   "means": "Here the parentheses group $a-b+c$ together, so the minus takes the opposite of that whole sum."
   },
   {
    "id": "times",
@@ -58,7 +58,7 @@
    "from": [
     "times"
    ],
-   "how": "Multiply each term by $-1$, one after the other. Every sign turns around."
+   "how": "Multiply each term by $-1$, one after the other. Keep each term together as you take its opposite."
   }
  ],
  "back": [
@@ -162,7 +162,7 @@
      "kind": "rewrite",
      "before": "-\\x{3^2}",
      "after": "-\\x{(3 \\cdot 3)}",
-     "legal": "the small 2 belongs to what it touches. Without parentheses that is the 3, not the minus"
+     "legal": "a power is worked out before a minus in front. In $-3^2$ the base, the number being squared, is $3$"
     },
     {
      "do": "Multiply.",
@@ -191,7 +191,7 @@
      "kind": "expand",
      "before": "\\x{(-1)(r-11+s)}",
      "after": "\\x{(-1)\\cdot r + (-1)\\cdot(-11) + (-1)\\cdot s}",
-     "legal": "the $-1$ multiplies everything inside, and the middle term is $-11$, with its sign"
+     "legal": "the $-1$ multiplies each of the three terms, and the middle term is $-11$, with its sign"
     },
     {
      "do": "Work out each product.",
@@ -199,7 +199,7 @@
      "before": "\\x{(-1)\\cdot r} \\x{+ (-1)\\cdot(-11)} \\x{+ (-1)\\cdot s}",
      "after": "\\x{-r} \\x{+ 11} \\x{- s}",
      "legal": "the middle one is a negative times a negative, so it turns positive",
-     "then": "Compare with the first line: every sign inside has turned around. Once you see why, you can write this in one step."
+     "then": "Compare with the first line: each of the three terms has become its opposite. Once you see why, you can write this in one step."
     }
    ],
    "end": "Try $r=8$ and $s=6$: the first line gives $-(8-11+6)=-3$, and the open line gives $-8+11-6=-3$."
@@ -265,7 +265,7 @@
     "k\\x{+(-1)(m-n)}",
     "k-m+n"
    ],
-   "move": "The $k$ is outside, so it stays. The minus belongs to both terms inside.",
+   "move": "Subtracting the group means adding its opposite. Keep $k$, write a plus, and multiply the whole group $(m-n)$ by $-1$.",
    "answers": []
   },
   {
@@ -285,7 +285,7 @@
     "c=-8\\x{+17}",
     "c=9"
    ],
-   "move": "Let $c$ be your change in points. Write the ending score minus the starting score, keeping the starting score in parentheses.",
+   "move": "Let $c$ be your change in points. Write the ending score minus the starting score, keeping the starting score in parentheses. Then keep the ending score as it is. Subtracting $-17$ means adding its opposite, $+17$.",
    "answers": [
     {
      "c": "9"
@@ -317,7 +317,7 @@
    "problem": "Work out $-22-(-8)$.",
    "level": "easy",
    "hints": [
-    "Which sign tells you what to do, and which belongs to the number?",
+    "Find the two signed numbers first. Which minus sign sits between them?",
     "Keep $-22$ as your starting point. Which way do you move when you subtract a negative?"
    ],
    "answer": "$-14$",

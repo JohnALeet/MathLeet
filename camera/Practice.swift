@@ -8,7 +8,50 @@ import AVFoundation
 final class Practice: NSObject, AVCaptureFileOutputRecordingDelegate {
     /// What should be seen (tap, drag, none, or a hand shape being tried out), what to say, and how long to wait after "go".
     typealias Step = (want: String, say: String, wait: Double)
-    static let parts: [(title: String, steps: [Step])] = [
+    static let parts = stressTest ? stress : shortPractice ? tapsOnly : everything
+    /// About seven minutes, for the double tap alone. Each kind comes in more than one part, so rules tuned on some parts can be checked on the others.
+    private static let tapsOnly: [(title: String, steps: [Step])] = [
+        ("Your notebook. Double tap once at each sound", round + [("tap", "Very top edge of the page.", 4), ("tap", "Your usual way.", 4)]),
+        ("Just write. No tapping", [("none", "Write math the way you normally do, until I speak again.", 40), ("none", "Cross something out.", 6), ("none", "Follow a line with your finger.", 7), ("none", "Rest both hands on the page.", 6)]),
+        ("Pen in your hand", pen),
+        ("Your yellow pad. Switch now", [("light", "Put a clean page in front of you.", 9)] + round),
+        ("Write again. No tapping", [("none", "Write some more, quickly this time.", 35), ("none", "Pick up a different pen.", 6), ("none", "Turn the page, then turn it back.", 8), ("none", "Scratch your wrist, then rest your hand.", 7)]),
+        ("Pen in your hand, last time", pen),
+    ]
+    /// What has gone wrong in real sessions, about fourteen minutes. "two" double taps must both count. "laptop" is a none on the computer itself.
+    private static let stress: [(title: String, steps: [Step])] = [
+        ("Your hands on the laptop. No tapping on the page", [
+            ("laptop", "Move the pointer around on the trackpad.", 8), ("laptop", "Scroll with two fingers.", 8), ("laptop", "Click the trackpad four times, over this window's picture.", 8),
+            ("laptop", "Double click, over the picture.", 6), ("laptop", "Type letters for a while. Not the space bar.", 9),
+            ("laptop", "Rest your fingers on the trackpad. Don't move them.", 7), ("laptop", "Drum your fingers beside the trackpad.", 7), ("laptop", "Rest your wrists on the laptop's edge.", 7)]),
+        ("From the laptop to the page", [
+            ("tap", "Move the pointer, then double tap your page.", 7), ("tap", "Type a few letters, then double tap your page.", 7), ("tap", "Scroll, then double tap the bottom of your page.", 7),
+            ("tap", "One hand on the trackpad. Double tap the page with the other.", 7), ("laptop", "Reach over the page to the trackpad, and move the pointer.", 7), ("laptop", "Reach over the page again, and click.", 7)]),
+        ("Hard double taps", [
+            ("tap", "Middle of the page.", 5), ("tap", "The very bottom edge.", 5), ("tap", "Bottom left corner.", 5), ("tap", "Bottom right corner.", 5), ("tap", "The very top edge.", 5),
+            ("tap", "The other page.", 5), ("tap", "As fast as you can.", 5), ("tap", "Slow.", 5), ("tap", "So gentle that you barely lift.", 5), ("tap", "Other hand.", 5),
+            ("tap", "Leave your finger on the page afterward.", 6), ("tap", "Come in fast, double tap, and leave fast.", 5), ("two", "Double tap. Wait two seconds. Double tap again.", 8), ("two", "The same again, on two different lines.", 8)]),
+        ("Write, and tap when you're told", [
+            ("tap", "Hold your pen, and tap with your finger.", 5), ("tap", "Pen in hand, near the bottom.", 5), ("tap", "Write one line, then double tap it straight away.", 16),
+            ("tap", "Write another, and double tap that one.", 16), ("tap", "Write one more, put the pen down, and double tap.", 18)]),
+        ("Ordinary work. No double taps at all", [
+            ("none", "Write math the way you normally do, until I speak again.", 45), ("none", "Write fast.", 20), ("none", "Dot some i's, and draw equals signs and minus signs.", 10), ("none", "Write a row of dots with your pen.", 7),
+            ("none", "Cross something out.", 6), ("none", "Erase something, or pretend to.", 8), ("none", "Follow a line with your finger.", 7), ("none", "Point at three things, one after another.", 8), ("none", "Count four lines, touching each one.", 8),
+            ("none", "Tap only once.", 5), ("none", "Tap the pen on the page while you think.", 7), ("none", "Drum your fingers on the page.", 7), ("none", "Hover over the page without touching it.", 6),
+            ("none", "Rest both hands on the page.", 6), ("none", "Slide the page up a little, then back.", 7), ("none", "Turn the page, then turn it back.", 8), ("none", "Take a sip, or scratch your head.", 7), ("none", "Hands off. Do nothing.", 8)]),
+        ("The page in awkward places", [
+            ("light", "Slide the page toward you, until its bottom edge is out of the picture.", 8), ("tap", "Double tap the middle.", 5), ("tap", "Double tap low on the page.", 5), ("none", "Write one line.", 12),
+            ("light", "Put it back. Now turn it a little to one side.", 8), ("tap", "Double tap.", 5), ("light", "Straighten it. Lay your pen across the page.", 7), ("tap", "Double tap.", 5),
+            ("tap", "Cover half the page with one hand. Double tap with the other.", 7)]),
+        ("The yellow pad. Switch now", [
+            ("light", "Put a clean page in front of you.", 10), ("tap", "Middle.", 5), ("tap", "Bottom edge.", 5), ("tap", "Gentle.", 5), ("none", "Write one line.", 12), ("tap", "Double tap that line.", 5),
+            ("laptop", "Use the trackpad for a moment.", 7), ("tap", "Double tap the page.", 5),
+            ("light", "Take all the paper away.", 8), ("none", "Double tap the bare desk.", 6)]),
+    ]
+    private static let round: [Step] = [("tap", "Middle of the page.", 4), ("tap", "Same spot again.", 4), ("tap", "Near the top.", 4), ("tap", "Near the bottom.", 4), ("tap", "Left side.", 4), ("tap", "Right side.", 4),
+                                        ("tap", "Quick.", 4), ("tap", "Slow.", 4), ("tap", "Gentle.", 4), ("tap", "Other hand.", 5)]
+    private static let pen: [Step] = [("tap", "Hold your pen, and tap with your finger.", 5), ("tap", "Again, near the top.", 4), ("tap", "Write one line, then double tap it.", 14), ("tap", "Write another, and double tap it straight away.", 14)]
+    private static let everything: [(title: String, steps: [Step])] = [
         ("Your usual double tap", [
             ("tap", "Double tap any problem.", 5), ("tap", "Same spot again.", 5), ("tap", "Same spot, once more.", 5),
             ("tap", "A different problem.", 5), ("tap", "Same spot again.", 5), ("tap", "The other page.", 5), ("tap", "Same spot again.", 5),

@@ -1,0 +1,535 @@
+{
+ "kind": "section",
+ "section": "15.2",
+ "topic": "Rational Function Equations and Inequalities",
+ "skill": "find the inputs that make a fraction equation or inequality true",
+ "goal": "Solve a fraction equation without losing its exclusions, and use signs to decide where a fraction inequality holds.",
+ "useful": {
+  "why": "A denominator tells you which inputs you can use. Its sign also tells you whether multiplying an inequality by it keeps the comparison or reverses it.",
+  "when": "Use this when the unknown appears below a fraction bar. For an inequality, it often helps to put one fraction on one side and zero on the other.",
+  "where": [
+   [
+    "Travel",
+    "You have 84 kilometers to go and at most 2 hours. At a constant speed of $v>0$ kilometers per hour with no stops, the time limit is $84/v\\le 2$. You need at least 42 kilometers per hour."
+   ],
+   [
+    "Printing",
+    "A printer charges 36 dollars to set up a job and 2 dollars per copy, with no other charges. For a positive whole number $n$ of copies, $(36+2n)/n\\le 5$ tells you when the average cost is at most 5 dollars. It takes at least 12 copies."
+   ],
+   [
+    "Mixing",
+    "A tank holds 8 liters of solution containing 240 grams of salt. You add $w$ liters of pure water without spilling. If volumes add and the salt stays dissolved, $240/(8+w)=20$ tells you how to reach 20 grams per liter. You add 4 liters."
+   ]
+  ],
+  "without": "You could get a tidy answer to a simpler equation and miss that the original fraction has no value there."
+ },
+ "idea": "\\frac{\\p{top}{x+3}}{\\p{bottom}{x-4}}\\le 0",
+ "inwords": "You want the top and bottom to have opposite signs, or the top to be zero while the bottom is not.",
+ "pieces": [
+  {
+   "id": "top",
+   "tex": "\\p{top}{x+3}",
+   "name": "numerator",
+   "means": "Its zero is a place where the fraction can equal zero."
+  },
+  {
+   "id": "bottom",
+   "tex": "\\p{bottom}{x-4}",
+   "name": "denominator",
+   "means": "Its zero is an input you must leave out."
+  },
+  {
+   "id": "cuts",
+   "tex": "\\p{cuts}{-3,\\ 4}",
+   "name": "interval boundaries",
+   "means": "These inputs divide the line into stretches where neither factor changes sign."
+  },
+  {
+   "id": "inside",
+   "tex": "\\p{inside}{-3\\le x<4}",
+   "name": "solution interval",
+   "means": "Every input here gives a negative fraction or an allowed zero."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "cuts",
+   "from": [
+    "top",
+    "bottom"
+   ],
+   "how": "Set each factor equal to zero. Mark which zero came from the denominator."
+  },
+  {
+   "to": "inside",
+   "from": [
+    "cuts",
+    "top",
+    "bottom"
+   ],
+   "how": "Test one input on each open interval for a negative quotient. Then check the boundaries for an allowed zero."
+  }
+ ],
+ "back": [
+  {
+   "to": "cuts",
+   "from": [
+    "inside"
+   ],
+   "how": "Read the two ends. The left end belongs to the answer. The right end does not."
+  },
+  {
+   "to": "bottom",
+   "from": [
+    "cuts"
+   ],
+   "how": "Here the denominator has the form $x-b$. Its marked zero is $4$, so it is $x-4$."
+  },
+  {
+   "to": "top",
+   "from": [
+    "cuts"
+   ],
+   "how": "Here the numerator also has the form $x-b$. Its marked zero is $-3$, so it is $x-(-3)=x+3$."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.5",
+   "why": "As with a factored quadratic, you can test signs between zeros. For a quotient you must mark the denominator zeros too."
+  },
+  {
+   "to": "12.1",
+   "why": "Multiplying by a negative number reverses an inequality. When the multiplier contains $x$, its sign may depend on the interval."
+  },
+  {
+   "to": "15.1",
+   "why": "A negative quotient puts the graph below the horizontal axis. A defined zero puts it on the axis. You can read these positions without constructing the graph."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Clear a denominator",
+   "problem": "Solve $\\frac{15}{x+2}=3$. First exclude $-2$: it makes the denominator zero.",
+   "given": "x\\ne -2",
+   "answers": [
+    {
+     "x": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Multiply both sides by the whole denominator.",
+     "kind": "both sides",
+     "before": "\\frac{15}{x+2}=3",
+     "after": "\\frac{15}{x+2}\\x{(x+2)}=3\\x{(x+2)}",
+     "op": "\\times (x+2)",
+     "legal": "$x\\ne -2$, so you can undo this multiplication by dividing by $x+2$"
+    },
+    {
+     "do": "Cancel the matching factor on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{15}{x+2}(x+2)}=3(x+2)",
+     "after": "\\x{15}=3(x+2)",
+     "legal": "a nonzero number divided by itself is one"
+    },
+    {
+     "do": "Divide both sides by 3.",
+     "kind": "both sides",
+     "before": "15=3(x+2)",
+     "after": "\\frac{15}{\\x{3}}=\\frac{3(x+2)}{\\x{3}}",
+     "op": "\\div 3",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Work out the quotients.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{15}{3}}=\\x{\\frac{3(x+2)}{3}}",
+     "after": "\\x{5}=\\x{x+2}",
+     "legal": "$15=3\\cdot 5$ and the factor of 3 cancels on the right"
+    },
+    {
+     "do": "Subtract 2 from both sides.",
+     "kind": "both sides",
+     "before": "5=x+2",
+     "after": "5\\x{-2}=x+2\\x{-2}",
+     "op": "-2",
+     "legal": "subtracting the same number preserves equality"
+    },
+    {
+     "do": "Read off the input.",
+     "kind": "evaluate",
+     "before": "\\x{5-2}=\\x{x+2-2}",
+     "after": "\\x{3}=\\x{x}",
+     "legal": "$5-2=3$ and subtracting 2 undoes adding 2"
+    }
+   ],
+   "end": "Check $x=3$ in the original fraction: $15/(3+2)=15/5=3$."
+  },
+  {
+   "title": "A canceled factor still leaves an exclusion",
+   "problem": "Solve $\\frac{x^2-25}{x-5}=10$. Keep $x=5$ out from the start.",
+   "given": "x\\ne 5",
+   "answers": [],
+   "none": true,
+   "steps": [
+    {
+     "do": "Factor the numerator.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{x^2-25}}{x-5}=10",
+     "after": "\\frac{\\x{(x-5)(x+5)}}{x-5}=10",
+     "legal": "the middle terms in the product cancel and $5^2=25$"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{(x-5)(x+5)}{x-5}}=10",
+     "after": "\\x{x+5}=10",
+     "legal": "$x-5$ is nonzero on the allowed inputs",
+     "then": "Keep your note that $x\\ne 5$. The shorter line no longer shows where the denominator was."
+    },
+    {
+     "do": "Subtract 5 from both sides.",
+     "kind": "both sides",
+     "before": "x+5=10",
+     "after": "x+5\\x{-5}=10\\x{-5}",
+     "op": "-5",
+     "legal": "subtracting the same number preserves equality"
+    },
+    {
+     "do": "Find the only candidate.",
+     "kind": "evaluate",
+     "before": "\\x{x+5-5}=\\x{10-5}",
+     "after": "\\x{x}=\\x{5}",
+     "legal": "subtracting 5 undoes adding 5 and $10-5=5$"
+    }
+   ],
+   "end": "There is no solution: the only candidate gives $0/0$ in the original fraction, which is undefined."
+  },
+  {
+   "title": "Test the intervals, then the ends",
+   "problem": "Solve $\\frac{x+3}{x-4}\\le 0$.",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "0"
+    }
+   ],
+   "answer": "$-3\\le x<4$",
+   "steps": [
+    {
+     "do": "Separate negative values from zero.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x+3}{x-4}\\le 0}",
+     "after": "\\x{\\frac{x+3}{x-4}<0\\text{ or }\\frac{x+3}{x-4}=0}",
+     "legal": "a defined real number is at most zero exactly when it is negative or zero",
+     "then": "Mark $-3$, where the top is zero, and $4$, where the bottom is zero. Neither linear factor can change sign inside any of the three open intervals."
+    },
+    {
+     "do": "Test the open intervals for the strict inequality.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x+3}{x-4}<0}\\text{ or }\\frac{x+3}{x-4}=0",
+     "after": "\\x{-3<x<4}\\text{ or }\\frac{x+3}{x-4}=0",
+     "legal": "the quotient has a constant sign on each open interval and only the middle test gives a negative value",
+     "then": "At $-4$ you get $(-1)/(-8)=1/8$. At $0$ you get $3/(-4)=-3/4$. At $5$ you get $8/1=8$. Neither boundary gives a negative value."
+    },
+    {
+     "do": "Check the zero separately.",
+     "kind": "rewrite",
+     "before": "-3<x<4\\text{ or }\\x{\\frac{x+3}{x-4}=0}",
+     "after": "-3<x<4\\text{ or }\\x{x=-3}",
+     "legal": "the numerator vanishes only at $-3$ and the denominator there is $-7$"
+    },
+    {
+     "do": "Join the middle interval to its left end.",
+     "kind": "rewrite",
+     "before": "\\x{-3<x<4\\text{ or }x=-3}",
+     "after": "\\x{-3\\le x<4}",
+     "legal": "adding the left endpoint changes only the left comparison"
+    }
+   ],
+   "end": "The answer is $-3\\le x<4$: the original fraction gives $0/(-7)=0$ at the included end and $7/0$ is undefined at the excluded end."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Solve $\\frac{28}{x-1}=7$.",
+   "given": "x\\ne 1",
+   "lines": [
+    "\\frac{28}{x-1}=7",
+    "\\frac{28}{x-1}\\x{(x-1)}=7\\x{(x-1)}",
+    "28=7(x-1)",
+    "4=x-1",
+    "5=x"
+   ],
+   "move": "Notice the fraction equals a number. Once you rule out $1$, you can multiply by $x-1$ even if you do not know its sign.",
+   "answers": [
+    {
+     "x": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\frac{2x+9}{x+6}=\\frac{17}{x+6}$.",
+   "given": "x\\ne -6",
+   "lines": [
+    "\\frac{2x+9}{x+6}=\\frac{17}{x+6}",
+    "\\x{2x+9}=\\x{17}",
+    "2x=8",
+    "x=4"
+   ],
+   "move": "Both denominators are the same. For $x\\ne -6$, multiplying both sides by that denominator leaves just the numerators.",
+   "answers": [
+    {
+     "x": "4"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\frac{x^2-49}{x+7}=4$.",
+   "given": "x\\ne -7",
+   "lines": [
+    "\\frac{x^2-49}{x+7}=4",
+    "\\frac{\\x{(x-7)(x+7)}}{x+7}=4",
+    "x-7=4",
+    "x=11"
+   ],
+   "move": "Look for a difference of squares above the bar. Factoring shows what you may cancel for $x\\ne -7$.",
+   "answers": [
+    {
+     "x": "11"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $\\frac{18}{x}<-3$ for negative $x$.",
+   "given": "x<0",
+   "lines": [
+    "\\frac{18}{x}<-3",
+    "\\x{18>-3x}",
+    "\\frac{18}{-3}<\\frac{-3x}{-3}",
+    "-6<x",
+    "-6<x<0"
+   ],
+   "move": "You already know the sign of $x$. Multiplying by it reverses the comparison. Keep the given restriction when you finish.",
+   "answers": [
+    {
+     "x": "-3"
+    }
+   ],
+   "answer": "$-6<x<0$"
+  },
+  {
+   "problem": "Solve $\\frac{x-8}{x^2+1}\\ge 0$.",
+   "lines": [
+    "\\frac{x-8}{x^2+1}\\ge 0",
+    "\\x{x-8}\\ge 0",
+    "x-8+8\\ge 0+8",
+    "x\\ge 8"
+   ],
+   "move": "A real square is at least zero, so $x^2+1$ is always positive. You can clear it without splitting into cases.",
+   "answers": [
+    {
+     "x": "8"
+    },
+    {
+     "x": "9"
+    }
+   ],
+   "answer": "$x\\ge 8$"
+  },
+  {
+   "problem": "A pump delivers 72 liters in 9 minutes at a constant rate, with no pauses. How many liters does it deliver per minute? Let $r$ be its rate and $t$ its running time in minutes.",
+   "given": "r>0",
+   "lines": [
+    "t=\\frac{72}{r} \\\\ t=9",
+    "\\x{9}=\\frac{72}{r} \\\\ t=9",
+    "9r=72 \\\\ t=9",
+    "r=8 \\\\ t=9"
+   ],
+   "move": "Name the rate $r$. The first row writes time as volume divided by rate. Put the measured time in place of $t$.",
+   "answers": [
+    {
+     "r": "8",
+     "t": "9"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "clear-denominators",
+  "cancel",
+  "difference-of-squares",
+  "both-add",
+  "both-divide",
+  "flip-sign"
+ ],
+ "paper": [
+  {
+   "problem": "Solve $\\frac{42}{x+8}=6$.",
+   "level": "easy",
+   "check": "\\frac{42}{x+8}=6",
+   "answers": [
+    {
+     "x": "-1"
+    }
+   ],
+   "hints": [
+    "Which input would make the denominator zero?",
+    "After you clear the denominator, what must $x+8$ equal?"
+   ],
+   "answer": "$x=-1$, since $42/7=6$."
+  },
+  {
+   "problem": "Solve $\\frac{3x-2}{x+9}=0$.",
+   "level": "easy",
+   "check": "\\frac{3x-2}{x+9}=0",
+   "answers": [
+    {
+     "x": "\\frac{2}{3}"
+    }
+   ],
+   "hints": [
+    "Which part of a fraction has to vanish for its value to be zero?",
+    "Check that the other part is defined and nonzero at your candidate."
+   ],
+   "answer": "$x=\\frac{2}{3}$. The numerator is zero and the denominator is $29/3$."
+  },
+  {
+   "problem": "Solve $\\frac{x^2-81}{x+9}=-18$.",
+   "level": "medium",
+   "check": "\\frac{x^2-81}{x+9}=-18",
+   "answers": [],
+   "none": true,
+   "hints": [
+    "Record the excluded input before you factor.",
+    "Compare the candidate from the shorter equation with your exclusion."
+   ],
+   "answer": "No solution. For $x\\ne -9$ the equation becomes $x-9=-18$, but its only candidate is $-9$."
+  },
+  {
+   "problem": "Solve $\\frac{x-6}{x+2}\\ge 0$.",
+   "level": "medium",
+   "check": "\\frac{x-6}{x+2}\\ge 0",
+   "answers": [
+    {
+     "x": "-3"
+    },
+    {
+     "x": "6"
+    },
+    {
+     "x": "7"
+    }
+   ],
+   "hints": [
+    "Mark where the top and bottom vanish. Which mark can belong to the answer?",
+    "Test the sign between the marks and on either side. You want matching signs or an allowed zero."
+   ],
+   "answer": "$x<-2$ or $x\\ge 6$. The signs match on the two outer intervals, and only $6$ gives zero."
+  },
+  {
+   "problem": "Solve $\\frac{12}{x-7}>2$.",
+   "level": "medium",
+   "check": "\\frac{12}{x-7}>2",
+   "answers": [
+    {
+     "x": "10"
+    }
+   ],
+   "hints": [
+    "Can you put zero on the right without multiplying by $x-7$?",
+    "Write the left side over one denominator. Find where its numerator and denominator change sign."
+   ],
+   "answer": "$7<x<13$. Subtracting 2 gives $(26-2x)/(x-7)>0$. Only on this interval are the two signs alike."
+  },
+  {
+   "problem": "Find all real $x$ for which $\\frac{x^2+49}{(x+7)^2}=\\frac{1}{2}$.",
+   "level": "exam",
+   "check": "\\frac{x^2+49}{(x+7)^2}=\\frac{1}{2}",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "hints": [
+    "Set aside the input that makes the squared denominator zero. Clear the fractions and compare the two quadratics.",
+    "Gather the terms on one side. Do the first and last terms suggest a square?"
+   ],
+   "answer": "$x=7$. For $x\\ne -7$, clearing gives $2x^2+98=x^2+14x+49$, so $(x-7)^2=0$.",
+   "think": {
+    "understand": [
+     "Why must you set aside $-7$ before comparing $x^2+49$ with half of $(x+7)^2$?",
+     "At $-7$ the denominator is zero, so there is no fraction to compare."
+    ],
+    "plan": [
+     "After clearing the fractions, how could you tell when $2(x^2+49)$ and $(x+7)^2$ are equal?",
+     "Find where their difference is zero. Then look for a square in the resulting expression."
+    ],
+    "carry": [
+     "Why does $(x-7)^2=0$ leave only one input rather than two?",
+     "The only real number whose square is zero is zero itself. Both factors are $x-7$."
+    ],
+    "look": [
+     "Could the same fraction ever be less than $1/2$?",
+     "Subtracting $1/2$ gives $(x-7)^2/[2(x+7)^2]$. The top is nonnegative and the bottom is positive for $x\\ne -7$, so the answer is no."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want to multiply $\\frac{9}{x-6}<2$ by $x-6$. Which instruction is valid on every input in the original domain?",
+   "choices": [
+    "Keep the comparison on both intervals.",
+    "Reverse the comparison on both intervals.",
+    "Reverse for $x<6$ and keep for $x>6$.",
+    "Keep for $x<6$ and reverse for $x>6$."
+   ],
+   "right": 3,
+   "why": "The multiplier is negative to the left of 6 and positive to the right. At 6 the fraction has no value."
+  },
+  {
+   "kind": "choose",
+   "problem": "$\\frac{x^2-36}{x-6}=12$",
+   "ask": "Which answer survives the check in the original equation?",
+   "choices": [
+    "$x=6$",
+    "$x=-6$",
+    "$x=6$ or $x=-6$",
+    "No solution"
+   ],
+   "right": 4,
+   "why": "For $x\\ne 6$ the left side is $x+6$. Its only candidate is 6, which gives a zero denominator."
+  },
+  {
+   "kind": "choose",
+   "problem": "$\\frac{x+1}{x-8}\\le 0$",
+   "ask": "Which interval contains exactly the inputs that satisfy the inequality?",
+   "choices": [
+    "$-1<x<8$",
+    "$-1\\le x<8$",
+    "$-1<x\\le 8$",
+    "$-1\\le x\\le 8$"
+   ],
+   "right": 2,
+   "why": "Between the marks the signs are opposite. At $-1$ the quotient is zero. At $8$ it is undefined."
+  },
+  {
+   "kind": "choose",
+   "problem": "$\\frac{x-9}{x+4}>0$",
+   "ask": "Where is the graph above the horizontal axis?",
+   "choices": [
+    "$x<-4$ or $x>9$",
+    "$-4<x<9$",
+    "$x>9$ only",
+    "$x<-4$ or $x\\ge 9$"
+   ],
+   "right": 1,
+   "why": "For $x<-4$ both factors are negative. For $x>9$ both are positive. At $9$ the graph is on the axis, so that input does not count."
+  }
+ ]
+}

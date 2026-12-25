@@ -1,0 +1,495 @@
+{
+ "kind": "section",
+ "section": "12.6",
+ "topic": "Maxima and Minima",
+ "skill": "find an extreme value and show where it happens",
+ "goal": "Show that a value is as low or as high as possible, then find an allowed input that gives it. If no input is best, show why.",
+ "useful": {
+  "why": "Trying a few inputs can give you a promising value. A bound tells you how that value compares with every input you did not try.",
+  "when": "Look for a bound when you see “at least,” “at most,” “smallest,” or “largest.” Read the allowed inputs before you try to make the bound an equality.",
+  "where": [
+   [
+    "Calibration",
+    "Suppose a dial takes any real setting from $0$ to $10$, and its error score is $(t-6)^2+4$. You can find the lowest score and the setting that gives it."
+   ],
+   [
+    "Garden planning",
+    "You have $36$ meters of edging for all four sides of a rectangle. If you can cut any positive lengths without waste, you can find the largest area and the side lengths that give it."
+   ],
+   [
+    "Measurement",
+    "A point lies on a circular track of radius $7$ centered at the origin. A sensor reads $2x+y$ in these coordinates. If every point on the track is accessible, you can find the highest reading and where to take it."
+   ]
+  ],
+  "without": "You might report a value that no allowed input gives, or stop at an input without saying what value it gives."
+ },
+ "idea": "\\p{bound}{f(x)\\ge b\\text{ for all }x\\in D}\\qquad \\p{hit}{a\\in D,\\ f(a)=b}\\qquad\\Longrightarrow\\qquad\\p{result}{\\min_{x\\in D}f(x)=b}",
+ "inwords": "If every allowed input gives at least $b$, and an allowed input $a$ gives exactly $b$, then $b$ is the minimum. For a maximum, every allowed input must give at most the value you reach.",
+ "pieces": [
+  {
+   "id": "domain",
+   "tex": "x\\in D",
+   "name": "allowed inputs",
+   "means": "The set $D$ tells you which inputs count, including whether you may use an endpoint."
+  },
+  {
+   "id": "bound",
+   "tex": "f(x)\\ge b\\text{ for all }x\\in D",
+   "name": "lower bound",
+   "means": "For every input in $D$, the output is at least $b$."
+  },
+  {
+   "id": "hit",
+   "tex": "a\\in D,\\ f(a)=b",
+   "name": "equality at an allowed input",
+   "means": "You have checked both that $a$ belongs to $D$ and that its output is $b$."
+  },
+  {
+   "id": "result",
+   "tex": "\\min_{x\\in D}f(x)=b",
+   "name": "minimum value",
+   "means": "The smallest output is $b$. The input $a$ tells you where it happens."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "domain"
+   ],
+   "to": "bound",
+   "how": "Use a fact that holds on the whole domain, such as a real square being at least zero, to bound the output."
+  },
+  {
+   "from": [
+    "domain",
+    "bound"
+   ],
+   "to": "hit",
+   "how": "Try making the bound an equality. Check any input you find against the original domain."
+  },
+  {
+   "from": [
+    "bound",
+    "hit"
+   ],
+   "to": "result",
+   "how": "You have ruled out smaller outputs and found one equal to the bound. Name that output as the minimum."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "result"
+   ],
+   "to": "bound",
+   "how": "If $b$ is the minimum, no allowed input can give less than $b$."
+  },
+  {
+   "from": [
+    "result"
+   ],
+   "to": "hit",
+   "how": "A claimed minimum needs an input that reaches it. Ask which allowed input gives exactly $b$."
+  }
+ ],
+ "links": [
+  {
+   "to": "5.3",
+   "why": "The square in vertex form gives a bound for a quadratic. Here you also check whether the domain includes the vertex."
+  },
+  {
+   "to": "12.5",
+   "why": "When a sum of squares is fixed, the Cauchy-Schwarz inequality can bound a linear expression. Its equality condition helps you find an input to test."
+  },
+  {
+   "to": "15.4",
+   "why": "Here you can rule out a minimum by finding a smaller rival for each input. Section 15.4 studies how to compare outputs as the input increases."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A square with room to reach zero",
+   "problem": "Find the minimum of $(x-8)^2+3$ for real $x$, and say where it happens.",
+   "answers": [
+    {
+     "x": "8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Start with the square. Add the same $3$ that you see in the problem.",
+     "kind": "both sides",
+     "before": "(x-8)^2\\ge 0",
+     "after": "(x-8)^2\\x{+3}\\ge 0\\x{+3}",
+     "op": "+3",
+     "legal": "a real square is nonnegative and adding the same number preserves order"
+    },
+    {
+     "do": "Read the new lower bound.",
+     "kind": "evaluate",
+     "before": "(x-8)^2+3\\ge \\x{0+3}",
+     "after": "(x-8)^2+3\\ge \\x{3}",
+     "legal": "adding zero leaves the number unchanged",
+     "then": "To reach $3$, you need the square to be zero. That means $x-8=0$, so try $x=8$."
+    }
+   ],
+   "end": "The real input $8$ is allowed and gives $(8-8)^2+3=3$, so the minimum is $3$ at $x=8$."
+  },
+  {
+   "title": "A bound on a circle",
+   "problem": "Find the maximum of $5x+12y$ given $x^2+y^2=4$, and find a point that gives it.",
+   "given": "x^2+y^2=4",
+   "answers": [
+    {
+     "x": "\\frac{10}{13}",
+     "y": "\\frac{24}{13}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Pair $(5,12)$ with $(x,y)$ in the Cauchy-Schwarz inequality. Put the circle condition into the resulting bound.",
+     "kind": "plug in",
+     "before": "(5x+12y)^2\\le (5^2+12^2)\\x{(x^2+y^2)}",
+     "after": "(5x+12y)^2\\le (5^2+12^2)\\x{(4)}",
+     "legal": "the sum of the squares of the two real coordinates is fixed at four"
+    },
+    {
+     "do": "Square the two coefficients.",
+     "kind": "evaluate",
+     "before": "(5x+12y)^2\\le (\\x{5^2}+\\x{12^2})(4)",
+     "after": "(5x+12y)^2\\le (\\x{25}+\\x{144})(4)",
+     "legal": "each square multiplies the coefficient by itself"
+    },
+    {
+     "do": "Add inside the parentheses.",
+     "kind": "evaluate",
+     "before": "(5x+12y)^2\\le \\x{(25+144)}(4)",
+     "after": "(5x+12y)^2\\le \\x{169}(4)",
+     "legal": "the two squared coefficients sum to $169$"
+    },
+    {
+     "do": "Multiply to get the bound on the square.",
+     "kind": "evaluate",
+     "before": "(5x+12y)^2\\le \\x{169(4)}",
+     "after": "(5x+12y)^2\\le \\x{676}",
+     "legal": "four times $169$ is $676$"
+    },
+    {
+     "do": "Read the bound on the size of the expression.",
+     "kind": "rewrite",
+     "before": "\\x{(5x+12y)^2}\\le \\x{676}",
+     "after": "\\x{|5x+12y|}\\le \\x{26}",
+     "legal": "both sides are nonnegative and the square root of a real square is its absolute value",
+     "then": "So $5x+12y$ is at most $26$. Cauchy-Schwarz gives equality when one pair is a multiple of the other. Write $(x,y)=(5t,12t)$. Then $5x+12y=25t+144t=169t$, so choose $t>0$ for the upper bound. The circle requires $(5t)^2+(12t)^2=4$, or $169t^2=4$. Since $t>0$, you get $13t=2$ and $t=2/13$."
+    }
+   ],
+   "end": "The point $(10/13,24/13)$ is allowed since $(100+576)/169=4$, and it gives $(50+288)/13=26$, so the maximum is $26$."
+  },
+  {
+   "title": "A smaller rival for every input",
+   "problem": "Does $x^2+3$ have a minimum for $x>0$? The square gives a lower bound of $3$, but equality would need the excluded input $0$.",
+   "given": "x>0",
+   "answers": [],
+   "none": true,
+   "steps": [
+    {
+     "do": "Pick any allowed $x$. Try half that input and compare the squared parts.",
+     "kind": "rewrite",
+     "before": "0<\\frac{x}{2} \\\\ \\x{\\frac{1}{4}x^2}<x^2",
+     "after": "0<\\frac{x}{2} \\\\ \\x{\\frac{x^2}{2^2}}<x^2",
+     "legal": "half of a positive input is positive and dividing its square by $2^2$ gives one quarter of that square",
+     "then": "Here $x^2>0$, so one quarter of $x^2$ is strictly less than $x^2$."
+    },
+    {
+     "do": "Write the smaller square using its input.",
+     "kind": "rewrite",
+     "before": "0<\\frac{x}{2} \\\\ \\x{\\frac{x^2}{2^2}}<x^2",
+     "after": "0<\\frac{x}{2} \\\\ \\x{\\left(\\frac{x}{2}\\right)^2}<x^2",
+     "legal": "squaring a fraction squares its numerator and its nonzero denominator"
+    },
+    {
+     "do": "Add $3$ to compare the actual outputs.",
+     "kind": "both sides",
+     "before": "0<\\frac{x}{2} \\\\ \\left(\\frac{x}{2}\\right)^2<x^2",
+     "after": "0<\\frac{x}{2} \\\\ \\left(\\frac{x}{2}\\right)^2\\x{+3}<x^2\\x{+3}",
+     "op": "+3",
+     "legal": "adding the same number preserves the strict inequality"
+    }
+   ],
+   "end": "Since $x^2\\ge 0$, $3$ is a lower bound for $x^2+3$; for every allowed $x$, the allowed input $x/2$ gives a smaller output, so there is no minimum."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For real $t$, the score $6+(t+9)^2$ is at least $6$. Where does it reach its minimum?",
+   "lines": [
+    "6+(t+9)^2=6",
+    "\\x{(t+9)^2=0}",
+    "t+9=0",
+    "t=-9"
+   ],
+   "move": "Set the score equal to its bound. Subtract the fixed part so you can see which square must vanish.",
+   "answers": [
+    {
+     "t": "-9"
+    }
+   ]
+  },
+  {
+   "problem": "Find the maximum of $17-(s-4)^2$ for real $s$, and say where it happens.",
+   "lines": [
+    "(s-4)^2\\ge 0",
+    "\\x{-(s-4)^2\\le 0}",
+    "17-(s-4)^2\\le 17+0",
+    "17-(s-4)^2\\le 17"
+   ],
+   "move": "The square is being subtracted. Negate its lower bound and reverse the inequality. When would the subtracted square be zero?",
+   "answers": [
+    {
+     "s": "4"
+    }
+   ],
+   "end": "At $s=4$ you get $17-0^2=17$, so the upper bound is the maximum."
+  },
+  {
+   "problem": "A strip is $22$ cm long. You may mark it at any distance from its left end, including either end. Where should you mark it to minimize the absolute difference between the two lengths?",
+   "given": "0\\le x\\le 22",
+   "lines": [
+    "d=|x-(22-x)| \\\\ d=0",
+    "d=|\\x{x-22+x}| \\\\ d=0",
+    "d=|2x-22| \\\\ d=0",
+    "2x-22=0 \\\\ d=0",
+    "x=11 \\\\ d=0"
+   ],
+   "move": "Name the distance from the left end $x$ and the absolute difference in lengths $d$. An absolute value is at least zero, so test equality. Keep the minus on the whole right piece.",
+   "answers": [
+    {
+     "x": "11",
+     "d": "0"
+    }
+   ]
+  },
+  {
+   "problem": "Given $u^2+v^2=25$, find the largest value of $4u-3v$.",
+   "given": "u^2+v^2=25",
+   "lines": [
+    "(4u-3v)^2\\le (4^2+(-3)^2)(u^2+v^2)",
+    "(4u-3v)^2\\le (4^2+(-3)^2)\\x{(25)}",
+    "(4u-3v)^2\\le 25(25)",
+    "(4u-3v)^2\\le 625",
+    "|4u-3v|\\le 25"
+   ],
+   "move": "The circle fixes the second factor in the Cauchy-Schwarz bound. Once you have the bound, look for a positive multiple of the coefficient pair on this circle.",
+   "answers": [
+    {
+     "u": "4",
+     "v": "-3"
+    }
+   ],
+   "end": "The coefficient pair $(4,-3)$ itself lies on the circle since $16+9=25$. It gives $4(4)-3(-3)=25$, so the maximum is $25$."
+  },
+  {
+   "problem": "Find the minimum of $r^2-14r+60$ for real $r$.",
+   "lines": [
+    "r^2-14r+60",
+    "r^2-14r+\\x{49+11}",
+    "(r-7)^2+11"
+   ],
+   "move": "Half the linear coefficient is $-7$. Split off its square to make a complete square. When can the completed square be zero?",
+   "answers": [
+    {
+     "r": "7"
+    }
+   ],
+   "end": "The square cannot lower the value below $11$. At $r=7$ it vanishes, so the minimum is $11$."
+  },
+  {
+   "problem": "On $z\\ge 6$, find the minimum of $(z-2)^2$.",
+   "given": "z\\ge 6",
+   "lines": [
+    "z\\ge 6",
+    "\\x{z-2\\ge 6-2}",
+    "z-2\\ge 4",
+    "(z-2)^2\\ge 16"
+   ],
+   "move": "The input $2$ is outside this domain. Bound the quantity inside the square instead. After subtracting $2$, check the signs before squaring the inequality.",
+   "answers": [
+    {
+     "z": "6"
+    }
+   ],
+   "end": "Both sides of $z-2\\ge 4$ are positive, so squaring preserves their order. The allowed endpoint $z=6$ gives $(6-2)^2=16$, the minimum."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-add",
+  "complete-square",
+  "flip-sign",
+  "root-of-square"
+ ],
+ "paper": [
+  {
+   "problem": "For real $p$, the score $7+(p-13)^2$ has a lower bound of $7$. For which values of $p$ does the score reach that bound?",
+   "level": "easy",
+   "hints": [
+    "Which part of the score can vary?",
+    "What must be true inside the parentheses if the square contributes nothing?"
+   ],
+   "check": "7+(p-13)^2=7",
+   "answers": [
+    {
+     "p": "13"
+    }
+   ],
+   "answer": "Only $p=13$ gives $7+0^2=7$, so the minimum is $7$."
+  },
+  {
+   "problem": "For real $q$, the expression $23-|q+6|$ cannot exceed $23$. For which values of $q$ does it reach $23$?",
+   "level": "easy",
+   "hints": [
+    "How much can you subtract without lowering the score?",
+    "An absolute value measures distance from zero. When is that distance zero?"
+   ],
+   "check": "23-|q+6|=23",
+   "answers": [
+    {
+     "q": "-6"
+    }
+   ],
+   "answer": "Equality requires $q+6=0$. At $q=-6$ the expression is $23$, its maximum."
+  },
+  {
+   "problem": "For real $h$, solve $h^2+12h+41=5$. Show why no input gives a value below $5$.",
+   "level": "medium",
+   "hints": [
+    "Can you write the first two terms as part of a square?",
+    "Compare the constant in $(h+6)^2$ with $41$."
+   ],
+   "check": "h^2+12h+41=5",
+   "answers": [
+    {
+     "h": "-6"
+    }
+   ],
+   "answer": "The expression is $(h+6)^2+5$, so it is at least $5$. At $h=-6$ it equals $5$."
+  },
+  {
+   "problem": "A carriage can stop at any position $a\\ge 9$ on a straight rail marked in meters. Its score is $(a-5)^2$. Which allowed stop gives a score of $16$? Show that no allowed stop gives a lower score.",
+   "given": "a\\ge 9",
+   "level": "medium",
+   "hints": [
+    "Is the stop that would give zero on this rail?",
+    "Use the nearest allowed stop to bound the positive distance $a-5$."
+   ],
+   "check": "(a-5)^2=16",
+   "answers": [
+    {
+     "a": "9"
+    }
+   ],
+   "answer": "The distance $a-5$ is at least $4$. Its square is at least $16$, and the allowed stop $a=9$ gives $16$."
+  },
+  {
+   "problem": "For $t>0$, can the expression $11-t$ reach $11$? Does it have a maximum? Explain your answers.",
+   "given": "t>0",
+   "level": "medium",
+   "hints": [
+    "Which input would equality require?",
+    "Given a positive amount to subtract, can you subtract a smaller positive amount instead?"
+   ],
+   "check": "11-t=11",
+   "answers": [],
+   "none": true,
+   "answer": "Equality needs $t=0$, which is excluded. For each $t>0$, you may use $t/2>0$ instead. Then $11-t/2>11-t$, so no maximum exists."
+  },
+  {
+   "problem": "On the circle $(x-7)^2+(y+4)^2=50$, prove that the largest possible value of $x+y$ is $13$. Find every point on the circle where the sum reaches that value.",
+   "level": "exam",
+   "given": "(x-7)^2+(y+4)^2=50",
+   "hints": [
+    "Which two offsets have a fixed sum of squares?",
+    "Compare the square of the sum of the offsets with twice their sum of squares. When is there equality?"
+   ],
+   "check": "(x-7)^2+(y+4)^2=50 \\\\ x+y=13",
+   "answers": [
+    {
+     "x": "12",
+     "y": "1"
+    }
+   ],
+   "answer": "Write $u=x-7$ and $v=y+4$. Then $x+y=3+u+v$. Since $(u+v)^2\\le 2(u^2+v^2)=100$, you have $u+v\\le 10$ and $x+y\\le 13$. Equality requires $u=v$ and $u+v=10$, so both offsets are $5$. The point $(12,1)$ gives $25+25=50$ and $12+1=13$.",
+   "think": {
+    "understand": [
+     "What does the $50$ measure relative to $(7,-4)$?",
+     "It is the sum of the squared horizontal and vertical offsets from that point."
+    ],
+    "plan": [
+     "How could the fixed $50$ help you bound $x+y$?",
+     "Set $u=x-7$ and $v=y+4$. Then $x+y=3+u+v$. Cauchy-Schwarz bounds $(u+v)^2$ using the known $u^2+v^2$."
+    ],
+    "carry": [
+     "Why do the offsets on this circle have to match to reach $x+y=13$?",
+     "The offsets must sum to $10$. Then $(u+v)^2=100=2(u^2+v^2)$, so Cauchy-Schwarz has equality. The pair $(u,v)$ must be a multiple of $(1,1)$."
+    ],
+    "look": [
+     "If the circle instead had $(x-7)^2+(y+4)^2=8$, what would the largest $x+y$ be?",
+     "The offset sum is at most $\\sqrt{2\\cdot8}=4$. Offsets $(2,2)$ give the point $(9,-2)$, so the maximum is $7$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "What is the minimum value?",
+   "problem": "$(w-14)^2+6$ for real $w$",
+   "choices": [
+    "$14$",
+    "$6$",
+    "$0$",
+    "$-14$"
+   ],
+   "right": 2,
+   "why": "At $w=14$ the square is zero. The whole expression still includes $6$, and no real square can lower it."
+  },
+  {
+   "kind": "method",
+   "problem": "You proved $g(t)\\le 19$ for every allowed $t$. Which further check proves that $19$ is the maximum?",
+   "choices": [
+    "Find an allowed input giving $18.99$.",
+    "Check that the formula gives $19$ at an excluded endpoint.",
+    "Find an allowed input giving $19$.",
+    "Show that $20$ is also an upper bound."
+   ],
+   "right": 3,
+   "why": "You already know no output is larger. You still need to reach $19$ within the domain."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which conclusion holds?",
+   "problem": "$8+s^2$ on $s>0$",
+   "choices": [
+    "The minimum is $8$ at $s=0$.",
+    "There is no lower bound.",
+    "The minimum is $9$ at $s=1$.",
+    "There is a lower bound of $8$ but no minimum."
+   ],
+   "right": 4,
+   "why": "Every output exceeds $8$. For any allowed $s$, the smaller positive input $s/2$ has a smaller square, so no input gives the least output."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which point reaches the maximum of $3x+4y$?",
+   "problem": "$x^2+y^2=100$",
+   "choices": [
+    "$(6,8)$",
+    "$(3,4)$",
+    "$(-6,-8)$",
+    "$(8,6)$"
+   ],
+   "right": 1,
+   "why": "The squared output is at most $25\\cdot100=2500$, so the output is at most $50$. The point $(6,8)$ lies on the circle and gives $18+32=50$."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "title": "Differentiate (3x + 1)²",
- "useful": {"why": "The quotient rule gives the slope of one changing thing divided by another.", "when": "Reach for it when the variable is on the bottom as well as the top."},
+ "useful": {"why": "The chain rule multiplies the slope of the outside function by the slope of the inside function.", "when": "Use it here because the square has 3x + 1 inside it."},
  "problem": "$$y = (3x+1)^2 \\qquad y' = \\ ?$$",
  "answer": {
   "title": "Check",

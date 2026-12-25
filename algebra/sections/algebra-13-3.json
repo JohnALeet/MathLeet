@@ -6,7 +6,7 @@
  "goal": "Use exponent rules to explain the product, quotient and power rules for logs. Change the base of a log and recognize when a log must stay together.",
  "useful": {
   "why": "A log tells you an exponent. If you know the exponents for two factors, you can find the exponent for their product without multiplying the factors first.",
-  "when": "Look just inside the log. Is the last operation a multiplication, a division or a power? If you see addition, keep the sum together. Before you split a log, check that each new log has a positive input.",
+  "when": "Look just inside the log. Is the last operation a multiplication, a division or a power? Don't split a log at a plus sign. If a sum is one factor of a product, split the product and keep the sum as one input. Before you split a log, check that each new log has a positive input.",
   "where": [
    [
     "Sound",
@@ -42,7 +42,7 @@
    "id": "sum",
    "tex": "\\p{sum}{2+3}",
    "name": "the sum of the logs",
-   "means": "The first exponent is the log of 49. The second is the log of 343."
+   "means": "The first exponent is $\\log_7(49)$, and the second is $\\log_7(343)$."
   }
  ],
  "ladder": [
@@ -99,14 +99,16 @@
      "kind": "plug in",
      "before": "\\log_b(\\x{M}N)",
      "after": "\\log_b(\\x{b^{\\log_b(M)}}N)",
-     "legal": "a positive number equals the base raised to its log when the base is positive and different from one"
+     "legal": "a positive number equals the base raised to its log when the base is positive and different from one",
+     "then": "In the shorter names, that is $M=b^p$, with $p=\\log_b(M)$."
     },
     {
      "do": "Write the second factor as a power of the same base.",
      "kind": "plug in",
      "before": "\\log_b(b^{\\log_b(M)}\\x{N})",
      "after": "\\log_b(b^{\\log_b(M)}\\x{b^{\\log_b(N)}})",
-     "legal": "the second factor is positive too, so its log gives its exponent"
+     "legal": "the second factor is positive too, so its log gives its exponent",
+     "then": "The same again: $N=b^q$, with $q=\\log_b(N)$."
     },
     {
      "do": "Multiply the powers inside the log.",
@@ -128,7 +130,7 @@
   },
   {
    "title": "Divide the powers in order",
-   "problem": "For $625=5^4$ and $25=5^2$, the quotient is $5^4/5^2=5^{4-2}$. Its log is $4-2$. Now let $M>0$ and $N>0$, with $b>0$ and $b\\ne1$. Expand $\\log_b(M/N)$.",
+   "problem": "For $625=5^4$ and $25=5^2$, the quotient is $5^4/5^2=5^{4-2}$. Its base five log is $4-2$. Now let $M>0$ and $N>0$, with $b>0$ and $b\\ne1$. Expand $\\log_b(M/N)$.",
    "given": "M>0, N>0, b>0, b\\ne1",
    "answers": [],
    "steps": [
@@ -195,7 +197,7 @@
   },
   {
    "title": "Measure the same exponent in another base",
-   "problem": "To find $\\log_9(27)$ using base three, notice that $27=3^3$ and $9=3^2$. Each power of nine counts for two powers of three, so you need $3/2$ powers of nine. Now change $\\log_b(M)$ to base $c$. You need $M>0$. Both bases must be positive and different from one.",
+   "problem": "To find $\\log_9(27)$ using base three, notice that $27=3^3$ and $9=3^2$. If $9^t=27$, then $(3^2)^t=3^3$. The exponents give $2t=3$, so $t=3/2$. Now change $\\log_b(M)$ to base $c$. You need $M>0$. Both bases must be positive and different from one.",
    "given": "M>0, b>0, b\\ne1, c>0, c\\ne1",
    "answers": [],
    "steps": [
@@ -413,7 +415,7 @@
    "level": "exam",
    "hints": [
     "Which power of five is the old base?",
-    "The numerator of your change of base fraction uses the old input. Which power of five is less than one?"
+    "The numerator is the base five log of the old input. What exponent on five gives exactly $1/25$?"
    ],
    "answer": "$-\\frac{2}{3}$",
    "check": [
@@ -468,7 +470,7 @@
    "choices": [
     "$\\frac{\\log_7(11)}{\\log_7(17)}$",
     "$\\log_7(17)-\\log_7(11)$",
-    "$\\log_7(17/11)$",
+    "$\\frac{\\log_7(17)}{11}$",
     "$\\frac{\\log_7(17)}{\\log_7(11)}$"
    ],
    "right": 4,

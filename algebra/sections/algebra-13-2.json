@@ -93,7 +93,7 @@
   },
   {
    "to": "2.4",
-   "why": "Inverse functions exchange input and output. A logarithm takes the output of a power function and returns its input exponent."
+   "why": "Inverse functions exchange input and output. A logarithm takes the output of an exponential function, such as $2^x$, and returns the exponent that went in."
   }
  ],
  "examples": [
@@ -149,7 +149,7 @@
    "end": "The answer to $\\log_2 32$ is 5 because $2^5=32$."
   },
   {
-   "title": "A reciprocal needs a negative exponent",
+   "title": "Rewrite $1/5^2$ as a power of 5",
    "problem": "Evaluate $\\log_5\\frac{1}{25}$. The base 5 exceeds 1 and the fraction is positive.",
    "answers": [],
    "steps": [
@@ -242,7 +242,7 @@
  ],
  "starts": [
   {
-   "problem": "Solve $\\log_3 x=4$. The base 3 exceeds 1 and the input $x$ must be positive.",
+   "problem": "Solve $\\log_3 x=4$. The base 3 exceeds 1.",
    "given": "x > 0",
    "lines": [
     "\\log_3 x=4",
@@ -257,7 +257,7 @@
    ]
   },
   {
-   "problem": "Solve $\\log_x 49=2$. The input 49 is positive. The base $x$ must be positive and different from 1.",
+   "problem": "Solve $\\log_x 49=2$. Then check which candidates are allowed as the base of a logarithm.",
    "given": "x > 0 \\text{ and } x \\ne 1",
    "lines": [
     "\\log_x 49=2",
@@ -290,7 +290,7 @@
     "\\log_{11}\\x{(11^0)}",
     "\\x{0}"
    ],
-   "move": "You want the exponent that gives 1. Recall what a nonzero base gives when its exponent is zero.",
+   "move": "Start with $11^2=121$ and $11^1=11$. Lowering the exponent by one divides the result by 11. What exponent gets you to 1?",
    "answers": []
   },
   {
@@ -343,7 +343,7 @@
    "answer": "$3$"
   },
   {
-   "problem": "Solve $\\log_{12} x=2$. The base exceeds 1 and $x$ must be positive.",
+   "problem": "Solve $\\log_{12} x=2$. The base exceeds 1.",
    "given": "x > 0",
    "level": "easy",
    "hints": [
@@ -372,7 +372,7 @@
    "answer": "$-3$"
   },
   {
-   "problem": "Solve $\\log_x 121=2$. The input is positive. Keep only a positive base different from 1.",
+   "problem": "Solve $\\log_x 121=2$. Check each candidate in the original logarithm.",
    "given": "x > 0 \\text{ and } x \\ne 1",
    "level": "medium",
    "hints": [
@@ -392,7 +392,7 @@
    "level": "exam",
    "hints": [
     "What smaller base can you use to write both numbers?",
-    "Call the missing exponent $t$. In $(3^3)^t=3^2$, what must be equal?"
+    "Call the missing exponent $t$. In $(3^3)^t=3^2$, write the left side as a single power of 3. Then compare the exponents on 3."
    ],
    "check": [
     "\\log_{27}9",
@@ -401,7 +401,7 @@
    "answer": "$\\frac{2}{3}$"
   },
   {
-   "problem": "Solve $\\log_x\\frac{1}{16}=-\\frac{4}{3}$. The fraction inside the log is positive. The base must be positive and different from 1.",
+   "problem": "Solve $\\log_x\\frac{1}{16}=-\\frac{4}{3}$. Check that each candidate is allowed as the base of a logarithm.",
    "given": "x > 0 \\text{ and } x \\ne 1",
    "level": "contest",
    "hints": [

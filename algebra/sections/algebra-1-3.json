@@ -21,7 +21,7 @@
     "A boat travels at 17 km/h downstream and 11 km/h upstream relative to the bank. Assume it travels along the current, with the same speed through the water on both trips and a steady current. Adding the speeds cancels the current's contribution, so you can find the boat's speed through the water."
    ]
   ],
-  "without": "You could still get a letter alone and substitute. But with $4x + 3y = 37$ that means fractions in every line. Here you get by with whole numbers almost to the end."
+  "without": "You could still get a letter alone and substitute. In $3x+2y=27$ and $4x+3y=37$, that brings in a fraction. Here you can keep whole numbers."
  },
  "idea": "\\p{keep}{x+y=31} \\\\ \\p{other}{-x+y=7}",
  "inwords": "The first row says that $x + y$ and 31 are the same amount. So you may add $x + y$ on the left of the second row and 31 on its right. The two $x$ terms are opposites, and they disappear.",
@@ -121,7 +121,7 @@
   },
   {
    "to": "1.4",
-   "why": "With three rows, you can cancel the same letter from two rows while keeping the third row to recover that letter later."
+   "why": "With three rows, keep a row that contains the letter you want back later. Use it to cancel that letter from the other two. Once you know the other values, the kept row gives you the last one."
   }
  ],
  "examples": [
@@ -249,7 +249,7 @@
    ],
    "steps": [
     {
-     "do": "Aim for $6y$. Triple the first row.",
+     "do": "The rows have $2y$ and $3y$. Count by twos: 2, 4, 6. Count by threes: 3, 6. Both reach 6, so aim for $6y$ in each row. Start by tripling the first.",
      "kind": "both sides",
      "before": "3x+2y=27 \\\\ 4x+3y=37",
      "after": "\\x{3(3x+2y)}=\\x{3(27)} \\\\ 4x+3y=37",
@@ -489,6 +489,7 @@
     "8x+3y=62 \\\\ 8x+y=42",
     "8x+3y\\x{-(8x+y)}=62\\x{-42} \\\\ 8x+y=42",
     "2y=20 \\\\ 8x+y=42",
+    "y=10 \\\\ 8x+y=42",
     "y=10 \\\\ 8x+10=42",
     "y=10 \\\\ 8x=32",
     "y=10 \\\\ x=4"
@@ -508,6 +509,8 @@
     "x+4y=34 \\\\ \\x{6x-4y}=\\x{64}",
     "(x+4y)+(6x-4y)=34+64 \\\\ 6x-4y=64",
     "7x=98 \\\\ 6x-4y=64",
+    "x=14 \\\\ 6x-4y=64",
+    "x=14 \\\\ 6(14)-4y=64",
     "x=14 \\\\ 84-4y=64",
     "x=14 \\\\ -4y=-20",
     "x=14 \\\\ y=5"
@@ -546,6 +549,7 @@
     "s+c=26 \\\\ s-c=14",
     "s+c=26 \\\\ s-c\\x{+(s+c)}=14\\x{+26}",
     "s+c=26 \\\\ 2s=40",
+    "s+c=26 \\\\ s=20",
     "20+c=26 \\\\ s=20",
     "c=6 \\\\ s=20"
    ],
@@ -632,7 +636,7 @@
    "level": "medium",
    "hints": [
     "Look for a small common multiple of the two coefficients of $x$.",
-    "Once the $x$ terms match, check their signs before choosing whether to add or subtract."
+    "Once the $x$ coefficients have the same size, compare their signs. Which operation will leave zero copies of $x$?"
    ],
    "answer": "$x=4$, $y=5$",
    "check": "4x+7y=51 \\\\ 6x+5y=49",

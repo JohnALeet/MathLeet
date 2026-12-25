@@ -10,11 +10,11 @@
   "where": [
    [
     "Photography",
-    "At fixed aperture and sensitivity, suppose two filters transmit fractions $p$ and $q$ of the light, and their transmissions multiply. If you know the light loss of each filter in stops, you can add the losses: $-\\log_2(pq)=-\\log_2(p)-\\log_2(q)$."
+    "At fixed aperture and sensitivity, suppose two filters transmit positive fractions $p$ and $q$ of the light, and their transmissions multiply. If you know the light loss of each filter in stops, you can add the losses: $-\\log_2(pq)=-\\log_2(p)-\\log_2(q)$."
    ],
    [
     "Sound",
-    "Two sound intensities are measured against the same positive reference. If you know their levels in decibels, subtracting the levels gives $10\\log_{10}(I_2/I_1)$. A difference of 20 decibels tells you the second intensity is 100 times the first."
+    "Two sound intensities are measured against the same positive reference. The second level minus the first is $10\\log_{10}(I_2/I_1)$. If the second is 20 decibels higher, its intensity is 100 times the first."
    ],
    [
     "Computing",
@@ -84,7 +84,7 @@
   },
   {
    "to": "0.4",
-   "why": "Multiplying powers adds their exponents. Dividing powers subtracts them. The product and quotient identities record those same changes."
+   "why": "When you multiply powers of the same positive base, add their exponents. When you divide them, subtract the bottom exponent from the top one. The product and quotient identities record those same changes."
   },
   {
    "to": "13.2",
@@ -255,7 +255,7 @@
     "\\x{2}+\\log_3((x+11)^4)",
     "2+\\x{4\\log_3(x+11)}"
    ],
-   "move": "Open the product first, then bring the exponent out in front. Stop at the sum $x+11$. There is no product inside it to open.",
+   "move": "Open the product first. Work out the log of nine, then bring the exponent out of the other log. Stop at the sum $x+11$. There is no product inside it to open.",
    "answers": []
   },
   {
@@ -419,7 +419,7 @@
     "$3+\\log_2(x)+\\log_2(3)$",
     "$3\\log_2(x+3)$",
     "$3+\\log_2(x+3)$",
-    "$\\log_2(8x)+\\log_2(3)$"
+    "$8\\log_2(x+3)$"
    ],
    "right": 3,
    "why": "The factors are eight and the whole sum $x+3$. The product identity gives a plus between their logs. It leaves $x+3$ together, and $\\log_2(8)=3$."

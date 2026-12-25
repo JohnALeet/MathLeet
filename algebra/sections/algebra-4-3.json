@@ -24,7 +24,46 @@
   "without": "If you look only for integer factors, you can get stuck even when the equation has two real answers."
  },
  "idea": "\\p{square}{(x+k)^2}=x^2+\\p{middle}{2k}x+\\p{last}{k^2}",
- "inwords": "In $(x+k)(x+k)$, each bracket supplies one $kx$ when you multiply across. Together they give $2kx$. So you halve the coefficient of $x$ to find $k$. The last product is $k$ times $k$, which tells you what to add.",
+ "inwords": "In $(x+k)(x+k)$, the first $x$ times the second $k$ gives $kx$, and the first $k$ times the second $x$ gives another $kx$. Together they give $2kx$. So when the coefficient of $x^2$ is one, you halve the coefficient of $x$ to find $k$. The last product is $k$ times $k$, which tells you what to add.",
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "paper": "",
+    "means": "Load the math library."
+   },
+   {
+    "code": "example (x : ℝ) :",
+    "paper": "$x\\in\\R$",
+    "means": "Take any real number."
+   },
+   {
+    "code": "    x ^ 2 + 6 * x = (x + 3) ^ 2 - 9 :=",
+    "paper": "$x^2+6x=(x+3)^2-9$",
+    "means": "We want to write the left side using a square."
+   },
+   {
+    "code": "  calc",
+    "paper": "",
+    "means": "Link the equal expressions in order."
+   },
+   {
+    "code": "    _ = x ^ 2 + 6 * x + 9 - 9 := by ring",
+    "paper": "$x^2+6x+9-9$",
+    "means": "Add and subtract nine so the value stays the same."
+   },
+   {
+    "code": "    _ = (x + 3) ^ 2 - 9 := by ring",
+    "paper": "$(x+3)^2-9$",
+    "means": "Group the first three terms into a square. Check by expanding."
+   }
+  ],
+  "blank": {
+   "line": 4,
+   "word": "calc",
+   "hint": "Which word starts a chain of equalities?"
+  }
+ },
  "pieces": [
   {
    "id": "square",
@@ -57,7 +96,7 @@
    "from": [
     "middle"
    ],
-   "how": "Divide the middle coefficient by two."
+   "how": "First check that the coefficient of $x^2$ is one. If it isn't, divide the whole equation by it, or factor it out of an expression. Then divide the middle coefficient by two."
   },
   {
    "to": "last",
@@ -73,7 +112,7 @@
     "half",
     "last"
    ],
-   "how": "Put the last term after the linear term. Factor the three terms as two copies of the bracket with the signed half inside."
+   "how": "Is $k^2$ there already? Then write $x^2+2kx+k^2$ as $(x+k)^2$. If not, add $k^2$ to both sides of an equation. In an expression, add and subtract $k^2$, so the value stays the same."
   }
  ],
  "back": [
@@ -132,7 +171,7 @@
      "before": "x^2+\\x{6x}=7",
      "after": "x^2+\\x{3x+3x}=7",
      "legal": "three copies of $x$ and three more make six",
-     "then": "One $3x$ will come from each bracket. The missing product is $3\\cdot3$."
+     "then": "In $(x+3)(x+3)$, the products $x\\cdot3$ and $3\\cdot x$ give the two $3x$ terms. The missing product is $3\\cdot3$."
     },
     {
      "do": "Add that product to both sides.",
@@ -314,7 +353,7 @@
      "kind": "evaluate",
      "before": "\\x{\\frac{3x^2+24x}{3}}=\\x{\\frac{-45}{3}}",
      "after": "\\x{x^2+8x}=\\x{-15}",
-     "legal": "the coefficients and the right side are all multiples of three",
+     "legal": "dividing a sum by three divides each term by three",
      "then": "Now halve 8. The 24 belonged to the equation before you divided."
     },
     {
@@ -416,7 +455,7 @@
   },
   {
    "title": "Read the smallest value",
-   "problem": "Write $x^2-12x+41$ as $(x+h)^2+k$ and find its smallest value for real $x$.",
+   "problem": "Write $x^2-12x+41$ as a squared bracket plus a constant. Find its smallest value for real $x$.",
    "answers": [],
    "steps": [
     {
@@ -449,7 +488,7 @@
  "starts": [
   {
    "problem": "Solve $x^2-14x=15$.",
-   "move": "The coefficient of $x^2$ is already one. Halve the signed middle coefficient, then square that half.",
+   "move": "The coefficient of $x^2$ is already one. Halve the signed middle coefficient and square that half. Add the result to both sides, so that the left side becomes a square and the solutions stay the same.",
    "lines": [
     "x^2-14x=15",
     "x^2-14x\\x{+49}=15\\x{+49}",

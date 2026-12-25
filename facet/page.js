@@ -75,6 +75,10 @@ function show(follow) {
     const first = steps.findIndex(s => (s.show || []).includes(el.dataset.layer)) + 1 || waiting[el.dataset.layer];
     el.style.visibility = first && (shut(first) || (at >= 0 && at < first && at < steps.length && !opened.has(first))) ? "hidden" : "";
   });
+  if (V.type === "svg") all("#visual [data-sym]").forEach(el => {
+    const wait = symbols[el.dataset.sym]?.wait;
+    if (wait) el.toggleAttribute("hidden", shut(wait));
+  });
   all("[data-wait]").forEach(el => el.hidden = shut(+el.dataset.wait));
   all("[data-until]").forEach(el => el.hidden = !shut(+el.dataset.until));
   if (L.graph) $("graph").hidden = V.curves.some(c => waiting[c.id] && shut(waiting[c.id]));
@@ -375,7 +379,12 @@ $("cards").innerHTML = (L.cards || []).map(c => `<article class="card" id="${c.i
   <div class="scroll"><table><thead><tr><th>Piece</th><th>What it is</th><th>How to get it</th></tr></thead><tbody>${c.pieces.map(p => `<tr><td><span class="chip" data-sym="${p.id}">${p.tex}</span></td><td>${p.what}<br><span data-sym="${p.id}">${role(p.role)}</span>${p.here.map(h => ` <span class="lead">here: ${chip(h)}</span>`).join("")}</td><td>${p.get}</td></tr>`).join("")}</tbody></table></div></article>`).join("");
 if (L.library) {
   $("find").hidden = false; $("every").hidden = true; $("eqtitle").textContent = `${L.cards.length} equations and identities`;
-  $("find").oninput = () => { const w = $("find").value.trim().toLowerCase().split(/\s+/); all(".card").forEach((a, i) => { const c = L.cards[i], text = [c.title, c.subject, c.say, c.when, c.useful, ...c.pieces.map(p => p.what)].join(" ").toLowerCase(); a.hidden = !w.every(x => text.includes(x)); }); };
+  const index = all(".card").map((a, i) => {
+    const c = L.cards[i], eq = a.querySelector(".big");
+    return [c.title, c.subject, c.say, c.when, c.useful, ...c.pieces.map(p => p.what),
+      ...all(".katex-html", eq).map(el => el.textContent), eq.querySelector("msqrt,mroot") ? "√" : ""].join(" ").toLowerCase();
+  });
+  $("find").oninput = () => { const w = $("find").value.trim().toLowerCase().split(/\s+/); all(".card").forEach((a, i) => { a.hidden = !w.every(x => index[i].includes(x)); }); };
 }
 
 // ---------- Lean ----------
@@ -454,7 +463,11 @@ if (L.ladder && L.ladder.rungs.length) {
 }
 $("inwords").innerHTML = L.inwords || ""; if (L.work) $("work").innerHTML = L.work.html;
 if (L.back) { $("back").href = L.back + ".html"; $("back").hidden = false; }
-if (L.graph) { $("graph").href = L.graph; $("graph").hidden = false; }
+if (L.graph) {
+  const graph = new URL(L.graph, location.href);
+  $("graph").href = location.protocol === "file:" ? graph.href : "/graph/graph.html" + graph.hash;
+  $("graph").hidden = false;
+}
 $("geometry").innerHTML = later(L.geometry && L.geometry_step, L.geometry || "");
 const V = L.visual || { type: "none" };
 for (const part of [...(V.curves || []), ...(V.marks || []), ...(V.moves || [])]) if (part.sym) waiting[part.id || part.sym] = (symbols[part.sym] || {}).wait || 0;
@@ -479,8 +492,9 @@ function unfold(s, on) {
   if (on) layout();
 }
 // A link to something inside a closed part opens that part first.
-function reach(hash) { const to = /^#[\w-]+$/.test(hash) && document.getElementById(hash.slice(1)), s = to && extras.find(x => x.contains(to)); if (s && s.hidden) { unfold(s, true); return to; } }
+function reach(hash) { const to = /^#[\w-]+$/.test(hash) && document.getElementById(hash.slice(1)), s = to && extras.find(x => x.contains(to)); if (L.library && to && to.hidden && to.classList.contains("card")) { $("find").value = ""; $("find").oninput(); return to; } if (s && s.hidden) { unfold(s, true); return to; } }
 extras.forEach(s => s.hidden = true);
+addEventListener("hashchange", () => reach(location.hash)?.scrollIntoView());
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) reach(a.getAttribute("href")); });
 function roles(on) { document.body.classList.toggle("roles", on); $("roles").setAttribute("aria-pressed", on); }
 $("roles").onclick = () => { const on = !document.body.classList.contains("roles"); roles(on); remember("roles", on ? "1" : ""); delete $("anatomy").dataset.tall; anatomy(); };

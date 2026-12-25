@@ -1,0 +1,828 @@
+{
+ "kind": "section",
+ "section": "5.6",
+ "topic": "Hyperbolas",
+ "skill": "read a hyperbola",
+ "goal": "find where a hyperbola opens, sketch its branches with a box, locate its foci and write both values of $y$ in terms of $x$.",
+ "useful": {
+  "why": "One sign changes the picture. With a sum of two squares, neither square can grow very large if the sum stays fixed. With a difference, both squares can keep growing together. That gives you two branches that do not close up.",
+  "when": "Look for an $x^2$ term and a $y^2$ term with opposite signs and no $xy$ term. If there are linear terms, complete the squares first. Once you have a difference of two squared expressions with positive coefficients, look at the constant on the right. If it is nonzero, divide by it. The positive term in the resulting equation tells you which way the hyperbola opens. If the constant is zero, factor the difference of squares to find the two lines.",
+  "where": [
+   [
+    "Sound recording",
+    "Two synchronized microphones are 10 meters apart. A clap reaches one before the other. Assume the clap and microphones lie in one plane and sound travels straight at a known constant speed. Multiply the time gap by the speed. If the result is between 0 and 10 meters, it gives the distance difference. You can draw the branch on the side of the microphone that heard the clap first."
+   ],
+   [
+    "Mapmaking",
+    "A map shows two wells 14 kilometers apart. You want the places where the straight distance to one well is 6 kilometers more than the distance to the other. On a flat map at a uniform scale, the wells are the foci. If either well can be the nearer one, you draw both branches."
+   ],
+   [
+    "Design",
+    "A roof plan gives the equation of a symmetric arch and its horizontal span. The crown is highest at the middle of the span. The outline follows the lower branch of a vertical hyperbola. At each horizontal position in the span, subtract the positive square-root term from the elevation of the hyperbola's center to find the roof elevation."
+   ]
+  ],
+  "without": "You might draw an ellipse, put the branches on the wrong axis or miss half the curve when you take a square root."
+ },
+ "idea": "\\p{curve}{\\frac{x^2}{9}-\\frac{y^2}{4}=1}",
+ "inwords": "Start with the ellipse and change the plus to a minus. On the $x$-axis, $y=0$, so $x^2=9$. You get $(3,0)$ and $(-3,0)$. On the $y$-axis, $x=0$ would give $-y^2/4=1$. No real square can make that true.",
+ "pieces": [
+  {
+   "id": "curve",
+   "tex": "\\p{curve}{\\frac{x^2}{9}-\\frac{y^2}{4}=1}",
+   "name": "the normalized equation",
+   "means": "With positive denominators and 1 on the right, the positive squared term tells you which way the curve opens. Here it is the $x$ term, so the branches open left and right. The larger denominator does not decide."
+  },
+  {
+   "id": "box",
+   "tex": "\\p{box}{(3,2)}",
+   "name": "one corner of the box",
+   "means": "From the center, go 3 across and 2 up. Reflect this corner across each axis to finish the box. The vertices of the curve are the midpoints of its left and right sides."
+  },
+  {
+   "id": "guides",
+   "tex": "\\p{guides}{y=\\frac{2}{3}x\\ \\text{ or }\\ y=-\\frac{2}{3}x}",
+   "name": "the extended diagonals",
+   "means": "Each diagonal goes 2 up or down for every 3 across. The curve gets closer to these lines far from the center. They are its asymptotes."
+  },
+  {
+   "id": "focus",
+   "tex": "\\p{focus}{c^2=a^2+b^2}",
+   "name": "the focus distance",
+   "means": "Use $a>0$ for the distance from center to vertex and $b>0$ for the other half length of the box. Each focus is $c$ from the center along the opening axis. For two foci $2c$ apart and $0<a<c$, the hyperbola consists of exactly the points where the longer distance to a focus minus the shorter distance is $2a$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "box",
+   "from": [
+    "curve"
+   ],
+   "how": "Take the square root of the denominator under $x^2$ for the horizontal half length of the box. Do the same under $y^2$ for the vertical half length."
+  },
+  {
+   "to": "guides",
+   "from": [
+    "box"
+   ],
+   "how": "Draw a line through the center and each upper corner. Extend both lines past the box."
+  },
+  {
+   "to": "focus",
+   "from": [
+    "box",
+    "curve"
+   ],
+   "how": "Square the two half lengths and add. The positive square root is $c$. Measure it in both directions along the opening axis."
+  }
+ ],
+ "back": [
+  {
+   "to": "box",
+   "from": [
+    "guides",
+    "curve"
+   ],
+   "how": "Draw a vertical line through each horizontal vertex of this curve. The diagonals meet those lines at the four corners."
+  },
+  {
+   "to": "curve",
+   "from": [
+    "box",
+    "focus"
+   ],
+   "how": "For a box centered at the origin, square its horizontal and vertical half lengths for the denominators under $x^2$ and $y^2$. Put the term along the line of foci first, subtract the other and set the difference equal to 1."
+  }
+ ],
+ "links": [
+  {
+   "to": "5.5",
+   "why": "An ellipse has a fixed sum of distances to its foci. A hyperbola has a fixed absolute difference. For a hyperbola, adding the squared half lengths gives $c^2$. Take the positive square root to get the focus distance."
+  },
+  {
+   "to": "5.4",
+   "why": "You read the center from $(x-h)^2$ and $(y-k)^2$ just as you do for a circle."
+  },
+  {
+   "to": "15.1",
+   "why": "The graph of $y=1/x$ is a hyperbola, turned so its asymptotes are the coordinate axes."
+  }
+ ],
+ "graph": {
+  "rule": "4*x^2-9*y^2=36",
+  "x": [
+   -9,
+   9
+  ],
+  "y": [
+   -6,
+   6
+  ],
+  "equal": true,
+  "caption": "Start at either vertex and follow the branch away from the center. Its arms approach the extended diagonals of the box.",
+  "points": [
+   {
+    "name": "Left vertex",
+    "x": -3,
+    "y": 0
+   },
+   {
+    "name": "Right vertex",
+    "x": 3,
+    "y": 0
+   },
+   {
+    "name": "Box corner",
+    "x": 3,
+    "y": 2,
+    "off": true
+   }
+  ],
+  "guides": [
+   {
+    "name": "Rising diagonal",
+    "rule": "y=2*x/3"
+   },
+   {
+    "name": "Falling diagonal",
+    "rule": "y=-2*x/3"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "title": "Where the branches begin",
+   "problem": "Read $\\frac{x^2}{9}-\\frac{y^2}{4}=1$. Write both values of $y$ and find which $x$ values you can use.",
+   "answers": [
+    {
+     "y": "\\frac{2}{3}\\sqrt{x^2-9}"
+    },
+    {
+     "y": "-\\frac{2}{3}\\sqrt{x^2-9}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract the horizontal term from each side.",
+     "kind": "both sides",
+     "op": "-\\frac{x^2}{9}",
+     "before": "\\frac{x^2}{9}-\\frac{y^2}{4}=1",
+     "after": "\\frac{x^2}{9}-\\frac{y^2}{4}\\x{-\\frac{x^2}{9}}=1\\x{-\\frac{x^2}{9}}",
+     "legal": "you subtract the same value from each side"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{x^2}{9}-\\frac{y^2}{4}-\\frac{x^2}{9}}=1-\\frac{x^2}{9}",
+     "after": "\\x{-\\frac{y^2}{4}}=1-\\frac{x^2}{9}",
+     "legal": "the two horizontal terms add to zero"
+    },
+    {
+     "do": "Multiply by negative four.",
+     "kind": "both sides",
+     "op": "\\times(-4)",
+     "before": "-\\frac{y^2}{4}=1-\\frac{x^2}{9}",
+     "after": "\\x{(-4)(-\\frac{y^2}{4})}=\\x{(-4)(1-\\frac{x^2}{9})}",
+     "legal": "multiplication by the same nonzero number preserves equality in both directions"
+    },
+    {
+     "do": "Undo the coefficient on the square.",
+     "kind": "cancel",
+     "before": "\\x{(-4)(-\\frac{y^2}{4})}=(-4)(1-\\frac{x^2}{9})",
+     "after": "\\x{y^2}=(-4)(1-\\frac{x^2}{9})",
+     "legal": "the two negative factors give a positive coefficient and the fours cancel"
+    },
+    {
+     "do": "Use ninths inside the parentheses.",
+     "kind": "rewrite",
+     "before": "y^2=(-4)(\\x{1-\\frac{x^2}{9}})",
+     "after": "y^2=(-4)(\\x{\\frac{9-x^2}{9}})",
+     "legal": "one is nine ninths"
+    },
+    {
+     "do": "Put the positive factor outside.",
+     "kind": "rewrite",
+     "before": "y^2=\\x{(-4)(\\frac{9-x^2}{9})}",
+     "after": "y^2=\\x{\\frac{4}{9}(x^2-9)}",
+     "legal": "negating a difference reverses its order",
+     "then": "The right side must be nonnegative. You need $x\\leq-3$ or $x\\geq3$. At either endpoint you get $y=0$."
+    },
+    {
+     "do": "Read both roots.",
+     "kind": "rewrite",
+     "before": "\\x{y^2=\\frac{4}{9}(x^2-9)}",
+     "after": "\\x{y=\\frac{2}{3}\\sqrt{x^2-9}\\text{ or }y=-\\frac{2}{3}\\sqrt{x^2-9}}",
+     "legal": "for $x^2\\geq9$ the root is real, and either sign gives the required square"
+    }
+   ],
+   "end": "At $x=5$ the two heights are $8/3$ and $-8/3$, and either gives $25/9-16/9=1$ in the first line."
+  },
+  {
+   "title": "Why the box has those diagonals",
+   "problem": "Keep the same box but put 0 on the right: $\\frac{x^2}{9}-\\frac{y^2}{4}=0$. Which lines do you get?",
+   "answers": [
+    {
+     "y": "\\frac{2}{3}x"
+    },
+    {
+     "y": "-\\frac{2}{3}x"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the fractions as squares.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x^2}{9}}-\\x{\\frac{y^2}{4}}=0",
+     "after": "\\x{(\\frac{x}{3})^2}-\\x{(\\frac{y}{2})^2}=0",
+     "legal": "squaring a quotient squares its numerator and its nonzero denominator"
+    },
+    {
+     "do": "Factor the difference.",
+     "kind": "rewrite",
+     "before": "\\x{(\\frac{x}{3})^2-(\\frac{y}{2})^2}=0",
+     "after": "\\x{(\\frac{x}{3}-\\frac{y}{2})(\\frac{x}{3}+\\frac{y}{2})}=0",
+     "legal": "the mixed terms cancel when you multiply the two factors"
+    },
+    {
+     "do": "Let either factor be zero.",
+     "kind": "rewrite",
+     "before": "\\x{(\\frac{x}{3}-\\frac{y}{2})(\\frac{x}{3}+\\frac{y}{2})=0}",
+     "after": "\\x{\\frac{x}{3}-\\frac{y}{2}=0\\text{ or }\\frac{x}{3}+\\frac{y}{2}=0}",
+     "legal": "a product of real numbers is zero exactly when at least one factor is zero"
+    },
+    {
+     "do": "Read what the half height equals in each case.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x}{3}-\\frac{y}{2}=0}\\text{ or }\\x{\\frac{x}{3}+\\frac{y}{2}=0}",
+     "after": "\\x{\\frac{y}{2}=\\frac{x}{3}}\\text{ or }\\x{\\frac{y}{2}=-\\frac{x}{3}}",
+     "legal": "a difference is zero when the terms are equal and a sum is zero when they are opposites"
+    },
+    {
+     "do": "Double each half height.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{y}{2}=\\frac{x}{3}}\\text{ or }\\x{\\frac{y}{2}=-\\frac{x}{3}}",
+     "after": "\\x{y=\\frac{2}{3}x}\\text{ or }\\x{y=-\\frac{2}{3}x}",
+     "legal": "doubling both sides of either equation preserves its solutions",
+     "then": "At $x=3$ the lines pass through the box corners at heights $2$ and $-2$. The higher diagonal has height $2|x|/3$: on the right it is the rising line, and on the left it is the falling line. For $|x|\\geq3$, subtract the upper height of the hyperbola to get the gap $\\frac{2}{3}(|x|-\\sqrt{x^2-9})$. Multiply and divide by $|x|+\\sqrt{x^2-9}$, which is positive here. The two factors in the numerator give $x^2-(x^2-9)=9$, so the gap is $6/(|x|+\\sqrt{x^2-9})$. As $|x|$ grows, this gap tends to zero. Reflection across the $x$-axis gives the same gap below."
+    }
+   ],
+   "end": "On either line $y^2/4=x^2/9$, so the difference in the first line is zero everywhere."
+  },
+  {
+   "title": "Make the right side one",
+   "problem": "Read $4x^2-9y^2=36$ by putting it in the form you know.",
+   "answers": [
+    {
+     "y": "\\frac{2}{3}\\sqrt{x^2-9}"
+    },
+    {
+     "y": "-\\frac{2}{3}\\sqrt{x^2-9}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Divide the whole equation by 36.",
+     "kind": "both sides",
+     "op": "\\div36",
+     "before": "4x^2-9y^2=36",
+     "after": "\\frac{4x^2-9y^2}{\\x{36}}=\\frac{36}{\\x{36}}",
+     "legal": "the divisor is nonzero"
+    },
+    {
+     "do": "Give each term its denominator.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{4x^2-9y^2}{36}}=\\frac{36}{36}",
+     "after": "\\x{\\frac{4x^2}{36}-\\frac{9y^2}{36}}=\\frac{36}{36}",
+     "legal": "division by a nonzero constant distributes over subtraction"
+    },
+    {
+     "do": "Reduce the fractions.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{4x^2}{36}}-\\x{\\frac{9y^2}{36}}=\\x{\\frac{36}{36}}",
+     "after": "\\x{\\frac{x^2}{9}}-\\x{\\frac{y^2}{4}}=\\x{1}",
+     "legal": "dividing numerator and denominator by the same nonzero factor leaves a fraction unchanged",
+     "then": "You have the first curve again. It opens left and right, with $y=\\frac{2}{3}\\sqrt{x^2-9}$ or $y=-\\frac{2}{3}\\sqrt{x^2-9}$ for $|x|\\geq3$."
+    }
+   ],
+   "end": "Both vertices satisfy the original equation because $4(\\pm3)^2-9(0)^2=36$."
+  },
+  {
+   "title": "Follow the positive square",
+   "problem": "Sketch $\\frac{y^2}{9}-\\frac{x^2}{16}=1$ and locate the foci.",
+   "answers": [
+    {
+     "y": "3\\sqrt{1+\\frac{x^2}{16}}"
+    },
+    {
+     "y": "-3\\sqrt{1+\\frac{x^2}{16}}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Add the horizontal term.",
+     "kind": "both sides",
+     "op": "+\\frac{x^2}{16}",
+     "before": "\\frac{y^2}{9}-\\frac{x^2}{16}=1",
+     "after": "\\frac{y^2}{9}-\\frac{x^2}{16}\\x{+\\frac{x^2}{16}}=1\\x{+\\frac{x^2}{16}}",
+     "legal": "you add the same value on both sides"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{y^2}{9}-\\frac{x^2}{16}+\\frac{x^2}{16}}=1+\\frac{x^2}{16}",
+     "after": "\\x{\\frac{y^2}{9}}=1+\\frac{x^2}{16}",
+     "legal": "the opposite terms sum to zero"
+    },
+    {
+     "do": "Multiply by nine.",
+     "kind": "both sides",
+     "op": "\\times9",
+     "before": "\\frac{y^2}{9}=1+\\frac{x^2}{16}",
+     "after": "\\x{9}\\frac{y^2}{9}=\\x{9(1+\\frac{x^2}{16})}",
+     "legal": "nine is nonzero"
+    },
+    {
+     "do": "Cancel the nines.",
+     "kind": "cancel",
+     "before": "\\x{9\\frac{y^2}{9}}=9(1+\\frac{x^2}{16})",
+     "after": "\\x{y^2}=9(1+\\frac{x^2}{16})",
+     "legal": "multiplication by nine undoes division by nine"
+    },
+    {
+     "do": "Read the upper and lower heights.",
+     "kind": "rewrite",
+     "before": "\\x{y^2=9(1+\\frac{x^2}{16})}",
+     "after": "\\x{y=3\\sqrt{1+\\frac{x^2}{16}}\\text{ or }y=-3\\sqrt{1+\\frac{x^2}{16}}}",
+     "legal": "the quantity inside the root is positive for every real input and both signs square to the required value",
+     "then": "The smallest $|y|$ is 3, at $x=0$. The vertices are $(0,3)$ and $(0,-3)$. The box goes 4 across and 3 up from the center. Extend its diagonals, $y=3x/4$ and $y=-3x/4$. From $(0,3)$ draw the upper branch rising on both sides toward the diagonals. Reflect it across the $x$-axis for the lower branch. For the foci, $c^2=9+16=25$, so go 5 up and 5 down: $(0,5)$ and $(0,-5)$. At the upper vertex the focus distances are 2 and 8. Their difference is $6=2a$."
+    }
+   ],
+   "end": "At either vertex the original left side is $9/9-0/16=1$."
+  },
+  {
+   "title": "Find a center hidden in the equation",
+   "problem": "Read $4x^2-y^2-8x-4y-4=0$ by completing the squares.",
+   "answers": [
+    {
+     "y": "-2+2\\sqrt{(x-1)^2-1}"
+    },
+    {
+     "y": "-2-2\\sqrt{(x-1)^2-1}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put terms with the same letter together.",
+     "kind": "rewrite",
+     "before": "4x^2\\x{-y^2-8x}-4y-4=0",
+     "after": "4x^2\\x{-8x-y^2}-4y-4=0",
+     "legal": "signed terms can be added in either order"
+    },
+    {
+     "do": "Take four out of the horizontal terms.",
+     "kind": "rewrite",
+     "before": "\\x{4x^2-8x}-y^2-4y-4=0",
+     "after": "\\x{4(x^2-2x)}-y^2-4y-4=0",
+     "legal": "four multiplies both terms inside"
+    },
+    {
+     "do": "Take a minus out of both vertical terms.",
+     "kind": "rewrite",
+     "before": "4(x^2-2x)\\x{-y^2-4y}-4=0",
+     "after": "4(x^2-2x)\\x{-(y^2+4y)}-4=0",
+     "legal": "the outside minus negates both terms inside"
+    },
+    {
+     "do": "Complete the horizontal square.",
+     "kind": "rewrite",
+     "before": "4(\\x{x^2-2x})-(y^2+4y)-4=0",
+     "after": "4(\\x{(x-1)^2-1})-(y^2+4y)-4=0",
+     "legal": "expanding the square gives the original two terms plus one"
+    },
+    {
+     "do": "Complete the vertical square inside its parentheses.",
+     "kind": "rewrite",
+     "before": "4((x-1)^2-1)-(\\x{y^2+4y})-4=0",
+     "after": "4((x-1)^2-1)-(\\x{(y+2)^2-4})-4=0",
+     "legal": "expanding the square gives the original two terms plus four"
+    },
+    {
+     "do": "Distribute the four.",
+     "kind": "expand",
+     "before": "\\x{4((x-1)^2-1)}-((y+2)^2-4)-4=0",
+     "after": "\\x{4(x-1)^2-4}-((y+2)^2-4)-4=0",
+     "legal": "four times negative one is negative four"
+    },
+    {
+     "do": "Distribute the minus.",
+     "kind": "expand",
+     "before": "4(x-1)^2-4\\x{-((y+2)^2-4)}-4=0",
+     "after": "4(x-1)^2-4\\x{-(y+2)^2+4}-4=0",
+     "legal": "subtracting negative four adds four"
+    },
+    {
+     "do": "Cancel the last two constants.",
+     "kind": "cancel",
+     "before": "4(x-1)^2-4\\x{-(y+2)^2+4-4}=0",
+     "after": "4(x-1)^2-4\\x{-(y+2)^2}=0",
+     "legal": "the last two constants sum to zero"
+    },
+    {
+     "do": "Add four on both sides.",
+     "kind": "both sides",
+     "op": "+4",
+     "before": "4(x-1)^2-4-(y+2)^2=0",
+     "after": "4(x-1)^2-4-(y+2)^2\\x{+4}=0\\x{+4}",
+     "legal": "the same amount is added to each side"
+    },
+    {
+     "do": "Collect constants on each side.",
+     "kind": "evaluate",
+     "before": "4(x-1)^2\\x{-4-(y+2)^2+4}=\\x{0+4}",
+     "after": "4(x-1)^2\\x{-(y+2)^2}=\\x{4}",
+     "legal": "the opposite constants on the left cancel and zero adds nothing on the right"
+    },
+    {
+     "do": "Divide by four.",
+     "kind": "both sides",
+     "op": "\\div4",
+     "before": "4(x-1)^2-(y+2)^2=4",
+     "after": "\\frac{4(x-1)^2-(y+2)^2}{\\x{4}}=\\frac{4}{\\x{4}}",
+     "legal": "four is nonzero"
+    },
+    {
+     "do": "Split the fraction.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{4(x-1)^2-(y+2)^2}{4}}=\\frac{4}{4}",
+     "after": "\\x{\\frac{4(x-1)^2}{4}-\\frac{(y+2)^2}{4}}=\\frac{4}{4}",
+     "legal": "the common divisor applies to both terms"
+    },
+    {
+     "do": "Cancel matching factors.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{4(x-1)^2}{4}}-\\frac{(y+2)^2}{4}=\\x{\\frac{4}{4}}",
+     "after": "\\x{(x-1)^2}-\\frac{(y+2)^2}{4}=\\x{1}",
+     "legal": "four divided by four is one",
+     "then": "The center is $(1,-2)$. Go one unit left and right for the vertices. To find the heights, keep $y+2$ together until you have taken both roots."
+    },
+    {
+     "do": "Read the vertical fraction as the amount subtracted.",
+     "kind": "rewrite",
+     "before": "\\x{(x-1)^2-\\frac{(y+2)^2}{4}=1}",
+     "after": "\\x{\\frac{(y+2)^2}{4}=(x-1)^2-1}",
+     "legal": "the amount subtracted equals the starting value minus the result"
+    },
+    {
+     "do": "Multiply by four.",
+     "kind": "both sides",
+     "op": "\\times4",
+     "before": "\\frac{(y+2)^2}{4}=(x-1)^2-1",
+     "after": "\\x{4}\\frac{(y+2)^2}{4}=\\x{4((x-1)^2-1)}",
+     "legal": "four is nonzero"
+    },
+    {
+     "do": "Cancel the fours.",
+     "kind": "cancel",
+     "before": "\\x{4\\frac{(y+2)^2}{4}}=4((x-1)^2-1)",
+     "after": "\\x{(y+2)^2}=4((x-1)^2-1)",
+     "legal": "multiplication by four undoes division by four",
+     "then": "The right side is nonnegative when $|x-1|\\geq1$. That means $x\\leq0$ or $x\\geq2$."
+    },
+    {
+     "do": "Find both values of $y+2$.",
+     "kind": "rewrite",
+     "before": "\\x{(y+2)^2=4((x-1)^2-1)}",
+     "after": "\\x{y+2=2\\sqrt{(x-1)^2-1}\\text{ or }y+2=-2\\sqrt{(x-1)^2-1}}",
+     "legal": "where the radicand is nonnegative, the root and its negative give all real values with the required square"
+    },
+    {
+     "do": "Subtract two in each case.",
+     "kind": "rewrite",
+     "before": "\\x{y+2=2\\sqrt{(x-1)^2-1}}\\text{ or }\\x{y+2=-2\\sqrt{(x-1)^2-1}}",
+     "after": "\\x{y=-2+2\\sqrt{(x-1)^2-1}}\\text{ or }\\x{y=-2-2\\sqrt{(x-1)^2-1}}",
+     "legal": "subtracting two from both sides of either equation leaves the same solutions",
+     "then": "Both heights are measured from $y=-2$. At a vertex the root is zero, so the two formulas give the same height."
+    }
+   ],
+   "end": "The right vertex is $(2,-2)$, and the original left side there is $16-4-16+8-4=0$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find both heights on $y^2/25-x^2/36=1$.",
+   "lines": [
+    "\\frac{y^2}{25}-\\frac{x^2}{36}=1",
+    "\\frac{y^2}{25}-\\frac{x^2}{36}\\x{+\\frac{x^2}{36}}=1\\x{+\\frac{x^2}{36}}",
+    "\\frac{y^2}{25}=1+\\frac{x^2}{36}",
+    "y^2=25(1+\\frac{x^2}{36})",
+    "y=5\\sqrt{1+\\frac{x^2}{36}}\\text{ or }y=-5\\sqrt{1+\\frac{x^2}{36}}"
+   ],
+   "move": "The positive square already contains $y$. Add the horizontal term to isolate the vertical fraction.",
+   "answers": [
+    {
+     "y": "5\\sqrt{1+\\frac{x^2}{36}}"
+    },
+    {
+     "y": "-5\\sqrt{1+\\frac{x^2}{36}}"
+    }
+   ]
+  },
+  {
+   "problem": "Read $49x^2-4y^2=196$ and write both heights.",
+   "lines": [
+    "49x^2-4y^2=196",
+    "\\frac{49x^2-4y^2}{\\x{196}}=\\frac{196}{\\x{196}}",
+    "\\frac{x^2}{4}-\\frac{y^2}{49}=1",
+    "\\frac{y^2}{49}=\\frac{x^2}{4}-1",
+    "y^2=49(\\frac{x^2}{4}-1)",
+    "y=7\\sqrt{\\frac{x^2}{4}-1}\\text{ or }y=-7\\sqrt{\\frac{x^2}{4}-1}"
+   ],
+   "move": "The right side tells you what to divide by. Once it is 1, you can read each half length.",
+   "answers": [
+    {
+     "y": "7\\sqrt{\\frac{x^2}{4}-1}"
+    },
+    {
+     "y": "-7\\sqrt{\\frac{x^2}{4}-1}"
+    }
+   ]
+  },
+  {
+   "problem": "Find both lines in $25y^2-36x^2=0$.",
+   "lines": [
+    "25y^2-36x^2=0",
+    "\\x{(5y-6x)(5y+6x)}=0",
+    "5y-6x=0\\text{ or }5y+6x=0",
+    "5y=6x\\text{ or }5y=-6x",
+    "y=\\frac{6}{5}x\\text{ or }y=-\\frac{6}{5}x"
+   ],
+   "move": "With zero on the right, look for a product. Both terms on the left are squares.",
+   "answers": [
+    {
+     "y": "\\frac{6}{5}x"
+    },
+    {
+     "y": "-\\frac{6}{5}x"
+    }
+   ]
+  },
+  {
+   "problem": "Find both heights on $x^2-y^2+6y=10$.",
+   "lines": [
+    "x^2-y^2+6y=10",
+    "x^2\\x{-(y^2-6y)}=10",
+    "x^2-((y-3)^2-9)=10",
+    "x^2-(y-3)^2+9=10",
+    "x^2-(y-3)^2=1",
+    "(y-3)^2=x^2-1",
+    "y-3=\\sqrt{x^2-1}\\text{ or }y-3=-\\sqrt{x^2-1}",
+    "y=3+\\sqrt{x^2-1}\\text{ or }y=3-\\sqrt{x^2-1}"
+   ],
+   "move": "Take a minus out of the two $y$ terms before you complete their square. Check the sign of the linear term by multiplying back.",
+   "answers": [
+    {
+     "y": "3+\\sqrt{x^2-1}"
+    },
+    {
+     "y": "3-\\sqrt{x^2-1}"
+    }
+   ]
+  },
+  {
+   "problem": "A hyperbola has its vertices 10 centimeters apart. At one point on it, the shorter focus distance is 13 centimeters. Find the longer distance.",
+   "lines": [
+    "d=13+2a\\\\2a=10",
+    "d=13+\\x{10}\\\\2a=10",
+    "d=23\\\\2a=10",
+    "d=23\\\\a=5"
+   ],
+   "move": "Call the longer distance $d$. In centimeters, the gap between the two distances is $2a$, the same as the vertex spacing.",
+   "answers": [
+    {
+     "d": "23",
+     "a": "5"
+    }
+   ]
+  },
+  {
+   "problem": "A hyperbola has $c=17$ and $a=8$. Find the positive half length $b$.",
+   "given": "b>0",
+   "lines": [
+    "17^2=8^2+b^2",
+    "\\x{289}=\\x{64}+b^2",
+    "289-64=b^2",
+    "225=b^2",
+    "b=15"
+   ],
+   "move": "Start from the focus rule with the sum of squares. Work out each square before you isolate the missing one.",
+   "answers": [
+    {
+     "b": "15"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "both-divide",
+  "split-fraction",
+  "difference-of-squares",
+  "zero-product",
+  "minus-parens",
+  "complete-square",
+  "root-both-sides"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Write both heights on $y^2-x^2=49$.",
+   "hints": [
+    "Which square do you want alone?",
+    "Once you have that square, think about which signs can give the same square."
+   ],
+   "check": "y^2-x^2=49",
+   "answers": [
+    {
+     "y": "\\sqrt{x^2+49}"
+    },
+    {
+     "y": "-\\sqrt{x^2+49}"
+    }
+   ],
+   "answer": "$y=\\sqrt{x^2+49}$ or $y=-\\sqrt{x^2+49}$, for every real $x$."
+  },
+  {
+   "level": "easy",
+   "problem": "Read $x^2-y^2=64$. Give both heights and say where the curve meets the horizontal axis.",
+   "hints": [
+    "At the horizontal axis, which coordinate is zero?",
+    "Away from that axis, isolate the square of the height before you take a root."
+   ],
+   "check": "x^2-y^2=64",
+   "answers": [
+    {
+     "y": "\\sqrt{x^2-64}"
+    },
+    {
+     "y": "-\\sqrt{x^2-64}"
+    }
+   ],
+   "answer": "$y=\\sqrt{x^2-64}$ or $y=-\\sqrt{x^2-64}$ for $|x|\\geq8$. The intercepts are $(-8,0)$ and $(8,0)$."
+  },
+  {
+   "level": "medium",
+   "problem": "Find both lines represented by $49x^2-16y^2=0$.",
+   "hints": [
+    "What does the zero on the right let you do with a product?",
+    "Write each term as a square before you factor the difference."
+   ],
+   "check": "49x^2-16y^2=0",
+   "answers": [
+    {
+     "y": "\\frac{7}{4}x"
+    },
+    {
+     "y": "-\\frac{7}{4}x"
+    }
+   ],
+   "answer": "$y=\\frac{7}{4}x$ or $y=-\\frac{7}{4}x$."
+  },
+  {
+   "level": "medium",
+   "problem": "Find the foci and both heights of $25y^2-144x^2=3600$.",
+   "hints": [
+    "What divisor makes the right side 1?",
+    "Use the positive term to pick the focus axis. Add the squared half lengths to get $c^2$, then take the positive square root to find how far to go from the center."
+   ],
+   "check": "25y^2-144x^2=3600",
+   "answers": [
+    {
+     "y": "12\\sqrt{1+\\frac{x^2}{25}}"
+    },
+    {
+     "y": "-12\\sqrt{1+\\frac{x^2}{25}}"
+    }
+   ],
+   "answer": "The normalized equation is $y^2/144-x^2/25=1$. The foci are $(0,13)$ and $(0,-13)$. The heights are $y=12\\sqrt{1+x^2/25}$ and $y=-12\\sqrt{1+x^2/25}$ for every real $x$."
+  },
+  {
+   "level": "exam",
+   "problem": "Find the center and both heights of $x^2-y^2+8x-6y=2$.",
+   "hints": [
+    "Group terms by letter. What sign must you take outside the vertical group?",
+    "After completing each square, distribute the outside minus before you collect the constants."
+   ],
+   "check": "x^2-y^2+8x-6y=2",
+   "answers": [
+    {
+     "y": "-3+\\sqrt{(x+4)^2-9}"
+    },
+    {
+     "y": "-3-\\sqrt{(x+4)^2-9}"
+    }
+   ],
+   "answer": "$(x+4)^2-(y+3)^2=9$, so the center is $(-4,-3)$. You get $y=-3+\\sqrt{(x+4)^2-9}$ or $y=-3-\\sqrt{(x+4)^2-9}$ for $|x+4|\\geq3$."
+  },
+  {
+   "level": "contest",
+   "problem": "Two markers are at $(-13,0)$ and $(13,0)$ on a flat map. Sketch all points $(x,y)$ whose straight-line distances to the two markers differ by 24 map units. Give both values of $y$ in terms of $x$.",
+   "hints": [
+    "Which length is half the marker spacing, and which is half the distance difference?",
+    "Find the missing squared half length from the focus rule. The opening axis passes through the markers."
+   ],
+   "check": "\\left|\\sqrt{(x+13)^2+y^2}-\\sqrt{(x-13)^2+y^2}\\right|=24",
+   "answers": [
+    {
+     "y": "5\\sqrt{\\frac{x^2}{144}-1}"
+    },
+    {
+     "y": "-5\\sqrt{\\frac{x^2}{144}-1}"
+    }
+   ],
+   "answer": "$c=13$ and $a=12$, so $b^2=169-144=25$. Draw the branches from $(\\pm12,0)$ toward the guides $y=\\pm5x/12$. Their heights are $y=5\\sqrt{x^2/144-1}$ and $y=-5\\sqrt{x^2/144-1}$ for $|x|\\geq12$.",
+   "think": {
+    "understand": [
+     "Must the marker at $(-13,0)$ be the nearer one for the gap to be 24?",
+     "No. The absolute value lets either marker be nearer. You need both branches."
+    ],
+    "plan": [
+     "How can the marker spacing of 26 and the distance gap of 24 help you draw the curve without expanding either root?",
+     "Half the spacing gives $c=13$. Half the gap gives $a=12$. Since $0<12<13$, the hyperbola with those foci and that vertex spacing contains exactly the points you need."
+    ],
+    "carry": [
+     "Why does 144 go under $x^2$ when you use the markers at $(-13,0)$ and $(13,0)$?",
+     "The line through these foci is horizontal. The positive term is therefore the $x$ term, and its denominator is $a^2=12^2=144$."
+    ],
+    "look": [
+     "At $x=15$, do both heights give the required gap of 24 on the map?",
+     "The heights are $15/4$ and $-15/4$. For either height the distances are $\\sqrt{28^2+(15/4)^2}=113/4$ and $\\sqrt{2^2+(15/4)^2}=17/4$. Their difference is $96/4=24$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have $18x^2-8y^2=72$. Which operation puts 1 on the right in one move?",
+   "choices": [
+    "Divide both sides by 18",
+    "Divide both sides by 8",
+    "Divide both sides by 72",
+    "Subtract 72 from both sides"
+   ],
+   "right": 3,
+   "why": "The new right side must be $72/72$. Divide every term by 72, including the vertical term."
+  },
+  {
+   "kind": "choose",
+   "problem": "$y^2/4-x^2/49=1$",
+   "ask": "Where are the vertices?",
+   "choices": [
+    "$(7,0)$ and $(-7,0)$",
+    "$(0,2)$ and $(0,-2)$",
+    "$(0,7)$ and $(0,-7)$",
+    "$(2,0)$ and $(-2,0)$"
+   ],
+   "right": 2,
+   "why": "The positive term contains $y$. At $x=0$ you get $y^2=4$, so you go two units up and down."
+  },
+  {
+   "kind": "choose",
+   "problem": "A box centered at the origin has upper right corner $(8,3)$.",
+   "ask": "What is the slope of its rising diagonal?",
+   "choices": [
+    "$8/3$",
+    "$-3/8$",
+    "$9/64$",
+    "$3/8$"
+   ],
+   "right": 4,
+   "why": "From the center to the corner, you rise 3 as you move 8 to the right. Use rise divided by run."
+  },
+  {
+   "kind": "choose",
+   "problem": "For a hyperbola, $a=15$ and $b=8$.",
+   "ask": "What is the distance from the center to one focus?",
+   "choices": [
+    "$17$",
+    "$\\sqrt{161}$",
+    "$23$",
+    "$289$"
+   ],
+   "right": 1,
+   "why": "Add the squares to get $225+64=289$. The distance is its positive square root."
+  },
+  {
+   "kind": "choose",
+   "problem": "$-(y^2-10y)$",
+   "ask": "Which expression keeps the same value after you complete the square?",
+   "choices": [
+    "$-(y-5)^2-25$",
+    "$-(y+5)^2+25$",
+    "$-(y-5)^2+25$",
+    "$-(y-5)^2$"
+   ],
+   "right": 3,
+   "why": "Inside the parentheses you have $(y-5)^2-25$. The outside minus changes the sign of the square and also changes the sign of the constant."
+  }
+ ]
+}
