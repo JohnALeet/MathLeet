@@ -74,12 +74,16 @@ def shown(item, where):
     for name, rule in item.get("functions", {}).items():
         need("^" in name or tight(f"{name}={rule}") in tight(item["problem"]), f"{where}: the problem doesn't say that {name} = {rule}")
         if "^" in name:
-            honest(f"{name[0]}({name})", name[-2], [], False, f"{where}, the rule for {name}", item)
+            domain = ", ".join(filter(None, [item.get("given"), f"{name}={name}"]))
+            honest(f"{name[0]}({name})", name[-2], [], False, f"{where}, the rule for {name}", {**item, "given": domain})
 
 
-def honest(before, after, answers, gains, where, item={}):
+def honest(before, after, answers, gains, where, item={}, original=None):
     try:
-        wrong = lines.same(before, after, answers, only=gains, **world(item))
+        wrong = lines.same(before, after, answers, only=gains, none=item.get("none", False), **world(item))
+        if wrong and original is not None and not gains:
+            # A later check may discard candidates, but no original solution.
+            wrong = lines.same(after, before, answers, only=True, none=item.get("none", False), **world(item)) or lines.same(original, after, answers, only=True, none=item.get("none", False), **world(item))
     except lines.Unreadable as e:
         raise SystemExit(f"{where}: {e}\nWrite it so it can be checked, or say why it can't be: \"unchecked\"")
     need(not wrong, f"{where} doesn't hold: {wrong}\n  {before}\n  {after}")
@@ -87,7 +91,9 @@ def honest(before, after, answers, gains, where, item={}):
 
 def solved(line, answers, where, item={}):
     try:
-        wrong = lines.answered(line, answers, **world(item))
+        prompt = item.get("problem", "").lower()
+        real_only = bool(re.search(r"\breal\b", prompt) and not re.search(r"\b(nonreal|complex|imaginary)\b", prompt))
+        wrong = lines.answered(line, answers, real_only=real_only, **world(item))
     except lines.Unreadable as e:
         raise SystemExit(f"{where}: {e}\nWrite it so it can be checked, or say why it can't be: \"unchecked\"")
     need(not wrong, f"{where}: {wrong}")
@@ -149,9 +155,23 @@ def check(p):
         shown(s, f"start {n}")
         for line in s["lines"]:
             one_row(line, f"start {n}")
+        original = None
         for i, (a, b) in enumerate(zip(s["lines"], s["lines"][1:]), 2):
             if not s.get("unchecked"):
-                honest(a, b, s.get("answers", []), i in s.get("gains", []), f"start {n}, line {i}", s)
+                honest(a, b, s.get("answers", []), i in s.get("gains", []), f"start {n}, line {i}", s, original)
+                if i in s.get("gains", []):
+                    original = s["lines"][0]
+        if original is not None:
+            last = s["lines"][-1]
+            candidates = list(s.get("answers", []))
+            for group in lines.statements(last):
+                for statement in group:
+                    sides, signs = lines.split(statement)
+                    if signs == ["="]:
+                        for name, expr in (sides, sides[::-1]):
+                            if re.fullmatch(r"[A-Za-z]", name.strip()) and not set(lines.letters(expr)) - {"i", "e"}:
+                                candidates.extend({name.strip(): v} for v in {expr.replace(r"\pm", "+"), expr.replace(r"\pm", "-")})
+            honest(original, last, candidates, False, f"start {n}, last line", s)
     need(isinstance(p.get("rewrites"), list) and set(p["rewrites"]) <= set(rewrites.KINDS) and len(p["rewrites"]) != 1, f"rewrites names kinds from rewrites.py: {p.get('rewrites')}")
     need(len(p.get("paper", [])) >= 6 and p["paper"][0].get("level") == "easy", "give at least 6 problems for paper, the first one easy")
     for n, x in enumerate(p["paper"], 1):

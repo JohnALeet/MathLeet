@@ -50,7 +50,24 @@ const HEAL = 20, CARDS = 3; let X = null, G = null, note = "";
 const strength = m => Math.min(10, 1 + m.wins), isHero = m => m.name === G.hero, level = () => levelOf(G.xp).level, me_ = () => sum(level(), G.on),
   worn = m => isHero(m) ? Object.values(G.on).filter(Boolean).map(g => KINDS[g.kind]) : [], has = (m, what) => worn(m).reduce((n, k) => n + (+k[what] || 0), 0),
   full = m => isHero(m) ? me_().energy : 40 + 10 * TALENT[m.name].stars + 6 * strength(m) + 4 * (level() - 1), foeFull = n => 40 + 15 * TALENT[n].stars + 9 * (level() - 1), lead = () => G.team.find(m => m.name === G.lead && m.hp > 0) || G.team.find(m => m.hp > 0);
-async function save() { try { const r = await fetch("/progress/minds", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(G) }); if (!r.ok) throw 0; } catch { note = "This couldn’t be saved. Is Math_Reps still running?"; } }
+let revision = 0, saving = Promise.resolve(), reloading = false;
+function save() {
+  const body = JSON.stringify(G);
+  // Keep this tab's snapshots in order. A different tab may save between any two.
+  return saving = saving.then(async () => {
+    if (reloading) return false;
+    try {
+      const r = await fetch("/game/minds", { method:"POST", headers:{ "X-MathReps":"1", "X-Minds-Revision":String(revision) }, body });
+      if (r.status === 409) {
+        reloading = true; stop = keys = null;
+        sessionStorage.setItem("minds-updated", "1"); location.reload(); return false;
+      }
+      if (!r.ok) throw 0;
+      revision++;
+    } catch { note = "This couldn’t be saved. Is Math_Reps still running?"; }
+    return true;
+  });
+}
 const heal = n => { for (const m of G.team) m.hp = Math.min(full(m), m.hp + n); };
 
 // Who is waiting: everything you got right has a 1 in 3 chance, each new level always brings someone, and one is there from the start.
@@ -69,7 +86,7 @@ const plate = (p, hp, max, extra) => [pic(p), el("h3", "", p.name), el("span", "
 
 function start() {
   const c = el("section", "card", el("h2", "", "Choose your starter"), el("p", "", "These are the founders, the ones the rest is built on. Yours explores, finds gear and grows. All of them are equally strong at the start, and you can win the others over later.")), t = el("div", "team");
-  for (const name of STARTERS) { const arm = Object.keys(KINDS).find(k => KINDS[k].of === name); t.append(el("div", "mate", pic(who(name)), el("h3", "", name), el("span", "small muted", `${who(name).years} · ${FIELDS[TALENT[name].field]}`), el("p", "small", el("b", "", KINDS[arm].name), `. ${KINDS[arm].does}`), btn("Choose", async () => { G.hero = name; G.on = { weapon:roll({ level:1, kind:arm, quality:0 }) }; G.team.push({ name, wins:0, hp:0 }); G.team[0].hp = full(G.team[0]); G.lead = name; await save(); hub(); }, "go"))); }
+  for (const name of STARTERS) { const arm = Object.keys(KINDS).find(k => KINDS[k].of === name); t.append(el("div", "mate", pic(who(name)), el("h3", "", name), el("span", "small muted", `${who(name).years} · ${FIELDS[TALENT[name].field]}`), el("p", "small", el("b", "", KINDS[arm].name), `. ${KINDS[arm].does}`), btn("Choose", async () => { G.hero = name; G.on = { weapon:roll({ level:1, kind:arm, quality:0 }) }; G.team.push({ name, wins:0, hp:0 }); G.team[0].hp = full(G.team[0]); G.lead = name; if (!await save()) return; hub(); }, "go"))); }
   c.append(t); $("app").replaceChildren(head(), c);
 }
 
@@ -93,7 +110,7 @@ function openAll() {
 function best() { for (const g of [...G.bag].sort((a, b) => worth(b) - worth(a))) { const on = G.on[KINDS[g.kind].slot]; if (!on || worth(g) > worth(on)) put_on(g); } }
 function look(slot) {
   const on = G.on[slot], rest = G.bag.filter(g => KINDS[g.kind].slot === slot).sort((a, b) => worth(b) - worth(a));
-  $("app").replaceChildren(head(), el("section", "card", el("h2", "", SLOTS[slot][0]), on ? card(on, el("p", "small", "Wearing this one")) : el("p", "", "Nothing here yet."), rest.length ? el("div", "kit", ...rest.map(g => card(g, change(g), btn("Put on", async () => { put_on(g); await save(); look(slot); }, "go")))) : el("p", "muted", "Nothing else for this place in your bag."), el("div", "row", btn("Back", hub)))); scrollTo(0, 0);
+  $("app").replaceChildren(head(), el("section", "card", el("h2", "", SLOTS[slot][0]), on ? card(on, el("p", "small", "Wearing this one")) : el("p", "", "Nothing here yet."), rest.length ? el("div", "kit", ...rest.map(g => card(g, change(g), btn("Put on", async () => { put_on(g); if (!await save()) return; look(slot); }, "go")))) : el("p", "muted", "Nothing else for this place in your bag."), el("div", "row", btn("Back", hub)))); scrollTo(0, 0);
 }
 function hero() {
   const L = levelOf(G.xp), s = me_(), m = G.team.find(isHero), n = chests().length, slots = el("div", "slots");
@@ -101,28 +118,28 @@ function hero() {
   const p = pic(who(G.hero)); p.classList.add("hero-pic");
   return el("section", "card", el("div", "doll", el("div", "", p, el("h3", "", G.hero), el("p", "small muted", `Level ${L.level} · ${G.xp ? `${L.into} of ${L.of} to the next` : "just setting out"}`), bar(L.into, L.of, "xp"), el("p", "small", `${m.hp} of ${full(m)} energy for duels`)), slots),
     el("div", "stats small", ...Object.keys(STATS).map(k => el("span", "", `${STATS[k]} `, el("b", "", String(s[k]))))),
-    el("div", "row", btn(G.run ? `Go on exploring (fight ${G.run.wave + 1})` : "Go exploring", explore, "go"), n ? btn(`Open ${n === 1 ? "a chest" : n + " chests"}`, openAll, "go") : null, G.bag.length ? btn("Wear the best", async () => { best(); note = "Your starter is wearing the strongest gear you have."; await save(); hub(); }) : null,
-      G.bag.length > 5 ? btn(`Study the rest (${G.bag.length})`, async () => { best(); const xp = G.bag.reduce((n, g) => n + 2 + 3 * g.quality + g.level, 0); note = `${G.bag.length} pieces taken apart and understood: ${xp} XP for ${G.hero}.`; G.bag = []; G.xp += xp; await save(); hub(); }) : null),
+    el("div", "row", btn(G.run ? `Go on exploring (fight ${G.run.wave + 1})` : "Go exploring", explore, "go"), n ? btn(`Open ${n === 1 ? "a chest" : n + " chests"}`, openAll, "go") : null, G.bag.length ? btn("Wear the best", async () => { best(); note = "Your starter is wearing the strongest gear you have."; if (!await save()) return; hub(); }) : null,
+      G.bag.length > 5 ? btn(`Study the rest (${G.bag.length})`, async () => { best(); const xp = G.bag.reduce((n, g) => n + 2 + 3 * g.quality + g.level, 0); note = `${G.bag.length} pieces taken apart and understood: ${xp} XP for ${G.hero}.`; G.bag = []; G.xp += xp; if (!await save()) return; hub(); }) : null),
     el("p", "small muted", `Record: ${G.record} fights in one exploration. Every real problem, fix or quiz answer you get right gives you a chest that is at least Fine.`));
 }
 
 // ---------- exploring: the fights run by themselves ----------
 let stop = null; const pause = ms => new Promise(r => setTimeout(r, matchMedia("(prefers-reduced-motion:reduce)").matches ? Math.min(ms, 60) : ms / pace)); let pace = 1;
 async function explore() {
-  const m = G.team.find(isHero); G.run ||= { wave:0, right:0, hp:me_().energy, found:[], xp:0, since:Date.now() }; await save();
+  const m = G.team.find(isHero); G.run ||= { wave:0, right:0, hp:me_().energy, found:[], xp:0, since:Date.now() }; if (!await save()) return;
   const run = G.run, token = stop = {}, live = () => stop === token;
   const left = el("div", "side me"), right = el("div", "side"), feed = el("ol"), box = el("div"), info = el("p", "small muted"); feed.id = "feed"; feed.setAttribute("aria-live", "off"); box.style.cssText = "display:grid;gap:14px";
   const tell = (t, cls) => { feed.append(el("li", cls || "", t)); while (feed.children.length > 5) feed.firstChild.remove(); };
   const mine = (hp = run.hp) => left.replaceChildren(pic(who(G.hero)), el("h3", "", G.hero), el("span", "small muted", `Level ${level()}`), bar(hp, me_().energy), el("span", "small", `${Math.max(0, hp)} of ${me_().energy} energy`));
   const status = () => { const o = odds(runLuck(run, me_().luck)); info.textContent = `Fight ${run.wave + 1} · next question ${3 - run.wave % 3 === 1 ? "after this fight" : `in ${3 - run.wave % 3} fights`} · chance that a find is Rare or better: ${Math.round(100 * (o[2] + o[3] + o[4]))}%`; };
-  const leave = btn("Head home", async () => { stop = null; await finish(`${G.hero} came home after ${run.wave} fights.`); }), fast = btn(`Speed ×${pace}`, () => { pace = pace === 1 ? 2 : pace === 2 ? 4 : 1; fast.textContent = `Speed ×${pace}`; }), rest = btn("Pause here", async () => { stop = null; await save(); note = "Everything is kept. Go on whenever you like."; hub(); });
-  const finish = async why => { keys = null; G.record = Math.max(G.record, run.wave); G.run = null; note = `${why} ${run.xp} XP${run.found.length ? ` and ${run.found.length} ${run.found.length === 1 ? "find" : "finds"}: ${run.found.slice(-6).join(", ")}` : ""}.`; await save(); hub(); scrollTo(0, 0); };
+  const leave = btn("Head home", async () => { stop = null; await finish(`${G.hero} came home after ${run.wave} fights.`); }), fast = btn(`Speed ×${pace}`, () => { pace = pace === 1 ? 2 : pace === 2 ? 4 : 1; fast.textContent = `Speed ×${pace}`; }), rest = btn("Pause here", async () => { stop = null; if (!await save()) return; note = "Everything is kept. Go on whenever you like."; hub(); });
+  const finish = async why => { keys = null; G.record = Math.max(G.record, run.wave); G.run = null; note = `${why} ${run.xp} XP${run.found.length ? ` and ${run.found.length} ${run.found.length === 1 ? "find" : "finds"}: ${run.found.slice(-6).join(", ")}` : ""}.`; if (!await save()) return; hub(); scrollTo(0, 0); };
   $("app").replaceChildren(el("section", "card", el("div", "stage", left, el("span", "vs", "vs"), right), info, feed, box, el("div", "row", fast, rest, leave))); mine(); scrollTo(0, 0);
   while (live()) {
     if (run.wave && run.wave % 3 === 0 && run.asked !== run.wave) {   // a question: right answers heal, and make better finds likelier
       status(); const f = chance(.5) ? TALENT[G.hero].field : Object.keys(FIELDS)[Math.floor(Math.random() * 7)], tired = Date.now() - run.since > 25 * 6e4;
       const ok = await new Promise(r => put(box, makeQuestion(f, run.wave < 9 ? 1 : run.wave < 21 ? 2 : 3), `A fork in the road · ${FIELDS[f]}. A right answer restores energy and makes better finds likelier. A wrong one costs nothing.${tired ? " You’ve been at it for a while: pausing keeps everything." : ""}`, r));
-      if (!live()) return; run.asked = run.wave; if (tired) run.since = Date.now(); if (ok) { run.right++; const e = me_().energy; run.hp = Math.min(e, run.hp + Math.round(e * .35)); tell("The right road. You catch your breath.", "up"); } else tell("The long way round, but you got there."); box.replaceChildren(); mine(); await save();
+      if (!live()) return; run.asked = run.wave; if (tired) run.since = Date.now(); if (ok) { run.right++; const e = me_().energy; run.hp = Math.min(e, run.hp + Math.round(e * .35)); tell("The right road. You catch your breath.", "up"); } else tell("The long way round, but you got there."); box.replaceChildren(); mine(); if (!await save()) return;
     }
     const foe = slipAt(run.wave + 1), S = SLIPS[foe.kind], s = me_(), pace0 = 420; let hp = run.hp, theirs = foe.max;
     const them = () => { const d = el("div", "slip" + (foe.big ? " big" : ""), S.sign); right.replaceChildren(d, el("h3", "", (foe.big ? "Great " : "") + S.name), el("span", "small muted", `Fight ${run.wave + 1}`), bar(theirs, foe.max), el("span", "small", `${theirs} of ${foe.max}`)); return d; };
@@ -138,7 +155,7 @@ async function explore() {
     if (level() > was) { run.hp = m.hp = me_().energy; tell(`${G.hero} reached level ${level()}!`, "up"); }
     if (chance(gain.chance)) { const g = roll({ level:Math.max(1, Math.round((level() + w) / 2)), luck:runLuck(run, s.luck) }), worn_ = take(g), e = tint(el("li", "q", `Found: ${called(g)} (${says(g)})${worn_ ? ", put on at once" : ""}.`), g); run.found.push(called(g)); feed.append(e); while (feed.children.length > 5) feed.firstChild.remove(); }
     if (w % 10 === 0 && G.seen.filter(k => !G.done[k]).length < 3) { G.seen.push(`road-${Date.now()}`); tell("Somebody famous is watching. They will be waiting at home for a duel.", "up"); }
-    mine(); await save(); await pause(1100); 
+    mine(); if (!await save()) return; await pause(1100); 
   }
 }
 
@@ -152,7 +169,7 @@ function hub() {
   if (first) { const p = who(first.name), t = TALENT[p.name], f = able && G.fight?.key === first.key; near.append(pic(p), el("div", "", el("h2", "", `${p.name} is here`), el("p", "muted", `${p.years} · ${FIELDS[t.field]} · ${stars(t.stars)}`), el("p", "", p.about), able ? btn(f ? "Go back to the duel" : "Start the duel", () => duel(first), "go") : el("p", "", "Your whole team needs rest first. Get a real problem right, or use the study hall below."), all.length > 1 ? el("p", "small muted", `${all.length - 1} more waiting after this.`) : null)); }
   else { near.className = "card"; near.append(el("h2", "", "Nobody is here right now"), el("p", "", "Each problem, fix or quiz answer you get right has a 1 in 3 chance of bringing someone. A new level always does."), el("div", "row", el("a", "btn go", "Find something to practice"))); near.querySelector("a").href = "/#practice"; }
   const team = el("div", "team");
-  for (const m of G.team) { const box = el("div", "mate" + (m === able ? " lead" : "") + (m.hp <= 0 ? " out" : ""), ...plate(who(m.name), m.hp, full(m), ""), el("span", "small", isHero(m) ? "Your starter" : `Strength ${strength(m)}`), m.hp <= 0 ? el("span", "small", "Resting") : m === able ? el("span", "small", "Goes first") : btn("Send first", async () => { G.lead = m.name; await save(); hub(); })); team.append(box); }
+  for (const m of G.team) { const box = el("div", "mate" + (m === able ? " lead" : "") + (m.hp <= 0 ? " out" : ""), ...plate(who(m.name), m.hp, full(m), ""), el("span", "small", isHero(m) ? "Your starter" : `Strength ${strength(m)}`), m.hp <= 0 ? el("span", "small", "Resting") : m === able ? el("span", "small", "Goes first") : btn("Send first", async () => { G.lead = m.name; if (!await save()) return; hub(); })); team.append(box); }
   const hurt = G.team.some(m => m.hp < full(m)), known = new Set(G.team.map(m => m.name)), names = Object.keys(TALENT), all_ = el("div", "all"), told = el("div"); told.setAttribute("aria-live", "polite");
   for (const n of [...names].sort((a, b) => known.has(b) - known.has(a))) { const p = who(n), b = known.has(n) ? btn("", () => { const a = el("p", "", p.answer), s = btn("Think, then reveal", () => { a.hidden = false; s.hidden = true; }, "go"); a.hidden = true; told.replaceChildren(el("div", "card", el("h3", "", `${n}, ${p.years}`), el("p", "muted", p.about), el("p", "", p.ask), el("div", "row", s), a)); told.scrollIntoView({ block:"nearest" }); }) : el("button", "unknown"); b.disabled = !known.has(n); b.innerHTML = portrait(known.has(n) ? p : { ...p, look:{ ...p.look, mark:"?" } }); b.append(known.has(n) ? n : "?"); if (!known.has(n)) b.setAttribute("aria-label", "Not met yet"); all_.append(b); }
   $("app").replaceChildren(head(), hero(), near,
@@ -174,13 +191,13 @@ addEventListener("keydown", e => { if (keys && /^[1-4]$/.test(e.key) && !e.metaK
 function hall() {
   const box = el("section", "card"), hurt = G.team.some(m => m.hp < full(m)), f = Object.keys(FIELDS)[Math.floor(Math.random() * 7)];
   if (!hurt) { note = "Your team is rested."; return hub(); }
-  put(box, makeQuestion(f, G.team.length > 3 ? 2 : 1), `Study hall · ${FIELDS[f]}. A right answer gives everyone ${8 + 2 * level()} energy. A wrong one costs nothing.`, async ok => { if (ok) { heal(8 + 2 * level()); const h = G.team.find(isHero); h.hp = Math.min(full(h), h.hp + has(h, "hall")); await save(); } hall(); });
+  put(box, makeQuestion(f, G.team.length > 3 ? 2 : 1), `Study hall · ${FIELDS[f]}. A right answer gives everyone ${8 + 2 * level()} energy. A wrong one costs nothing.`, async ok => { if (ok) { heal(8 + 2 * level()); const h = G.team.find(isHero); h.hp = Math.min(full(h), h.hp + has(h, "hall")); if (!await save()) return; } hall(); });
   $("app").replaceChildren(head(), box, el("div", "row", btn("Leave the study hall", () => { keys = null; hub(); }))); box.scrollIntoView({ block:"nearest" });
 }
 
 async function duel({ key, name }) {
-  const foe = who(name), F = TALENT[name], max = G.fight?.key === key && G.fight.max || foeFull(name); G.met[key] = name; if (G.fight?.key !== key) G.fight = { key, hp:max, max, cards:CARDS + G.team.reduce((n, m) => n + has(m, "cards"), 0), run:0, landed:false, slip:false, helped:false }; await save();
-  const f = G.fight, end = async (how, words) => { keys = null; G.done[key] = how; G.fight = null; note = words; await save(); hub(); scrollTo(0, 0); };
+  const foe = who(name), F = TALENT[name], max = G.fight?.key === key && G.fight.max || foeFull(name); G.met[key] = name; if (G.fight?.key !== key) G.fight = { key, hp:max, max, cards:CARDS + G.team.reduce((n, m) => n + has(m, "cards"), 0), run:0, landed:false, slip:false, helped:false }; if (!await save()) return;
+  const f = G.fight, end = async (how, words) => { keys = null; G.done[key] = how; G.fight = null; note = words; if (!await save()) return; hub(); scrollTo(0, 0); };
   const draw = (text, effect) => {
     const me = lead(); if (!me) { note = `Your team is tired out. ${name} will wait while you rest.`; save(); return hub(); }
     const T = TALENT[me.name], good = EDGE[T.field][0] === F.field, bad = EDGE[F.field][0] === T.field, k = good ? 1.5 : bad ? .75 : 1, odds = Math.round(100 * Math.max(.1, Math.min(.95, 1 - .8 * f.hp / max - .07 * (F.stars - 1) + has(me, "charm") / 100)));
@@ -190,11 +207,11 @@ async function duel({ key, name }) {
       let words, effect = ok ? "foe" : "me";
       if (ok) { f.run++; const base = Math.round(power * k + (isHero(me) ? me_().power * .35 : 2 * strength(me) + 1.2 * level())), arm = worn(me).find(g => g.hit), n = base + (arm ? arm.hit({ deep:level_ === 3, run:f.run, first:!f.landed, foe:f.hp, mine:me.hp / full(me), edge:good ? 1 : bad ? -1 : 0, base }) : 0); f.landed = true; me.hp = Math.min(full(me), me.hp + has(me, "mend")); f.hp = Math.max(0, f.hp - n); words = `Your idea lands for ${n}.`; if (f.hp <= 0) { me.wins++; const xp = 40 * F.stars + 8 * level(); G.xp += xp; return end("won", `${name} concedes with a bow, and leaves a chest that is at least ${F.stars === 3 ? "Epic" : "Rare"}. ${G.hero} earned ${xp} XP. To win someone over instead, invite them before their energy runs out.`); } if (chance(.3)) { words += " " + strike(6 + 2 * F.stars); effect = "both"; } }
       else { f.run = 0; if (has(me, "second") && !f.slip) { f.slip = true; effect = null; words = "Every step had a reason, so that one costs nothing."; } else words = strike(9 + 3 * F.stars); }
-      await save(); draw(words, effect);
+      if (!await save()) return; draw(words, effect);
     }, has(me, "narrow") && !f.helped ? () => { f.helped = true; save(); } : null);
-    const invite = async () => { f.cards--; if (chance(odds / 100)) { G.team.push({ name, wins:0, hp:0 }); const m = G.team.at(-1); m.hp = full(m); me.wins++; G.xp += 20 * F.stars; return end("joined", `${name} joins your team!`); } if (!f.cards) return end("left", `${name} smiles, shakes your hand and moves on. You may meet again.`); const words = `“Not yet,” says ${name}. ` + strike(6 + 2 * F.stars); await save(); draw(words, "me"); };
+    const invite = async () => { f.cards--; if (chance(odds / 100)) { G.team.push({ name, wins:0, hp:0 }); const m = G.team.at(-1); m.hp = full(m); me.wins++; G.xp += 20 * F.stars; return end("joined", `${name} joins your team!`); } if (!f.cards) return end("left", `${name} smiles, shakes your hand and moves on. You may meet again.`); const words = `“Not yet,” says ${name}. ` + strike(6 + 2 * F.stars); if (!await save()) return; draw(words, "me"); };
     const others = G.team.filter(m => m.hp > 0 && m !== me), moves = el("div", "row", btn("Quick idea", () => quiz(F.stars > 1 ? 2 : 1, 12), "go"), btn("Deep idea", () => quiz(3, 22)), btn(`Invite (${odds}%)`, invite));
-    if (others.length) { const s = el("select", "btn"); s.setAttribute("aria-label", "Switch to someone else"); s.append(new Option("Switch…", ""), ...others.map(m => new Option(`${m.name} (${FIELDS[TALENT[m.name].field]})`, m.name))); s.onchange = async () => { G.lead = s.value; await save(); draw(`${s.value} steps in.`); }; moves.append(s); }
+    if (others.length) { const s = el("select", "btn"); s.setAttribute("aria-label", "Switch to someone else"); s.append(new Option("Switch…", ""), ...others.map(m => new Option(`${m.name} (${FIELDS[TALENT[m.name].field]})`, m.name))); s.onchange = async () => { G.lead = s.value; if (!await save()) return; draw(`${s.value} steps in.`); }; moves.append(s); }
     moves.append(btn("Step away", () => { note = `${name} will wait for you.`; hub(); }));
     box.append(line, moves, el("p", "small muted", `${good ? `You have the edge: ${EDGE[T.field][1]}. ` : bad ? `They have the edge: ${EDGE[F.field][1]}. ` : ""}Quick ideas are easier. Deep ideas are harder and hit harder. ${f.cards} ${f.cards === 1 ? "invitation" : "invitations"} left: the lower their energy, the likelier they are to accept.`));
     if (effect === "foe" || effect === "both") { right.firstChild.classList.add("hit"); left.classList.add("lunge"); } if (effect === "me" || effect === "both") { left.querySelector(".bar").classList.add("hit"); if (effect === "me") right.classList.add("lunge"); }
@@ -205,11 +222,14 @@ async function duel({ key, name }) {
 
 (async () => {
   try {
-    const [s, g] = await Promise.all([fetch("/state"), fetch("/progress/minds")].map(async r => { r = await r; if (!r.ok) throw 0; return r.json(); })); X = s.xp; if (!X) throw 0;
-    G = { team:[], lead:null, done:{}, met:{}, fight:null, healed:Date.now(), day:today(), hero:null, xp:0, on:{}, bag:[], opened:{}, seen:[], run:null, record:0, ...g }; G.team = G.team.filter(m => TALENT[m.name]);
+    const [s, g] = await Promise.all([fetch("/state"), fetch("/game/minds")].map(async r => { r = await r; if (!r.ok) throw 0; return r.json(); })); X = s.xp; if (!X) throw 0;
+    revision = g.revision || 0;
+    G = { team:[], lead:null, done:{}, met:{}, fight:null, healed:Date.now(), restDay:g.team?.length && g.day || today(), hero:null, xp:0, on:{}, bag:[], opened:{}, seen:[], run:null, record:0, ...g }; G.team = G.team.filter(m => TALENT[m.name]);
     if (G.team.length && !G.hero) { G.hero = G.team[0].name; G.on = { weapon:roll({ level:1, quality:0, kind:Object.keys(KINDS).find(k => KINDS[k].of === G.hero) || "compass" }) }; }   // saved before there was gear
-    const fresh = X.finds.filter(f => f.at > G.healed), hurt = G.team.some(m => m.hp < full(m)); if (G.day !== today()) { heal(1e4); if (hurt) note = "A new day. Your team is rested."; } else if (fresh.length && hurt) { heal(HEAL * fresh.length); note = `Your real work gave everyone ${HEAL * fresh.length} energy.`; }
-    G.day = today(); G.healed = Date.now(); if (G.team.length) await save(); hub();
+    const fresh = X.finds.filter(f => f.at > G.healed), hurt = G.team.some(m => m.hp < full(m)); if (G.restDay !== today()) { heal(1e4); if (hurt) note = "A new day. Your team is rested."; } else if (fresh.length && hurt) { heal(HEAL * fresh.length); note = `Your real work gave everyone ${HEAL * fresh.length} energy.`; }
+    if (G.team.length && (fresh.length || G.restDay !== today() || !g.hero)) { G.restDay = today(); G.healed = Date.now(); if (!await save()) return; }
+    if (sessionStorage.getItem("minds-updated")) { sessionStorage.removeItem("minds-updated"); note = "Another tab saved newer progress. It’s shown here now."; }
+    hub();
   } catch { $("app").replaceChildren(el("section", "card", el("p", "", "I can’t reach your progress. Close Math_Reps and start it again with make."))); }
 })();
 </script>

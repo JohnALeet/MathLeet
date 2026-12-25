@@ -32,6 +32,7 @@ struct Look {
     var flipped = false           // upright was turned around
     var tap: CGPoint?             // where the page was tapped, in upright's coordinates
     var slide: CGPoint?           // where a drag that began at tap ended
+    var edgeless = false          // paper runs past every side of the picture, and several lines of handwriting are on it
     var all = false               // the user asked for the whole page to be checked without tapping a place
     var wish: String?             // what the user chose to do with a drag, if not a check
     var text: [CGRect] = []       // the lines of writing that were recognized
@@ -139,6 +140,7 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     // Paper that seems to go on past the top and a side may be a desk of the same color. If it goes on past every side, there are no edges to find.
     let top = size.height - 24, unsure = result.crop.maxY > top && spread.maxY > top && (spread.minX < 24 || spread.maxX > size.width - 48)
     let blended = unsure && fills(spread, size) || unsure && fills(pageArea(gray, around: text, level: brightest, fading: true), size)
+    result.edgeless = (blended || fills(spread, size)) && height < size.height / 9 && lineCount(text, height) >= 3
     if blended {   // so keep to the writing, and to the tapped spot, with a few lines' room for symbols the reader missed
         let room = min(200, max(60, 3 * height))
         result.crop = textArea.insetBy(dx: -room, dy: -room)
@@ -210,6 +212,44 @@ private func fills(_ r: CGRect, _ size: CGSize) -> Bool { r.minX < 24 && r.minY 
 private func spacing(_ text: [CGRect], _ height: CGFloat) -> CGFloat {
     let middles = text.map(\.midY).sorted(), gaps = zip(middles.dropFirst(), middles).map { $0 - $1 }.filter { $0 > height / 2 }.sorted()
     return gaps.isEmpty ? 2 * height : gaps[gaps.count / 2]
+}
+
+/// How many lines the writing is on. Words side by side are one line.
+private func lineCount(_ text: [CGRect], _ height: CGFloat) -> Int {
+    let middles = text.map(\.midY).sorted()
+    return 1 + zip(middles.dropFirst(), middles).filter { $0 - $1 > height / 2 }.count
+}
+
+/// Whether the writing, or the tapped spot, is on a sheet of paper. Bright cloth with letters on it, a wall or a tabletop is not one.
+/// On made pictures sheets scored 0.90 or more, also when cut off, in the dark or partly under a hand, and shirts and walls 0.65 or less.
+func onSheet(_ seen: Look) -> Bool {
+    let image = seen.upright
+    guard !seen.crop.isEmpty else { return false }
+    let middle = CGPoint(x: seen.crop.midX, y: seen.crop.midY), spots = seen.text.isEmpty ? [middle] : seen.text.map { CGPoint(x: $0.midX, y: $0.midY) }
+    func found(in part: CGRect) -> Bool {
+        let request = VNDetectDocumentSegmentationRequest()
+        try? VNImageRequestHandler(ciImage: image.cropped(to: part).transformed(by: CGAffineTransform(translationX: -part.minX, y: -part.minY)), options: [.ciContext: ciContext]).perform([request])
+        return (request.results ?? []).contains { o in
+            note(String(format: "sheet %.2f in %.0f x %.0f", o.confidence, part.width, part.height))
+            guard o.confidence > 0.8 else { return false }
+            let corners = [o.topLeft, o.topRight, o.bottomRight, o.bottomLeft].map { CGPoint(x: part.minX + $0.x * part.width, y: part.minY + $0.y * part.height) }
+            // A shape that ends where the picture ends has no edge of its own there, and a sheet shows at least two. One that runs into our own cut goes on past it.
+            func along(_ r: CGRect) -> [Bool] {
+                let inner = r.insetBy(dx: r.width * 0.03, dy: r.height * 0.03)
+                return (0..<4).map { i in
+                    let p = corners[i], q = corners[(i + 1) % 4]
+                    return max(p.x, q.x) < inner.minX || min(p.x, q.x) > inner.maxX || max(p.y, q.y) < inner.minY || min(p.y, q.y) > inner.maxY
+                }
+            }
+            let atPicture = along(image.extent), atPart = along(part)
+            guard atPicture.filter({ !$0 }).count >= 2, !zip(atPart, atPicture).contains(where: { $0 && !$1 }) else { return false }
+            let shape = CGMutablePath()
+            shape.addLines(between: corners); shape.closeSubpath()
+            return 2 * spots.filter { shape.contains($0) }.count > spots.count
+        }
+    }
+    // Something else with straight edges, such as a laptop, can be found instead of the page. Then look again at only the part around the writing.
+    return seen.edgeless || found(in: image.extent) || found(in: seen.crop.insetBy(dx: -0.15 * seen.crop.width, dy: -0.15 * seen.crop.height).intersection(image.extent).integral)
 }
 
 /// Whether a line of writing above the rest is cut through by the top of the picture: thin dark strokes there, with paper between them.

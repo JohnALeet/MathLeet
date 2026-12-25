@@ -10,7 +10,7 @@
   "where": [
    [
     "Drawing",
-    "A drawing program has a full straight line and a circle in a plane. Substituting a distance along the line into the circle equation gives a quadratic. Its discriminant tells you whether to mark two intersections, one, or none."
+    "A drawing program has a full straight line and a circle in a plane. Choose a starting point on the line and give each point a signed distance from it: positive one way, negative the other. Putting that into the circle equation gives a quadratic. Its discriminant tells you whether to mark two intersections, one, or none."
    ],
    [
     "Motion",
@@ -36,13 +36,13 @@
    "id": "disc",
    "tex": "\\p{disc}{b^2-4ac}",
    "name": "the discriminant",
-   "means": "This number, often called $D$, keeps the signs of all three coefficients in the calculation."
+   "means": "This number is often called $D$. Square the whole value of $b$, so $b$ and $-b$ give the same $b^2$. Keep the signs of $a$ and $c$ when you multiply, then subtract that product."
   },
   {
    "id": "count",
    "tex": "\\p{count}{2,\\ 1,\\ 0}",
    "name": "number of distinct real answers",
-   "means": "These counts go with a positive, zero, or negative discriminant, in that order."
+   "means": "A real root is a real number that makes the equation true. Count each different value once: two for a positive discriminant, one for zero and none for a negative one."
   }
  ],
  "ladder": [
@@ -162,7 +162,8 @@
      "before": "2x^2+5x+4=0",
      "after": "\\x{8}(2x^2+5x+4)=\\x{8}(0)",
      "op": "\\times 8",
-     "legal": "multiplying both sides by the same nonzero number preserves the solutions"
+     "legal": "multiplying both sides by the same nonzero number preserves the solutions",
+     "then": "This makes the first term $16x^2=(4x)^2$."
     },
     {
      "do": "Multiply into the parentheses.",
@@ -179,7 +180,7 @@
      "legal": "a product with a zero factor is zero"
     },
     {
-     "do": "Make room for the square of $4x+5$. You need $25$ instead of $32$, so subtract $7$.",
+     "do": "The middle term is $40x=2(4x)(5)$, so the square we want is $(4x+5)^2$, with the constant $5^2=25$. Subtract $7$ from both sides to change $32$ to $25$.",
      "kind": "both sides",
      "before": "16x^2+40x+32=0",
      "after": "16x^2+40x+32\\x{-7}=0\\x{-7}",
@@ -289,7 +290,7 @@
     "d=49-\\x{24}",
     "d=\\x{25}"
    ],
-   "move": "Name the discriminant $d$. Square the signed middle coefficient first. The positive result tells you there are two real roots."
+   "move": "Name the discriminant $d$. Square the signed middle coefficient first. Now subtract the product $4ac$. Which sign does the finished discriminant have?"
   },
   {
    "problem": "Find the discriminant of $11x^2+6=0$ and count its real roots.",
@@ -304,7 +305,7 @@
     "d=0-\\x{264}",
     "d=\\x{-264}"
    ],
-   "move": "There is no middle term, so write $b=0$. The negative discriminant means there are no real roots."
+   "move": "There is no middle term, so write $b=0$. Use that zero in $b^2-4ac$, then compare the result with zero."
   },
   {
    "problem": "Solve $x^2+14x= -49$ over the reals.",
@@ -447,7 +448,7 @@
   },
   {
    "level": "exam",
-   "problem": "Find each $k$ for which $4x^2+kx+9=0$ has exactly one real root. Solve its discriminant condition $k^2-4(4)(9)=0$.",
+   "problem": "Find each $k$ for which $4x^2+kx+9=0$ has exactly one real root.",
    "check": "k^2-4(4)(9)=0",
    "answers": [
     {
@@ -458,7 +459,7 @@
     }
    ],
    "hints": [
-    "Which coefficient is being squared?",
+    "What must the discriminant equal for the two choices in the formula to give the same $x$?",
     "One root in $x$ need not mean only one possible middle coefficient."
    ],
    "answer": "$k=12$ or $k=-12$."

@@ -6,7 +6,7 @@
  "goal": "find an unknown exponent by taking a log, and find an unknown inside a log by writing a power.",
  "useful": {
   "why": "In $3^x=20$, you can tell that $x$ is between $2$ and $3$. A log gives you a name for the exact exponent. Going the other way lets you take an unknown out of a log and work with it directly.",
-  "when": "Look for where $x$ sits. If it is in the exponent, get the power alone. If it is inside a log, get the log alone and check that its input is positive.",
+  "when": "Look for where $x$ sits. If it is in the exponent, get the power alone. For a positive base other than one, switch to log form if the other side is positive. If the other side is zero or negative, there is no real solution. If it is inside a log, get the log alone and check that its input is positive.",
   "where": [
    [
     "Sound",
@@ -18,7 +18,7 @@
    ],
    [
     "Savings",
-    "Suppose a balance earns a fixed positive annual rate, with interest credited once a year and no fees or deposits. A log gives you the exponent for a target balance. Round up if you need the first whole year when the balance reaches or passes the target."
+    "Suppose you start with $100$ dollars and earn $5\\%$ interest credited once a year, with no other changes. To find the first whole year with at least $150$ dollars, solve $100(1.05)^x=150$ and round $x$ up."
    ]
   ],
   "without": "You might bracket an exponent between two integers and still have no way to write its exact value."
@@ -84,7 +84,7 @@
   },
   {
    "to": "13.3",
-   "why": "The power rule brings an exponent in front of a log. The product rule lets you turn two logs of positive inputs into one log."
+   "why": "The power rule brings an exponent in front of a log. When two logs have the same base and both inputs are positive, their sum is the log of the product in that base."
   }
  ],
  "examples": [
@@ -399,13 +399,13 @@
    "problem": "A drawing starts at width $11$ cm. Each enlargement doubles its width. How many enlargements give a width of $88$ cm? Widths are positive and you count whole enlargements.",
    "given": "x \\ge 0",
    "lines": [
-    "x=\\log_{2}\\left(\\frac{88}{11}\\right)",
-    "x=\\log_{2}\\left(\\x{8}\\right)",
-    "\\x{2^x=8}",
+    "11\\cdot2^x=88",
+    "\\x{2^x}=\\x{\\frac{88}{11}}",
+    "2^x=\\x{8}",
     "2^x=\\x{2^3}",
     "\\x{x=3}"
    ],
-   "move": "Name the count $x$. Each enlargement contributes one factor of two, so the first line names $x$ as the base two log of the final width divided by the starting width.",
+   "move": "Let $x$ count the enlargements. Starting at $11$ cm and doubling $x$ times gives $11\\cdot2^x$ cm. Divide both sides by $11$ to get the power alone.",
    "answers": [
     {
      "x": "3"
@@ -558,7 +558,7 @@
   },
   {
    "kind": "choose",
-   "ask": "Which condition do you keep when you combine the logs?",
+   "ask": "Which condition gives exactly the values of $x$ for which both logs in the first line exist?",
    "problem": "$\\log_{3}(x-7)+\\log_{3}(x+2)=2$",
    "choices": [
     "$x>-2$",

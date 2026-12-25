@@ -5,7 +5,7 @@
  "skill": "working with fractions",
  "goal": "choose a useful size of piece, add or multiply fractions, and see why flipping the divisor works.",
  "useful": {
-  "why": "The bottom number tells you the size of a piece. The top number tells you how many of those pieces you have. You can change the size and the count while keeping the same amount.",
+  "why": "The bottom number tells you how many equal pieces make one whole. The top number tells you how many of those pieces you have. You can change the size and the count while keeping the same amount.",
   "when": "Look at the sign between the fractions. For a sum, you need pieces of the same size. For a product, you can take part of a part. For a quotient, you can ask how many portions of one size fit in the other amount.",
   "where": [
    [
@@ -41,7 +41,7 @@
   {
    "id": "product",
    "tex": "\\p{product}{\\frac{1\\cdot3}{3\\cdot3}}",
-   "name": "the shared factor",
+   "name": "the fraction with the shared factor shown",
    "means": "The same factor multiplies the whole top and the whole bottom."
   },
   {
@@ -182,7 +182,7 @@
      "kind": "rewrite",
      "before": "\\x{\\frac{1}{4}\\div\\frac{2}{3}}",
      "after": "\\x{\\frac{\\frac{1}{4}}{\\frac{2}{3}}}",
-     "legal": "a fraction bar means division and the divisor $\\frac{2}{3}$ is nonzero"
+     "legal": "a fraction bar means division. The divisor, the number you divide by, is $\\frac{2}{3}$, and it isn't zero"
     },
     {
      "do": "Multiply the whole top and the whole bottom by the flipped divisor.",
@@ -190,7 +190,7 @@
      "before": "\\frac{\\x{\\frac{1}{4}}}{\\x{\\frac{2}{3}}}",
      "after": "\\frac{\\x{\\frac{1}{4}\\cdot\\frac{3}{2}}}{\\x{\\frac{2}{3}\\cdot\\frac{3}{2}}}",
      "legal": "the new factor $\\frac{3}{2}$ is nonzero, so its ratio to itself is one",
-     "then": "The bottom is where you want a one. Keep the first fraction as it was."
+     "then": "Swap the top and bottom of the divisor to get its reciprocal, $\\frac{3}{2}$. Both levels of the big fraction are multiplied by it, so that the bottom becomes one. The first fraction isn't flipped."
     },
     {
      "do": "Look just at the product on the bottom.",
@@ -278,7 +278,7 @@
      "kind": "rewrite",
      "before": "\\x{-\\frac{x-4}{7}}",
      "after": "\\x{\\frac{-(x-4)}{7}}",
-     "legal": "taking the opposite of a quotient is the same as taking the opposite of its whole numerator"
+     "legal": "to take the opposite of a quotient, take the opposite of its whole numerator and keep the same denominator"
     },
     {
      "do": "Take the opposite of each term.",
@@ -396,7 +396,7 @@
    "level": "easy",
    "hints": [
     "Which numbers divide twenty one exactly?",
-    "Look for one of those numbers that also divides fourteen."
+    "Which of those numbers is greater than one and also divides fourteen? Divide the top and bottom by it."
    ],
    "check": [
     "\\frac{14}{21}",
@@ -448,7 +448,7 @@
    "level": "exam",
    "hints": [
     "Can you write the right side in eighths?",
-    "With equal nonzero bottoms, the whole tops must match. Which two terms does the minus reach?"
+    "Move the outside minus onto the whole left top. Now both bottoms are eight. What equation do you get by matching the tops?"
    ],
    "check": "-\\frac{x-3}{8}=\\frac{1}{4}",
    "answers": [

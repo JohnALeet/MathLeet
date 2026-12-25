@@ -21,7 +21,7 @@
     "You know the perimeter of a square tile. Divide by four to find its side length, then square that length to find its area."
    ]
   ],
-  "without": "If you put the marked price straight into the tax rule, you calculate tax on money you will not spend."
+  "without": "If tax applies after the coupon, putting the marked price into the tax rule makes the tax too high."
  },
  "idea": "\\p{out}{(f \\circ g)(x)} = \\p{outer}{f}(\\p{inner}{g(\\p{input}{x})})",
  "inwords": "$(f \\circ g)(x)$ means $f(g(x))$. Start with $x$. Use $g$ first, then put its whole output in parentheses wherever $x$ appears in the rule for $f$. The input $x$ must be allowed in $g$, and the output $g(x)$ must be allowed in $f$.",
@@ -373,7 +373,7 @@
    ]
   },
   {
-   "problem": "A coat is marked at 84 dollars. A coupon takes 14 dollars off, using $g(x) = x-14$. Sales tax is 8 percent of the discounted price, so use $f(x) = 1.08x$. There are no other charges. What do you pay?",
+   "problem": "A coat is marked at 84 dollars. A coupon takes 14 dollars off, using $g(x) = x-14$. Sales tax is 8 percent of the discounted price, so a discounted price of $x$ dollars becomes $x+0.08x$ with tax. That is $f(x) = 1.08x$. There are no other charges. What do you pay?",
    "functions": {
     "f(x)": "1.08x",
     "g(x)": "x-14"
@@ -566,7 +566,7 @@
     "$x\\ge 12$"
    ],
    "right": 1,
-   "why": "The subtraction accepts every real $x$. Its output must satisfy $12-x\\ge 0$ for the square root. At $x=12$, the square root receives zero, which is allowed."
+   "why": "The subtraction accepts every real $x$. Its output must satisfy $12-x\\ge 0$ for the square root. Add $x$ to both sides to get $12\\ge x$, which means $x\\le 12$. At $x=12$, the square root receives zero, which is allowed."
   },
   {
    "kind": "choose",

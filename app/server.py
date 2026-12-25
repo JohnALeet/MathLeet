@@ -19,6 +19,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import date, datetime, timedelta
@@ -32,6 +33,10 @@ HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "m
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
 
+# Separate game and drill addresses share the old file so existing work stays in place.
+MINDS_GAME = "team lead done met fight healed restDay hero xp on bag opened seen run record".split()
+MINDS_DRILL = "cards times day reps chunk".split()
+
 SAVING = threading.Lock()
 LESSON = re.compile(r"data/lessons/[\w-]+\.html(#(hint|step)=\d{1,2})?")
 showing = {"turn": 0, "page": None, "seen": -9.0, "busy": None, "busyTurn": 0, "since": 0.0, "kind": None, "shot": None, "photo": None}   # the page to show, when an open one last asked, and the gesture being answered
@@ -42,6 +47,7 @@ sys.path.insert(0, str(ROOT / "quiz"))
 sys.path[:0] = [str(ROOT / "home"), str(ROOT / "plan"), str(ROOT / "algebra")]
 sys.path.insert(0, str(ROOT / "facet"))
 sys.path.append(str(ROOT / "algebra"))
+import make_facet  # noqa: E402
 import tex  # noqa: E402
 import rewrites  # noqa: E402
 import ask as study_requests  # noqa: E402
@@ -49,6 +55,7 @@ import section  # noqa: E402
 import weekly  # noqa: E402
 import myweek  # noqa: E402
 import xp  # noqa: E402
+import ideas  # noqa: E402
 
 SCRIPTS = ("/music.js", "/people.js", "/gear.js", "/duck.js", "/map.js", "/follow.js", "/jargon.js", "/questions.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
@@ -57,7 +64,8 @@ WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "ca
 def live():
     """The check being worked on, written by app/tap.py, if it answers the gesture on the screen."""
     now = read(DATA / "checking.json", {})
-    return {k: now.get(k) for k in ("stage", "lines", "html", "page", "status")} if showing["shot"] and now.get("shot") == showing["shot"] else None
+    if showing["shot"] and now.get("shot") == showing["shot"]:
+        return {"level": setting("level", "2"), **{k: now.get(k) for k in ("stage", "lines", "html", "page", "status")}}
 
 
 def read(path, default):
@@ -65,6 +73,50 @@ def read(path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return default
+
+
+def merge_rows(old, incoming):
+    rows = old.copy()
+    # Count occurrences: two identical entries in a legacy file are still two reps.
+    seen = Counter(json.dumps(row, sort_keys=True) for row in rows)
+    for row in incoming:
+        key = json.dumps(row, sort_keys=True)
+        if seen[key]:
+            seen[key] -= 1
+        else:
+            rows.append(row)
+    return sorted(rows, key=lambda row: row.get("at", 0))
+
+
+def merge_progress(old, incoming):
+    """Quiz and lesson tabs send snapshots. Keep the union of their attempt histories."""
+    merged = {**old, **incoming}
+    if old.get("from", 0) > incoming.get("from", 0):
+        merged.update({k: old[k] for k in ("round", "from")})
+    for field in ("answers", "starts"):
+        if field not in incoming or field not in old:
+            continue
+        merged[field] = merge_rows(old[field], incoming[field])
+    return merged
+
+
+def merge_drill(old, incoming):
+    """Timings are history, cards are schedules, and each day's rep counts only grow."""
+    merged = {**old, **incoming}
+    merged["cards"] = {**old.get("cards", {}), **incoming.get("cards", {})}
+    times = old.get("times", {}).copy()
+    for chunk, rows in incoming.get("times", {}).items():
+        times[chunk] = merge_rows(times.get(chunk, []), rows)
+    merged["times"] = times
+    if old.get("day") and incoming.get("day"):
+        if old["day"] == incoming["day"]:
+            reps = old.get("reps", {}).copy()
+            for chunk, count in incoming.get("reps", {}).items():
+                reps[chunk] = max(reps.get(chunk, 0), count)
+            merged["reps"] = reps
+        elif datetime.strptime(old["day"], "%a %b %d %Y") > datetime.strptime(incoming["day"], "%a %b %d %Y"):
+            merged.update(day=old["day"], reps=old["reps"])
+    return merged
 
 
 def recent():
@@ -169,6 +221,14 @@ def similar(study):
     return f"/data/quizzes/{name}.html" if re.fullmatch(r"[\w-]+", name or "") and (DATA / "quizzes" / f"{name}.html").is_file() else None
 
 
+def picture(id_):
+    """The menu works without a picture, so one that can't be made only leaves a line in the log."""
+    try:
+        return ideas.shown(id_)
+    except (SystemExit, OSError, subprocess.SubprocessError) as e:
+        print(f"No picture for {id_}: {e}", file=sys.stderr)
+
+
 def suggest(modules, due, mistakes, known):
     """What to study next, most useful first: the plan, what keeps going wrong, a new idea next to a familiar one, then review."""
     out = [{"title": m["title"], "why": m.get("why") or f"Next in {m['course']}", "url": f"/data/drills/{m['drill']}.html" if m.get("drill") and (DATA / "drills" / f"{m['drill']}.html").is_file() else None,
@@ -192,10 +252,12 @@ def suggest(modules, due, mistakes, known):
     for near in dict.fromkeys(used):
         new = next(((i, why) for i, why in library[near]["links"] if i in library and i not in used), None)
         if new:
-            out.append({"title": library[new[0]]["title"], "why": f"New for you, and next to “{library[near]['title']}”, which you have used.", "url": f"/data/lessons/library.html#{new[0]}", "say": None, "do": "Look"})
+            out.append({"title": library[new[0]]["title"], "why": f"New for you, and next to “{library[near]['title']}”, which you have used.", "url": f"/data/lessons/library.html#{new[0]}", "say": None, "do": "Look", "about": new[0]})
             break
+    for x in out:   # an equation and a picture of the idea, with numbers of its own
+        x["idea"] = picture(x.pop("about", None) or ideas.find(x["title"]))
     if due:
-        out.append({"title": "Flashcards", "why": f"{due} {'card is' if due == 1 else 'cards are'} due today.", "url": "#practice", "say": None, "do": "Review"})
+        out.append({"cards": due, "title": "Flashcards", "why": f"{due} {'card is' if due == 1 else 'cards are'} due today.", "url": "#practice", "say": None, "do": "Review"})
     return out
 
 
@@ -232,13 +294,15 @@ def state():
                         "answered": len(answers), "solved": len({a["id"] for a in answers if a["ok"]} & {i["id"] for i in quiz.get("items", [])}), "right": sum(a["ok"] for a in answers)})
 
     for page in (DATA / "plans").glob("*.html"):
-        for answer in read(DATA / "progress" / f"quiz-plan-{page.stem}.json", {}).get("answers", []):
-            count(answer["at"])
+        saved = read(DATA / "progress" / f"quiz-plan-{page.stem}.json", {})
+        for field in ("answers", "starts"):
+            for rep in saved.get(field, []):
+                count(rep["at"])
     known = xp.mastery(DATA)
 
     log, kinds, unfixed, mistakes = DATA / "mistakes.jsonl", {}, 0, []
     since = datetime.now().astimezone() - timedelta(days=30)
-    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+    for line in log.read_text(encoding="utf-8").split("\n") if log.exists() else []:
         entry = json.loads(line) if line.strip() else None
         mistakes += [entry] if entry else []
         if entry and datetime.fromisoformat(entry["time"]) >= since:
@@ -390,7 +454,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local():
             return
-        path = self.path.split("?")[0]
+        path = urllib.parse.unquote(self.path.split("?")[0])
         if path in HOME:
             nonce = secrets.token_urlsafe(16)
             page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce)
@@ -418,7 +482,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/mypage":   # whatever page of theirs was checked last
             mine = recent()
             self.send_response(302)
-            self.send_header("Location", f"/data/lessons/{mine[0]}.html" if mine else "/")
+            self.send_header("Location", f"/data/lessons/{urllib.parse.quote(mine[0])}.html" if mine else "/")
             self.send_header("Content-Length", "0")
             self.send_header("Cache-Control", "no-store")
             return self.end_headers()
@@ -445,18 +509,30 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, (ROOT / ("facet" if path == "/jargon.js" else "home") / path[1:]).read_bytes(), "text/javascript")
         if PAGES.fullmatch(path):
             file = DATA / path[len("/data/"):] if path.startswith("/data/") else ROOT / path[1:]
+            if path == "/data/lessons/library.html":
+                with SAVING:
+                    make_facet.ensure_library(file)
             return self.reply(200, with_menu(file.read_bytes()), "text/html") if file.is_file() else self.reply(404, b"No such page")
-        match = PROGRESS.fullmatch(path)
+        match = PROGRESS.fullmatch("/progress/minds" if path == "/game/minds" else path)
         if match:
             file = DATA / "progress" / f"{match[1]}.json"
+            if match[1] == "minds" and self.minds_drill() and file.is_file():
+                old = json.loads(file.read_bytes())
+                drill = {k: old[k] for k in MINDS_DRILL if k in old}
+                if "reps" not in drill:
+                    drill.pop("day", None)  # a game-only save used day for healing
+                return self.reply(200, json.dumps(drill).encode(), "application/json")
             return self.reply(200, file.read_bytes() if file.is_file() else b"{}", "application/json")
         self.reply(404, b"No such page")
+
+    def minds_drill(self):
+        return urllib.parse.urlsplit(self.headers.get("Referer", "")).path == "/data/drills/minds.html"
 
     def do_POST(self):
         if not self.local():
             return
         action, turn, change, topic, mine = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek"))
-        match, size = PROGRESS.fullmatch(self.path), self.headers.get("Content-Length", "")
+        match, size = PROGRESS.fullmatch("/progress/minds" if self.path == "/game/minds" else self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
         if not (match or action or turn or change or topic or mine) or self.headers.get("X-MathReps") != "1":
             return self.reply(403)
@@ -493,6 +569,32 @@ class Handler(BaseHTTPRequestHandler):
         file = DATA / "progress" / f"{match[1]}.json"
         file.parent.mkdir(parents=True, exist_ok=True)
         with SAVING:
+            if match[1] == "minds":
+                if not isinstance(value, dict):
+                    return self.reply(400)
+                try:
+                    old = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+                    revision = old.get("revision", 0)
+                except (ValueError, AttributeError):
+                    return self.reply(400)
+                expected = self.headers.get("X-Minds-Revision")
+                if self.path == "/progress/minds" and expected is None and (
+                    self.minds_drill() or ("team" not in value and "reps" in value)
+                ):
+                    if "day" in old and "team" in old:
+                        old.setdefault("restDay", old["day"])
+                    value = {**old, **{k: value[k] for k in MINDS_DRILL if k in value}}
+                elif expected == str(revision):
+                    value = {**old, **{k: value[k] for k in MINDS_GAME if k in value}, "revision": revision + 1}
+                else:
+                    return self.reply(409)
+            is_drill = isinstance(value, dict) and "cards" in value
+            if (is_drill or match[1].startswith("quiz-")) and file.exists():
+                try:
+                    merge = merge_drill if is_drill else merge_progress
+                    value = merge(json.loads(file.read_text(encoding="utf-8")), value)
+                except (ValueError, TypeError, AttributeError, KeyError):
+                    return self.reply(400)
             temp = file.with_suffix(".tmp")
             temp.write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding="utf-8")
             temp.replace(file)
@@ -548,7 +650,7 @@ elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
     after = urllib.parse.quote(after, safe="%=&,*()/+-~!|:;@?'$")   # macOS refuses addresses with raw symbols
     if base and LESSON.fullmatch(sys.argv[2]) and shown(base, page=sys.argv[2]):
         raise SystemExit
-    address = f"{base}/{page}" if base else (ROOT / page).as_uri()
+    address = f"{base}/{urllib.parse.quote(page)}" if base else (ROOT / page).as_uri()
     show(address + ("#" + after if after else ""), page.startswith("data/lessons/") or not page)   # the main menu lives in the Facet window too
 elif sys.argv[1:] in ([], ["--home"]):
     for port in [*range(8765, 8775), 0]:

@@ -204,7 +204,7 @@
      "before": "\\x{x^2 = 144}",
      "after": "\\x{x = -12 \\text{ or } x = 12}",
      "legal": "a real number with square $144$ has magnitude $12$ and can have either sign",
-     "then": "Test the negative choice in the first line. Its left side is $-12$ and its right side is $12$. Discard it."
+     "then": "The square root sign names the nonnegative root, so $\\sqrt{144}=12$. Try $x=-12$ in the first line: it says $-12=12$, which is false. Discard it."
     }
    ],
    "end": "The remaining choice checks in the first line because $12 = \\sqrt{144}$."
@@ -286,7 +286,7 @@
     "\\x{x} = -22 + 14",
     "x = \\x{-8}"
    ],
-   "move": "You want to undo a subtraction. Add the missing amount back to both sides.",
+   "move": "Fourteen was subtracted from $x$. Add $14$ to both sides to undo that.",
    "answers": [
     {
      "x": "-8"
@@ -435,7 +435,7 @@
    "level": "exam",
    "hints": [
     "What sign must the right side have before you square?",
-    "After squaring, collect the terms. Look for two integers whose product is $-20$ and whose sum is $-1$."
+    "After squaring, rearrange to $x^2-x-20=0$. To write the left side as $(x+a)(x+b)$, find $a$ and $b$ with sum $-1$ and product $-20$. Set each factor equal to zero, then check each candidate in the first line."
    ],
    "answer": "$x=5$. Squaring also gives the candidate $-4$, but $\\sqrt{16}=4$, not $-4$.",
    "check": "\\sqrt{x+20}=x",

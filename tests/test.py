@@ -1,4 +1,6 @@
 """Run with `make test`. Uses temporary folders, never your data, camera or microphone."""
+import contextlib
+import io
 import json
 import math
 import os
@@ -9,8 +11,10 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
@@ -37,6 +41,35 @@ class Case(unittest.TestCase):
 
 
 class Log(Case):
+    def test_concurrent_mistakes(self):
+        args = ["log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--where", "row", "--detail", "demo", "--problem"]
+        seed = [{"id": i, "problem": "seed", "where": "row", "fixed": None, "type": "sign"} for i in range(1, 501)]
+        path = Path(self.env["MATHREPS_LOG"])
+        path.write_text("".join(json.dumps(row) + "\n" for row in seed))
+        problems = [f"p{i}" for i in range(6)]
+        with ThreadPoolExecutor(6) as pool:
+            results = list(pool.map(lambda problem: self.run_(*args, problem).strip(), problems))
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        self.assertEqual(rows[:500], seed)
+        self.assertCountEqual([r["id"] for r in rows[500:]], range(501, 507))
+        self.assertEqual({r["problem"]: f"logged {r['id']}" for r in rows[500:]}, dict(zip(problems, results)))
+
+    def test_unicode_detail(self):
+        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        detail = "first\u2028second\u2029third"
+        self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--problem", "p", "--where", "row", "--detail", detail)
+        self.assertEqual(json.loads(self.run_("log/mistakes.py", "list"))["detail"], detail)
+        self.run_("log/mistakes.py", "fixed", "1")
+        self.assertEqual(json.loads(self.run_("home/xp.py"))["total"], 30)
+
+    def test_selected_data_folder(self):
+        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "copying", "--problem", "demo", "--where", "row", "--detail", "fixture")
+        del self.env["MATHREPS_LOG"]
+        self.assertIn("1 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
+        self.env["MATHREPS_LOG"] = str(self.data / "other.jsonl")
+        self.assertIn("0 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
+
     def test_log(self):
         add = ["log/mistakes.py", "add", "--topic", "t", "--type", "sign", "--problem", "p", "--where", "2", "--detail", "d", "--sure", "yes"]
         self.assertIn("logged 1", self.run_(*add))
@@ -69,6 +102,17 @@ class Study(Case):
 
 
 class Memory(Case):
+    def test_concurrent_notes(self):
+        seed = [{"time": "2026-01-01", "text": "fixture" * 30}] * 1500
+        path = self.data / "study.json"
+        path.write_text(json.dumps({"last": None, "modules": [], "notes": seed}))
+        notes = [f"note {n}" for n in range(6)]
+        with ThreadPoolExecutor(6) as pool:
+            list(pool.map(lambda note: self.run_("home/study.py", "remember", note), notes))
+        saved = json.loads(path.read_text())["notes"]
+        self.assertEqual(saved[:1500], seed)
+        self.assertCountEqual([r["text"] for r in saved[1500:]], notes)
+
     def test_memory(self):
         S = str(self.data / "study.py")   # a copy on its own, so it passes in a helper's folder too
         self.data.mkdir(parents=True, exist_ok=True)
@@ -322,6 +366,25 @@ class Tap(Case):
                 self.assertEqual(r.returncode, 6, "the camera has gone")
         self.assertIn("warning:", (runs["cut"][0] / "1.txt").read_text())
 
+    def test_no_paper(self):
+        """A double tap with no paper in view saves nothing, and the window asks for the page. The pictures are made: cloth with large letters, and plain bright cloth."""
+        (self.data / "voice").write_text("off\n")
+        bob = lambda t: 0.4 + (0.03 * abs(math.sin(math.pi * (t - 5) / 0.3)) if 5 < t < 5.6 else 0)
+        lines = "".join(f"{t / 30} 0.45 {bob(t / 30)}\n" if 4.2 < t / 30 < 6.6 else f"{t / 30}\n" for t in range(12 * 30))
+        def tapped(photo):
+            folder, log = self.data / f"{photo}-desk", self.data / f"{photo}.txt"
+            folder.mkdir()
+            r = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--tap-log", log, "--rehearse", ROOT / "tests" / photo, folder], input=lines, capture_output=True, text=True, env=self.env, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return sorted(p.name for p in folder.iterdir()), log.read_text()
+        photos = ("cloth.png", "plain-cloth.png", "page.png")
+        with ThreadPoolExecutor(3) as pool: done = dict(zip(photos, pool.map(tapped, photos)))
+        for photo in photos[:2]:
+            with self.subTest(photo):
+                self.assertEqual(done[photo][0], ["pid"])
+                self.assertIn("no photo: I can't see any paper. Put your page in view", done[photo][1])
+        self.assertIn("1.jpg", done["page.png"][0], "the same tap on a page")
+
     def test_practice(self):
         """Ava's practice session goes through every request in order, 50 times as fast and without a camera."""
         (self.data / "voice").write_text("off\n")
@@ -464,6 +527,123 @@ class Tap(Case):
 
 
 class Pages(Case):
+    def page_js(self, code):
+        done = subprocess.run(["node", "-e", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_graph_odd_roots(self):
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('graph/graph.html','utf8');
+        eval(src.slice(src.indexOf('const FN'), src.indexOf('const hash')) + `
+          for (const [expr,y] of [['x^(1/3)',-2],['x^(2/3)',4],['x^(2/6)',-2],['x^(-1/3)',-.5]])
+            assert.ok(Math.abs(parse(expr).f({x:-8})-y) < 1e-12,expr);
+          assert.deepEqual(parse('x^(2/3)',true).f({x:[-1,1]}),[0,1]);
+          assert.throws(()=>parse('x^(-1/3)',true).f({x:[-1,1]}));
+          for (const expr of ['x^0.5','x^(2/4)','a^x','a^(x/3)'])
+            assert.ok(Number.isNaN(parse(expr).f({a:-8,x:expr.startsWith('a')?1/3:-8})),expr);
+          assert.equal(parse('a^x').f({a:4,x:.5}),2);`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_graph_area(self):
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('graph/graph.html','utf8');
+        const $ = value => ({value}), P = {};
+        eval(src.slice(src.indexOf('const FN'), src.indexOf('const hash')) +
+             src.slice(src.indexOf('const at ='), src.indexOf('function reset')) + `
+          assert.equal(bound('x'), null); assert.equal(bound('x^0'), null);
+          assert.equal(bound('pi/2'), Math.PI/2);
+          for (const [expr,a,b,ok] of [['1/x',-1,2,false],['1/(x-.731)^2',0,1,false],
+              ['tan(x)',1,2,false],['1/x',1,2,true],['x^2',2,-1,true]])
+            assert.equal(safeRange(expr,a,b), ok, expr);`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_graph_area_confirmation(self):
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('graph/graph.html','utf8');
+        const P={}, $=id=>({checked:true,value:id==='a'?'0':'2'}), X=x=>x,Y=y=>y,css=()=>'';
+        const g=new Proxy({}, {get:()=>()=>{}});
+        eval(src.slice(src.indexOf('const FN'),src.indexOf('const hash')) +
+             src.slice(src.indexOf('const at ='),src.indexOf('function reset')) + `
+          function area(expr) {
+            const texts=[expr], first=parse(expr).f, out=[];
+            ${src.slice(src.indexOf('  if (first && $("areaOn")'),src.indexOf('  fs.forEach((f, i)'))}
+            return out[0];
+          }
+          assert.doesNotMatch(area('cos(1000*pi*x)'),/≈/);
+          assert.equal(area('x^2'),'Signed area ≈ 2.667');`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_collapse_values(self):
+        self.page_js('''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('modes/modes.html','utf8');
+        eval(src.slice(src.indexOf('let st='), src.indexOf('const EX=')) + `
+          st.val={x:fr(3),y:fr(4),p:false};
+          for (const [expr,logic,result] of [['x',false,'3'],['xy',false,'12'],['p',true,'F']]) {
+            const tree=parse(expr,st.val); assert.equal(tree.logic,logic,expr);
+            collapse(tree,st.val); assert.equal(show(tree.v),result);
+          }`);''')
+
+    def test_series_equality_condition(self):
+        cards = json.loads((ROOT / "facet/library.json").read_text())
+        for name, center in [("taylor", "at a"), ("maclaurin", "at 0")]:
+            when = cards[name]["when"].lower()
+            self.assertIn("derivatives " + center, when)
+            self.assertIn("remainder", when)
+            self.assertIn("at x", when)
+            self.assertIn("tends to zero", when)
+
+    def test_chain_rule_guidance(self):
+        useful = self.made(self.example("check"))["useful"]
+        self.assertIn("chain rule", useful["why"].lower())
+        self.assertIn("inside", useful["when"].lower())
+
+    def test_graph_trace_control(self):
+        graph = (ROOT / "graph/graph.html").read_text()
+        canvas = re.search(r'<canvas\b[^>]*>', graph)[0]
+        self.assertIn('tabindex="0"', canvas)
+        self.assertIn('role="slider"', canvas)
+        self.assertIn('aria-describedby="hint"', canvas)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_flashcard_review_target(self):
+        self.page_js(r'''const assert=require('assert/strict');
+        const src=require('fs').readFileSync('home/home.html','utf8');
+        const link=(_,href)=>({href,setAttribute(){}}), location={};
+        let view, target;
+        const show=name=>view=name, $=id=>({scrollIntoView(){target=id}}), scrollTo=()=>{};
+        eval(src.slice(src.indexOf('function suggested()'),src.indexOf('  const words = (x, first)')) +
+          `return go({cards:1,do:'Review',url:'#practice'},'').href;} location.hash=suggested();` +
+          src.slice(src.indexOf('const PLACES'),src.indexOf('function show(name)')) +
+          src.slice(src.indexOf('function fromHash()'),src.indexOf('addEventListener("hashchange"')) +
+          `fromHash(); assert.equal(view,'practice'); assert.equal(target,'quick');`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_modes_tab_address(self):
+        self.page_js('''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('modes/modes.html','utf8');
+        const location = {hash:'#collapse=x&x=3'}, history = {replaceState:(_,__,hash)=>location.hash=hash};
+        const $ = () => ({querySelectorAll:()=>[]}), keep = () => {}, st = {m:'collapse'};
+        eval(src.slice(src.indexOf('function mode('), src.indexOf("$('tabs').onclick")) + `
+          mode(); assert.equal(location.hash,'#collapse=x&x=3');
+          st.m='sym'; mode(true); assert.equal(location.hash,'#symbols');
+          st.m='map'; mode(true); assert.equal(location.hash,'#map');`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_facet_graph_link(self):
+        page = self.made(self.example("check"))
+        self.page_js('''const assert = require('assert/strict'), fs = require('fs');
+        const src = fs.readFileSync('facet/page.js','utf8'), a = {}, $ = () => a;
+        const L = {graph: %s};
+        for (const protocol of ['http:', 'file:']) {
+          const location = new URL(protocol === 'http:' ? 'http://localhost/data/lessons/p.html' : %s);
+          eval(src.slice(src.indexOf('if (L.graph) {'),src.indexOf('$(' + '"geometry").innerHTML')));
+          const link = new URL(a.href,location);
+          assert.equal(link.pathname, protocol === 'http:' ? '/graph/graph.html' : %s);
+          assert.deepEqual(new URLSearchParams(link.hash.slice(1)).getAll('f'), ['(3*x+1)^2','3*x+1']);
+        }''' % (json.dumps(page["graph"]), json.dumps((self.data.resolve() / "lessons/p.html").as_uri()),
+                 json.dumps((ROOT / "graph/graph.html").as_uri().split("file://")[1])))
+
     def test_builders(self):
         quiz = {"title": "Q", "items": [{"id": "a", "kind": "find", "problem": "</script>", "lines": ["1", "2"], "wrong": 2, "fix": "f", "why": "w"}]}
         path = self.data / "q.json"
@@ -473,6 +653,104 @@ class Pages(Case):
         quiz["items"][0]["wrong"] = 3
         path.write_text(json.dumps(quiz))
         self.run_("quiz/make_quiz.py", str(path), ok=False)
+
+    def test_reserved_progress_names(self):
+        quiz = dict(title="Sum", items=[dict(id="step1-1", kind="choose", ask="Which sum?", problem="1+2",
+                                            choices=["3", "4"], right=1, why="Three.")])
+        drill = dict(title="Copy", definitions=[dict(term="sum", html="Add")], chunks=[dict(name="sum", cue="Add", html="3")],
+                     cards=[{"id": "s", "from": "key", "front": "1+2", "back": "3"}])
+        for builder, folder, doc, names in [
+            ("quiz/make_quiz.py", "quizzes", quiz, ["plan-chain-rule"]),
+            ("drill/make_drill.py", "drills", drill, ["quiz-sums", "minds", "algebra-rewrites", "givens", "modes", "unsure",
+                                                      "camera", "flip", "duckfly", "music"]),
+        ]:
+            (self.data / folder).mkdir()
+            for name in names:
+                with self.subTest(name=name):
+                    source = self.data / folder / f"{name}.json"
+                    source.write_text(json.dumps(doc))
+                    page = source.with_suffix(".html")
+                    page.write_text("Previously built page")
+                    self.run_(builder, str(source), ok=False)
+                    self.assertEqual(page.read_text(), "Previously built page")
+                    self.assertEqual(json.loads(source.read_text()), doc)
+
+    def test_drill_chunk_names(self):
+        chunks = [dict(name="double", cue=f"Double {n}.", html=str(2*n)) for n in (2, 9)]
+        path = self.data / "double.json"
+        path.write_text(json.dumps(dict(title="Copy", definitions=[dict(term="double", html="Multiply by two")], chunks=chunks,
+                                        cards=[{"id": "d", "from": "key", "front": "Double three?", "back": "Six."}])))
+        self.run_("drill/make_drill.py", str(path), ok=False)
+        self.assertFalse((self.data / "drills/double.html").exists())
+
+    def test_external_builder_sources(self):
+        q = dict(id="a", kind="choose", ask="Which sum?", problem="$1+2$", choices=["3", "4"], right=1, why="Three.")
+        drill = dict(title="Copy", definitions=[dict(term="d", html="Double")], chunks=[dict(name="d", cue="Double two", html="4")], cards=[{"id": "d", "from": "key", "front": "Double two?", "back": "4"}])
+        for builder, folder, doc in [("quiz/make_quiz.py", "quizzes", dict(title="Sum", items=[q])), ("drill/make_drill.py", "drills", drill)]:
+            with self.subTest(builder=builder):
+                path = self.data / "external.json"
+                path.write_text(json.dumps(doc))
+                self.run_(builder, str(path))
+                kept = self.data / folder / path.name
+                self.assertEqual(json.loads(kept.read_text()), doc)
+                html = kept.with_suffix(".html").read_bytes()
+                path.write_text(json.dumps({**doc, "title": "Other"}))
+                self.run_(builder, str(path), ok=False)
+                self.assertEqual(json.loads(kept.read_text()), doc)
+                self.assertEqual(kept.with_suffix(".html").read_bytes(), html)
+        (self.data / "progress").mkdir()
+        (self.data / "progress/quiz-external.json").write_text(json.dumps({"answers": [dict(id="a", ok=False, sure=True, at=time.time()*1000)]}))
+        self.assertIn("ready     $1+2$", self.run_("quiz/weekly.py", "--list"))
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_quiz_retries_unsaved_answer(self):
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('quiz/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
+        const elements = {}, element = () => ({children:[], dataset:{}, setAttribute(){}, focus(){},
+          replaceChildren(...kids){this.children=kids;}});
+        global.document = {getElementById:id=>elements[id] ||= element(), createElement:element};
+        document.getElementById('data').textContent = JSON.stringify({name:'quiz-q',title:'Sum',items:[
+          {id:'q',kind:'choose',problem:'1+2',choices:['3','4'],right:1,why:'Three.'}]});
+        global.location = {protocol:'http:'};
+        global.localStorage = {getItem:()=>JSON.stringify({answers:[{id:'stale'}]})};
+        const listeners = {}, posts = []; let retry, online = false;
+        global.addEventListener = (name, fn) => listeners[name] = fn;
+        global.removeEventListener = name => delete listeners[name];
+        global.setTimeout = fn => { retry = fn; };
+        global.fetch = async (_, opts) => {
+          if (!opts) return {ok:true,json:async()=>({answers:[{id:'previous'}]})};
+          posts.push(JSON.parse(opts.body)); return {ok:online};
+        };
+        (async()=>{
+          await new (Object.getPrototypeOf(async()=>{}).constructor)(src)();
+          elements.options.children[0].onclick(); elements.sure.onclick({target:{dataset:{sure:'yes'}}});
+          const tick = () => new Promise(resolve=>setImmediate(resolve)); await tick();
+          assert.match(Object.values(elements).map(e=>e.textContent).join(' '), /keep this tab open/i);
+          assert.equal(typeof listeners.beforeunload,'function');
+          online = true; retry(); await tick();
+          assert.equal(posts.length,2); assert.deepEqual(posts[0],posts[1]);
+          assert.deepEqual(posts[1].answers.map(a=>a.id),['q']);
+          assert.equal(listeners.beforeunload,undefined);
+        })().catch(e=>{console.error(e);process.exitCode=1;});''')
+
+    def test_quiz_question_math(self):
+        q = dict(id="sum", kind="choose", ask="What is $1+2$? Use <b> here.", problem="Add.", choices=["3", "4"], right=1, why="Three.")
+        path = self.data / "sum.json"
+        path.write_text(json.dumps({"title": "Sum", "items": [q]}))
+        self.run_("quiz/make_quiz.py", str(path))
+        html = (self.data / "quizzes/sum.html").read_text()
+        ask = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])["items"][0]["ask"]
+        self.assertIn('class="katex"', ask)
+        self.assertIn("Use &lt;b&gt; here.", ask)
+
+    def test_quiz_keys(self):
+        path = self.data / "pair.json"
+        for choices, right in [(["3", "3"], 1), (["2", "3"], True), (["2", "3"], 1.0)]:
+            with self.subTest(choices=choices, right=right):
+                q = dict(id="sum", kind="choose", ask="Which sum?", problem="1+1", choices=choices, right=right, why="Add them.")
+                path.write_text(json.dumps({"title": "Sum", "items": [q]}))
+                self.run_("quiz/make_quiz.py", str(path), ok=False)
+                self.assertFalse((self.data / "quizzes/pair.html").exists())
 
     def made(self, page, name="p", ok=True, *more):
         """Build a Facet page and return what is in it."""
@@ -548,6 +826,78 @@ class Pages(Case):
             bad["work"]["items"][1].pop(part)   # one that holds needs them too
             self.made(bad, f"item{n}", ok=False)
 
+    def test_partial_work_is_not_a_miss(self):
+        item = {"math": "$2x+4=12$", "status": "open", "here": True, "lines": [{"math": "$2x=8$", "status": "holds"}]}
+        page = {"brief": True, "title": "Check", "problem": item["math"], "answer": {"title": "Check", "html": "This line holds.", "say": "This line holds."}, "work": {"items": [item]}}
+        self.made(page, "partial")
+        self.assertEqual(json.loads((self.data / "review.json").read_text()), {})
+        # Earlier builds kept unfinished work here. Leave the file readable.
+        (self.data / "review.json").write_text(json.dumps({item["math"]: {"last": datetime.now().astimezone().isoformat(), "status": "open"}}))
+        self.assertEqual(self.run_("quiz/weekly.py", "--list"), "")
+        self.assertNotIn("problem 1", self.run_("quiz/myweek.py", "list"))
+
+    def test_weekly_rewrite(self):
+        now = int(time.time() * 1000)
+        miss = dict(id="cancel-4-if", kind="cancel", ok=False, at=now, verdict="if", chose="if", named=False)
+        path = self.data / "progress/algebra-rewrites.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"answers": [miss, miss, dict(miss, id="cancel-7-not", chose="legal"),
+                                                dict(miss, id="cancel-6-if", ok=True), dict(miss, id="cancel-5-if", at=now-8*86400000)]}))
+        self.assertEqual(self.run_("quiz/weekly.py", "--list").count("ready"), 2)
+        name = self.run_("quiz/weekly.py", "--now").strip()
+        qs = {q["id"]: q for q in json.loads((self.data / f"quizzes/{name}.json").read_text())["items"]}
+        for id_, answer in [("cancel-4-if", r"$x \ne 7$"), ("cancel-7-not", "Not legal")]:
+            q = qs["rewrite-" + id_]
+            self.assertEqual(q["choices"][q["right"] - 1], answer)
+
+    def test_weekly_question_ids(self):
+        items = [dict(id=i, kind="choose", problem="Use 2 and 3.", ask=a, choices=["5", "6", "8"], right=n, why="Use both numbers.")
+                 for i, a, n in [("add", "What is their sum?", 1), ("multiply", "What is their product?", 2)]]
+        path = self.data / "quizzes/pair.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"title": "Pair", "items": items}))
+        progress = self.data / "progress/quiz-pair.json"
+        progress.parent.mkdir()
+        miss = dict(ok=False, sure=True, pick=3, at=int(time.time() * 1000))
+        progress.write_text(json.dumps({"answers": [dict(miss, id=i) for i in ("add", "multiply", "add")]}))
+        name = self.run_("quiz/weekly.py", "--now").strip()
+        made = json.loads((path.parent / f"{name}.json").read_text())["items"]
+        self.assertCountEqual([i["id"] for i in made], ["pair-add", "pair-multiply"])
+        (progress.parent / f"quiz-{name}.json").write_text(json.dumps({"answers": [dict(miss, id="pair-add")]}))
+        self.assertEqual(self.run_("quiz/weekly.py", "--list").count("ready"), 2)
+
+    def test_weekly_legacy_questions(self):
+        path = self.data / "quizzes/atlas.json"
+        path.parent.mkdir()
+        base = dict(kind="choose", problem="2+3", choices=["5", "6"], why="Two plus three is five.")
+        items = [dict(base, id=str(i), right=key) for i, key in enumerate([1.0, True, 1.5, 2])]
+        items.append(dict(base, id="empty", right=2, why=""))
+        source = json.dumps(dict(title="Atlas", items=items))
+        path.write_text(source)
+        progress = self.data / "progress/quiz-atlas.json"
+        progress.parent.mkdir()
+        progress.write_text(json.dumps({"answers": [dict(id=q["id"], ok=False, sure=True,
+            at=(time.time()-7*86400)*1000) for q in items]}))
+        name = self.run_("quiz/weekly.py").strip()
+        made = json.loads((path.parent / f"{name}.json").read_text())["items"]
+        self.assertEqual([(q["id"], q["right"]) for q in made], [("atlas-0", 1), ("atlas-3", 2)])
+        self.assertIs(type(made[0]["right"]), int)
+        self.assertEqual(path.read_text(), source)
+        self.assertTrue((path.parent / f"{name}.html").exists())
+
+    def test_weekly_refused_rebuild_keeps_quiz(self):
+        path = self.data / "mistakes.jsonl"
+        q = dict(kind="choose", ask="Which sum?", problem="1+1", choices=["2", "3"], right=1, why="Two.")
+        row = dict(id=1, time=datetime.now().astimezone().isoformat(), problem="Add.", detail="Sum", quiz=q)
+        path.write_text(json.dumps(row) + "\n")
+        name = self.run_("quiz/weekly.py", "--now").strip()
+        pages = [self.data / "quizzes" / (name + ext) for ext in (".json", ".html")]
+        before = [p.read_bytes() for p in pages]
+        # An earlier version allowed a Boolean key into the log.
+        path.write_text(json.dumps({**row, "quiz": {**q, "right": True}}) + "\n")
+        self.run_("quiz/weekly.py", "--now", ok=False)
+        self.assertEqual([p.read_bytes() for p in pages], before)
+
     def test_weekly_quiz(self):
         page = self.example("check")
         page["lean"] = {"none": "not needed here"}
@@ -558,6 +908,7 @@ class Pages(Case):
         self.run_("log/mistakes.py", "add", "--topic", "t", "--problem", "p", "--where", "w", "--detail", "d", "--type", "sign")
         question = {"kind": "choose", "ask": "Which?", "problem": "$x^2$", "choices": ["1", "2"], "right": 2, "why": "w"}
         self.run_("log/mistakes.py", "quiz", "1", json.dumps({**question, "right": 3}), ok=False)
+        self.run_("log/mistakes.py", "quiz", "1", json.dumps({**question, "right": True}), ok=False)
         self.run_("log/mistakes.py", "quiz", "1", json.dumps(question))
         self.assertIn("ready", self.run_("quiz/weekly.py", "--list"))
         name = f"week-{date.today()}-early"
@@ -567,6 +918,25 @@ class Pages(Case):
         (self.data / "progress").mkdir(exist_ok=True)
         (self.data / f"progress/quiz-{name}.json").write_text(json.dumps({"answers": [{"id": "mistake-1", "ok": True, "sure": False, "at": time.time() * 1000}]}))
         self.assertEqual(self.run_("quiz/weekly.py", "--list").count("ready"), 2)
+
+        # Practice asks for /state. Last Sunday's miss belongs in the automatic quiz, today's does not.
+        monday = date.today() - timedelta(days=date.today().weekday())
+        sunday = datetime.combine(monday - timedelta(days=1), datetime.min.time()).replace(hour=12).astimezone()
+        log = self.data / "mistakes.jsonl"
+        previous = {**json.loads(log.read_text()), "id": 2, "time": sunday.isoformat(), "quiz": {**question, "ask": "Last week's question?"}}
+        with log.open("a") as f:
+            f.write(json.dumps(previous) + "\n")
+        server = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env=self.env)
+        self.addCleanup(lambda: (server.terminate(), server.wait()))
+        url = self.data / "server-url"
+        for _ in range(100):
+            if url.exists() and url.read_text(): break
+            time.sleep(.05)
+        with urllib.request.urlopen(url.read_text() + "/state", timeout=10) as response:
+            self.assertEqual(json.load(response)["week"]["ready"], f"week-{monday}")
+        quiz = self.data / "quizzes" / f"week-{monday}.json"
+        self.assertTrue(quiz.with_suffix(".html").is_file())
+        self.assertEqual(json.loads(quiz.read_text())["items"], [{**previous["quiz"], "id": "mistake-2"}])
 
     def test_brief_check(self):
         """A quick check page needs only the lines and hints. The full page is linked once it exists."""
@@ -622,6 +992,25 @@ class Duck(Case):
 
 
 class Progress(Case):
+    def test_unopened_finds(self):
+        sys.path.insert(0, str(ROOT / "home"))
+        import xp
+        solved = {str(i): {"skill": "linear equations", "first": "2026-01-01T12:00:00"} for i in range(81)}
+        (self.data / "solved.json").write_text(json.dumps(solved))
+        study = xp.summary(self.data)
+        self.assertEqual((study["total"], study["level"]), (3340, 8))
+        self.assertCountEqual([f["key"] for f in study["finds"]], ["solved:" + k for k in solved])
+        self.assertEqual(len(study["finds"]) + study["level"] - 1, 88)
+
+    def test_xp_repeated_hour(self):
+        sys.path.insert(0, str(ROOT / "home"))
+        import xp
+        solved = {"b": {"first": "2026-11-01T01:05:00-05:00", "skill": "sums"},
+                  "a": {"first": "2026-11-01T01:55:00-04:00", "skill": "sums"}}
+        (self.data / "solved.json").write_text(json.dumps(solved))
+        self.assertEqual([(r["key"], r["xp"], r["what"]) for r in xp.events(self.data)],
+                         [("solved:a", 100, "New type: sums"), ("solved:b", 70, "Right again: sums")])
+
     def test_xp(self):
         sys.path.insert(0, str(ROOT / "home"))
         import xp
@@ -750,6 +1139,13 @@ class Progress(Case):
         rows = "3(x + 2) = 18\n3(x + 2) = 18\n3x \\mathbin{\\boxed{?}} 6 = 18\n3x = 12"
         done = ("done", "sign", "--skill", "linear equations", "--say")
         tap("got", str(desk), "1")
+        tap("read", given=r"x+\boxed{?}=7" + "\nx=5")
+        tap("judge", "1 holds", code=1)
+        tap(*done, "The line holds.", code=1)
+        self.assertEqual((live()["stage"], live()["status"], live()["lines"][0]["status"]), ("done", "unclear", None))
+        self.assertRegex(live()["html"]["show"], r"problem.*\?")
+        self.assertFalse((self.data / "lessons/sign.html").exists())
+        self.assertFalse((self.data / "solved.json").exists())
         tap("read", given=rows)
         for guess in ("2 holds", "1-2 holds", "2 recheck", "2 unclear", "2 unclear the sign is faint", "1 unclear Is it a 3?"):
             tap("judge", guess, code=1)
@@ -798,6 +1194,43 @@ class Progress(Case):
         self.assertEqual(state(4, [("step1-1", 5, True), ("final1", 5, True), ("step1-1", 1, True)]), "learning")   # the same problem again
         self.assertEqual(state(None, [("step1-1", 5, False)]), "new")
 
+    def test_paper_recheck_mastery(self):
+        sys.path.insert(0, str(ROOT / "home"))
+        import xp
+        now = datetime.now().astimezone()
+        for name in ("plans", "progress", "desk"):
+            (self.data / name).mkdir()
+        shutil.copy(ROOT / "plan/examples/chain-rule.json", self.data / "plans/chain.json")
+        solved = {"a": {"first": (now - timedelta(days=5)).isoformat(), "skill": "chain rule"}}
+        (self.data / "solved.json").write_text(json.dumps(solved))
+        answers = [{"id": q, "ok": True, "sure": True, "at": (now - timedelta(days=d)).timestamp() * 1000}
+                   for q, d in (("final1", 4), ("step1-1", 2), ("step2-1", 1))]
+        (self.data / "progress/quiz-plan-chain.json").write_text(json.dumps({"answers": answers}))
+        (self.data / "voice").write_text("off")
+        (self.data / "desk/1.txt").write_text("tap")
+        def check(verdict):
+            self.run_("app/tap.py", "got", str(self.data / "desk"), "1")
+            cli = [sys.executable, "app/tap.py"]
+            subprocess.run([*cli, "read"], env=self.env, input="a\n5", text=True, check=True)
+            self.run_("app/tap.py", "judge", "1 " + verdict)
+            hints = {"hints": [{"text": "Check the line.", "say": "Check the line."}]} if verdict == "recheck" else {}
+            subprocess.run([*cli, "done", "demo", "--skill", "chain rule", "--say", "Check the line.", "--extra"],
+                           env=self.env, input=json.dumps(hints), text=True, check=True, stdout=subprocess.PIPE)
+        state = lambda: xp.mastery(self.data)["chain rule"]
+        self.assertEqual(state()["state"], "mastered")
+        for verdict, expected in (("recheck", "learning"), ("holds", "learning"), ("holds", "learning"), ("holds", "mastered")):
+            check(verdict)
+            self.assertEqual(state()["state"], expected)
+            self.assertEqual(dict(state()["checks"])["Your last three answers were right"], expected == "mastered")
+        self.assertEqual(json.loads((self.data / "solved.json").read_text()), solved)
+
+    def test_pending_study_requests(self):
+        self.run_("-c", "from plan import ask; assert all(ask.add(f'Topic {i}') for i in range(1, 32))")
+        ids = [r["id"] for r in json.loads(self.run_("plan/ask.py", "list"))]
+        self.assertEqual(ids, list(range(31, 0, -1)))
+        self.assertIn("request 1,", self.run_("plan/ask.py", "wait"))
+        self.assertEqual(len(json.loads(self.run_("-c", "from plan import ask; import json; print(json.dumps(ask.status()['requests']))"))), 4)
+
     def test_plans(self):
         plans = self.data / "plans"
         plans.mkdir(parents=True)
@@ -829,9 +1262,9 @@ class Progress(Case):
     def test_algebra_lines(self):
         """The checker works lines out for real: what is true passes, and slips people make don't."""
         code = r"""import sys; sys.path.insert(0, "algebra"); import lines as L
-good = [("3x + 7 = 22", r"3x + 7 \x{- 7} = 22 \x{- 7}", [{"x": 5}]), ("5(x - 2)", "5x - 10", []), (r"\frac{x^2 - 1}{x - 1}", "x + 1", []), ("x^2 = 9", r"x = 3 \text{ or } x = -3", [{"x": 3}, {"x": -3}]), ("x^2 = 9", r"x = \pm 3", [{"x": 3}]),
+good = [("3x + 7 = 22", r"3x + 7 \x{- 7} = 22 \x{- 7}", [{"x": 5}]), ("5(x - 2)", "5x - 10", []), ("x^2 = 9", r"x = 3 \text{ or } x = -3", [{"x": 3}, {"x": -3}]), ("x^2 = 9", r"x = \pm 3", [{"x": 3}]),
         ("-2x < 6", "x > -3", []), (r"\sqrt{x^2}", "|x|", []), (r"\log_{2}(8x)", r"3 + \log_{2} x", []), (r"\begin{cases} x + y = 3 \\ x - y = 1 \end{cases}", r"x = 2 \text{ and } y = 1", [{"x": 2, "y": 1}]), ("i^2", "-1", []), (r"2\p{x}{x}^{2}", r"2 \cdot x \cdot x", [])]
-bad = [("3x + 7 = 22", "3x = 29", [{"x": 5}]), ("3(x + 2)", "3x + 2", []), ("(x + 3)^2", "x^2 + 9", []), ("-2x < 6", "x < -3", []), (r"\sqrt{x^2 + 9}", "x + 3", []), ("x^2 = 5x", "x = 5", [{"x": 0}, {"x": 5}]), (r"\sqrt{x} = x - 2", "x = (x - 2)^2", [{"x": 4}]), (r"\sqrt{x^2}", "x", []), (r"\frac{x + 3}{3}", "x", []), ("7 - (x - 2)", "7 - x - 2", [])]
+bad = [(r"\frac{x^2 - 1}{x - 1}", "x + 1", []), ("3x + 7 = 22", "3x = 29", [{"x": 5}]), ("3(x + 2)", "3x + 2", []), ("(x + 3)^2", "x^2 + 9", []), ("-2x < 6", "x < -3", []), (r"\sqrt{x^2 + 9}", "x + 3", []), ("x^2 = 5x", "x = 5", [{"x": 0}, {"x": 5}]), (r"\sqrt{x} = x - 2", "x = (x - 2)^2", [{"x": 4}]), (r"\sqrt{x^2}", "x", []), (r"\frac{x + 3}{3}", "x", []), ("7 - (x - 2)", "7 - x - 2", [])]
 for a, b, k in good: assert L.same(a, b, k) is None, (a, b, L.same(a, b, k))
 for a, b, k in bad: assert L.same(a, b, k), (a, b)
 assert L.same(r"\sqrt{x} = x - 2", "x = (x - 2)^2", [{"x": 4}], only=True) is None
@@ -839,11 +1272,32 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-900:])
 
+    def test_squaring_candidates(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        lesson = json.loads((ROOT / "algebra/sections/algebra-4-1.json").read_text())
+        rep = lesson["starts"][0] = dict(problem=r"Solve $\sqrt{x}=x-2$.", move="Square both sides.",
+            lines=[r"\sqrt{x}=x-2", "x=(x-2)^2", "(x-1)(x-4)=0", r"x=1\text{ or }x=4"],
+            answers=[{"x": 4}], gains=[2])
+        with self.assertRaisesRegex(SystemExit, "start 1"):
+            section.check(lesson)
+        rep["lines"].append("x=4")
+        section.check(lesson)
+
     def test_algebra_sections(self):
         book = json.loads((ROOT / "algebra/book.json").read_text(encoding="utf-8"))["chapters"]
         self.assertEqual([c["n"] for c in book], list(range(21)))
         ours = sorted((ROOT / "algebra/sections").glob("*.json"))
         self.assertTrue(ours)
+        folder = ROOT / "algebra/sections"
+        for c in book:
+            n = c["n"]
+            if all((folder / f"algebra-{n}-{i}.json").is_file() for i in range(1, len(c["sections"]) + 1)):
+                with self.subTest(chapter=n):
+                    source = folder / f"algebra-mixed-{n}.json"
+                    self.assertTrue(source.is_file(), f"Finished chapter {n} needs a mixed set")
+                    mixed = json.loads(source.read_text(encoding="utf-8"))
+                    self.assertEqual((mixed["kind"], mixed["chapter"], len(mixed["items"])), ("mixed", n, 8))
         with ThreadPoolExecutor(4) as pool:
             built = list(pool.map(lambda p: subprocess.run([sys.executable, "plan/make_plan.py", str(p)], cwd=ROOT, env=self.env, capture_output=True, text=True), ours))
         for source, r in zip(ours, built):
@@ -851,6 +1305,28 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
             self.assertTrue((self.data / f"plans/{source.stem}.json").is_file())   # so that its questions count
         pages = [(self.data / f"plans/{p.stem}.html").read_text(encoding="utf-8") for p in ours]
         first = ROOT / "algebra/sections/algebra-1-1.json"
+        # Run the generated paper controls with just the element operations they use.
+        html = pages[ours.index(first)]
+        sheet = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S)[1])["paper"][0]
+        renderer = re.search(r'const paper = P\.paper\.map.*?(?=\s*app\.append\(card\("paper")', html, re.S)[0]
+        script = self.data / "paper.js"
+        script.write_text("const P = " + json.dumps({"paper": [sheet]}) + ";\n" + """
+            let button;
+            const el = (tag, cls, ...kids) => ({kids, style:{}, append(x) { kids.push(x); }});
+            const rich = el, btn = (label, cls, click) => button = {textContent:label, click, remove() { this.removed = true; }};
+        """ + renderer + """
+            const text = e => typeof e === "string" ? e : (e.kids || []).map(text).join(" ");
+            const {hints, answer} = P.paper[0], steps = [...hints, answer];
+            for (const [i, part] of steps.entries()) {
+                if (button.removed || text(paper[0]).includes(answer)) throw Error("Answer revealed before its turn");
+                if (button.textContent !== (i === hints.length ? "Show the answer" : i ? "Another hint" : "Hint")) throw Error("Wrong hint button");
+                button.click();
+                if (!text(paper[0]).includes(part)) throw Error("Missing paper hint or answer after click " + (i + 1));
+            }
+        """)
+        engine = ["osascript", "-l", "JavaScript"] if sys.platform == "darwin" else ["node"]
+        result = subprocess.run([*engine, str(script)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
         both = [any("\\\\" in s["before"] for e in json.loads(p.read_text(encoding="utf-8")).get("examples", []) for s in e["steps"]) for p in ours]
         self.assertIn(True, both)
         for p, html, system in zip(ours, pages, both):   # two equations stand under each other, not in one line
@@ -899,6 +1375,21 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         self.assertEqual([s["skill"] for s in saved.values()], ["linear equations"])
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_logic_complete_rule(self):
+        code = """const {makeQuestion} = require('./home/questions.js'), assert = require('assert');
+        const rows = [[false,false], [false,true], [true,false], [true,true]];
+        const rules = {'both are true':(p,q)=>p&&q, 'at least one is true':(p,q)=>p||q,
+          'exactly one is true':(p,q)=>p!==q, 'neither is true':(p,q)=>!p&&!q, 'at least one is false':(p,q)=>!p||!q};
+        for (const [i, symbol, truth] of [[0,'p ∧ q','0001'],[1,'p ∨ q','0111'],[2,'¬p ∧ ¬q','1000']]) {
+          const rolls = [.75,(i+.5)/3]; Math.random = () => rolls.shift() ?? .5;
+          const q = makeQuestion('logic',1);
+          assert(q.ask.includes(symbol) && q.ask.includes('exactly when'), q.ask);
+          q.choices.forEach((answer,j) => assert.equal(rows.map(row=>+rules[answer](...row)).join('')===truth, j===q.right));
+        }"""
+        done = subprocess.run(["node", "-e", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[:600])
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_questions(self):
         code = """const { makeQuestion } = require("./home/questions.js"), vm = require("vm"), fs = require("fs");
         for (const f of ["algebra", "calculus", "geometry", "logic", "numbers", "physics", "chemistry"]) for (const l of [1, 2, 3]) for (let i = 0; i < 3000; i++) { const q = makeQuestion(f, l), t = JSON.stringify(q);
@@ -931,13 +1422,10 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
 
 
 class Server(Case):
-    def test_server(self):
+    def start_server(self):
         s = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env=self.env)
         self.addCleanup(s.wait)
         self.addCleanup(s.terminate)
-        self.run_("home/study.py", "add", "--course", "c", "--title", "One")
-        self.run_("home/study.py", "add", "--course", "c", "--title", "Two")
-        (self.data / "current-page.jpg").write_text("private")
         for _ in range(50):
             time.sleep(0.1)
             if (self.data / "server-url").exists():
@@ -952,12 +1440,137 @@ class Server(Case):
             except urllib.error.HTTPError as e:
                 return e.code, b""
 
+        return status
+
+    def test_greek_check_page(self):
+        status = self.start_server()
+        lessons = self.data / "lessons"
+        lessons.mkdir(exist_ok=True)
+        (lessons / "π.html").write_text("A saved check")
+        (self.data / "pages.json").write_text(json.dumps(["π"]))
+        for path in ("/data/lessons/%CF%80.html", "/mypage"):
+            code, body = status(path)
+            self.assertEqual(code, 200)
+            self.assertIn(b"A saved check", body)
+        self.assertEqual(status("/data/lessons/%2e%2e%2fpages.json")[0], 404)
+
+    def test_repeat_early_quiz(self):
+        status = self.start_server()
+        path = self.data / "progress/algebra-rewrites.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({"answers": [dict(id="cancel-4-if", kind="cancel", ok=False,
+            at=int(time.time()*1000), verdict="if", chose="if", named=False)]}))
+        def request_quiz():
+            self.assertEqual(status("/action", b'{"do":"quiz-now"}', X_MathReps="1")[0], 204)
+            ready = json.loads(status("/state")[1])["week"]["ready"]
+            self.assertIsNotNone(ready)
+            self.assertEqual(status(f"/data/quizzes/{ready}.html")[0], 200)
+            return ready
+        first = request_quiz()
+        answers = {"answers": [dict(id="rewrite-cancel-4-if", ok=True, sure=True, at=int(time.time()*1000))]}
+        saved = path.parent / f"quiz-{first}.json"
+        saved.write_text(json.dumps(answers))
+        self.assertEqual(json.loads(status("/state")[1])["week"]["ready"], None)
+        request_quiz()
+        self.assertEqual(json.loads(saved.read_text()), answers)
+
+    def test_starting_reps_today(self):
+        status = self.start_server()
+        (self.data / "plans").mkdir(exist_ok=True)
+        (self.data / "plans/one.html").touch()
+        now = datetime.now()
+        at = lambda d: (now - timedelta(days=d)).timestamp() * 1000
+        reps = {"starts": [{"at": at(d), "ok": ok} for d, ok in ((0, True), (0, True), (0, False), (1, True))],
+                "answers": [{"id": "final1", "at": at(0), "ok": True}]}
+        self.assertEqual(status("/progress/quiz-plan-one", json.dumps(reps).encode(), X_MathReps="1")[0], 204)
+        state = json.loads(status("/state")[1])
+        self.assertEqual(state["activity"][-1], [now.date().isoformat(), 4])
+        self.assertEqual(state["activity"][-2][1], 1)
+        self.assertEqual(state["total"], 5)
+
+    def test_stale_drill_progress(self):
+        status = self.start_server()
+        path = "/progress/atlas"
+        def save(**fields):
+            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathReps="1")[0], 204)
+            return json.loads(status(path)[1])
+
+        today, tomorrow = "Wed Dec 31 2025", "Thu Jan 01 2026"
+        old = {"at": 1, "s": 2, "ok": True, "peeked": False}
+        a, b = ({**old, "attempt": key} for key in ("a", "b"))
+        got, again = {"box": 1, "due": 10}, {"box": 0, "due": 0}
+        save(day=today, reps={"one": 6, "two": 2}, times={"one": [old, old, a]}, cards={"A": got})
+        for _ in range(2):  # a retry must not add another timing
+            saved = save(day=today, reps={"one": 1}, times={"one": [old, b]}, cards={"B": again})
+            self.assertEqual(saved["reps"], {"one": 6, "two": 2})
+            self.assertEqual(saved["times"]["one"], [old, old, a, b])
+            self.assertEqual(saved["cards"], {"A": got, "B": again})
+        save(day=tomorrow, reps={"two": 1}, times={}, cards={})
+        saved = save(day=today, reps={"one": 6}, times={}, cards={})
+        self.assertEqual((saved["day"], saved["reps"]), (tomorrow, {"two": 1}))
+        self.assertEqual(len(saved["times"]["one"]), 4)
+
+    def test_minds_keeps_drill(self):
+        status = self.start_server()
+        file = self.data / "progress/minds.json"
+        file.parent.mkdir(exist_ok=True)
+        file.write_text(json.dumps({"future": {"work": [1]}}))
+        stale = json.loads(status("/progress/minds")[1])
+        drill = {"day": "Monday", "reps": {"d": 1}, "times": {}, "cards": {}}
+        def post(path, data, **headers):
+            return status(path, json.dumps(data).encode(), X_MathReps="1", **headers)[0]
+        self.assertEqual(post("/progress/minds", drill), 204)
+        self.assertEqual(post("/game/minds", {**stale, "hero": "Ahmes", "team": [], "restDay": "Tuesday",
+                                             "future": {}, "reps": {}}, X_Minds_Revision="0"), 204)
+        game = json.loads(status("/game/minds")[1])
+        self.assertEqual(game["hero"], "Ahmes")
+        self.assertEqual(game["future"], {"work": [1]})
+        self.assertEqual({k: game[k] for k in drill}, drill)
+        self.assertEqual(post("/progress/minds", {**drill, "reps": {"d": 2}}), 204)
+        self.assertEqual(json.loads(file.read_text()), {**game, "reps": {"d": 2}})
+
+    def test_stale_minds(self):
+        status = self.start_server()
+        path = "/progress/minds"
+        file = self.data / "progress/minds.json"
+        file.parent.mkdir(exist_ok=True)
+        file.write_text(json.dumps({"team": [], "record": 1, "xp": 7}))  # before revisions
+        def save(game, **headers):
+            return status(path, json.dumps(game).encode(), X_MathReps="1", **headers)[0]
+        old = json.loads(status(path)[1])
+        self.assertEqual(save({**old, "record": 0}), 409)  # already-open old game
+        self.assertEqual(save(old, X_Minds_Revision="0"), 204)
+        self.assertEqual(save({**old, "xp": 0}, X_Minds_Revision="0"), 409)
+        latest = json.loads(status(path)[1])
+        self.assertEqual((latest["xp"], latest["record"], latest["revision"]), (7, 1, 1))
+        self.assertEqual(save(latest, X_Minds_Revision="1"), 204)
+
+    def test_stale_progress(self):
+        status = self.start_server()
+        for key in ("answers", "starts"):
+            path = "/progress/quiz-" + key
+            old = {"at": 10, "ok": True}
+            miss = {"at": 20, "ok": False}
+            right = {"at": 20, "ok": True}
+            for rows in ([old, old, miss], [old, old, right], [old, old, right], [old]):
+                self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathReps="1")[0], 204)
+            self.assertEqual(json.loads(status(path)[1])[key], [old, old, miss, right])
+
+    def test_server(self):
+        status = self.start_server()
+        self.run_("home/study.py", "add", "--course", "c", "--title", "One")
+        self.run_("home/study.py", "add", "--course", "c", "--title", "Two")
+        (self.data / "current-page.jpg").write_text("private")
         home = status("/")[1].decode()
         self.assertIn("Math_Reps", home)
         self.assertEqual(set(re.findall(r'<a [^>]*data-to="(\w+)"', home)), set(re.findall(r'data-view="(\w+)"', home)))   # each tab has its place
         ids = re.findall(r'\bid="([\w-]+)"', home)
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', home)) - set(ids), set())   # nothing the page uses went missing
         self.assertEqual(len(ids), len(set(ids)))
+        library_url = re.search(r'href="([^"]+)">Find an equation', home)[1]
+        code, body = status(library_url)  # no checked page has been made yet
+        self.assertEqual(code, 200)
+        self.assertIn(b'Every equation', body)
         self.assertEqual(status("/graph/graph.html")[0], 200)
         self.assertIn(b"Cathedral", status("/cathedral")[1])
         self.assertIn(b"Collapse", status("/modes")[1])
@@ -1050,6 +1663,8 @@ class Server(Case):
         self.run_("app/tap.py", "done", "two-x", "--skill", "linear equations", "--say", "Both lines hold.")
         now = json.loads(status("/now")[1])
         self.assertEqual((now["live"]["stage"], now["live"]["page"], now["page"], now["busy"]), ("done", "data/lessons/two-x.html", "data/lessons/two-x.html", None))
+        (self.data / "level").write_text("1")
+        self.assertEqual(json.loads(status("/now")[1])["live"]["level"], "1")
         status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathReps="1")   # not a picture, and the old check isn't shown for a new tap
         self.assertEqual(status("/photo")[0], 404)
         self.assertIsNone(json.loads(status("/now")[1])["live"])
@@ -1239,6 +1854,13 @@ class Rewrites(Case):
             got = self.line(text)(at)
             self.assertTrue(got is want if want in (None, True, False) else math.isclose(got, want), (text, got))
 
+    def test_sum_of_squares_feedback(self):
+        for seed in (10, 11):
+            d = self.R.make("difference-of-squares", seed, "not")
+            self.assertIn("common factor of $4$", d["why"])
+            self.assertIn("linear factors", d["why"])
+            self.assertNotEqual(d["before"], d["fixed"])
+
     def test_every_kind(self):
         self.assertGreaterEqual(len(self.R.KINDS), 25)
         for k, can in self.R.CAN.items():
@@ -1307,6 +1929,125 @@ class Rewrites(Case):
         self.assertIn("katex", some[0]["before"])
         for bad in ("n=0", "n=21", "n=-1", "n=x", "n=", "n=%C2%B2", "kinds=nothing", "kinds=cancel,../x"):
             self.assertEqual(get("/rewrites.json?" + bad)[0], 400, bad)
+
+
+class Ideas(unittest.TestCase):
+    """The equation and picture beside each suggestion on the menu."""
+    @classmethod
+    def setUpClass(cls):
+        sys.path[:0] = [str(ROOT / "home"), str(ROOT / "algebra")]
+        import ideas
+        import lines
+        cls.ideas, cls.lines = ideas, lines
+
+    def true(self, claim):
+        kind, *c = claim
+        if kind == "fact": return self.lines.truth(c[0], {})
+        if kind == "same": return c[0] == c[1] or (isinstance(c[0], (int, float)) and abs(c[0] - c[1]) < 1e-9)
+        f = c[0]
+        if kind == "on": return abs(f(c[1]) - c[2]) < 1e-9
+        if kind == "slope": return abs((f(c[1] + 1e-5) - f(c[1] - 1e-5)) / 2e-5 - c[2]) < 1e-5
+        if kind == "area":
+            a, b, value = c[1:]
+            return abs(sum(f(a + (b - a) * (i + .5) / 2000) for i in range(2000)) * (b - a) / 2000 - value) < 1e-5
+        self.fail(kind)
+
+    def test_numbers(self):
+        """Every number in a picture is worked out again. A wrong one would be caught."""
+        for name, i in self.ideas.IDEAS.items():
+            claims = i["draw"]().claims
+            with self.subTest(name):
+                self.assertTrue(claims, "nothing to check")
+                for claim in claims: self.assertTrue(self.true(claim), claim[1:])
+        self.assertFalse(self.true(("fact", "2+2=5")) or self.true(("on", lambda x: x, 1, 2)) or self.true(("slope", lambda x: x, 1, 2)) or self.true(("area", lambda x: x, 0, 1, 1)) or self.true(("same", 1, 2)))
+
+    def test_shown(self):
+        """One gold piece in the equation and gold in the picture. Every equation of the library has its own idea."""
+        library = json.loads((ROOT / "facet/library.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(library) - set(self.ideas.IDEAS), set())
+        self.ideas.tex.typeset([])
+        for name in self.ideas.IDEAS:
+            with self.subTest(name):
+                x = self.ideas.shown(name)
+                self.assertTrue(x["eq"].startswith("<math") and x["eq"].endswith("</math>"))
+                self.assertEqual("mathcolor" in x["eq"], name != "implication")   # there the gold is the one F in the table
+                self.assertIn(self.ideas.GOLD, x["svg"])
+                self.assertNotIn("<script", x["svg"] + x["eq"])
+
+    def test_suggestions(self):
+        """Each suggestion has its picture, or none. The order and what the button does stay the same, and a picture that can't be made never stops the menu."""
+        source, server = ROOT / "app/server.py", types.ModuleType("server")   # only its functions: the lines at the end start it
+        server.__file__ = str(source)
+        exec(compile(source.read_text(encoding="utf-8").split("\nif sys.argv[1:2]")[0], str(source), "exec"), server.__dict__)
+        modules = [{"title": "The chain rule", "course": "c", "done": False}]
+        mistakes = [{"topic": "Spanish verbs", "fixed": None}]
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "lessons").mkdir()
+            (Path(d) / "lessons/a.json").write_text('{"uses": ["ftc"]}')
+            old, server.DATA = server.DATA, Path(d)
+            try:
+                found = server.suggest(modules, 3, mistakes, {})
+                real, self.ideas.IDEAS["chain-rule"] = self.ideas.IDEAS["chain-rule"], {"eq": r"\nonsense{", "says": "", "draw": None}
+                self.ideas.made.pop("chain-rule", None)
+                try:
+                    with contextlib.redirect_stderr(io.StringIO()): self.assertIsNone(server.suggest(modules, 0, [], {})[0]["idea"])
+                finally: self.ideas.IDEAS["chain-rule"] = real
+            finally: server.DATA = old
+        self.assertEqual([(x["title"], x["do"]) for x in found], [("The chain rule", "Start"), ("Spanish verbs", "Practice"), ("Substitution in an integral", "Look"), ("Flashcards", "Review")])
+        self.assertEqual([x["idea"] and x["idea"]["says"] for x in found[:3]], [self.ideas.IDEAS["chain-rule"]["says"], None, self.ideas.IDEAS["u-sub"]["says"]])
+        self.assertEqual(found[3]["cards"], 3)
+
+    def test_match(self):
+        """A title gets the idea it is about. When none fits there is no picture, not an unrelated one."""
+        for title, want in (("Radius of convergence", "radius"), ("Truth tables for p → q", "implication"), ("Integration by parts", "by-parts"), ("completing the square", "complete-square"), ("U-substitution", "u-sub"),
+                            ("Product rule for counting outfits", None), ("Counting: the product rule", None), ("The product rule", "product-rule"),
+                            ("Substitution", None), ("Factor a quadratic", "factor-pairs"), ("Spanish verbs", None), ("Optics", None), ("Integrals", None), ("Partial fractions", None), ("Decaying buildings", None), ("Triangle inequality", None), ("", None)):
+            with self.subTest(title): self.assertEqual(self.ideas.find(title), want)
+        self.assertIsNone(self.ideas.shown(None))
+        for name, words in self.ideas.WORDS: self.assertIn(name, self.ideas.IDEAS)
+
+
+class AvaSession(Case):
+    """The handwriting session, with a camera and a voice that are only stand-ins."""
+    def test_session(self):
+        sys.path.insert(0, str(ROOT / "tests"))
+        import ava_session as ava
+        self.assertEqual(ava.aloud("x² − 3x + ½ = 0"), "x squared minus three x plus one half equals zero")
+        for seed in range(40):   # the changes really are in what the page should hold, and one time nothing changes
+            last = ava.plan(random.Random(seed))[-1][1]
+            changed = [sum(x != y for x, y in zip(a["truth"], b["truth"])) for a, b in zip(last, last[1:])]
+            self.assertEqual([c for c, s in zip(changed, last[1:]) if s["tests"] == "change: nothing"], [0])
+            self.assertLessEqual(max(changed), 1)
+        stubs = self.data / "programs"
+        stubs.mkdir()
+        (stubs / "say").write_text(f'#!/bin/sh\ncat >> "{self.data}/said"\n')
+        (stubs / "afplay").write_text("#!/bin/sh\n")
+        fake = stubs / "camera"   # a photo each time the test asks for one
+        fake.write_text('#!/bin/sh\nfor last; do :; done\necho "$MATHREPS_DATA" > "$last/../settings"\nexec sleep 60\n')
+        for f in stubs.iterdir(): f.chmod(0o755)
+        steps = [("One", [{"say": "Empty desk.", "lines": [], "truth": [], "tests": "no paper", "empty": True}, {"say": "Write.", "lines": ["x = 1"], "truth": ["x = 1"], "tests": "normal"},
+                          {"say": "Skip me.", "lines": [], "truth": ["x = 2"], "tests": "skipped"}, {"say": "Last.", "lines": [], "truth": ["x = 3"], "tests": "last"}])]
+        code = f"import sys, json; sys.path.insert(0, {str(ROOT / 'tests')!r}); import ava_session as a; a.time.time = lambda t=a.time.time: t() * 20; from pathlib import Path; a.Session(Path({str(self.data / 'out')!r}), json.loads({json.dumps(steps)!r}), [{str(fake)!r}]).run()"
+        p = subprocess.Popen([sys.executable, "-c", code], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env={**self.env, "PATH": f"{stubs}:{os.environ['PATH']}"})
+        said = lambda words: any(words in (self.data / "said").read_text() if (self.data / "said").exists() else False for _ in [0])
+        def until(words):
+            end = time.monotonic() + 15
+            while not said(words) and time.monotonic() < end: time.sleep(0.05)
+            self.assertTrue(said(words), words)
+        until("Good. No picture.")
+        until("x equals one")
+        (self.data / "out/photos/1.txt").write_text("sent")
+        until("Skip me.")
+        p.stdin.write("s\n"); p.stdin.flush()
+        until("Last.")
+        p.stdin.write("b\n"); p.stdin.flush()   # nothing to take again right after a skip: she only repeats herself
+        (self.data / "out/photos/2.txt").write_text("sent")
+        out, err = p.communicate(timeout=20)
+        self.assertEqual((p.returncode, err), (0, ""))
+        key = json.loads((self.data / "out/key.json").read_text(encoding="utf-8"))
+        self.assertEqual([(k["photo"], k["tests"], k["truth"]) for k in key], [(None, "no paper", []), (1, "normal", ["x = 1"]), (None, "skipped", None), (2, "last", ["x = 3"])])
+        self.assertFalse(Path((self.data / "out/settings").read_text().strip()).exists(), "its settings are cleaned up")
+        self.assertNotIn("x = 3", out)   # the terminal shows only what has to be written
 
 
 class Docs(Case):
@@ -1477,7 +2218,8 @@ class MyWeek(Case):
             self.assertEqual(fits(*entry), kind, entry)
         self.assertLessEqual(set(self.M.FITS), set(self.M.rewrites.KINDS))
         self.save("progress/algebra-rewrites.json", {"answers": [{"kind": "cancel", "ok": False, "at": self.ago(1).timestamp() * 1000}, {"kind": "log-form", "ok": False, "at": self.ago(2).timestamp() * 1000}, {"kind": "log-form", "ok": True, "at": self.ago(1).timestamp() * 1000}]})
-        slip, = self.M.board(self.NOW)[1]
+        slip, other = self.M.board(self.NOW)[1]
+        self.assertEqual(other["rewrite"], "log-form")
         self.assertEqual((slip["rewrite"], self.M.needs(self.NOW)), ("cancel", []))
         seen = set()
         for _ in range(6):
@@ -1486,6 +2228,17 @@ class MyWeek(Case):
             seen.add((p["before"], p["after"]))
             self.M.answer(slip["key"], p["id"], ok=False, now=self.NOW)
         self.assertEqual(len(seen), 6)
+
+    def test_rewrite_review_rounds(self):
+        key, now = self.M.short("rewrite:cancel"), self.NOW
+        self.save("progress/algebra-rewrites.json", {"answers": [dict(kind="cancel", at=self.ago(d).timestamp() * 1000, ok=ok) for d, ok in [(2, False), (1, True)]]})
+        self.assertEqual(self.M.board(now)[0][0]["count"], 1)
+        self.assertEqual(self.M.answer(key, self.at(now)["id"], ok=True, now=now)["stage"], 2)
+        self.assertEqual(self.M.answer(key, self.at(now)["id"], ok=True, now=now)["due"], "2030-05-18")
+        self.assertIsNone(self.at(self.ago(-2)))
+        later = self.ago(-3)
+        self.assertTrue(self.M.answer(key, self.at(later)["id"], ok=True, now=later)["done"])
+        self.assertEqual(self.M.board(later)[0][0]["fixed"], 1)
 
     def test_refused(self):
         self.log((1, "linear equations", "arithmetic", "$x + 3 = 11$", "a number"))
@@ -1501,6 +2254,8 @@ class MyWeek(Case):
         refused("right is counted", p(12, right=True))
         refused("two choices are alike", p(12, choices=["$x=12$", "$x = 12$"]))
         refused("but right points at", p(12, right=1))
+        refused("verified solution", p(12, right=1, answer="$x=36$"))
+        refused("verified solution", p(12, choices=["36", "12"], right=1, answer="36"))
         refused("doesn't solve it", p(12, answers=[{"x": "11"}]))
         refused("solves it too", p(12, check="x^2=144", answers=[{"x": "12"}]))
         refused("the old problem again", p(12, problem="Solve $x+3 = 11$."))
@@ -1581,11 +2336,49 @@ class Boxes(unittest.TestCase):
 
 
 class Lines(unittest.TestCase):
+    def test_cancellation_domain(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for first, second in (("x/x", "1"), ("1", "x/x")):
+            self.assertTrue(lines.same(first, second, [{"x": 0}]))
+            self.assertIsNone(lines.same(first, second, given=r"x\ne0"))
+        self.assertIsNone(lines.same("x/x", "x^2/x^2"))
+
+    def test_real_radicals_and_logs(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        eq = r"\sqrt{x}\sqrt{x}=-1"
+        self.assertTrue(lines.answered(eq, [{"x": -1}]))
+        self.assertIsNone(lines.answered(eq, []))
+        for bad in (r"\log_{-2}(-2)=1", r"\ln(-1)-\ln(-1)=0", r"\log_1(1)=0"):
+            self.assertFalse(lines.truth(bad, {}))
+        for good in (r"\sqrt[3]{-8}=-2", r"\sqrt{4}=2", r"\log_{0.5}(4)=-2", r"\sqrt{-1}=i"):
+            self.assertTrue(lines.truth(good, {}))
+
+    def test_numeric_scale(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for eq in ("100000000=100000001", "10000000000000001=10000000000000000", "0.00000001=0"):
+            self.assertFalse(lines.truth(eq, {}), eq)
+        for eq in ("0.00000001>0", "-0.000000000000001<0", "10000000000000001>10000000000000000",
+                   "0.1+0.2=0.3", r"(\sqrt{2})^2=2", r"\frac{1}{3}+\frac{2}{3}=1"):
+            self.assertTrue(lines.truth(eq, {}), eq)
+
+    def test_printed_notation(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        self.assertIsNone(lines.same(r"-3x\lt 12", r"x\gt -4"))
+        self.assertTrue(lines.same(r"-3x\lt 12", r"x\lt -4"))
+        self.assertIsNone(lines.same(".5x", "x/2"))
+        self.assertEqual(lines.value("x^12", {"x": 3}), 6)
+        self.assertTrue(lines.same("x^12", "x^{12}"))
+        self.assertEqual(lines.value("x^{12}", {"x": 3}), 531441)
+
     def test_zero_power(self):
         """x^0 is 1 wherever x isn't 0. At 0 it has no value here, so that point is left out."""
         sys.path[:0] = [str(ROOT / "algebra")]
         import lines
-        self.assertIsNone(lines.same("x^0", "1"))
+        self.assertIsNone(lines.same("x^0", "1", given=r"x\ne0"))
         self.assertIsNone(lines.same("x^{-2}", r"\frac{1}{x^2}"))
         for before, after in (("x^0", "0"), ("0^0", "1"), ("x^{-2}", "-x^2")):
             self.assertTrue(lines.same(before, after), before)
@@ -1602,6 +2395,49 @@ class Lines(unittest.TestCase):
         self.assertIsNone(lines.same("k(x+1)", "kx+k"))
         self.assertIsNone(lines.answered("f(x)=11", [{"x": "4"}], functions=rules))
         self.assertTrue(lines.answered("f(x)=11", [{"x": "5"}], functions=rules))
+
+    def test_distant_inequalities(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for t in (40, -70, 15000, 40.125):
+            self.assertTrue(lines.same(f"2x>{2*t}", f"x>{t+.25}"))
+            self.assertIsNone(lines.same(f"2x>{2*t}", f"x>{t}"))
+            self.assertTrue(lines.same(f"x>{t}", rf"x\ge {t}"))
+
+    def test_far_from_zero(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for a, b in ((r"\frac{x-100}{x-100}", "1"), (r"\frac{2x-300}{2x-300}", "1"), ("(x-100)^2<1", "(x-100)^2<4"), ("x(x-250)>0", "x(x-250)>9")):
+            self.assertTrue(lines.same(a, b), (a, b))
+        for a, b in ((r"\frac{x^2-10000}{x-100}", "x+100"), (r"\frac{x-100}{x-100}", "1")):
+            self.assertIsNone(lines.same(a, b, given=r"x\ne100"), (a, b))
+        for a, b in (("(x-100)^2<4", "x^2-200x+9996<0"), ("3x+450=900", "x=150"), (r"\frac{x}{40}+250", r"\frac{x+10000}{40}"), ("0.05x^2>500", "x^2>10000"), ("2^{x+50}", r"2^x\cdot2^{50}"), ("10^{x+12}", r"10^x\cdot10^{12}"), ("e^{x+30}", r"e^x\cdot e^{30}"), ("500(1.06)^x", r"500e^{x\ln(1.06)}")):
+            self.assertIsNone(lines.same(a, b), (a, b))
+
+    def test_curve_points(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        self.assertTrue(lines.same("x^2+y^2=25", "x^2+y^2=36"))
+        for before, after in (("4x^2+9y^2=36", "x^2/9+y^2/4=1"),
+                              ("(x-150)^2+(y-200)^2=1", "(y-200)^2=1-(x-150)^2"),
+                              ("x^2-y^2=2", "x^2=2+y^2")):
+            self.assertIsNone(lines.same(before, after))
+        self.assertTrue(lines.same("x^2+y^2=-1", "x^2+y^2=-2"))
+        self.assertIsNone(lines.same("x^2+y^2=-1", "x^2+y^2=-2", none=True))
+
+    def test_all_polynomial_roots(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for eq, partial, rest, missing in (
+            ("x^3=8", [2], [r"-1+i\sqrt{3}", r"-1-i\sqrt{3}"], "i"),
+            ("x^4-1=0", [1, -1], ["i", "-i"], "i"),
+            ("(x^2-2)(x-1)=0", [1], [r"\sqrt{2}", r"-\sqrt{2}"], "1.414"),
+            ("(6x-1)(x-2)=0", [2], ["1/6"], "0.166"),
+            ("(x-3)^5=0", [], [3], "3")):
+            answers = lambda xs: [{"x": x} for x in xs]
+            self.assertIn(missing, lines.answered(eq, answers(partial)) or "")
+            self.assertIsNone(lines.answered(eq, answers(partial + rest)))
+        self.assertIsNone(lines.answered("x^3=8", [{"x": 2}], given=r"x\in\mathbb{R}"))
 
     def test_given(self):
         """A rule with a condition holds there, and is refused without it."""
@@ -1662,6 +2498,14 @@ class Kiro(unittest.TestCase):
         self.assertIn("--trust-tools=", found["args"])
         self.assertEqual(found["args"][-1], "a lesson, please")
         self.assertIsNone(kiro.answer("no lesson { here }", "examples"))
+
+        # Capture the actual outbound review request. No Beads task or model call is made.
+        lesson = (ROOT / "algebra/sections/algebra-1-1.json").read_text(encoding="utf-8")
+        with patch.object(kiro, "beads", return_value=""), patch.object(kiro, "ask", return_value=({"findings": []}, "offline")) as ask, contextlib.redirect_stdout(io.StringIO()):
+            kiro.review("1.1", "offline")
+        expected = f"{kiro.REVIEW}\nTHE FORMAT AND RULES\n{kiro.section.__doc__}\nTHE LESSON\n{lesson}"
+        self.assertEqual(ask.call_count, 1)
+        self.assertTrue(ask.call_args.args == (expected, "findings", "offline"), "Review must send only its instructions, the rules, and the selected lesson")
 
     def test_draft(self):
         sys.path[:0] = [str(ROOT / "algebra")]

@@ -72,7 +72,18 @@ def mastery(data=DATA, now=None):
     three different problems right, one of them on paper, right again at least 3 days after the first time,
     the right method picked before solving, and the last three answers right. After 30 days without a right answer it is time to refresh."""
     now, tries = now or datetime.now().timestamp() * 1000, {}
+    first_on_paper = set()
+    checks = data / "paper-checks.jsonl"
+    if checks.exists():
+        with checks.open(encoding="utf-8") as rows:
+            for line in rows:
+                r = json.loads(line)
+                tries.setdefault(r["skill"], []).append({**r, "paper": True, "method": False})
+                if r["first"]:
+                    first_on_paper.add(r["what"])
     for key, s in read(data / "solved.json", {}).items():
+        if key in first_on_paper:   # the same first solve also earns XP; count the attempt only once
+            continue
         tries.setdefault(s["skill"], []).append({"at": stamp(s["first"]), "ok": True, "what": key, "paper": True, "method": False})
     for name, items in question_sets(data).items():
         for a in read(data / "progress" / f"{name}.json", {}).get("answers", []):
@@ -96,12 +107,12 @@ def mastery(data=DATA, now=None):
 def events(data=DATA):
     """Everything that earned XP, oldest first."""
     out, types, asked, reps = [], Counter(), {}, Counter()
-    for key, s in sorted(read(data / "solved.json", {}).items(), key=lambda s: s[1]["first"]):
+    for key, s in sorted(read(data / "solved.json", {}).items(), key=lambda s: stamp(s[1]["first"])):
         n, kind = types[s["skill"]], s["skill"]
         types[kind] += 1
         out.append({"key": "solved:" + key, "at": stamp(s["first"]), "xp": BY_TYPE[min(n, 3)], "kind": "solved", "what": f"New type: {kind}" if n == 0 else f"Right again: {kind}"})
     log = data / "mistakes.jsonl"
-    for e in [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()] if log.exists() else []:
+    for e in [json.loads(line) for line in log.read_text(encoding="utf-8").split("\n") if line.strip()] if log.exists() else []:
         if e["fixed"]:
             out.append({"key": f"fixed:{e['id']}", "at": stamp(e["fixed"]), "xp": 30, "kind": "fixed", "what": f"Fixed a mistake: {e['topic']}"})
     for file in sorted((data / "progress").glob("*.json")):
@@ -141,7 +152,7 @@ def summary(data=DATA, today=None):
 
     return {"total": total, "level": level, "rank": RANKS[min(level, 10) - 1], "from": floor(level), "to": floor(level + 1),
             "right": {"week": right(monday, today), "before": right(monday - timedelta(7), monday - timedelta(1)), "month": right(today - timedelta(29), today)},
-            "latest": all_[-4:][::-1], "finds": [{"key": e["key"], "at": e["at"]} for e in all_ if e["kind"] != "rep"][-80:]}
+            "latest": all_[-4:][::-1], "finds": [{"key": e["key"], "at": e["at"]} for e in all_ if e["kind"] != "rep"]}
 
 
 if __name__ == "__main__":

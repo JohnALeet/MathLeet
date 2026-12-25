@@ -1,0 +1,693 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>The Reedwater Trail · Great Minds preview</title>
+<style>
+:root{--ink:#19332f;--muted:#4e665d;--paper:#f6f1df;--gold:#e3ad53;--line:#c7c9b5;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#edead9;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:1160px;margin:auto;padding:0 34px}header{background:#1e4038;color:#fff9e8;border-bottom:4px solid #c79754}header>div{display:flex;justify-content:space-between;align-items:center;min-height:54px}.brand{font:700 19px Georgia,serif}.brand b{color:var(--gold);margin-right:8px}.pill,.eyebrow,.stamp,.tag,.track{font:700 11px/1.45 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}.pill{color:#f4d6a1;border:1px solid #879785;padding:4px 10px;border-radius:20px}.intro{margin:32px 0 20px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;line-height:1.08}h1{font-size:clamp(38px,5vw,62px);font-weight:500;letter-spacing:-.045em}.intro p{margin-top:9px;color:var(--muted)}.eyebrow{color:#53695e;margin-bottom:6px}.book{border:1px solid #aeb7a4;border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:0 5px 0 #d7d6c4}.spread{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.scene{position:relative;isolation:isolate;min-height:390px;overflow:hidden;background:#588682;color:white}.scene>.land{position:absolute;width:100%;height:100%;inset:0}.stamp{position:absolute;left:17px;top:16px;color:#fff2d5;background:#234b49;border:1px solid #809e90;padding:4px 10px;border-radius:20px}.figure{position:absolute;bottom:20%;width:23%;height:39%;display:grid;place-items:end center}.hero{left:14%}.foe{right:13%}.figure svg{height:100%;width:100%;filter:drop-shadow(0 3px 0 #173d3e66)}.creature{color:#3d363a}.figlabel{position:absolute;top:103%;white-space:nowrap;font:700 12px/1.6 system-ui,sans-serif;letter-spacing:.03em;padding:1px 9px;background:#203e38;border-radius:10px;color:#fdf0d2}.single .hero{left:35%;width:29%}.caption{position:absolute;left:14px;bottom:10px;font:italic 15px Georgia,serif;color:#ffecc2}.folio{position:absolute;right:14px;bottom:10px;color:#d6e0c7;font:12px Georgia,serif}.panel{padding:28px 30px;align-self:center}.tag{color:#80602e}.panel h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;letter-spacing:-.035em;margin:6px 0 12px}.panel p{margin:9px 0;color:var(--muted)}.panel .math{font:21px/1.35 Georgia,serif;color:var(--ink);background:#e8e9d5;padding:9px 12px;border-left:3px solid #8a9b79}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}button,summary{font:600 15px/1.35 system-ui,sans-serif;cursor:pointer}button{border-radius:8px;border:1px solid #aeb7a4;background:#faf7e9;color:var(--ink);padding:10px 14px;min-height:44px}.primary{background:#245544;border-color:#245544;color:#fff8e4}button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}button:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #aa6427;outline-offset:3px}.track{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:16px 22px;background:#e9ead9;letter-spacing:.02em}.track span{position:relative;display:flex;align-items:center;gap:6px;color:#59665a}.track i{font-style:normal;border:1px solid #819380;border-radius:50%;width:21px;height:21px;display:grid;place-content:center}.track .here{color:#20483a}.here i,.past i{background:#315c49;color:#fff}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:20px 0 26px}.bottom details{border-top:1px solid #aeb7a4;padding:9px 0}.bottom summary{padding:10px 2px}.bottom p{color:var(--muted);font-size:14px}.reward,.rise{padding:9px 12px;border-radius:8px;margin:10px 0}.reward{color:var(--q);background:#233d39;display:flex;align-items:center;gap:10px;border-left:5px solid var(--q)}.reward svg{flex:none}.reward small,.reward strong{display:block}.rise{background:#f2deb0;color:#594019;font-weight:650}.lootglow{position:absolute;right:12%;bottom:20%;color:var(--q);background:#193c36;border:3px double var(--q);padding:7px;border-radius:50%;display:grid;animation:land .45s ease-out both}.rollIn{animation:rock .6s ease-in-out 2 alternate}.spar{animation:rock .35s ease-in-out 2 alternate}.readout{font-variant-numeric:tabular-nums}.subtle{font-size:14px}.packs{display:flex;flex-wrap:wrap;gap:8px}.compare{display:grid;gap:8px}.compare p{border-bottom:1px solid var(--line);margin:0;padding:5px 0}.compare small{display:block;font:700 10px/1.6 system-ui;letter-spacing:.1em}.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}@keyframes land{from{transform:translateY(-55px) rotate(-12deg);opacity:.4}to{transform:none;opacity:1}}@keyframes rock{from{transform:rotate(-5deg) translateY(2px)}to{transform:rotate(5deg) translateY(-4px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:740px){main,header>div{padding:0 14px}.intro{margin:18px 0 14px}.intro p{font-size:14px}.spread{display:flex;flex-direction:column}.scene{min-height:0;height:clamp(185px,51vw,285px)}.panel{width:100%;padding:18px}.panel h2{margin:3px 0 8px}.panel p{margin:6px 0}.track{padding:11px 9px;gap:3px;font-size:9px}.track span{gap:3px}.track i{width:17px;height:17px}.bottom{grid-template-columns:1fr;gap:1px;margin:15px 0}.stamp{left:9px;top:9px;font-size:9px}.caption,.folio{font-size:11px;bottom:6px}.figlabel{font-size:10px}.brand{font-size:16px}.pill{font-size:9px}.lootglow svg{width:26px;height:26px}}
+
+.vignette{position:absolute;inset:0;pointer-events:none}.vignette svg{position:absolute;right:8%;bottom:18%;width:36%;height:44%;filter:drop-shadow(0 3px 0 #23493e66)}.withprop .hero{left:15%;width:25%}.scene .land{pointer-events:none}.panel h2:focus{outline:none}.route-line{position:absolute;inset:0;pointer-events:none}.figlabel{box-shadow:0 1px 2px #2b423640}.rise{border:1px solid #d1af69;background:linear-gradient(110deg,#efda9f,#f6edd6);animation:land .4s both}.book:has(.reward) .figure.hero{bottom:22%}.lootglow{right:8%;bottom:13%}.creature{overflow:visible}.footnote{font-size:13px;color:var(--muted)}@media(max-width:740px){.figure{height:46%}.track{flex-wrap:nowrap;align-items:center}.track span{max-width:26%;line-height:1.2}.track i{flex:none}.withprop .hero{left:11%}.scene.withprop .vignette svg{width:39%;height:49%}}@media(prefers-reduced-motion:reduce){.rise{animation:none}}
+.lootglow{top:12px;right:12px;bottom:auto}.details p{margin:.4em 0;font-size:.92rem}</style><header><div><span class="brand"><b aria-hidden="true">✥</b> Math_Reps / Great Minds</span><span class="pill">Owner preview</span></div></header><main><div class="intro"><div class="eyebrow">Field atlas &nbsp; / &nbsp; River country</div><h1>The Reedwater Trail</h1><p>An invented trail. No camera, no real study records. Reloading resets this copy.</p></div>
+<div class="book"><div class="spread"><div class="scene" id="scene" aria-hidden="true"><svg class="land" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#507c83"/><stop offset="1" stop-color="#cfbf8d"/></linearGradient><pattern id="ripples" width="72" height="17" patternUnits="userSpaceOnUse"><path d="M4 8q8 -2 17 0m13 5h11" stroke="#e5cda2" opacity=".35" fill="none"/></pattern><g id="reed" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 0Q2 -37 -10 -71M2 0q10 -25 13 -60M-2 0q-6 -24 -23 -40M1 0q0 -32 -1 -42"/><path d="M-10 -71l-4 -10m28 23 3 -10" stroke-width="6" stroke-linecap="round"/></g></defs><path fill="url(#sky)" d="M0 0h640v400H0z"/><circle cx="449" cy="88" r="42" fill="#f5dba6"/><circle cx="449" cy="88" r="48" fill="none" stroke="#ead6a4" opacity=".6"/><g fill="none" stroke="#33575c" stroke-width="2"><path d="M338 99q6 -3 11 2q3 -6 9 -6m-52 17q5 -2 8 2q1 -4 6 -5"/></g><path d="M0 148Q76 112 168 147T341 151Q405 142 462 114T640 115V241H0" fill="#799892"/><path d="M0 183Q80 155 163 180T357 171Q429 150 510 162T640 158V240H0" fill="#587e78"/><g fill="#385e59"><path d="M421 164v-10h13v-27h8v-9l6 -12 6 12v9h7v27h9v10zm89 3v-10h9v-22h4v-8h9v8h5v22h10v10z"/><path d="M0 195q100 -24 168 -6t175 -8q166 -31 297 -8v41H0z"/></g><path d="M0 200q111 -20 218 1t218 -10q117 -21 204 -11v220H0z" fill="#68938a"/><path d="M0 200q111 -20 218 1t218 -10q117 -21 204 -11v220H0z" fill="url(#ripples)"/><path d="M0 248q111 -32 190 0q35 11 2 20t95 8q115 -1 199 -29t154 -21v174H0z" fill="#bdac78"/><path d="M0 269q89 -31 178 -6t137 14q125 1 196 -27t129 -16v166H0" fill="#7c8c65"/><path d="M0 321q103 -67 217 -28t249 -15q107 -57 174 -29v151H0" fill="#4c705c"/><path d="M0 351q121 -65 242 -32t236 -18q85 -42 162 -36v135H0" fill="#315849"/><g color="#4d6c58"><use href="#reed" x="33" y="260"/><use href="#reed" x="60" y="257"/><use href="#reed" x="584" y="237"/></g><path d="M0 373q83 -46 182 -20t223 -2q161 -62 235 -42v91H0" fill="#234a41"/><g color="#234a41"><use href="#reed" transform="translate(20 365) scale(1.5)"/><use href="#reed" transform="translate(615 344) scale(1.35)"/><use href="#reed" x="583" y="331"/></g></svg><div class="vignette" id="vignette"></div><div class="stamp" id="place"></div><div class="figure hero"><svg viewBox="0 0 200 250" aria-hidden="true"><g stroke="#2c2733" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g class="headback"><path d="M48 84C38 132 44 156 60 160H140C156 156 162 132 152 84Z" fill="#1d1a1c"/></g><path d="M16 238C18 188 50 164 100 164S182 188 184 238Z" fill="#f0eadb"/><path d="M84 142V168Q100 180 116 168V142Z" fill="#b9835a"/><path d="M74 166L100 194L126 166L134 176L104 206H96L66 176Z" fill="#f4f4f7"/>
+<g class="headg"><path d="M54 92C43 86 44 110 56 112M146 92C157 86 156 110 144 112" fill="#b9835a"/><path d="M54 90C54 56 72 42 100 42S146 56 146 90C146 128 126 152 100 152S54 128 54 90Z" fill="#b9835a"/><path d="M51 92C45 50 74 30 102 32C136 32 155 56 149 92C146 78 140 70 134 65C112 69 92 63 78 51C74 65 60 72 51 92Z" fill="#1d1a1c"/><path d="M52 72Q100 44 148 72" fill="none" stroke="#d9a93c" stroke-width="7"/>
+<path d="M98 96Q90 114 97 116Q104 118 106 113" fill="none"/><path class="mouth" d="M88 130Q100 140 112 130" fill="#b3434f"/><path d="M72 84Q81 78 91 84M109 84Q119 78 128 84" fill="none" stroke="#1d1a1c" stroke-width="5"/>
+<g class="lids" fill="#2c2733" stroke="none"><ellipse cx="82" cy="97" rx="5.5" ry="7"/><ellipse cx="118" cy="97" rx="5.5" ry="7"/><g fill="#fff"><circle cx="84" cy="94" r="2"/><circle cx="120" cy="94" r="2"/></g></g></g>
+<g class="plaque"><rect x="30" y="212" width="140" height="32" rx="8" fill="#24423a"/><text x="100" y="234" text-anchor="middle" fill="#fff" stroke="none" font-size="17" font-weight="600" font-family="Georgia, serif">⅔ = ½ + ⅙</text></g></g></svg><span class="figlabel">Ahmes</span></div><div class="figure foe" id="creature"></div><div id="landing"></div><span class="caption">The reed beds, at dusk</span><span class="folio">G.M. / Field atlas</span></div><section id="panel" class="panel" aria-labelledby="heading"></section></div><nav class="track" aria-label="Stops on this trail leg" id="track"></nav></div><div class="bottom"><details id="pack"><summary>Ahmes’s satchel</summary><div id="contents"></div></details><details id="controls"><summary>Preview controls · invented work</summary><p>Between legs, each press invents a distinct paper result. Its XP, chest and leg exist only in this tab.</p><div class="btns"><button id="paper">Pretend I solved a problem on paper</button></div></details></div><div class="visually" role="status" id="status"></div></main><script>
+// Great Minds, the rules: starters, gear, wandering slips and the fights that run by themselves. The page draws them.
+// To add a kind of gear, copy a row. "does" must say exactly what the numbers do. A story that may not be true says so.
+"use strict";
+const STARTERS = ["Ahmes", "Baudhayana", "Thales of Miletus", "Pythagoras", "Apastamba", "Zeno of Elea", "Hippocrates of Chios", "Archytas", "Eudoxus of Cnidus", "Euclid", "Archimedes", "René Descartes"];
+
+// Better ones are rarer: "odds" is how often each comes up before luck, and "times" is how much stronger it is.
+const QUALITY = [{ name: "Common", color: "#c3c6d6", times: 1, odds: 60, extra: 0 }, { name: "Fine", color: "#7fd6a4", times: 1.35, odds: 27, extra: 1 }, { name: "Rare", color: "#7db4ff", times: 1.8, odds: 9.5, extra: 1 },
+  { name: "Epic", color: "#c9a0ff", times: 2.4, odds: 3, extra: 2 }, { name: "Legendary", color: "#ffb75e", times: 3.2, odds: .5, extra: 3 }];
+const STATS = { power: "Power", energy: "Energy", guard: "Guard", block: "Block %", swift: "Swift %", shot: "Opening shot", luck: "Luck" };
+// Each place has one main stat, and how much of it a Common one of level 1 gives.
+const SLOTS = { head: ["Helmet", "energy", 10], chest: ["Chest piece", "energy", 16], cloak: ["Cloak", "luck", 4], legs: ["Leggings", "guard", 5], feet: ["Footwear", "swift", 4], hands: ["Gauntlets", "power", 2], weapon: ["Main weapon", "power", 4], ranged: ["Ranged weapon", "shot", 8], shield: ["Shield", "block", 5] };
+const EXTRA = { power: 1, energy: 5, guard: 2, luck: 2 };   // what the extra stats of better gear give
+const KINDS = {
+  // What a founder's weapon does in a duel. hit(c) is what it adds to an idea that lands. c: deep (a deep idea?), run (right answers in a row in this duel, this one included),
+  // first (the first that lands in this duel?), foe (their energy now), mine (your energy, from 0 to 1), edge (1 yours, -1 theirs, 0 nobody's), base (the hit without it)
+  pen: { name: "Reed pen", slot: "weapon", of: "Ahmes", does: "Quick ideas hit 4 harder.", hit: c => c.deep ? 0 : 4, story: "Ahmes copied the Rhind papyrus with a pen like this: more than 80 worked problems, and he signed it.", art: "M5 19L16 6L19 9L8 21ZM14 8L17 11M5 19L4 22L8 21" },
+  cord: { name: "Measuring cord", slot: "weapon", of: "Baudhayana", does: "Deep ideas hit 5 harder.", hit: c => c.deep ? 5 : 0, story: "“Sulba” means cord. Stretched between pegs, it laid out the right angles of an altar.", art: "M4 20V9M20 20V9M4 11C9 17 15 5 20 11M2 20H6M18 20H22" },
+  shadow: { name: "Shadow stick", slot: "weapon", of: "Thales of Miletus", does: "Hits 7 harder when they have the edge.", hit: c => c.edge < 0 ? 7 : 0, story: "The story goes that Thales found a pyramid’s height from its shadow, with similar triangles.", art: "M7 4V19M3 19H21M7 4L19 19" },
+  monochord: { name: "Monochord", slot: "weapon", of: "Pythagoras", does: "Every second right answer in a row hits 9 harder.", hit: c => c.run % 2 ? 0 : 9, story: "Halve a string and the note rises an octave. Simple ratios sound good together.", art: "M3 17H21V20H3ZM4 13L20 9M8 17V12M16 17V10" },
+  bricks: { name: "Altar bricks", slot: "weapon", of: "Apastamba", does: "Hits 5 harder while you have more than half your energy.", hit: c => c.mine > .5 ? 5 : 0, story: "Altars changed shape but had to keep their area, which led to a very good value for √2.", art: "M3 15H21V21H3ZM12 15V21M7 9H17V15M12 3V9M9 3H15V9H9Z" },
+  arrow: { name: "Half-way arrow", slot: "weapon", of: "Zeno of Elea", does: "Also takes an eighth of the energy they have left.", hit: c => Math.ceil(c.foe / 8), story: "Before it arrives, an arrow must go half the way, then half of the rest, and so on without end. It still arrives.", art: "M3 21L20 4M13 4H20V11M7 17L4 16M7 17L8 20" },
+  lune: { name: "Lune", slot: "weapon", of: "Hippocrates of Chios", does: "Hits 8 harder while you have less than half your energy.", hit: c => c.mine < .5 ? 8 : 0, story: "He showed that a moon shape between two arcs has exactly the area of a triangle.", art: "M15 3A9.5 9.5 0 1 0 15 21A12 12 0 0 1 15 3Z" },
+  cube: { name: "Doubled cube", slot: "weapon", of: "Archytas", does: "Your first idea that lands in a duel hits twice as hard.", hit: c => c.first ? c.base : 0, story: "To double a cube he let three surfaces meet in space, and read the length off the point they share.", art: "M4 9L12 5L20 9V17L12 21L4 17ZM4 9L12 13L20 9M12 13V21" },
+  slices: { name: "Method of exhaustion", slot: "weapon", of: "Eudoxus of Cnidus", does: "Hits 2 harder for each right answer in a row, up to 10.", hit: c => Math.min(10, 2 * c.run), story: "Fill a curved shape with straight pieces until what is left is smaller than any amount you name.", art: "M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM12 3L19.8 16.5H4.2ZM12 21L4.2 7.5H19.8Z" },
+  compass: { name: "Compass and straightedge", slot: "weapon", of: "Euclid", does: "Quick ideas hit 2 harder, deep ideas 4 harder.", hit: c => c.deep ? 4 : 2, story: "With only these two, the Elements builds hundreds of results from five postulates.", art: "M12 3V6M12 6L6 20M12 6L18 20M8 15Q12 18 16 15M3 22H21" },
+  lever: { name: "Lever", slot: "weapon", of: "Archimedes", does: "Deep ideas hit 8 harder, quick ideas 2 softer.", hit: c => c.deep ? 8 : -2, story: "“Give me a place to stand, and I will move the Earth,” he is said to have told a king.", art: "M3 19L21 8M12 14L8 21H16ZM3 14V19H7" },
+  grid: { name: "Coordinate grid", slot: "weapon", of: "René Descartes", does: "Hits 2 harder, or 7 harder when you have the edge.", hit: c => c.edge > 0 ? 7 : 2, story: "Put numbers on two axes, and every curve becomes an equation you can solve.", art: "M4 3V20H21M9 3V20M15 3V20M4 9H21M4 14H21" },
+
+  laurel: { name: "Laurel wreath", slot: "head", story: "Winners at the Pythian Games in Delphi wore laurel.", art: "M12 21C5 19 3 12 6 5M12 21C19 19 21 12 18 5M5 9L9 10M5 14L9 13M19 9L15 10M19 14L15 13" },
+  lamp: { name: "Lamp helmet", slot: "head", does: "Right answers in the study hall give your starter 6 more energy.", hall: 6, story: "For everyone who has ever studied after dark.", art: "M4 16A8 8 0 0 1 20 16ZM2 16H22V19H2ZM12 8V4M9 5L12 2L15 5" },
+  dome: { name: "Dome of the sphere", slot: "head", story: "A half sphere has exactly twice the area of the circle it stands on.", art: "M3 17A9 9 0 0 1 21 17ZM3 17Q12 21 21 17M12 8Q8 12 8 18M12 8Q16 12 16 18" },
+  papyrus: { name: "Papyrus vest", slot: "chest", does: "Every answer back in a duel takes 3 less from you.", back: 3, story: "Work that is written down is hard to knock over.", art: "M6 4L9 3Q12 6 15 3L18 4L20 9L17 10V21H7V10L4 9ZM10 12H14M10 15H14" },
+  bronze: { name: "Bronze breastplate", slot: "chest", story: "Copper and tin in about nine parts to one: a ratio you can wear.", art: "M6 4L9 3Q12 6 15 3L18 4L20 9L17 11V18L12 21L7 18V11L4 9ZM12 9V20M8 13H16" },
+  proof: { name: "Tunic of proof", slot: "chest", does: "Your first wrong answer in each duel costs nothing.", second: true, story: "Every step has a reason, so there is nowhere to push.", art: "M6 4L9 3H15L18 4L21 9L17 11V21H7V11L3 9ZM10 14L12 16L15 12" },
+  stars: { name: "Star chart cloak", slot: "cloak", does: "Invitations are 10% likelier to be accepted.", charm: 10, story: "Hipparchus listed the places of hundreds of stars, more than two thousand years ago.", art: "M8 3H16L21 21H3ZM12 3V21M8 13L9 15M16 9L15 12M7 18H9M15 17L17 18" },
+  infinity: { name: "Endless cloak", slot: "cloak", story: "Its edge is a curve with no last wiggle, so nobody has measured the hem.", art: "M8 3H16L20 20Q18 22 16 20Q14 22 12 20Q10 22 8 20Q6 22 4 20ZM8 12Q10 9 12 12T16 12T12 12T8 12" },
+  pi: { name: "Cloak of π", slot: "cloak", story: "The pattern never repeats. People have checked it to trillions of digits.", art: "M8 3H16L21 21H3ZM8 11H16M10 11V17M14 11V16Q14 17 16 17" },
+  steps: { name: "Pyramid leggings", slot: "legs", story: "Each layer rests on a wider one. So does most of mathematics.", art: "M7 3H17V9L18 21H13L12 11L11 21H6L7 9ZM7 6H17" },
+  tiles: { name: "Tiled leggings", slot: "legs", story: "Only three regular shapes tile a floor by themselves: triangles, squares and hexagons.", art: "M7 3H17L18 21H13L12 10L11 21H6ZM7 8H17M7 13H11M13 13H17M6 17H11M13 17H18" },
+  sand: { name: "Sand walkers", slot: "legs", does: "Each right answer in a duel gives you back 3 energy.", mend: 3, story: "Greek geometers drew in sand. Archimedes was at it, the story says, when the soldiers came.", art: "M7 3H17L18 18H13L12 10L11 18H6ZM3 21Q8 19 12 21T21 21" },
+  tortoise: { name: "Tortoise sandals", slot: "feet", story: "With a head start, Zeno argued, the tortoise can’t be caught. Achilles caught it anyway.", art: "M3 18H21M5 18Q6 12 12 12L17 15Q20 16 20 18M8 13L6 6M12 12L10 5" },
+  winged: { name: "Winged sandals", slot: "feet", story: "Myth lent them to Hermes. Your speed is the slope of where you are over time.", art: "M3 19H20Q20 15 15 14L11 11L4 13ZM11 11Q14 5 21 5Q19 8 21 9Q18 12 15 14" },
+  bridge: { name: "Seven bridges boots", slot: "feet", story: "Euler proved that nobody can cross all seven bridges of Königsberg exactly once.", art: "M6 3H12V13L20 16V20H6ZM6 8H12M6 20V17H20" },
+  abacus: { name: "Abacus gauntlets", slot: "hands", does: "Once in each duel, take away two wrong answers.", narrow: true, story: "Counters on a board did the sums for merchants all round the ancient world.", art: "M6 21V12L4 7L7 6L9 11V3H12V10V2H15V10L16 4H18V14L16 21ZM7 17H16M10 15V19M13 15V19" },
+  fingers: { name: "Ten-finger gloves", slot: "hands", story: "We count in tens because we have ten of them.", art: "M6 21V13L3 9L5 7L8 11V4H10V10L11 2H13V10L15 3H17V11L18 6H20V15L17 21Z" },
+  potter: { name: "Potter’s gauntlets", slot: "hands", story: "A turning wheel makes every cut a circle.", art: "M7 21V13L4 9L6 7L9 11V4H16V14L15 21ZM9 7H16M7 17H15" },
+  sling: { name: "Sling of parabolas", slot: "ranged", story: "Galileo showed that everything thrown follows this curve, if the air doesn’t get in the way.", art: "M3 20Q8 2 14 6T21 19M19 17A2 2 0 1 0 22 20A2 2 0 1 0 19 17" },
+  bow: { name: "Chord bow", slot: "ranged", story: "“Sine” goes back to an Indian word for a bowstring: half of the chord of an arc.", art: "M6 3Q20 12 6 21ZM3 12H21M18 9L21 12L18 15" },
+  catapult: { name: "Catapult", slot: "ranged", story: "To throw a stone twice as heavy, Greek engineers needed cube roots.", art: "M3 20H21M6 20L10 12L14 20M10 12L19 4M17 3L21 6M8 16H12" },
+  mirror: { name: "Bronze mirror", slot: "shield", does: "When they answer back in a duel, 4 of it returns to them.", mirror: 4, story: "Legend says Archimedes set ships on fire with mirrors. It probably never happened.", art: "M12 2A9 9 0 1 0 12 20A9 9 0 1 0 12 2ZM12 6A5 5 0 1 0 12 16A5 5 0 1 0 12 6M12 20V23" },
+  gears: { name: "Antikythera shield", slot: "shield", does: "One more invitation in each duel.", cards: 1, story: "Modelled on a Greek machine from a shipwreck, with bronze gears that predicted eclipses.", art: "M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8M12 1V3M12 21V23M1 12H3M21 12H23M5 5L6 6M18 18L19 19M19 5L18 6M6 18L5 19" },
+  triangle: { name: "Triangle shield", slot: "shield", story: "The only polygon that can’t be pushed out of shape. Look for it in bridges.", art: "M12 21L3 4H21ZM12 15L8 8H16Z" },
+};
+
+// The wandering ones are the slips everybody makes. "beat" is how to keep each from coming back.
+const SLIPS = [
+  { name: "Stray Minus", sign: "−", beat: "Put brackets round what you subtract, and hand the minus to every piece inside." }, { name: "Lost Constant", sign: "+C", beat: "An integral without ends needs its + C." }, { name: "Loose Bracket", sign: "(", beat: "Count them: as many closed as opened." },
+  { name: "Off-by-One", sign: "±1", beat: "Try the first and the last case by hand." }, { name: "Divide by Zero", sign: "÷0", beat: "Before you divide by something, ask when it could be zero." }, { name: "Hasty Copy", sign: "≈?", beat: "Compare each new line with the one above, sign by sign." },
+  { name: "Freshman’s Dream", sign: "(a+b)²", beat: "(a + b)² is a² + 2ab + b². The middle part is real." }, { name: "Forgotten Root", sign: "±√", beat: "x² = 9 has two answers, 3 and −3." }, { name: "Endless Loop", sign: "∞", beat: "Ask what gets smaller each time round. If nothing does, it won’t stop." },
+  { name: "Rounding Error", sign: "3.1", beat: "Keep the exact form until the last line." }, { name: "Flipped Fraction", sign: "b/a", beat: "Dividing by a/b means multiplying by b/a, and only the second one flips." }, { name: "Missing Chain", sign: "f(g)", beat: "Take the derivative of the outside, then multiply by the derivative of the inside." },
+];
+
+const needs = level => Math.round(60 * level ** 1.4);   // hero XP from this level to the next
+function levelOf(xp) { let level = 1; while (level < 60 && xp >= needs(level)) { xp -= needs(level); level++; } return { level, into: xp, of: needs(level) }; }
+const worth = g => Object.entries(g.stats).reduce((n, [k, v]) => n + v / ({ ...EXTRA, block: 2.5, swift: 2, shot: 4 })[k], 0) + (KINDS[g.kind].does ? 1 : 0);
+/// Everything the starter has, from their level and what they wear.
+function sum(level, on) {
+  const s = { power: 6 + 2 * level, energy: 60 + 12 * level, guard: level, block: 0, swift: 0, shot: 0, luck: 0 };
+  for (const g of Object.values(on)) if (g) for (const [k, v] of Object.entries(g.stats)) s[k] += v;
+  s.block = Math.min(50, s.block); s.swift = Math.min(50, s.swift); return s;
+}
+/// Luck moves the odds toward better gear: 100 of it doubles the odds of Fine, makes Rare 4 times as likely, and so on. "least" is the lowest quality that can come out.
+function odds(luck, least = 0) { const w = QUALITY.map((q, i) => i < least ? 0 : q.odds * (1 + luck / 100) ** i), all = w.reduce((a, b) => a + b); return w.map(x => x / all); }
+function roll({ level, luck = 0, least = 0, slot, kind, quality, rnd = Math.random }) {
+  const pick = list => list[Math.floor(rnd() * list.length)];
+  if (quality == null) { let r = rnd(); quality = QUALITY.length - 1; for (const [i, p] of odds(luck, least).entries()) { if (p && (r -= p) < 0) { quality = i; break; } } }
+  kind ||= pick(Object.keys(KINDS).filter(k => KINDS[k].slot === (slot || (slot = pick(Object.keys(SLOTS)))))); slot = KINDS[kind].slot;
+  const q = QUALITY[quality], [, main, base] = SLOTS[slot], grow = main === "block" || main === "swift" ? 1 + .02 * (level - 1) : 1 + .14 * (level - 1), stats = { [main]: Math.max(1, Math.round(base * grow * q.times * (.9 + .2 * rnd()))) };
+  for (let i = 0; i < q.extra; i++) { const k = pick(Object.keys(EXTRA)); stats[k] = (stats[k] || 0) + Math.max(1, Math.round(EXTRA[k] * (1 + .14 * (level - 1)) * q.times * (.8 + .4 * rnd()))); }
+  return { id: Math.floor(rnd() * 1e12).toString(36), kind, quality, level, stats };
+}
+const slipAt = (wave, rnd = Math.random) => { const big = wave % 5 === 0; return { kind: Math.floor(rnd() * SLIPS.length), big, max: Math.round((12 + 4 * wave) * 1.06 ** wave * (big ? 1.6 : 1)), power: Math.round((3 + .8 * wave) * 1.05 ** wave * (big ? 1.25 : 1)) }; };
+/// One whole fight, blow by blow, decided before it is shown: [who, amount, "" | "swift" | "block" | "shot"]. hp is the starter's energy when it begins.
+function fight(me, hp, foe, rnd = Math.random) {
+  const blows = []; let left = foe.max; const soften = 100 / (100 + 4 * me.guard), near = n => Math.max(1, Math.round(n * (.85 + .3 * rnd())));
+  const strike = (n, how) => { n = Math.min(left, near(n)); left -= n; blows.push(["me", n, how]); };
+  if (me.shot) strike(me.shot, "shot");
+  while (left > 0 && hp > 0 && blows.length < 200) {
+    strike(me.power, ""); if (left > 0 && rnd() * 100 < me.swift) strike(me.power, "swift"); if (left <= 0) break;
+    if (rnd() * 100 < me.block) { blows.push(["foe", 0, "block"]); continue; }
+    const n = Math.min(hp, near(foe.power * soften)); hp -= n; blows.push(["foe", n, ""]);
+  }
+  return { blows, hp, won: left <= 0 };
+}
+const spoils = (wave, big) => ({ xp: 5 + 2 * wave + (big ? 6 + wave : 0), chance: big ? .6 : .2 });
+// How lucky an exploration is so far: going further and answering well both count, so a longer one finds better things.
+const runLuck = (run, luck) => Math.round(200 * (1 - Math.exp(-(luck + 2 * run.wave + 6 * run.right) / 200)));   // always rising, never past 200
+const badge = kind => `<svg viewBox="-1 0 26 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KINDS[kind].art}"/></svg>`;
+if (typeof module !== "undefined") module.exports = { STARTERS, QUALITY, STATS, SLOTS, KINDS, SLIPS, needs, levelOf, worth, sum, odds, roll, slipAt, fight, spoils, runLuck, badge };
+
+const field={
+  "viewBox": "-1 0 26 24",
+  "mathDomain": "Real arithmetic unless counting integers.",
+  "rules": {
+    "reverse": "On the first unblocked reply, reverse the sign of one slice: deal n − 2k.",
+    "omit": "On the first unblocked reply, leave out one slice: deal n − k.",
+    "echo": "On the second unblocked reply, repeat one slice: deal n + k.",
+    "carry": "On the first unblocked reply, pocket k and deal n − k; add the pocket to the second unblocked reply. If there is no second reply it is never collected."
+  },
+  "combat": "n is ordinary rounded damage after guard, before clipping to starter HP. k = min(2, floor(n/4)); for reverse use k = min(2, floor(n/8)). Set k = 0 unless n exceeds round(foe.power × 100/(100 + 4 × guard)). A pocket already held is still collected. Blocks do not count. One trait per foe, no stacking. Resolve automatically; no question gates a counter.",
+  "schedule": "Use lifetime fight ordinal including losses; select bosses by ((ordinal / 10) - 1) % 3 on multiples of ten. Replace the slip, use the ordinary Great health ×1.6 and power ×1.25 for bosses too; never stack multipliers.",
+  "slips": [
+    {
+      "name": "Stray Minus",
+      "look": "A dash with a forked tail",
+      "art": "M3 11H15Q20 11 19 6M15 11L21 15M5 14L3 17M10 14L8 17",
+      "line": "I can turn a term around.",
+      "repair": "When subtracting a group, reverse the sign of every term in it.",
+      "example": "8 − (5 − 2) = 8 − 5 + 2 = 5",
+      "slot": "shield",
+      "rule": "reverse",
+      "trait": "On the first unblocked reply, reverse the sign of one slice: deal n − 2k.",
+      "tell": "The tail turns one slice of its own blow around.",
+      "counter": "Let the tail turn; guard softens what still lands."
+    },
+    {
+      "name": "Lost Constant",
+      "look": "A moth with a C-shaped gap between its wings",
+      "art": "M11 9Q2 2 3 12Q4 17 10 15M14 9Q22 3 21 13Q19 18 14 15M14 10Q9 8 9 13Q9 17 14 15",
+      "line": "There was something in my pocket.",
+      "repair": "When writing all antiderivatives on an interval, include an arbitrary constant.",
+      "example": "∫ 2 dx = 2x + C; both 2x and 2x + 7 have derivative 2.",
+      "slot": "head",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "A constant-sized scrap falls out of its wing.",
+      "counter": "Guard the remaining blow while its wing is open."
+    },
+    {
+      "name": "Loose Bracket",
+      "look": "A crab with one round claw hanging open",
+      "art": "M8 5Q2 11 8 17M15 7Q20 11 16 14M7 13Q12 10 17 14L15 18H9ZM9 18L6 21M14 18L17 21",
+      "line": "Where does my claw close?",
+      "repair": "Mark exactly where each group starts and ends before multiplying.",
+      "example": "2 × (3 + 4) = 2 × 7 = 14",
+      "slot": "chest",
+      "rule": "carry",
+      "trait": "On the first unblocked reply, pocket k and deal n − k; add the pocket to the second unblocked reply. If there is no second reply it is never collected.",
+      "tell": "One claw holds a piece for the closing claw.",
+      "counter": "Finish before the closing claw lands to leave the held piece behind."
+    },
+    {
+      "name": "Off-by-One",
+      "look": "A boot with a spare heel print",
+      "art": "M4 4H10V12L16 15V18H4ZM4 21H15M18 18H21V20H18Z",
+      "line": "One more footprint?",
+      "repair": "Count both endpoints when counting consecutive integers from first to last inclusive.",
+      "example": "From 4 through 6: 4, 5, 6; 6 − 4 + 1 = 3.",
+      "slot": "feet",
+      "rule": "echo",
+      "trait": "On the second unblocked reply, repeat one slice: deal n + k.",
+      "tell": "The spare print lands with the second step.",
+      "counter": "A swift finish before the second reply avoids the extra print."
+    },
+    {
+      "name": "Divide by Zero",
+      "look": "An owl peering through an empty ring",
+      "art": "M4 7L7 4L11 7L16 4L20 6V13Q18 21 12 21Q5 19 4 13ZM15 10A3 3 0 1 0 15 16A3 3 0 1 0 15 10Z",
+      "line": "Is this an open door?",
+      "repair": "Before dividing, check that the divisor is nonzero.",
+      "example": "6 ÷ 3 = 2 because 3 × 2 = 6; 6 ÷ 0 is undefined.",
+      "slot": "shield",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "A piece of the first reply drops through the empty ring.",
+      "counter": "Guard covers the part that goes around the ring."
+    },
+    {
+      "name": "Hasty Copy",
+      "look": "Twin quills sharing a pair of feet",
+      "art": "M3 18L11 5L14 6L6 19ZM10 18L17 5L20 6L13 19ZM5 20H9M12 20H16",
+      "line": "My second pen follows the first.",
+      "repair": "Compare the copied line with its source one digit and sign at a time.",
+      "example": "Copy 41 − 14 unchanged; 41 − 14 = 27.",
+      "slot": "weapon",
+      "rule": "echo",
+      "trait": "On the second unblocked reply, repeat one slice: deal n + k.",
+      "tell": "The second quill copies part of its own stroke twice.",
+      "counter": "An opening shot can shorten the fight before the copy lands."
+    },
+    {
+      "name": "Freshman’s Dream",
+      "look": "A quilt beetle missing its middle tiles",
+      "art": "M4 6H20V19H4ZM4 11H20M11 6V19M7 3L9 6M17 3L15 6M4 15H2M20 15H22",
+      "line": "My quilt has corners to spare.",
+      "repair": "Square a sum by multiplying the whole sum by itself, including both cross terms.",
+      "example": "(2 + 3)² = 4 + 6 + 6 + 9 = 25",
+      "slot": "legs",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "A middle patch goes missing from the first blow.",
+      "counter": "Let the gap pass; guard cushions the stitched patches."
+    },
+    {
+      "name": "Forgotten Root",
+      "look": "A turnip with a second root tucked up",
+      "art": "M7 6Q12 4 17 6Q20 11 14 15L11 21L10 15Q4 12 7 6ZM13 15Q19 18 19 13M12 6Q8 3 9 2M12 6L16 2",
+      "line": "I tucked the other root away.",
+      "repair": "For a positive real number, include both signs when solving a square equation.",
+      "example": "x² = 9 ⇒ (x − 3)(x + 3) = 0 ⇒ x = 3 or −3.",
+      "slot": "feet",
+      "rule": "carry",
+      "trait": "On the first unblocked reply, pocket k and deal n − k; add the pocket to the second unblocked reply. If there is no second reply it is never collected.",
+      "tell": "The other root saves its tap for the next reply.",
+      "counter": "Finish before the hidden root uncurls."
+    },
+    {
+      "name": "Endless Loop",
+      "look": "A ribbon lizard chasing its tail",
+      "art": "M4 14Q2 6 8 6Q12 6 15 13Q19 19 21 12Q22 6 17 7Q14 7 10 14Q5 20 3 16M3 16L6 15",
+      "line": "Back to this bend again.",
+      "repair": "Choose a stopping condition and check that each step moves toward it.",
+      "example": "Start at 3; subtract 1 while positive: 3 → 2 → 1 → 0, then stop.",
+      "slot": "cloak",
+      "rule": "echo",
+      "trait": "On the second unblocked reply, repeat one slice: deal n + k.",
+      "tell": "One bend of the ribbon loops through the second reply twice.",
+      "counter": "Swift attacks can finish the pass before the ribbon doubles back."
+    },
+    {
+      "name": "Rounding Error",
+      "look": "A pebble mouse trailing decimal crumbs",
+      "art": "M3 16Q5 6 13 8Q18 8 20 15L17 17H5ZM8 9Q6 3 11 5L13 8M3 17L2 20M12 20H13M16 20H17",
+      "line": "I left some crumbs on the last line.",
+      "repair": "Keep the exact value through the calculation and round only the final answer.",
+      "example": "3 × (1/3) = 1; using 0.33 early gives 3 × 0.33 = 0.99.",
+      "slot": "ranged",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "A crumb rounds off the first reply.",
+      "counter": "An opening shot and guard take care of the rest."
+    },
+    {
+      "name": "Flipped Fraction",
+      "look": "A kingfisher balancing on a fraction bar",
+      "art": "M4 12H20M6 9L12 3L16 7L20 8L14 9ZM8 15H16L10 21Z",
+      "line": "Which part should turn over?",
+      "repair": "To divide by a nonzero fraction, multiply by its reciprocal and keep the dividend unchanged.",
+      "example": "(2/3) ÷ (4/5) = (2/3) × (5/4) = 5/6",
+      "slot": "hands",
+      "rule": "reverse",
+      "trait": "On the first unblocked reply, reverse the sign of one slice: deal n − 2k.",
+      "tell": "Its diving turn sends one slice of the first reply the other way.",
+      "counter": "Guard catches the part that stays on course."
+    },
+    {
+      "name": "Missing Chain",
+      "look": "A linked snake with an open inner ring",
+      "art": "M4 17Q1 14 6 10L9 8Q13 7 13 11M10 14L14 10M12 15Q13 19 17 15L20 12Q23 7 18 6L16 7",
+      "line": "One link is still on the path.",
+      "repair": "Differentiate the outer function at the inner value, then multiply by the inner derivative.",
+      "example": "y = (3x)²: at x = 2, y′ = 2 × 6 × 3 = 36.",
+      "slot": "hands",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "The inner link slips loose from the first reply.",
+      "counter": "Guard softens the links that stay attached."
+    }
+  ],
+  "bosses": [
+    {
+      "name": "Crooked Balance",
+      "look": "A walking scale with one low pan",
+      "art": "M12 3V19M6 21H18M3 10L21 6M5 10L2 15H8ZM19 7L16 12H22Z",
+      "line": "My pans like to travel together.",
+      "repair": "Apply the same subtraction to both sides of an equation to keep it balanced.",
+      "example": "x + 4 = 9 ⇒ x + 4 − 4 = 9 − 4 ⇒ x = 5.",
+      "slot": "feet",
+      "rule": "carry",
+      "trait": "On the first unblocked reply, pocket k and deal n − k; add the pocket to the second unblocked reply. If there is no second reply it is never collected.",
+      "tell": "A weight slides off one pan and lands in the other on the next reply.",
+      "counter": "A swift finish leaves the loose weight in the pan.",
+      "firstFight": 10
+    },
+    {
+      "name": "Cancel Moth",
+      "look": "A moth with slashes across its wings",
+      "art": "M12 9Q2 2 3 12Q3 18 11 15M12 9Q22 2 21 12Q21 18 13 15M12 8V18M4 14L9 9M15 14L20 9",
+      "line": "I see a place to fold.",
+      "repair": "Cancel a nonzero factor common to the whole numerator and denominator.",
+      "example": "(6 + 3)/3 = [3 × (2 + 1)]/3 = 3.",
+      "slot": "ranged",
+      "rule": "omit",
+      "trait": "On the first unblocked reply, leave out one slice: deal n − k.",
+      "tell": "Its wing folds away a piece of its first reply.",
+      "counter": "Guard the unfolded edge; no special gear is required.",
+      "firstFight": 20
+    },
+    {
+      "name": "Converse Heron",
+      "look": "A heron with a backward arrow for a crest",
+      "art": "M20 7H12L15 4M12 7L15 10M17 8Q19 13 14 15L9 17H4L9 12L14 12M11 17V21M14 16L17 21",
+      "line": "Can I walk that arrow backward?",
+      "repair": "Test the reverse implication separately; a counterexample is enough to rule it out.",
+      "example": "Every multiple of 4 is even, but 6 = 2 × 3 is even and is not a multiple of 4.",
+      "slot": "cloak",
+      "rule": "reverse",
+      "trait": "On the first unblocked reply, reverse the sign of one slice: deal n − 2k.",
+      "tell": "Its arrow turns one slice of the first reply back.",
+      "counter": "The crest turns on its own; guard the rest of the reply.",
+      "firstFight": 30
+    }
+  ]
+}
+,treasure={
+  "status": "Owner proposal. Percentages, counters and pool contents are designer-facing; reveal only what landed.",
+  "ordinary": {
+    "chanceOnWin": 0.2,
+    "qualityWeights": {
+      "Common": 1
+    }
+  },
+  "great": {
+    "fightModulo10": 5,
+    "chanceOnWin": 0.6,
+    "qualityWeights": {
+      "Common": 3,
+      "Fine": 1
+    }
+  },
+  "boss": {
+    "everyFights": 10,
+    "chanceOnWin": 1,
+    "qualityWeights": {
+      "Common": 1
+    },
+    "cycle": [
+      "hingedBridge",
+      "foldingFan",
+      "tracingVeil"
+    ],
+    "sources": {
+      "Crooked Balance": "hingedBridge",
+      "Cancel Moth": "foldingFan",
+      "Converse Heron": "tracingVeil"
+    }
+  },
+  "maxDryWins": 5,
+  "selection": "Count attempts for encounter ordinals, not wins. On a win roll one piece at most; after five consecutive dry wins force the next win to drop. A loss does not reset drought. Any dropped piece resets drought. Boss replaces Great. Each boss always gives its own design, not a roll for an elusive variant.",
+  "welcome": "Use the same rolls in a loan kit. Show and label loan finds; a first paper result is not required to see the game. No XP, permanent items, catalog entries, salvage, or drought carried from this demonstration. Consume welcome once. Welcome counts for encounter numbering.",
+  "level": "Snapshot starter level for gear at the result that funds the leg (also for its study chest); bank both seeds. Later dressing or deferring a leg cannot improve either roll.",
+  "study": {
+    "least": 1,
+    "pool": "Stock KINDS only; uniformly choose a never-filled slot first, otherwise a uniform slot; uniform kind in slot. Standard gear.roll stats and odds at equipped luck at settlement. Study-level chests keep their Rare floor.",
+    "starterXPPerDistinctFind": 20,
+    "optionalFit": "At every third distinct study result, keep the default find or substitute a Fine-or-better weapon fitting: same saved weapon stat line as a reed pen (quick ideas +4) or a measuring cord (deep ideas +5). One award ID, one final piece. Default needs no visit.",
+    "worthGuard": "Select result slot first. Starting at Fine, apply the latest [minimum starter level, quality index] in chestFloors for that slot; never lower an existing entitlement. Kept default beats the worst whole-leg conditional mean worth at that funding level and any nonnegative worn luck. Rank chests unchanged."
+  },
+  "affinityChance": 0.6666666666666666,
+  "selectionGivenDrop": "Ordinary and Great: choose the favored slot with affinityChance; otherwise uniformly choose a different slot. Within chosen slot pick a uniform stock KINDS id from kindsBySlot. Boss ids never enter either stock pool.",
+  "kindsBySlot": {
+    "head": [
+      "laurel",
+      "lamp",
+      "dome"
+    ],
+    "chest": [
+      "papyrus",
+      "bronze",
+      "proof"
+    ],
+    "cloak": [
+      "stars",
+      "infinity",
+      "pi"
+    ],
+    "legs": [
+      "steps",
+      "tiles",
+      "sand"
+    ],
+    "feet": [
+      "tortoise",
+      "winged",
+      "bridge"
+    ],
+    "hands": [
+      "abacus",
+      "fingers",
+      "potter"
+    ],
+    "weapon": [
+      "pen",
+      "cord",
+      "shadow",
+      "monochord",
+      "bricks",
+      "arrow",
+      "lune",
+      "cube",
+      "slices",
+      "compass",
+      "lever",
+      "grid"
+    ],
+    "ranged": [
+      "sling",
+      "bow",
+      "catapult"
+    ],
+    "shield": [
+      "mirror",
+      "gears",
+      "triangle"
+    ]
+  },
+  "slips": [
+    {
+      "name": "Stray Minus",
+      "slot": "shield",
+      "why": "Catch the sign before it slips past."
+    },
+    {
+      "name": "Lost Constant",
+      "slot": "head",
+      "why": "A lamp for the search."
+    },
+    {
+      "name": "Loose Bracket",
+      "slot": "chest",
+      "why": "Two sides close around the middle."
+    },
+    {
+      "name": "Off-by-One",
+      "slot": "feet",
+      "why": "Check the first and last footfalls."
+    },
+    {
+      "name": "Divide by Zero",
+      "slot": "shield",
+      "why": "Stop at the denominator."
+    },
+    {
+      "name": "Hasty Copy",
+      "slot": "weapon",
+      "why": "Put the writing tool back in hand."
+    },
+    {
+      "name": "Freshman’s Dream",
+      "slot": "legs",
+      "why": "An area tiled in pieces."
+    },
+    {
+      "name": "Forgotten Root",
+      "slot": "feet",
+      "why": "A pair of tracks, pointing opposite ways."
+    },
+    {
+      "name": "Endless Loop",
+      "slot": "cloak",
+      "why": "Follow the curling hem."
+    },
+    {
+      "name": "Rounding Error",
+      "slot": "ranged",
+      "why": "Look where an estimate lands."
+    },
+    {
+      "name": "Flipped Fraction",
+      "slot": "hands",
+      "why": "Turn the counters over."
+    },
+    {
+      "name": "Missing Chain",
+      "slot": "hands",
+      "why": "Link the pieces by hand."
+    }
+  ],
+  "newPieces": [
+    {
+      "id": "hingedBridge",
+      "name": "Hinged bridge boots",
+      "slot": "feet",
+      "story": "Trail story: the cobbler folded a little footbridge into each sole.",
+      "art": "M5 3H12V12L20 15V20H4V16M5 17L10 13L16 17M10 13V20",
+      "does": "Before a leg, choose Tread or Brace. Brace converts this pair’s Swift percentage points to equal Block points for that leg, subject to the usual cap. Tread leaves the boots unchanged."
+    },
+    {
+      "id": "foldingFan",
+      "name": "Folding fan",
+      "slot": "ranged",
+      "story": "Trail story: turn this paper fan sideways and it catches a blow.",
+      "art": "M12 21L2 8Q11 0 22 8ZM12 21L7 6M12 21V4M12 21L18 6",
+      "does": "Before a leg, choose Fan or Fold. Fan makes the normal opening shot. Fold removes this fan’s Shot from the opener and subtracts that many damage points from the first unblocked incoming blow in each fight, down to zero; no leftover shield."
+    },
+    {
+      "id": "tracingVeil",
+      "name": "Tracing veil",
+      "slot": "cloak",
+      "story": "Trail story: lay it over a page and a second way of reading shows through.",
+      "art": "M8 3H16L21 21H3ZM8 14Q10 8 14 11T18 12M7 17Q10 11 14 14T18 15",
+      "does": "Before a duel, choose the starter’s field or the opponent’s field for all the starter’s questions. Use the chosen field for both question selection and field advantage. Mirroring trades the native matchup for neutral; other teammates are unchanged. No extra hits, invitations or rewards."
+    }
+  ],
+  "newPieceStats": "Use gear.roll for that slot at Common, retaining only the normal stat line. Use the boss id, name, story and art instead of the stock kind. Non-default effects require opting in; preview before committing.",
+  "peekAndSettle": "In one revision-checked transaction claim the unique funding key and store the leg, its resolved fights, XP, drought and physical drop IDs; display only after commit. Another tab reads that report, never rolls. Resolve quiz set and question id to the saved question, then deduplicate by task kind and xp.same(problem), never the attempt timestamp. For missing metadata use set and id as a stable fallback; merge aliases when resolved. Wrong answers change no resources.",
+  "bag": "Group spares by slot then kind; open a row for every original copy with full stats. A pin restricts Wear the best to that kind in this slot; change only on strictly higher worth. Manual changes require explicit unpin. No automatic dismantling.",
+  "salvage": "Confirm individual spare IDs; worn and pinned kinds protected. Keep the permanent pattern (art, name, effect, source) but no item, currency, new XP or refill. Preserve legacy salvage entitlements at cutover once per physical copy, including reserved old unopened chests. No minting from patterns.",
+  "chestFloors": {
+    "head": [
+      [
+        1,
+        2
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "chest": [],
+    "cloak": [
+      [
+        1,
+        2
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "legs": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "feet": [
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "hands": [
+      [
+        1,
+        2
+      ],
+      [
+        13,
+        1
+      ]
+    ],
+    "weapon": [],
+    "ranged": [
+      [
+        1,
+        2
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "shield": [
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        3
+      ]
+    ]
+  }
+}
+;
+const $=id=>document.getElementById(id),seed=s=>()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296),pick=(a,r)=>a[Math.floor(r()*a.length)],initial=seed(531);
+for(const g of treasure.newPieces) KINDS[g.id]={name:g.name,art:g.art,slot:g.slot,does:g.does};
+const stock=treasure.kindsBySlot,slots=Object.keys(stock),routes=['Reed gate','Ferry bend','River stone','The shelter'];
+const S={xp:58,depth:9,hill:5,studyXP:0,rank:1,dry:0,bank:[{key:'paper:sample',level:1,luck:0,seed:7304}],active:null,records:{},keys:new Set(['paper:sample']),on:{},items:[],screen:'home',seq:0};
+function keep(g){S.items.push(g);return g}S.on.weapon=keep(roll({level:1,quality:0,kind:'pen',rnd:initial}));S.on.feet=keep(roll({level:1,quality:0,kind:'tortoise',rnd:initial}));
+let rec=null,item=null,origin=null,prev=null,restFrom='fight',feedback='',busy=0,lastStop=null,animating=false;
+const heroLevel=x=>{let l=1;while(l<60&&x>=60*l){x-=60*l;l++}return l},level=()=>heroLevel(S.xp), stats=()=>sum(level(),S.on),fmt=g=>Object.entries(g.stats).map(([k,v])=>`${STATS[k].replace(' %','')} +${v}${['swift','block'].includes(k)?'%':''}`).join(' · '),title=g=>KINDS[g.kind].name;
+function makeLeg(key,n){return {key,level:level(),luck:stats().luck,seed:531+1009*n}}
+function stockRoll(slot,options,r){return roll({...options,kind:pick(stock[slot],r),rnd:r})}
+function fill(g){S.on[KINDS[g.kind].slot]??=g}
+function study(){
+ if(busy||S.active)return;
+ prev=S.screen;const key='paper:demo-'+(++S.seq);S.keys.add(key);
+ const before=level();S.xp+=treasure.study.starterXPPerDistinctFind;
+ const leg=makeLeg(key,S.seq),r=seed(leg.seed),record={leg};S.bank.push(leg);
+ S.studyXP += [100,70,50,40][Math.min(3,S.seq-1)];
+ if(S.studyXP>=50*S.rank*(S.rank+1)){
+   S.rank++;record.rank=keep(stockRoll(pick(slots,r),{level:leg.level,least:2,luck:stats().luck},r));fill(record.rank);
+ }
+ const empty=slots.filter(k=>!S.on[k]),slot=pick(empty.length?empty:slots,r);
+ const least=treasure.chestFloors[slot].filter(([at])=>at<=leg.level).at(-1)?.[1]??treasure.study.least;
+ record.chest=keep(stockRoll(slot,{level:leg.level,least,luck:stats().luck},r));
+ if(S.seq%3===0){const alt=roll({kind:'pen',level:leg.level,least:1,luck:stats().luck,rnd:r}),w=S.on.weapon;
+   record.fit=w?.quality>=1&&worth(w)>worth(alt)?w:alt;
+ }
+ S.records[key]=record;S.chestRise=level()>before;S.screen='chest';$('controls').open=false;render();
+}
+function finishChest(){const e=S.records['paper:demo-'+S.seq];fill(e.chest);S.screen=prev;render()}
+function fitChest(e,kind){const old=e.chest;const g={...e.fit,kind,id:old.id};S.items[S.items.indexOf(old)]=g;if(S.on[KINDS[old.kind].slot]===old)delete S.on[KINDS[old.kind].slot];e.chest=g;e.fit=null;render()}
+// Stock combat order; log the first three animation beats separately from the full result.
+function encounter(me,hp,f,rule,r,fold=0){
+ let left=f.max,count=0,replies=0,pocket=0,changed=false;const blows=[];
+ const near=n=>Math.max(1,Math.round(n*(.85+.3*r()))),soft=100/(100+4*me.guard);
+ const beat=(who,v)=>{count++;if(blows.length<3)blows.push([who,v])};
+ const hit=n=>{const v=near(n);beat('me',Math.min(left,v));left-=v};
+ if(me.shot)hit(me.shot);
+ while(left>0&&hp>0&&count<200){hit(me.power);if(left>0&&r()*100<me.swift)hit(me.power);if(left<=0)break;
+   if(r()*100<me.block){beat('foe',0);continue}
+   const raw=near(f.power*soft),k=raw<=Math.round(f.power*100/(100+4*me.guard))?0:Math.min(2,Math.floor(raw/(rule==='reverse'?8:4)));
+   let n=raw;if(++replies===1){if(rule==='reverse')n-=2*k;if(rule==='omit'||rule==='carry')n-=k;if(rule==='carry')pocket=k}
+   if(replies===2)n+=rule==='echo'?k:pocket;changed||=n!==raw;
+   if(replies===1)n=Math.max(0,n-fold);beat('foe',Math.min(hp,n));hp=Math.max(0,hp-n);
+ }return {won:left<=0,hp,count,blows,changed};
+}
+function foeAt(hill,big){return {max:Math.round((12+4*hill)*1.06**hill*(big?1.6:1)),power:Math.round((3+.8*hill)*1.05**hill*(big?1.25:1))}}
+function roadFind(card,boss,big,level,r){
+ if(boss){const kind=treasure.boss.sources[card.name];return {...stockRoll(card.slot,{level,quality:0},r),kind}}
+ const slot=r()<treasure.affinityChance?card.slot:pick(slots.filter(k=>k!==card.slot),r);
+ const kind=pick(stock[slot],r),q=treasure.great.qualityWeights;
+ return roll({level,kind,quality:Number(big&&r()<q.Fine/(q.Fine+q.Common)),rnd:r});
+}
+function settle(leg){const loan=leg.key==='welcome',startXp=S.xp;let xp=startXp,dry=loan?0:S.dry,hill=S.hill,hp=stats().energy;
+ const records=Array.from({length:3},(_,i)=>{const pos=i+1,n=S.depth+pos,r=seed(leg.seed+7919*pos),rr=seed(leg.seed+12347*pos),boss=n%treasure.boss.everyFights===0,big=n%5===0;
+ const sampled=Math.floor(r()*field.slips.length),guided=n>=11&&n<=15&&location.hash!=='#welcome';
+ const card=boss?field.bosses[(n/10-1)%field.bosses.length]:field.slips[guided?n-11:sampled];
+ const was=heroLevel(xp),s=sum(was,S.on),energy=hp,terrain=hill,foe=foeAt(hill,big);
+ if(S.brace&&S.on.feet?.kind==='hingedBridge'){s.swift=sum(was,{...S.on,feet:null}).swift;s.block=Math.min(50,s.block+S.on.feet.stats.swift)}
+ const fold=S.fold&&S.on.ranged?.kind==='foldingFan'?S.on.ranged.stats.shot:0;s.shot-=fold;
+ const out=encounter(s,hp,foe,card.rule,r,fold),gain=out.won&&!loan?(boss?4:big?3:2):0;xp+=gain;
+ let g=null;const level=heroLevel(xp),up=level>was;
+ if(out.won){hill=Math.min(15,hill+1);hp=up?sum(level,S.on).energy:out.hp;
+   if(rr()<treasure[boss?'boss':big?'great':'ordinary'].chanceOnWin||dry>=treasure.maxDryWins){g=roadFind(card,boss,big,leg.level,rr);dry=0}else dry++;
+ }else{hill=Math.max(1,hill-4);hp=s.energy}
+ return {n,pos,card,boss,big,g,out,loan,gain,level,up,enemy:foe.max,power:foe.power,energy,terrain,nextHill:hill,nextHP:hp}});
+ return {key:leg.key,steps:records,loan,dry,hill,awarded:records.filter(a=>a.g&&!loan).map(a=>a.g),gain:xp-startXp};}
+function start(){if(!S.active){const leg=S.bank[0];if(!leg)return;const report=settle(leg);S.bank.shift();S.depth+=3;S.hill=report.hill;S.xp+=report.gain;if(!report.loan)S.dry=report.dry;S.items.push(...report.awarded);S.records[leg.key]??={};S.records[leg.key].report=report;S.active={...leg,report,steps:[],fork:false}}step()}
+function step(){if(busy||!S.active)return;const leg=S.active,pos=leg.steps.length+1;if(pos>3)return stop();if(pos===3&&!leg.fork){feedback='';S.screen='fork';return render()}rec=leg.report.steps[pos-1];const {card,out}=rec;leg.steps.push(rec);S.screen='fight';animating=true;busy=1;render();let hp=rec.energy,left=rec.enemy;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let at=0;
+function blow(){if(at===out.blows.length||reduce){busy=0;animating=false;render();return}const [by,v]=out.blows[at++];if(by==='me')left-=v;else hp-=v;$('meter').textContent=`Ahmes ${hp} · ${card.name} ${left}`;busy=setTimeout(blow,420)}busy=setTimeout(blow,reduce?0:420)}
+function stop(){lastStop=S.active;lastStop.report.awarded.forEach(fill);S.active=null;S.screen='stop';render()}function after(){if(rec.pos===3)stop();else step()}
+function choose(ok){if(ok){S.active.fork=true;feedback='Yes. 7 × 7 = 49, and 2 is left.'}else feedback='Try subtracting the largest multiple of 7 below 51. You can try again or walk past.';render()}
+const el=(tag,txt,cl)=>Object.assign(document.createElement(tag),{textContent:txt||'',className:cl||''});function btn(label,fn,primary=false){const b=el('button',label,primary?'primary':'');b.type='button';b.onclick=fn;return b}
+function openCompare(g){origin=S.screen;item=g;S.screen='compare';$('pack').open=false;render()}function back(){S.screen=origin;render()}
+function reward(g){const d=el('div','','reward');d.style.setProperty('--q',QUALITY[g.quality].color);d.innerHTML=badge(g.kind);const t=el('div');t.append(el('small',QUALITY[g.quality].name+' · '+SLOTS[KINDS[g.kind].slot][0]),el('strong',title(g)));d.append(t);return d}
+function creature(c,big){const id=field.slips.indexOf(c),colors=['#ebbf8b','#d9b58b','#bfc9ed','#e3a38c','#bfcca0','#b6c5a3'],tint=colors[(id+1)%colors.length],dark='#35433b';
+ const boss=`<path d="M43 70l-9 13-12 5 1 4h17l11-18m7-3 8 7 1 12h14l-5-5-4-13-10-5" fill="#9d8056"/><path d="M48 74l2-46h7l3 46z" fill="#ba985a"/><path d="M38 74h29l6 6H31z" fill="#efd398"/><path d="M12 31l73-17 3 7-74 19z" fill="#e2b873"/><g stroke-width="1.7"><path d="M19 37L7 58h23zm60-14L68 44h23z" fill="none"/><path d="M4 57q10 23 30 0zm61-14q11 24 30 0z" fill="#ddba72"/></g><path d="M39 25q5-13 17-10l4-7 4 10q5 10-3 16-12 8-20-1z" fill="#f2cf89"/><circle cx="48" cy="25" r="2"/><circle cx="59" cy="23" r="2"/><path d="M50 30q4 2 7-1" fill="none"/>`;
+ const forms=[`M10 49q0-12 14-12h39l20-13-6 15 16 4-18 9-15 11H25Q10 63 10 49Z`,`M47 42Q21 6 7 19q-6 19 14 34Q2 77 28 78q10 0 20-17 17 29 35 14 13-13-3-25 26-23 10-36-14-10-38 27Z`,`M21 51L8 42Q0 29 13 20l-1 13 7 5 9-9-3 15 8 6q17-12 34-2l7-9-5-10 10 6 8-10q8 17-7 25l-7 8q1 20-23 22-23 3-29-16Z`,`M29 13l33 3-5 33 23 12q12 4 10 14l-62 3Q16 70 23 55Z`,`M17 33l-1-20 18 12q14-6 28-1l20-13-2 25q15 43-24 47-40 5-39-50Z`];
+ const body=`<path d="M32 70l-8 14-9 4 2 4h15l12-18m12-3 9 9 2 11h14l-6-6-3-13" fill="#8d7956"/><path d="${forms[id]||'M11 49Q13 19 44 16q40-6 44 28 5 35-29 39Q15 89 11 49Z'}" fill="${tint||'#d8bc86'}"/><g transform="translate(34 45) scale(1.25)" fill="none" stroke-width="1.5"><path d="${c.art}"/></g><g fill="#243c33" stroke="none"><circle cx="41" cy="${id===0?46:38}" r="2.7"/><circle cx="55" cy="${id===0?45:37}" r="2.7"/></g>`;
+ return `<svg viewBox="0 0 100 100" class="${animating?'rollIn':''}" aria-hidden="true"><ellipse cx="50" cy="93" rx="35" ry="5" fill="#21463c" opacity=".5"/><g stroke="${dark}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">${c.name==='Crooked Balance'?boss:body}</g></svg>`}
+// Ink illustrations in the landscape change with the stop, not with a reward timer.
+function vignette(type){const fine='#313f36',roof='#d8ae69',lit='#f7db99';const tent=`<path d="M8 86L62 22l56 64-55-7z" fill="${roof}"/><path d="M62 22l1 57 55 7z" fill="#ad8456"/><path d="M17 82l45-60-11 57z" fill="#645b46"/><path d="M32 80l30-58-11 57z" fill="#243e36"/><path d="M56 18l9 9m2-11-7 12M8 86l-5 6m115-6 6 7M69 35l32 43m-30-34 19 28" fill="none"/><path d="M17 88l29-5" stroke="${lit}"/>`;
+const chest=`<path d="M18 71l68 14 28-17v8L85 96 18 81z" fill="#6c5545"/><path d="M24 48l62 12 21-11v25L86 88 24 76z" fill="#a87749"/><path d="M86 60v28l21-14V49z" fill="#71583e"/><path d="M24 47l-4-22q0-10 10-10l53 11q6 2 8 13l-5 20z" fill="#d9b879"/><path d="M29 43l-3-20 51 11 4 19z" fill="#795e42"/><path d="M25 49l60 12 22-12-58-13z" fill="#304d40"/><path d="M35 49l12-6 31 7-11 6z" fill="${lit}"/><path d="M34 52l7 1v24l-7-2zm36 7 7 1v24l-7-2z" fill="#e4bf75"/><path d="M52 58l10 2v9l-10-2z" fill="${lit}"/>`;
+const sign=`<path d="M61 85l4-62 8 1-4 62z" fill="#a78456"/><path d="M37 28l43 3 10 9-12 5-42-5z" fill="${lit}"/><path d="M45 50l34 3-1 12-34-4-9-7z" fill="${roof}"/><path d="M45 34l28 3m-23 18 20 2" fill="none"/><path d="M28 89q25-11 55-7" fill="none"/>`;
+const boat=`<path d="M7 65q43 16 109-14-7 26-71 30Q21 81 7 65Z" fill="#cfa567"/><path d="M15 69q53 15 95-13" fill="none"/><path d="M63 67V14L33 60Z" fill="#efdab0"/><path d="M67 24l21 29-21 7z" fill="#c59f6f"/>`;
+return !type?'':`<svg viewBox="0 0 128 102" fill="none" stroke="${fine}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="63" cy="89" rx="52" ry="5" fill="#365844" stroke="none"/>${{tent,chest,sign,boat}[type]}</svg>`}
+function render(focus=true){const p=$('panel'),s=S.screen,leg=S.active,solo=!['fight','compare'].includes(s)||!rec||s==='compare'&&origin!=='fight';p.replaceChildren();const t=el('div','','tag'),h=el('h2');h.id='heading';h.tabIndex=-1;p.append(t,h);const row=el('div','','btns'),para=(x,c)=>p.append(el('p',x,c)),action=(x,f,primary)=>row.append(btn(x,f,primary)),head=(a,b)=>{t.textContent=a;h.textContent=b};
+const prop=s==='stop'||s==='rest'?'tent':s==='chest'||s==='compare'&&origin==='chest'?'chest':s==='fork'?'sign':s==='home'?'boat':'';$('vignette').innerHTML=vignette(prop);$('scene').classList.toggle('withprop',!!prop);$('scene').classList.toggle('single',solo);$('creature').innerHTML=solo?'':creature(rec.card,rec.big)+`<span class="figlabel">${rec.card.name}</span>`;$('landing').replaceChildren();$('place').textContent=s==='chest'?'At the writing desk':s==='rest'||s==='stop'?'Willow shelter':s==='fork'?'Fork in the reeds':!solo?routes[rec.pos-1]:'River country';let at=s==='rest'||s==='stop'?3:leg?Math.max(0,leg.steps.length-1):0;$('track').replaceChildren(...routes.map((v,i)=>{const d=el('span','',at===i?'here':at>i?'past':'');if(i===at)d.setAttribute('aria-current','step');d.append(el('i',i===3?'⌂':String(i+1)),document.createTextNode(v));return d}));
+if(s==='home'){head(S.bank[0]?.key==='welcome'?'Trailhead · welcome loan':'Trailhead · a paper-backed leg','Across the reed beds');para('Ahmes ties his satchel and follows the bank. Three slips share this path. Beyond them is a dry place to rest.');para(S.bank[0]?.key==='welcome'?'The welcome kit is on loan. Nothing is spent or earned.':'This leg is already yours. It can wait.','subtle');if(S.on.feet?.kind==='hingedBridge'){para(S.brace?'Bridge boots: braced for a block.':'Bridge boots: set for a swift step.','subtle');action(S.brace?'Use Tread instead':'Use Brace instead',()=>{S.brace=!S.brace;render()})}if(S.on.ranged?.kind==='foldingFan')action(S.fold?'Use Fan instead':'Use Fold instead',()=>{S.fold=!S.fold;render()});action('Walk with Ahmes',start,true);action('Rest here',()=>{S.screen='rest';render()})}
+if(s==='fight'){head(`${rec.boss?'Trail boss':rec.big?'Great slip':'Wandering slip'} · crossing ${rec.pos} of 3`,rec.card.name);if(animating){para('“'+rec.card.line+'”');para('The fight plays itself.');const m=el('p','Ahmes '+rec.energy+' · '+rec.card.name+' '+rec.enemy,'readout');m.id='meter';p.append(m);action('Read result',()=>{clearTimeout(busy);busy=0;animating=false;render()})}else{para('“'+rec.card.line+'”');para(rec.card.repair);para(rec.card.example.replace(/x = 5\./g,'x\u00a0=\u00a05.'),'math');if(rec.out.changed)para(rec.card.tell,'subtle');const details=el('details','','details');details.append(el('summary','Fight details'),el('p',`Terrain ${rec.terrain} → ${rec.nextHill} · Foe ${rec.enemy} energy / ${rec.power} power · Ahmes ${rec.energy} → ${rec.out.hp} energy${rec.up||!rec.out.won?`; refilled to ${rec.nextHP}`:''}.`));p.append(details);para(rec.out.won?(rec.loan?'The way is clear. This welcome walk is on loan.':`The way is clear. Ahmes gained ${rec.gain} starter XP.`):'Ahmes takes a seat. Earlier finds stay with him. He starts the next crossing rested.');if(rec.up)p.append(el('div','✦  Ahmes reached level '+rec.level+' · Power +2, max energy +12, guard +1','rise'));if(rec.g){p.append(reward(rec.g));const d=el('div','','lootglow');d.style.setProperty('--q',QUALITY[rec.g.quality].color);d.innerHTML=badge(rec.g.kind);$('landing').append(d);action('Compare find',()=>openCompare(rec.g))}action(rec.pos===3?'Reach the shelter':rec.pos===2?'Visit the fork':'Walk to Ferry bend',after,true);if(rec.pos<3)action('Pause here',()=>{restFrom='fight';S.screen='rest';render()})}}
+if(s==='fork'){head('Optional fork · numbers','At the ferry landing');para('What is the remainder when 51 is divided by 7?','math');para('Answer or walk past. Your energy, finds and XP stay the same.','subtle');if(feedback)para(feedback);if(!leg.fork){for(const n of [14,4,2,3])action(String(n),()=>choose(n===2));action('Walk past',()=>{leg.fork=true;step()})}else action('Walk to River stone',step,true);action('Pause here',()=>{restFrom='fork';S.screen='rest';render()})}
+if(s==='stop'){head('End of this leg','The willow shelter');const finds=lastStop.steps.filter(x=>x.g).map(x=>title(x.g));para(`Ahmes folds away his map. ${lastStop.steps.length} crossings, ${lastStop.report.gain} starter XP.`);para(lastStop.report.loan?'The welcome kit goes back on its hook.':finds.length?'In the satchel: '+finds.join(', ')+'.':'His satchel is just as he left it.');action('Done for now',()=>{S.screen='rest';render()},true)}
+if(s==='rest'){head('At rest','The river keeps flowing');para('Ahmes rests under the willows. You can leave him here.');if(leg)action(restFrom==='fork'?'Return to the ferry':'Return to this crossing',()=>{S.screen=restFrom;render()});else if(S.bank.length)action('Unfold the trail map',()=>{S.screen='home';render()})}
+if(s==='chest'){head('Study chest · paper result','From the writing desk');para('A different paper problem, solved. Ahmes received 20 starter XP, a piece of gear and a trail leg that can wait.');if(S.chestRise)p.append(el('div','✦  Ahmes reached level '+level()+' · Power +2, max energy +12, guard +1','rise'));const e=S.records['paper:demo-'+S.seq];if(e.rank){para('Study rank '+S.rank+' also brings a separate rank piece.');p.append(reward(e.rank))}para('Paper result · item level '+e.leg.level);p.append(reward(e.chest));if(e.fit){para('Keep the result, or replace it with one '+QUALITY[e.fit.quality].name+' weapon: '+fmt(e.fit)+'.');for(const [k,label] of [['pen','reed pen (+4 quick)'],['cord','measuring cord (+5 deep)']])action('Choose '+label,()=>fitChest(e,k))}action('Compare chest piece',()=>openCompare(S.records['paper:demo-'+S.seq].chest));action('Close study chest',finishChest,true)}
+if(s==='compare'){const slot=KINDS[item.kind].slot,old=S.on[slot],worn=old===item;head('Satchel · '+SLOTS[slot][0],'Compare gear');p.append(reward(item));const a=el('div','','compare');for(const [k,v] of [['ON AHMES',old?title(old)+' · '+fmt(old):'Empty slot'],['THIS PIECE',fmt(item)]]){const z=el('p');z.append(el('small',k),document.createTextNode(v));a.append(z)}p.append(a);if(item.kind==='hingedBridge')para('At the trailhead, wear these for Swift or fold the soles for the same amount of Block.');else if(treasure.newPieces.some(x=>x.id===item.kind))para(treasure.newPieces.find(x=>x.id===item.kind).does);if(S.active?.report.loan&&!S.items.includes(item)){para('A welcome-kit loan. This piece does not enter your satchel.')}else if(!worn){if(old)action('Keep wearing mine',back);action('Put on '+title(item),()=>{S.on[slot]=item;const e=S.records['paper:demo-'+S.seq];if(e?.chest===item)e.fit=null;render()},true);para('Other gear stays in your satchel. Changes apply to the next leg.','subtle')}else para('Ahmes is wearing this piece.');action('Back to '+(origin==='chest'?'study chest':origin==='fight'?'crossing':'trail'),back)}
+p.append(row);$('paper').disabled=!!leg||!!busy||s==='chest'||s==='compare';const bag=$('contents');const shown=S.xp-(leg?leg.report.steps.slice(leg.steps.length-Number(animating)).reduce((a,b)=>a+b.gain,0):0);bag.replaceChildren(el('p',`Starter level ${heroLevel(shown)} · ${shown} total starter XP`));const b=el('div','','packs');for(const g of S.items.filter(x=>!leg?.report.steps.slice(leg.steps.length-Number(animating)).some(y=>y.g===x))){const k=btn(title(g)+(S.on[KINDS[g.kind].slot]===g?' · worn':''),()=>openCompare(g));k.disabled=!!busy||s==='compare';b.append(k)}bag.append(b);if(focus){h.focus({preventScroll:true});if(h.getBoundingClientRect().top>innerHeight-90)h.scrollIntoView({block:"center"})}$('status').textContent=feedback&&s==='fork'?feedback:s==='fight'&&!busy?`${rec.out.won?'Fight complete.':'Fight ended.'} ${rec.up?'Level '+rec.level+'. ':''}${rec.g?title(rec.g)+' found.':''}`:h.textContent;}
+if(location.hash==='#welcome'){S.xp=0;S.depth=0;S.hill=1;S.bank=[{key:'welcome',level:1,luck:0,seed:531}];S.keys.clear();S.items=[S.on.weapon];delete S.on.feet}
+$('paper').onclick=study;render(false);
+</script></html>

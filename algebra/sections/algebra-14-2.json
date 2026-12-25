@@ -6,7 +6,7 @@
  "goal": "Find the exact value of a root inside a root by recognizing a square and choosing its nonnegative root.",
  "useful": {
   "why": "A decimal can hide a sum as simple as $1+\\sqrt{2}$. If you can write the expression under the outer root as a square, you can find its value without rounding.",
-  "when": "Look for a number plus or minus twice a square root, all under another root. Try to find two nonnegative numbers whose sum gives the plain number and whose product gives the number under the inner root.",
+  "when": "Look for a number plus or minus twice a square root, all under another root. First write the root part as $+2\\sqrt{P}$ or $-2\\sqrt{P}$. Then try to find two nonnegative numbers whose sum gives the plain number and whose product is $P$.",
   "where": [
    [
     "Tiling",
@@ -36,7 +36,7 @@
    "id": "product",
    "tex": "\\p{product}{ab}",
    "name": "the product",
-   "means": "After you write the middle term as twice a root, its radicand is the product you need."
+   "means": "Once the root part looks like $+2\\sqrt{P}$ or $-2\\sqrt{P}$, the number $P$ inside the inner root is the product you need. What stands inside a root is called its radicand."
   },
   {
    "id": "square",
@@ -74,7 +74,7 @@
     "root"
    ],
    "to": "square",
-   "how": "Square the entire sum or difference, including its middle term."
+   "how": "Multiply the sum or difference by itself. The two equal cross products add to give the middle term."
   },
   {
    "from": [
@@ -108,7 +108,7 @@
  "examples": [
   {
    "title": "Where the middle term comes from",
-   "problem": "Square $(\\sqrt{5}+\\sqrt{2})^2$. Both radicands are positive, so you can multiply their real roots.",
+   "problem": "Expand $(\\sqrt{5}+\\sqrt{2})^2$. Both radicands are positive, so you can multiply their real roots.",
    "answers": [],
    "steps": [
     {
@@ -363,14 +363,14 @@
    "move": "First show the factor of two. What is left is $3\\sqrt{2}$, which is $\\sqrt{18}$, so the product you need is $18$ and not $2$. The factor pairs of $18$ have sums $19$, $11$ and $9$. Keep the one with sum $11$."
   },
   {
-   "problem": "Simplify $\\sqrt{(3-\\sqrt{13})^2}$. The quantity being squared is negative.",
+   "problem": "Simplify $\\sqrt{(3-\\sqrt{13})^2}$.",
    "answers": [],
    "lines": [
     "\\sqrt{(3-\\sqrt{13})^2}",
     "\\x{-(3-\\sqrt{13})}",
     "\\sqrt{13}-3"
    ],
-   "move": "Compare $3^2$ with $13$ first. The outer root gives the magnitude of the difference, so you need its opposite."
+   "move": "Compare $3^2$ with $13$ to decide which is larger, $3$ or $\\sqrt{13}$. Write the difference with the larger number first, so that it isn't negative."
   },
   {
    "problem": "A square patch has area $17-2\\sqrt{60}$ square meters. What is its side length in meters? A length is nonnegative.",
@@ -400,7 +400,7 @@
     "\\sqrt{11}+\\sqrt{3}-\\sqrt{11}+\\sqrt{3}",
     "2\\sqrt{3}"
    ],
-   "move": "The two radicands differ only in sign, so find the pair just once. Keep parentheses around the second root's value until you have applied the minus sign."
+   "move": "Both big roots hold the same plain number, and only the middle term changes sign, so find the pair just once. Keep parentheses around the second root's value until you have applied the minus sign."
   }
  ],
  "rewrites": [
@@ -494,7 +494,7 @@
  "final": [
   {
    "kind": "method",
-   "problem": "You want to write $\\sqrt{17+4\\sqrt{15}}$ as $\\sqrt{a}+\\sqrt{b}$ with $a,b\\geq0$. Which sum and product must you match?",
+   "problem": "To write $\\sqrt{17+4\\sqrt{15}}$ as $\\sqrt{a}+\\sqrt{b}$ with $a,b\\geq0$, match the plain term and the root term separately in $a+b+2\\sqrt{ab}$. Which sum and product does this give?",
    "choices": [
     "$a+b=17$, $ab=15$",
     "$a+b=17$, $ab=60$",

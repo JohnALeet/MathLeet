@@ -207,7 +207,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
             let raw = CIImage(cgImage: copy), image = self.finderEvener.even(raw, width: raw.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? raw
             let seen = look(at: image)
             if liesSideways(image, seen) { note("sideways"); self.lock.lock(); self.found = (nil, false); self.lock.unlock(); return }
-            guard let place = PagePlace(seen, raw: raw) else { return }
+            guard let place = PagePlace(seen, raw: raw), onSheet(seen) else { return }
             note("page \(place.area) \(place.shaded ? "shaded" : "even light")")
             self.lock.lock(); self.found = (place, seen.flipped); self.lock.unlock()
         }
@@ -223,11 +223,13 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         if waiting { return watchForTap(pixels, fingers) }
         guard Date().timeIntervalSince(lastLook) > 0.15 else { return }
         let raw = CIImage(cvPixelBuffer: pixels), image = evener.even(raw, width: raw.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? raw, size = image.extent.size
-        let seen = look(at: image, tap: aim.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }, turned: turned)
+        var seen = look(at: image, tap: aim.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }, turned: turned)
         if !deskView, aim == nil, ProcessInfo.processInfo.systemUptime - triedTurning > 2 {
             triedTurning = ProcessInfo.processInfo.systemUptime
             if liesSideways(image, seen) { sideways.toggle(); return }
         }
+        // Without a sheet of paper nothing may be saved, even if the photo is forced: it would show a person or the room.
+        if !seen.crop.isEmpty, !onSheet(seen) { note("no paper"); (seen.crop, seen.problem, seen.mayClear) = (.zero, "I can't see any paper. Put your page in view, with its edges showing.", false) }
         if let found = PagePlace(seen, raw: raw) { (turned, place, placed) = (seen.flipped, found, ProcessInfo.processInfo.systemUptime) }
         lastLook = Date()
         let shown = ciContext.createCGImage(seen.upright, from: seen.upright.extent)

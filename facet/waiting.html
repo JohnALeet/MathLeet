@@ -37,12 +37,15 @@ function draw(now) {
   const key = JSON.stringify([now.busyTurn, live]); if (key === drawn) return; drawn = key;
   $("stages").replaceChildren(...["Photo taken", "Reading your page", "Checking each step", "Result"].map((t, i) => { const li = document.createElement("li"); li.textContent = t; const done = i === 0 || i < at || stage === "done"; li.className = done ? "was" : i === Math.max(1, at) ? "now" : ""; return li; }));
   $("seen").hidden = !now.photo; $("two").classList.toggle("alone", !now.photo); if (now.photo && $("photo").dataset.turn !== String(now.busyTurn)) { $("photo").dataset.turn = now.busyTurn; $("photo").src = "/photo?" + now.busyTurn; }
-  $("work").hidden = !(live && live.html && live.lines.length); $("result").hidden = stage !== "done";
+  const nudge = live && live.level === "1";
+  $("work").hidden = nudge || !(live && live.html && live.lines.length); $("result").hidden = stage !== "done";
   if (live && live.html) {
     $("problem").innerHTML = live.html.problem; const next = live.lines.findIndex(l => !l.status);
     $("lines").replaceChildren(...live.lines.map((l, i) => { const li = document.createElement("li"), part = (c, h, raw) => { const s = document.createElement("span"); s.className = c; if (raw) s.innerHTML = h; else s.textContent = h; li.append(s); };
       li.className = l.status || (i === next && stage !== "done" ? "next" : ""); part("n", i + 1); part("math", live.html.lines[i].math, true); part("mark", l.status ? MARK[l.status] : i === next ? "checking…" : "to check"); if (l.note) part("why", live.html.lines[i].note, true); return li; }));
-    $("show").innerHTML = live.html.show; $("open").hidden = !live.page; const look = live.status === "recheck", ask = live.lines.some(l => l.status === "unclear"); $("again").hidden = !look && !ask; $("again").textContent = ask ? "Tell Claude which it is, or write it again more clearly and double-tap." : "Changed a line? Double-tap your page. Every double tap is a new check."; if (live.page) { $("open").href = "/" + live.page + (look ? "#hint=1" : ""); $("open").textContent = look ? "Get a hint" : "Open this check"; }
+    const look = live.status === "recheck", ask = live.lines.some(l => l.status === "unclear");
+    $("show").innerHTML = nudge && look ? ["Something needs another look.", ...live.html.lines.filter((_, i) => live.lines[i].status === "unclear").map(l => l.note)].join(" ") : live.html.show;
+    $("open").hidden = !live.page || (nudge && look); $("again").hidden = (!look || nudge) && !ask; $("again").textContent = ask ? "Tell Claude which it is, or write it again more clearly and double-tap." : "Changed a line? Double-tap your page. Every double tap is a new check."; if (live.page) { $("open").href = "/" + live.page + (look ? "#hint=1" : ""); $("open").textContent = look ? "Get a hint" : "Open this check"; }
   }
 }
 async function follow() {

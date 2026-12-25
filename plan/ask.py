@@ -31,7 +31,7 @@ def change(edit):
             rows = []
         result = edit(rows)
         temp = path.with_suffix(".tmp")
-        temp.write_text(json.dumps(rows[-30:], ensure_ascii=False, indent=1), encoding="utf-8")
+        temp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         temp.replace(path)
         return result
 
@@ -68,7 +68,7 @@ def finish(id_, **what):
         raise SystemExit(f"no request {id_}")
 
 
-def status():
+def status(limit=4):
     """What the menu shows."""
     try:
         heard = time.time() - (DATA / "study-listening").stat().st_mtime < 8
@@ -78,7 +78,7 @@ def status():
         rows = json.loads((DATA / "study-requests.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         rows = []
-    return {"listening": heard or any(r["status"] == "working" for r in rows), "requests": [{k: r.get(k) for k in ("id", "topic", "status", "plan", "why")} for r in rows[-4:][::-1]]}
+    return {"listening": heard or any(r["status"] == "working" for r in rows), "requests": [{k: r.get(k) for k in ("id", "topic", "status", "plan", "why")} for r in rows[::-1][:limit]]}
 
 
 if __name__ == "__main__":
@@ -105,6 +105,6 @@ if __name__ == "__main__":
     elif a[:1] == ["sorry"] and len(a) == 3 and a[1].isdigit():
         finish(int(a[1]), status="sorry", why=a[2])
     elif a == ["list"]:
-        print(json.dumps(status()["requests"], ensure_ascii=False, indent=1))
+        print(json.dumps(status(None)["requests"], ensure_ascii=False, indent=1))
     else:
         raise SystemExit(__doc__)

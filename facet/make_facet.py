@@ -572,6 +572,12 @@ def write(lesson, out):
     temp.replace(out)
 
 
+def ensure_library(every):
+    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
+    if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
+        make_library(every)
+
+
 def make_library(out):
     library = read("library.json")
     cards = library_cards(list(library), library, [])
@@ -602,8 +608,8 @@ def collect(items, out, uses=None):
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     solved(items, uses, data, now)
     for i in items:
-        if i["status"] == "unclear":
-            continue   # not judged, so it is neither a miss nor fixed
+        if i["status"] in ("unclear", "open"):
+            continue   # unread or unfinished work is neither a miss nor fixed
         old = saved.get(i["math"])
         if i["status"] != "holds":
             saved[i["math"]] = {"first": now, **(old or {}), "last": now, "status": i["status"], "lesson": i.get("lesson"), "spot": i.get("spot"), "note": i.get("note", ""), "held": None}
@@ -666,9 +672,7 @@ def main():
     lesson["voiceOn"] = not setting.exists() or setting.read_text().strip() != "off"
     write(lesson, out)
     every = out.with_name("library.html")   # every equation is one click away from any page
-    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
-    if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
-        make_library(every)
+    ensure_library(every)
     print(out.resolve())
 
 

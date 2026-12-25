@@ -18,7 +18,7 @@
    ],
    [
     "Walking",
-    "On level ground, a straight path runs 8 meters east and some distance north. If the path is 17 meters long and $n$ is the distance north in meters, then $\\sqrt{8^2+n^2}=17$. Squaring lets you find the missing distance."
+    "On level ground, a straight path is 17 meters long. It ends 8 meters east and $n$ meters north of where it starts. Those two distances are the legs of a right triangle, so $\\sqrt{8^2+n^2}=17$. Squaring lets you find $n$."
    ]
   ],
   "without": "If you square too soon, you may have to expand a whole sum. If you stop at the squared equation, you may keep a number that fails the first line."
@@ -97,7 +97,7 @@
     "side"
    ],
    "to": "root",
-   "how": "Take the nonnegative square root of each side. You get $\\sqrt{a}=|b|$, so you recover $\\sqrt{a}=b$ only when $b\\ge 0$."
+   "how": "Take the nonnegative square root of each side. The root of $b^2$ is $|b|$, the distance from $b$ to zero: for $b=-3$ it is $3$. So you recover $\\sqrt{a}=b$ only when $b\\ge 0$."
   }
  ],
  "links": [
@@ -198,7 +198,7 @@
      "after": "\\sqrt{x}+8\\x{-8}=15\\x{-8}",
      "op": "-8",
      "legal": "subtracting the same number preserves equality",
-     "then": "If you squared first, you would have to multiply $(\\sqrt{x}+8)(\\sqrt{x}+8)$. Squaring the terms separately would miss both cross terms."
+     "then": "If you squared first, you would have to multiply $(\\sqrt{x}+8)(\\sqrt{x}+8)$. The first $\\sqrt{x}$ also multiplies the second $8$, and the first $8$ the second $\\sqrt{x}$. Squaring the terms separately would leave out both products."
     },
     {
      "do": "Cancel the addition.",
@@ -378,7 +378,7 @@
    "gains": [
     2
    ],
-   "move": "The 13 is inside the root, so leave it there and square first. Check: $\\sqrt{49-13}=6$.",
+   "move": "The 13 is inside the root, so leave it there and square first. Then check your answer in the first line.",
    "answers": [
     {
      "x": "49"
@@ -398,7 +398,7 @@
    "gains": [
     4
    ],
-   "move": "The 9 is outside the root. Add it back before you square. Check: $\\sqrt{121}-9=11-9=2$.",
+   "move": "The 9 is outside the root. Add it back before you square. Then check your answer in the first line.",
    "answers": [
     {
      "x": "121"
@@ -418,7 +418,7 @@
    "gains": [
     4
    ],
-   "move": "The 4 multiplies the root. Divide by 4 to leave the root alone. Check: $4\\sqrt{49}=28$.",
+   "move": "The 4 multiplies the root. Divide by 4 to leave the root alone. Then check your answer in the first line.",
    "answers": [
     {
      "x": "49"
@@ -440,7 +440,7 @@
    "gains": [
     6
    ],
-   "move": "The root has a minus in front. Add the root to both sides to get a positive root on the right. Check: $14-\\sqrt{81}=5$.",
+   "move": "The root has a minus in front. Add the root to both sides to get a positive root on the right. Then check your answer in the first line.",
    "answers": [
     {
      "x": "81"
@@ -456,7 +456,7 @@
     "x=-8-19",
     "x=-27"
    ],
-   "move": "Read the small 3 on the root sign. Cube both sides, keeping the minus inside the power. Check: $\\sqrt[3]{-27+19}=-2$.",
+   "move": "Read the small 3 on the root sign. Cube both sides, keeping the minus inside the power. Then check your answer in the first line.",
    "answers": [
     {
      "x": "-27"
@@ -464,7 +464,7 @@
    ]
   },
   {
-   "problem": "A square pane has a perimeter of 52 centimeters. What is its area in square centimeters? The area is nonnegative.",
+   "problem": "A square pane has a perimeter of 52 centimeters. Let $a$ be its area in square centimeters. Find $a$.",
    "given": "a\\ge 0",
    "lines": [
     "4\\sqrt{a}=52",
@@ -476,7 +476,7 @@
    "gains": [
     4
    ],
-   "move": "Let $a$ be the area in square centimeters. Each side measures $\\sqrt{a}$ centimeters, so the first line counts four sides. Divide to find one side before you square. Check: $4\\sqrt{169}=52$.",
+   "move": "Each side measures $\\sqrt{a}$ centimeters, so the first line counts four sides. Divide to find one side before you square. Then check your answer in the first line.",
    "answers": [
     {
      "a": "169"

@@ -1,0 +1,269 @@
+{
+  "status": "Owner proposal. Percentages, counters and pool contents are designer-facing; reveal only what landed.",
+  "ordinary": {
+    "chanceOnWin": 0.2,
+    "qualityWeights": {
+      "Common": 1
+    }
+  },
+  "great": {
+    "fightModulo10": 5,
+    "chanceOnWin": 0.6,
+    "qualityWeights": {
+      "Common": 3,
+      "Fine": 1
+    }
+  },
+  "boss": {
+    "everyFights": 10,
+    "chanceOnWin": 1,
+    "qualityWeights": {
+      "Common": 1
+    },
+    "cycle": [
+      "hingedBridge",
+      "foldingFan",
+      "tracingVeil"
+    ],
+    "sources": {
+      "Crooked Balance": "hingedBridge",
+      "Cancel Moth": "foldingFan",
+      "Converse Heron": "tracingVeil"
+    }
+  },
+  "maxDryWins": 5,
+  "selection": "Count attempts for encounter ordinals, not wins. On a win roll one piece at most; after five consecutive dry wins force the next win to drop. A loss does not reset drought. Any dropped piece resets drought. Boss replaces Great. Each boss always gives its own design, not a roll for an elusive variant.",
+  "welcome": "Use the same rolls in a loan kit. Show and label loan finds; a first paper result is not required to see the game. No XP, permanent items, catalog entries, salvage, or drought carried from this demonstration. Consume welcome once. Welcome counts for encounter numbering.",
+  "level": "Snapshot starter level for gear at the result that funds the leg (also for its study chest); bank both seeds. Later dressing or deferring a leg cannot improve either roll.",
+  "study": {
+    "least": 1,
+    "pool": "Stock KINDS only; uniformly choose a never-filled slot first, otherwise a uniform slot; uniform kind in slot. Standard gear.roll stats and odds at equipped luck at settlement. Study-level chests keep their Rare floor.",
+    "starterXPPerDistinctFind": 20,
+    "optionalFit": "At every third distinct study result, keep the default find or substitute a Fine-or-better weapon fitting: same saved weapon stat line as a reed pen (quick ideas +4) or a measuring cord (deep ideas +5). One award ID, one final piece. Default needs no visit.",
+    "worthGuard": "Select result slot first. Starting at Fine, apply the latest [minimum starter level, quality index] in chestFloors for that slot; never lower an existing entitlement. Kept default beats the worst whole-leg conditional mean worth at that funding level and any nonnegative worn luck. Rank chests unchanged."
+  },
+  "affinityChance": 0.6666666666666666,
+  "selectionGivenDrop": "Ordinary and Great: choose the favored slot with affinityChance; otherwise uniformly choose a different slot. Within chosen slot pick a uniform stock KINDS id from kindsBySlot. Boss ids never enter either stock pool.",
+  "kindsBySlot": {
+    "head": [
+      "laurel",
+      "lamp",
+      "dome"
+    ],
+    "chest": [
+      "papyrus",
+      "bronze",
+      "proof"
+    ],
+    "cloak": [
+      "stars",
+      "infinity",
+      "pi"
+    ],
+    "legs": [
+      "steps",
+      "tiles",
+      "sand"
+    ],
+    "feet": [
+      "tortoise",
+      "winged",
+      "bridge"
+    ],
+    "hands": [
+      "abacus",
+      "fingers",
+      "potter"
+    ],
+    "weapon": [
+      "pen",
+      "cord",
+      "shadow",
+      "monochord",
+      "bricks",
+      "arrow",
+      "lune",
+      "cube",
+      "slices",
+      "compass",
+      "lever",
+      "grid"
+    ],
+    "ranged": [
+      "sling",
+      "bow",
+      "catapult"
+    ],
+    "shield": [
+      "mirror",
+      "gears",
+      "triangle"
+    ]
+  },
+  "slips": [
+    {
+      "name": "Stray Minus",
+      "slot": "shield",
+      "why": "Catch the sign before it slips past."
+    },
+    {
+      "name": "Lost Constant",
+      "slot": "head",
+      "why": "A lamp for the search."
+    },
+    {
+      "name": "Loose Bracket",
+      "slot": "chest",
+      "why": "Two sides close around the middle."
+    },
+    {
+      "name": "Off-by-One",
+      "slot": "feet",
+      "why": "Check the first and last footfalls."
+    },
+    {
+      "name": "Divide by Zero",
+      "slot": "shield",
+      "why": "Stop at the denominator."
+    },
+    {
+      "name": "Hasty Copy",
+      "slot": "weapon",
+      "why": "Put the writing tool back in hand."
+    },
+    {
+      "name": "Freshman’s Dream",
+      "slot": "legs",
+      "why": "An area tiled in pieces."
+    },
+    {
+      "name": "Forgotten Root",
+      "slot": "feet",
+      "why": "A pair of tracks, pointing opposite ways."
+    },
+    {
+      "name": "Endless Loop",
+      "slot": "cloak",
+      "why": "Follow the curling hem."
+    },
+    {
+      "name": "Rounding Error",
+      "slot": "ranged",
+      "why": "Look where an estimate lands."
+    },
+    {
+      "name": "Flipped Fraction",
+      "slot": "hands",
+      "why": "Turn the counters over."
+    },
+    {
+      "name": "Missing Chain",
+      "slot": "hands",
+      "why": "Link the pieces by hand."
+    }
+  ],
+  "newPieces": [
+    {
+      "id": "hingedBridge",
+      "name": "Hinged bridge boots",
+      "slot": "feet",
+      "story": "Trail story: the cobbler folded a little footbridge into each sole.",
+      "art": "M5 3H12V12L20 15V20H4V16M5 17L10 13L16 17M10 13V20",
+      "does": "Before a leg, choose Tread or Brace. Brace converts this pair’s Swift percentage points to equal Block points for that leg, subject to the usual cap. Tread leaves the boots unchanged."
+    },
+    {
+      "id": "foldingFan",
+      "name": "Folding fan",
+      "slot": "ranged",
+      "story": "Trail story: turn this paper fan sideways and it catches a blow.",
+      "art": "M12 21L2 8Q11 0 22 8ZM12 21L7 6M12 21V4M12 21L18 6",
+      "does": "Before a leg, choose Fan or Fold. Fan makes the normal opening shot. Fold removes this fan’s Shot from the opener and subtracts that many damage points from the first unblocked incoming blow in each fight, down to zero; no leftover shield."
+    },
+    {
+      "id": "tracingVeil",
+      "name": "Tracing veil",
+      "slot": "cloak",
+      "story": "Trail story: lay it over a page and a second way of reading shows through.",
+      "art": "M8 3H16L21 21H3ZM8 14Q10 8 14 11T18 12M7 17Q10 11 14 14T18 15",
+      "does": "Before a duel, choose the starter’s field or the opponent’s field for all the starter’s questions. Use the chosen field for both question selection and field advantage. Mirroring trades the native matchup for neutral; other teammates are unchanged. No extra hits, invitations or rewards."
+    }
+  ],
+  "newPieceStats": "Use gear.roll for that slot at Common, retaining only the normal stat line. Use the boss id, name, story and art instead of the stock kind. Non-default effects require opting in; preview before committing.",
+  "peekAndSettle": "In one revision-checked transaction claim the unique funding key and store the leg, its resolved fights, XP, drought and physical drop IDs; display only after commit. Another tab reads that report, never rolls. Resolve quiz set and question id to the saved question, then deduplicate by task kind and xp.same(problem), never the attempt timestamp. For missing metadata use set and id as a stable fallback; merge aliases when resolved. Wrong answers change no resources.",
+  "bag": "Group spares by slot then kind; open a row for every original copy with full stats. A pin restricts Wear the best to that kind in this slot; change only on strictly higher worth. Manual changes require explicit unpin. No automatic dismantling.",
+  "salvage": "Confirm individual spare IDs; worn and pinned kinds protected. Keep the permanent pattern (art, name, effect, source) but no item, currency, new XP or refill. Preserve legacy salvage entitlements at cutover once per physical copy, including reserved old unopened chests. No minting from patterns.",
+  "chestFloors": {
+    "head": [
+      [
+        1,
+        2
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "chest": [],
+    "cloak": [
+      [
+        1,
+        2
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "legs": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "feet": [
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "hands": [
+      [
+        1,
+        2
+      ],
+      [
+        13,
+        1
+      ]
+    ],
+    "weapon": [],
+    "ranged": [
+      [
+        1,
+        2
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "shield": [
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        3
+      ]
+    ]
+  }
+}

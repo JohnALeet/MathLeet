@@ -142,8 +142,16 @@ elif a.command == "read":
         raise SystemExit(f"the last check had {len(old)} lines")
     lines = [x["math"] for x in old[:a.keep]] + [math(r) for r in rows[1:]]
     live.update(stage="checking", problem=math(rows[0]), lines=[{"math": m, "status": None, "note": ""} for m in lines])
+    for key in ("show", "status", "page"):
+        live.pop(key, None)
+    if UNREAD in live["problem"]:
+        live.update(stage="done", status="unclear", show="What did you write at the boxed question mark in the problem?")
     typeset(live)
     save(live)
+    if live.get("status") == "unclear":
+        speak(live["show"])
+elif UNREAD in live.get("problem", ""):
+    raise SystemExit("The problem has an unreadable symbol. Read it again after the question is answered.")
 elif not live.get("lines"):
     raise SystemExit("run tap.py read first")
 elif a.command == "judge":
@@ -176,9 +184,18 @@ else:
             "lines": [{k: v for k, v in x.items() if v} for x in live["lines"]], **{k: extra[k] for k in ("hints", "spot") if extra.get(k)}}
     page.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(show)}</p>", "say": say},
                                 "work": {"items": [item]}}, ensure_ascii=False, indent=1), encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "home"))
+    import xp
+    key = xp.same(item["math"])
+    first = status == "holds" and key not in xp.read(DATA / "solved.json", {})
     built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(page), str(page.with_suffix(".html"))], capture_output=True, text=True)
     if built.returncode:
         raise SystemExit("the result is shown and spoken, but its page wasn't built: " + (built.stderr or built.stdout).strip()[-600:])
+    if status in ("holds", "recheck"):
+        # One dated result per finished check, even when the same page name is reused.
+        with (DATA / "paper-checks.jsonl").open("a", encoding="utf-8") as checks:
+            checks.write(json.dumps({"at": time.time() * 1000, "skill": a.skill.strip().lower(), "what": key,
+                                     "ok": status == "holds", "first": first}) + "\n")
     live["page"] = f"data/lessons/{a.name}.html"
     save(live)
     try:   # the page is ready: the open screen offers it

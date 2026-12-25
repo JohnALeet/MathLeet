@@ -72,7 +72,7 @@ Type `/duck` to Claude to see every command.
 - If you explain a step out loud, the sound is turned into text on this Mac. Only the text goes to Claude.
 - **The second writer** is an optional tool for the people who write the lessons. It sends lessons, and the rules for writing them, to another company's model, which drafts new ones and reviews them. It never gets your photos, your work or anything in `data/`. You don't need it.
 
-To erase your work, delete the `data` folder. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
+To erase your work, close the study tabs, quit Math_Reps, then delete the `data` folder (or the folder set by `MATHREPS_DATA`). Older quizzes and quizzes opened as files can also keep answers in your browser. In each browser profile you used, clear site data for the local Math_Reps addresses and any quiz files you opened. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
 
 ## When something doesn't work
 

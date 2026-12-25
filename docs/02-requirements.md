@@ -14,6 +14,7 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-108 Feedback names the line to recheck, and says no more than the chosen level allows. By hand: COACH.md, Feedback level
 - REQ-110 A symbol that can't be read is asked about by line, and its line stays unjudged: not right, not wrong, and not in the quiz. Test: Progress.test_unclear_symbol. By hand: with real handwriting
 - REQ-109 A page photo is deleted as soon as it has been read. Only a small gray copy of the last page stays, to find new writing. By hand: COACH.md, Seeing the page. Open: what Claude Code itself keeps, mr-ejl
+- REQ-117 A gesture with no sheet of paper in view saves no picture, and the window asks for the page. Test: Tap.test_no_paper. By hand: with a real shirt, desk and page
 
 ## 2. Algebra Reps
 - REQ-201 The Practice tab lists every chapter and section, with progress, and each section opens its lesson or asks for it. Test: Progress.test_algebra_sections, Server.test_server
@@ -39,6 +40,7 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-403 Progress is worked out from saved answers, never typed in. Test: Progress.test_xp, Progress.test_solved_once
 - REQ-404 Each Monday there is a quiz made from the week's misses. Test: Pages.test_weekly_quiz
 - REQ-405 Pages work at 390 px wide without sideways scrolling. By hand: in a browser
+- REQ-406 What to study next shows an equation and a picture of the idea, with numbers of their own, and one piece that is gold in both. An idea without a match gets no picture. Test: Ideas.test_numbers, Ideas.test_shown, Ideas.test_match, Ideas.test_suggestions
 
 ## 5. Privacy and safety
 - REQ-501 The study version has no game in it. What is made there reaches the game version by merging, never the other way. By hand: docs/MERGE.md

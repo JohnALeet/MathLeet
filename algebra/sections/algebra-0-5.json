@@ -140,7 +140,7 @@
      "before": "x^2=25",
      "after": "\\x{\\sqrt{x^2}}=\\x{\\sqrt{25}}",
      "op": "\\sqrt{\\phantom{x}}",
-     "legal": "both sides are nonnegative and equal square roots have equal squares"
+     "legal": "both sides are nonnegative, so both square roots exist. Equal numbers have equal roots, and squaring takes you back"
     },
     {
      "do": "Write the left side as a distance.",
@@ -172,7 +172,7 @@
    "answers": [],
    "steps": [
     {
-     "do": "Look for a square that divides the number inside.",
+     "do": "Try dividing $175$ by the perfect squares $4$, $9$, $16$ and $25$. The first three leave a remainder, but $175\\div25=7$.",
      "kind": "rewrite",
      "before": "\\sqrt{\\x{175}}+3\\sqrt{7}",
      "after": "\\sqrt{\\x{25\\cdot7}}+3\\sqrt{7}",
