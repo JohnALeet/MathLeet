@@ -544,7 +544,7 @@ if (location.protocol === "http:" && steps.length && !L.library) {
   $("allsigns").hidden = $("doubt").hidden = false; const name = location.pathname.split("/").pop().replace(".html", ""), get = async () => { const v = await (await fetch("/progress/unsure")).json(); return v.pages ? v : { pages: {} }; };
   const mark = on => { $("unsure").setAttribute("aria-pressed", on); $("unsure").textContent = on ? "Marked: not sure yet" : "I’m not sure about this one"; };
   get().then(v => mark(name in v.pages)).catch(() => {});
-  $("unsure").onclick = async () => { try { const v = await get(), on = !(name in v.pages); if (on) v.pages[name] = { title: L.title, at: Date.now() }; else delete v.pages[name]; if (!(await fetch("/progress/unsure", { method: "POST", headers: { "X-MathReps": "1" }, body: JSON.stringify(v) })).ok) throw 0; mark(on); } catch { $("doubt").querySelector("span").textContent = "That didn’t save. Is Math_Reps still running?"; } };
+  $("unsure").onclick = async () => { try { const v = await get(), on = !(name in v.pages); if (on) v.pages[name] = { title: L.title, at: Date.now() }; else delete v.pages[name]; if (!(await fetch("/progress/unsure", { method: "POST", headers: { "X-MathLeet": "1" }, body: JSON.stringify(v) })).ok) throw 0; mark(on); } catch { $("doubt").querySelector("span").textContent = "That didn’t save. Is MathLeet still running?"; } };
 }
 
 // ---------- hints ----------
@@ -574,7 +574,7 @@ async function follow() {
     if (busy !== null && now.busy && now.busyTurn !== busy) { front(); location.href = "/facet"; return; }   // the live screen shows how the check goes
     $("busy").hidden = !now.busy; $("busy").textContent = now.busy ? { tap: "Got your double tap", palm: "Got your raised palm", drag: "Got your slide" }[now.busy] + ". Checking your page…" : "";
     turn = now.turn; busy = now.busyTurn;
-  } catch {}   // opened as a file, or Math_Reps has stopped
+  } catch {}   // opened as a file, or MathLeet has stopped
 }
 if (location.protocol === "http:") { follow(); setInterval(follow, 700); }
 

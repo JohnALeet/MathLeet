@@ -1,0 +1,594 @@
+{
+ "kind": "section",
+ "section": "11.2",
+ "topic": "Ratios",
+ "skill": "use one scale factor to keep track of a ratio",
+ "goal": "Use a known amount, a total, or a difference to find the value of one part. Recognize when you can find a quotient without knowing that value.",
+ "useful": {
+  "why": "A ratio tells you how many equal parts to draw for each amount. You can leave the size of a part as a letter until you need it.",
+  "when": "Look for a stated ratio, such as 5 grams of flour for every 3 grams of water. Match each amount to its own part count before you use any other information.",
+  "where": [
+   [
+    "Baking",
+    "A dough uses flour and water in a mass ratio of $5:3$. With 450 grams of water, each part is 150 grams, so you need 750 grams of flour."
+   ],
+   [
+    "Page layout",
+    "You resize a rectangular image without cropping or stretching it. Its width and height are in the ratio $7:4$. At a width of 210 millimeters, one part is 30 millimeters and the height is 120 millimeters."
+   ],
+   [
+    "Packing",
+    "A box contains only red and white tiles, in a count ratio of $4:7$. There are 18 more white tiles than red ones. The gap is three parts, so each part is six tiles and the box holds 66 tiles."
+   ]
+  ],
+  "without": "You might treat the two part counts as the actual amounts, even when the problem gives you only their ratio."
+ },
+ "idea": "\\p{ratio}{\\frac{x}{y}=\\frac{a}{b}}\\qquad\\p{scale}{t=\\frac{y}{b}}\\qquad\\p{lower}{y=bt}\\qquad\\p{upper}{x=at}",
+ "inwords": "Start with nonzero denominators $y$ and $b$. Set $t=y/b$. Then $y=bt$. Cross multiplication gives $bx=ay$, so $x=a(y/b)=at$. Both amounts use the same $t$, and $t$ cannot be zero. For lengths or counts expressed in positive parts, one part has a positive size. For signed readings, $t$ is the value of one part and can be negative.",
+ "pieces": [
+  {
+   "id": "ratio",
+   "tex": "\\p{ratio}{\\frac{x}{y}=\\frac{a}{b}}",
+   "name": "the ordered ratio",
+   "means": "The top entries match each other, and the bottom entries match each other. Both denominators must be nonzero."
+  },
+  {
+   "id": "scale",
+   "tex": "\\p{scale}{t=\\frac{y}{b}}",
+   "name": "the scale factor",
+   "means": "Divide the actual bottom entry by its part count."
+  },
+  {
+   "id": "lower",
+   "tex": "\\p{lower}{y=bt}",
+   "name": "the bottom amount",
+   "means": "Multiply the bottom entry $b$ by the scale factor $t$."
+  },
+  {
+   "id": "upper",
+   "tex": "\\p{upper}{x=at}",
+   "name": "the top amount",
+   "means": "Multiply the top entry $a$ by that same $t$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "scale",
+   "from": [
+    "ratio"
+   ],
+   "how": "Read the bottom entries in order and define $t=y/b$."
+  },
+  {
+   "to": "lower",
+   "from": [
+    "scale"
+   ],
+   "how": "Multiply by $b$ to recover the bottom amount."
+  },
+  {
+   "to": "upper",
+   "from": [
+    "ratio",
+    "scale"
+   ],
+   "how": "Multiply the ratio equation by $by$ to get $bx=ay$. Divide by $b$ and replace $y/b$ with $t$."
+  }
+ ],
+ "back": [
+  {
+   "to": "scale",
+   "from": [
+    "lower"
+   ],
+   "how": "Divide $y=bt$ by the nonzero part count $b$."
+  },
+  {
+   "to": "ratio",
+   "from": [
+    "upper",
+    "lower"
+   ],
+   "how": "For $b\\ne0$ and $t\\ne0$, divide the top amount by the bottom amount. Cancel the common factor $t$ in $at/(bt)$."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.2",
+   "why": "Equivalent fractions use the same nonzero multiplier on top and bottom."
+  },
+  {
+   "to": "1.2",
+   "why": "Once you know the ratio, you can substitute $at$ and $bt$ into a second condition."
+  },
+  {
+   "to": "15.1",
+   "why": "A simplified quotient still excludes any input that made its original denominator zero."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Find the size of one part",
+   "problem": "You know $\\frac{x}{y}=\\frac{3}{8}$ and $y=40$. Find $x$. Call the scale factor $t=y/8$.",
+   "given": "t = y/8",
+   "answers": [
+    {
+     "x": "15",
+     "y": "40",
+     "t": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Cross multiply in the ratio row.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x}{y}=\\frac{3}{8}} \\\\ y=40",
+     "after": "\\x{8x=3y} \\\\ y=40",
+     "legal": "both denominators are nonzero since $y=40$ and $8\\ne0$"
+    },
+    {
+     "do": "Divide the first row by 8.",
+     "kind": "both sides",
+     "before": "8x=3y \\\\ y=40",
+     "after": "\\frac{8x}{\\x{8}}=\\frac{3y}{\\x{8}} \\\\ y=40",
+     "op": "\\div 8",
+     "legal": "dividing both sides by the same nonzero number preserves equality"
+    },
+    {
+     "do": "Cancel the factor 8 on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{8x}{8}}=\\frac{3y}{8} \\\\ y=40",
+     "after": "\\x{x}=\\frac{3y}{8} \\\\ y=40",
+     "legal": "the factor $8$ is nonzero"
+    },
+    {
+     "do": "Show the size of one part on the right.",
+     "kind": "rewrite",
+     "before": "x=\\x{\\frac{3y}{8}} \\\\ y=40",
+     "after": "x=\\x{3\\cdot\\frac{y}{8}} \\\\ y=40",
+     "legal": "division by 8 can be applied to the factor $y$"
+    },
+    {
+     "do": "Put the known bottom amount into the scale factor.",
+     "kind": "plug in",
+     "before": "x=3\\cdot\\frac{\\x{y}}{8} \\\\ y=40",
+     "after": "x=3\\cdot\\frac{\\x{40}}{8} \\\\ y=40",
+     "legal": "the second row gives $y=40$"
+    },
+    {
+     "do": "Find the value of one part.",
+     "kind": "evaluate",
+     "before": "x=3\\cdot\\x{\\frac{40}{8}} \\\\ y=40",
+     "after": "x=3\\cdot\\x{5} \\\\ y=40",
+     "legal": "eight parts of size 5 make 40",
+     "then": "You have found $t=5$. The top amount needs three of those parts."
+    },
+    {
+     "do": "Count the three parts.",
+     "kind": "evaluate",
+     "before": "x=\\x{3\\cdot5} \\\\ y=40",
+     "after": "x=\\x{15} \\\\ y=40",
+     "legal": "three times five is fifteen"
+    }
+   ],
+   "end": "With $y=40$, the original quotient is $15/40=3/8$."
+  },
+  {
+   "title": "Read a difference in parts",
+   "problem": "Find $x$ and $y$ if $\\frac{x}{y}=\\frac{5}{9}$ and $y-x=28$. Define $t=y/9$, so $y=9t$.",
+   "given": "y = 9t",
+   "answers": [
+    {
+     "x": "35",
+     "y": "63",
+     "t": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Cross multiply the first row.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{x}{y}=\\frac{5}{9}} \\\\ y-x=28",
+     "after": "\\x{9x=5y} \\\\ y-x=28",
+     "legal": "the stated ratio requires $y\\ne0$ and its other denominator is 9"
+    },
+    {
+     "do": "Show the scale factor in the first row.",
+     "kind": "rewrite",
+     "before": "\\x{9x=5y} \\\\ y-x=28",
+     "after": "\\x{x=5\\cdot\\frac{y}{9}} \\\\ y-x=28",
+     "legal": "dividing both sides by 9 isolates $x$"
+    },
+    {
+     "do": "Use the name for one part.",
+     "kind": "plug in",
+     "before": "x=5\\cdot\\x{\\frac{y}{9}} \\\\ y-x=28",
+     "after": "x=5\\cdot\\x{t} \\\\ y-x=28",
+     "legal": "the scale factor is $t=y/9$"
+    },
+    {
+     "do": "Write each amount in the gap as a number of parts.",
+     "kind": "plug in",
+     "before": "x=5\\cdot t \\\\ \\x{y}-\\x{x}=28",
+     "after": "x=5\\cdot t \\\\ \\x{9t}-\\x{5t}=28",
+     "legal": "the definition gives $y=9t$ and the first row gives $x=5t$"
+    },
+    {
+     "do": "Count the parts in the gap.",
+     "kind": "evaluate",
+     "before": "x=5\\cdot t \\\\ \\x{9t-5t}=28",
+     "after": "x=5\\cdot t \\\\ \\x{4t}=28",
+     "legal": "taking five equal parts from nine leaves four of the same size"
+    },
+    {
+     "do": "Divide the gap by its part count.",
+     "kind": "both sides",
+     "before": "x=5\\cdot t \\\\ 4t=28",
+     "after": "x=5\\cdot t \\\\ \\frac{4t}{\\x{4}}=\\frac{28}{\\x{4}}",
+     "op": "\\div 4",
+     "legal": "the divisor 4 is nonzero"
+    },
+    {
+     "do": "Read the size of one part.",
+     "kind": "evaluate",
+     "before": "x=5\\cdot t \\\\ \\x{\\frac{4t}{4}}=\\x{\\frac{28}{4}}",
+     "after": "x=5\\cdot t \\\\ \\x{t}=\\x{7}",
+     "legal": "the fours cancel and four sevens make 28"
+    },
+    {
+     "do": "Use that size in the top amount.",
+     "kind": "plug in",
+     "before": "x=5\\cdot \\x{t} \\\\ t=7",
+     "after": "x=5\\cdot \\x{7} \\\\ t=7",
+     "legal": "the second row gives $t=7$"
+    },
+    {
+     "do": "Find the top amount.",
+     "kind": "evaluate",
+     "before": "x=\\x{5\\cdot 7} \\\\ t=7",
+     "after": "x=\\x{35} \\\\ t=7",
+     "legal": "five sevens make 35"
+    },
+    {
+     "do": "Recover the bottom amount from the same scale.",
+     "kind": "rewrite",
+     "before": "x=35 \\\\ \\x{t=7}",
+     "after": "x=35 \\\\ \\x{y=9(7)}",
+     "legal": "with $y=9t$, multiplying the scale by 9 gives the bottom amount"
+    },
+    {
+     "do": "Count the nine parts.",
+     "kind": "evaluate",
+     "before": "x=35 \\\\ y=\\x{9(7)}",
+     "after": "x=35 \\\\ y=\\x{63}",
+     "legal": "nine sevens make 63"
+    }
+   ],
+   "end": "Both conditions hold: $35/63=5/9$ and $63-35=28$."
+  },
+  {
+   "title": "Find a value without finding the scale",
+   "problem": "You know $\\frac{x}{y}=\\frac{4}{7}$, with no stated size. Find $q=\\frac{2x+y}{y-x}$. Write $x=4t$ and $y=7t$. The original ratio needs $y\\ne0$, so the scale cannot be zero. The new denominator is $y-x=7t-4t=3t$, which is also nonzero.",
+   "given": "t\\ne0",
+   "answers": [
+    {
+     "x": "4t",
+     "y": "7t",
+     "q": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Substitute in every place, keeping the order of the difference.",
+     "kind": "plug in",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\frac{2\\x{x}+\\x{y}}{\\x{y}-\\x{x}}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\frac{2\\x{(4t)}+\\x{7t}}{\\x{7t}-\\x{4t}}",
+     "legal": "the first two rows give $x=4t$ and $y=7t$ for the same nonzero $t$"
+    },
+    {
+     "do": "Double the four parts.",
+     "kind": "evaluate",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\frac{\\x{2(4t)}+7t}{7t-4t}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\frac{\\x{8t}+7t}{7t-4t}",
+     "legal": "twice four parts makes eight parts"
+    },
+    {
+     "do": "Collect the whole numerator.",
+     "kind": "evaluate",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\frac{\\x{8t+7t}}{7t-4t}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\frac{\\x{15t}}{7t-4t}",
+     "legal": "both terms count parts with the same value $t$"
+    },
+    {
+     "do": "Collect the whole denominator.",
+     "kind": "evaluate",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\frac{15t}{\\x{7t-4t}}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\frac{15t}{\\x{3t}}",
+     "legal": "seven parts minus four parts leaves three parts"
+    },
+    {
+     "do": "Cancel the common factor.",
+     "kind": "cancel",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\x{\\frac{15t}{3t}}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\x{\\frac{15}{3}}",
+     "legal": "the entire numerator and denominator have the factor $t$ and $t\\ne0$"
+    },
+    {
+     "do": "Divide the part counts.",
+     "kind": "evaluate",
+     "before": "x=4t \\\\ y=7t \\\\ q=\\x{\\frac{15}{3}}",
+     "after": "x=4t \\\\ y=7t \\\\ q=\\x{5}",
+     "legal": "three times five is fifteen"
+    }
+   ],
+   "end": "Even at $t=-2$, the original ratio is $(-8)/(-14)=4/7$ and the requested quotient is $(-30)/(-6)=5$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the missing top entry in $\\frac{x}{54}=\\frac{7}{9}$.",
+   "lines": [
+    "\\frac{x}{54}=\\frac{7}{9}",
+    "\\x{x=7\\cdot\\frac{54}{9}}",
+    "x=7\\cdot6",
+    "x=42"
+   ],
+   "move": "The bottom entry is known. Divide it by nine to find the size of one part.",
+   "answers": [
+    {
+     "x": "42"
+    }
+   ]
+  },
+  {
+   "problem": "Find the missing bottom entry in $\\frac{32}{y}=\\frac{8}{13}$, with $y\\ne0$.",
+   "lines": [
+    "\\frac{32}{y}=\\frac{8}{13}",
+    "\\x{8y=13\\cdot32}",
+    "y=13\\cdot\\frac{32}{8}",
+    "y=13\\cdot4",
+    "y=52"
+   ],
+   "move": "Cross multiply: $8$ multiplies $y$, and $13$ multiplies $32$. Then divide by $8$ to see the scale $32/8$ from the top entries.",
+   "answers": [
+    {
+     "y": "52"
+    }
+   ]
+  },
+  {
+   "problem": "You have 65 beads, all amber or blue. The count ratio of amber to blue is $6:7$. How many beads of each color do you have?",
+   "lines": [
+    "a=6t \\\\ b=7t \\\\ 6t+7t=65",
+    "a=6t \\\\ b=7t \\\\ \\x{13t}=65",
+    "a=6t \\\\ b=7t \\\\ t=5",
+    "a=6(5) \\\\ b=7(5) \\\\ t=5",
+    "a=30 \\\\ b=35 \\\\ t=5"
+   ],
+   "move": "Name the unknowns: $t$ is the number of beads per part, $a$ is the amber count, and $b$ is the blue count. A total calls for adding the parts.",
+   "answers": [
+    {
+     "a": "30",
+     "b": "35",
+     "t": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Two signed readings are $5t$ and $12t$. The first minus the second is 21. Find the scale.",
+   "lines": [
+    "5t-12t=21",
+    "\\x{-7t}=21",
+    "t=\\frac{21}{-7}",
+    "t=-3"
+   ],
+   "move": "Keep the stated order. A positive difference here needs a negative scale.",
+   "answers": [
+    {
+     "t": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "A strip has length $11t$ centimeters and width $4t$ centimeters. The width is 6 centimeters. Find its length $l$.",
+   "lines": [
+    "l=11t \\\\ 4t=6",
+    "l=11t \\\\ \\x{t=\\frac{6}{4}}",
+    "l=11t \\\\ t=\\frac{3}{2}",
+    "l=11\\left(\\frac{3}{2}\\right) \\\\ t=\\frac{3}{2}",
+    "l=\\frac{33}{2} \\\\ t=\\frac{3}{2}"
+   ],
+   "move": "Match the width to four parts. One part need not be a whole centimeter.",
+   "answers": [
+    {
+     "l": "33/2",
+     "t": "3/2"
+    }
+   ]
+  },
+  {
+   "problem": "Simplify $\\frac{11t+6t}{11t-6t}$.",
+   "given": "t\\ne0",
+   "lines": [
+    "\\frac{11t+6t}{11t-6t}",
+    "\\frac{\\x{17t}}{11t-6t}",
+    "\\frac{17t}{5t}",
+    "\\frac{17}{5}"
+   ],
+   "move": "The repeated term $11t$ is inside a sum and a difference. Collect each first. The original denominator is $5t$, which is nonzero here.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "cross-multiply",
+  "substitute",
+  "like-terms",
+  "both-divide",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "Find $p$ if $\\frac{p}{56}=\\frac{3}{7}$.",
+   "level": "easy",
+   "hints": [
+    "Which number in $\\frac{3}{7}$ plays the same role as $56$ in $\\frac{p}{56}$?",
+    "How many groups of 7 fit into 56?"
+   ],
+   "answer": "One part is $56/7=8$, so $p=24$.",
+   "check": "\\frac{p}{56}=\\frac{3}{7}",
+   "answers": [
+    {
+     "p": "24"
+    }
+   ]
+  },
+  {
+   "problem": "Find $q$ if $\\frac{45}{q}=\\frac{9}{14}$. The denominator $q$ must be nonzero.",
+   "level": "easy",
+   "hints": [
+    "This time you know the top amount.",
+    "Find the multiplier that takes 9 to 45. Apply it to the matching bottom entry."
+   ],
+   "answer": "The scale is 5, so $q=14(5)=70$.",
+   "check": "\\frac{45}{q}=\\frac{9}{14}",
+   "answers": [
+    {
+     "q": "70"
+    }
+   ]
+  },
+  {
+   "problem": "Two lengths in centimeters satisfy $\\frac{u}{v}=\\frac{8}{11}$ and $u+v=76$. Find both lengths.",
+   "level": "medium",
+   "hints": [
+    "Does 76 measure one length or both together?",
+    "Draw eight parts and eleven more. How many parts does 76 cover?"
+   ],
+   "answer": "Each part is $76/19=4$ centimeters, so $u=32$ and $v=44$.",
+   "check": "\\frac{u}{v}=\\frac{8}{11} \\\\ u+v=76",
+   "answers": [
+    {
+     "u": "32",
+     "v": "44"
+    }
+   ]
+  },
+  {
+   "problem": "Find the signed readings $r$ and $s$ if $\\frac{r}{s}=\\frac{3}{10}$ and $r-s=49$, with $s\\ne0$.",
+   "level": "medium",
+   "hints": [
+    "Keep the order of subtraction even if the coefficient is negative.",
+    "Write the difference using three parts first and ten parts second."
+   ],
+   "answer": "The difference is $-7t=49$, so $t=-7$, $r=-21$ and $s=-70$.",
+   "check": "\\frac{r}{s}=\\frac{3}{10} \\\\ r-s=49",
+   "answers": [
+    {
+     "r": "-21",
+     "s": "-70"
+    }
+   ]
+  },
+  {
+   "problem": "Two nonzero amounts are in the ratio $5:2$. What fraction of their sum is three times the first amount minus the second amount?",
+   "given": "t\\ne0",
+   "level": "medium",
+   "hints": [
+    "Which part of the numerator does the 3 multiply?",
+    "Collect the denominator and check that it is nonzero before you cancel."
+   ],
+   "answer": "The denominator is $7t\\ne0$. The numerator is $15t-2t=13t$, so the quotient is $13/7$.",
+   "check": [
+    "\\frac{3(5t)-2t}{5t+2t}",
+    "\\frac{13}{7}"
+   ]
+  },
+  {
+   "problem": "The first tray starts with $x$ buttons and the second with $y$ buttons. The ratio of the first count to the second is $5:11$. After you add 18 buttons to each tray, the ratio is $7:13$. How many buttons were on each tray at first?",
+   "level": "contest",
+   "check": "\\frac{x}{y}=\\frac{5}{11} \\\\ \\frac{x+18}{y+18}=\\frac{7}{13}",
+   "answers": [
+    {
+     "x": "45",
+     "y": "99"
+    }
+   ],
+   "hints": [
+    "What happens to the gap between the trays when both receive 18 buttons?",
+    "Count the gap in parts before and after. What does that tell you about the two part sizes?"
+   ],
+   "answer": "The gap stays fixed. It is six parts in each ratio, so the part size stays fixed too. The first tray gains two parts, giving $2t=18$. Thus $x=45$ and $y=99$.",
+   "think": {
+    "understand": [
+     "When you add 18 to both $x$ and $y$, what happens to $y-x$?",
+     "The two additions cancel in the difference: $(y+18)-(x+18)=y-x$."
+    ],
+    "plan": [
+     "What do the counts $5,11$ and $7,13$ tell you about that unchanged gap?",
+     "Both ratios put six parts in the gap. Compare the sizes of those parts."
+    ],
+    "carry": [
+     "Why can you read the change from 5 parts to 7 parts as two parts of one size?",
+     "If the old size is $t$ and the new size is $s$, the fixed gap gives $6t=6s$. Dividing by 6 gives $t=s$."
+    ],
+    "look": [
+     "If each tray received 24 buttons instead of 18, which starting counts would give the same two ratios?",
+     "Two parts would be 24, so one would be 12. The trays would start at 60 and 132. Adding 24 gives 84 and 156, in the ratio $7:13$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You know $x/y=6/11$ and $y\\ne0$. Which description produces exactly the allowed pairs?",
+   "choices": [
+    "Use $x=11t$ and $y=6t$ with $t\\ne0$.",
+    "Use $x=6t$ and $y=11t$ with $t\\ne0$.",
+    "Use $x=6t$ and $y=11s$ with any independent nonzero $s$ and $t$.",
+    "Use $x=6t$ and $y=11t$ with any $t$, including zero."
+   ],
+   "right": 2,
+   "why": "Set $t=y/11$. The bottom amount fixes the scale for both entries. Reversing them changes the ratio, independent scales need not match, and zero would leave the ratio undefined."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which equation uses the given gap?",
+   "problem": "The two amounts are $8t$ and $13t$. The second exceeds the first by 45.",
+   "choices": [
+    "$21t=45$",
+    "$-5t=45$",
+    "$5t=45$",
+    "$13t=45$"
+   ],
+   "right": 3,
+   "why": "Subtract in the stated order: $13t-8t=5t$. The 45 measures five parts."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does the whole fraction simplify to?",
+   "problem": "$\\frac{9t+4t}{9t-4t}$ with $t\\ne0$",
+   "choices": [
+    "$-1$",
+    "$\\frac{5}{13}$",
+    "$\\frac{13t}{5}$",
+    "$\\frac{13}{5}$"
+   ],
+   "right": 4,
+   "why": "The numerator is $13t$ and the denominator is $5t\\ne0$. You can cancel the factor $t$. Crossing out the $9t$ terms across addition and subtraction would give the wrong value $-1$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the top amount?",
+   "problem": "$x/y=7/12$ and $y=-36$",
+   "choices": [
+    "$-21$",
+    "$21$",
+    "$-3$",
+    "$-\\frac{432}{7}$"
+   ],
+   "right": 1,
+   "why": "The bottom amount gives $t=-36/12=-3$. The top amount is seven parts, so $x=7(-3)=-21$."
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "kind": "section",
+ "section": "16.4",
+ "topic": "Floor and Ceiling",
+ "skill": "find the integers just below and just above a number, allowing equality",
+ "goal": "Find the floor and ceiling of a real number, then draw the step for either function at a given integer height.",
+ "useful": {
+  "why": "At $5.3$, the nearest integer is $5$. But if you need an integer at least as large as $5.3$, choosing $5$ leaves you short. The side you need matters more than the distance.",
+  "when": "Look for a request for the greatest integer at or below a value, or the least integer at or above it. The words “at or” let you keep an integer you have already reached.",
+  "where": [
+   [
+    "Timing",
+    "A camera records at every integer second. If a light comes on at $18.8$ seconds, the last frame at or before that instant is the one at $18$ seconds."
+   ],
+   [
+    "Temperature",
+    "A controller accepts every integer setting from $-20$ to $20$ degrees. If the setting must be at least $-6.4$ degrees, the lowest allowed setting is $-6$ degrees."
+   ],
+   [
+    "Mapping",
+    "A map has vertical grid lines at every integer coordinate. At $x=-8.1$, the grid line at or immediately to your left is $x=-9$."
+   ]
+  ],
+  "without": "Rounding tells you which integer is closest. It does not tell you whether that integer is on the side you need."
+ },
+ "idea": "\\p{floor}{\\lfloor x\\rfloor=n}\\iff\\p{fb}{n\\le x<n+1}\\qquad\\p{ceil}{\\lceil x\\rceil=n}\\iff\\p{cb}{n-1<x\\le n}",
+ "inwords": "Read $n$ as an integer. For the floor, start at $n$ and stop just before the next integer. For the ceiling, start just after the previous integer and include $n$.",
+ "pieces": [
+  {
+   "id": "floor",
+   "tex": "\\p{floor}{\\lfloor x\\rfloor=n}",
+   "name": "floor",
+   "means": "The greatest integer at or below $x$ is $n$. The little feet on the brackets sit at the bottom."
+  },
+  {
+   "id": "fb",
+   "tex": "\\p{fb}{n\\le x<n+1}",
+   "name": "floor bounds",
+   "means": "You have reached $n$ but have not reached the next integer."
+  },
+  {
+   "id": "ceil",
+   "tex": "\\p{ceil}{\\lceil x\\rceil=n}",
+   "name": "ceiling",
+   "means": "The least integer at or above $x$ is $n$. The little caps on the brackets sit at the top."
+  },
+  {
+   "id": "cb",
+   "tex": "\\p{cb}{n-1<x\\le n}",
+   "name": "ceiling bounds",
+   "means": "You are past the integer before $n$ but no farther than $n$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "floor",
+   "from": [
+    "fb"
+   ],
+   "how": "Read the included left endpoint. No larger integer fits below or at $x$, since the next one is already too large."
+  },
+  {
+   "to": "ceil",
+   "from": [
+    "cb"
+   ],
+   "how": "Read the included right endpoint. No smaller integer fits above or at $x$, since the previous one is already too small."
+  }
+ ],
+ "back": [
+  {
+   "to": "fb",
+   "from": [
+    "floor"
+   ],
+   "how": "Draw a horizontal segment at height $n$ from $x=n$ to $x=n+1$. Fill the left dot and leave the right dot open."
+  },
+  {
+   "to": "cb",
+   "from": [
+    "ceil"
+   ],
+   "how": "Draw a horizontal segment at height $n$ from $x=n-1$ to $x=n$. Leave the left dot open and fill the right dot."
+  }
+ ],
+ "links": [
+  {
+   "to": "12.1",
+   "why": "A strict inequality gives an open dot. An inequality that allows equality gives a filled dot."
+  },
+  {
+   "to": "16.1",
+   "why": "Each piece has a constant output. At an integer input, the filled dot shows which step gives the output."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Place 5.3 between two ticks",
+   "problem": "Find the floor and ceiling of $5.3$. You can compare all three numbers in tenths.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the middle number as a decimal.",
+     "kind": "evaluate",
+     "before": "\\frac{50}{10}<\\x{\\frac{53}{10}}<\\frac{60}{10}",
+     "after": "\\frac{50}{10}<\\x{5.3}<\\frac{60}{10}",
+     "legal": "fifty three tenths is five and three tenths"
+    },
+    {
+     "do": "Read the tick to the left.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{50}{10}}<5.3<\\frac{60}{10}",
+     "after": "\\x{5}<5.3<\\frac{60}{10}",
+     "legal": "fifty tenths make five"
+    },
+    {
+     "do": "Read the tick to the right.",
+     "kind": "evaluate",
+     "before": "5<5.3<\\x{\\frac{60}{10}}",
+     "after": "5<5.3<\\x{6}",
+     "legal": "sixty tenths make six",
+     "then": "There is no integer between $5$ and $6$. The floor is $5$ and the ceiling is $6$, even though $5$ is closer."
+    }
+   ],
+   "end": "Check the ticks in tenths: $50<53<60$."
+  },
+  {
+   "title": "Keep the negative ticks in order",
+   "problem": "Find the floor and ceiling of $-2.7$. Start with the positive comparison $2<2.7<3$ and take opposites.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Negate all three numbers and reverse both signs.",
+     "kind": "rewrite",
+     "before": "\\x{2<2.7<3}",
+     "after": "\\x{-2>-2.7>-3}",
+     "legal": "multiplication by a negative number reverses each strict inequality"
+    },
+    {
+     "do": "Read the same comparison from left to right on the number line.",
+     "kind": "rewrite",
+     "before": "\\x{-2>-2.7>-3}",
+     "after": "\\x{-3<-2.7<-2}",
+     "legal": "reading a greater than comparison backwards gives a less than comparison",
+     "then": "The left tick gives the floor, $-3$. The right tick gives the ceiling, $-2$. Dropping the decimal part would put you on the right tick."
+    }
+   ],
+   "end": "Check by taking opposites again: $-3<-2.7<-2$ gives back $2<2.7<3$."
+  },
+  {
+   "title": "One integer on two graphs",
+   "problem": "Find both values at $-3$ itself. Check whether that input belongs to each step at height $-3$. Then draw the two steps on separate axes.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Find the next integer for the floor step.",
+     "kind": "evaluate",
+     "before": "-3\\le-3<\\x{-3+1} \\\\ -3-1<-3\\le-3",
+     "after": "-3\\le-3<\\x{-2} \\\\ -3-1<-3\\le-3",
+     "legal": "one tick to the right of negative three is negative two",
+     "then": "The input $-3$ passes the floor test. So does every $x$ with $-3\\le x<-2$. Draw that horizontal segment at height $-3$. Fill the dot at $(-3,-3)$ and leave $(-2,-3)$ open."
+    },
+    {
+     "do": "Find the previous integer for the ceiling step.",
+     "kind": "evaluate",
+     "before": "-3\\le-3<-2 \\\\ \\x{-3-1}<-3\\le-3",
+     "after": "-3\\le-3<-2 \\\\ \\x{-4}<-3\\le-3",
+     "legal": "one tick to the left of negative three is negative four",
+     "then": "The input $-3$ also passes the ceiling test. This segment has height $-3$ for $-4<x\\le-3$. Leave the dot at $(-4,-3)$ open and fill the dot at $(-3,-3)$."
+    }
+   ],
+   "end": "At input $-3$, both original bounds hold: $-3\\le-3<-3+1$ and $-3-1<-3\\le-3$, so both values are $-3$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the floor of $8.96$ by checking the ticks in hundredths.",
+   "lines": [
+    "\\frac{800}{100}<8.96<\\frac{900}{100}",
+    "\\x{8}<8.96<\\frac{900}{100}",
+    "8<8.96<\\x{9}"
+   ],
+   "move": "You need the tick below $8.96$, even though the tick above it is nearer. Read the left bound first.",
+   "answers": []
+  },
+  {
+   "problem": "Find the ceiling of $-\\frac{17}{4}$ by comparing quarters.",
+   "lines": [
+    "\\frac{-20}{4}<-\\frac{17}{4}<\\frac{-16}{4}",
+    "\\frac{-20}{4}<-\\frac{17}{4}<\\x{-4}",
+    "\\x{-5}<-\\frac{17}{4}<-4"
+   ],
+   "move": "The denominators already match. Read the right bound first because you need the integer above the fraction.",
+   "answers": []
+  },
+  {
+   "problem": "Find both values of $-0.04$. You know $0<0.04<1$.",
+   "lines": [
+    "0<0.04<1",
+    "\\x{0>-0.04>-1}",
+    "\\x{-1<-0.04<0}"
+   ],
+   "move": "Take opposites to locate the negative input. Zero stays where it is, but the order reverses. Read the floor on the left and the ceiling on the right.",
+   "answers": []
+  },
+  {
+   "problem": "Find the floor and ceiling of $\\frac{77}{7}$. Check whether the input lands on a tick.",
+   "lines": [
+    "\\frac{77}{7}=11",
+    "\\x{11}=11",
+    "\\x{11\\le11<12} \\\\ \\x{10<11\\le11}"
+   ],
+   "move": "Divide first: $77=7\\cdot11$. Use the quotient as the included tick in each test. The floor test looks one tick to its right. The ceiling test looks one tick to its left. Both values are $11$.",
+   "answers": []
+  },
+  {
+   "problem": "A clock shows every integer second, including zero. A sound starts thirteen and a quarter seconds after zero. What is the first clock mark at or after its start?",
+   "lines": [
+    "m=13+1 \\\\ 13<13+\\frac{1}{4}\\le m",
+    "m=13+1 \\\\ 13<13+\\x{0.25}\\le m",
+    "m=13+1 \\\\ 13<\\x{13.25}\\le m",
+    "m=\\x{14} \\\\ 13<13.25\\le m"
+   ],
+   "move": "Call the mark you want $m$. The sound starts partway through the second after $13$, so try the mark one second later. Check that the sound starts after the previous mark and no later than $m$.",
+   "answers": [
+    {
+     "m": "14"
+    }
+   ]
+  },
+  {
+   "problem": "The floor of $x+0.6$ is $17$. Find the endpoints $a$ and $b$ of the interval $a\\le x<b$.",
+   "lines": [
+    "a+0.6=17 \\\\ b+0.6=18",
+    "\\x{a=17-0.6} \\\\ b+0.6=18",
+    "a=17-0.6 \\\\ \\x{b=18-0.6}",
+    "a=\\x{16.4} \\\\ b=\\x{17.4}"
+   ],
+   "move": "Use $17\\le x+0.6<18$. The shifted endpoints are $17$ and $18$, even though the right endpoint is open. Subtract the offset to find each original endpoint.",
+   "answers": [
+    {
+     "a": "16.4",
+     "b": "17.4"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "flip-sign",
+  "substitute",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Find the floor and ceiling of $14.82$.",
+   "level": "easy",
+   "hints": [
+    "Which two ticks would you label on either side of $14.82$?",
+    "Write those tick values in hundredths. Does either equal the input?"
+   ],
+   "answer": "$14<14.82<15$, so the floor is $14$ and the ceiling is $15$.",
+   "check": [
+    "\\frac{1400}{100}<14.82<\\frac{1500}{100}",
+    "14<14.82<15"
+   ]
+  },
+  {
+   "problem": "Find the floor of $-\\frac{23}{5}$.",
+   "level": "easy",
+   "hints": [
+    "Which two consecutive multiples of five bracket $-23$?",
+    "Read the smaller of the two integer quotients. It should be to the left of the input."
+   ],
+   "answer": "$-5<-\\frac{23}{5}<-4$, so the floor is $-5$.",
+   "check": [
+    "\\frac{-25}{5}<-\\frac{23}{5}<\\frac{-20}{5}",
+    "-5<-\\frac{23}{5}<-4"
+   ]
+  },
+  {
+   "problem": "Find both values of $-\\frac{91}{7}$.",
+   "level": "easy",
+   "hints": [
+    "Does the numerator divide exactly by the denominator?",
+    "Check the equality end of each step before you move to another tick."
+   ],
+   "answer": "Both are $-13$. The quotient is already an integer.",
+   "check": [
+    "-13\\le-\\frac{91}{7}<-12 \\\\ -14<-\\frac{91}{7}\\le-13",
+    "-13\\le-13<-12 \\\\ -14<-13\\le-13"
+   ]
+  },
+  {
+   "problem": "Sketch the ceiling step at height $-11$. Call its left and right input coordinates $a$ and $b$. Label both endpoints and say which dot is filled.",
+   "level": "medium",
+   "hints": [
+    "The height tells you the least integer at or above each input on the step.",
+    "Test the integer one tick to the left as an input. Would its ceiling still be $-11$?"
+   ],
+   "answer": "The bounds are $-11-1<x\\le-11$, so $a=-12$ and $b=-11$. Draw a horizontal segment. Leave $(-12,-11)$ open and fill $(-11,-11)$.",
+   "check": "a=b-1 \\\\ b=-11",
+   "answers": [
+    {
+     "a": "-12",
+     "b": "-11"
+    }
+   ]
+  },
+  {
+   "problem": "Find the interval of inputs for which the floor of $-2x$ is $7$. Call the included endpoint $a$ and the excluded endpoint $b$. Which is on the right?",
+   "level": "medium",
+   "hints": [
+    "Put the whole input between the bounds for height $7$.",
+    "When you divide all three parts by a negative number, what happens to each comparison?"
+   ],
+   "answer": "From $7\\le-2x<8$ you get $-\\frac{7}{2}\\ge x>-4$. In increasing order this is $-4<x\\le-\\frac{7}{2}$. The included endpoint $a=-\\frac{7}{2}$ is on the right. The excluded endpoint $b=-4$ is on the left.",
+   "check": "-2a=7 \\\\ -2b=7+1",
+   "answers": [
+    {
+     "a": "-\\frac{7}{2}",
+     "b": "-4"
+    }
+   ]
+  },
+  {
+   "problem": "The floor of $2x$ is $18$. The ceiling of $x+4$ is $13$. Find every possible $x$.",
+   "level": "exam",
+   "hints": [
+    "Write one interval for each of the two different inputs.",
+    "Put both intervals in terms of $x$ and mark their open and filled endpoints. Which inputs belong to both?"
+   ],
+   "answer": "The floor gives $9\\le x<9.5$. The ceiling gives $8<x\\le9$. Their only common point is $x=9$.",
+   "check": "18\\le2x<19 \\\\ 12<x+4\\le13",
+   "answers": [
+    {
+     "x": "9"
+    }
+   ],
+   "think": {
+    "understand": [
+     "Which expression goes into the floor that gives $18$, and which goes into the ceiling that gives $13$?",
+     "The floor takes $2x$. The ceiling takes $x+4$. Both conditions must hold for the same $x$."
+    ],
+    "plan": [
+     "How could you put the step at $18$ and the step at $13$ on one number line?",
+     "Divide the floor bounds by two and subtract four from the ceiling bounds. Now both intervals describe $x$."
+    ],
+    "carry": [
+     "Why keep $9$ when the intervals lie on opposite sides of it?",
+     "The floor interval includes its left endpoint $9$. The ceiling interval includes its right endpoint $9$."
+    ],
+    "look": [
+     "What if the ceiling of $x+4$ were $12$ instead?",
+     "Then $11<x+4\\le12$, so $7<x\\le8$. None of that interval reaches the floor interval $9\\le x<9.5$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Which rule finds the floor of every real input $x$, including negative numbers and integers?",
+   "choices": [
+    "Choose the nearest integer, taking the smaller one in a tie.",
+    "Drop any digits after the decimal point.",
+    "Choose the integer $n$ with $n\\le x<n+1$.",
+    "Choose the integer $n$ with $n<x\\le n+1$."
+   ],
+   "right": 3,
+   "why": "The left equality lets you keep $x$ when it is an integer. The strict upper bound means the next integer is already too large."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which pair gives the floor first and the ceiling second?",
+   "problem": "$-7.18$",
+   "choices": [
+    "$(-7,-6)$",
+    "$(-8,-7)$",
+    "$(-7,-7)$",
+    "$(-7,-8)$"
+   ],
+   "right": 2,
+   "why": "Read the ticks in increasing order: $-8<-7.18<-7$. Dropping the decimal part gives the ceiling here."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which dot belongs to the ceiling step at height $6$?",
+   "problem": "Test the two ends of the segment.",
+   "choices": [
+    "A filled dot at $(5,6)$",
+    "An open dot at $(6,6)$",
+    "A filled dot at $(7,6)$",
+    "A filled dot at $(6,6)$"
+   ],
+   "right": 4,
+   "why": "The inputs are $5<x\\le6$. The left dot is open. The right dot is filled because the ceiling of $6$ is $6$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the ceiling minus the floor at this input?",
+   "problem": "$x=-19$",
+   "choices": [
+    "$0$",
+    "$1$",
+    "$-1$",
+    "$2$"
+   ],
+   "right": 1,
+   "why": "The input is an integer. Both functions give $-19$, so the difference is $-19-(-19)=0$."
+  }
+ ]
+}

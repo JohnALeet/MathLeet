@@ -24,6 +24,7 @@ import os
 import re
 import secrets
 import sys
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +45,13 @@ def check(plan):
     need(kind in ("overview", "steps", "section", "mixed") and plan.get("topic"), "a plan needs a topic, and kind overview, steps or section")
     if kind == "section":
         section.check(plan)
+        if "lean" in plan:
+            from make_facet import prepare_lean
+            part = plan["lean"]
+            prepare_lean({"lean": part, "symbols": []})
+            for line in part["lines"]:
+                line["means"] = escape(line["means"])
+            part["blank"]["hint"] = escape(part["blank"]["hint"])
     elif kind == "mixed":
         section.check_mixed(plan)
     elif kind == "overview":
@@ -67,7 +75,7 @@ if __name__ == "__main__":
     source = Path(sys.argv[1])
     need(re.fullmatch(r"[a-z0-9-]{1,60}", source.stem), "name the file in small letters, digits and dashes")
     plan = json.loads(source.read_text(encoding="utf-8"))
-    out = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "plans" / f"{source.stem}.html"
+    out = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "plans" / f"{source.stem}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(plan, ensure_ascii=False, indent=1)
     check(plan)
@@ -88,6 +96,12 @@ if __name__ == "__main__":
         for shown, p in zip(page["parts"], plan["parts"]):
             shown.update(skill=p["skill"], ask=p["ask"])
     html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*JARGON*/", (HERE.parent / "facet" / "jargon.js").read_text(encoding="utf-8"))
+    # Keep complex drawing code out of all other lessons.
+    if (page.get("graph") or {}).get("plane") != "complex":
+        html = re.sub(r"/\*COMPLEX\*/.*?/\*END_COMPLEX\*/", "", html, flags=re.S)
+    extra = page.get("kind") == "section" and page.get("lean")
+    for marker, file in (("/*LEAN_STYLE*/", "lean.css"), ("/*LEAN_READING*/", "lean.js")):
+        html = html.replace(marker, (HERE / file).read_text(encoding="utf-8") if extra else "")
     html = html.replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("/*REWRITES*/", (HERE.parent / "algebra" / "rewrites.js").read_text(encoding="utf-8") if page.get("rewrites") else "").replace("__PLAN__", json.dumps(page, ensure_ascii=False).replace("<", "\\u003c"))
     if source.resolve() != out.with_suffix(".json").resolve():   # a lesson that comes with the program: its questions count from data/plans too
         out.with_suffix(".json").write_text(raw, encoding="utf-8")

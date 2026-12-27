@@ -1,0 +1,763 @@
+{
+ "kind": "section",
+ "section": "19.4",
+ "topic": "Cyclic Functions",
+ "skill": "follow an input until it returns, then solve for the outputs",
+ "goal": "Trace the visits in order, write one equation at each input, and match each answer to its input.",
+ "useful": {
+  "why": "One visit may tell you only a sum of two outputs. At the next visit, one of those outputs appears again. When you return to the start, you can close the last equation with a name you already have.",
+  "when": "Look at the input inside the second function. Try using it as the input for the whole equation. If the inputs come back to the start, keep the equations from those visits together.",
+  "where": [
+   [
+    "Shift planning",
+    "Three crews repeat in the same order. If each crew has a fixed size and you know the headcount for each pair of consecutive crews, you can recover each crew's size."
+   ],
+   [
+    "Color measurement",
+    "A test card has three patches in a ring. A meter reports the exact mean brightness of each neighboring pair. Double each reading to get a pair sum, then find the three individual brightnesses."
+   ],
+   [
+    "Audio",
+    "A mixer reports left plus twice right on one meter and right plus twice left on another. If both readings come from the same sample and neither clips, you can recover the two sample values."
+   ]
+  ],
+  "without": "You might give the returning output a fresh letter. Then the last equation would lose its link to the first."
+ },
+ "idea": "\\p{rule}{f(x)+2f(-x)=9+x}\\qquad\\p{visit}{4\\to-4\\to4}\\qquad\\p{names}{a=f(4),\\ b=f(-4)}\\qquad\\p{rows}{\\begin{aligned}a+2b&=13\\\\b+2a&=5\\end{aligned}}",
+ "inwords": "Suppose $f(x)+2f(-x)=9+x$ for every real $x$. At $4$ the total is $9+4=13$. At $-4$ it is $9-4=5$. The rule doubles the next output each time. On the second visit that next output is $a$ again, because $-(-4)=4$.",
+ "pieces": [
+  {
+   "id": "rule",
+   "tex": "f(x)+2f(-x)=9+x",
+   "name": "the rule at each visit",
+   "means": "At every real input, add the current output to twice the output at the opposite input. The total is nine plus the current input."
+  },
+  {
+   "id": "visit",
+   "tex": "4\\to-4\\to4",
+   "name": "the visits",
+   "means": "Change the sign of the current input until you reach the starting input again."
+  },
+  {
+   "id": "names",
+   "tex": "a=f(4),\\ b=f(-4)",
+   "name": "the output names",
+   "means": "Give each distinct input one output name. Keep that name on every visit."
+  },
+  {
+   "id": "rows",
+   "tex": "a+2b=13 \\\\ b+2a=5",
+   "name": "the visit equations",
+   "means": "Use the same rule at each input. Here the next output always has coefficient 2."
+  },
+  {
+   "id": "values",
+   "tex": "a=-1 \\\\ b=7",
+   "name": "the output values",
+   "means": "These numbers satisfy both visit equations in the order you wrote them."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "visit"
+   ],
+   "to": "names",
+   "how": "Read the inputs from left to right. Write a name only when you meet an input for the first time."
+  },
+  {
+   "from": [
+    "rule",
+    "visit",
+    "names"
+   ],
+   "to": "rows",
+   "how": "At $4$, double $b$ and use $9+4$ for the total. At $-4$, double $a$ and use $9+(-4)$ for the total."
+  },
+  {
+   "from": [
+    "rows"
+   ],
+   "to": "values",
+   "how": "Double the second row and subtract the first. Solve for the one letter left, then use either original row for the other."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "values",
+    "names"
+   ],
+   "to": "rows",
+   "how": "Put each value where its letter stands. Check both totals, since swapping the values changes the totals."
+  },
+  {
+   "from": [
+    "rows",
+    "names"
+   ],
+   "to": "visit",
+   "how": "Read the current and next inputs from each row. The next input in the last row should be the first input you wrote."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.3",
+   "why": "Applying the input rule again is composition. Apply it to the last input you found."
+  },
+  {
+   "to": "1.3",
+   "why": "Once two visits give two equations, elimination can remove one output."
+  },
+  {
+   "to": "1.4",
+   "why": "Three visits can give three linked equations. You can use one row in another while keeping the rest."
+  },
+  {
+   "to": "19.3",
+   "why": "In separation you can vary independent inputs. Here the current input determines the next one."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A visit that returns at once",
+   "problem": "For every real $x$, $f(x)+2f(-x)=9+x$. Find $f(0)$. Since $-0=0$, call both outputs $a$.",
+   "answers": [
+    {
+     "a": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Simplify $9+0$ on the right.",
+     "kind": "evaluate",
+     "before": "a+2a=\\x{9+0}",
+     "after": "a+2a=\\x{9}",
+     "legal": "adding zero leaves nine"
+    },
+    {
+     "do": "Count the copies of the same output.",
+     "kind": "evaluate",
+     "before": "\\x{a+2a}=9",
+     "after": "\\x{3a}=9",
+     "legal": "one copy and two more copies make three"
+    },
+    {
+     "do": "Divide by the number of copies.",
+     "kind": "both sides",
+     "before": "3a=9",
+     "after": "\\frac{3a}{\\x{3}}=\\frac{9}{\\x{3}}",
+     "op": "\\div 3",
+     "legal": "three is nonzero"
+    },
+    {
+     "do": "Read the value of one copy.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{3a}{3}}=\\x{\\frac{9}{3}}",
+     "after": "\\x{a}=\\x{3}",
+     "legal": "three divided by three is one and nine divided by three is three"
+    }
+   ],
+   "end": "Check $f(0)=3$ at the only visit: $3+2(3)=9+0$."
+  },
+  {
+   "title": "Two inputs, in opposite order",
+   "problem": "For every real $x$, $f(x)+2f(-x)=9+x$. Find $a=f(4)$ and $b=f(-4)$. Starting at $4$ gives $a+2b$; starting at $-4$ gives $b+2a$, since $-(-4)=4$.",
+   "answers": [
+    {
+     "a": "-1",
+     "b": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Work out the total at each visit.",
+     "kind": "evaluate",
+     "before": "a+2b=\\x{9+4} \\\\ b+2a=\\x{9+(-4)}",
+     "after": "a+2b=\\x{13} \\\\ b+2a=\\x{5}",
+     "legal": "the first input adds four and the second subtracts four"
+    },
+    {
+     "do": "Write the second row as a rule for $b$.",
+     "kind": "rewrite",
+     "before": "a+2b=13 \\\\ \\x{b+2a=5}",
+     "after": "a+2b=13 \\\\ \\x{b=5-2a}",
+     "legal": "subtracting $2a$ from both sides preserves equality"
+    },
+    {
+     "do": "Use that rule in the first row.",
+     "kind": "plug in",
+     "before": "a+2\\x{b}=13 \\\\ b=5-2a",
+     "after": "a+2\\x{(5-2a)}=13 \\\\ b=5-2a",
+     "legal": "the second row gives the value of $b$"
+    },
+    {
+     "do": "Multiply the whole bracket by two.",
+     "kind": "expand",
+     "before": "a+\\x{2(5-2a)}=13 \\\\ b=5-2a",
+     "after": "a+\\x{10-4a}=13 \\\\ b=5-2a",
+     "legal": "two multiplies both terms"
+    },
+    {
+     "do": "Collect the copies of $a$.",
+     "kind": "evaluate",
+     "before": "\\x{a+10-4a}=13 \\\\ b=5-2a",
+     "after": "\\x{10-3a}=13 \\\\ b=5-2a",
+     "legal": "one copy minus four copies leaves minus three copies"
+    },
+    {
+     "do": "Subtract ten in the first row.",
+     "kind": "both sides",
+     "before": "10-3a=13 \\\\ b=5-2a",
+     "after": "10-3a\\x{-10}=13\\x{-10} \\\\ b=5-2a",
+     "legal": "the same number is subtracted from both sides",
+     "op": "-10"
+    },
+    {
+     "do": "Work out what remains.",
+     "kind": "evaluate",
+     "before": "\\x{10-3a-10}=\\x{13-10} \\\\ b=5-2a",
+     "after": "\\x{-3a}=\\x{3} \\\\ b=5-2a",
+     "legal": "the tens cancel on the left and the difference on the right is three"
+    },
+    {
+     "do": "Divide by the coefficient of $a$.",
+     "kind": "both sides",
+     "before": "-3a=3 \\\\ b=5-2a",
+     "after": "\\frac{-3a}{\\x{-3}}=\\frac{3}{\\x{-3}} \\\\ b=5-2a",
+     "legal": "minus three is nonzero",
+     "op": "\\div(-3)"
+    },
+    {
+     "do": "Reduce the quotients.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{-3a}{-3}}=\\x{\\frac{3}{-3}} \\\\ b=5-2a",
+     "after": "\\x{a}=\\x{-1} \\\\ b=5-2a",
+     "legal": "the left quotient has coefficient one and the right quotient is negative one"
+    },
+    {
+     "do": "Use the first output in the second row.",
+     "kind": "plug in",
+     "before": "a=-1 \\\\ b=5-2\\x{a}",
+     "after": "a=-1 \\\\ b=5-2\\x{(-1)}",
+     "legal": "the first row gives the value of $a$"
+    },
+    {
+     "do": "Work out the second output.",
+     "kind": "evaluate",
+     "before": "a=-1 \\\\ b=\\x{5-2(-1)}",
+     "after": "a=-1 \\\\ b=\\x{7}",
+     "legal": "subtracting negative two adds two"
+    }
+   ],
+   "end": "In visit order, $f(4)=-1$ and $f(-4)=7$: $-1+2(7)=13$ and $7+2(-1)=5$."
+  },
+  {
+   "title": "Find where the third visit goes",
+   "problem": "For real $x$ other than $0$ and $1$, let $T(x)=\\frac{1}{1-x}$. Starting at $3$, find the next inputs up to the first return. Call them $u,v,w$ in that order.",
+   "functions": {
+    "T(x)": "\\frac{1}{1-x}"
+   },
+   "answers": [
+    {
+     "u": "-1/2",
+     "v": "2/3",
+     "w": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Start with the input you know.",
+     "kind": "plug in",
+     "before": "u=\\x{T(3)} \\\\ v=T(u) \\\\ w=T(v)",
+     "after": "u=\\x{\\frac{1}{1-3}} \\\\ v=T(u) \\\\ w=T(v)",
+     "legal": "three is in the domain of the input rule"
+    },
+    {
+     "do": "Work out the first visit.",
+     "kind": "evaluate",
+     "before": "u=\\x{\\frac{1}{1-3}} \\\\ v=T(u) \\\\ w=T(v)",
+     "after": "u=\\x{-\\frac{1}{2}} \\\\ v=T(u) \\\\ w=T(v)",
+     "legal": "the denominator is negative two"
+    },
+    {
+     "do": "Use that input next.",
+     "kind": "plug in",
+     "before": "u=-\\frac{1}{2} \\\\ v=T(\\x{u}) \\\\ w=T(v)",
+     "after": "u=-\\frac{1}{2} \\\\ v=T(\\x{-\\frac{1}{2}}) \\\\ w=T(v)",
+     "legal": "the first row gives the next input"
+    },
+    {
+     "do": "Apply the rule at negative one half.",
+     "kind": "rewrite",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\x{T(-\\frac{1}{2})} \\\\ w=T(v)",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\x{\\frac{1}{1-(-\\frac{1}{2})}} \\\\ w=T(v)",
+     "legal": "negative one half is in the domain"
+    },
+    {
+     "do": "Subtract before taking the reciprocal.",
+     "kind": "evaluate",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\frac{1}{\\x{1-(-\\frac{1}{2})}} \\\\ w=T(v)",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\frac{1}{\\x{\\frac{3}{2}}} \\\\ w=T(v)",
+     "legal": "subtracting negative one half adds one half"
+    },
+    {
+     "do": "Take the reciprocal.",
+     "kind": "evaluate",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\x{\\frac{1}{\\frac{3}{2}}} \\\\ w=T(v)",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\x{\\frac{2}{3}} \\\\ w=T(v)",
+     "legal": "two thirds times three halves is one",
+     "then": "You have reached a third input. You cannot close the cycle yet."
+    },
+    {
+     "do": "Use the third input.",
+     "kind": "plug in",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=T(\\x{v})",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=T(\\x{\\frac{2}{3}})",
+     "legal": "the second row gives the third input"
+    },
+    {
+     "do": "Apply the rule there.",
+     "kind": "rewrite",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\x{T(\\frac{2}{3})}",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\x{\\frac{1}{1-\\frac{2}{3}}}",
+     "legal": "two thirds is in the domain"
+    },
+    {
+     "do": "Work out the denominator.",
+     "kind": "evaluate",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\frac{1}{\\x{1-\\frac{2}{3}}}",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\frac{1}{\\x{\\frac{1}{3}}}",
+     "legal": "one is three thirds"
+    },
+    {
+     "do": "Take the last reciprocal.",
+     "kind": "evaluate",
+     "before": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\x{\\frac{1}{\\frac{1}{3}}}",
+     "after": "u=-\\frac{1}{2} \\\\ v=\\frac{2}{3} \\\\ w=\\x{3}",
+     "legal": "three times one third is one"
+    }
+   ],
+   "end": "Check the visits: $T(3)=-\\frac12$, $T(-\\frac12)=\\frac23$, and $T(\\frac23)=3$, so the third move returns you to the start."
+  },
+  {
+   "title": "Close the last row with the first output",
+   "problem": "For real $x$ other than $0$ and $1$, let $T(x)=\\frac{1}{1-x}$ and suppose $f(x)+f(T(x))=6x$. Find $a=f(3)$, $b=f(-\\frac12)$ and $c=f(\\frac23)$. The visits you just checked give $a+b$, then $b+c$, then $c+a$.",
+   "functions": {
+    "T(x)": "\\frac{1}{1-x}"
+   },
+   "answers": [
+    {
+     "a": "25/2",
+     "b": "11/2",
+     "c": "-17/2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the current input for each total.",
+     "kind": "evaluate",
+     "before": "a+b=\\x{6(3)} \\\\ b+c=\\x{6(-\\frac{1}{2})} \\\\ c+a=\\x{6(\\frac{2}{3})}",
+     "after": "a+b=\\x{18} \\\\ b+c=\\x{-3} \\\\ c+a=\\x{4}",
+     "legal": "each total is six times the input for its row"
+    },
+    {
+     "do": "Add the last row to the first row. Keep the last row too.",
+     "kind": "rewrite",
+     "before": "\\x{a+b}=\\x{18} \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "\\x{a+b+c+a}=\\x{18+4} \\\\ b+c=-3 \\\\ c+a=4",
+     "legal": "the last row says the amounts added are equal"
+    },
+    {
+     "do": "Find the middle pair in that sum.",
+     "kind": "plug in",
+     "before": "a+\\x{b+c}+a=18+4 \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "a+\\x{(-3)}+a=18+4 \\\\ b+c=-3 \\\\ c+a=4",
+     "legal": "the middle row gives the sum of that pair"
+    },
+    {
+     "do": "Collect the two copies of the first output and add the totals.",
+     "kind": "evaluate",
+     "before": "\\x{a+(-3)+a}=\\x{18+4} \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "\\x{2a-3}=\\x{22} \\\\ b+c=-3 \\\\ c+a=4",
+     "legal": "the two copies add and the totals on the right add"
+    },
+    {
+     "do": "Add three to both sides of the top row.",
+     "kind": "both sides",
+     "before": "2a-3=22 \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "2a-3\\x{+3}=22\\x{+3} \\\\ b+c=-3 \\\\ c+a=4",
+     "op": "+3",
+     "legal": "adding equal amounts keeps the row balanced"
+    },
+    {
+     "do": "Simplify the sums.",
+     "kind": "evaluate",
+     "before": "\\x{2a-3+3}=\\x{22+3} \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "\\x{2a}=\\x{25} \\\\ b+c=-3 \\\\ c+a=4",
+     "legal": "minus three and plus three cancel on the left and three more than twenty two is twenty five"
+    },
+    {
+     "do": "Divide the top row by two.",
+     "kind": "both sides",
+     "before": "2a=25 \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "\\frac{2a}{\\x{2}}=\\frac{25}{\\x{2}} \\\\ b+c=-3 \\\\ c+a=4",
+     "op": "\\div 2",
+     "legal": "two is nonzero"
+    },
+    {
+     "do": "Cancel the factor of two on the left.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{2a}{2}}=\\frac{25}{2} \\\\ b+c=-3 \\\\ c+a=4",
+     "after": "\\x{a}=\\frac{25}{2} \\\\ b+c=-3 \\\\ c+a=4",
+     "legal": "two divided by two is one"
+    },
+    {
+     "do": "Use the first output on the last visit.",
+     "kind": "plug in",
+     "before": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ c+\\x{a}=4",
+     "after": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ c+\\x{\\frac{25}{2}}=4",
+     "legal": "the returning input has the output in the first row"
+    },
+    {
+     "do": "Isolate the third output.",
+     "kind": "rewrite",
+     "before": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ \\x{c+\\frac{25}{2}=4}",
+     "after": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ \\x{c=4-\\frac{25}{2}}",
+     "legal": "subtracting the same fraction from both sides preserves equality"
+    },
+    {
+     "do": "Subtract in halves.",
+     "kind": "evaluate",
+     "before": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ c=\\x{4-\\frac{25}{2}}",
+     "after": "a=\\frac{25}{2} \\\\ b+c=-3 \\\\ c=\\x{-\\frac{17}{2}}",
+     "legal": "four is eight halves"
+    },
+    {
+     "do": "Use the third output in the middle row.",
+     "kind": "plug in",
+     "before": "a=\\frac{25}{2} \\\\ b+\\x{c}=-3 \\\\ c=-\\frac{17}{2}",
+     "after": "a=\\frac{25}{2} \\\\ b+\\x{(-\\frac{17}{2})}=-3 \\\\ c=-\\frac{17}{2}",
+     "legal": "the last row gives the value of $c$"
+    },
+    {
+     "do": "Isolate the second output.",
+     "kind": "rewrite",
+     "before": "a=\\frac{25}{2} \\\\ \\x{b+(-\\frac{17}{2})=-3} \\\\ c=-\\frac{17}{2}",
+     "after": "a=\\frac{25}{2} \\\\ \\x{b=-3+\\frac{17}{2}} \\\\ c=-\\frac{17}{2}",
+     "legal": "adding seventeen halves to both sides undoes the negative term"
+    },
+    {
+     "do": "Add in halves.",
+     "kind": "evaluate",
+     "before": "a=\\frac{25}{2} \\\\ b=\\x{-3+\\frac{17}{2}} \\\\ c=-\\frac{17}{2}",
+     "after": "a=\\frac{25}{2} \\\\ b=\\x{\\frac{11}{2}} \\\\ c=-\\frac{17}{2}",
+     "legal": "negative three is negative six halves"
+    }
+   ],
+   "end": "In visit order the outputs are $\\frac{25}{2},\\frac{11}{2},-\\frac{17}{2}$: the pair sums are $\\frac{36}{2}=18$, $-\\frac{6}{2}=-3$, and $\\frac{8}{2}=4$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For all real $x$, $f(x)+3f(14-x)=28$. Find $a=f(7)$.",
+   "lines": [
+    "a+3a=28",
+    "\\x{4a}=28",
+    "a=\\frac{28}{4}",
+    "a=7"
+   ],
+   "move": "Check the next input before naming a second output. Here $14-7=7$, so all four copies are copies of $a$.",
+   "answers": [
+    {
+     "a": "7"
+    }
+   ]
+  },
+  {
+   "problem": "For all real $x$, $f(x)+2f(-x)=15+x$. Start at $-2$. Find $a=f(-2)$ and $b=f(2)$.",
+   "lines": [
+    "a+2b=15+(-2) \\\\ b+2a=15+2",
+    "a+2b=\\x{13} \\\\ b+2a=\\x{17}",
+    "a=13-2b \\\\ b+2a=17",
+    "a=13-2b \\\\ b+2(13-2b)=17",
+    "a=13-2b \\\\ 26-3b=17",
+    "a=13-2b \\\\ b=3",
+    "a=7 \\\\ b=3"
+   ],
+   "move": "Start your list at the negative input named in the question. Its total goes in the row that starts with $a$. Now evaluate $15+(-2)$ in the first row and $15+2$ in the second.",
+   "answers": [
+    {
+     "a": "7",
+     "b": "3"
+    }
+   ]
+  },
+  {
+   "problem": "For nonzero real $x$, let $T(x)=\\frac{12}{x}$. Starting at $-3$, find $u=T(-3)$ and $v=T(u)$.",
+   "functions": {
+    "T(x)": "\\frac{12}{x}"
+   },
+   "lines": [
+    "u=T(-3) \\\\ v=T(u)",
+    "u=\\x{\\frac{12}{-3}} \\\\ v=T(u)",
+    "u=-4 \\\\ v=T(u)",
+    "u=-4 \\\\ v=\\frac{12}{-4}",
+    "u=-4 \\\\ v=-3"
+   ],
+   "move": "Keep the minus sign inside the denominator. Feed the quotient, with its sign, into the rule again.",
+   "answers": [
+    {
+     "u": "-4",
+     "v": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "A lamp alternates between amber and blue with a fixed brightness for each color. An exact meter reading is the current brightness plus twice the next. It reads 16 on amber and 14 on blue. Find both brightnesses.",
+   "lines": [
+    "a+2b=16 \\\\ b+2a=14",
+    "a+2b=16 \\\\ \\x{b=14-2a}",
+    "a+2(14-2a)=16 \\\\ b=14-2a",
+    "28-3a=16 \\\\ b=14-2a",
+    "a=4 \\\\ b=14-2a",
+    "a=4 \\\\ b=6"
+   ],
+   "move": "Name the amber brightness $a$ and the blue brightness $b$. On blue, the next color is amber, so the doubled letter changes. Subtract $2a$ from both sides of the blue row to leave $b$ alone.",
+   "answers": [
+    {
+     "a": "4",
+     "b": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Let $T(x)=\\frac{1}{1-x}$ on the reals except $0$ and $1$. You start at $\\frac34$. Find $u=T(\\frac34)$, $v=T(u)$ and $w=T(v)$.",
+   "functions": {
+    "T(x)": "\\frac{1}{1-x}"
+   },
+   "lines": [
+    "u=T(\\frac{3}{4}) \\\\ v=T(u) \\\\ w=T(v)",
+    "u=\\x{\\frac{1}{1-\\frac{3}{4}}} \\\\ v=T(u) \\\\ w=T(v)",
+    "u=4 \\\\ v=T(4) \\\\ w=T(v)",
+    "u=4 \\\\ v=-\\frac{1}{3} \\\\ w=T(-\\frac{1}{3})",
+    "u=4 \\\\ v=-\\frac{1}{3} \\\\ w=\\frac{3}{4}"
+   ],
+   "move": "Put three quarters in place of $x$ in the denominator. Work out the denominator before taking the reciprocal. Compare each new input with three quarters, not with the input just before it.",
+   "answers": [
+    {
+     "u": "4",
+     "v": "-1/3",
+     "w": "3/4"
+    }
+   ]
+  },
+  {
+   "problem": "Three inputs repeat in order. Their outputs are $a,b,c$. The sums of each output and the next are $17,19,22$ in visit order. Find the outputs.",
+   "lines": [
+    "a+b=17 \\\\ b+c=19 \\\\ c+a=22",
+    "\\x{a+b+c+a}=\\x{17+22} \\\\ b+c=19 \\\\ c+a=22",
+    "a+19+a=39 \\\\ b+c=19 \\\\ c+a=22",
+    "2a=20 \\\\ b+c=19 \\\\ c+a=22",
+    "a=10 \\\\ b+c=19 \\\\ c+10=22",
+    "a=10 \\\\ b+12=19 \\\\ c=12",
+    "a=10 \\\\ b=7 \\\\ c=12"
+   ],
+   "move": "Look for the two sums that contain $a$. Add them. The other two letters now form the pair whose sum you know.",
+   "answers": [
+    {
+     "a": "10",
+     "b": "7",
+     "c": "12"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "like-terms",
+  "both-add",
+  "both-divide",
+  "divide-fractions"
+ ],
+ "paper": [
+  {
+   "problem": "For every real $x$, $f(x)+4f(18-x)=35$. Let $a=f(9)$. What is $a$? Explain your answer.",
+   "level": "easy",
+   "hints": [
+    "Where does $18-x$ send your starting input?",
+    "Count the copies of the output at that input."
+   ],
+   "check": "a+4a=35",
+   "answers": [
+    {
+     "a": "7"
+    }
+   ],
+   "answer": "Since $18-9=9$, both outputs are $a$. The five copies total $35$, so $f(9)=7$."
+  },
+  {
+   "problem": "For every real $x$, let $T(x)=11-x$. Start at $8$. Find $u=T(8)$ and $v=T(u)$.",
+   "level": "easy",
+   "functions": {
+    "T(x)": "11-x"
+   },
+   "hints": [
+    "Write the starting input after the minus sign.",
+    "For the second visit, subtract your new input from eleven."
+   ],
+   "check": "u=T(8) \\\\ v=T(u)",
+   "answers": [
+    {
+     "u": "3",
+     "v": "8"
+    }
+   ],
+   "answer": "$u=3$ and $v=8$, so the second move returns you to the start."
+  },
+  {
+   "problem": "For every real $x$, $2f(x)+f(-x)=24+x$. Let $a=f(-6)$ and $b=f(6)$. Find $a$ and $b$ in that order.",
+   "level": "medium",
+   "hints": [
+    "Which output is doubled when the input is negative six?",
+    "Write the rule at $-6$ and at $6$. Double the row with $2a$ in it. Which letter can you cancel using the other row?"
+   ],
+   "check": "2a+b=24-6 \\\\ 2b+a=24+6",
+   "answers": [
+    {
+     "a": "2",
+     "b": "14"
+    }
+   ],
+   "answer": "At $x=-6$ the rule gives $2a+b=18$. At $x=6$ it gives $2b+a=30$. So $f(-6)=2$ and $f(6)=14$."
+  },
+  {
+   "problem": "For every nonzero real $x$, $f(x)+3f(\\frac{16}{x})=32+2x$. Let $a=f(2)$ and $b=f(8)$. Find $a$ and $b$. Explain your answer.",
+   "level": "medium",
+   "hints": [
+    "Try dividing sixteen by each of the two inputs.",
+    "Isolate the output with coefficient one in the first row. Where does it occur in the second?"
+   ],
+   "check": "a+3b=32+2(2) \\\\ b+3a=32+2(8)",
+   "answers": [
+    {
+     "a": "27/2",
+     "b": "15/2"
+    }
+   ],
+   "answer": "Since $16/2=8$ and $16/8=2$, the rule at $2$ gives $a+3b=36$ and the rule at $8$ gives $b+3a=48$. You get $f(2)=\\frac{27}{2}$ and $f(8)=\\frac{15}{2}$."
+  },
+  {
+   "problem": "For real $x$ except $0$ and $1$, let $T(x)=\\frac{1}{1-x}$. Starting at $-2$, find the inputs $u=T(-2)$, $v=T(u)$ and $w=T(v)$ after one, two and three moves.",
+   "level": "medium",
+   "functions": {
+    "T(x)": "\\frac{1}{1-x}"
+   },
+   "hints": [
+    "Keep the negative input in parentheses when you subtract it.",
+    "For the third move, write $1$ with the same denominator as $v$ so you can subtract $v$ from it. Then take the reciprocal."
+   ],
+   "check": "u=T(-2) \\\\ v=T(u) \\\\ w=T(v)",
+   "answers": [
+    {
+     "u": "1/3",
+     "v": "3/2",
+     "w": "-2"
+    }
+   ],
+   "answer": "You visit $\\frac13$, then $\\frac32$, then $-2$."
+  },
+  {
+   "problem": "For every real $x$ except $0$ and $1$, let $T(x)=\\frac{1}{1-x}$ and suppose $f(x)+f(T(x))=12x$. You start at $\\frac{3}{2}$. Let $a$, $b$ and $c$ be the values of $f$ at the first three inputs you visit, in order. Find $f(\\frac{3}{2})$ without first finding $b$ or $c$. Explain your answer.",
+   "level": "exam",
+   "functions": {
+    "T(x)": "\\frac{1}{1-x}"
+   },
+   "hints": [
+    "Follow the inputs until the one whose output you want appears again.",
+    "Which two visit sums include the wanted output? What extra pair would their sum contain?"
+   ],
+   "check": "a+b=12(\\frac{3}{2}) \\\\ b+c=12(-2) \\\\ c+a=12(\\frac{1}{3})",
+   "answers": [
+    {
+     "a": "23",
+     "b": "-5",
+     "c": "-19"
+    }
+   ],
+   "answer": "The visits are $\\frac32,-2,\\frac13,\\frac32$, so the last sum uses $a$ again. Add the first and last totals, then subtract the middle one: $2a=18+4-(-24)=46$. Thus $f(\\frac32)=23$.",
+   "think": {
+    "understand": [
+     "When the visit list starts at $\\frac32$, which of $a,b,c$ is the value you need to find?",
+     "I need $a$, because it names the output at the starting input: $a=f(\\frac32)$."
+    ],
+    "plan": [
+     "How could the totals at $\\frac32$ and $\\frac13$ help you find $a$ without finding $b$ first?",
+     "Both totals contain $a$. Together they count it twice, along with the pair whose total you read at $-2$."
+    ],
+    "carry": [
+     "Why does subtracting the total at $-2$ increase $18+4$?",
+     "The pair you want to remove is $b+c=-24$. Removing its contribution means subtracting a negative number."
+    ],
+    "look": [
+     "Does starting from $a=23$ recover the total at $-2$ without using it to find either neighbor?",
+     "The first visit gives $b=18-23=-5$. The last gives $c=4-23=-19$. Their sum is $-24=12(-2)$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have $a+b=18$, $b+c=-3$, $c+a=4$. Which combination leaves exactly $2a$ on the left?",
+   "choices": [
+    "First plus second minus third",
+    "First plus third minus second",
+    "Second plus third minus first",
+    "First plus second plus third"
+   ],
+   "right": 2,
+   "why": "The first and third rows each contain $a$. Subtracting the second removes exactly the extra $b+c$."
+  },
+  {
+   "kind": "choose",
+   "problem": "The visits are $3,-\\frac12,\\frac23,3$. The first three outputs are $a,b,c$.",
+   "ask": "At $\\frac23$, what is the sum of the current output and the next output?",
+   "choices": [
+    "$c+b$",
+    "$c+d$ with a new output $d$",
+    "$c+a$",
+    "$c+c$"
+   ],
+   "right": 3,
+   "why": "The current output is $c$. The next input is $3$ again, so its output already has the name $a$."
+  },
+  {
+   "kind": "choose",
+   "problem": "For every real $x$, $f(x)+2f(-x)=9+x$. You found $a=f(4)=-1$ and $b=f(-4)=7$.",
+   "ask": "Which check uses $-4$ as the current input?",
+   "choices": [
+    "$-1+2(7)=13$",
+    "$7+2(-1)=13$",
+    "$-1+2(7)=5$",
+    "$7+2(-1)=5$"
+   ],
+   "right": 4,
+   "why": "Start with $f(-4)$, double the next output $f(4)$, and use $9+(-4)$ on the right."
+  },
+  {
+   "kind": "choose",
+   "problem": "On the reals except $0$ and $1$, $T(x)=\\frac{1}{1-x}$. Starting at $5$, your first move takes you to $-\\frac14$.",
+   "ask": "What is the input after the second move?",
+   "choices": [
+    "$5$",
+    "$\\frac45$",
+    "$\\frac54$",
+    "$\\frac43$"
+   ],
+   "right": 2,
+   "why": "The new denominator is $1-(-\\frac14)=\\frac54$. Its reciprocal is $\\frac45$. You have not returned to $5$ yet."
+  }
+ ]
+}

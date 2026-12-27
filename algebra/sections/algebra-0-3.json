@@ -25,6 +25,25 @@
  },
  "idea": "\\p{group}{a(b+c)}=\\p{left}{ab}+\\p{right}{ac}",
  "inwords": "Picture a rectangle of height $a$ cut into strips of widths $b$ and $c$. Both strips keep the full height. Their areas add to the area of the whole rectangle. The picture uses positive lengths; the distributive rule also holds for zero and for negative numbers.",
+ "lean": {
+  "lines": [
+   {
+    "code": "example : 3 * (4 + 2) = 3 * 4 + 3 * 2 :=",
+    "paper": "$3(4+2)=3\\cdot4+3\\cdot2$",
+    "means": "Three multiplies each part of the sum."
+   },
+   {
+    "code": "  by decide",
+    "paper": "$18=18$",
+    "means": "Ask Lean to compare the two numbers."
+   }
+  ],
+  "blank": {
+   "line": 1,
+   "word": "example",
+   "hint": "Start with the word for an unnamed fact."
+  }
+ },
  "pieces": [
   {
    "id": "group",

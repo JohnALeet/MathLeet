@@ -13,7 +13,7 @@ case "$role" in
   *) sed -n '2,5s/^# \{0,1\}//p' "$0"; exit 1;;
 esac
 command -v claude >/dev/null || { echo "Claude Code isn't installed."; exit 1; }
-export MATHREPS_ROLE="$role" BEADS_ACTOR="$role"   # home/study.py reads the first, so this session leaves the camera to the coach
+export MATHLEET_ROLE="$role" BEADS_ACTOR="$role"   # home/study.py reads the first, so this session leaves the camera to the coach
 if [ -f "org/$role.session" ] && [ -z "$again" ]; then exec claude --resume "$(cat "org/$role.session")"; fi
 if [ -n "$parent" ]; then
   [ -f "org/$parent.session" ] || { echo "Start the parent first: app/org.sh $parent"; exit 1; }
@@ -24,5 +24,5 @@ first="$(cat "docs/roles/$role.md")
 
 Start now. Then tell me in a few plain lines what you found and what you would do first, and wait for my yes."
 echo "$id" > "org/$role.session"
-if [ -n "$parent" ]; then exec claude --resume "$(cat "org/$parent.session")" --fork-session --session-id "$id" --name "Math_Reps $role" "$first"
-else exec claude --session-id "$id" --name "Math_Reps $role" "$first"; fi
+if [ -n "$parent" ]; then exec claude --resume "$(cat "org/$parent.session")" --fork-session --session-id "$id" --name "MathLeet $role" "$first"
+else exec claude --session-id "$id" --name "MathLeet $role" "$first"; fi

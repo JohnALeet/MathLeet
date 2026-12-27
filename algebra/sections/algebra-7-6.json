@@ -1,0 +1,592 @@
+{
+ "kind": "section",
+ "section": "7.6",
+ "topic": "Algebraic Applications of the Fundamental Theorem",
+ "skill": "prove two polynomials are equal",
+ "goal": "Use a degree bound to decide when a few exact matches prove that two polynomials agree everywhere.",
+ "useful": {
+  "why": "Subtract the two formulas. Each input where they match becomes a root of one polynomial. If you know its degree limit, you know how many different roots would be too many.",
+  "when": "Look for two polynomial rules and exact matches at different inputs. Before you count the matches, bound the degree of the difference.",
+  "where": [
+   [
+    "Motion",
+    "Two models give position along the same straight track, measured from the same origin with the same clock. Each assumes constant acceleration on the same time interval, so each position is at most quadratic in time. Exact agreement at three different times proves that the models give the same position throughout the interval."
+   ],
+   [
+    "Design",
+    "Two drawings describe the height of a curved edge over the same horizontal span. Both use cubic polynomials in the same horizontal coordinate, with heights measured from the same baseline. Four exact height matches at different coordinates tell you the two edges coincide."
+   ],
+   [
+    "Software testing",
+    "You replace an area formula with a shorter one. You know both compute polynomials of degree at most two in the width, with exact arithmetic. Testing three different widths can certify the replacement. Rounded screen readings would not give that proof."
+   ]
+  ],
+  "without": "A table can show you where two formulas match. Without a degree bound, even a long table leaves open what happens between its entries."
+ },
+ "idea": "\\text{Let }u_1,\\ldots,u_{n+1}\\text{ be distinct.}\\qquad \\p{bound}{\\deg(p-q)\\le n},\\quad \\p{matches}{p(u_i)=q(u_i)\\ (1\\le i\\le n+1)}\\quad\\Longrightarrow\\quad\\p{roots}{(p-q)(u_i)=0\\ (1\\le i\\le n+1)}\\quad\\Longrightarrow\\quad\\p{zero}{p-q\\equiv0}\\quad\\Longrightarrow\\quad\\p{equal}{p\\equiv q}",
+ "inwords": "Let $u_1,\\ldots,u_{n+1}$ be different inputs. If $p$ and $q$ have degree at most $n$, their difference is zero or has degree at most $n$. A match at each input gives the difference $n+1$ distinct roots. A nonzero polynomial of degree at most $n$ has at most $n$ distinct roots. Only the zero polynomial is left, so the values match everywhere. With just $n$ matches, that conclusion need not hold.",
+ "pieces": [
+  {
+   "id": "bound",
+   "tex": "\\p{bound}{\\deg(p-q)\\le n}",
+   "name": "degree limit",
+   "means": "If the difference is nonzero, its degree is no greater than $n$. Subtraction can cancel leading terms."
+  },
+  {
+   "id": "matches",
+   "tex": "\\p{matches}{p(u_i)=q(u_i)\\ (1\\le i\\le n+1)}",
+   "name": "matching values",
+   "means": "You have exact equality at each of the $n+1$ different inputs."
+  },
+  {
+   "id": "roots",
+   "tex": "\\p{roots}{(p-q)(u_i)=0\\ (1\\le i\\le n+1)}",
+   "name": "roots of the difference",
+   "means": "Each of those different inputs gives zero when you subtract."
+  },
+  {
+   "id": "zero",
+   "tex": "\\p{zero}{p-q\\equiv0}",
+   "name": "zero polynomial",
+   "means": "Every coefficient of the difference is zero."
+  },
+  {
+   "id": "equal",
+   "tex": "\\p{equal}{p\\equiv q}",
+   "name": "identity",
+   "means": "The two rules give the same value for every input."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "roots",
+   "from": [
+    "matches"
+   ],
+   "how": "At each matching input, subtract one value from the other."
+  },
+  {
+   "to": "zero",
+   "from": [
+    "bound",
+    "roots"
+   ],
+   "how": "Compare the number of distinct roots with the degree limit. Each distinct root requires its own linear factor. A nonzero polynomial cannot have more such factors than its degree."
+  },
+  {
+   "to": "equal",
+   "from": [
+    "zero"
+   ],
+   "how": "If subtracting the values always gives zero, the values are always equal."
+  }
+ ],
+ "back": [
+  {
+   "to": "zero",
+   "from": [
+    "equal"
+   ],
+   "how": "Subtract identical polynomials. The coefficient of each power cancels."
+  },
+  {
+   "to": "roots",
+   "from": [
+    "zero"
+   ],
+   "how": "Choose any $n+1$ different inputs. The zero polynomial vanishes at each one."
+  },
+  {
+   "to": "matches",
+   "from": [
+    "roots"
+   ],
+   "how": "At each chosen input, a difference of zero means the original values match."
+  }
+ ],
+ "links": [
+  {
+   "to": "7.1",
+   "why": "The factor theorem turns a root $r$ into a factor $x-r$. Different roots give different factors."
+  },
+  {
+   "to": "7.5",
+   "why": "A nonzero polynomial of degree $n$ has $n$ complex roots counting repeats. It can have at most $n$ different roots."
+  },
+  {
+   "to": "4.2",
+   "why": "For a quadratic, you wrote $a(x-r)(x-s)$ and compared coefficients. A cubic needs one more factor."
+  },
+  {
+   "to": "8.3",
+   "why": "Comparing coefficients in a product of root factors leads to formulas relating roots to coefficients."
+  },
+  {
+   "to": "20.4",
+   "why": "Once the root factors account for the full degree, only a constant multiplier remains. Use a known value at an input where the factor product is nonzero to find it."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three zeros leave no quadratic term",
+   "problem": "Suppose $ax^2+bx+c$ is zero at $-1$, $0$ and $1$. Find its coefficients. Allow $a$ to be zero.",
+   "answers": [
+    {
+     "a": "0",
+     "b": "0",
+     "c": "0"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Evaluate at zero first.",
+     "kind": "evaluate",
+     "before": "a(-1)^2+b(-1)+c=0 \\\\ \\x{a(0)^2+b(0)+c}=0 \\\\ a(1)^2+b(1)+c=0",
+     "after": "a(-1)^2+b(-1)+c=0 \\\\ \\x{c}=0 \\\\ a(1)^2+b(1)+c=0",
+     "legal": "both terms containing the input vanish at zero"
+    },
+    {
+     "do": "Read the other two rows at their inputs.",
+     "kind": "evaluate",
+     "before": "\\x{a(-1)^2+b(-1)}+c=0 \\\\ c=0 \\\\ \\x{a(1)^2+b(1)}+c=0",
+     "after": "\\x{a-b}+c=0 \\\\ c=0 \\\\ \\x{a+b}+c=0",
+     "legal": "both squares are one but the linear terms have opposite signs"
+    },
+    {
+     "do": "Use the middle row.",
+     "kind": "plug in",
+     "before": "\\x{a-b+c}=0 \\\\ c=0 \\\\ \\x{a+b+c}=0",
+     "after": "\\x{a-b}=0 \\\\ c=0 \\\\ \\x{a+b}=0",
+     "legal": "adding the known value zero leaves each sum unchanged"
+    },
+    {
+     "do": "Add the last row's left side to the first.",
+     "kind": "rewrite",
+     "before": "\\x{a-b}=0 \\\\ c=0 \\\\ a+b=0",
+     "after": "\\x{a-b+(a+b)}=0 \\\\ c=0 \\\\ a+b=0",
+     "legal": "the last row says the added amount is zero"
+    },
+    {
+     "do": "Collect the terms in the first row.",
+     "kind": "evaluate",
+     "before": "\\x{a-b+(a+b)}=0 \\\\ c=0 \\\\ a+b=0",
+     "after": "\\x{2a}=0 \\\\ c=0 \\\\ a+b=0",
+     "legal": "the two copies of $a$ add and the opposite terms in $b$ cancel"
+    },
+    {
+     "do": "Read off the quadratic coefficient.",
+     "kind": "rewrite",
+     "before": "\\x{2a}=0 \\\\ c=0 \\\\ a+b=0",
+     "after": "\\x{a}=0 \\\\ c=0 \\\\ a+b=0",
+     "legal": "twice a real number is zero only when that number is zero"
+    },
+    {
+     "do": "Use that coefficient in the last row.",
+     "kind": "plug in",
+     "before": "a=0 \\\\ c=0 \\\\ \\x{a+b}=0",
+     "after": "a=0 \\\\ c=0 \\\\ \\x{b}=0",
+     "legal": "the first row makes the sum equal to its second term",
+     "then": "Here is why any three distinct inputs work. If the polynomial were nonzero, its degree would be at most two. Three distinct roots would require three linear factors whose product has degree three. So the polynomial is zero, and every coefficient is zero."
+    }
+   ],
+   "end": "With all three coefficients zero, each original row reads $0=0$, and the polynomial vanishes at every other input too."
+  },
+  {
+   "title": "Three checks that prove an identity",
+   "problem": "Prove $\\frac{(x-1)(x-2)}{2}-x(x-2)+\\frac{x(x-1)}{2}=1$ using only the inputs $0$, $1$ and $2$. Call the left side $f(x)=\\frac{(x-1)(x-2)}{2}-x(x-2)+\\frac{x(x-1)}{2}$. Let $u$, $v$ and $w$ be its values at the three inputs, in order. Each product has degree two, so $f(x)-1$ is zero or has degree at most two.",
+   "functions": {
+    "f(x)": "\\frac{(x-1)(x-2)}{2}-x(x-2)+\\frac{x(x-1)}{2}"
+   },
+   "answers": [
+    {
+     "u": "1",
+     "v": "1",
+     "w": "1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "At zero, the last two terms have a factor of zero.",
+     "kind": "plug in",
+     "before": "u=\\x{f(0)} \\\\ v=f(1) \\\\ w=f(2)",
+     "after": "u=\\x{\\frac{(-1)(-2)}{2}} \\\\ v=f(1) \\\\ w=f(2)",
+     "legal": "only the first product survives at zero"
+    },
+    {
+     "do": "At one, keep the middle term with its minus sign.",
+     "kind": "plug in",
+     "before": "u=\\frac{(-1)(-2)}{2} \\\\ v=\\x{f(1)} \\\\ w=f(2)",
+     "after": "u=\\frac{(-1)(-2)}{2} \\\\ v=\\x{-1(-1)} \\\\ w=f(2)",
+     "legal": "the other products contain the factor $1-1$"
+    },
+    {
+     "do": "At two, keep the last fraction.",
+     "kind": "plug in",
+     "before": "u=\\frac{(-1)(-2)}{2} \\\\ v=-1(-1) \\\\ w=\\x{f(2)}",
+     "after": "u=\\frac{(-1)(-2)}{2} \\\\ v=-1(-1) \\\\ w=\\x{\\frac{2(1)}{2}}",
+     "legal": "the first two products contain the factor $2-2$"
+    },
+    {
+     "do": "Work out each surviving term.",
+     "kind": "evaluate",
+     "before": "u=\\x{\\frac{(-1)(-2)}{2}} \\\\ v=\\x{-1(-1)} \\\\ w=\\x{\\frac{2(1)}{2}}",
+     "after": "u=\\x{1} \\\\ v=\\x{1} \\\\ w=\\x{1}",
+     "legal": "both numerators equal two and the middle product is one",
+     "then": "Subtract the target value at each input: $f(0)-1=0$, $f(1)-1=0$ and $f(2)-1=0$. The inputs $0$, $1$ and $2$ are therefore three distinct roots of $f(x)-1$."
+    }
+   ],
+   "end": "The three checked values force $f(x)-1$ to be the zero polynomial by its degree limit of two, so $f(x)=1$ everywhere."
+  },
+  {
+   "title": "Subtract the squares to uncover three roots",
+   "problem": "A cubic $P$ has leading coefficient $1$, with $P(1)=1$, $P(2)=4$ and $P(3)=9$. Find $P(4)$. Look at the given outputs: each is the square of its input. Work with $P(x)-x^2$ first. Let $u$, $v$ and $w$ be its values at $1$, $2$ and $3$. Compare them with the values of $h(x)=(x-1)(x-2)(x-3)$.",
+   "functions": {
+    "h(x)": "(x-1)(x-2)(x-3)"
+   },
+   "answers": [
+    {
+     "u": "0",
+     "v": "0",
+     "w": "0"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the given outputs and work out the squares.",
+     "kind": "evaluate",
+     "before": "u=1-\\x{1^2} \\\\ v=4-\\x{2^2} \\\\ w=9-\\x{3^2}",
+     "after": "u=1-\\x{1} \\\\ v=4-\\x{4} \\\\ w=9-\\x{9}",
+     "legal": "squaring each input gives the corresponding output"
+    },
+    {
+     "do": "Subtract at each input.",
+     "kind": "evaluate",
+     "before": "u=\\x{1-1} \\\\ v=\\x{4-4} \\\\ w=\\x{9-9}",
+     "after": "u=\\x{0} \\\\ v=\\x{0} \\\\ w=\\x{0}",
+     "legal": "each value is subtracted from itself",
+     "then": "Now $1$, $2$ and $3$ are roots of $P(x)-x^2$. Subtracting $x^2$ leaves the leading term $x^3$, so this difference has degree three."
+    },
+    {
+     "do": "Write each zero as the value of the factor product at that input.",
+     "kind": "rewrite",
+     "before": "u=\\x{0} \\\\ v=\\x{0} \\\\ w=\\x{0}",
+     "after": "u=\\x{(1-1)(1-2)(1-3)} \\\\ v=\\x{(2-1)(2-2)(2-3)} \\\\ w=\\x{(3-1)(3-2)(3-3)}",
+     "legal": "the first factor vanishes at one, the second at two and the third at three",
+     "then": "The factor theorem explains why this product is useful. The three roots are distinct, so the product of their factors divides $P(x)-x^2$. The product already has degree three, so the quotient is a constant."
+    },
+    {
+     "do": "Read the three products as values of the same rule.",
+     "kind": "rewrite",
+     "before": "u=\\x{(1-1)(1-2)(1-3)} \\\\ v=\\x{(2-1)(2-2)(2-3)} \\\\ w=\\x{(3-1)(3-2)(3-3)}",
+     "after": "u=\\x{h(1)} \\\\ v=\\x{h(2)} \\\\ w=\\x{h(3)}",
+     "legal": "each product uses the rule for $h$ at the indicated input",
+     "then": "Write $P(x)-x^2=k h(x)$. The leading term on the left is $x^3$. On the right it is $kx^3$, so $k=1$. This gives $P(x)-x^2=(x-1)(x-2)(x-3)$. Add the square back: $P(x)=x^2+(x-1)(x-2)(x-3)$."
+    }
+   ],
+   "end": "At $4$ this gives $P(4)=4^2+(4-1)(4-2)(4-3)=16+3\\cdot2\\cdot1=22$; at the three original inputs the product vanishes, leaving $1$, $4$ and $9$."
+  },
+  {
+   "title": "Keep the multiplier when you compare coefficients",
+   "problem": "A cubic has leading coefficient $-2$ and roots $-3$, $3$ and $5$. Find the coefficient of $x$. Start with every factor: $a(x-r)(x-s)(x-t)$, just as you started with $a(x-r)(x-s)$ for a quadratic in 4.2.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Pair the factors with opposite roots.",
+     "kind": "rewrite",
+     "before": "-2\\x{(x+3)(x-3)}(x-5)",
+     "after": "-2\\x{(x^2-9)}(x-5)",
+     "legal": "the two linear terms cancel when you multiply this pair"
+    },
+    {
+     "do": "Write the two products separately.",
+     "kind": "expand",
+     "before": "-2\\x{(x^2-9)(x-5)}",
+     "after": "-2\\x{(x^2(x-5)-9(x-5))}",
+     "legal": "multiplication distributes over subtraction",
+     "then": "Keep the multiplier outside while you distribute."
+    },
+    {
+     "do": "Multiply the last factor by the square.",
+     "kind": "expand",
+     "before": "-2(\\x{x^2(x-5)}-9(x-5))",
+     "after": "-2(\\x{x^3-5x^2}-9(x-5))",
+     "legal": "the square multiplies both terms"
+    },
+    {
+     "do": "Multiply the last factor by negative nine.",
+     "kind": "expand",
+     "before": "-2(x^3-5x^2\\x{-9(x-5)})",
+     "after": "-2(x^3-5x^2\\x{-9x+45})",
+     "legal": "negative nine times negative five is positive forty five"
+    },
+    {
+     "do": "Apply the leading multiplier, then read the linear term.",
+     "kind": "expand",
+     "before": "\\x{-2(x^3-5x^2-9x+45)}",
+     "after": "\\x{-2x^3+10x^2+18x-90}",
+     "legal": "every coefficient in the parentheses is multiplied by negative two"
+    }
+   ],
+   "end": "The linear coefficient is $18$: in the original product the paired factors give $x^2-9$, so the only linear contribution is $(-2)(-9)x$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Two cubics start with $7x^3$. Simplify $(7x^3+4x^2-8)-(7x^3-x+6)$ to find the degree limit you need.",
+   "lines": [
+    "(7x^3+4x^2-8)-(7x^3-x+6)",
+    "(7x^3+4x^2-8)\\x{-7x^3+x-6}",
+    "\\x{4x^2+x-14}"
+   ],
+   "move": "Look at the leading terms before counting matches. Open the second parentheses with its minus sign. The cubic terms cancel, leaving a difference of degree two.",
+   "answers": []
+  },
+  {
+   "problem": "The polynomials $x^2$ and $4x-3$ agree at two inputs. Find them.",
+   "lines": [
+    "x^2=4x-3",
+    "\\x{x^2-4x+3=0}",
+    "\\x{(x-1)(x-3)}=0",
+    "\\x{x=1\\text{ or }x=3}"
+   ],
+   "move": "Make a difference with zero on the other side. Its roots are exactly the matching inputs. Two matches alone do not prove a quadratic identity.",
+   "answers": [
+    {
+     "x": "1"
+    },
+    {
+     "x": "3"
+    }
+   ]
+  },
+  {
+   "problem": "A quadratic calibration rule has zeros at settings two and six. At setting four its exact output is twelve. What is its leading coefficient?",
+   "lines": [
+    "12=a(4-2)(4-6)",
+    "12=a\\x{(2)(-2)}",
+    "12=\\x{-4a}",
+    "\\x{a=-3}"
+   ],
+   "move": "Name the unknown leading coefficient $a$. The zeros give the rule $a(x-2)(x-6)$, so use the setting with a nonzero output to write the first line.",
+   "answers": [
+    {
+     "a": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "Find the constant term of $5(x+2)(x-4)(x+7)$ without expanding.",
+   "lines": [
+    "c=5(0+2)(0-4)(0+7)",
+    "c=5\\x{(2)(-4)(7)}",
+    "c=5\\x{(-56)}",
+    "c=\\x{-280}"
+   ],
+   "move": "Set the input to zero. Every positive power vanishes, so the output is the constant term.",
+   "answers": [
+    {
+     "c": "-280"
+    }
+   ]
+  },
+  {
+   "problem": "A polynomial of degree at most two agrees with $3x-4$ at $-2$, $4$ and $7$. Find its value $v$ at $8$.",
+   "lines": [
+    "v=3(8)-4",
+    "v=\\x{24}-4",
+    "v=\\x{20}"
+   ],
+   "move": "First justify using the shorter rule: the difference has three distinct roots and degree at most two if nonzero. Now put eight into that rule.",
+   "answers": [
+    {
+     "v": "20"
+    }
+   ]
+  },
+  {
+   "problem": "A monic cubic (a cubic with leading coefficient $1$) agrees with $x+6$ at $-2$, $1$ and $5$. Find its value $v$ at $3$.",
+   "lines": [
+    "v=3+6+(3+2)(3-1)(3-5)",
+    "v=3+6+\\x{(5)(2)(-2)}",
+    "v=3+6\\x{-20}",
+    "v=\\x{-11}"
+   ],
+   "move": "Subtract $x+6$ to make a monic cubic with three known roots. Write its three factors, then add $x+6$ back before evaluating.",
+   "answers": [
+    {
+     "v": "-11"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "minus-parens",
+  "like-terms",
+  "zero-product",
+  "difference-of-squares",
+  "distribute"
+ ],
+ "paper": [
+  {
+   "problem": "A polynomial of degree at most one agrees with $4x+7$ at $-3$ and $6$. Find its value $v$ at $-2$ and explain why the information given determines $v$.",
+   "level": "easy",
+   "check": "v=4(-2)+7",
+   "answers": [
+    {
+     "v": "-1"
+    }
+   ],
+   "hints": [
+    "How large could the degree of the difference be?",
+    "Compare that limit with the number of distinct matches before using the given rule at a new input."
+   ],
+   "answer": "The difference has two distinct roots and degree at most one if nonzero. The rules are identical, so $v=-1$."
+  },
+  {
+   "problem": "For which values of $x$ do the polynomials $x^2+8$ and $6x$ agree? Do those matches prove that the polynomials agree for every $x$?",
+   "level": "easy",
+   "check": "x^2+8=6x",
+   "answers": [
+    {
+     "x": "2"
+    },
+    {
+     "x": "4"
+    }
+   ],
+   "hints": [
+    "Try putting the difference on one side and zero on the other.",
+    "Once the linear term is on the left, look for two numbers with sum $-6$ and product $8$."
+   ],
+   "answer": "The difference is $(x-2)(x-4)$, so $x=2$ or $x=4$. These two matches do not prove an identity. At zero the values are $8$ and $0$."
+  },
+  {
+   "problem": "A cubic has roots $-4$, $2$ and $7$. Its value at $1$ is $-90$. Find its leading coefficient $a$ and explain how you know.",
+   "level": "medium",
+   "check": "a(1+4)(1-2)(1-7)=-90",
+   "answers": [
+    {
+     "a": "-3"
+    }
+   ],
+   "hints": [
+    "Which part of the factored form do the roots leave undetermined?",
+    "Evaluate just the three linear factors at one. Keep their product separate from the multiplier."
+   ],
+   "answer": "The three distinct roots account for the full degree, so the cubic is $a(x+4)(x-2)(x-7)$. The factor product at one is $(5)(-1)(-6)=30$, so $30a=-90$ and $a=-3$."
+  },
+  {
+   "problem": "What are the exact values of $(x+3)(x-4)+12$ and $x(x-1)$ at $x=-3$, $0$ and $4$? Prove that the two expressions are equal for every $x$.",
+   "level": "medium",
+   "check": [
+    "(x+3)(x-4)+12",
+    "x(x-1)"
+   ],
+   "hints": [
+    "Write the degree limit of each side before evaluating.",
+    "At each chosen input, compare the two outputs. What would their difference have to do at all three inputs?"
+   ],
+   "answer": "Both sides have degree at most two. In the given order their outputs are $12$, $0$ and $12$ on each side. The inputs are distinct even though an output repeats. Three distinct roots force the difference to vanish everywhere."
+  },
+  {
+   "problem": "A cubic with leading coefficient $2$ agrees with $x^2-5$ at $-1$, $2$ and $6$. Find the cubic’s value $v$ at $4$ and justify your answer.",
+   "level": "exam",
+   "check": "v=4^2-5+2(4+1)(4-2)(4-6)",
+   "answers": [
+    {
+     "v": "-29"
+    }
+   ],
+   "hints": [
+    "Subtract the rule that the cubic agrees with. What leading term survives?",
+    "Which inputs make the difference zero? After you evaluate the difference, which value must you add back?"
+   ],
+   "answer": "The difference has the three given inputs as roots. Subtracting $x^2-5$ leaves the leading term $2x^3$, so the difference is $2(x+1)(x-2)(x-6)$. At four it is $-40$. The reference value is $11$, so $v=-29$."
+  },
+  {
+   "problem": "Two monic quartics (polynomials of degree four with leading coefficient $1$) agree at $-2$, $1$ and $3$. At $0$ the first exceeds the second by $12$. Find their difference at $4$, in the order first minus second, and explain why the information given determines it.",
+   "level": "contest",
+   "check": [
+    "\\frac{12(4+2)(4-1)(4-3)}{(0+2)(0-1)(0-3)}",
+    "36"
+   ],
+   "hints": [
+    "What happens to the fourth powers when you subtract? Can the difference be the zero polynomial?",
+    "Write the difference as a multiplier times its root factors. Use the gap at zero before trying four."
+   ],
+   "answer": "The fourth powers cancel. The nonzero difference has degree at most three and three distinct roots, so it is $k(x+2)(x-1)(x-3)$. At zero, $6k=12$, giving $k=2$. At four the gap is $2(6)(3)(1)=36$. In the fraction, dividing $12$ by the factor product at zero recovers the same multiplier.",
+   "think": {
+    "understand": [
+     "At $4$, do you need the heights of both quartics?",
+     "You need only their difference, in the order first minus second. In that order the difference is positive at $0$."
+    ],
+    "plan": [
+     "How can you use the matches at $-2$, $1$ and $3$ without finding either quartic?",
+     "Subtract the quartics. Their fourth powers cancel, and each match gives the difference a root."
+    ],
+    "carry": [
+     "Why can only a constant multiply $(x+2)(x-1)(x-3)$ here?",
+     "The gap of $12$ at zero makes the difference nonzero. Its degree is at most three. The factor product divides it and already has degree three, so any nonconstant multiplier would make the degree too large."
+    ],
+    "look": [
+     "If the gap at $0$ were $8$ instead of $12$, what would the gap at $4$ be?",
+     "The factor product changes from $(2)(-1)(-3)=6$ to $(6)(3)(1)=18$. The same multiplier applies at both inputs, so the new gap is $8\\cdot18/6=24$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You only know that two rules are polynomials of degree at most four. Which test by itself guarantees that they are identical?",
+   "choices": [
+    "Find exact matches at four different inputs.",
+    "Find exact matches at five different inputs.",
+    "Check one input five times and find the same match.",
+    "Check five different inputs and find the same outputs rounded to two decimal places."
+   ],
+   "right": 2,
+   "why": "Five exact matches at distinct inputs give the difference five distinct roots. A nonzero difference of degree at most four cannot have that many."
+  },
+  {
+   "kind": "choose",
+   "ask": "If the difference is nonzero, what is the smallest degree limit the description guarantees?",
+   "problem": "Two cubics have the same leading coefficient. You subtract them.",
+   "choices": [
+    "Three",
+    "Two",
+    "One",
+    "Zero"
+   ],
+   "right": 2,
+   "why": "The cubic terms cancel. The quadratic terms need not cancel, so two is the smallest guaranteed upper bound."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which rule has all the stated features?",
+   "problem": "A cubic has leading coefficient $4$ and distinct roots $-2$, $3$ and $6$.",
+   "choices": [
+    "$(x+2)(x-3)(x-6)$",
+    "$4(x-2)(x+3)(x+6)$",
+    "$4(x+2)(x-3)(x-6)$",
+    "$(4x+2)(x-3)(x-6)$"
+   ],
+   "right": 3,
+   "why": "Each root must make its own factor zero. Putting the four outside keeps all three roots and gives the required leading coefficient."
+  },
+  {
+   "kind": "choose",
+   "ask": "What follows from the table alone?",
+   "problem": "Two polynomial rules give exactly the same output at nine distinct inputs. You have no degree limit.",
+   "choices": [
+    "They agree everywhere.",
+    "Each rule has degree at most eight.",
+    "Their difference must have degree nine.",
+    "Their difference vanishes at those nine inputs."
+   ],
+   "right": 4,
+   "why": "Each match gives a root of the difference. Without a degree limit you cannot rule out a nonzero difference with those roots."
+  }
+ ]
+}

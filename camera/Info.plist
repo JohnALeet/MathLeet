@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>local.mathreps.deskshot</string>
+    <string>local.mathleet.deskshot</string>
     <key>CFBundleName</key>
     <string>deskshot</string>
     <key>NSCameraUseContinuityCameraDeviceType</key>

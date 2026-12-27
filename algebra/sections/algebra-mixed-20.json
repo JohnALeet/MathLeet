@@ -1,0 +1,263 @@
+{
+ "kind": "mixed",
+ "chapter": 20,
+ "topic": "Mixed set: Some Advanced Strategies",
+ "items": [
+  {
+   "section": "20.1",
+   "skill": "use a symmetry to get another answer from one you know",
+   "problem": "On a number line, the distances from $x$ to $2$ and $12$ add to $18$. One such position is $16$. Find the position to the left of $2$.",
+   "check": "|x-2|+|x-12|=18 \\\\ x<2",
+   "answers": [
+    {
+     "x": "-2"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 1,
+    "why": "Reflecting across the midpoint of $2$ and $12$ swaps the two distances. Their sum stays the same."
+   },
+   "solve": {
+    "ask": "Find the position on paper, then choose.",
+    "choices": [
+     "$x = -4$",
+     "$x = 7$",
+     "$x = -2$",
+     "$x = -16$"
+    ],
+    "right": 3,
+    "why": "The midpoint is $7$. The known position is $9$ units to its right, so its partner is $7-9=-2$. To the left of $2$, the distance sum is $(2-x)+(12-x)=14-2x$. It equals $18$ only at $-2$."
+   }
+  },
+  {
+   "section": "20.2",
+   "skill": "give a repeated expression a shorter name, then recover the original unknown",
+   "problem": "Find the real number $x$ for which $(\\sqrt{3x+4})^2-3\\sqrt{3x+4}=10$.",
+   "check": "(\\sqrt{3x+4})^2-3\\sqrt{3x+4}=10",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 2,
+    "why": "The same square root appears once squared and once on its own."
+   },
+   "solve": {
+    "ask": "Find $x$ on paper, then choose.",
+    "choices": [
+     "$x = 5$",
+     "$x = 0$",
+     "$x = \\frac{1}{3}$",
+     "$x = 7$"
+    ],
+    "right": 4,
+    "why": "Write $u=\\sqrt{3x+4}$. Then $(u-5)(u+2)=0$. The square root cannot be $-2$, so $3x+4=25$ and $x=7$. The original left side is $25-15=10$."
+   }
+  },
+  {
+   "section": "20.3",
+   "skill": "fill in missing coefficients so two expressions agree everywhere",
+   "problem": "Fill in $a$ so that $(t^2+at+6)(t-2)=t^3+3t^2-4t-12$ for every real $t$.",
+   "check": "a-2=3 \\\\ 6-2a=-4",
+   "answers": [
+    {
+     "a": "5"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 3,
+    "why": "The identity must hold for every $t$. The coefficients of each power of $t$ must match on both sides."
+   },
+   "solve": {
+    "ask": "Find the missing coefficient on paper, then choose.",
+    "choices": [
+     "$a = 5$",
+     "$a = 1$",
+     "$a = 3$",
+     "$a = -5$"
+    ],
+    "right": 1,
+    "why": "The $t^2$ terms on the left are $at^2-2t^2$, so $a-2=3$ and $a=5$. The coefficient of $t$ is then $6-2(5)=-4$. The leading term and constant already match."
+   }
+  },
+  {
+   "section": "20.4",
+   "skill": "build a polynomial whose roots are the numbers you want",
+   "problem": "A cubic $p$ has a double root at $-2$ and a simple root at $3$. Its values satisfy $p(2)-p(0)=18$. Find its leading coefficient $k$.",
+   "check": "k(2+2)^2(2-3)-k(0+2)^2(0-3)=18",
+   "answers": [
+    {
+     "k": "-\\frac{9}{2}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 4,
+    "why": "The roots tell you how to build the cubic. The double root supplies two copies of the same factor."
+   },
+   "solve": {
+    "ask": "Find $k$ on paper, then choose.",
+    "choices": [
+     "$k = \\frac{9}{2}$",
+     "$k = -\\frac{9}{2}$",
+     "$k = -\\frac{9}{14}$",
+     "$k = 9$"
+    ],
+    "right": 2,
+    "why": "Write $p(t)=k(t+2)^2(t-3)$. The difference is $-16k-(-12k)=-4k$, so $k=-\\frac{9}{2}$. This gives $p(2)=72$ and $p(0)=54$, a difference of $18$."
+   }
+  },
+  {
+   "section": "20.5",
+   "skill": "find the largest-degree factor two polynomials share",
+   "problem": "Find $k$ so that the monic greatest common divisor of $(t-4)^2$ and $t^3-7t+k$ is exactly $t-4$.",
+   "check": "4^3-7(4)+k=0",
+   "answers": [
+    {
+     "k": "-36"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 3,
+    "why": "The first polynomial has two copies of $t-4$. The cubic must share exactly one of them."
+   },
+   "solve": {
+    "ask": "Find $k$ on paper. Check why a second copy is impossible, then choose.",
+    "choices": [
+     "$k = 36$",
+     "$k = -92$",
+     "$k = -36$",
+     "$k = 12$"
+    ],
+    "right": 3,
+    "why": "The cubic must vanish at $4$, so $64-28+k=0$ and $k=-36$. It then factors as $(t-4)(t^2+4t+9)$. The second factor equals $41$ at $4$, so it has no further factor of $t-4$."
+   }
+  },
+  {
+   "section": "20.6",
+   "skill": "find sums of powers of roots without finding the roots",
+   "problem": "Let $a$ and $b$ be the roots of $t^2-3t-1=0$. Find $s=a^5+b^5$ without finding either root.",
+   "check": "s=(\\frac{3+\\sqrt{13}}{2})^5+(\\frac{3-\\sqrt{13}}{2})^5",
+   "answers": [
+    {
+     "s": "393"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 4,
+    "why": "The coefficient of $t$ gives the sum of the roots. The equation each root satisfies lets you reach the fifth powers."
+   },
+   "solve": {
+    "ask": "Find the fifth-power sum on paper, then choose.",
+    "choices": [
+     "$s = 243$",
+     "$s = 393$",
+     "$s = 357$",
+     "$s = 119$"
+    ],
+    "right": 2,
+    "why": "Write $S_n=a^n+b^n$. Start with $S_0=2$ and $S_1=3$. Each root satisfies $t^2=3t+1$, so each new sum is three times the last sum plus the one before it. The next sums are $11$, $36$, $119$, and $3(119)+36=393$."
+   }
+  },
+  {
+   "section": "20.1",
+   "skill": "use a symmetry to get another answer from one you know",
+   "problem": "One solution of $x+\\frac{1}{x}=\\frac{29}{10}$ is $\\frac{5}{2}$. Find the solution between $0$ and $1$.",
+   "check": "x+\\frac{1}{x}=\\frac{29}{10} \\\\ x>0 \\\\ x<1",
+   "answers": [
+    {
+     "x": "\\frac{2}{5}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 1,
+    "why": "Taking the reciprocal of the known solution swaps the two terms without changing their sum."
+   },
+   "solve": {
+    "ask": "Find the partner on paper, then choose.",
+    "choices": [
+     "$x = -\\frac{2}{5}$",
+     "$x = \\frac{5}{2}$",
+     "$x = \\frac{10}{29}$",
+     "$x = \\frac{2}{5}$"
+    ],
+    "right": 4,
+    "why": "The reciprocal is $\\frac{2}{5}$, which lies between $0$ and $1$. Its sum with $\\frac{5}{2}$ is $\\frac{29}{10}$. Multiplying the equation by $10x$ gives a quadratic, so there is no third solution."
+   }
+  },
+  {
+   "section": "20.2",
+   "skill": "give a repeated expression a shorter name, then recover the original unknown",
+   "problem": "Find the positive solution of $(x^3-4)^2+8(x^3-4)=48$.",
+   "check": "(x^3-4)^2+8(x^3-4)=48 \\\\ x>0",
+   "answers": [
+    {
+     "x": "2"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Find a move that takes the known solution to its partner.",
+     "Give a repeated expression a short name, then solve for the original letter.",
+     "Compare coefficients or factors to see what two polynomials share.",
+     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+    ],
+    "right": 2,
+    "why": "The whole expression $x^3-4$ appears twice. Naming it leaves a quadratic."
+   },
+   "solve": {
+    "ask": "Find the positive value of $x$ on paper, then choose.",
+    "choices": [
+     "$x = 2$",
+     "$x = 4$",
+     "$x = 8$",
+     "$x = -2$"
+    ],
+    "right": 1,
+    "why": "Set $u=x^3-4$. Then $(u-4)(u+12)=0$, so $x^3=8$ or $x^3=-8$. Only $x=2$ is positive. It gives $4^2+8(4)=48$."
+   }
+  }
+ ]
+}

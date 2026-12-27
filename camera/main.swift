@@ -5,15 +5,18 @@ import CoreImage
 
 let usage = """
 usage: deskshot OUTPUT.jpg [--whole]          guide the page into view, then save only the new work
-       deskshot --tap OUTPUT.jpg              wait while the user works; a double tap, or a drag that starts with one, takes the photo
+       deskshot --tap OUTPUT.jpg              wait for the chosen check (double tap by default), then take the photo
                                               (add --again to skip the greeting)
+                                              --ahead SECONDS: also save a picture in FOLDER/ahead when the hand has left the page and there is new writing,
+                                              at most once in that time. Nothing is said about it
        deskshot --tap --stay FOLDER           stay on and save every gesture in FOLDER as 1.jpg, 2.jpg and so on
        deskshot --next FOLDER N               wait for gesture N from that camera, then print what it was
-       deskshot --tap --stay --practice VIDEO.mov FOLDER
+       deskshot --tap --stay --practice VIDEO.mov [--taps-only | --stress] FOLDER
                                               film what the camera sees, people included, while Ava asks for about 95 gestures in 8 parts (17 minutes), to improve the
                                               tap rules. Add --part N to start at part N. Space pauses, and closing the window keeps the film so far
        deskshot --file PHOTO.jpg OUTPUT.jpg   do the same with a saved photo from any phone or camera
-       deskshot --palm on|off                 let an open palm held up for two seconds check the page too, like a double tap (off unless asked for)
+       deskshot --trigger tap|palm|key        choose how to ask for a check: double tap (default), hold up a palm, or click the window and press Space
+       deskshot --palm on|off                 in tap mode, also accept an open palm held up for two seconds (off by default)
        deskshot --new-page                    forget the current page
        deskshot --voice on|off                turn Ava's voice on or off
        deskshot --camera                      list the cameras without turning one on, and say which is used
@@ -26,10 +29,12 @@ func fail(_ message: String, code: Int32 = 1) -> Never {
     exit(code)
 }
 
-let data = ProcessInfo.processInfo.environment["MATHREPS_DATA"].map { URL(fileURLWithPath: $0) }
+let data = ProcessInfo.processInfo.environment["MATHLEET_DATA"].map { URL(fileURLWithPath: $0) }
     ?? (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]))
         .resolvingSymlinksInPath().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data")
 let memory = PageMemory(file: data.appendingPathComponent("current-page.jpg"))
+enum Trigger: String { case tap, palm, key }
+let triggerSetting = data.appendingPathComponent("trigger")
 let palmSetting = data.appendingPathComponent("palm")
 let voice = Voice(setting: data.appendingPathComponent("voice"))
 
@@ -40,14 +45,24 @@ case "--list", "--camera":
     if args == ["--camera", "--json"] { print(Cameras.json()) }
     else if args.count > 1 { Cameras.choose(args.dropFirst().joined(separator: " ")) } else { print(Cameras.list()) }
     exit(0)
+case "--lines":   // everything Ava picks from, twice through, for the tests and for anyone who writes more
+    for kind in Talk.allCases { for _ in 0..<(2 * kind.lines.count) { print("\(kind.rawValue)\t\(kind.next())") } }
+    exit(0)
 case "--new-page": memory.forget(); print("ready for a new page"); exit(0)
 case "--voice":
     guard args.count == 2, ["on", "off"].contains(args[1]) else { fail("use --voice on or --voice off", code: 2) }
     voice.on = args[1] == "on"; print("voice \(args[1])"); exit(0)
-case "--palm":
-    guard args.count == 2, ["on", "off"].contains(args[1]) else { fail("use --palm on or --palm off", code: 2) }
-    do { try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true); try "\(args[1])\n".write(to: palmSetting, atomically: true, encoding: .utf8) } catch { fail("could not save the setting") }
-    print("palm \(args[1]), from the next time the camera starts"); exit(0)
+case "--trigger", "--palm":
+    let setting: URL
+    if args[0] == "--trigger" {
+        guard args.count == 2, Trigger(rawValue: args[1]) != nil else { fail("use --trigger tap, palm or key", code: 2) }
+        setting = triggerSetting
+    } else {
+        guard args.count == 2, ["on", "off"].contains(args[1]) else { fail("use --palm on or --palm off", code: 2) }
+        setting = palmSetting
+    }
+    do { try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true); try "\(args[1])\n".write(to: setting, atomically: true, encoding: .utf8) } catch { fail("could not save the setting") }
+    print("\(setting.lastPathComponent) \(args[1]), from the next time the camera starts"); exit(0)
 case "--next":
     guard args.count == 3, let n = Int(args[2]) else { fail("use --next FOLDER N", code: 2) }
     let folder = URL(fileURLWithPath: args[1]), started = Date()
@@ -69,9 +84,14 @@ let tapMode = args.contains("--tap")
 args.removeAll { $0 == "--tap" }
 let stay = tapMode && args.contains("--stay")   // keep watching after each photo
 args.removeAll { $0 == "--stay" }
+var ahead: Double?   // seconds between pictures that the coach reads before anybody asks
+if let i = args.firstIndex(of: "--ahead") {
+    guard stay, i + 1 < args.count, let n = Double(args[i + 1]), n > 0 else { fail("use --tap --stay --ahead SECONDS FOLDER", code: 2) }
+    ahead = n; args.removeSubrange(i...(i + 1))
+}
 // --webcam with --rehearse or --file means the picture isn't from Desk View.
 if args.contains("--webcam") { deskView = false; args.removeAll { $0 == "--webcam" } }
-// --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests. A line "page PHOTO" puts another photo of the same size in its place.
+// --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests. A line "page PHOTO" puts another photo of the same size in its place, and "pointer" means that the trackpad is used now.
 var rehearsal: String?
 if let i = args.firstIndex(of: "--rehearse"), i + 1 < args.count { rehearsal = args[i + 1]; args.removeSubrange(i...(i + 1)) }
 // --tap-log FILE saves "time x y confidence reach" for each frame, with four more numbers for a second hand, numbers only, to find out why taps are missed.
@@ -84,11 +104,27 @@ if let i = args.firstIndex(of: "--tap-log"), i + 1 < args.count {
     args.removeSubrange(i...(i + 1))
 }
 var practice: URL?, firstPart = 1
+let stressTest = args.contains("--stress")   // the practice with what has fooled the camera in real sessions
+args.removeAll { $0 == "--stress" }
+let shortPractice = args.contains("--taps-only")   // the practice with only double taps and writing
+args.removeAll { $0 == "--taps-only" }
 if let i = args.firstIndex(of: "--part"), i + 1 < args.count, let n = Int(args[i + 1]) { firstPart = n; args.removeSubrange(i...(i + 1)) }
 if let i = args.firstIndex(of: "--practice"), i + 1 < args.count { practice = URL(fileURLWithPath: args[i + 1]); args.removeSubrange(i...(i + 1)) }
+// Practice records all gestures regardless of the student's setting.
+let savedTrigger = (try? String(contentsOf: triggerSetting, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
+let trigger = practice != nil ? Trigger.tap : (Trigger(rawValue: savedTrigger ?? "") ?? .tap)
+let palmChecks = trigger == .palm || (trigger == .tap && (practice != nil || (try? String(contentsOf: palmSetting, encoding: .utf8))?.hasPrefix("on") == true))
+/// Seconds since the trackpad, mouse or keyboard was used. Only the time is asked for, never what was typed or clicked.
+var pointerIdle: () -> Double = { CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!) }
+func configuredHands() -> Hands {
+    var hands = Hands()
+    hands.fingerTaps = trigger == .tap
+    hands.palms = palmChecks
+    return hands
+}
 if args.first == "--tap-test" {   // reads "time x y" lines, with a second "x y" for a second hand, for the tests; "up" means the camera faces the user, as Desk View does.
     // With "posture" each hand has four numbers: x y reach palm (see Tip)
-    var taps = Hands()
+    var taps = args.contains("settings") ? configuredHands() : Hands()
     let facing = args.contains("up"), each = args.contains("posture") ? 4 : 2
     if facing { taps.up = 1 }
     while let line = readLine() {
@@ -117,6 +153,7 @@ if stay {
     guard FileManager.default.fileExists(atPath: outputURL.path, isDirectory: &isFolder), isFolder.boolValue else { fail("--stay needs a folder that exists", code: 2) }
     guard !FileManager.default.fileExists(atPath: outputURL.appendingPathComponent("pid").path) else { fail("that folder was already used; make a new one", code: 2) }
 }
+let aheadFolder = outputURL.appendingPathComponent("ahead"), aheadMemory = PageMemory(file: aheadFolder.appendingPathComponent("last.jpg"))
 guard stay || !FileManager.default.fileExists(atPath: outputURL.path) else { fail("\(outputURL.path) already exists; choose another name", code: 2) }
 
 /// Saves the part worth reading. Only the page is ever saved, never the rest of the room. Returns what to tell the coach, and whether there is
@@ -159,26 +196,54 @@ func finish(_ seen: Look, to outputURL: URL) -> (note: String, newInk: Bool?, ot
         }
         note += sideways ? "; dragged along a line: the pink band marks the piece, and the thin dark line is where the finger went" : "; dragged down the page: the pink band marks the steps"
     } else if let tap = seen.tap, part.contains(tap) {
-        // A ring shows where the page was tapped without covering it.
-        let r = max(34, part.width / 26)
+        // A ring about one line high shows where the page was tapped. A larger one takes in the neighbors on a page that is written closely.
+        let r = max(16, part.width / 76)
         func disc(_ radius: CGFloat) -> CIImage {
             CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": CIVector(cgPoint: tap), "inputRadius0": radius, "inputRadius1": radius + 1,
                 "inputColor0": CIColor.white, "inputColor1": CIColor.black])!.outputImage!.cropped(to: picture.extent)
         }
-        let ring = disc(r).applyingFilter("CIDifferenceBlendMode", parameters: [kCIInputBackgroundImageKey: disc(r - 5)])
+        let ring = disc(r).applyingFilter("CIDifferenceBlendMode", parameters: [kCIInputBackgroundImageKey: disc(r - 3)])
         // Tinted like a highlighter, so ink under the ring can still be read.
         picture = CIImage(color: CIColor(red: 1, green: 0.4, blue: 0.8)).cropped(to: picture.extent)
             .applyingFilter("CIMultiplyBlendMode", parameters: [kCIInputBackgroundImageKey: picture])
             .applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: picture, kCIInputMaskImageKey: ring])
-        note += "; double tap: check every step so far (the pink ring marks the spot)"
-    }
+        note += "; double tap: check every step so far (the small pink ring marks the spot)"
+    } else if seen.tap != nil { note += "; double tap just off the edge of the page, so no ring: ask which problem they mean, unless there is only one" }
     if seen.all { note += "; raised palm: check every step so far" }
     let image = picture.cropped(to: part).applyingFilter("CILanczosScaleTransform", parameters: ["inputScale": max(1, zoom)])
     do { try writeJPEG(image, to: outputURL) } catch { fail("could not write \(outputURL.path)") }
     // A second picture for reading small, faint writing: only the part around the tap, enlarged, light on dark.
     if let tap = seen.tap {
-        let around = CGRect(x: tap.x - 420, y: tap.y - 170, width: 840, height: 340).intersection(seen.crop)
-        let close = blackboard(seen.upright.cropped(to: around), by: min(3, 2400 / max(around.width, 1)))
+        let spot = CGRect(x: tap.x, y: tap.y, width: 1, height: 1)
+        let window = spot.insetBy(dx: -420, dy: -170)
+        let boxes = seen.text.map { $0.intersection(seen.crop) }.filter { !$0.isEmpty }
+        func distance(_ r: CGRect) -> CGFloat {
+            let dx = max(0, r.minX - tap.x, tap.x - r.maxX), dy = max(0, r.minY - tap.y, tap.y - r.maxY)
+            return dx * dx + dy * dy
+        }
+        func wholeRow(_ seed: CGRect) -> CGRect {
+            // Join OCR fragments before looking for neighbors: the next row may start under the last fragment.
+            let pieces = boxes.filter { abs($0.midY - seed.midY) <= max(seed.height, $0.height) * 0.7 }
+            var row = seed
+            while let piece = pieces.first(where: { !row.contains($0) && row.insetBy(dx: -200, dy: -seed.height).intersects($0) }) { row = row.union(piece) }
+            return row
+        }
+        var area = window, height: CGFloat = 24   // no writing located: keep context around the finger
+        if let line = boxes.filter({ window.intersects($0) }).min(by: { distance($0) < distance($1) }) {
+            let row = wholeRow(line), h = row.height
+            let column = row.insetBy(dx: -max(32, 4 * h), dy: -max(170, 5 * h))
+            let near = boxes.filter { column.intersects($0) }
+            let above = near.filter { $0.midY > row.maxY }.min { $0.midY < $1.midY }
+            let below = near.filter { $0.midY < row.minY }.max { $0.midY < $1.midY }
+            let rows = row.union(above.map(wholeRow) ?? row).union(below.map(wholeRow) ?? row)
+            area = rows.union(spot).insetBy(dx: -max(20, 2 * h), dy: -max(16, h)).integral
+            height = h
+        }
+        let around = area.intersection(seen.crop), detail = seen.upright.cropped(to: around)
+        let scale = min(6, max(1, 96 / max(1, height)), 2400 / max(1, around.width, around.height))
+        // For tiny or unlocated text, invert without the document enhancer: keep narrow gaps in the strokes.
+        let close = height <= 32 || scale < 1 ? detail.transformed(by: CGAffineTransform(translationX: -around.minX, y: -around.minY))
+            .applyingFilter("CILanczosScaleTransform", parameters: ["inputScale": scale]).applyingFilter("CIColorInvert") : blackboard(detail, by: scale)
         let url = outputURL.deletingPathExtension().appendingPathExtension("close.jpg")
         if (try? writeJPEG(close, to: url)) != nil { note += "\nclose-up: \(url.path)" }
     }
@@ -205,7 +270,13 @@ func show(_ director: Director) {
     let app = NSApplication.shared
     app.setActivationPolicy(tapMode ? .accessory : .regular)   // an accessory doesn't come to the front by itself
     app.delegate = director
-    if stay { do { try "\(getpid())".write(to: outputURL.appendingPathComponent("pid"), atomically: true, encoding: .utf8) } catch { fail("could not write in \(outputURL.path)") } }
+    if stay { do {
+        if ahead != nil {
+            try FileManager.default.createDirectory(at: aheadFolder, withIntermediateDirectories: true)
+            try "\(getpid())".write(to: aheadFolder.appendingPathComponent("pid"), atomically: true, encoding: .utf8)
+        }
+        try "\(getpid())".write(to: outputURL.appendingPathComponent("pid"), atomically: true, encoding: .utf8)
+    } catch { fail("could not write in \(outputURL.path)") } }
     withExtendedLifetime(director) { app.run() }   // both delegates are weak references
 }
 
@@ -225,8 +296,10 @@ if let rehearsal {
     DispatchQueue(label: "deskshot.rehearsal").asyncAfter(deadline: .now() + 0.5) {
         let start = ProcessInfo.processInfo.systemUptime
         var pixels = first
+        pointerIdle = { .infinity }   // whoever uses this Mac meanwhile doesn't count
         while let line = readLine() {
             if line.hasPrefix("page ") { pixels = picture(String(line.dropFirst(5))); continue }
+            if line == "pointer" { let at = ProcessInfo.processInfo.systemUptime; frames.sync { pointerIdle = { ProcessInfo.processInfo.systemUptime - at } }; continue }
             let n = line.split(separator: " ").compactMap { Double($0) }
             guard let t = n.first else { continue }
             let wait = start + t - ProcessInfo.processInfo.systemUptime

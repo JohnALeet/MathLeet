@@ -29,6 +29,35 @@
  },
  "idea": "\\p{ax}{\\p{a}{a}\\,\\p{x}{x}} + \\p{b}{b} = \\p{c}{c}",
  "inwords": "Something was done to $x$: first multiplied by $a$, then $b$ was added. Undo the last thing first, as you take off your shoes before your socks.",
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "paper": "",
+    "means": "Load the math library."
+   },
+   {
+    "code": "example (x : ℝ) (h : x + 3 = 7) :",
+    "paper": "$x\\in\\R,\\quad x+3=7$",
+    "means": "Take a real number and call the given equation $h$."
+   },
+   {
+    "code": "    x = 4 := by",
+    "paper": "$x=4$",
+    "means": "The claim is that the number must be four."
+   },
+   {
+    "code": "  linarith",
+    "paper": "$x+3-3=7-3$",
+    "means": "Use the given equation. Subtracting three leaves four."
+   }
+  ],
+  "blank": {
+   "line": 3,
+   "word": "by",
+   "hint": "Which word starts a proof in steps?"
+  }
+ },
  "pieces": [
   {
    "id": "x",

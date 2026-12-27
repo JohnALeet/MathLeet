@@ -1,0 +1,556 @@
+{
+ "kind": "section",
+ "section": "20.1",
+ "topic": "Symmetry",
+ "skill": "use a symmetry to get another answer from one you know",
+ "goal": "Find a partner for a known solution, check that the partner is allowed, and tell when you have found every solution.",
+ "useful": {
+  "why": "If you know one point at a certain distance from a center, you can find the point on the other side without solving again. The same idea works for a pair of numbers when you can exchange their roles.",
+  "when": "Look for a distance from a center, a difference that gets squared, or two letters that play the same part. Try the change on every condition before you use it.",
+  "where": [
+   [
+    "Layout",
+    "A straight rail runs from mark 0 to mark 60. Two holes must sit at equal distances on opposite sides of mark 30. If one is at 19, the other is at 41."
+   ],
+   [
+    "Packing",
+    "Two labeled bins each hold at most 20 counters. A load of 17 in the blue bin and 12 in the green bin gives 29 counters in total, with 5 more counters in the fuller bin than in the other bin. If neither label has any other rule, you can exchange the loads."
+   ],
+   [
+    "Surveying",
+    "A straight path crosses a circular pond. A surveyor marks the foot of the perpendicular from the pond's center to the path. If one bank is 13 meters along the path from that mark, the other is 13 meters the other way."
+   ]
+  ],
+  "without": "You might solve the same case twice. You might count the same answer twice or count a partner that breaks an extra condition."
+ },
+ "idea": "\\p{known}{x=9}\\qquad \\p{rule}{(x-5)^2=16}\\qquad \\p{change}{10-x}\\qquad \\p{partner}{x=1}",
+ "inwords": "You know 9 works. Reflection about 5 sends it to 1. The distance from 5 stays the same, and both numbers are allowed.",
+ "pieces": [
+  {
+   "id": "known",
+   "tex": "\\p{known}{x=9}",
+   "name": "known answer",
+   "means": "A value you have checked in the original problem."
+  },
+  {
+   "id": "rule",
+   "tex": "\\p{rule}{(x-5)^2=16}",
+   "name": "conditions to keep",
+   "means": "Here you need to keep one equation true, and any real number is allowed."
+  },
+  {
+   "id": "change",
+   "tex": "\\p{change}{10-x}",
+   "name": "reflection",
+   "means": "Subtract the old value from twice the center. Its signed distance from 5 changes sign."
+  },
+  {
+   "id": "partner",
+   "tex": "\\p{partner}{x=1}",
+   "name": "partner",
+   "means": "The value you get by applying the change to the known answer."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "change",
+   "from": [
+    "rule"
+   ],
+   "how": "Read the center from $x-5$. To reverse the offset, write $5-(x-5)=10-x$."
+  },
+  {
+   "to": "partner",
+   "from": [
+    "known",
+    "change",
+    "rule"
+   ],
+   "how": "Check that reversing the offset keeps its square. Then put 9 into $10-x$."
+  }
+ ],
+ "back": [
+  {
+   "to": "change",
+   "from": [
+    "partner",
+    "known"
+   ],
+   "how": "The midpoint of 1 and 9 is 5. Reflection in that midpoint sends either value to the other."
+  },
+  {
+   "to": "known",
+   "from": [
+    "change",
+    "partner"
+   ],
+   "how": "Apply the same reflection to 1. You get $10-1=9$."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.3",
+   "why": "Once you know the sum and one signed difference, add the equations to find the first pair."
+  },
+  {
+   "to": "5.1",
+   "why": "On the parabola $y=(x-5)^2$, points reflected across $x=5$ have the same height."
+  },
+  {
+   "to": "20.6",
+   "why": "The sum and product of two numbers both stay the same when you swap the numbers. You can use those quantities without choosing an order first."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Reflect a known answer",
+   "problem": "Solve $(x-5)^2=16$. You can check $(9-5)^2=16$. Where is the partner of 9?",
+   "answers": [
+    {
+     "x": "9"
+    },
+    {
+     "x": "1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Reverse the sign of the offset inside the square.",
+     "kind": "rewrite",
+     "before": "(\\x{x-5})^2=16",
+     "after": "(\\x{-(x-5)})^2=16",
+     "legal": "the two minus signs in $(-a)(-a)$ cancel, so $(-a)^2=a^2$ for every real $a$"
+    },
+    {
+     "do": "Open the inner parentheses.",
+     "kind": "expand",
+     "before": "(\\x{-(x-5)})^2=16",
+     "after": "(\\x{5-x})^2=16",
+     "legal": "negating $x-5$ gives $-x+5$"
+    },
+    {
+     "do": "Write the new offset as a position minus 5.",
+     "kind": "rewrite",
+     "before": "(\\x{5-x})^2=16",
+     "after": "(\\x{(10-x)-5})^2=16",
+     "legal": "$10-5=5$",
+     "then": "Compare this with the first line. The position was $x$ and is now $10-x$. Put in 9: its reflected position is $10-9=1$. Both are real numbers."
+    }
+   ],
+   "end": "The checks are $(9-5)^2=4^2=16$ and $(1-5)^2=(-4)^2=16$; the list is complete because only $4$ and $-4$ square to 16."
+  },
+  {
+   "title": "Swap two entries",
+   "problem": "Find all ordered pairs with $x+y=8$ and $(x-y)^2=36$. First check what a swap does to each row.",
+   "answers": [
+    {
+     "x": "7",
+     "y": "1"
+    },
+    {
+     "x": "1",
+     "y": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Exchange the terms of the sum.",
+     "kind": "rewrite",
+     "before": "\\x{x+y}=8 \\\\ (x-y)^2=36",
+     "after": "\\x{y+x}=8 \\\\ (x-y)^2=36",
+     "legal": "addition gives the same sum in either order"
+    },
+    {
+     "do": "Reverse the sign inside the square.",
+     "kind": "rewrite",
+     "before": "y+x=8 \\\\ (\\x{x-y})^2=36",
+     "after": "y+x=8 \\\\ (\\x{-(x-y)})^2=36",
+     "legal": "opposite real numbers have the same square"
+    },
+    {
+     "do": "Write the reversed difference.",
+     "kind": "expand",
+     "before": "y+x=8 \\\\ (\\x{-(x-y)})^2=36",
+     "after": "y+x=8 \\\\ (\\x{y-x})^2=36",
+     "legal": "the minus changes the sign of both terms",
+     "then": "This is the swapped system: $y+x=x+y$ and $(y-x)^2=(x-y)^2$. To find one pair, return to the original row $(x-y)^2=36$. Choose $x-y=6$ because $6^2=36$. Adding $x+y=8$ and $x-y=6$ cancels $y$, giving $2x=14$. Then $x=7$ and $y=8-7=1$. The swap gives $(1,7)$."
+    },
+    {
+     "do": "List the possible signed differences in the swapped row.",
+     "kind": "rewrite",
+     "before": "y+x=8 \\\\ \\x{(y-x)^2=36}",
+     "after": "y+x=8 \\\\ \\x{y-x=6\\text{ or }y-x=-6}",
+     "legal": "the only real numbers whose square is 36 are 6 and $-6$",
+     "then": "Could another pair fit? Add the sum to each signed difference. You get $2y=14$ or $2y=2$. Each fixes one value of $y$, and then $x=8-y$ fixes its partner."
+    }
+   ],
+   "end": "Both pairs pass: $7+1=8$ and $(7-1)^2=36$, while $1+7=8$ and $(1-7)^2=36$."
+  },
+  {
+   "title": "Keep the order condition",
+   "problem": "Find all ordered pairs with $x+y=8$ and $(x-y)^2=36$ when $x>y$.",
+   "given": "x>y",
+   "answers": [
+    {
+     "x": "7",
+     "y": "1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the order to choose the sign.",
+     "kind": "rewrite",
+     "before": "x+y=8 \\\\ \\x{(x-y)^2=36}",
+     "after": "x+y=8 \\\\ \\x{x-y=6}",
+     "legal": "$x>y$ makes $x-y$ positive, and 6 is the positive square root of 36"
+    },
+    {
+     "do": "Add the second row to the first, keeping the second.",
+     "kind": "rewrite",
+     "before": "\\x{x+y}=\\x{8} \\\\ x-y=6",
+     "after": "\\x{x+y+(x-y)}=\\x{8+6} \\\\ x-y=6",
+     "legal": "the second row supplies equal amounts to add and stays in the system"
+    },
+    {
+     "do": "Collect the sum on the left.",
+     "kind": "evaluate",
+     "before": "\\x{x+y+(x-y)}=8+6 \\\\ x-y=6",
+     "after": "\\x{2x}=8+6 \\\\ x-y=6",
+     "legal": "the $y$ terms cancel and $x+x=2x$"
+    },
+    {
+     "do": "Add on the right.",
+     "kind": "evaluate",
+     "before": "2x=\\x{8+6} \\\\ x-y=6",
+     "after": "2x=\\x{14} \\\\ x-y=6",
+     "legal": "$8+6=14$"
+    },
+    {
+     "do": "Halve the first row.",
+     "kind": "both sides",
+     "before": "2x=14 \\\\ x-y=6",
+     "after": "\\frac{2x}{\\x{2}}=\\frac{14}{\\x{2}} \\\\ x-y=6",
+     "op": "\\div 2",
+     "legal": "the divisor 2 is nonzero"
+    },
+    {
+     "do": "Work out the halves.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{2x}{2}}=\\x{\\frac{14}{2}} \\\\ x-y=6",
+     "after": "\\x{x}=\\x{7} \\\\ x-y=6",
+     "legal": "half of $2x$ is $x$ and half of 14 is 7"
+    },
+    {
+     "do": "Put 7 in the second row.",
+     "kind": "plug in",
+     "before": "x=7 \\\\ \\x{x}-y=6",
+     "after": "x=7 \\\\ \\x{7}-y=6",
+     "legal": "the first row gives the value of $x$"
+    },
+    {
+     "do": "Read off the missing amount.",
+     "kind": "rewrite",
+     "before": "x=7 \\\\ \\x{7-y=6}",
+     "after": "x=7 \\\\ \\x{y=1}",
+     "legal": "the amount you subtract from 7 to leave 6 is $7-6=1$"
+    }
+   ],
+   "end": "For $(7,1)$ you have $7+1=8$, $(7-1)^2=36$ and $7>1$; for $(1,7)$ you have $1+7=8$ and $(1-7)^2=36$, but $1>7$ is false."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "You know 19 solves $(x-12)^2=49$. Find both answers.",
+   "lines": [
+    "(x-12)^2=49",
+    "\\x{|x-12|=7}",
+    "x-12=7\\text{ or }x-12=-7",
+    "x=19\\text{ or }x=5"
+   ],
+   "move": "Take the nonnegative square root of both sides: $|x-12|=7$, so the distance from 12 is 7. You know the point 7 above 12, so look the same distance below 12.",
+   "answers": [
+    {
+     "x": "19"
+    },
+    {
+     "x": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(x+11)^2=0$. How many distinct answers do you get by reflection?",
+   "lines": [
+    "(x+11)^2=0",
+    "\\x{x+11=0}",
+    "x=-11"
+   ],
+   "move": "A square can be zero only if its base is zero. At the center, reflection gives you the very same point.",
+   "answers": [
+    {
+     "x": "-11"
+    }
+   ]
+  },
+  {
+   "problem": "A straight measuring tape has a mark at 34 centimeters. A bead is at 47 centimeters. Where is its mirror position across the mark?",
+   "lines": [
+    "\\frac{x+47}{2}=34",
+    "\\x{x+47=2(34)}",
+    "x+47=68",
+    "x=21"
+   ],
+   "move": "Call the mirror reading $x$, in centimeters. The two readings average to 34 because the mark is halfway between them. Multiply both sides of the midpoint equation by 2 to undo the division by 2.",
+   "answers": [
+    {
+     "x": "21"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $x+y=22$ and $(x-y)^2=0$.",
+   "lines": [
+    "x+y=22 \\\\ (x-y)^2=0",
+    "x+y=22 \\\\ \\x{x-y=0}",
+    "x+y=22 \\\\ x=y",
+    "2y=22 \\\\ x=y",
+    "y=11 \\\\ x=11"
+   ],
+   "move": "Here the zero difference forces equality. The swap alone would not tell you that.",
+   "answers": [
+    {
+     "x": "11",
+     "y": "11"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $(x-3)(x-17)=0$. Where is the mirror between the roots?",
+   "lines": [
+    "(x-3)(x-17)=0",
+    "\\x{x-3=0\\text{ or }x-17=0}",
+    "x=3\\text{ or }x=17",
+    "x=3\\text{ or }x=17 \\\\ \\frac{3+17}{2}=10"
+   ],
+   "move": "A product is zero only if at least one factor is zero. Set each factor equal to zero, then look halfway between the two roots for the mirror.",
+   "answers": [
+    {
+     "x": "3"
+    },
+    {
+     "x": "17"
+    }
+   ]
+  },
+  {
+   "problem": "Find the pair with $a+b=26$, $(a-b)^2=64$ and $a<b$.",
+   "given": "a<b",
+   "lines": [
+    "a+b=26 \\\\ (a-b)^2=64",
+    "a+b=26 \\\\ \\x{a-b=-8}",
+    "2a=26-8 \\\\ a-b=-8",
+    "a=9 \\\\ 9-b=-8",
+    "a=9 \\\\ b=17"
+   ],
+   "move": "Look at the order first. You need the negative difference, so you need not solve for a pair you will reject.",
+   "answers": [
+    {
+     "a": "9",
+     "b": "17"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "minus-parens",
+  "root-of-square",
+  "absolute-value",
+  "both-add",
+  "both-divide",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "problem": "One answer to $(x-18)^2=25$ is 23. Find all answers.",
+   "level": "easy",
+   "hints": [
+    "Which number is the center?",
+    "How far above the center is 23? Measure that far below it."
+   ],
+   "answer": "$x=23$ or $x=13$. These are the two points at distance 5 from 18.",
+   "check": "(x-18)^2=25",
+   "answers": [
+    {
+     "x": "23"
+    },
+    {
+     "x": "13"
+    }
+   ]
+  },
+  {
+   "problem": "Solve $|x+14|=0$. Count distinct positions.",
+   "level": "easy",
+   "hints": [
+    "Read the bars as a distance. From which point?",
+    "Can two distinct positions be zero distance apart?"
+   ],
+   "answer": "Only $x=-14$. Reflecting it leaves it where it is.",
+   "check": "|x+14|=0",
+   "answers": [
+    {
+     "x": "-14"
+    }
+   ]
+  },
+  {
+   "problem": "Find all ordered pairs with $a+b=31$ and $|a-b|=9$.",
+   "level": "medium",
+   "hints": [
+    "Try the order with the larger entry first.",
+    "Add the signed difference to the sum. What does exchanging the entries do to the distance?"
+   ],
+   "answer": "$(20,11)$ and $(11,20)$. The two signed differences are 9 and $-9$, and each gives just one pair with sum 31.",
+   "check": "a+b=31 \\\\ |a-b|=9",
+   "answers": [
+    {
+     "a": "20",
+     "b": "11"
+    },
+    {
+     "a": "11",
+     "b": "20"
+    }
+   ]
+  },
+  {
+   "problem": "Find every solution of $(x+2)^2=121$ with $x<0$.",
+   "given": "x<0",
+   "level": "medium",
+   "hints": [
+    "Locate the center before choosing a side.",
+    "Mark both points at the required distance. Which side of zero is each on?"
+   ],
+   "answer": "Only $x=-13$. Its partner $9$ gives the right square but fails $x<0$.",
+   "check": "(x+2)^2=121",
+   "answers": [
+    {
+     "x": "-13"
+    }
+   ]
+  },
+  {
+   "problem": "Find all ordered pairs with $x+y=32$ and $xy=207$. You know $(9,23)$ works. Show why there are no more.",
+   "level": "exam",
+   "hints": [
+    "What do the sum and product do when you exchange the entries?",
+    "For completeness, put $32-x$ in place of $y$. How many distinct roots can the resulting quadratic have?"
+   ],
+   "answer": "$(9,23)$ and $(23,9)$. Swapping keeps both equations true. The equation $x(32-x)=207$ is quadratic, so these two distinct values exhaust its roots. Each fixes $y=32-x$.",
+   "check": "x+y=32 \\\\ xy=207",
+   "answers": [
+    {
+     "x": "9",
+     "y": "23"
+    },
+    {
+     "x": "23",
+     "y": "9"
+    }
+   ]
+  },
+  {
+   "problem": "You know that $18$ is a solution of $((x-14)^2-10)^2=36$. Is there exactly one other real solution? Find all real solutions and explain why your list is complete.",
+   "level": "contest",
+   "hints": [
+    "Reflecting 18 keeps its distance from 14. Must every solution have that same distance?",
+    "Read the outer square first. What are the possible signed values of the whole expression inside it?"
+   ],
+   "answer": "No. Reflection gives 10, but $(x-14)^2-10$ can be 6 or $-6$. Thus $(x-14)^2$ is 16 or 4. The distances from 14 are 4 and 2. At distance 4 you get 10 and 18. At distance 2 you get 12 and 16.",
+   "check": "((x-14)^2-10)^2=36",
+   "answers": [
+    {
+     "x": "10"
+    },
+    {
+     "x": "18"
+    },
+    {
+     "x": "12"
+    },
+    {
+     "x": "16"
+    }
+   ],
+   "think": {
+    "understand": [
+     "What does reflecting 18 across 14 keep fixed?",
+     "It keeps the distance 4. That accounts for the pair at 10 and 18, but does not rule out another distance."
+    ],
+    "plan": [
+     "If you read the outermost square in $((x-14)^2-10)^2=36$ first, what can you tell about the expression being squared?",
+     "The expression $(x-14)^2-10$ must be 6 or $-6$."
+    ],
+    "carry": [
+     "Why do both 16 and 4 give positions on both sides of 14?",
+     "Both are positive values of $(x-14)^2$. Their square roots give distances 4 and 2, and the real line allows both directions."
+    ],
+    "look": [
+     "If you replace 36 by 100, how many distinct positions remain around 14?",
+     "Now $(x-14)^2=20$ or $(x-14)^2=0$. The positions are $14+\\sqrt{20}$, $14-\\sqrt{20}$ and 14. The center counts once."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Which change reverses the sign of $x-13$ for every real $x$ and so preserves $(x-13)^2=81$?",
+   "choices": [
+    "Replace $x$ by $13-x$.",
+    "Replace $x$ by $-x$.",
+    "Replace $x$ by $26-x$.",
+    "Replace $x$ by $x+26$."
+   ],
+   "right": 3,
+   "why": "The new offset is $(26-x)-13=13-x=-(x-13)$. You subtract the old position from twice the center."
+  },
+  {
+   "kind": "choose",
+   "problem": "You know $(4,15)$ solves a system in real numbers. Swapping the entries preserves every condition.",
+   "ask": "What follows from the swap alone?",
+   "choices": [
+    "Every solution has equal entries.",
+    "$(15,4)$ is also a solution.",
+    "There are exactly two solutions.",
+    "$(4,4)$ is also a solution."
+   ],
+   "right": 2,
+   "why": "A swap gives you a partner. It does not say that the entries are equal or that all solutions belong to this one pair."
+  },
+  {
+   "kind": "choose",
+   "problem": "$(x-24)^2=0$",
+   "ask": "How many distinct solutions are there?",
+   "choices": [
+    "None, because the distance is zero.",
+    "Two, one for each sign of 24.",
+    "One, because the solution is at the center."
+   ],
+   "right": 3,
+   "why": "Only $x=24$ gives a zero offset. Reflecting 24 about 24 gives 24 again."
+  },
+  {
+   "kind": "choose",
+   "problem": "$a+b=28$, $(a-b)^2=100$, $a<b$",
+   "ask": "Which list satisfies every condition and is complete?",
+   "choices": [
+    "$(9,19)$ only",
+    "$(19,9)$ only",
+    "Both $(9,19)$ and $(19,9)$",
+    "$(14,14)$ only"
+   ],
+   "right": 1,
+   "why": "The order forces $a-b=-10$. Adding to $a+b=28$ gives $2a=18$, so $a=9$ and $b=19$. Swapping would break the strict inequality."
+  }
+ ]
+}

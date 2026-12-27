@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Signs and symbols · Math_Reps</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Signs and symbols · MathLeet</title>
 <style>
 :root { color-scheme:dark; --ink:#f3eee2; --muted:#aeb0c6; --gold:#f0cb7e; --line:#c9cdf026; --serif:"Iowan Old Style", Palatino, Georgia, serif; } * { box-sizing:border-box; } [hidden] { display:none !important; }
 body { margin:0; padding:20px 28px 80px; background:#05050c; color:var(--ink); font:16px/1.5 system-ui, sans-serif; } main { max-width:1080px; margin:auto; } nav { display:flex; gap:22px; } nav a { color:var(--ink); text-decoration:none; padding:8px 0; } nav a:hover { color:var(--gold); }
@@ -20,6 +20,6 @@ fetch("/symbols.json").then(r => r.json()).then(g => {
     for (const [wing, eg, what] of s.places) { const li = el("li"), say = el("div", what + " "), to = el("a", WINGS[wing].n); to.href = "/#map=" + wing; say.append(to); li.append(el("i", eg), say); ul.append(li); } $("signs").append(a); }
   for (const [t, m] of Object.entries(g.terms)) { const d = el("div"); d.append(el("dt", t), el("dd", m)); $("terms").append(d); }
   $("find").oninput = () => { const q = $("find").value.trim().toLowerCase(); let n = 0; for (const x of document.querySelectorAll("article, dl div")) { x.hidden = !x.textContent.toLowerCase().includes(q); n += !x.hidden; } $("none").hidden = n > 0; $("wordlist").hidden = ![...$("terms").children].some(x => !x.hidden); };
-}).catch(() => { $("none").textContent = "Math_Reps isn’t running. Start it with make."; $("none").hidden = false; });
+}).catch(() => { $("none").textContent = "MathLeet isn’t running. Start it with make."; $("none").hidden = false; });
 </script>
 <script nonce="__NONCE__" src="/jargon.js"></script></body></html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serves the Math_Reps pages to this Mac only, and saves practice results in data/progress.
+"""Serves the MathLeet pages to this Mac only, and saves practice results in data/progress.
 
   server.py                run until stopped
   server.py --home         run, and open the home page
@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/minds": "home/minds.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
@@ -65,7 +65,7 @@ def live():
     """The check being worked on, written by app/tap.py, if it answers the gesture on the screen."""
     now = read(DATA / "checking.json", {})
     if showing["shot"] and now.get("shot") == showing["shot"]:
-        return {"level": setting("level", "2"), **{k: now.get(k) for k in ("stage", "lines", "html", "page", "status")}}
+        return {"level": setting("level", "2"), **{k: now.get(k) for k in ("at", "stage", "lines", "html", "page", "status", "stuck")}, **study_requests.live_help(now.get("at"))}
 
 
 def read(path, default):
@@ -380,20 +380,25 @@ def setting(name, default=""):
 
 
 def settings():
+    trigger = setting("trigger")
+    return {"trigger": trigger if trigger in ("palm", "key") else "tap", "voice": "off" if setting("voice") == "off" else "on",
+            "palm": "on" if setting("palm") == "on" else "off", "level": setting("level", "2")}
+
+
+def devices():
     def device(name, found):
         chosen = setting(name).split("\n")
         chosen = {"id": chosen[0], "name": chosen[1]} if len(chosen) == 2 else None
         return {"found": found, "chosen": chosen, "missing": bool(chosen) and all(d["id"] != chosen["id"] for d in found)}
     with ThreadPoolExecutor(2) as pool:
         cams, mics = pool.submit(cameras), pool.submit(microphones)
-        return {"camera": device("camera", cams.result()), "mic": device("mic", mics.result()), "voice": "off" if setting("voice") == "off" else "on",
-                "palm": "on" if setting("palm") == "on" else "off", "level": setting("level", "2")}
+        return {"camera": device("camera", cams.result()), "mic": device("mic", mics.result())}
 
 
 def choose(value):
     """Change one setting. A camera or microphone must be one that is connected."""
     name, to = (value.get("set"), value.get("to")) if isinstance(value, dict) else (None, None)
-    allowed = {"voice": ("on", "off"), "palm": ("on", "off"), "level": ("1", "2", "3", "4")}
+    allowed = {"trigger": ("tap", "palm", "key"), "voice": ("on", "off"), "palm": ("on", "off"), "level": ("1", "2", "3", "4")}
     if not isinstance(name, str) or not isinstance(to, str):
         return False
     if name in ("camera", "mic"):
@@ -477,6 +482,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, json.dumps(state(), ensure_ascii=False).encode(), "application/json")
         if path == "/study":
             return self.reply(200, json.dumps(study_requests.status(), ensure_ascii=False).encode(), "application/json")
+        if path == "/devices":
+            return self.reply(200, json.dumps(devices(), ensure_ascii=False).encode(), "application/json")
         if path == "/settings":
             return self.reply(200, json.dumps(settings(), ensure_ascii=False).encode(), "application/json")
         if path == "/mypage":   # whatever page of theirs was checked last
@@ -534,7 +541,7 @@ class Handler(BaseHTTPRequestHandler):
         action, turn, change, topic, mine = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek"))
         match, size = PROGRESS.fullmatch("/progress/minds" if self.path == "/game/minds" else self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
-        if not (match or action or turn or change or topic or mine) or self.headers.get("X-MathReps") != "1":
+        if not (match or action or turn or change or topic or mine) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
             return self.reply(403)
         if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
             return self.reply(413)
@@ -551,10 +558,13 @@ class Handler(BaseHTTPRequestHandler):
             if not photo.startswith(b"\xff\xd8"):   # only a JPEG
                 photo = None
             with SAVING:
-                if isinstance(page, str) and LESSON.fullmatch(page):
+                if isinstance(page, str) and LESSON.fullmatch(page) and showing["busy"] and shot and showing["shot"] and shot != showing["shot"]:
+                    keep_page(page)   # a newer tap is on the screen already
+                elif isinstance(page, str) and LESSON.fullmatch(page):
                     showing.update(turn=showing["turn"] + 1, page=page, busy=None)
                     keep_page(page)
                 elif busy in GESTURES:
+                    study_requests.new_gesture(shot)
                     showing.update(busy=busy, kind=busy, busyTurn=showing["busyTurn"] + 1, since=time.monotonic(), photo=photo, shot=shot if isinstance(shot, str) else None)
                 else:
                     return self.reply(400)
@@ -563,6 +573,13 @@ class Handler(BaseHTTPRequestHandler):
             code, done = my_answer(value)
             return self.reply(code, json.dumps(done).encode(), "application/json")
         if topic:
+            name = value.get("topic") if isinstance(value, dict) else None
+            if isinstance(name, str) and name.lower() in study_requests.HELP:
+                with SAVING:
+                    check = read(DATA / "checking.json", {})
+                    if not showing["shot"] or check.get("shot") != showing["shot"] or not study_requests.queue_help(name, value.get("at"), value.get("n")):
+                        return self.reply(409)
+                return self.reply(204)
             return self.reply(204 if isinstance(value, dict) and study_requests.add(value.get("topic")) else 400)
         if action or change:
             return self.reply(204 if (act if action else choose)(value) else 400)
@@ -615,7 +632,7 @@ def running():
 
 def shown(base, **what):
     """Tell the window that is already open what to show. False when there is none, None when the server doesn't understand."""
-    request = urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathReps": "1"})
+    request = urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathLeet": "1"})
     try:
         with urllib.request.urlopen(request, timeout=2) as r:
             return json.load(r)["open"]
@@ -645,7 +662,7 @@ elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
     base = running()
     if page in ("home", "modes", "myweek"):
         if not base:
-            raise SystemExit("Math_Reps isn't running. Start it with make, or make home for the pages alone.")
+            raise SystemExit("MathLeet isn't running. Start it with make, or make home for the pages alone.")
         page = "" if page == "home" else page
     after = urllib.parse.quote(after, safe="%=&,*()/+-~!|:;@?'$")   # macOS refuses addresses with raw symbols
     if base and LESSON.fullmatch(sys.argv[2]) and shown(base, page=sys.argv[2]):
@@ -663,7 +680,7 @@ elif sys.argv[1:] in ([], ["--home"]):
     mine = f"http://127.0.0.1:{server.server_address[1]}"
     URL.write_text(mine)
     if sys.argv[1:]:
-        print(f"Math_Reps is at {mine}. Press Control-C to stop.")
+        print(f"MathLeet is at {mine}. Press Control-C to stop.")
         threading.Timer(0.3, show, [mine, True]).start()
     try:
         server.serve_forever()

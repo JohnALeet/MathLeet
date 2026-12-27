@@ -1,10 +1,11 @@
-"""Works out lines of algebra with real numbers, so a lesson can't show a step that isn't true.
+"""Works out lines of algebra with numbers, so a lesson can't show a step that isn't true.
 
   truth(line, values)      whether an equation, an inequality or several of them hold: "2x+3=11", "x=2 \\text{ or } x=-1", "x+y=3 \\\\ x-y=1"
   value(expression, values)
   same(before, after, answers)      whether both lines say the same, tried at the answers and at many other values
 "functions": {"f(x)": "2x+3", "f^{-1}(x)": "\\frac{x-3}{2}"} says which letters are functions. Then f(3), f(g(x)), (f \\circ g)(x) and f^{-1}(5) are worked out. Any other letter before a parenthesis is multiplied.
 "given": "x > 0" says where the lines are meant to hold. Numbers are tried only there. "a = \\log_2(3)" in it names a value, so a stands for that number.
+"complex": "z w" on a problem tries z and w at complex numbers too. Other free letters stay real. Use \\overline{z}, \\operatorname{Re}(z) and \\operatorname{Im}(z) for the conjugate, real part and imaginary part. Compare sizes such as |z-2| < 3; only real numbers can be ordered.
 It reads the LaTeX the page shows, so the check and the page can't drift apart.
 """
 import cmath
@@ -38,9 +39,9 @@ class Unreadable(ValueError):
     pass
 
 
-def known(functions):
+def known(functions, complex_names=()):
     """{"f": ("x", "2x+3")} from {"f(x)": "2x+3"}. The names go in with the values of the letters."""
-    out = {}
+    out = {"_complex_domain": True} if complex_names else {}
     for name, rule in (functions or {}).items():
         m = re.fullmatch(r"([A-Za-z])(\^\{-1\})?\(([A-Za-z])\)", name.replace(" ", ""))
         if not m or m[1] == m[3]:
@@ -52,6 +53,7 @@ def known(functions):
 def bare(tex):
     """The line without our own marks, sizes and spaces, which don't change what it says."""
     tex = tex.replace("$", "")
+    tex = re.sub(r"\\operatorname\s*\{(Re|Im)\}", r"\\\1 ", tex)
     while m := MARK.search(tex):   # a mark has no parentheses on the page, so it gets none here
         depth, end = 1, m.end()
         while depth:
@@ -69,7 +71,7 @@ class Reader:
     def __init__(self, tex, values):
         self.t = [m[1] for m in TOKEN.finditer(tex) if m[1]]
         self.at, self.values, self.bars = 0, values, 0
-        self.complex_ok = values.get("_complex") or "i" in self.t or any(isinstance(v, complex) and v.imag for v in values.values())
+        self.complex_ok = values.get("_complex") or values.get("_complex_domain") or "i" in self.t or any(isinstance(v, complex) and v.imag for v in values.values())
 
     def peek(self):
         return self.t[self.at] if self.at < len(self.t) else None
@@ -102,7 +104,7 @@ class Reader:
 
     def starts(self):
         t = self.peek()
-        return t is not None and (re.fullmatch(r"[\d.]+|[A-Za-z]", t) or t in ("(", "[", "{", "\\{", "\\frac", "\\sqrt", "\\pi", "\\log", "\\lfloor", "\\lceil") or t[1:] in FUNCTIONS or (t == "|" and not self.bars) or t == "\\lvert")
+        return t is not None and (re.fullmatch(r"[\d.]+|[A-Za-z]", t) or t in ("(", "[", "{", "\\{", "\\frac", "\\sqrt", "\\pi", "\\log", "\\lfloor", "\\lceil", "\\overline", "\\Re", "\\Im") or t[1:] in FUNCTIONS or (t == "|" and not self.bars) or t == "\\lvert")
 
     def product(self):
         v = self.power()
@@ -205,6 +207,11 @@ class Reader:
             v = self.sum()
             self.take("\\r" + t[2:])
             return (math.floor if t == "\\lfloor" else math.ceil)(real(v) + (1e-9 if t == "\\lfloor" else -1e-9))
+        if t in ("\\overline", "\\Re", "\\Im"):
+            v = self.group("{", "}") if t == "\\overline" else self.group("(", ")")
+            if isinstance(v, Polynomial):
+                raise TypeError("complex parts need a numeric value")
+            return v.conjugate() if t == "\\overline" else v.real if t == "\\Re" else v.imag
         if t == "\\frac":
             a, b = self.argument(), self.argument()
             return quotient(a, b)
@@ -276,15 +283,21 @@ def split(tex):
     return [*parts, tex[start:]], signs
 
 
+def label(v):
+    return str(v).replace("j", "i").strip("()") if isinstance(v, complex) else str(v)
+
+
 def close(a, b):
     if isinstance(a, (int, Fraction)) and isinstance(b, (int, Fraction)):
         return a == b
     return abs(a - b) <= 1e-9 * max(1, abs(a), abs(b))   # powers and logs lose a few digits, and a right step must not fail for that
 
 
-def holds(a, sign, b):
+def holds(a, sign, b, complex_domain=False):
     if sign in "=≠":
         return close(a, b) == (sign == "=")
+    if complex_domain and (a.imag or b.imag):
+        raise Unreadable("Only real numbers can be ordered. Compare their sizes instead.")
     a, b = real(a), real(b)
     if close(a, b):
         return sign in "≤≥"
@@ -292,9 +305,10 @@ def holds(a, sign, b):
 
 
 def statements(tex):
-    """[[line, ...], ...]: one of the groups holds if all its lines do."""
-    either = re.split(r"\\text\{\s*or\s*\}|\\lor(?![a-z])", bare(tex))
-    return [[s.strip() for s in re.split(r"\\\\|\\text\{\s*and\s*\}|\\land(?![a-z])|,", part) if s.strip()] for part in either]
+    """[[line, ...], ...]: one of the groups holds if all its lines do. Rows under each other all hold, so an "or" reaches no further than its own row."""
+    rows = [[[s.strip() for s in re.split(r"\\text\{\s*and\s*\}|\\land(?![a-z])|,", part) if s.strip()] for part in re.split(r"\\text\{\s*or\s*\}|\\lor(?![a-z])", row)]
+            for row in re.split(r"\\\\", bare(tex)) if row.strip()]
+    return [sum(choice, []) for choice in itertools.product(*rows)] if rows else [[]]
 
 
 def is_statement(tex):
@@ -313,7 +327,7 @@ def truth(tex, values):
             raise Unreadable(f"{s} says nothing that can be true or false")
         try:
             found = [Reader(side.replace("\\pm", "+"), values).all() for side in sides]
-            return all(holds(a, sign, b) for a, sign, b in zip(found, signs, found[1:]))
+            return all(holds(a, sign, b, values.get("_complex_domain")) for a, sign, b in zip(found, signs, found[1:]))
         except (ZeroDivisionError, OverflowError):
             return False
     out = []
@@ -325,18 +339,22 @@ def truth(tex, values):
 
 
 def letters(tex):
-    tex = re.sub(r"\\text\{[^}]*\}|\\[A-Za-z]+", " ", bare(tex).replace(r"\mathbb{R}", ""))
+    tex = re.sub(r"\\text\{[^}]*\}|\\\\|\\[A-Za-z]+", " ", bare(tex).replace(r"\mathbb{R}", ""))   # \\ first: in "\\y" the y is a letter, not part of a command
     return sorted(set(re.findall(r"[A-Za-z](?:_(?:\w|\{\w+\}))?", tex)))
 
 
-def points(names, answers, seed=1, n=60, functions=None, given=None, extra=()):
+def points(names, answers, seed=1, n=60, functions=None, given=None, extra=(), complex_names=()):
     """Values to try: every answer (its free letters filled in at random), numbers close to each answer, then others. Only where given holds."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     r = random.Random(seed)
-    some = lambda: r.choice([r.randint(-9, 9), round(r.uniform(-9, 9), 3), round(r.uniform(0, 4), 3)])
+    far = 1 if seed < 11 else 5   # later seeds look further out: an answer may have no value near zero
+    number = lambda: r.choice([r.randint(-9*far, 9*far), round(r.uniform(-9*far, 9*far), 3), round(r.uniform(0, 4), 3)])
+    def some(k):
+        return complex(number(), number()) if k in complex_names else number()
+
     out = []
     for a, _ in itertools.product(answers, range(6)):
-        p = {k: some() for k in names if k not in a}
+        p = {k: some(k) for k in names if k not in a}
         try:
             full = {**p, **{k: value(str(v), {**p, **rules}) for k, v in a.items()}}
         except ZeroDivisionError:
@@ -344,7 +362,9 @@ def points(names, answers, seed=1, n=60, functions=None, given=None, extra=()):
         out.append(full)
         out += [{**full, k: full[k] + d} for k in a for d in (1, -1, 0.01, -0.01)]
     grid = [{names[0]: k} for k in range(-30, 31)] if n and len(names) == 1 else []
-    out += list(extra) + grid + [{k: some() for k in names} for _ in range(n * (5 if given else 1))]
+    if grid and names[0] in complex_names:
+        grid += [{names[0]: k*1j} for k in range(-30, 31) if k]
+    out += list(extra) + grid + [{k: some(k) for k in names} for _ in range(n * (5 if given else 1))]
     named = [m for part in statements(given)[0] if (m := re.fullmatch(r"([A-Za-z])\s*=(.+)", part))] if given else []
     for p in out if named else []:
         for m in named:
@@ -424,9 +444,9 @@ def curve_points(texs, names, rules):
                             continue
 
 
-def same(before, after, answers=(), only=False, functions=None, given=None, none=False):
+def same(before, after, answers=(), only=False, functions=None, given=None, none=False, complex_names=()):
     """None if both lines say the same everywhere we look, or a sentence about where they don't. only: the second may allow more (squaring)."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     names = sorted((set(letters(before)) | set(letters(after)) | (set(letters(given)) if given else set()) | {k for a in answers for k in a}) - {k[0] for k in rules})
     names = [n for n in names if not (n in ("i", "e") and not any(n in a for a in answers))]
     said, tried = is_statement(before), 0
@@ -438,10 +458,10 @@ def same(before, after, answers=(), only=False, functions=None, given=None, none
     curve = said and len(names) == 2 and any("=" in split(line)[1] for group in statements(before) for line in group)
     complex_ok = "i" in letters(before) or "i" in letters(after)
     witnessed = False
-    if curve and not answers:
+    if curve and (not answers or given):   # a condition can rule out every value filled in for a free letter
         extra = curve_points((before, after), names, rules)
-    for p in points(names, answers, functions=functions, given=given, extra=extra):
-        at = ", ".join(f"{k} = {v}" for k, v in p.items())
+    for p in points(names, answers, functions=functions, given=given, extra=extra, complex_names=complex_names):
+        at = ", ".join(f"{k} = {label(v)}" for k, v in p.items())
         p = {**p, **rules}
         if complex_ok:
             p["_complex"] = True
@@ -608,23 +628,40 @@ def polynomial_answers(problem, k, rules, right, given, real_only):
     return True, None
 
 
-def answered(problem, answers, functions=None, given=None, real_only=False):
+def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=()):
     """None if the answers hold and no other simple number does, or a sentence about what is wrong."""
-    rules = known(functions)
+    rules = known(functions, complex_names)
     names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
-    if given and not all(truth(given, {k: value(str(v), {}) for k, v in a.items()}) for a in answers if not any(letters(str(v)) for v in a.values())):
-        return f"an answer is outside {given}"
-    for p in points(names, answers, n=0)[:: 1 + 4 * max(1, len(answers[0]) if answers else 1)]:
-        if not truth(problem, {**p, **rules}):
-            return f"{p} doesn't solve it"
-    if len(names) == 1 and not re.search(r"[<>]|\\[lg]e", problem):
-        k, right = names[0], [value(str(a[names[0]]), {}) for a in answers]
+    if given:
+        constants = {"i", "e"} if complex_names else set()
+        for a in answers:
+            if not any(set(letters(str(v))) - constants for v in a.values()):
+                p = {k: value(str(v), rules) for k, v in a.items()}
+                if set(letters(given)) <= {*p, *constants} and not truth(given, {**rules, **p}):   # a condition on another letter is tried below
+                    return f"an answer is outside {given}"
+    tried, stride = False, 1 + 4 * max(1, len(answers[0]) if answers else 1)
+    for seed in range(1, 21):   # a root such as sqrt(x^2 - 64) has no value for most of what is tried first
+        for p in points(names, answers, seed=seed, n=0, complex_names=complex_names)[::stride]:
+            if given and set(letters(given)) <= {*p, *rules} and not truth(given, {**p, **rules}):
+                continue   # a free letter fell outside the stated condition
+            tried = True
+            if not truth(problem, {**p, **rules}):
+                return f"{p} doesn't solve it"
+        if tried:
+            break
+    if answers and names and not tried:
+        return "no answer could be tried" + (f" where {given} holds" if given else "")
+    if len(names) == 1 and (names[0] in complex_names or not re.search(r"[<>]|\\[lg]e", problem)):
+        k, right = names[0], [value(str(a[names[0]]), rules) for a in answers]
         if real_only and any(complex(v).imag for v in right):
             return "An answer is not real."
         checked, wrong = polynomial_answers(problem, k, rules, right, given, real_only)
         if checked:
             return wrong
-        for x in sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)}):
-            if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x})) and not any(close(x, v) for v in right):
-                return f"{k} = {x} solves it too"
+        samples = sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)})
+        if k in complex_names:
+            samples.extend(p[k] for p in points(names, [], complex_names=complex_names))
+        for x in samples:
+            if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x, **rules})) and not any(close(x, v) for v in right):
+                return f"{k} = {label(x)} solves it too"
     return None

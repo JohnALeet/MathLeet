@@ -1,0 +1,627 @@
+{
+ "kind": "section",
+ "section": "7.1",
+ "topic": "The Factor Theorem",
+ "skill": "use a root as a factor",
+ "goal": "use a root to write a factor, use a factor to find a root, and keep going until you have the whole polynomial.",
+ "useful": {
+  "why": "One value can tell you whether a division comes out evenly. If it does, you can write the polynomial as a product and work with smaller pieces.",
+  "when": "Reach for this when you see a polynomial, a proposed factor $x-c$, or an input $c$ where the output is zero.",
+  "where": [
+   [
+    "Design",
+    "Suppose a rectangular panel has area $x^2+3x-18$ square meters and width $x-3$ meters, with $x>3$. The area polynomial vanishes at 3, so the width is a factor. Writing the area as $(x-3)(x+6)$ gives you the length, $x+6$ meters."
+   ],
+   [
+    "Animation",
+    "You want a vertical offset that is exactly quadratic in time and is zero at seconds 2 and 6. Its formula must be $a(t-2)(t-6)$. If the offset at second 4 is 8 pixels, you get $-4a=8$, which fixes the whole curve."
+   ],
+   [
+    "Calibration",
+    "Suppose a sensor correction is modeled exactly by a cubic in the reading $s$. It vanishes at three distinct reference readings, 0, 4 and 8. You can write it as $as(s-4)(s-8)$ and use one correction measured away from those readings to find $a$."
+   ]
+  ],
+  "without": "A known root would tell you where the graph meets the axis, but you might miss the smaller polynomial that holds the other roots."
+ },
+ "idea": "\\p{root}{P(c)=0}\\quad\\Longleftrightarrow\\quad\\p{rem}{r=0}\\quad\\Longleftrightarrow\\quad\\p{product}{P(x)=(x-c)Q(x)}",
+ "inwords": "When you divide a polynomial by $x-c$, the remainder is $P(c)$. So $c$ is a root exactly when $x-c$ is a factor.",
+ "pieces": [
+  {
+   "id": "root",
+   "tex": "\\p{root}{P(c)=0}",
+   "name": "a root",
+   "means": "The input $c$ gives output zero. The factor uses the opposite sign: for $c=2$, write $x-2$."
+  },
+  {
+   "id": "rem",
+   "tex": "\\p{rem}{r=0}",
+   "name": "no remainder",
+   "means": "Division by $x-c$ gives a constant remainder $r$. Nothing is left over when $r=0$."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{P(x)=(x-c)Q(x)}",
+   "name": "an exact product",
+   "means": "The other factor $Q(x)$ is the polynomial quotient. It can have roots of its own."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "rem",
+   "from": [
+    "root"
+   ],
+   "how": "In $P(x)=(x-c)Q(x)+r$, put in $c$. You get $P(c)=(c-c)Q(c)+r=0\\cdot Q(c)+r=r$. If the value is zero, so is the remainder."
+  },
+  {
+   "to": "product",
+   "from": [
+    "rem"
+   ],
+   "how": "Replace $r$ by zero in the division identity. Adding zero leaves just the product."
+  }
+ ],
+ "back": [
+  {
+   "to": "rem",
+   "from": [
+    "product"
+   ],
+   "how": "The product accounts for all of $P(x)$. Subtract it from $P(x)$ and the remainder is zero."
+  },
+  {
+   "to": "root",
+   "from": [
+    "rem"
+   ],
+   "how": "The remainder for division by $x-c$ equals $P(c)$. A zero remainder gives $P(c)=0$."
+  }
+ ],
+ "links": [
+  {
+   "to": "6.4",
+   "why": "The Remainder Theorem gives the value of the remainder. Here you use the special case where that value is zero."
+  },
+  {
+   "to": "4.1",
+   "why": "After you take a linear factor out of a cubic, you can factor the quadratic that remains."
+  },
+  {
+   "to": "7.2",
+   "why": "Here you are given an input to test. In 7.2 you learn which integer inputs to try."
+  },
+  {
+   "to": "8.4",
+   "why": "Each root gives you a factor. In 8.4 you use those factors to build equations."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Test the factor without dividing",
+   "problem": "Is $x-2$ a factor of $P(x)=x^3-3x^2-4x+12$? Find the remainder.",
+   "functions": {
+    "P(x)": "x^3-3x^2-4x+12"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the input that makes $x-2$ zero.",
+     "kind": "plug in",
+     "before": "\\x{P(2)}",
+     "after": "\\x{2^3-3(2)^2-4(2)+12}",
+     "legal": "the rule gives the output when you put 2 in every input place",
+     "then": "Why does that test work? Write the division as $P(x)=(x-2)Q(x)+r$. At 2 it reads $P(2)=(2-2)Q(2)+r$. That becomes $P(2)=0\\cdot Q(2)+r$, then $P(2)=0+r$, then $P(2)=r$."
+    },
+    {
+     "do": "Work out the powers.",
+     "kind": "evaluate",
+     "before": "\\x{2^3}-3\\x{(2)^2}-4(2)+12",
+     "after": "\\x{8}-3\\x{(4)}-4(2)+12",
+     "legal": "cubing 2 gives 8 and squaring 2 gives 4"
+    },
+    {
+     "do": "Multiply before adding.",
+     "kind": "evaluate",
+     "before": "8-\\x{3(4)}-\\x{4(2)}+12",
+     "after": "8-\\x{12}-\\x{8}+12",
+     "legal": "the products are 12 and 8"
+    },
+    {
+     "do": "Pair each number with its opposite.",
+     "kind": "evaluate",
+     "before": "\\x{8-12-8+12}",
+     "after": "\\x{0}",
+     "legal": "the positive and negative amounts balance",
+     "then": "The remainder is zero. In the division identity you now have $P(x)=(x-2)Q(x)+0$, so $P(x)=(x-2)Q(x)$."
+    }
+   ],
+   "end": "Yes: in the original polynomial, $2^3-3(2)^2-4(2)+12=0$, so $x-2$ divides it exactly."
+  },
+  {
+   "title": "Keep the first root while you find the others",
+   "problem": "Find all the roots of $P(x)=x^3-2x^2-5x+6$. You know $P(1)=0$, since $1-2-5+6=0$.",
+   "functions": {
+    "P(x)": "x^3-2x^2-5x+6"
+   },
+   "answers": [
+    {
+     "x": "1"
+    },
+    {
+     "x": "3"
+    },
+    {
+     "x": "-2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the root equation using the rule.",
+     "kind": "plug in",
+     "before": "\\x{P(x)}=0",
+     "after": "\\x{x^3-2x^2-5x+6}=0",
+     "legal": "the expression is the given polynomial",
+     "then": "The root 1 tells you to look for $x-1$. Start with $x^2(x-1)$ to account for the cubic term."
+    },
+    {
+     "do": "Set aside the terms for that first product.",
+     "kind": "rewrite",
+     "before": "x^3\\x{-2x^2}-5x+6=0",
+     "after": "x^3\\x{-x^2-x^2}-5x+6=0",
+     "legal": "two copies of the same negative term give the original term"
+    },
+    {
+     "do": "Split the linear term so the remaining pairs also contain $x-1$.",
+     "kind": "rewrite",
+     "before": "x^3-x^2-x^2\\x{-5x}+6=0",
+     "after": "x^3-x^2-x^2\\x{+x-6x}+6=0",
+     "legal": "one copy minus six copies leaves negative five copies"
+    },
+    {
+     "do": "Take a common factor from each pair.",
+     "kind": "rewrite",
+     "before": "\\x{x^3-x^2}\\x{-x^2+x}\\x{-6x+6}=0",
+     "after": "\\x{x^2(x-1)}\\x{-x(x-1)}\\x{-6(x-1)}=0",
+     "legal": "distributing each multiplier gives back its pair"
+    },
+    {
+     "do": "Collect the three multiples of $x-1$.",
+     "kind": "rewrite",
+     "before": "\\x{x^2(x-1)-x(x-1)-6(x-1)}=0",
+     "after": "\\x{(x-1)(x^2-x-6)}=0",
+     "legal": "each term has the same factor",
+     "then": "This writes the division as a product. Keep $x-1$ on the page. Dividing the equation by it would lose $x=1$."
+    },
+    {
+     "do": "Factor the quadratic.",
+     "kind": "rewrite",
+     "before": "(x-1)\\x{(x^2-x-6)}=0",
+     "after": "(x-1)\\x{(x-3)(x+2)}=0",
+     "legal": "negative three and two add to negative one and multiply to negative six"
+    },
+    {
+     "do": "Read the input that makes each factor zero.",
+     "kind": "rewrite",
+     "before": "\\x{(x-1)(x-3)(x+2)=0}",
+     "after": "\\x{x=1\\text{ or }x=3\\text{ or }x=-2}",
+     "legal": "a product of real numbers is zero exactly when at least one factor is zero"
+    }
+   ],
+   "end": "The original cubic gives $1-2-5+6=0$, $27-18-15+6=0$ and $-8-8+10+6=0$ at the three roots."
+  },
+  {
+   "title": "Let the factor tell you the coefficient",
+   "problem": "You know $x-2$ divides $P(x)=x^3+kx^2-4x+12$, so $P(2)=0$. Put 2 into the rule and find $k$.",
+   "answers": [
+    {
+     "k": "-3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Work out the numbers. The first line is $P(2)=0$ with the rule written out.",
+     "kind": "evaluate",
+     "before": "\\x{(2)^3}+k\\x{(2)^2}-\\x{4(2)}+12=0",
+     "after": "\\x{8}+k\\x{(4)}-\\x{8}+12=0",
+     "legal": "the factor $x-2$ is zero at 2, and two cubed is eight and two squared is four"
+    },
+    {
+     "do": "Write the number in front of $k$.",
+     "kind": "evaluate",
+     "before": "8+\\x{k(4)}-8+12=0",
+     "after": "8+\\x{4k}-8+12=0",
+     "legal": "the order of the factors doesn't change a product"
+    },
+    {
+     "do": "Collect the constants.",
+     "kind": "evaluate",
+     "before": "\\x{8+4k-8+12}=0",
+     "after": "\\x{4k+12}=0",
+     "legal": "eight and negative eight cancel"
+    },
+    {
+     "do": "Subtract 12.",
+     "kind": "both sides",
+     "before": "4k+12=0",
+     "after": "4k+12\\x{-12}=0\\x{-12}",
+     "legal": "subtracting the same number keeps the equality",
+     "op": "-12"
+    },
+    {
+     "do": "Simplify each side.",
+     "kind": "evaluate",
+     "before": "\\x{4k+12-12}=\\x{0-12}",
+     "after": "\\x{4k}=\\x{-12}",
+     "legal": "the constants on the left cancel and subtracting twelve from zero gives negative twelve"
+    },
+    {
+     "do": "Divide by the coefficient of $k$.",
+     "kind": "both sides",
+     "before": "4k=-12",
+     "after": "\\frac{4k}{\\x{4}}=\\frac{-12}{\\x{4}}",
+     "legal": "four is nonzero so division by four preserves equality",
+     "op": "\\div 4"
+    },
+    {
+     "do": "Reduce the quotients.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{4k}{4}}=\\x{\\frac{-12}{4}}",
+     "after": "\\x{k}=\\x{-3}",
+     "legal": "four times negative three is negative twelve"
+    }
+   ],
+   "end": "With $k=-3$, the first line reads $8+(-3)(4)-8+12=0$, as the factor requires."
+  },
+  {
+   "title": "Fix the number in front",
+   "problem": "A cubic $P$ has roots 1, 2 and 3, and $P(0)=12$. Find its formula.",
+   "answers": [
+    {
+     "a": "-2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write $P(0)=12$ using the three factors and the unknown leading coefficient $a$.",
+     "kind": "evaluate",
+     "before": "a\\x{(0-1)}\\x{(0-2)}\\x{(0-3)}=12",
+     "after": "a\\x{(-1)}\\x{(-2)}\\x{(-3)}=12",
+     "legal": "subtracting a positive number from zero gives its opposite",
+     "then": "Each distinct root supplies one factor. Their product already has degree three, so the only missing factor is a nonzero constant $a$."
+    },
+    {
+     "do": "Multiply the first two numbers.",
+     "kind": "evaluate",
+     "before": "a\\x{(-1)(-2)}(-3)=12",
+     "after": "a\\x{(2)}(-3)=12",
+     "legal": "two negative numbers have a positive product"
+    },
+    {
+     "do": "Multiply by the third.",
+     "kind": "evaluate",
+     "before": "a\\x{(2)(-3)}=12",
+     "after": "a\\x{(-6)}=12",
+     "legal": "two times negative three is negative six"
+    },
+    {
+     "do": "Divide by the value of the product at zero.",
+     "kind": "both sides",
+     "before": "a(-6)=12",
+     "after": "\\frac{a(-6)}{\\x{-6}}=\\frac{12}{\\x{-6}}",
+     "legal": "the divisor is nonzero",
+     "op": "\\div(-6)"
+    },
+    {
+     "do": "Read the leading coefficient.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{a(-6)}{-6}}=\\x{\\frac{12}{-6}}",
+     "after": "\\x{a}=\\x{-2}",
+     "legal": "negative six times negative two is twelve"
+    }
+   ],
+   "end": "The formula $P(x)=-2(x-1)(x-2)(x-3)$ vanishes at each named root and gives $(-2)(-6)=12$ at zero."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Test $x+4$ as a factor of $P(x)=x^2+x-12$ by finding the remainder.",
+   "functions": {
+    "P(x)": "x^2+x-12"
+   },
+   "answers": [],
+   "lines": [
+    "P(-4)",
+    "\\x{(-4)^2+(-4)-12}",
+    "16-4-12",
+    "0"
+   ],
+   "move": "Ask which input makes $x+4$ zero. Keep the negative input inside parentheses when you square it."
+  },
+  {
+   "problem": "Test $x-3$ as a factor of $P(x)=x^2-8x+16$ by finding the remainder.",
+   "functions": {
+    "P(x)": "x^2-8x+16"
+   },
+   "answers": [],
+   "lines": [
+    "P(3)",
+    "\\x{3^2-8(3)+16}",
+    "9-24+16",
+    "1"
+   ],
+   "move": "Use the input 3. Check the actual remainder: even a remainder of 1 means the factor does not divide evenly."
+  },
+  {
+   "problem": "A polynomial $P(x)=x^2+bx+15$ has the factor $x+3$, so $P(-3)=0$. Find $b$.",
+   "answers": [
+    {
+     "b": "8"
+    }
+   ],
+   "lines": [
+    "(-3)^2+b(-3)+15=0",
+    "\\x{9}\\x{-3b}+15=0",
+    "\\x{24}-3b=0",
+    "24=\\x{3b}",
+    "\\x{b=8}"
+   ],
+   "move": "A factor gives you an equation even though a coefficient is missing. Use the input that makes the given factor vanish."
+  },
+  {
+   "problem": "Find every root of $(x+5)(x^2-16)=0$.",
+   "answers": [
+    {
+     "x": "-5"
+    },
+    {
+     "x": "4"
+    },
+    {
+     "x": "-4"
+    }
+   ],
+   "lines": [
+    "(x+5)(x^2-16)=0",
+    "(x+5)\\x{(x-4)(x+4)}=0",
+    "x=-5\\text{ or }x=4\\text{ or }x=-4"
+   ],
+   "move": "Keep the factor you already have. Look at the quadratic: both terms are squares, with a minus between them."
+  },
+  {
+   "problem": "A quadratic correction is zero at readings one and five. At a reading of three the correction is twelve. What is its leading coefficient?",
+   "answers": [
+    {
+     "a": "-3"
+    }
+   ],
+   "lines": [
+    "a(3-1)(3-5)=12",
+    "a\\x{(2)}\\x{(-2)}=12",
+    "-4a=12",
+    "a=-3"
+   ],
+   "move": "Name the unknown leading coefficient $a$. The two zeros give the formula $a(x-1)(x-5)$. Use the reading where the correction is known and is not zero."
+  },
+  {
+   "problem": "$P(x)=(x+2)(x-u)$ and $P(0)=-14$. Find the missing root $u$.",
+   "answers": [
+    {
+     "u": "7"
+    }
+   ],
+   "lines": [
+    "(0+2)(0-u)=-14",
+    "\\x{2}(\\x{-u})=-14",
+    "\\x{-2u}=-14",
+    "\\x{u=7}"
+   ],
+   "move": "This time the product is given. Put zero into both factors, keeping the minus in front of the unknown root."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "like-terms",
+  "factor-out",
+  "difference-of-squares",
+  "zero-product",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Does $x+6$ divide $x^2+4x-12$? Find the remainder.",
+   "check": [
+    "(-6)^2+4(-6)-12",
+    "0"
+   ],
+   "hints": [
+    "Which input makes the proposed factor zero?",
+    "Put that input in parentheses before you square it."
+   ],
+   "answer": "Yes. The remainder is $36-24-12=0$."
+  },
+  {
+   "level": "easy",
+   "problem": "Does $x-5$ divide $x^2-6x+8$? Find the remainder.",
+   "check": [
+    "5^2-6(5)+8",
+    "3"
+   ],
+   "hints": [
+    "Read the sign in the factor before choosing the input.",
+    "Compare the output with zero."
+   ],
+   "answer": "No. The remainder is $25-30+8=3$."
+  },
+  {
+   "level": "medium",
+   "problem": "The factor $x+4$ divides $x^2+kx+8$. Find $k$.",
+   "check": "(-4)^2+k(-4)+8=0",
+   "answers": [
+    {
+     "k": "6"
+    }
+   ],
+   "hints": [
+    "Which root does the given factor guarantee?",
+    "After substitution, collect the two terms without $k$."
+   ],
+   "answer": "$k=6$, since $24-4k=0$."
+  },
+  {
+   "level": "medium",
+   "problem": "You know 4 is a root of $x^3-4x^2-9x+36$. Find every root.",
+   "check": "x^3-4x^2-9x+36=0",
+   "answers": [
+    {
+     "x": "4"
+    },
+    {
+     "x": "3"
+    },
+    {
+     "x": "-3"
+    }
+   ],
+   "hints": [
+    "Take a common factor from the first pair of terms and another from the last pair.",
+    "Once you collect the common parentheses, look for a difference of squares."
+   ],
+   "answer": "$(x-4)(x-3)(x+3)=0$, so the roots are 4, 3 and $-3$."
+  },
+  {
+   "level": "exam",
+   "problem": "A cubic has roots $-1$, 2 and 4. Its value at 3 is 20. Find its leading coefficient $a$ and write the cubic as a product.",
+   "check": "a(3+1)(3-2)(3-4)=20",
+   "answers": [
+    {
+     "a": "-5"
+    }
+   ],
+   "hints": [
+    "The roots fix three factors. Which number is still free?",
+    "Evaluate the product at the input that is not a root."
+   ],
+   "answer": "$a=-5$. The cubic is $-5(x+1)(x-2)(x-4)$."
+  },
+  {
+   "level": "contest",
+   "problem": "A cubic has leading coefficient 1. Write it as $P(x)=x^3+bx^2+cx+d$. You know $P(1)=1$, $P(2)=2$ and $P(3)=3$. Find $y=P(4)$.",
+   "check": "1+b+c+d=1\\\\8+4b+2c+d=2\\\\27+9b+3c+d=3\\\\y=64+16b+4c+d",
+   "answers": [
+    {
+     "b": "-6",
+     "c": "12",
+     "d": "-6",
+     "y": "10"
+    }
+   ],
+   "hints": [
+    "At each given input, the output equals the input. What could you subtract to get zero each time?",
+    "Subtracting a linear term leaves the cubic term unchanged. Use its coefficient to fix the number in front of the three factors."
+   ],
+   "answer": "$P(x)-x$ is a cubic with leading coefficient 1 and roots 1, 2 and 3. Thus $P(x)-x=(x-1)(x-2)(x-3)$. At 4 this gives $P(4)-4=3\\cdot2\\cdot1=6$, so $P(4)=10$."
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "problem": "$P(2)=0$",
+   "ask": "Which factor must divide $P(x)$?",
+   "choices": [
+    "$x+2$",
+    "$x-2$",
+    "$x$",
+    "$(x-2)^2$"
+   ],
+   "right": 2,
+   "why": "The input 2 makes $x-2$ zero. One zero value guarantees one copy of that factor. It does not guarantee two."
+  },
+  {
+   "kind": "method",
+   "problem": "You know $x+7$ divides $P(x)=x^2+kx+14$. Which equation uses that factor to determine $k$?",
+   "choices": [
+    "$P(7)=0$",
+    "$P(0)=-7$",
+    "$P(-7)=0$",
+    "$P(-7)=14$"
+   ],
+   "right": 3,
+   "why": "At the input $-7$, the factor $x+7$ is zero. Its product with the quotient must be zero there too."
+  },
+  {
+   "kind": "choose",
+   "problem": "$(x-6)(x+2)(x-1)=0$",
+   "ask": "Which list gives every root?",
+   "choices": [
+    "$-6,2,-1$",
+    "$-2,1$",
+    "$6$",
+    "$6,-2,1$"
+   ],
+   "right": 4,
+   "why": "Each factor gives a root. Dividing by $x-6$ would assume $x\\ne6$ and remove a solution."
+  },
+  {
+   "kind": "choose",
+   "problem": "A quadratic has roots 3 and 7. Its value at zero is 42.",
+   "ask": "Which formula fits all the information?",
+   "choices": [
+    "$(x-3)(x-7)$",
+    "$2(x-3)(x-7)$",
+    "$2(x+3)(x+7)$",
+    "$-2(x-3)(x-7)$"
+   ],
+   "right": 2,
+   "why": "The two factors give 21 at zero. You need a multiplier of 2 to get 42 while keeping both roots."
+  },
+  {
+   "kind": "choose",
+   "problem": "Dividing $P(x)$ by $x-8$ gives $P(x)=(x-8)Q(x)+5$, where $Q$ is a polynomial.",
+   "ask": "What does the identity tell you at 8?",
+   "choices": [
+    "$P(8)=0$",
+    "$P(-8)=5$",
+    "$P(8)=5$",
+    "$Q(8)=5$"
+   ],
+   "right": 3,
+   "why": "At 8 the product becomes zero whatever the quotient is. The remainder 5 stays."
+  }
+ ],
+ "lean": {
+  "lines": [
+   {
+    "code": "import Mathlib",
+    "paper": "",
+    "means": "Load the math library."
+   },
+   {
+    "code": "example (x c q : ℝ) (h : x = c) :",
+    "paper": "$x=c$",
+    "means": "Take any three real numbers. Call it $h$ that $x$ is equal to $c$."
+   },
+   {
+    "code": "    (x - c) * q = 0 := by",
+    "paper": "$(x-c)q=0$",
+    "means": "The claim is that the product is zero, whatever $q$ is. This is why a factor gives a root."
+   },
+   {
+    "code": "  rw [h]",
+    "paper": "$(c-c)q=0$",
+    "means": "Rewrite: put $c$ in place of $x$."
+   },
+   {
+    "code": "  ring",
+    "paper": "$0\\cdot q=0$",
+    "means": "The first factor is zero, so the product is too."
+   }
+  ],
+  "blank": {
+   "line": 4,
+   "word": "rw",
+   "hint": "Two letters, short for rewrite."
+  }
+ }
+}

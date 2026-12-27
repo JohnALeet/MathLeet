@@ -1,0 +1,514 @@
+{
+ "kind": "section",
+ "section": "12.2",
+ "topic": "The Trivial Inequality",
+ "skill": "show one side is at least the other by finding a square",
+ "goal": "Prove an inequality for every real input and find exactly when the two sides are equal.",
+ "useful": {
+  "why": "One square can settle a question about every real number. Once you write the difference as a square, you know its sign without trying values.",
+  "when": "Look for a squared term and a middle term that could come from opening parentheses. If there are two squared terms, try grouping the terms by letter.",
+  "where": [
+   [
+    "Measurement",
+    "A gauge has a target reading of 80. If its reading is $r$, its squared error is $r^2-160r+6400=(r-80)^2$. You can tell that the error score is never negative and is zero only at the target."
+   ],
+   [
+    "Geometry",
+    "On a flat map with perpendicular axes in meters, a marker is at $(11,-3)$. The squared distance from $(x,y)$ is $(x-11)^2+(y+3)^2$. A zero distance tells you both coordinates of the point."
+   ],
+   [
+    "Circuits",
+    "For an ideal resistor of constant resistance $R>0$, the power it dissipates at current $I$ is $RI^2$. Even if the current reverses, the power is nonnegative. It is zero only when the current is zero."
+   ]
+  ],
+  "without": "Trying numbers might uncover a false claim. It cannot show that a comparison holds for every real input."
+ },
+ "idea": "\\p{gap}{a^2+b^2-2ab}=\\p{square}{(a-b)^2}\\ge 0",
+ "inwords": "Subtract the right side from the left. To prove the left side is at least the right, show that this difference is nonnegative. Here the difference is the square of a real number. The sides are equal exactly when that number is zero.",
+ "pieces": [
+  {
+   "id": "claim",
+   "tex": "\\p{claim}{a^2+b^2\\ge 2ab}",
+   "name": "the comparison",
+   "means": "You want to know whether the left side is at least the right side."
+  },
+  {
+   "id": "gap",
+   "tex": "\\p{gap}{a^2+b^2-2ab}",
+   "name": "the difference",
+   "means": "Left minus right must be zero or positive for this comparison to hold."
+  },
+  {
+   "id": "square",
+   "tex": "\\p{square}{(a-b)^2}",
+   "name": "the square",
+   "means": "For real $t$, $t^2=t\\cdot t$. If $t$ is not zero, the two factors have the same sign and their product is positive. If $t=0$, the product is zero."
+  },
+  {
+   "id": "tie",
+   "tex": "\\p{tie}{a=b}",
+   "name": "the equality case",
+   "means": "These are exactly the inputs that make the difference zero."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "gap",
+   "from": [
+    "claim"
+   ],
+   "how": "Write left minus right: $(a^2+b^2)-(2ab)=a^2+b^2-2ab$."
+  },
+  {
+   "to": "square",
+   "from": [
+    "gap"
+   ],
+   "how": "Put $-2ab$ between the squared terms. It is twice $a$ times $-b$, so the difference folds into $(a-b)^2$."
+  },
+  {
+   "to": "tie",
+   "from": [
+    "square"
+   ],
+   "how": "Set $a-b$ equal to zero."
+  }
+ ],
+ "back": [
+  {
+   "to": "square",
+   "from": [
+    "tie"
+   ],
+   "how": "Put $b$ in place of $a$ to check that the square is zero at equality."
+  },
+  {
+   "to": "gap",
+   "from": [
+    "square"
+   ],
+   "how": "For any real $a,b$, multiply $(a-b)(a-b)$ out. You recover $a^2-2ab+b^2$."
+  },
+  {
+   "to": "claim",
+   "from": [
+    "gap",
+    "square"
+   ],
+   "how": "The difference is a real square, so it is at least zero. Add $2ab$ back to both sides."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.3",
+   "why": "Completing the square tells you what constant belongs beside a linear term. Here you use the finished square to read off a sign."
+  },
+  {
+   "to": "12.3",
+   "why": "For nonnegative $u,v$, you can apply the same idea to $(\\sqrt{u}-\\sqrt{v})^2$. Opening it gives the comparison behind the arithmetic and geometric means."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Keep the zero case",
+   "problem": "Show that $(x+6)^2\\ge 0$ for every real $x$. When does equality hold?",
+   "answers": [
+    {
+     "x": "-6"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "\\x{(x+6)^2}\\ge 0",
+     "after": "\\x{(x+6)(x+6)}\\ge 0",
+     "legal": "squaring a number means multiplying it by itself",
+     "then": "If $x+6$ is positive, both factors are positive. If it is negative, both are negative. In either case the product is positive. If $x+6=0$, both factors are zero and the product is zero."
+    },
+    {
+     "do": "Write the positive case and the equality case separately.",
+     "kind": "rewrite",
+     "before": "\\x{(x+6)(x+6)\\ge 0}",
+     "after": "\\x{(x+6)(x+6)>0 \\text{ or } (x+6)(x+6)=0}",
+     "legal": "a nonnegative real number is either positive or zero"
+    },
+    {
+     "do": "In the equality case, look at the repeated factor.",
+     "kind": "rewrite",
+     "before": "(x+6)(x+6)>0 \\text{ or } \\x{(x+6)(x+6)}=0",
+     "after": "(x+6)(x+6)>0 \\text{ or } \\x{x+6}=0",
+     "legal": "a product of two equal real factors is zero exactly when the repeated factor is zero",
+     "then": "Subtract $6$ in the equality case. You get $x=-6$."
+    }
+   ],
+   "end": "Check the one value where the product is not positive: $(-6+6)^2=0^2=0$."
+  },
+  {
+   "title": "Choose the order of subtraction",
+   "problem": "Prove $x^2+49\\ge 14x$ for every real $x$. Find the equality case.",
+   "answers": [
+    {
+     "x": "7"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Subtract the right side from both sides.",
+     "kind": "both sides",
+     "before": "x^2+49\\ge 14x",
+     "after": "x^2+49\\x{-14x}\\ge 14x\\x{-14x}",
+     "op": "-14x",
+     "legal": "subtracting the same real number from both sides preserves their order"
+    },
+    {
+     "do": "Work out the right side.",
+     "kind": "evaluate",
+     "before": "x^2+49-14x\\ge \\x{14x-14x}",
+     "after": "x^2+49-14x\\ge \\x{0}",
+     "legal": "a number minus itself is zero"
+    },
+    {
+     "do": "Put the linear term in the middle.",
+     "kind": "rewrite",
+     "before": "x^2\\x{+49-14x}\\ge 0",
+     "after": "x^2\\x{-14x+49}\\ge 0",
+     "legal": "you can reorder terms if you keep each sign with its term"
+    },
+    {
+     "do": "Fold the three terms into a square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-14x+49}\\ge 0",
+     "after": "\\x{(x-7)^2}\\ge 0",
+     "legal": "multiplying $(x-7)(x-7)$ gives $x^2-7x-7x+49$",
+     "then": "This last line holds for every real $x$, so the first line does too. The square is zero only if $x-7=0$."
+    }
+   ],
+   "end": "At $x=7$ the first line has $7^2+49=98$ on the left and $14\\cdot7=98$ on the right."
+  },
+  {
+   "title": "Share the constant between two squares",
+   "problem": "Show that $x^2+y^2+8x-10y+41\\ge 0$ for all real $x,y$. Find every pair that gives equality.",
+   "answers": [
+    {
+     "x": "-4",
+     "y": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Bring the terms with $x$ together.",
+     "kind": "rewrite",
+     "before": "x^2\\x{+y^2+8x}-10y+41\\ge 0",
+     "after": "x^2\\x{+8x+y^2}-10y+41\\ge 0",
+     "legal": "reordering the added terms keeps their sum"
+    },
+    {
+     "do": "Split the constant to finish the squares.",
+     "kind": "rewrite",
+     "before": "x^2+8x+y^2-10y+\\x{41}\\ge 0",
+     "after": "x^2+8x+y^2-10y+\\x{16+25}\\ge 0",
+     "legal": "$16+25=41$",
+     "then": "Half of $8$ is $4$, and half of $-10$ is $-5$. Their squares tell you why this split is useful."
+    },
+    {
+     "do": "Move the $16$ next to $8x$.",
+     "kind": "rewrite",
+     "before": "x^2+8x\\x{+y^2-10y+16}+25\\ge 0",
+     "after": "x^2+8x\\x{+16+y^2-10y}+25\\ge 0",
+     "legal": "reordering terms preserves their sum when each term keeps its sign"
+    },
+    {
+     "do": "Make the first square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2+8x+16}+y^2-10y+25\\ge 0",
+     "after": "\\x{(x+4)^2}+y^2-10y+25\\ge 0",
+     "legal": "$(x+4)(x+4)=x^2+4x+4x+16$"
+    },
+    {
+     "do": "Make the second square.",
+     "kind": "rewrite",
+     "before": "(x+4)^2+\\x{y^2-10y+25}\\ge 0",
+     "after": "(x+4)^2+\\x{(y-5)^2}\\ge 0",
+     "legal": "$(y-5)(y-5)=y^2-5y-5y+25$",
+     "then": "Neither square is negative. If either is positive, the sum is positive. For zero you need $x+4=0$ and $y-5=0$ together."
+    }
+   ],
+   "end": "The only pair is $(-4,5)$, and the original left side there is $16+25-32-50+41=0$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find when $(3t+12)^2=0$.",
+   "lines": [
+    "(3t+12)^2=0",
+    "\\x{3t+12}=0",
+    "3t=-12",
+    "t=-4"
+   ],
+   "move": "The square is already visible. For it to be zero, the number inside must be zero.",
+   "answers": [
+    {
+     "t": "-4"
+    }
+   ]
+  },
+  {
+   "problem": "Find where $z^2+81$ equals $18z$.",
+   "lines": [
+    "z^2+81=18z",
+    "z^2+81\\x{-18z}=18z\\x{-18z}",
+    "z^2+81-18z=0",
+    "z^2-18z+81=0",
+    "(z-9)^2=0",
+    "z=9"
+   ],
+   "move": "Subtract the right side. This leaves zero on the right and a positive squared term on the left.",
+   "answers": [
+    {
+     "z": "9"
+    }
+   ]
+  },
+  {
+   "problem": "Find when $u^2+22u+125=4$.",
+   "lines": [
+    "u^2+22u+125=4",
+    "u^2+22u+\\x{121+4}=4",
+    "(u+11)^2+4=4",
+    "(u+11)^2=0",
+    "u=-11"
+   ],
+   "move": "Halve the coefficient of $u$ and square the result. Can you split off that much of $125$?",
+   "answers": [
+    {
+     "u": "-11"
+    }
+   ]
+  },
+  {
+   "problem": "Find the real pair with $(p-8)^2+(q+13)^2=0$.",
+   "lines": [
+    "(p-8)^2+(q+13)^2=0",
+    "\\x{(p-8)^2=0} \\\\ \\x{(q+13)^2=0}",
+    "p-8=0 \\\\ q+13=0",
+    "p=8 \\\\ q=-13"
+   ],
+   "move": "Both terms are squares. Neither can cancel a positive value of the other, so write a zero condition for each.",
+   "answers": [
+    {
+     "p": "8",
+     "q": "-13"
+    }
+   ]
+  },
+  {
+   "problem": "Find when $4v^2+36v+81=0$.",
+   "lines": [
+    "4v^2+36v+81=0",
+    "\\x{(2v)^2}+36v+81=0",
+    "(2v)^2+2(2v)(9)+9^2=0",
+    "(2v+9)^2=0",
+    "2v+9=0",
+    "2v=-9",
+    "v=-\\frac{9}{2}"
+   ],
+   "move": "Start with a term whose square is $4v^2$. Use it when you check the middle term.",
+   "answers": [
+    {
+     "v": "-\\frac{9}{2}"
+    }
+   ]
+  },
+  {
+   "problem": "A sensor score is the square of the difference between its reading and 17. The score is zero. What is the reading?",
+   "lines": [
+    "s=(r-17)^2 \\\\ s=0",
+    "s=(r-17)^2 \\\\ \\x{(r-17)^2}=0",
+    "s=(r-17)^2 \\\\ r-17=0",
+    "s=(r-17)^2 \\\\ r=17",
+    "s=0 \\\\ r=17"
+   ],
+   "move": "Call the reading $r$ and the score $s$. Write what the score measures, then put that square in place of $s$ in the zero condition.",
+   "answers": [
+    {
+     "s": "0",
+     "r": "17"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "both-add",
+  "complete-square",
+  "power-of-sum",
+  "like-terms",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Find the real $r$ for which $(r+15)^2=0$.",
+   "check": "(r+15)^2=0",
+   "answers": [
+    {
+     "r": "-15"
+    }
+   ],
+   "hints": [
+    "Look inside the parentheses.",
+    "What must a real factor be if its product with itself is zero?"
+   ],
+   "answer": "You need $r+15=0$, so $r=-15$."
+  },
+  {
+   "level": "easy",
+   "problem": "For which real values of $w$ does equality hold in $w^2+144\\ge 24w$?",
+   "check": "w^2+144=24w",
+   "answers": [
+    {
+     "w": "12"
+    }
+   ],
+   "hints": [
+    "Start with the equality case. What could you subtract from both sides to leave zero on the right?",
+    "What sign inside a square would give the middle term you found?"
+   ],
+   "answer": "The difference is $w^2-24w+144=(w-12)^2$. It vanishes only at $w=12$."
+  },
+  {
+   "level": "medium",
+   "problem": "Find every real $k$ with $k^2-26k+171=2$.",
+   "check": "k^2-26k+171=2",
+   "answers": [
+    {
+     "k": "13"
+    }
+   ],
+   "hints": [
+    "First account for the constant on the right.",
+    "Compare the remaining constant with the square of half the linear coefficient."
+   ],
+   "answer": "Subtracting $2$ leaves $k^2-26k+169=(k-13)^2=0$, so $k=13$."
+  },
+  {
+   "level": "medium",
+   "problem": "Can a real $h$ satisfy $h^2+16h+67=0$?",
+   "check": "h^2+16h+67=0",
+   "none": true,
+   "answers": [],
+   "hints": [
+    "Complete the square before you try to solve.",
+    "Look at what remains outside the square. Could the square cancel it?"
+   ],
+   "answer": "No. The left side is $(h+8)^2+3$, which is at least $3$."
+  },
+  {
+   "level": "medium",
+   "problem": "Find every real pair with $a^2-12a+b^2+18b+117=0$.",
+   "check": "a^2-12a+b^2+18b+117=0",
+   "answers": [
+    {
+     "a": "6",
+     "b": "-9"
+    }
+   ],
+   "hints": [
+    "Work out the constant each letter needs to complete its square.",
+    "Do those two constants account for all of $117$?"
+   ],
+   "answer": "Since $117=36+81$, the left side is $(a-6)^2+(b+9)^2$. Both squares vanish only at $(6,-9)$."
+  },
+  {
+   "level": "contest",
+   "problem": "Find every real pair with $x^4-2x^2y+2y^2-18y+81=0$.",
+   "check": "x^4-2x^2y+2y^2-18y+81=0",
+   "answers": [
+    {
+     "x": "3",
+     "y": "9"
+    },
+    {
+     "x": "-3",
+     "y": "9"
+    }
+   ],
+   "hints": [
+    "Think of $x^4$ as the square of a single piece. Which term contains that piece just once?",
+    "Try separating the two copies of $y^2$. Which other terms could go with each copy?"
+   ],
+   "answer": "Group $x^4-2x^2y+y^2$ and $y^2-18y+81$. Their sum is $(x^2-y)^2+(y-9)^2$. Thus $y=9$ and $x^2=9$. Both $(3,9)$ and $(-3,9)$ make the squares zero.",
+   "think": {
+    "understand": [
+     "Only $x^4$ and $x^2y$ contain $x$. If $(x,y)$ is a solution with $x>0$, what other pair must you include?",
+     "Include $(-x,y)$. Replacing $x$ by $-x$ leaves $x^4$ and $x^2$ unchanged, and no other term depends on $x$."
+    ],
+    "plan": [
+     "Which two pieces could produce both $x^4$ and the middle term $-2x^2y$?",
+     "The pieces $x^2$ and $-y$ have twice their product equal to $-2x^2y$. Their square terms use just one copy of $y^2$."
+    ],
+    "carry": [
+     "Why must $x^2-y$ vanish even if you already know $y-9$ vanishes?",
+     "The two squares add to zero. Once $(y-9)^2$ is zero, the sum is just $(x^2-y)^2$."
+    ],
+    "look": [
+     "What if the final constant were $82$ instead of $81$?",
+     "The left side would be $(x^2-y)^2+(y-9)^2+1$. It would be at least $1$, so no real pair would give zero."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want to prove $m^2+196\\ge 28m$. Which subtraction leaves a square on the left and zero on the right?",
+   "choices": [
+    "Subtract $m^2+196$ from both sides.",
+    "Subtract $28m$ from both sides.",
+    "Subtract $196$ from both sides.",
+    "Subtract $m^2$ from both sides."
+   ],
+   "right": 2,
+   "why": "Subtracting $28m$ clears the right side. On the left you get $m^2-28m+196=(m-14)^2$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which statement holds for every real $s$?",
+   "problem": "$(s+19)^2$",
+   "choices": [
+    "It is always positive.",
+    "It is zero at $s=19$.",
+    "It is negative when $s<-19$.",
+    "It is nonnegative and is zero only at $s=-19$."
+   ],
+   "right": 4,
+   "why": "A negative value inside the square still gives a positive product. A zero product needs $s+19=0$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which condition gives exactly all the equality cases?",
+   "problem": "$(c+8)^2+(d-11)^2\\ge 0$",
+   "choices": [
+    "$c=-8$ or $d=11$",
+    "$c=8$ and $d=-11$",
+    "$c=-8$ and $d=11$",
+    "$c+8=-(d-11)$"
+   ],
+   "right": 3,
+   "why": "The squares cannot cancel. You need $c+8=0$ and $d-11=0$ at the same time."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression equals $n^2-30n+229$ for every real $n$?",
+   "problem": "$n^2-30n+229$",
+   "choices": [
+    "$(n-15)^2+4$",
+    "$(n+15)^2+4$",
+    "$(n-15)^2-4$",
+    "$(n-30)^2+229$"
+   ],
+   "right": 1,
+   "why": "Opening $(n-15)^2$ gives $n^2-30n+225$. You need $4$ more to reach $229$."
+  }
+ ]
+}

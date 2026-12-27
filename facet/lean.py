@@ -6,9 +6,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-PROJECT = Path(os.environ.get("MATHREPS_LEAN") or Path(__file__).resolve().parent.parent / "data" / "lean")   # a Lean project that has Mathlib
+PROJECT = Path(os.environ.get("MATHLEET_LEAN") or Path(__file__).resolve().parent.parent / "data" / "lean")   # a Lean project that has Mathlib
 
-CACHE = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data") / "cache" / "lean"
+CACHE = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "cache" / "lean"
 
 
 def check(code):

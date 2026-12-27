@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legal rewrites · Math_Reps</title>
+<title>Legal rewrites · MathLeet</title>
 <style>/*KATEX*/</style>
 <style>
 :root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
@@ -40,15 +40,15 @@ const say = text => { $("note").textContent = text; };
 // Read again before each save, so two open windows don't overwrite each other's answers.
 const save = answer => { saving = saving.then(async () => {
   const r = await fetch(SAVE); if (!r.ok) throw 0; const now = await r.json(), old = Array.isArray(now.answers) ? now.answers : [];
-  const sent = await fetch(SAVE, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ ...now, answers:[...old, answer].slice(-500) }) }); if (!sent.ok) throw 0; say("");
-}).catch(() => say("I couldn’t save that answer. Is Math_Reps still running?")); };
+  const sent = await fetch(SAVE, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ ...now, answers:[...old, answer].slice(-500) }) }); if (!sent.ok) throw 0; say("");
+}).catch(() => say("I couldn’t save that answer. Is MathLeet still running?")); };
 
 function only(id) { for (const s of ["pick", "play", "done"]) $(s).hidden = s !== id; $("intro").hidden = id !== "pick"; scrollTo(0, 0); }
 
 async function start(ready) {
   $("mix").disabled = $("start").disabled = true; say("");
   try { await saving; const got = await (ready || load(Object.keys(KINDS).filter(k => chosen.has(KINDS[k].group)))); set = got.items; KINDS = got.kinds; }
-  catch { say("I couldn’t make a set. Is Math_Reps still running?"); return; }
+  catch { say("I couldn’t make a set. Is MathLeet still running?"); return; }
   finally { $("mix").disabled = $("start").disabled = false; first = null; }
   answers = []; only("play");
   mountRewrites($("play"), set, { onAnswer:a => { answers.push(a); save(a); }, more:summary, moreText:"See how it went" });
@@ -71,7 +71,7 @@ function groups() {
 let first = load([]);   // the first mix is made while the page is read, and brings the groups with it
 $("mix").onclick = () => { chosen.clear(); groups(); $("start").hidden = true; start(first); };
 $("start").onclick = () => start();
-try { KINDS = (await first).kinds; groups(); } catch { $("or").hidden = true; first = null; say("I couldn’t load the rewrites. Is Math_Reps still running?"); }
+try { KINDS = (await first).kinds; groups(); } catch { $("or").hidden = true; first = null; say("I couldn’t load the rewrites. Is MathLeet still running?"); }
 </script>
 </body>
 </html>

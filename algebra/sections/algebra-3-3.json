@@ -1,0 +1,687 @@
+{
+ "kind": "section",
+ "section": "3.3",
+ "topic": "Real and Imaginary Parts",
+ "skill": "compare real and imaginary parts",
+ "goal": "Read the two real numbers in a complex number, use them to solve a complex equation, and recover either part using the conjugate.",
+ "useful": {
+  "why": "One complex reading can tell you two things. If you match only the real parts, you leave half the reading unused.",
+  "when": "Look for an equality with $i$ in it. First put each side in the form $a+bi$, with $a$ and $b$ real. Then you can compare the parts.",
+  "where": [
+   [
+    "Audio",
+    "A sound analyzer stores a frequency reading as $C+Si$, where its real channels $C$ and $S$ give the cosine and sine coefficients in that order. From a reading of $8-7i$, you can recover the sine coefficient, $-7$."
+   ],
+   [
+    "Circuits",
+    "At a fixed frequency, an impedance meter reports $R+Xi$ in ohms, with real resistance $R$ and reactance $X$. A reading of $12-9i$ gives a resistance of 12 ohms and a reactance of $-9$ ohms."
+   ],
+   [
+    "Polynomial roots",
+    "You know the roots of a monic quadratic are $1+6i$ and $1-6i$. Their sum is 2 and their product is 37. That gives you the real coefficients in $x^2-2x+37$."
+   ]
+  ],
+  "without": "You might try to solve for a whole complex number at once, even when its real part and its imaginary part each satisfy a short equation."
+ },
+ "idea": "\\p{eq}{a+bi=c+di}\\quad\\Longleftrightarrow\\quad\\p{real}{a=c}\\quad\\text{and}\\quad\\p{imag}{b=d}",
+ "inwords": "When $a,b,c,d$ are real, the complex numbers are equal exactly when their real parts match and their imaginary parts match. The imaginary part is the coefficient of $i$, including its sign.",
+ "pieces": [
+  {
+   "id": "eq",
+   "tex": "\\p{eq}{a+bi=c+di}",
+   "name": "one complex equality",
+   "means": "Both sides are in standard form. All four coefficients are real."
+  },
+  {
+   "id": "real",
+   "tex": "\\p{real}{a=c}",
+   "name": "real parts",
+   "means": "The terms without $i$ have the same value."
+  },
+  {
+   "id": "imag",
+   "tex": "\\p{imag}{b=d}",
+   "name": "imaginary parts",
+   "means": "The real coefficients multiplying $i$ have the same value."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "real",
+   "from": [
+    "eq"
+   ],
+   "how": "Read the real term on each side. If a real term is missing, read it as zero."
+  },
+  {
+   "to": "imag",
+   "from": [
+    "eq"
+   ],
+   "how": "Read the coefficient of $i$ on each side. For $-i$, read $-1$."
+  }
+ ],
+ "back": [
+  {
+   "to": "eq",
+   "from": [
+    "real",
+    "imag"
+   ],
+   "how": "Multiply the second equality by $i$ and add it to the first. You get the complex equality back."
+  }
+ ],
+ "links": [
+  {
+   "to": "3.1",
+   "why": "Use $i^2=-1$ to finish a product before you decide which terms belong to each part."
+  },
+  {
+   "to": "1.3",
+   "why": "Comparing parts gives you two real equations from one complex equation. If both letters appear in both rows, you can use elimination."
+  },
+  {
+   "to": "8.2",
+   "why": "Nonreal roots of a polynomial with real coefficients come in conjugate pairs. The sum and the product of each pair are real."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Read the sign with the coefficient",
+   "problem": "Find the real and imaginary parts of $11-i$. Call the real part $a=\\operatorname{Re}(11-i)$ and the imaginary part $b=\\operatorname{Im}(11-i)$. Both $a$ and $b$ are real.",
+   "answers": [
+    {
+     "a": "11",
+     "b": "-1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the coefficient you cannot see.",
+     "kind": "rewrite",
+     "before": "a=\\operatorname{Re}(11\\x{-i}) \\\\ b=\\operatorname{Im}(11\\x{-i})",
+     "after": "a=\\operatorname{Re}(11\\x{+(-1)i}) \\\\ b=\\operatorname{Im}(11\\x{+(-1)i})",
+     "legal": "multiplying $i$ by $-1$ gives $-i$"
+    },
+    {
+     "do": "Read the term without $i$.",
+     "kind": "evaluate",
+     "before": "a=\\x{\\operatorname{Re}(11+(-1)i)} \\\\ b=\\operatorname{Im}(11+(-1)i)",
+     "after": "a=\\x{11} \\\\ b=\\operatorname{Im}(11+(-1)i)",
+     "legal": "the real term in this standard form is $11$"
+    },
+    {
+     "do": "Read the number multiplying $i$.",
+     "kind": "evaluate",
+     "before": "a=11 \\\\ b=\\x{\\operatorname{Im}(11+(-1)i)}",
+     "after": "a=11 \\\\ b=\\x{-1}",
+     "legal": "the real coefficient of $i$ is $-1$"
+    }
+   ],
+   "end": "Put the parts back together: $11+(-1)i=11-i$."
+  },
+  {
+   "title": "Make two rows from one",
+   "problem": "Find real $a$ and $b$ if $(a+2)+(b-1)i=5+3i$.",
+   "answers": [
+    {
+     "a": "3",
+     "b": "4"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Match the two real terms and the two coefficients of $i$.",
+     "kind": "rewrite",
+     "before": "\\x{(a+2)+(b-1)i=5+3i}",
+     "after": "\\x{a+2=5} \\\\ \\x{b-1=3}",
+     "legal": "both sides are in standard form with real coefficients, so equality requires and follows from both matches",
+     "also": "One complex equation becomes two rows. The first compares real parts and the new row compares imaginary parts. Keep both.",
+     "then": "To see why, subtract the right side. You get $(a+2-5)+(b-1-3)i=0$. If the real coefficient of $i$ were nonzero, its product with $i$ would be nonreal and could not cancel the real term. So that coefficient is zero. The real term must then be zero too."
+    },
+    {
+     "do": "Subtract 2 in the first row.",
+     "kind": "both sides",
+     "before": "a+2=5 \\\\ b-1=3",
+     "after": "a+2\\x{-2}=5\\x{-2} \\\\ b-1=3",
+     "op": "-2",
+     "legal": "subtracting the same number preserves equality"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "\\x{a+2-2}=5-2 \\\\ b-1=3",
+     "after": "\\x{a}=5-2 \\\\ b-1=3",
+     "legal": "adding and then subtracting two leaves $a$ unchanged"
+    },
+    {
+     "do": "Work out the difference.",
+     "kind": "evaluate",
+     "before": "a=\\x{5-2} \\\\ b-1=3",
+     "after": "a=\\x{3} \\\\ b-1=3",
+     "legal": "five minus two is three"
+    },
+    {
+     "do": "Add 1 in the second row.",
+     "kind": "both sides",
+     "before": "a=3 \\\\ b-1=3",
+     "after": "a=3 \\\\ b-1\\x{+1}=3\\x{+1}",
+     "op": "+1",
+     "legal": "adding the same number preserves equality"
+    },
+    {
+     "do": "Cancel the opposite terms.",
+     "kind": "cancel",
+     "before": "a=3 \\\\ \\x{b-1+1}=3+1",
+     "after": "a=3 \\\\ \\x{b}=3+1",
+     "legal": "subtracting and then adding one leaves $b$ unchanged"
+    },
+    {
+     "do": "Finish the second row.",
+     "kind": "evaluate",
+     "before": "a=3 \\\\ b=\\x{3+1}",
+     "after": "a=3 \\\\ b=\\x{4}",
+     "legal": "three plus one is four"
+    }
+   ],
+   "end": "With these values, the original left side is $(3+2)+(4-1)i=5+3i$."
+  },
+  {
+   "title": "What survives a conjugate product",
+   "problem": "Write $z=a+bi$ with $a,b$ real. Why are $z+\\overline{z}$ and $z\\overline{z}$ real?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "In the product, change only the sign of the imaginary part in the conjugate.",
+     "kind": "rewrite",
+     "before": "(a+bi)\\x{\\overline{a+bi}}",
+     "after": "(a+bi)\\x{(a-bi)}",
+     "legal": "for real $a,b$ the conjugate of $a+bi$ is $a-bi$",
+     "then": "You can already see what happens in the sum: $(a+bi)+(a-bi)=a+a+bi-bi=2a$. The two imaginary terms cancel."
+    },
+    {
+     "do": "Multiply out the two factors.",
+     "kind": "expand",
+     "before": "\\x{(a+bi)(a-bi)}",
+     "after": "\\x{a^2-abi+abi-(bi)^2}",
+     "legal": "each term in the first factor multiplies each term in the second"
+    },
+    {
+     "do": "Cancel the middle terms.",
+     "kind": "cancel",
+     "before": "\\x{a^2-abi+abi}-(bi)^2",
+     "after": "\\x{a^2}-(bi)^2",
+     "legal": "the middle terms are opposites"
+    },
+    {
+     "do": "Square both factors in $bi$.",
+     "kind": "rewrite",
+     "before": "a^2-\\x{(bi)^2}",
+     "after": "a^2-\\x{b^2i^2}",
+     "legal": "squaring a product squares each factor"
+    },
+    {
+     "do": "Use the value of $i^2$.",
+     "kind": "plug in",
+     "before": "a^2-b^2\\x{i^2}",
+     "after": "a^2-b^2\\x{(-1)}",
+     "legal": "$i^2=-1$"
+    },
+    {
+     "do": "Read the last sign.",
+     "kind": "evaluate",
+     "before": "a^2\\x{-b^2(-1)}",
+     "after": "a^2\\x{+b^2}",
+     "legal": "subtracting the opposite of $b^2$ adds $b^2$",
+     "then": "Both squares are real. The modulus of $z$ is its distance from zero, $|z|=\\sqrt{a^2+b^2}$. So $z\\overline{z}=a^2+b^2$ is the squared modulus, $|z|^2$. Squaring $z$ would use two copies of the same factor instead."
+    }
+   ],
+   "end": "Try $z=i$: the sum is $i-i=0$ and the product is $i(-i)=1$, while $i^2=-1$."
+  },
+  {
+   "title": "Solve for a number that appears with its conjugate",
+   "problem": "Solve $z+2\\overline{z}=9+2i$. Write $z=a+bi$, where $a$ and $b$ are real, so your equation is $(a+bi)+2\\overline{a+bi}=9+2i$.",
+   "answers": [
+    {
+     "a": "3",
+     "b": "-2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the conjugate beside the original number.",
+     "kind": "rewrite",
+     "before": "(a+bi)+2\\x{\\overline{a+bi}}=9+2i",
+     "after": "(a+bi)+2\\x{(a-bi)}=9+2i",
+     "legal": "the coefficients $a$ and $b$ are real, so the conjugate is $a-bi$"
+    },
+    {
+     "do": "Let the 2 reach both terms.",
+     "kind": "expand",
+     "before": "(a+bi)+\\x{2(a-bi)}=9+2i",
+     "after": "(a+bi)+\\x{2a-2bi}=9+2i",
+     "legal": "multiplication distributes over subtraction"
+    },
+    {
+     "do": "Open the first parentheses.",
+     "kind": "rewrite",
+     "before": "\\x{(a+bi)}+2a-2bi=9+2i",
+     "after": "\\x{a+bi}+2a-2bi=9+2i",
+     "legal": "adding a sum adds its two terms"
+    },
+    {
+     "do": "Put like terms next to each other.",
+     "kind": "rewrite",
+     "before": "a+\\x{bi+2a}-2bi=9+2i",
+     "after": "a+\\x{2a+bi}-2bi=9+2i",
+     "legal": "terms in a sum may change places"
+    },
+    {
+     "do": "Collect the real terms.",
+     "kind": "evaluate",
+     "before": "\\x{a+2a}+bi-2bi=9+2i",
+     "after": "\\x{3a}+bi-2bi=9+2i",
+     "legal": "one copy of $a$ plus two copies makes three"
+    },
+    {
+     "do": "Collect the terms with $i$.",
+     "kind": "evaluate",
+     "before": "3a\\x{+bi-2bi}=9+2i",
+     "after": "3a\\x{-bi}=9+2i",
+     "legal": "one copy of $bi$ minus two copies leaves $-bi$"
+    },
+    {
+     "do": "Compare the real and imaginary parts.",
+     "kind": "rewrite",
+     "before": "\\x{3a-bi=9+2i}",
+     "after": "\\x{3a=9} \\\\ \\x{-b=2}",
+     "legal": "$3a$ and $-b$ are real, so each matches the corresponding real coefficient on the right",
+     "also": "The equation splits into two rows. The second row keeps the minus sign in the coefficient $-b$."
+    },
+    {
+     "do": "Divide the real equation by 3.",
+     "kind": "both sides",
+     "before": "3a=9 \\\\ -b=2",
+     "after": "3a\\x{\\div 3}=9\\x{\\div 3} \\\\ -b=2",
+     "op": "\\div 3",
+     "legal": "three is nonzero"
+    },
+    {
+     "do": "Work out the quotients.",
+     "kind": "evaluate",
+     "before": "\\x{3a\\div 3}=\\x{9\\div 3} \\\\ -b=2",
+     "after": "\\x{a}=\\x{3} \\\\ -b=2",
+     "legal": "three divides out of $3a$ and goes into nine three times"
+    },
+    {
+     "do": "Take the opposite on each side of the last row.",
+     "kind": "both sides",
+     "before": "a=3 \\\\ -b=2",
+     "after": "a=3 \\\\ -b\\x{\\cdot(-1)}=2\\x{\\cdot(-1)}",
+     "op": "\\times(-1)",
+     "legal": "multiplying both sides by the same nonzero number preserves the solutions"
+    },
+    {
+     "do": "Work out the left side.",
+     "kind": "evaluate",
+     "before": "a=3 \\\\ \\x{-b\\cdot(-1)}=2\\cdot(-1)",
+     "after": "a=3 \\\\ \\x{b}=2\\cdot(-1)",
+     "legal": "the opposite of $-b$ is $b$"
+    },
+    {
+     "do": "Read the imaginary part with its sign.",
+     "kind": "evaluate",
+     "before": "a=3 \\\\ b=\\x{2\\cdot(-1)}",
+     "after": "a=3 \\\\ b=\\x{-2}",
+     "legal": "the opposite of two is negative two",
+     "then": "Put the parts back into $z=a+bi$: you get $z=3+(-2)i=3-2i$."
+    }
+   ],
+   "end": "In the original equation, $(3-2i)+2(3+2i)=3-2i+6+4i=9+2i$."
+  },
+  {
+   "title": "Recover a part without reading off its coefficient",
+   "problem": "Write $z=a+bi$, with $a,b$ real. The sum $z+\\overline{z}=2a$ gives $\\operatorname{Re}(z)=\\frac{z+\\overline{z}}{2}$. What does $\\frac{z-\\overline{z}}{2i}$ give you?",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the conjugate in the numerator.",
+     "kind": "rewrite",
+     "before": "\\frac{(a+bi)-\\x{\\overline{a+bi}}}{2i}",
+     "after": "\\frac{(a+bi)-\\x{(a-bi)}}{2i}",
+     "legal": "$a$ and $b$ are real, so conjugating changes only the sign of $bi$"
+    },
+    {
+     "do": "Subtract both terms in the parentheses.",
+     "kind": "expand",
+     "before": "\\frac{(a+bi)\\x{-(a-bi)}}{2i}",
+     "after": "\\frac{(a+bi)\\x{-a+bi}}{2i}",
+     "legal": "the minus sign takes the opposite of each term"
+    },
+    {
+     "do": "Bring the real terms together.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{(a+bi)-a}+bi}{2i}",
+     "after": "\\frac{\\x{a-a+bi}+bi}{2i}",
+     "legal": "a sum may be regrouped and reordered"
+    },
+    {
+     "do": "Cancel the real terms.",
+     "kind": "cancel",
+     "before": "\\frac{\\x{a-a+bi}+bi}{2i}",
+     "after": "\\frac{\\x{bi}+bi}{2i}",
+     "legal": "subtracting $a$ undoes adding $a$"
+    },
+    {
+     "do": "Count the copies of $bi$.",
+     "kind": "evaluate",
+     "before": "\\frac{\\x{bi+bi}}{2i}",
+     "after": "\\frac{\\x{2bi}}{2i}",
+     "legal": "adding a term to itself doubles it"
+    },
+    {
+     "do": "Divide out $2i$.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{2bi}{2i}}",
+     "after": "\\x{b}",
+     "legal": "the numerator is $b$ times the nonzero denominator",
+     "then": "You have the real coefficient $b$. Thus $\\operatorname{Im}(z)=\\frac{z-\\overline{z}}{2i}$."
+    }
+   ],
+   "end": "For $z=7-6i$, the original quotient is $\\frac{(7-6i)-(7+6i)}{2i}=\\frac{-12i}{2i}=-6$, the imaginary part."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the imaginary part of $i(6+i)$.",
+   "lines": [
+    "\\operatorname{Im}(i(6+i))",
+    "\\operatorname{Im}(\\x{6i+i^2})",
+    "\\operatorname{Im}(6i-1)",
+    "\\operatorname{Im}(-1+6i)",
+    "6"
+   ],
+   "move": "An $i$ is still inside a product. Multiply first so you can see which term is real.",
+   "answers": []
+  },
+  {
+   "problem": "Find real $a,b$ if $a+(b+6)i=11$.",
+   "lines": [
+    "a+(b+6)i=11",
+    "a+(b+6)i=\\x{11+0i}",
+    "a=11 \\\\ b+6=0",
+    "a=11 \\\\ b=-6"
+   ],
+   "move": "The right side is real. Write its missing imaginary term so you can match both parts.",
+   "answers": [
+    {
+     "a": "11",
+     "b": "-6"
+    }
+   ]
+  },
+  {
+   "problem": "Find the conjugate of $-8+i(2+5)$.",
+   "lines": [
+    "\\overline{-8+i(2+5)}",
+    "\\overline{-8+i\\x{(7)}}",
+    "\\overline{-8+7i}",
+    "-8-7i"
+   ],
+   "move": "Finish the real coefficient inside the parentheses. Then you can see exactly which sign the conjugate changes.",
+   "answers": []
+  },
+  {
+   "problem": "A meter stores a reading as a real baseline plus $i$ times a real offset. Its stored reading is $14-6i$. What is the offset?",
+   "lines": [
+    "b=\\operatorname{Im}(14-6i)",
+    "b=\\operatorname{Im}(14\\x{+(-6)i})",
+    "b=-6"
+   ],
+   "move": "Call the offset $b$. The storage rule tells you to take the imaginary part. Write the signed coefficient before you read it.",
+   "answers": [
+    {
+     "b": "-6"
+    }
+   ]
+  },
+  {
+   "problem": "Find real $a,b$ if $i(a+bi)=8+11i$.",
+   "lines": [
+    "i(a+bi)=8+11i",
+    "\\x{ai+bi^2}=8+11i",
+    "ai-b=8+11i",
+    "-b+ai=8+11i",
+    "-b=8 \\\\ a=11",
+    "b=-8 \\\\ a=11"
+   ],
+   "move": "The outside $i$ reaches both terms. Wait until you have used $i^2=-1$ before comparing parts.",
+   "answers": [
+    {
+     "a": "11",
+     "b": "-8"
+    }
+   ]
+  },
+  {
+   "problem": "Find real $a,b$ if $\\overline{a+bi}+bi=12$ and $b-a=1$.",
+   "lines": [
+    "\\overline{a+bi}+bi=12 \\\\ b-a=1",
+    "\\x{(a-bi)}+bi=12 \\\\ b-a=1",
+    "a=12 \\\\ b-a=1",
+    "a=12 \\\\ b-12=1",
+    "a=12 \\\\ b=13"
+   ],
+   "move": "Open the conjugate before collecting terms. Keep the other row because the imaginary terms in the first row cancel.",
+   "answers": [
+    {
+     "a": "12",
+     "b": "13"
+    }
+   ]
+  },
+  {
+   "problem": "Simplify $\\frac{(a+bi)+\\overline{a+bi}}{2}$ for real $a,b$.",
+   "lines": [
+    "\\frac{(a+bi)+\\overline{a+bi}}{2}",
+    "\\frac{(a+bi)+\\x{(a-bi)}}{2}",
+    "\\frac{a+a+bi-bi}{2}",
+    "\\frac{2a}{2}",
+    "a"
+   ],
+   "move": "Write the conjugate beside the original number. Look for the pair that cancels in their sum.",
+   "answers": []
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "minus-parens",
+  "like-terms",
+  "both-add",
+  "both-divide",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "Find $\\operatorname{Im}(-13-8i)$.",
+   "level": "easy",
+   "hints": [
+    "Which term contains $i$?",
+    "Write that term as a signed number times $i$."
+   ],
+   "answer": "$-8$",
+   "check": [
+    "\\operatorname{Im}(-13-8i)",
+    "-8"
+   ]
+  },
+  {
+   "problem": "Find $\\overline{-11-6i}$.",
+   "level": "easy",
+   "hints": [
+    "Separate the real term from the term containing $i$.",
+    "Which of those terms keeps its sign when you conjugate?"
+   ],
+   "answer": "$-11+6i$",
+   "check": [
+    "\\overline{-11-6i}",
+    "-11+6i"
+   ]
+  },
+  {
+   "problem": "Find real $a,b$ if $(a-8)+(2b+1)i=6-7i$.",
+   "level": "medium",
+   "hints": [
+    "Which real expressions are the coefficients of $i$?",
+    "Write a row for those coefficients and a separate row for the real terms."
+   ],
+   "answer": "$a=14$, $b=-4$",
+   "check": "(a-8)+(2b+1)i=6-7i",
+   "answers": [
+    {
+     "a": "14",
+     "b": "-4"
+    }
+   ]
+  },
+  {
+   "problem": "Find $\\operatorname{Re}((2-i)(7+4i))$.",
+   "level": "medium",
+   "hints": [
+    "A pair of imaginary terms can produce a real term.",
+    "After distributing, look for $i^2$ before you pick out the real part."
+   ],
+   "answer": "$18$",
+   "check": [
+    "\\operatorname{Re}((2-i)(7+4i))",
+    "18"
+   ]
+  },
+  {
+   "problem": "Let $z=a+bi$, where $a$ and $b$ are real. If $2z-\\overline{z}=8-15i$, find the real part $a$ and the imaginary part $b$. Then write $z$.",
+   "level": "exam",
+   "complex": "z",
+   "hints": [
+    "Write the conjugate in parentheses. What does the minus sign do to it?",
+    "Collect the terms without $i$ and then the terms with $i$ before comparing."
+   ],
+   "answer": "$a=8$, $b=-5$, so $z=8-5i$.",
+   "check": "z=a+bi \\\\ 2z-\\overline{z}=8-15i",
+   "answers": [
+    {
+     "a": "8",
+     "b": "-5",
+     "z": "8-5i"
+    }
+   ]
+  },
+  {
+   "problem": "Find every pair of real numbers $a,b$ for which $z=a+bi$ satisfies $z+\\overline{z}=-12$ and $z\\overline{z}=85$. Give $z$ for each pair.",
+   "level": "contest",
+   "complex": "z",
+   "hints": [
+    "Which part can you recover from the sum alone?",
+    "Use that part in the product $a^2+b^2$. Which signs are possible for $b$?"
+   ],
+   "think": {
+    "understand": [
+     "If you exchange $z$ and its conjugate, what happens to the sum $-12$ and the product $85$?",
+     "Both stay the same. If you find a nonreal solution, its conjugate must be a solution too."
+    ],
+    "plan": [
+     "Which reading, $-12$ or $85$, lets you find $a$ before you know $b$?",
+     "Use the sum $-12$. The terms $bi$ and $-bi$ cancel, so $2a=-12$ and $a=-6$."
+    ],
+    "carry": [
+     "Why does the product $85$ allow two values of $b$ when $a=-6$?",
+     "The product is $36+b^2=85$, so $b^2=49$. Both $7$ and $-7$ square to $49$, and no other real number does."
+    ],
+    "look": [
+     "If the sum stayed $-12$ but the product were $36$ instead of $85$, would you still get two values of $z$?",
+     "The sum still gives $a=-6$. Now $36+b^2=36$, so $b=0$. You get just $z=-6$, which is its own conjugate."
+    ]
+   },
+   "answer": "$(a,b)=(-6,7)$ gives $z=-6+7i$; $(a,b)=(-6,-7)$ gives $z=-6-7i$.",
+   "check": "z=a+bi \\\\ z+\\overline{z}=-12 \\\\ z\\overline{z}=85",
+   "answers": [
+    {
+     "a": "-6",
+     "b": "7",
+     "z": "-6+7i"
+    },
+    {
+     "a": "-6",
+     "b": "-7",
+     "z": "-6-7i"
+    }
+   ]
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "What is the imaginary part?",
+   "problem": "$3+4i$",
+   "choices": [
+    "$4i$",
+    "$3$",
+    "$4$",
+    "$3i$"
+   ],
+   "right": 3,
+   "why": "You want the real coefficient multiplying $i$. Here it is 4."
+  },
+  {
+   "kind": "method",
+   "problem": "Here $a,b$ are real and $i(a+bi)=6-8i$. Which rewrite puts the left side in standard form, ready to compare parts?",
+   "choices": [
+    "$a+bi$",
+    "$-b+ai$",
+    "$b+ai$",
+    "$-a+bi$"
+   ],
+   "right": 2,
+   "why": "Multiplying gives $ai+bi^2$. Since $i^2=-1$, the real term is $-b$ and the coefficient of $i$ is $a$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value is the squared modulus?",
+   "problem": "$z=1-3i$",
+   "choices": [
+    "$-8-6i$",
+    "$\\sqrt{10}$",
+    "$-8$",
+    "$10$"
+   ],
+   "right": 4,
+   "why": "Use the conjugate for the second factor: $(1-3i)(1+3i)=1+9=10$. Using the same factor twice gives $z^2$ instead."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which number is the conjugate?",
+   "problem": "$z=-7-2i$",
+   "choices": [
+    "$-7+2i$",
+    "$7+2i$",
+    "$7-2i$",
+    "$-7-2i$"
+   ],
+   "right": 1,
+   "why": "Keep the real part $-7$. Take the opposite of the imaginary part $-2$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression gives the imaginary part for every complex $z$?",
+   "problem": "Write $z=a+bi$, with $a,b$ real.",
+   "choices": [
+    "$\\frac{z+\\overline{z}}{2}$",
+    "$\\frac{z-\\overline{z}}{2}$",
+    "$\\frac{\\overline{z}-z}{2i}$",
+    "$\\frac{z-\\overline{z}}{2i}$"
+   ],
+   "right": 4,
+   "why": "The difference in that order is $(a+bi)-(a-bi)=2bi$. Dividing by $2i$ leaves $b$."
+  }
+ ]
+}

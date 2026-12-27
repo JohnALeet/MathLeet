@@ -1,0 +1,536 @@
+{
+ "kind": "section",
+ "section": "19.1",
+ "topic": "Finding Values",
+ "skill": "find a requested value without finding the whole function",
+ "goal": "Choose an input that makes the rule tell you the value you want.",
+ "useful": {
+  "why": "An identity holds at every allowed input. You can choose which input to try. Here the inputs and outputs are real. Each problem has its own rule and uses only the values given in that problem.",
+  "when": "Look at the number inside the requested function value. Can you make that number appear inside the function in the rule? If another output appears too, look for an input where you know it or where the two inputs match.",
+  "where": [
+   [
+    "Calibration",
+    "A test rig sends a command of $x+6$ volts and records a reading of $2x$ units throughout its test range. To find the reading at 14 volts within that range, use $x=8$. The reading is 16 units."
+   ],
+   [
+    "Scheduling",
+    "A bus timetable repeats exactly every 30 minutes from 8:00 to 10:00. If a bus is scheduled at your stop at 8:12, the corresponding bus two repeats later is scheduled there at 9:12."
+   ],
+   [
+    "Sound editing",
+    "A mixer has a slider with settings from 0 to 1. For one channel, the gains at settings $s$ and $1-s$ add to 1. At the midpoint you get the same gain twice, so that gain is one half."
+   ]
+  ],
+  "without": "Putting the target straight in for $x$ can give you a correct value at an input you never wanted."
+ },
+ "idea": "f(\\p{inside}{x+4})=\\p{rule}{3x-2}\\qquad f(\\p{target}{9})=?",
+ "inwords": "You want 9 inside the parentheses. Choose the value of $x$ that puts it there, then use that same $x$ on the right.",
+ "pieces": [
+  {
+   "id": "inside",
+   "tex": "\\p{inside}{x+4}",
+   "name": "input in the rule",
+   "means": "The whole expression inside the parentheses is the input to $f$."
+  },
+  {
+   "id": "target",
+   "tex": "\\p{target}{9}",
+   "name": "requested input",
+   "means": "You want the output at this number."
+  },
+  {
+   "id": "rule",
+   "tex": "\\p{rule}{3x-2}",
+   "name": "output in the rule",
+   "means": "This expression gives the output at $x+4$."
+  },
+  {
+   "id": "choice",
+   "tex": "\\p{choice}{x=5}",
+   "name": "your choice of $x$",
+   "means": "This is the setting that puts 9 inside $f$."
+  },
+  {
+   "id": "value",
+   "tex": "\\p{value}{f(9)=13}",
+   "name": "requested value",
+   "means": "This is the output at 9."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "choice",
+   "from": [
+    "inside",
+    "target"
+   ],
+   "how": "Set $x+4=9$ and subtract 4."
+  },
+  {
+   "to": "value",
+   "from": [
+    "choice",
+    "rule"
+   ],
+   "how": "Use 5 in $3x-2$. The output belongs to input $5+4$."
+  }
+ ],
+ "back": [
+  {
+   "to": "choice",
+   "from": [
+    "value",
+    "rule"
+   ],
+   "how": "For this rule, the output 13 gives $3x-2=13$. Add 2 and divide by 3 to recover 5."
+  },
+  {
+   "to": "target",
+   "from": [
+    "choice",
+    "inside"
+   ],
+   "how": "Put 5 back in $x+4$ to check which input you used."
+  }
+ ],
+ "links": [
+  {
+   "to": "1.2",
+   "why": "Once you choose $x$, substitute the same number wherever $x$ occurs."
+  },
+  {
+   "to": "2.1",
+   "why": "The parentheses tell you which input owns the output. In $f(x+3)$ the 3 changes the input."
+  },
+  {
+   "to": "17.1",
+   "why": "A known output can supply the next one, just as one term supplies the next in a recursive sequence."
+  },
+  {
+   "to": "19.2",
+   "why": "Here you choose a number to find one output. In 19.2 you choose a substitution to find a rule for every output."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Put 9 inside the function",
+   "problem": "Suppose $f(x+4)=3x-2$. Find $a=f(9)$. To make the left side say $f(9)$, you need $x+4=9$. At that choice of $x$, the right side gives $a=3x-2$.",
+   "answers": [
+    {
+     "x": "5",
+     "a": "13"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Undo the 4 in the input.",
+     "kind": "both sides",
+     "before": "x+4=9 \\\\ a=3x-2",
+     "after": "x+4\\x{-4}=9\\x{-4} \\\\ a=3x-2",
+     "op": "-4",
+     "legal": "subtracting the same number preserves equality"
+    },
+    {
+     "do": "Cancel the added 4.",
+     "kind": "evaluate",
+     "before": "\\x{x+4-4}=9-4 \\\\ a=3x-2",
+     "after": "\\x{x}=9-4 \\\\ a=3x-2",
+     "legal": "adding 4 and subtracting 4 leaves $x$ unchanged"
+    },
+    {
+     "do": "Find your setting.",
+     "kind": "evaluate",
+     "before": "x=\\x{9-4} \\\\ a=3x-2",
+     "after": "x=\\x{5} \\\\ a=3x-2",
+     "legal": "$9-4=5$"
+    },
+    {
+     "do": "Use that setting on the right.",
+     "kind": "plug in",
+     "before": "x=5 \\\\ a=3\\x{x}-2",
+     "after": "x=5 \\\\ a=3\\x{(5)}-2",
+     "legal": "the first row gives $x=5$"
+    },
+    {
+     "do": "Multiply first.",
+     "kind": "evaluate",
+     "before": "x=5 \\\\ a=\\x{3(5)}-2",
+     "after": "x=5 \\\\ a=\\x{15}-2",
+     "legal": "three fives make fifteen"
+    },
+    {
+     "do": "Subtract 2.",
+     "kind": "evaluate",
+     "before": "x=5 \\\\ a=\\x{15-2}",
+     "after": "x=5 \\\\ a=\\x{13}",
+     "legal": "$15-2=13$"
+    }
+   ],
+   "end": "Check at $x=5$: the rule gives $f(5+4)=3(5)-2=13$, so 13 belongs to input 9."
+  },
+  {
+   "title": "Let one output supply the next",
+   "problem": "Here $f(x+3)=2f(x)-1$ and $f(2)=4$. Find $a=f(5)$ and $b=f(8)$. Start at $x=2$: since $2+3=5$, you get $a=2f(2)-1$. Then use $x=5$: since $5+3=8$, you get $b=2a-1$.",
+   "answers": [
+    {
+     "a": "7",
+     "b": "13"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Start with the known output 4 and double it.",
+     "kind": "evaluate",
+     "before": "a=\\x{2(4)}-1 \\\\ b=2a-1",
+     "after": "a=\\x{8}-1 \\\\ b=2a-1",
+     "legal": "$f(2)=4$ and two fours make eight"
+    },
+    {
+     "do": "Finish the output at 5.",
+     "kind": "evaluate",
+     "before": "a=\\x{8-1} \\\\ b=2a-1",
+     "after": "a=\\x{7} \\\\ b=2a-1",
+     "legal": "$8-1=7$",
+     "then": "The input moved from 2 to 5. The rule tells you how the output changed: you doubled it and took away 1."
+    },
+    {
+     "do": "Use the output at 5 in the rule for the output at 8.",
+     "kind": "plug in",
+     "before": "a=7 \\\\ b=2\\x{a}-1",
+     "after": "a=7 \\\\ b=2\\x{(7)}-1",
+     "legal": "the first row gives the value of $a$"
+    },
+    {
+     "do": "Double 7.",
+     "kind": "evaluate",
+     "before": "a=7 \\\\ b=\\x{2(7)}-1",
+     "after": "a=7 \\\\ b=\\x{14}-1",
+     "legal": "two sevens make fourteen"
+    },
+    {
+     "do": "Subtract 1.",
+     "kind": "evaluate",
+     "before": "a=7 \\\\ b=\\x{14-1}",
+     "after": "a=7 \\\\ b=\\x{13}",
+     "legal": "$14-1=13$"
+    }
+   ],
+   "end": "Check both uses of the rule: $f(2+3)=2(4)-1=7$ and $f(5+3)=2(7)-1=13$."
+  },
+  {
+   "title": "Make both terms name the same number",
+   "problem": "Suppose $f(10-x)+f(x)=18$. Find $a=f(5)$. Try $x=5$ so the second term is $a$. The first input is $10-5=5$, so the first term is $a$ too.",
+   "answers": [
+    {
+     "a": "9"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Count both copies of the output.",
+     "kind": "rewrite",
+     "before": "\\x{a+a}=18",
+     "after": "\\x{2a}=18",
+     "legal": "the terms have the same input and each contributes one copy of its output"
+    },
+    {
+     "do": "Share the total between the two copies.",
+     "kind": "both sides",
+     "before": "2a=18",
+     "after": "\\frac{2a}{\\x{2}}=\\frac{18}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "both sides are divided by the same nonzero number"
+    },
+    {
+     "do": "Cancel the factor of 2.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{2a}{2}}=\\frac{18}{2}",
+     "after": "\\x{a}=\\frac{18}{2}",
+     "legal": "dividing by 2 undoes multiplication by 2"
+    },
+    {
+     "do": "Take half of 18.",
+     "kind": "evaluate",
+     "before": "a=\\x{\\frac{18}{2}}",
+     "after": "a=\\x{9}",
+     "legal": "$2(9)=18$"
+    }
+   ],
+   "end": "Check at $x=5$: $f(10-5)+f(5)=9+9=18$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Given $f(x-6)=4x+1$, find $a=f(3)$.",
+   "lines": [
+    "x-6=3 \\\\ a=4x+1",
+    "\\x{x=3+6} \\\\ a=4x+1",
+    "x=9 \\\\ a=4x+1",
+    "x=9 \\\\ a=4(9)+1",
+    "x=9 \\\\ a=37"
+   ],
+   "move": "Match $x-6$ to 3. To undo the subtraction, add 6.",
+   "answers": [
+    {
+     "x": "9",
+     "a": "37"
+    }
+   ]
+  },
+  {
+   "problem": "Given $f(3x)=x^2+2$, find $a=f(-12)$.",
+   "lines": [
+    "3x=-12 \\\\ a=x^2+2",
+    "\\x{x=\\frac{-12}{3}} \\\\ a=x^2+2",
+    "x=-4 \\\\ a=x^2+2",
+    "x=-4 \\\\ a=(-4)^2+2",
+    "x=-4 \\\\ a=18"
+   ],
+   "move": "The 3 multiplies the input variable. Divide the requested input by 3 before you square anything.",
+   "answers": [
+    {
+     "x": "-4",
+     "a": "18"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(7-x)=5-x$. Find $a=f(11)$.",
+   "lines": [
+    "7-x=11 \\\\ a=5-x",
+    "\\x{-x=11-7} \\\\ a=5-x",
+    "-x=4 \\\\ a=5-x",
+    "x=-4 \\\\ a=5-x",
+    "x=-4 \\\\ a=5-(-4)",
+    "x=-4 \\\\ a=9"
+   ],
+   "move": "Match $7-x$ to 11. Subtract 7 first so you can see the minus on $x$.",
+   "answers": [
+    {
+     "x": "-4",
+     "a": "9"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(x+6)=3f(x)+2$ and $f(-1)=5$. Find $a=f(5)$ and $b=f(11)$.",
+   "lines": [
+    "a=3(5)+2 \\\\ b=3a+2",
+    "a=\\x{15}+2 \\\\ b=3a+2",
+    "a=17 \\\\ b=3a+2",
+    "a=17 \\\\ b=3(17)+2",
+    "a=17 \\\\ b=53"
+   ],
+   "move": "The inputs go from $-1$ to $5$ to $11$. For the first step, $f(5)=3f(-1)+2$. The 5 in $3(5)+2$ is the known output $f(-1)$.",
+   "answers": [
+    {
+     "a": "17",
+     "b": "53"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(x+2)=4f(x)-3$ and $f(8)=25$. Find $a=f(6)$.",
+   "lines": [
+    "25=4a-3",
+    "\\x{25+3}=\\x{4a}",
+    "28=4a",
+    "7=a"
+   ],
+   "move": "Use $x=6$. This time you know the output on the left, so undo the subtraction on the right.",
+   "answers": [
+    {
+     "a": "7"
+    }
+   ]
+  },
+  {
+   "problem": "A slider has settings from 0 to 24. At any setting, its reading and the reading equally far from the other end add to 46 units. What is the reading halfway along?",
+   "lines": [
+    "a+a=46",
+    "\\x{2a}=46",
+    "a=\\frac{46}{2}",
+    "a=23"
+   ],
+   "move": "Call the midpoint reading $a$. The setting opposite 12 is $24-12=12$, so write $a$ for each reading.",
+   "answers": [
+    {
+     "a": "23"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "both-add",
+  "like-terms",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "problem": "Suppose $f(x+6)=5x-4$. Find $a=f(14)$. Give the value of $x$ you used and explain your reasoning.",
+   "level": "easy",
+   "hints": [
+    "Which expression must equal 14?",
+    "Undo the 6 before you evaluate $5x-4$."
+   ],
+   "answer": "The input $x+6$ must be 14, so $x=8$. The rule then gives $a=5(8)-4=36$.",
+   "check": "x+6=14 \\\\ a=5x-4",
+   "answers": [
+    {
+     "x": "8",
+     "a": "36"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(4x)=7-x$. Find $a=f(-20)$. What value of $x$ did you use?",
+   "level": "easy",
+   "hints": [
+    "Where must the negative input appear?",
+    "After you solve $4x=-20$, use parentheses around your number in $7-x$."
+   ],
+   "answer": "At $x=-5$, you get $a=7-(-5)=12$.",
+   "check": "4x=-20 \\\\ a=7-x",
+   "answers": [
+    {
+     "x": "-5",
+     "a": "12"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(x-4)=2f(x)+3$ and $f(11)=-2$. Find $a=f(7)$ and $b=f(3)$. For each value, state the input $x$ you used.",
+   "level": "medium",
+   "hints": [
+    "How far does the input move when you apply the rule once?",
+    "Use the output at 7 on the right before you try to find the output at 3."
+   ],
+   "answer": "Use $x=11$ to reach 7 and $x=7$ to reach 3. This gives $a=2(-2)+3=-1$ and $b=2(-1)+3=1$.",
+   "check": "a=2(-2)+3 \\\\ b=2a+3",
+   "answers": [
+    {
+     "a": "-1",
+     "b": "1"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(x+7)=5f(x)+2$ and $f(10)=-13$. Find $a=f(3)$. What value of $x$ did you use?",
+   "level": "medium",
+   "hints": [
+    "What must $x+7$ equal for the left side to be the known output $f(10)$?",
+    "Undo the addition before you undo the multiplication."
+   ],
+   "answer": "At $x=3$, the left side is $-13$, so $5a=-15$ and $a=-3$.",
+   "check": "-13=5a+2",
+   "answers": [
+    {
+     "a": "-3"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(18-x)+f(x)=31$. Find $a=f(9)$ and explain your reasoning.",
+   "level": "medium",
+   "hints": [
+    "When would the sum on the left count the same output twice?",
+    "Compare $18-x$ with $x$. What does their sum of outputs tell you when those inputs match?"
+   ],
+   "answer": "At $x=9$, both inputs are 9, so $2a=31$ and $a=\\frac{31}{2}$.",
+   "check": "a+a=31",
+   "answers": [
+    {
+     "a": "\\frac{31}{2}"
+    }
+   ]
+  },
+  {
+   "problem": "Suppose $f(14-x)+f(x)=32$ and $f(x+4)=f(x)+6$. Find $b=f(11)$. Label the other output you use $a$, and give its input and value.",
+   "level": "exam",
+   "hints": [
+    "Trace the shift back from 11. What input would supply its output?",
+    "Try that earlier input in the sum rule. Compare the two terms before you introduce another letter."
+   ],
+   "answer": "Let $a=f(7)$. At $x=7$, the sum rule gives $a+a=32$, so $a=16$. The shift then gives $b=16+6=22$.",
+   "check": "a+a=32 \\\\ b=a+6",
+   "answers": [
+    {
+     "a": "16",
+     "b": "22"
+    }
+   ],
+   "think": {
+    "understand": [
+     "Which output do you want, and does either rule give you a starting reading?",
+     "You want $f(11)$. Neither rule gives a single output directly."
+    ],
+    "plan": [
+     "What output would let you reach $f(11)$ in one shift, and how could you find it?",
+     "Since $7+4=11$, first find $f(7)$. At $x=7$, the sum rule counts $f(7)$ twice."
+    ],
+    "carry": [
+     "Why can you halve 32 at 7 but not at 11?",
+     "At 7 the sum has two copies of one output. At 11 its inputs are 3 and 11, and the sum rule does not say their outputs are equal."
+    ],
+    "look": [
+     "Can you check 22 by pairing input 11 with input 3 instead?",
+     "The shift from 3 to 7 gives $f(3)=16-6=10$. At 11 the sum rule gives $f(11)=32-10=22$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Suppose $f(2x-3)=x+8$. Which equation puts 17 inside $f$ so you can read off $f(17)$?",
+   "choices": [
+    "$x=17$",
+    "$x+8=17$",
+    "$2x-3=17$",
+    "$2x=17$"
+   ],
+   "right": 3,
+   "why": "The entire input is $2x-3$. Matching it to 17 gives $x=10$, so the rule reads $f(17)=18$."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x+4)=3f(x)-2$ and $f(6)=5$.",
+   "ask": "Which expression gives $f(10)$?",
+   "choices": [
+    "$5+4$",
+    "$3(5)-2$",
+    "$3(6)-2$",
+    "$3(10)-2$"
+   ],
+   "right": 2,
+   "why": "At $x=6$, the left side is $f(10)$. On the right you multiply the output $f(6)=5$ by 3."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(26-x)+f(x)=38$.",
+   "ask": "What is $f(13)$?",
+   "choices": [
+    "$38$",
+    "$13$",
+    "$76$",
+    "$19$"
+   ],
+   "right": 4,
+   "why": "At 13 each term is $f(13)$. The sum 38 counts the output twice, so one copy is 19."
+  },
+  {
+   "kind": "choose",
+   "problem": "$f(x+5)=2f(x)+1$ and $f(1)=3$.",
+   "ask": "What is $f(11)$?",
+   "choices": [
+    "$15$",
+    "$7$",
+    "$13$",
+    "$14$"
+   ],
+   "right": 1,
+   "why": "From input 1 to input 6, you get $2(3)+1=7$. From 6 to 11, you use the whole rule again: $2(7)+1=15$."
+  }
+ ]
+}

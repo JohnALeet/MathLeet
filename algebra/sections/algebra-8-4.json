@@ -1,0 +1,590 @@
+{
+ "kind": "section",
+ "section": "8.4",
+ "topic": "Using Roots to Make Equations",
+ "skill": "write an equation with the roots you want",
+ "goal": "Choose factors that give you the requested roots, keep any repeats, and write the product as an equation.",
+ "useful": {
+  "why": "A root tells you where a polynomial must be zero. You can build that zero into a factor before you know any of the coefficients.",
+  "when": "Use this when you know the roots and need the equation. Look for three details before you multiply: how often each root occurs, which coefficients are allowed, and whether the leading coefficient is fixed.",
+  "where": [
+   [
+    "Drawing",
+    "You want a quadratic curve to meet the horizontal axis at 4 and 9. Its height can be $a(x-4)(x-9)$ for any nonzero real $a$. If the height at 5 must be 8, then $-4a=8$ fixes the scale."
+   ],
+   [
+    "Calibration",
+    "You want a quadratic correction that is zero at dial settings 12 and 18. The product $(x-12)(x-18)$ gives the shape. A nonzero correction at any other setting fixes the multiplier. If the correction is zero there too, no quadratic fits all three settings."
+   ],
+   [
+    "Animation",
+    "You need a nonzero polynomial offset that returns to zero at frame 24 with zero slope. A double factor $(t-24)^2$ gives both conditions. If you want the least degree, you only need to choose its nonzero multiplier."
+   ]
+  ],
+  "without": "Trying coefficients one at a time makes a repeated root easy to miss. A single copy and a double copy both give zero when you test the root."
+ },
+ "idea": "\\p{roots}{r,s}\\quad\\longrightarrow\\quad\\p{factors}{x-r,\\ x-s}\\quad\\longrightarrow\\quad\\p{equation}{(x-r)(x-s)=0}",
+ "inwords": "Subtract each root from $x$. Multiply the factors and set the product equal to zero. Over the real or complex numbers, that product is zero exactly when at least one factor is zero.",
+ "pieces": [
+  {
+   "id": "roots",
+   "tex": "\\p{roots}{r,s}",
+   "name": "roots with repeats",
+   "means": "A root’s multiplicity is the number of copies of its factor. A simple root needs one copy. With real coefficients, a nonreal root $a+bi$ and its conjugate $a-bi$ must have the same multiplicity. The conjugate keeps the real part and reverses the sign of the imaginary part."
+  },
+  {
+   "id": "factors",
+   "tex": "\\p{factors}{x-r,\\ x-s}",
+   "name": "linear factors",
+   "means": "Each copy of a root supplies one factor. At $x=r$, the factor $x-r$ is zero."
+  },
+  {
+   "id": "equation",
+   "tex": "\\p{equation}{(x-r)(x-s)=0}",
+   "name": "product equation",
+   "means": "Least degree leaves out extra factors. Monic means the leading coefficient is 1, so you do not put any other multiplier in front."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "factors",
+   "from": [
+    "roots"
+   ],
+   "how": "Write the subtraction before simplifying its sign. If a root occurs twice, write its factor twice."
+  },
+  {
+   "to": "equation",
+   "from": [
+    "factors"
+   ],
+   "how": "Multiply all the factors and set the product equal to zero. Keep a copy of the product to check your expansion."
+  }
+ ],
+ "back": [
+  {
+   "to": "factors",
+   "from": [
+    "equation"
+   ],
+   "how": "Read the factors on the product side. Open a power into copies if you want to count them."
+  },
+  {
+   "to": "roots",
+   "from": [
+    "factors"
+   ],
+   "how": "Set each linear factor equal to zero. The number of copies tells you the multiplicity."
+  }
+ ],
+ "links": [
+  {
+   "to": "7.1",
+   "why": "The factor theorem tells you why a root $r$ supplies the factor $x-r$."
+  },
+  {
+   "to": "8.2",
+   "why": "Real coefficients force nonreal roots to occur in conjugate pairs. Check the coefficient domain before adding a partner."
+  },
+  {
+   "to": "8.3",
+   "why": "After you expand a monic polynomial, check the coefficient just below the leading term against the negative sum of the roots, counting repeats."
+  },
+  {
+   "to": "20.4",
+   "why": "Here you know the roots themselves. Section 20.4 takes up polynomials whose roots come from changing the roots of another polynomial."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Make either root work",
+   "problem": "Write the least-degree monic real equation with roots $-5$ and $8$, each once. Give its expanded form.",
+   "answers": [
+    {
+     "x": "-5"
+    },
+    {
+     "x": "8"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the first choice as a difference equal to zero.",
+     "kind": "rewrite",
+     "before": "\\x{x=-5}\\text{ or }x=8",
+     "after": "\\x{x-(-5)=0}\\text{ or }x=8",
+     "legal": "two numbers are equal exactly when their difference is zero"
+    },
+    {
+     "do": "Simplify the sign.",
+     "kind": "evaluate",
+     "before": "\\x{x-(-5)}=0\\text{ or }x=8",
+     "after": "\\x{x+5}=0\\text{ or }x=8",
+     "legal": "subtracting a negative adds its opposite"
+    },
+    {
+     "do": "Write the second choice the same way.",
+     "kind": "rewrite",
+     "before": "x+5=0\\text{ or }\\x{x=8}",
+     "after": "x+5=0\\text{ or }\\x{x-8=0}",
+     "legal": "$x-8$ is zero exactly at $8$"
+    },
+    {
+     "do": "Put the two choices into one product.",
+     "kind": "rewrite",
+     "before": "\\x{x+5=0\\text{ or }x-8=0}",
+     "after": "\\x{(x+5)(x-8)=0}",
+     "legal": "a product of real numbers is zero if either factor is zero, and two nonzero real numbers cannot multiply to zero"
+    },
+    {
+     "do": "Multiply each term in the first factor by the second factor.",
+     "kind": "expand",
+     "before": "\\x{(x+5)(x-8)}=0",
+     "after": "\\x{x(x-8)+5(x-8)}=0",
+     "legal": "both terms of the sum multiply the same factor"
+    },
+    {
+     "do": "Open each product.",
+     "kind": "expand",
+     "before": "\\x{x(x-8)}+\\x{5(x-8)}=0",
+     "after": "\\x{x^2-8x}+\\x{5x-40}=0",
+     "legal": "each multiplier reaches both terms"
+    },
+    {
+     "do": "Collect the middle terms.",
+     "kind": "evaluate",
+     "before": "x^2\\x{-8x+5x}-40=0",
+     "after": "x^2\\x{-3x}-40=0",
+     "legal": "the coefficients add to $-3$"
+    }
+   ],
+   "end": "Check the product identity $x^2-3x-40=(x+5)(x-8)$: the first factor vanishes at $-5$ and the second at $8$."
+  },
+  {
+   "title": "Keep both copies",
+   "problem": "Make a monic real equation with $3$ twice and $-2$ once, and no other roots. Expand it.",
+   "answers": [
+    {
+     "x": "3"
+    },
+    {
+     "x": "-2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Count the two copies belonging to 3.",
+     "kind": "rewrite",
+     "before": "\\x{(x-3)(x-3)}(x+2)=0",
+     "after": "\\x{(x-3)^2}(x+2)=0",
+     "legal": "a square is the product of two identical factors",
+     "then": "Testing $x=3$ would not tell you whether you had kept the second copy. The exponent tells you."
+    },
+    {
+     "do": "Multiply the square, keeping the middle products separate.",
+     "kind": "expand",
+     "before": "\\x{(x-3)^2}(x+2)=0",
+     "after": "\\x{(x^2-3x-3x+9)}(x+2)=0",
+     "legal": "each term of $x-3$ multiplies each term of the other copy"
+    },
+    {
+     "do": "Collect the middle terms.",
+     "kind": "evaluate",
+     "before": "(x^2\\x{-3x-3x}+9)(x+2)=0",
+     "after": "(x^2\\x{-6x}+9)(x+2)=0",
+     "legal": "$-3-3=-6$"
+    },
+    {
+     "do": "Use the two terms of the last factor.",
+     "kind": "expand",
+     "before": "\\x{(x^2-6x+9)(x+2)}=0",
+     "after": "\\x{x(x^2-6x+9)+2(x^2-6x+9)}=0",
+     "legal": "multiplying by a sum gives the sum of the two products"
+    },
+    {
+     "do": "Open the products.",
+     "kind": "expand",
+     "before": "\\x{x(x^2-6x+9)}+\\x{2(x^2-6x+9)}=0",
+     "after": "\\x{x^3-6x^2+9x}+\\x{2x^2-12x+18}=0",
+     "legal": "both multipliers reach every term in their parentheses"
+    },
+    {
+     "do": "Gather the square terms together.",
+     "kind": "rewrite",
+     "before": "x^3\\x{-6x^2+9x+2x^2}-12x+18=0",
+     "after": "x^3\\x{-6x^2+2x^2+9x}-12x+18=0",
+     "legal": "you can reorder the terms of a sum with their signs"
+    },
+    {
+     "do": "Collect terms of each degree.",
+     "kind": "evaluate",
+     "before": "x^3\\x{-6x^2+2x^2}\\x{+9x-12x}+18=0",
+     "after": "x^3\\x{-4x^2}\\x{-3x}+18=0",
+     "legal": "$-6+2=-4$ and $9-12=-3$"
+    }
+   ],
+   "end": "Check $x^3-4x^2-3x+18=(x-3)^2(x+2)$: the product keeps two copies for $3$ and one for $-2$."
+  },
+  {
+   "title": "Let the coefficients decide",
+   "problem": "Find the least-degree monic polynomial with real coefficients having roots $2$ and $-1+3i$. Real coefficients require $-1-3i$ too, so start with one factor for each of the three roots.",
+   "answers": [],
+   "complex": "x",
+   "steps": [
+    {
+     "do": "Subtract each nonreal root as a whole.",
+     "kind": "rewrite",
+     "before": "(x-2)\\x{(x-(-1+3i))}\\x{(x-(-1-3i))}",
+     "after": "(x-2)\\x{(x+1-3i)}\\x{(x+1+3i)}",
+     "legal": "the minus sign reverses both signs inside each subtraction"
+    },
+    {
+     "do": "Multiply the conjugate factors first.",
+     "kind": "rewrite",
+     "before": "(x-2)\\x{(x+1-3i)(x+1+3i)}",
+     "after": "(x-2)\\x{((x+1)^2-(3i)^2)}",
+     "legal": "$(a-b)(a+b)=a^2-b^2$ with $a=x+1$ and $b=3i$"
+    },
+    {
+     "do": "Square the whole term $3i$, including the $i$.",
+     "kind": "evaluate",
+     "before": "(x-2)((x+1)^2-\\x{(3i)^2})",
+     "after": "(x-2)((x+1)^2-\\x{(-9)})",
+     "legal": "$(3i)^2=9i^2=-9$"
+    },
+    {
+     "do": "Read the two minus signs together.",
+     "kind": "evaluate",
+     "before": "(x-2)((x+1)^2\\x{-(-9)})",
+     "after": "(x-2)((x+1)^2\\x{+9})",
+     "legal": "subtracting $-9$ adds $9$"
+    },
+    {
+     "do": "Expand the real square.",
+     "kind": "expand",
+     "before": "(x-2)(\\x{(x+1)^2}+9)",
+     "after": "(x-2)(\\x{x^2+2x+1}+9)",
+     "legal": "the two middle products in $(x+1)(x+1)$ are both $x$"
+    },
+    {
+     "do": "Combine the constants.",
+     "kind": "evaluate",
+     "before": "(x-2)(x^2+2x+\\x{1+9})",
+     "after": "(x-2)(x^2+2x+\\x{10})",
+     "legal": "$1+9=10$"
+    },
+    {
+     "do": "Multiply by the remaining factor.",
+     "kind": "expand",
+     "before": "\\x{(x-2)(x^2+2x+10)}",
+     "after": "\\x{x(x^2+2x+10)-2(x^2+2x+10)}",
+     "legal": "the quadratic multiplies both $x$ and $-2$"
+    },
+    {
+     "do": "Write each product out.",
+     "kind": "expand",
+     "before": "\\x{x(x^2+2x+10)}\\x{-2(x^2+2x+10)}",
+     "after": "\\x{x^3+2x^2+10x}\\x{-2x^2-4x-20}",
+     "legal": "each multiplier reaches all three terms"
+    },
+    {
+     "do": "Put the square terms next to each other.",
+     "kind": "rewrite",
+     "before": "x^3+2x^2\\x{+10x-2x^2}-4x-20",
+     "after": "x^3+2x^2\\x{-2x^2+10x}-4x-20",
+     "legal": "moving signed terms does not change their sum"
+    },
+    {
+     "do": "Replace the square terms by their sum.",
+     "kind": "evaluate",
+     "before": "x^3+\\x{2x^2-2x^2}+10x-4x-20",
+     "after": "x^3+\\x{0}+10x-4x-20",
+     "legal": "the two square terms are opposites"
+    },
+    {
+     "do": "Write the cubic without a quadratic term.",
+     "kind": "rewrite",
+     "before": "\\x{x^3+0}+10x-4x-20",
+     "after": "\\x{x^3}+10x-4x-20",
+     "legal": "adding zero leaves the cubic term unchanged"
+    },
+    {
+     "do": "Collect the linear terms.",
+     "kind": "evaluate",
+     "before": "x^3+\\x{10x-4x}-20",
+     "after": "x^3+\\x{6x}-20",
+     "legal": "$10-4=6$"
+    }
+   ],
+   "end": "Check $x^3+6x-20=(x-2)(x+1-3i)(x+1+3i)$: all three required factors appear once, and their leading coefficients multiply to 1."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Write a monic real quadratic equation with simple roots $-7$ and $-4$.",
+   "lines": [
+    "x=-7\\text{ or }x=-4",
+    "\\x{x+7=0\\text{ or }x+4=0}",
+    "\\x{(x+7)(x+4)=0}",
+    "\\x{x^2+4x+7x+28}=0",
+    "x^2+\\x{11x}+28=0"
+   ],
+   "move": "Both roots are negative. Form the differences first so that you can see why both factors have plus signs.",
+   "answers": [
+    {
+     "x": "-7"
+    },
+    {
+     "x": "-4"
+    }
+   ]
+  },
+  {
+   "problem": "Write a monic real cubic equation with zero twice and $6$ once.",
+   "lines": [
+    "x=0\\text{ or }x=6",
+    "\\x{x^2=0}\\text{ or }\\x{x-6=0}",
+    "\\x{x^2(x-6)=0}",
+    "\\x{x^3-6x^2}=0"
+   ],
+   "move": "The list of distinct solutions only mentions zero once. Use the requested multiplicity to put two copies of $x$ in the product.",
+   "answers": [
+    {
+     "x": "0"
+    },
+    {
+     "x": "6"
+    }
+   ]
+  },
+  {
+   "problem": "Make a monic real quadratic with the single root $-6$ of multiplicity two.",
+   "lines": [
+    "(x-(-6))^2",
+    "\\x{(x+6)}^2",
+    "\\x{x^2+6x+6x+36}",
+    "x^2+\\x{12x}+36"
+   ],
+   "move": "Keep the square outside the whole factor while you simplify the subtraction.",
+   "answers": []
+  },
+  {
+   "problem": "Write the least-degree monic polynomial with real coefficients and root $4i$.",
+   "complex": "x",
+   "lines": [
+    "(x-4i)(x+4i)",
+    "\\x{x^2-(4i)^2}",
+    "x^2-\\x{(-16)}",
+    "x^2\\x{+16}"
+   ],
+   "move": "Real coefficients force the root $-4i$. The two factors have the same first term and opposite second terms.",
+   "answers": []
+  },
+  {
+   "problem": "With complex coefficients allowed, write the least-degree monic polynomial with root $6-2i$.",
+   "complex": "x",
+   "lines": [
+    "x-(6-2i)",
+    "x\\x{+(-6+2i)}",
+    "\\x{x-6+2i}"
+   ],
+   "move": "You only need one linear factor here. Subtract the whole root, including the term $-2i$.",
+   "answers": []
+  },
+  {
+   "problem": "A timer rings at the seventh and eleventh minute marks and nowhere else. Name the time in minutes and write a monic real quadratic equation for the ring times.",
+   "lines": [
+    "t=7\\text{ or }t=11",
+    "\\x{t-7=0\\text{ or }t-11=0}",
+    "\\x{(t-7)(t-11)=0}",
+    "\\x{t^2-11t-7t+77}=0",
+    "t^2\\x{-18t}+77=0"
+   ],
+   "move": "Let $t$ be the minute mark when the timer rings. The first line gives its two possible values. Make one factor vanish at each mark.",
+   "answers": [
+    {
+     "t": "7"
+    },
+    {
+     "t": "11"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "zero-product",
+  "minus-parens",
+  "distribute",
+  "power-of-sum",
+  "difference-of-squares",
+  "like-terms"
+ ],
+ "paper": [
+  {
+   "problem": "Find the monic quadratic in $x$ with simple roots $-9$ and $2$. Write it in factored and expanded form. Explain how you can tell from the factored form that each root is simple.",
+   "level": "easy",
+   "hints": [
+    "Which factor becomes zero at each requested root?",
+    "Keep both middle products until you are ready to add them."
+   ],
+   "check": [
+    "(x+9)(x-2)",
+    "x^2+7x-18"
+   ],
+   "answer": "$(x+9)(x-2)=x^2+7x-18$. At $-9$ only the first factor is zero. At $2$ only the second is zero. Each factor occurs once."
+  },
+  {
+   "problem": "Find the monic quadratic in $x$ with a double root at $7$. Write it in factored and expanded form. Explain how you can tell from the factored form that $7$ is a double root.",
+   "level": "easy",
+   "hints": [
+    "How many copies of the factor does the exponent give you?",
+    "Look for the two middle products when you multiply the copies."
+   ],
+   "check": [
+    "(x-7)^2",
+    "x^2-14x+49"
+   ],
+   "answer": "$(x-7)^2=x^2-14x+49$. The square keeps two copies of the factor that vanishes at $7$."
+  },
+  {
+   "problem": "Find the monic real cubic in $x$ with a double root at $-4$ and a simple root at $1$. Write it in factored and expanded form. Explain how you can tell that it has the requested roots and multiplicities.",
+   "level": "medium",
+   "hints": [
+    "Which factor vanishes at each root, and how often does it appear?",
+    "Multiply the matching factors first. Then multiply their quadratic by the last factor."
+   ],
+   "check": [
+    "(x+4)^2(x-1)",
+    "x^3+7x^2+8x-16"
+   ],
+   "answer": "$(x+4)^2(x-1)=(x^2+8x+16)(x-1)=x^3+7x^2+8x-16$. Two factors vanish at $-4$ and one at $1$. The leading term is $x^3$."
+  },
+  {
+   "problem": "Find the monic polynomial in $x$ of least degree with real coefficients and root $-2+5i$. Write it in factored and expanded form. Explain why no real polynomial of lower degree can be monic and have this root.",
+   "level": "medium",
+   "complex": "x",
+   "hints": [
+    "Which part of the root changes sign in its conjugate?",
+    "In the two factors, find the part that stays the same. Use it as the first term in a difference of squares."
+   ],
+   "check": [
+    "(x+2-5i)(x+2+5i)",
+    "x^2+4x+29"
+   ],
+   "answer": "Real coefficients require the distinct root $-2-5i$ too, so you need both factors. Their product is monic: $(x+2-5i)(x+2+5i)=(x+2)^2+25=x^2+4x+29$."
+  },
+  {
+   "problem": "Find the monic polynomial in $x$ of least degree with roots $0$ and $3+4i$. You may use complex coefficients. Write the polynomial in factored and expanded form, and explain why its degree is the least possible.",
+   "level": "medium",
+   "complex": "x",
+   "hints": [
+    "Does the coefficient domain require a third root?",
+    "Keep $3+4i$ together until you distribute the minus sign."
+   ],
+   "check": [
+    "x(x-(3+4i))",
+    "x^2-3x-4ix"
+   ],
+   "answer": "$x(x-(3+4i))=x^2-3x-4ix$. The two distinct roots need two linear factors. One copy of each gives degree two and leading coefficient 1."
+  },
+  {
+   "problem": "A monic real cubic in $x$ has root $1+2i$ and constant term $-35$. Let $r$ be its real root. Write an equation for $r$ and explain why it follows from the given facts. Find $r$ and write the cubic in factored form.",
+   "level": "contest",
+   "hints": [
+    "Which second root do the real coefficients give you? Multiply the two matching factors.",
+    "At which input does a polynomial equal its constant term?"
+   ],
+   "check": "(0-r)((0-1)^2+4)=-35",
+   "answers": [
+    {
+     "r": "7"
+    }
+   ],
+   "answer": "The forced pair gives $(x-1-2i)(x-1+2i)=(x-1)^2+4$. The remaining factor is $x-r$. At zero the cubic equals its constant term, so $(-r)5=-35$ gives $r=7$. The cubic is $(x-7)((x-1)^2+4)$.",
+   "think": {
+    "understand": [
+     "Why is there only one slot left for $r$ in this cubic with root $1+2i$?",
+     "The coefficients are real, so $1-2i$ uses the second slot. The cubic has degree three."
+    ],
+    "plan": [
+     "How could you turn the two roots $1+2i$ and $1-2i$ into one real factor?",
+     "Write their linear factors side by side. Both contain $x-1$, and their other terms have opposite signs."
+    ],
+    "carry": [
+     "Why is the contribution from the pair at zero $5$ rather than $-5$?",
+     "The pair gives $(x-1)^2-(2i)^2$. At zero this is $1-(-4)=5$."
+    ],
+    "look": [
+     "If the constant term were $35$ with the same pair and leading coefficient, what would happen to $r$?",
+     "The pair would still contribute 5 at zero. Then $-5r=35$, so the real root would be $-7$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which factor gives the requested simple root?",
+   "problem": "$r=-11$",
+   "choices": [
+    "$x-11$",
+    "$x+11$",
+    "$(x+11)^2$",
+    "$11x+1$"
+   ],
+   "right": 2,
+   "why": "At $x=-11$, the sum $x+11$ is zero. One copy gives multiplicity one."
+  },
+  {
+   "kind": "method",
+   "problem": "You need the least-degree monic polynomial with complex coefficients allowed and only the requested root $4+i$. Which construction meets those conditions?",
+   "choices": [
+    "Use $x-(4+i)$ once.",
+    "Use $x-(4+i)$ and its conjugate factor.",
+    "Use $x+(4+i)$ once.",
+    "Use two copies of $x-(4+i)$."
+   ],
+   "right": 1,
+   "why": "One monic linear factor already vanishes at $4+i$. Complex coefficients are allowed, so you do not need a conjugate factor."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which product keeps the multiplicities as given?",
+   "problem": "A monic real cubic needs $-3$ twice and $5$ once.",
+   "choices": [
+    "$(x+3)(x-5)$",
+    "$(x-3)^2(x+5)$",
+    "$(x+3)(x-5)^2$",
+    "$(x+3)^2(x-5)$"
+   ],
+   "right": 4,
+   "why": "The factor that vanishes at $-3$ is $x+3$, so that is the one you square."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which coefficient belongs on the square term?",
+   "problem": "The roots of a monic cubic are $6$, $-3+i$, and $-3-i$, each once.",
+   "choices": [
+    "$6$",
+    "$-6$",
+    "$0$",
+    "$10$"
+   ],
+   "right": 3,
+   "why": "The conjugate pair gives $x^2+6x+10$. Multiplying by $x-6$ produces $6x^2-6x^2$, so the square term drops out."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which condition fixes the multiplier at $1$?",
+   "problem": "$a(x+8)(x-12)$, with $a$ real and nonzero",
+   "choices": [
+    "Both roots are simple.",
+    "The coefficients are real.",
+    "The degree is two.",
+    "The polynomial is monic."
+   ],
+   "right": 4,
+   "why": "The leading term is $ax^2$. Monic means its coefficient is 1. Every nonzero real multiplier keeps both roots simple and the degree two."
+  }
+ ]
+}

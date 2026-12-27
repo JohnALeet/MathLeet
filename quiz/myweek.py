@@ -42,6 +42,7 @@ import ask  # noqa: E402
 import lines  # noqa: E402
 import moves  # noqa: E402
 import rewrites  # noqa: E402
+import stuck  # noqa: E402
 import tex  # noqa: E402
 import weekly  # noqa: E402
 import xp  # noqa: E402
@@ -268,7 +269,7 @@ def wants(slip):
 def fix(ids):
     """Mark them corrected the way it is always done, so XP and the counts agree."""
     for i in ids:
-        r = subprocess.run([sys.executable, str(ROOT / "log" / "mistakes.py"), "fixed", str(i)], env={**os.environ, "MATHREPS_LOG": str(DATA / "mistakes.jsonl")}, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(ROOT / "log" / "mistakes.py"), "fixed", str(i)], env={**os.environ, "MATHLEET_LOG": str(DATA / "mistakes.jsonl")}, capture_output=True, text=True)
         if r.returncode:   # it was removed from the log meanwhile
             print(r.stderr.strip(), file=sys.stderr)
 
@@ -343,7 +344,7 @@ def page(skip=(), now=None):
     done = max(((st["answers"][-1], k, st) for k, st in saved["slips"].items() if st.get("answers")), key=lambda d: d[0]["at"], default=None)
     last = done and {"key": done[1], "id": done[0]["id"], "ok": done[0]["ok"], "stage": done[2]["stage"], "due": done[2]["due"], "done": bool(done[2]["done"]), "more": any(s["key"] == done[1] for s in ready)}   # so the page notices a double tap
     return {"groups": groups, "last": last, "now": here and {**name(here), "problem": shown(current(here), here["st"]["stage"])}, "ready": len(ready), "waiting": sorted([name(s) for s in left if s["waiting"]], key=lambda s: s["due"]),
-            "unwritten": sum(bool(wants(s)) for s in left), "asked": asked()}
+            "unwritten": sum(bool(wants(s)) for s in left), "asked": asked(), "stuck": stuck.counts()}
 
 
 # ---------- taking new problems ----------

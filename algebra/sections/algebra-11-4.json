@@ -1,0 +1,486 @@
+{
+ "kind": "section",
+ "section": "11.4",
+ "topic": "Binomial Theorem",
+ "skill": "expand a power by counting which factors supply each term",
+ "goal": "expand a power of a sum, or find just the term you need, by counting factor positions.",
+ "useful": {
+  "why": "In $(x+4)^2$, you can take the $4$ from the first factor or the second. Both choices give $4x$. Counting them explains why the middle term is $8x$.",
+  "when": "Look for identical factors with two terms in each. If you need only one coefficient, count just the choices that give its power.",
+  "where": [
+   [
+    "Geometry",
+    "A cube has inside edge length $s>0$. If you increase each inside edge by $h>0$, expanding $(s+h)^3$ and removing the old volume gives the extra capacity: $3s^2h+3sh^2+h^3$."
+   ],
+   [
+    "Probability",
+    "Each of five independent bulbs lights with the same probability $p$. For exactly two to light, you can choose their positions in ten ways. The probability is $10p^2(1-p)^3$."
+   ],
+   [
+    "Packing",
+    "A sampler has four labeled slots. Each slot can hold any of three teas or one cocoa, and repeats are allowed. To count packs with exactly one cocoa, choose its slot, then choose the other three drinks. You get $4\\cdot3^3=108$ packs."
+   ]
+  ],
+  "without": "You could multiply one factor at a time, but you would have to track repeated products even if you wanted just one of them."
+ },
+ "idea": "\\p{power}{(a+b)^n}=\\sum_{k=0}^{n}\\p{count}{\\binom{n}{k}}\\p{product}{a^{n-k}b^k}",
+ "inwords": "Let $n$ be a nonnegative integer. Take one term from each of the $n$ factors. If you choose $k$ positions for $b$, the other $n-k$ positions must supply $a$. Every such choice gives the same product, $a^{n-k}b^k$. Multiply that product by the number of choices, then add the results for $k$ from $0$ through $n$. Each choice has been counted once. For $n=0$, there is one empty choice. Its product is $1$, so the zeroth power is the constant polynomial $1$.",
+ "pieces": [
+  {
+   "id": "power",
+   "tex": "\\p{power}{(a+b)^n}",
+   "name": "the power",
+   "means": "The exponent tells you how many factor positions you have."
+  },
+  {
+   "id": "product",
+   "tex": "\\p{product}{a^{n-k}b^k}",
+   "name": "one product",
+   "means": "You took $b$ from $k$ factors and $a$ from the rest. A term taken zero times contributes a factor of $1$."
+  },
+  {
+   "id": "count",
+   "tex": "\\p{count}{\\binom{n}{k}}",
+   "name": "the choice count",
+   "means": "Read this as “$n$ choose $k$.” It counts sets of $k$ positions. Choosing the same positions in a different order does not give a new set."
+  },
+  {
+   "id": "term",
+   "tex": "\\p{term}{\\binom{n}{k}a^{n-k}b^k}",
+   "name": "the collected term",
+   "means": "One copy of the product for each set of positions."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "power"
+   ],
+   "to": "product",
+   "how": "Pick a number $k$ from $0$ through $n$. Write $b$ to that power and $a$ to the remaining power."
+  },
+  {
+   "from": [
+    "power",
+    "product"
+   ],
+   "to": "count",
+   "how": "Count the sets of positions that could have supplied those $k$ copies of $b$."
+  },
+  {
+   "from": [
+    "count",
+    "product"
+   ],
+   "to": "term",
+   "how": "Multiply the choice count by the product. Keep any sign inside the term being raised to a power."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "product"
+   ],
+   "to": "power",
+   "how": "For the formal letters $a$ and $b$, add their exponents to recover $n$, the exponent on $(a+b)$."
+  },
+  {
+   "from": [
+    "product",
+    "power"
+   ],
+   "to": "count",
+   "how": "Read the exponent of $b$ to recover $k$. Choose that many positions out of the original $n$."
+  }
+ ],
+ "links": [
+  {
+   "to": "0.4",
+   "why": "Exponent rules turn repeated selections into powers. If two factors each supply $-3$, their contribution is $(-3)^2$."
+  },
+  {
+   "to": "11.1",
+   "why": "Writing out every product for a small power lets you see which choices the binomial theorem collects."
+  },
+  {
+   "to": "11.3",
+   "why": "Start with $(a+b)^n$ and multiply by one more $(a+b)$ to get $(a+b)^{n+1}$. For $1\\le k\\le n$, a term with $k$ copies of $b$ comes from an old term with $k$ copies followed by $a$, or one with $k-1$ followed by $b$. Adding those counts gives the next count. At either end, $k=0$ or $k=n+1$, there is just one choice."
+  },
+  {
+   "to": "9.2",
+   "why": "Here you expand $(a-b)^n$ by using $-b$ as the second term. Factoring $a^n-b^n$ is a different problem, covered in 9.2."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Where the two copies of $4x$ come from",
+   "problem": "Expand $(x+4)^2$. As you multiply, notice which factor supplies each $4$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write the two factors.",
+     "kind": "rewrite",
+     "before": "\\x{(x+4)^2}",
+     "after": "\\x{(x+4)(x+4)}",
+     "legal": "squaring means multiplying two copies"
+    },
+    {
+     "do": "Use each term of the first factor.",
+     "kind": "expand",
+     "before": "\\x{(x+4)(x+4)}",
+     "after": "\\x{x(x+4)+4(x+4)}",
+     "legal": "each term of the first sum multiplies the whole second sum"
+    },
+    {
+     "do": "Now use each term of the second factor.",
+     "kind": "expand",
+     "before": "\\x{x(x+4)}+\\x{4(x+4)}",
+     "after": "\\x{x\\cdot x+x\\cdot4}+\\x{4\\cdot x+4\\cdot4}",
+     "legal": "multiplication distributes over each sum",
+     "then": "In $x\\cdot4$ the second factor supplied the $4$. In $4\\cdot x$ the first factor supplied it."
+    },
+    {
+     "do": "Write the value of each product.",
+     "kind": "evaluate",
+     "before": "\\x{x\\cdot x}+\\x{x\\cdot4}+\\x{4\\cdot x}+\\x{4\\cdot4}",
+     "after": "\\x{x^2}+\\x{4x}+\\x{4x}+\\x{16}",
+     "legal": "$x\\cdot x=x^2$, the two mixed products both equal $4x$, and $4\\cdot4=16$"
+    },
+    {
+     "do": "Collect the two copies.",
+     "kind": "evaluate",
+     "before": "x^2+\\x{4x+4x}+16",
+     "after": "x^2+\\x{8x}+16",
+     "legal": "the coefficients of like terms add"
+    }
+   ],
+   "end": "At $x=2$, the original square is $6^2=36$, and the expansion gives $4+16+16=36$."
+  },
+  {
+   "title": "Keep the minus inside the choice",
+   "problem": "Expand $(x-3)^3$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write a factor for each position.",
+     "kind": "rewrite",
+     "before": "\\x{(x-3)^3}",
+     "after": "\\x{(x-3)(x-3)(x-3)}",
+     "legal": "a cube is the product of three copies"
+    },
+    {
+     "do": "Group the choices by how many factors supply $-3$.",
+     "kind": "expand",
+     "before": "\\x{(x-3)(x-3)(x-3)}",
+     "after": "\\x{x^3+3x^2(-3)+3x(-3)^2+(-3)^3}",
+     "legal": "one copy of $-3$ can come from any of three positions, and for two copies you choose the one position left for $x$",
+     "then": "For two copies of $-3$, the position pairs are $1,2$ or $1,3$ or $2,3$. There is one way to take no copies and one way to take all three."
+    },
+    {
+     "do": "Evaluate the signed powers first.",
+     "kind": "evaluate",
+     "before": "x^3+3x^2(-3)+3x\\x{(-3)^2}+\\x{(-3)^3}",
+     "after": "x^3+3x^2(-3)+3x\\x{(9)}+\\x{(-27)}",
+     "legal": "two negative factors give a positive product and the third negative factor makes it negative again"
+    },
+    {
+     "do": "Work out the coefficients.",
+     "kind": "evaluate",
+     "before": "x^3\\x{+3x^2(-3)}\\x{+3x(9)}\\x{+(-27)}",
+     "after": "x^3\\x{-9x^2}\\x{+27x}\\x{-27}",
+     "legal": "the signed coefficients are $3(-3)$, $3(9)$ and $-27$"
+    }
+   ],
+   "end": "At $x=1$, the first line gives $(-2)^3=-8$, and the last gives $1-9+27-27=-8$."
+  },
+  {
+   "title": "Add the matching choices",
+   "problem": "Simplify $(x+2)^4+(x-2)^4$.",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Use the same position counts for both powers.",
+     "kind": "expand",
+     "before": "\\x{(x+2)^4}+\\x{(x-2)^4}",
+     "after": "\\x{(x^4+4x^3(2)+6x^2(2)^2+4x(2)^3+(2)^4)}+\\x{(x^4+4x^3(-2)+6x^2(-2)^2+4x(-2)^3+(-2)^4)}",
+     "legal": "among four positions there is one empty set, four singles, six pairs, four triples and one full set",
+     "then": "To check the six pairs, fix the smaller position. Position 1 has three possible partners, position 2 has two, and position 3 has one."
+    },
+    {
+     "do": "Pair the terms that used the same number of twos.",
+     "kind": "rewrite",
+     "before": "\\x{(x^4+4x^3(2)+6x^2(2)^2+4x(2)^3+(2)^4)+(x^4+4x^3(-2)+6x^2(-2)^2+4x(-2)^3+(-2)^4)}",
+     "after": "\\x{(x^4+x^4)+(4x^3(2)+4x^3(-2))+(6x^2(2)^2+6x^2(-2)^2)+(4x(2)^3+4x(-2)^3)+((2)^4+(-2)^4)}",
+     "legal": "you can add the same terms in any order and group them in pairs"
+    },
+    {
+     "do": "Take the common factor out of each mixed pair.",
+     "kind": "rewrite",
+     "before": "(x^4+x^4)+\\x{(4x^3(2)+4x^3(-2))}+\\x{(6x^2(2)^2+6x^2(-2)^2)}+\\x{(4x(2)^3+4x(-2)^3)}+((2)^4+(-2)^4)",
+     "after": "(x^4+x^4)+\\x{4x^3(2+(-2))}+\\x{6x^2((2)^2+(-2)^2)}+\\x{4x((2)^3+(-2)^3)}+((2)^4+(-2)^4)",
+     "legal": "the distributive rule lets you write $cu+cv$ as $c(u+v)$"
+    },
+    {
+     "do": "Evaluate the powers of $2$ and $-2$.",
+     "kind": "evaluate",
+     "before": "(x^4+x^4)+4x^3(2+(-2))+6x^2(\\x{(2)^2}+\\x{(-2)^2})+4x(\\x{(2)^3}+\\x{(-2)^3})+(\\x{(2)^4}+\\x{(-2)^4})",
+     "after": "(x^4+x^4)+4x^3(2+(-2))+6x^2(\\x{4}+\\x{4})+4x(\\x{8}+\\x{(-8)})+(\\x{16}+\\x{16})",
+     "legal": "an even number of negative factors gives the same sign as the positive power and an odd number gives the opposite sign"
+    },
+    {
+     "do": "Add within each pair.",
+     "kind": "evaluate",
+     "before": "\\x{(x^4+x^4)}+4x^3\\x{(2+(-2))}+6x^2\\x{(4+4)}+4x\\x{(8+(-8))}+\\x{(16+16)}",
+     "after": "\\x{2x^4}+4x^3\\x{(0)}+6x^2\\x{(8)}+4x\\x{(0)}+\\x{32}",
+     "legal": "opposites add to zero and two equal terms add to twice either term"
+    },
+    {
+     "do": "Multiply the coefficients.",
+     "kind": "evaluate",
+     "before": "2x^4+\\x{4x^3(0)}+\\x{6x^2(8)}+\\x{4x(0)}+32",
+     "after": "2x^4+\\x{0}+\\x{48x^2}+\\x{0}+32",
+     "legal": "zero times any term is zero and $6\\cdot8=48$"
+    },
+    {
+     "do": "Keep the surviving terms.",
+     "kind": "evaluate",
+     "before": "\\x{2x^4+0}+\\x{48x^2+0}+32",
+     "after": "\\x{2x^4}+\\x{48x^2}+32",
+     "legal": "adding zero does not change a term"
+    }
+   ],
+   "end": "At $x=1$, the two fourth powers give $81+1=82$, and the surviving terms give $2+48+32=82$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Expand $(t+7)^2$.",
+   "answers": [],
+   "lines": [
+    "(t+7)^2",
+    "\\x{(t+7)(t+7)}",
+    "t^2+7t+7t+49",
+    "t^2+14t+49"
+   ],
+   "move": "Write the two factors side by side so you can point to the two ways to take one $7$."
+  },
+  {
+   "problem": "Expand $(y-5)^3$.",
+   "answers": [],
+   "lines": [
+    "(y-5)^3",
+    "\\x{(y+(-5))^3}",
+    "y^3+3y^2(-5)+3y(-5)^2+(-5)^3",
+    "y^3-15y^2+75y-125"
+   ],
+   "move": "Write $-5$ as the second term. That keeps its sign attached when you take it twice."
+  },
+  {
+   "problem": "Expand $(3u+v)^3$.",
+   "answers": [],
+   "lines": [
+    "(3u+v)^3",
+    "\\x{(3u)^3+3(3u)^2v+3(3u)v^2+v^3}",
+    "27u^3+3(9u^2)v+9uv^2+v^3",
+    "27u^3+27u^2v+9uv^2+v^3"
+   ],
+   "move": "The first choice is all of $3u$. Keep it in parentheses as you write the powers."
+  },
+  {
+   "problem": "Simplify $(z^2+6)^0+(z+6)^2$ as a polynomial.",
+   "answers": [],
+   "lines": [
+    "(z^2+6)^0+(z+6)^2",
+    "\\x{1}+(z+6)^2",
+    "1+z^2+2z(6)+36",
+    "z^2+12z+37"
+   ],
+   "move": "Look at the exponents separately. For every real $z$, the base $z^2+6$ is at least $6$, so its zeroth power is $1$. The other exponent is $2$."
+  },
+  {
+   "problem": "A square tile has side length $s$ centimeters. A border extends 2 centimeters beyond each edge and fills the corners to make a larger square. Find the border area in square centimeters.",
+   "given": "s>0",
+   "answers": [
+    {
+     "a": "8s+16"
+    }
+   ],
+   "lines": [
+    "a=(s+2+2)^2-s^2",
+    "a=(\\x{s+4})^2-s^2",
+    "a=s^2+2s(4)+16-s^2",
+    "a=8s+16"
+   ],
+   "move": "Call the border area $a$. The first line subtracts the tile area from the outer square’s area. Combine the two border widths: $2+2=4$, so the outer side is $s+4$."
+  },
+  {
+   "problem": "Expand $(1+w)^4$ in ascending powers of $w$.",
+   "answers": [],
+   "lines": [
+    "(1+w)^4",
+    "\\x{1^4+4(1)^3w+6(1)^2w^2+4(1)w^3+w^4}",
+    "1+4w+6w^2+4w^3+w^4"
+   ],
+   "move": "Count positions for $w$, starting with none. The unchosen positions supply $1$, so only the choice counts remain as coefficients."
+  }
+ ],
+ "rewrites": [
+  "power-of-sum",
+  "distribute",
+  "multiply-powers",
+  "power-of-product",
+  "like-terms",
+  "factor-out"
+ ],
+ "paper": [
+  {
+   "problem": "Expand $(r+9)^2$.",
+   "level": "easy",
+   "hints": [
+    "What can you take from each of the two factors?",
+    "Count the products that use $9$ once, then the ones that use it twice."
+   ],
+   "check": [
+    "(r+9)^2",
+    "r^2+18r+81"
+   ],
+   "answer": "$r^2+18r+81$"
+  },
+  {
+   "problem": "Expand $(7-t)^2$.",
+   "level": "easy",
+   "hints": [
+    "What is the signed second term?",
+    "Compare the sign when you take that term once with its sign when you take it twice."
+   ],
+   "check": [
+    "(7-t)^2",
+    "49-14t+t^2"
+   ],
+   "answer": "$49-14t+t^2$"
+  },
+  {
+   "problem": "Expand $(2p+3)^3$.",
+   "level": "medium",
+   "hints": [
+    "Which two pieces are the actual choices?",
+    "In the term with two copies of $p$, square the entire first piece before using the position count."
+   ],
+   "check": [
+    "(2p+3)^3",
+    "8p^3+36p^2+54p+27"
+   ],
+   "answer": "$8p^3+36p^2+54p+27$"
+  },
+  {
+   "problem": "Expand $(q^2-2)^3$.",
+   "level": "medium",
+   "hints": [
+    "Treat $q^2$ as one choice and $-2$ as the other.",
+    "How much does the exponent of $q$ drop each time you replace a $q^2$ by a $-2$?"
+   ],
+   "check": [
+    "(q^2-2)^3",
+    "q^6-6q^4+12q^2-8"
+   ],
+   "answer": "$q^6-6q^4+12q^2-8$"
+  },
+  {
+   "problem": "Expand $(1-2s)^5$.",
+   "level": "medium",
+   "hints": [
+    "How many pairs of positions can you choose from five? How many positions remain outside each pair?",
+    "Keep the count of sets separate from the power of $-2s$. Multiply them after both are written."
+   ],
+   "check": [
+    "(1-2s)^5",
+    "1-10s+40s^2-80s^3+80s^4-32s^5"
+   ],
+   "answer": "$1-10s+40s^2-80s^3+80s^4-32s^5$"
+  },
+  {
+   "problem": "Simplify $(x+1)^4+(x-1)^4-2(x^2+1)^2$ without writing out either fourth power in full.",
+   "level": "exam",
+   "hints": [
+    "What do the squares of $x+1$ and $x-1$ have in common?",
+    "Write those squares using $x^2+1$ and opposite middle terms. Track what happens to their mixed products when you square again."
+   ],
+   "check": [
+    "(x+1)^4+(x-1)^4-2(x^2+1)^2",
+    "8x^2"
+   ],
+   "answer": "Write $u=x^2+1$ and $v=2x$. The expression becomes $(u+v)^2+(u-v)^2-2u^2$. Collecting gives $2v^2=8x^2$.",
+   "think": {
+    "understand": [
+     "What does “without writing out either fourth power in full” allow you to do with $(x+1)^2$ and $(x-1)^2$?",
+     "You may expand those two squares. Keep each result grouped instead of multiplying it out to get a full fourth power expansion."
+    ],
+    "plan": [
+     "How could you write $(x+1)^2$ and $(x-1)^2$ so that the base $x^2+1$ of the square being subtracted shows up in both?",
+     "Write them as $(x^2+1)+2x$ and $(x^2+1)-2x$."
+    ],
+    "carry": [
+     "Why do the mixed products involving $x^2+1$ and $2x$ disappear here?",
+     "The two outer squares give $2(x^2+1)(2x)$ and its opposite. Their sum is zero."
+    ],
+    "look": [
+     "Does $8x^2$ agree with the original fourth powers at $x=3$?",
+     "The original gives $4^4+2^4-2(10)^2=256+16-200=72$. The short form gives $8\\cdot9=72$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You want just the $x^3$ term of $(x+5)^7$. Which instruction counts each choice of factor positions for that term exactly once?",
+   "choices": [
+    "Choose four distinct positions for $5$, without regard to order. Put $x$ in the rest.",
+    "Choose three positions for $5$. Put $x$ in the rest.",
+    "Choose four positions for $5$ in order. Count each ordering separately.",
+    "Use $5$ in the last four positions and count only that product."
+   ],
+   "right": 1,
+   "why": "Three positions must supply $x$, so four must supply $5$. The set of four positions determines the product choice. Listing the same positions in another order adds no choice."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the coefficient of $t^2$?",
+   "problem": "$(t-4)^5$",
+   "choices": [
+    "$-64$",
+    "$640$",
+    "$-640$",
+    "$-40$"
+   ],
+   "right": 3,
+   "why": "Choose the two positions for $t$ in ten ways. Each of the other three supplies $-4$, so the coefficient is $10(-4)^3=-640$."
+  },
+  {
+   "kind": "choose",
+   "ask": "After you collect like terms in $(3y+2)^4$, what is the $y^2$ term?",
+   "problem": "$(3y+2)^4$",
+   "choices": [
+    "$36y^2$",
+    "$216y^2$",
+    "$72y^2$",
+    "$108y^2$"
+   ],
+   "right": 2,
+   "why": "There are six pairs of positions for $3y$. Each pair gives $(3y)^2(2)^2=36y^2$, so the collected term is $216y^2$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which powers of $z$ survive after you collect terms?",
+   "problem": "$(z+3)^5+(z-3)^5$",
+   "choices": [
+    "Only $z^4,z^2,1$",
+    "All powers from $z^5$ through $1$",
+    "Only $z^5$",
+    "Only $z^5,z^3,z$"
+   ],
+   "right": 4,
+   "why": "The terms taking $3$ an odd number of times cancel against the terms taking $-3$ the same number of times. Taking it zero, two or four times leaves five, three or one copy of $z$."
+  }
+ ]
+}

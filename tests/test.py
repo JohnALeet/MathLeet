@@ -29,7 +29,7 @@ class Case(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.data = Path(folder.name)
-        self.env = {**os.environ, "MATHREPS_DATA": folder.name, "MATHREPS_LOG": folder.name + "/m.jsonl"}
+        self.env = {**os.environ, "MATHLEET_DATA": folder.name, "MATHLEET_LOG": folder.name + "/m.jsonl"}
 
     def run_(self, *args, ok=True):
         r = subprocess.run([sys.executable, *args], cwd=ROOT, env=self.env, capture_output=True, text=True)
@@ -40,11 +40,202 @@ class Case(unittest.TestCase):
         return json.loads(self.run_("home/study.py", "show"))
 
 
+class LessonGraphs(Case):
+    def test_rule_in_latex(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import graph
+        for rule, want in (("y = abs(x)-4", "y = |x| - 4"), ("y = x-(1-x)", "y = x - (1 - x)"), ("y = -(x-3)^2/8 + 2", r"y = \frac{-(x - 3)^{2}}{8} + 2"),
+                           ("y = 2*3^2*x", r"y = 2 \cdot 3^{2}x"), ("y = exp(x)^2", r"y = \left(e^{x}\right)^{2}"), ("y = sqrt(x+1) - -2", r"y = \sqrt{x + 1} - (-2)")):
+            self.assertEqual(graph.latex(rule), want)
+
+    def plot(self, rule, **options):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        p = json.loads((ROOT / "algebra/sections/algebra-0-1.json").read_text())
+        p["graph"] = {"rule": rule, "x": [-5, 5], "y": [-4, 4], "caption": "Read the curve from left to right.", **options}
+        section.check(p)
+        return section.page(p)["graph"]
+
+    def plane(self, **options):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        return section.graph.prepare(dict(plane="complex", complex="z", x=[-4, 4], y=[-3, 3],
+                                          caption="The arrows meet at the first dot.", **options))
+
+    def test_complex_sum(self):
+        points = [dict(name="A", value=r"\frac{1}{3}+i"), dict(name="B", value="1+2i")]
+        arrows = [{"to": "A", "add": "1/3+i"}, {"from": "A", "to": "B", "add": "2/3+i"}]
+        g = self.plane(points=points, arrows=arrows)
+        self.assertTrue(g["equal"])
+        self.assertEqual(g["arrows"][0]["ends"], [[0, 0], [1/3, 1]])
+        self.assertEqual(g["arrows"][1]["ends"], [[1/3, 1], [1, 2]])
+        arrows[1]["add"] += "+0.0000000000000000001"
+        with self.assertRaises(SystemExit):
+            self.plane(points=points, arrows=arrows)
+
+    def test_complex_loci(self):
+        for rule, inside, outside, edge in [(r"|z-(1+i)| SIGN 1/3", "1+i", "0", "4/3+i"),
+                (r"\operatorname{Re}(z) SIGN 2", "1", "3", "2+i"),
+                (r"|z-i| SIGN |z-1|", "i", "1", "1+i")]:
+            for sign in ["<", r"\le", ">", r"\ge", "="]:
+                relation = rule.replace("SIGN", sign)
+                for value, ok in [(inside, sign in ("<", r"\le")), (outside, sign in (">", r"\ge")),
+                                  (edge, sign in (r"\le", r"\ge", "="))]:
+                    args = dict(relations={"Set": relation}, points=[dict(name="A", value=value, belongs=["Set"])])
+                    with self.subTest(relation=relation, value=value):
+                        if ok:
+                            s, = self.plane(**args)["shapes"]
+                            self.assertEqual(s["dashed"], sign in "<>")
+                        else:
+                            with self.assertRaisesRegex(SystemExit, "A"):
+                                self.plane(**args)
+        with self.assertRaisesRegex(SystemExit, "A"):
+            self.plane(relations={"Ring": "|z|=1"}, points=[dict(name="A", value="1+0.000000000000000001i", belongs=["Ring"])])
+
+    def test_named_centers(self):
+        points = [dict(name="A", value="1+i"), dict(name="B", value="1-i"),
+                  dict(name="M", value="1", belongs=["Bisector", "Ring"])]
+        v = self.plane(points=points, relations={"Bisector":"|z-A|=|z-B|", "Ring":"|z-A|=1"})
+        self.assertCountEqual(v["shapes"][0]["edge"], [[-4,0],[4,0]])
+        self.assertEqual(v["shapes"][1]["center"], [1,1])
+
+    def test_complex_boundaries(self):
+        disk, outer, half, bisector = self.plane(relations={
+            "Disk": r"\left|z-(1-i)\right| \leq \frac{3}{2}", "Exterior": r"|z|>2",
+            "Lower half": r"\operatorname{Im}(z)<1/3", "Equal distance": "|z-i|=|z-1|"})["shapes"]
+        self.assertEqual((disk["center"], disk["radius"], disk["exterior"], disk["dashed"]), ([1,-1], 1.5, False, False))
+        self.assertTrue(outer["exterior"] and outer["dashed"])
+        self.assertCountEqual(half["polygon"], [[-4,-3],[4,-3],[4,1/3],[-4,1/3]])
+        self.assertCountEqual(half["edge"], [[-4,1/3],[4,1/3]])
+        self.assertCountEqual(bisector["edge"], [[-3,-3],[3,3]])
+        self.assertFalse(bisector["region"])
+
+    def test_complex_in_browser(self):
+        pw = Path.home() / "pw/node_modules/playwright"
+        if not (shutil.which("node") and pw.is_dir() and os.environ.get("PLAYWRIGHT_BROWSERS_PATH")):
+            self.skipTest("no local Playwright browser")
+        source = self.data / "algebra-0-1.json"
+        p = json.loads((ROOT / "algebra/sections" / source.name).read_text())
+        p["graph"] = dict(plane="complex", complex="z", x=[-4,5], y=[-3,4],
+                          caption="Follow the arrows through $A$ to $B$. The disk leaves out its dashed edge.",
+                          points=[dict(name="A", value="2+i"), dict(name="B", value="1+3i"),
+                                  dict(name="C", value="-2-i"), dict(name="D", value="-1.99-i")],
+                          arrows=[dict(to="A", add="2+i"), {"from":"A", "to":"B", "add":"-1+2i"}],
+                          relations={"Circle":"|z-2|=1", "Disk":"|z+2+i|<1", "Outer":"|z+2+i|>2"})
+        source.write_text(json.dumps(p))
+        url = Path(self.run_("plan/make_plan.py", str(source)).strip()).as_uri()
+        script = """
+        const { chromium } = require(process.argv[1]), assert = require('node:assert/strict');
+        (async () => { const browser = await chromium.launch(); try {
+          const page = await browser.newPage();
+          for (const width of [390,1200]) {
+            await page.setViewportSize({width,height:820}); await page.goto(process.argv[2]);
+            const svg = page.getByRole('img',{name:/Follow the arrows/});
+            assert.equal(await svg.locator('path[marker-end]').count(), 2);
+            assert.equal(await svg.locator('path[fill="url(#plane-shade)"]').count(), 1);
+            const hatches = await svg.locator('pattern').evaluateAll(ns=>ns.map(n=>n.getAttribute('patternTransform')));
+            assert.equal(new Set(hatches).size,2);
+            assert.equal(await page.locator('#plane-key rect[fill="url(#plane-shade-1)"]').count(),1);
+            const disk = await svg.locator('path[stroke-dasharray="5 4"]').first().boundingBox();
+            assert(Math.abs(disk.width-disk.height)<0.1);
+            const plot = await svg.boundingBox();
+            const labels = await svg.locator('foreignObject').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+            assert.equal(labels.length,6);
+            labels.forEach((a,i)=>{
+              assert(a.left>=plot.x && a.top>=plot.y && a.right<=plot.x+plot.width && a.bottom<=plot.y+plot.height);
+              assert(labels.slice(i+1).every(b=>a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top));
+            });
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+          }
+        } finally { await browser.close(); } })().catch(e=>{console.error(e);process.exit(1)});
+        """
+        result = subprocess.run(["node", "-e", script, str(pw), url], capture_output=True, text=True, timeout=45)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_parabola_and_gap(self):
+        v = self.plot("y = x^2", points=[dict(name="Vertex", x=0, y=0)])
+        self.assertIn([0, 0], v["paths"][0])
+        v = self.plot("y = 1/(x-2.013)", guides=[dict(name="Asymptote", rule="x = 2.013")])
+        self.assertEqual(v["guides"][0]["ends"], [(2.013, -4), (2.013, 4)])
+        self.assertEqual(len(v["paths"]), 2)
+        for path in v["paths"]:
+            self.assertTrue(all(x < 2.013 for x, y in path) or all(x > 2.013 for x, y in path))
+            for x, y in path:
+                self.assertAlmostEqual(y * (x - 2.013), 1)
+
+    def test_conics(self):
+        for rule, a, b, c in [("x^2+y^2=4", 1, 1, 4), ("x^2+4*y^2=4", 1, 4, 4), ("x^2-y^2=1", 1, -1, 1)]:
+            v = self.plot(rule, equal=True, points=[dict(name="Center", x=0, y=0, off=True)])
+            pts = [p for path in v["paths"] for p in path]
+            for x, y in pts:
+                self.assertAlmostEqual(a*x*x + b*y*y, c)
+            for i in [0, 1]:
+                self.assertLess(min(p[i] for p in pts), 0)
+                self.assertGreater(max(p[i] for p in pts), 0)
+            if b < 0:
+                for path in v["paths"]:
+                    self.assertTrue(all(x >= 1 for x, y in path) or all(x <= -1 for x, y in path))
+        v = self.plot("y^2=x", points=[dict(name="Focus", x=.25, y=0, off=True)])
+        self.assertTrue(any(y < 0 for path in v["paths"] for x, y in path))
+
+    def test_circle_in_browser(self):
+        # Optional visual regression. The rest of the suite needs no browser or Node modules.
+        pw = Path.home() / "pw/node_modules/playwright"
+        if not (shutil.which("node") and pw.is_dir() and os.environ.get("PLAYWRIGHT_BROWSERS_PATH")):
+            self.skipTest("no local Playwright browser")
+        source = self.data / "algebra-0-1.json"
+        p = json.loads((ROOT / "algebra/sections" / source.name).read_text())
+        p["graph"] = dict(rule="x^2+y^2=4", caption="The circle has radius 2.", equal=True,
+                          x=[-5, 5], y=[-3, 3], points=[dict(name="Center", x=0, y=0, off=True)])
+        source.write_text(json.dumps(p))
+        url = Path(self.run_("plan/make_plan.py", str(source)).strip()).as_uri()
+        script = """
+        const { chromium } = require(process.argv[1]), assert = require('node:assert/strict');
+        (async () => { const browser = await chromium.launch(); try {
+          const page = await browser.newPage();
+          for (const width of [390, 1200]) {
+            await page.setViewportSize({width,height:820}); await page.goto(process.argv[2]);
+            const svg = page.getByRole('img', {name:/circle has radius 2/});
+            const box = await svg.locator('.curve').evaluateAll(ps => ps.map(p => p.getBoundingClientRect().toJSON()));
+            assert(box.length >= 2);
+            const span = (a,b) => Math.max(...box.map(p=>p[b])) - Math.min(...box.map(p=>p[a]));
+            assert(Math.abs(span('left','right') - span('top','bottom')) < 0.1);
+            assert.equal(await svg.locator('.tag-point').textContent(), 'Center');
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth), width);
+          }
+        } finally { await browser.close(); } })().catch(e=>{console.error(e);process.exit(1)});
+        """
+        result = subprocess.run(["node", "-e", script, str(pw), url], capture_output=True, text=True, timeout=45)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_domain_boundaries(self):
+        v = self.plot("y=1/(x-2)", y=[-10000, 10000])
+        self.assertLessEqual(min(y for x,y in v["paths"][0]), -10000)
+        self.assertGreaterEqual(max(y for x,y in v["paths"][1]), 10000)
+        v = self.plot("y=sqrt((x-1.001)*(x-1.002))")
+        for path in v["paths"]:
+            self.assertFalse(path[0][0] < 1.001 and path[-1][0] > 1.002)
+        v = self.plot("y=x+1", breaks=[1])
+        self.assertEqual(v["open"], [[1, 2]])
+        self.assertEqual(len(v["paths"]), 2)
+
+    def test_refused_points(self):
+        for x, y, off in [(1, 2, False), (1, 1, True), (3, 9, False), (6, 0, True)]:
+            with self.subTest(x=x, y=y), self.assertRaisesRegex(SystemExit, "Marked point"):
+                self.plot("y=x^2", points=[dict(name="Marked point", x=x, y=y, off=off)])
+        with self.assertRaisesRegex(SystemExit, "Wrong height"):
+            self.plot("y = x^2", points=[dict(name="Wrong height", x=1, y=1.0000000000000004)])
+        with self.assertRaisesRegex(SystemExit, "cannot read"):
+            self.plot("y = 1) + (x")
+        with self.assertRaisesRegex(SystemExit, "Hole"):
+            self.plot("y=x+1", breaks=[1], points=[dict(name="Hole", x=1, y=2)])
+
+
 class Log(Case):
     def test_concurrent_mistakes(self):
         args = ["log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--where", "row", "--detail", "demo", "--problem"]
         seed = [{"id": i, "problem": "seed", "where": "row", "fixed": None, "type": "sign"} for i in range(1, 501)]
-        path = Path(self.env["MATHREPS_LOG"])
+        path = Path(self.env["MATHLEET_LOG"])
         path.write_text("".join(json.dumps(row) + "\n" for row in seed))
         problems = [f"p{i}" for i in range(6)]
         with ThreadPoolExecutor(6) as pool:
@@ -55,7 +246,7 @@ class Log(Case):
         self.assertEqual({r["problem"]: f"logged {r['id']}" for r in rows[500:]}, dict(zip(problems, results)))
 
     def test_unicode_detail(self):
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         detail = "first\u2028second\u2029third"
         self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--problem", "p", "--where", "row", "--detail", detail)
         self.assertEqual(json.loads(self.run_("log/mistakes.py", "list"))["detail"], detail)
@@ -63,11 +254,11 @@ class Log(Case):
         self.assertEqual(json.loads(self.run_("home/xp.py"))["total"], 30)
 
     def test_selected_data_folder(self):
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "copying", "--problem", "demo", "--where", "row", "--detail", "fixture")
-        del self.env["MATHREPS_LOG"]
+        del self.env["MATHLEET_LOG"]
         self.assertIn("1 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
-        self.env["MATHREPS_LOG"] = str(self.data / "other.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "other.jsonl")
         self.assertIn("0 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
 
     def test_log(self):
@@ -128,6 +319,141 @@ class Memory(Case):
         self.run_(S, "forget", "1", ok=False)
 
 
+class TuneTaps(Case):
+    @unittest.skipUnless((ROOT / "bin/deskshot").is_file(), "build deskshot on macOS for frame-by-frame parity")
+    def test_swift_recordings(self):
+        import tune_taps as tune
+        for name, label, frames in tune.recordings():
+            with self.subTest(recording=name, cue=label):
+                rows = [" ".join(map(str, [t] + [v for x, y, r, palm in tips for v in (x, y, r, int(palm))])) for t, tips in frames]
+                swift = subprocess.run([ROOT / "bin/deskshot", "--tap-test", "up", "posture"], input="\n".join(rows),
+                                       capture_output=True, text=True, env=self.env, check=True)
+                events = tune.replay(frames)
+                self.assertEqual([e[0] for e in events], list(map(float, swift.stderr.splitlines())))
+                lines = [line.split() for line in swift.stdout.splitlines()]
+                self.assertEqual([e[1] for e in events], [line[0] for line in lines])
+                for (_, _, start, stop, _), line in zip(events, lines):
+                    self.assertEqual(list((start or ()) + (stop or ())), list(map(float, line[1:])))
+
+    def test_session(self):
+        # Repeat the same low-notebook tap in two parts. The second is a false
+        # gesture during writing. The last cue has only a low-confidence tip.
+        source = (ROOT / "tests/t2.txt").read_text().splitlines()
+        key, lines, expected = [], [], []
+        for part, base in ((1, 100), (2, 200)):
+            for line in source:
+                sec, *tips = map(float, line.split())
+                if not 29 <= sec <= 35: continue
+                t = base + sec
+                hands = [tips[i:i + 4] for i in range(0, len(tips), 4)]
+                lines.append(" ".join(map(str, [t] + [v for x, y, r, _ in hands for v in (x, y, 0.9, r)])))
+                expected.append([t] + [v for x, y, r, _ in hands for v in (x, y, r, 0)])
+            key.append(dict(part=part, start=base + 1029, end=base + 1035,
+                            tests="tap" if part == 1 else "writing", asked="Desk tap", photos=[]))
+        lines += ["240 0.4 0.2 0.35 1.3", "# gesture 240 0 0 0 0 0 none none refused"]
+        expected.append([240])
+        key.append(dict(part=2, start=1240, end=1245, tests="tap", asked="Again", photos=[]))
+        (self.data / "clock.txt").write_text("1000")
+        (self.data / "key.json").write_text(json.dumps(key))
+        (self.data / "fingers-1.txt").write_text("\n".join(lines))
+        out = self.data / "export.txt"
+        report = self.run_("tests/tune_taps.py", self.data, "--export", out)
+        rows = [list(map(float, line.split())) for line in out.read_text().splitlines()]
+        self.assertEqual(len(rows), len(expected))
+        for row, want in zip(rows, expected):
+            self.assertEqual(row[1:], want[1:])
+            self.assertAlmostEqual(row[0], want[0] - expected[0][0])
+        for text in ("Recording checks passed", "Desk tap: hit", "Desk tap: 1 false", "Again: missed",
+                     "confidence 0.35", "Camera only at 240", "Replay only at 132", "Nothing beats today's settings"):
+            self.assertIn(text, report)
+
+        self.assertRegex(report, r"tap at 232\.\d+s: bob height [\d.]+ > 0.015, sideways drift [\d.]+ < 0.05")
+
+    def test_gap(self):
+        import tune_taps as tune
+        frames = [tune.parse(line, "posture") for line in (ROOT / "tests/t2.txt").read_text().splitlines()]
+        # The bobs are complete but the finger hasn't lifted away yet. A blank
+        # frame would finish the tap. A photo gap clears that pending tap first.
+        rows = [f for f in frames if 30 < f[0] <= 32.4841] + [(33.4841, [])]
+        self.assertEqual([g[1] for g in tune.replay(rows)], ["tap"])
+        trace = tune.Trace()
+        self.assertEqual(tune.replay(rows, live=True, trace=trace), [])
+        self.assertIn((32.4841, 33.4841), trace.gaps)
+
+    def test_search_and_holdout(self):
+        # Make a real tap just fail the pointing rule in both parts. Lowering
+        # reach helps in part 1, but would misread the writing in part 2.
+        import tune_taps as tune
+        frames = [tune.parse(line, "posture") for line in (ROOT / "tests/t2.txt").read_text().splitlines()]
+        weak = [(t, [(x, y, min(r, 0.94), palm) for x, y, r, palm in tips])
+                for t, tips in frames if 29 <= t <= 35]
+        self.assertEqual(tune.replay(weak, live=True), [])
+        detected = tune.replay(weak, tune.replace(tune.TODAY, reach=0.92), live=True)
+        self.assertEqual([(t, k) for t, k, *_ in detected], [(32.6185, "tap")])
+        key = []
+        for part in (1, 2):
+            lines = [" ".join(map(str, [100 * part + t] + [v for x, y, r, _ in tips for v in (x, y, 1, r)])) for t, tips in weak]
+            (self.data / f"fingers-{part}.txt").write_text("\n".join(lines))
+            key.append(dict(part=part, start=100 * part + 29, end=100 * part + 35,
+                            tests="tap" if part == 1 else "moving", asked="Weak tap"))
+        (self.data / "clock.txt").write_text("0")
+        (self.data / "key.json").write_text(json.dumps(key))
+        report = self.run_("tests/tune_taps.py", self.data)
+        self.assertIn("median reach 0.94; need > 0.95", report)
+        self.assertRegex(report, r"reach=0.92\s+0 / 0\s+0 / 1")
+        self.assertIn("Nothing beats today's settings", report)
+        self.assertIn("Ruled out", report)
+        key[1]["tests"] = "tap"
+        (self.data / "key.json").write_text(json.dumps(key))
+        positive = self.run_("tests/tune_taps.py", self.data)
+        finalists = lambda text: re.findall(r"^([a-z_]+=[^\n]*?)\s+\d+ / ", text, re.M)
+        self.assertEqual(len(finalists(report)), 3)
+        self.assertEqual(finalists(report), finalists(positive), "part 2 must not affect the shortlist")
+        self.assertIn("Fewer errors on part 1, no more on part 2: reach=0.92", positive)
+
+
+class EdgeTap(unittest.TestCase):
+    @staticmethod
+    def edge_frames(lift):
+        # Two contacts just below the visible strip, then the hand leaves.
+        heights = [.06, .04, .02, .001, -.005, .001, lift/2, lift, lift/2, .002, -.004, .002] + [-.004] * 15
+        return [(1+i/30, [(.5, y, 1.2, False)]) for i, y in enumerate(heights)] + [(1+i/30, []) for i in range(len(heights), 60)]
+
+    def test_clipped_double_touch(self):
+        from tune_taps import replay
+        for lift, want in ((.028, [('tap', (.5, .004))]), (0, [])):
+            self.assertEqual([(e[1], e[2]) for e in replay(self.edge_frames(lift), live=True)], want)
+
+    def test_project_only_near_bottom(self):
+        from tune_taps import joint_tip
+        h = [(.5, .2, .8)] * 21
+        h[5:9] = [(.5, .15, .8), (.5, .08, .7), (.5, .03, .7), (.5, .002, .1)]
+        self.assertAlmostEqual(joint_tip(h)[1], -.01)
+        h[8] = (.51, .12, .75)
+        self.assertEqual(joint_tip(h)[:2], (.51, .12))
+        h[8] = (.5, .002, .1)
+        h[5] = (.5, .15, .2)
+        self.assertIsNone(joint_tip(h))
+
+    def test_knuckle_only(self):
+        from tune_taps import joint_tip, replay
+        heights = [.19, .18, .16, .14, .14, .155, .17, .19, .19, .17, .15, .14, .14]
+        def seen(ys, drift=0, gap=0):
+            frames = []
+            for i, y in enumerate(ys):
+                x = .5 + i * drift
+                h = [(x, .2, .8)] * 21
+                h[5:9] = [(x, y, .7), (x, .06, .55), (x, .001, .2), (0, 0, 0)]
+                tip = joint_tip(h)
+                self.assertTrue(tip[-1], 'no measured fingertip')
+                frames.append((1 + i/30 + (gap if i >= 7 else 0), [tip]))
+            return [e[1] for e in replay(frames, live=True, up=None)]
+        self.assertEqual(seen(heights), ['tap'])
+        self.assertEqual(seen(heights[:8]), [], 'single dip')
+        self.assertEqual(seen(heights, drift=.01), [], 'sideways sweep')
+        self.assertEqual(seen(heights, gap=.4), [], 'two disconnected tracks')
+
+
 class Tap(Case):
     def gestures(self, move, seconds=2.4, fps=24):
         lines = "".join(" ".join(map(str, (t / fps, *(move(t / fps) or ())))) + "\n" for t in range(int(seconds * fps)))   # no place: no hand in view
@@ -157,6 +483,13 @@ class Tap(Case):
         self.assertLessEqual(found, 4, "4 minutes of small writing")
         arriving = lambda t: (0.5 + noise() + 0.8 * max(0, 0.6 - t), 0.4 + noise() - 0.6 * max(0, 0.6 - t) + (0.03 * abs(math.sin(math.pi * (t - 0.75) / 0.3)) if 0.75 < t < 1.35 else 0))
         self.assertEqual(self.taps(arriving), 1, "tapping as soon as the hand arrives")
+
+    def test_clipped_touch(self):
+        for lift, want in ((.028, ['tap', '0.5', '0.004']), (0, [])):
+            rows = ''.join(' '.join(map(str, [t] + [v for tip in tips for v in tip[:2]])) + '\n'
+                           for t, tips in EdgeTap.edge_frames(lift))
+            r = subprocess.run([ROOT / 'bin/deskshot', '--tap-test', 'up'], input=rows, text=True, capture_output=True, check=True)
+            self.assertEqual(r.stdout.split(), want)
 
     def test_drag(self):
         rng = random.Random(7)
@@ -202,6 +535,32 @@ class Tap(Case):
         self.assertEqual(found(0, 31), ["drag"] * 3 + ["tap"] * 2)
         self.assertEqual(found(101, 114), ["tap"] * 4)
         self.assertLessEqual(len(found(31, 101)), 2, "writing a line, then typing")   # beside the page; the camera also checks for paper
+
+    def test_recorded_desk_taps(self):
+        """REQ-101/102: all taps on the low notebook, including two below y=0.03; nothing extra."""
+        for name, times in (("taps1", [7.1, 37.6, 44.5, 50.1]), ("t2", [32.7]),
+                            ("t3", [4.5, 33.1]), ("t4", [11.7, 48.2, 87.2, 110.3])):
+            with self.subTest(recording=name):
+                rows = (ROOT / "tests" / f"{name}.txt").read_text()
+                r = subprocess.run([ROOT / "bin/deskshot", "--tap-test", "up", "posture"], input=rows,
+                                   capture_output=True, text=True, env=self.env, check=True, timeout=30)
+                self.assertEqual([line.split()[0] for line in r.stdout.splitlines()], ["tap"] * len(times))
+                found = [float(t) for t in r.stderr.splitlines()]
+                self.assertEqual(len(found), len(times))
+                for got, want in zip(found, times):
+                    self.assertAlmostEqual(got, want, delta=1.0)
+
+    def test_recorded_writing(self):
+        """REQ-101: eight minutes of writing with taps in between. Every tap counts, and few strokes of the pen pass for one: there were 8 before."""
+        r = subprocess.run([ROOT / "bin/deskshot", "--tap-test", "up", "posture"], input=(ROOT / "tests/t5.txt").read_text(), capture_output=True, text=True, env=self.env, check=True)
+        found = [float(t) for t in r.stderr.splitlines()]
+        kinds = [line.split()[0] for line in r.stdout.splitlines()]
+        self.assertEqual(len(kinds), len(found))
+        for want in (50.1, 113.7, 409.8, 421.6, 432.0, 477.8, 494.6):
+            self.assertEqual([kind for kind, t in zip(kinds, found) if abs(t - want) < 1], ["tap"], want)
+        for stroke in (72.5, 228.0):
+            self.assertFalse(any(abs(t - stroke) <= 1 for t in found), stroke)
+        self.assertLessEqual(len(found) - 7, 4, found)
 
     def test_recorded_hands(self):
         """The user's own gestures and everyday movement from three practice films, kept only as fingertip numbers."""
@@ -249,6 +608,30 @@ class Tap(Case):
         self.assertEqual(found([(0.45, 0.9)], 6), [], "reaching to the laptop")
         self.assertEqual(found([(0.3, 0.64), (0.7, 0.64)], 6), [], "both hands")
 
+    def test_trigger(self):
+        """REQ-118. Replay the same tap and raised palm with each saved setting."""
+        def desk(*args, rows=""):
+            return subprocess.run([ROOT / "bin/deskshot", *args], input=rows, capture_output=True, text=True, env=self.env)
+
+        rows = ""
+        for frame in range(168):
+            t = frame / 24
+            bob = 0.03 * abs(math.sin(math.pi * (t - 0.8) / 0.3)) if 0.8 < t < 1.4 else 0
+            rows += f"{t} 0.5 {0.3 + bob if t < 4 else 0.64} 1 {int(t >= 4)}\n"
+        def seen():
+            return [line.split()[0] for line in desk("--tap-test", "up", "posture", "settings", rows=rows).stdout.splitlines()]
+
+        self.assertEqual(seen(), ["tap"])
+        self.assertEqual(desk("--palm", "on").returncode, 0)
+        self.assertEqual(seen(), ["tap", "palm"])
+        for mode, expected in (("key", []), ("tap", ["tap", "palm"]), ("palm", ["palm"])):
+            self.assertEqual(desk("--trigger", mode).returncode, 0)
+            self.assertEqual((self.data / "trigger").read_text(), mode + "\n")
+            self.assertEqual(seen(), expected)
+        self.assertEqual(desk("--palm", "off").returncode, 0)
+        self.assertEqual(seen(), ["palm"])
+        self.assertEqual(desk("--trigger", "other").returncode, 2)
+
     def test_open_hand(self):
         """A flat, open hand that bobs is on its way to the laptop. The same bob with one finger out is a double tap."""
         def found(palm):
@@ -268,6 +651,40 @@ class Tap(Case):
                 self.assertEqual([g[0] for g in found], ["tap"])
                 self.assertAlmostEqual(found[0][1], 0.6, delta=0.03)
         self.assertEqual(self.gestures(lambda t: (0.24, 0.17, 0.6, 0.4)), [], "both resting")
+
+    def test_tap_receipt(self):
+        """The camera posts the receipt at the detector edge, before starting the page check."""
+        source = (ROOT / "camera/Director.swift").read_text()
+        watch = source.split("private func watchForTap(")[1].split("private func findPage(")[0]
+        self.assertIn('NSSound(named: "Tink")', source)
+        self.assertLess(watch.index("self.receivedTap("), watch.index("startCheck("))
+        self.assertRegex(watch, r"practice == nil, !before, .*taps.undecided")
+
+    def test_second_tap_during_check(self):
+        """Two taps on cloth, spaced past the detector cooldown but inside the five-second page check."""
+        (self.data / "voice").write_text("off\n")
+        folder, log = self.data / "desk", self.data / "events"
+        folder.mkdir()
+        def frame(t):
+            for start in (1, 4.3):
+                if start - 0.6 < t < start + 1.4:
+                    y = 0.4 + (0.03 * abs(math.sin(math.pi * (t - start) / 0.3)) if start < t < start + 0.6 else 0)
+                    return f"{t} 0.45 {y}\n"
+            return f"{t}\n"
+        run = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--tap-log", log, "--rehearse",
+                              ROOT / "tests/cloth.png", folder], input="".join(frame(i / 30) for i in range(15 * 30)),
+                             capture_output=True, text=True, env=self.env, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        events = log.read_text().splitlines()
+        receipts = [float(line.split()[3]) for line in events if line.startswith("# received tap ")]
+        decisions = [line.split() for line in events if line.startswith("# gesture ")]
+        self.assertEqual(len(receipts), 2)
+        self.assertEqual([d[-1] for d in decisions], ["refused", "refused"])
+        self.assertLess(receipts[1], float(decisions[0][4]), "second receipt before first decision")
+        for receipt, decision in zip(receipts, decisions):
+            self.assertLess(receipt, float(decision[2]), "receipt before waiting for a slide to finish")
+        self.assertEqual(len((folder / "refused.txt").read_text().splitlines()), 2)
+        self.assertEqual(list(folder.glob("*.jpg")), [])
 
     def test_always_checks(self):
         """A double tap is always a new check. A corrected digit can go unnoticed, so the camera never answers with a hint about the old line."""
@@ -357,7 +774,7 @@ class Tap(Case):
         for name, (folder, count, run, _) in runs.items():
             with self.subTest(name):
                 self.assertEqual(run.returncode, 0, ends[name].result()[1])
-                self.assertEqual(sorted(p.name for p in folder.glob("*.txt")), [f"{n}.txt" for n in range(1, count + 1)])
+                self.assertEqual(sorted(p.name for p in folder.glob("[0-9]*.txt")), [f"{n}.txt" for n in range(1, count + 1)])
                 for n in range(1, count + 1):
                     r = subprocess.run([ROOT / "bin/deskshot", "--next", folder, str(n)], capture_output=True, text=True, env=self.env)
                     self.assertIn("taken by: a double tap", r.stdout)
@@ -365,9 +782,11 @@ class Tap(Case):
                 r = subprocess.run([ROOT / "bin/deskshot", "--next", folder, str(count + 1)], capture_output=True, text=True, env=self.env)
                 self.assertEqual(r.returncode, 6, "the camera has gone")
         self.assertIn("warning:", (runs["cut"][0] / "1.txt").read_text())
+        view, = (runs["cut"][0] / "view.txt").read_text().splitlines()
+        self.assertRegex(view.lower(), r"cut|edge|side|slide|move|whole page", "REQ-105: say how to fit the page in view")
 
     def test_no_paper(self):
-        """A double tap with no paper in view saves nothing, and the window asks for the page. The pictures are made: cloth with large letters, and plain bright cloth."""
+        """REQ-117: a recognized tap on printed or plain cloth asks for paper and saves nothing."""
         (self.data / "voice").write_text("off\n")
         bob = lambda t: 0.4 + (0.03 * abs(math.sin(math.pi * (t - 5) / 0.3)) if 5 < t < 5.6 else 0)
         lines = "".join(f"{t / 30} 0.45 {bob(t / 30)}\n" if 4.2 < t / 30 < 6.6 else f"{t / 30}\n" for t in range(12 * 30))
@@ -376,28 +795,44 @@ class Tap(Case):
             folder.mkdir()
             r = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--tap-log", log, "--rehearse", ROOT / "tests" / photo, folder], input=lines, capture_output=True, text=True, env=self.env, timeout=60)
             self.assertEqual(r.returncode, 0, r.stderr)
-            return sorted(p.name for p in folder.iterdir()), log.read_text()
+            return folder
         photos = ("cloth.png", "plain-cloth.png", "page.png")
         with ThreadPoolExecutor(3) as pool: done = dict(zip(photos, pool.map(tapped, photos)))
         for photo in photos[:2]:
             with self.subTest(photo):
-                self.assertEqual(done[photo][0], ["pid"])
-                self.assertIn("no photo: I can't see any paper. Put your page in view", done[photo][1])
-        self.assertIn("1.jpg", done["page.png"][0], "the same tap on a page")
+                folder = done[photo]
+                self.assertEqual({p.name for p in folder.iterdir()}, {"pid", "view.txt", "refused.txt"})
+                refusal, = (folder / "refused.txt").read_text().splitlines()
+                self.assertRegex(refusal, r"(?i)^\d+(?:\.\d+)?\t[^\t]*(page|paper|sheet|notebook)")
+                view, = (folder / "view.txt").read_text().splitlines()
+                self.assertRegex(view.lower(), r"\b(page|paper|sheet|notebook)\b")
+                log = (self.data / f"{photo}.txt").read_text()
+                self.assertEqual(len(re.findall(r"^# .*\b(?:refused?|reject(?:ed)?|no_photo)\b", log, re.I | re.M)), 1, log)
+        self.assertTrue((done["page.png"] / "1.jpg").exists(), "the same tap on a page")
 
     def test_practice(self):
         """Ava's practice session goes through every request in order, 50 times as fast and without a camera."""
         (self.data / "voice").write_text("off\n")
         script = (ROOT / "camera/Practice.swift").read_text(encoding="utf-8")
-        steps = re.findall(r'\("(tap|drag|none|palm|two|point|thumb|light)", "([^"]*)", \d+\)', script)
-        for part, count in ((1, len(steps)), (8, 11)):
-            folder, log = self.data / f"p{part}", self.data / f"p{part}.txt"
+        found = lambda text: re.findall(r'\("(tap|drag|none|palm|two|point|thumb|light|laptop)", "([^"]*)", \d+\)', text)
+        before, rest = script.split("static let stress: [")
+        hard, rest = rest.split("static let round: [")
+        steps, short = found(rest.split("everything: [")[1]), found(before + rest.split("everything: [")[0])
+        for part, count, *more in ((1, len(steps)), (8, 11), (1, 0, "--taps-only"), (1, 0, "--stress")):
+            name = f"p{part}{''.join(more)}"
+            folder, log = self.data / name, self.data / f"{name}.txt"
             folder.mkdir()
             r = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--tap-log", log, "--rehearse", ROOT / "tests/page.png", "--practice", self.data / "none.mov",
-                                "--part", str(part), folder], stdin=subprocess.DEVNULL, capture_output=True, text=True, env=self.env, timeout=90)
+                                "--part", str(part), *more, folder], stdin=subprocess.DEVNULL, capture_output=True, text=True, env=self.env, timeout=90)
             self.assertEqual(r.returncode, 0, r.stderr)
             asked = [tuple(line.split(" ", 4)[3:]) for line in log.read_text().splitlines() if line.startswith("# prompt")]
-            self.assertEqual(asked, steps[-count:])
+            if more == ["--stress"]:
+                self.assertEqual(asked, found(hard))
+                self.assertGreater(len([w for w, _ in asked if w == "laptop"]), 8, "the trackpad fooled the camera, and no recording had it")
+            elif more:
+                self.assertEqual(set(asked), set(short))
+                self.assertEqual([len([w for w, _ in asked if w == k]) for k in ("tap", "none")], [30, 8])
+            else: self.assertEqual(asked, steps[-count:])
             self.assertFalse((self.data / "none.mov").exists())
 
     def test_dark(self):
@@ -415,7 +850,7 @@ class Tap(Case):
                     a, b = y + edges[c], y + edges[c + 1]
                     pixels[a:b] = pixels[a:b].translate(table[c])
             (self.data / f"{name}.bmp").write_bytes(raw[:start] + pixels)
-            self.run_env = {**self.env, "MATHREPS_DATA": str(self.data / name)}
+            self.run_env = {**self.env, "MATHLEET_DATA": str(self.data / name)}
             return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env=self.run_env)
         for name, light in (("dark", lambda c: 0.22), ("shadow", lambda c: 0.25 + 0.75 * c)):
             with self.subTest(name):
@@ -452,7 +887,7 @@ class Tap(Case):
                 out.append(bytes(line).ljust(row, b"\0"))
             if height > 0: out.reverse()
             (self.data / f"{name}.bmp").write_bytes(raw[:start] + b"".join(out))
-            return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env={**self.env, "MATHREPS_DATA": str(self.data / name)})
+            return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env={**self.env, "MATHLEET_DATA": str(self.data / name)})
         near = tuple(v * 95 // 100 for v in white)
         cases = {"white": (white, near), "brown": (brown, brown), "fading": (white, near, 0, 0, 0.5),
                  "cut": (white, dark, 100), "cut corner": (white, dark, 100, 300), "cut line": (white, white, 150), "line missing": (white, near, 190), "empty": (white, white, 0, 0, 0, True)}
@@ -485,6 +920,31 @@ class Tap(Case):
             self.assertGreater((self.data / f"{name}.jpg").stat().st_size, size * 0.8)
         self.assertIn("check every step so far", sent("off", 0.25, 0.632, 0.02, 0.6), "a drag that leaves the page")
 
+    def test_close_up(self):
+        """On a distant page the three short bottom lines fill the close-up, not the blank paper beside them."""
+        page, bmp = self.data / "small.png", self.data / "close.bmp"
+        subprocess.run(["sips", "-Z", "960", ROOT / "tests/page.png", "--out", page], capture_output=True, check=True)
+        r = subprocess.run([ROOT / "bin/deskshot", "--file", page, self.data / "tap.jpg", "0.3", "0.45"], capture_output=True, text=True, env=self.env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        subprocess.run(["sips", "-s", "format", "bmp", self.data / "tap.close.jpg", "--out", bmp], capture_output=True, check=True)
+        raw = bmp.read_bytes()
+        at, w, h, bits = (int.from_bytes(raw[a:b], "little", signed=True) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
+        self.assertLessEqual(max(w, abs(h)), 2400)
+        stride = (w * bits + 31) // 32 * 4
+        widths, span = [], 0
+        for y in range(abs(h)):
+            i = at + y * stride
+            ink = [x for x, v in enumerate(raw[i:i + w * (bits // 8):bits // 8]) if v > 225]
+            if ink: span = max(span, ink[-1] - ink[0])
+            elif span:
+                widths.append(span)
+                span = 0
+        self.assertEqual(len(widths), 3, "tapped line and its neighbors")
+        short, tapped, long = sorted(widths)
+        self.assertGreater(tapped, 165 * (960 / 1440) * 3, "more than 3x the source line")
+        self.assertGreater(long, w / 2, "crop to writing")
+        self.assertAlmostEqual(short / long, 115 / 203, delta=0.05, msg="keep both ends of the lines")
+
     def shape(self, picture):
         size = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", picture], capture_output=True, text=True).stdout.split()
         return int(size[-3]) / int(size[-1])
@@ -494,7 +954,7 @@ class Tap(Case):
         def sent(turn):
             photo, out = self.data / f"in{turn}.png", self.data / f"out{turn}.jpg"
             subprocess.run(["sips", "-r", str(turn), *(["-Z", "4000"] if turn == 270 else []), ROOT / "tests/page.png", "--out", photo], capture_output=True, check=True)
-            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--file", photo, out], capture_output=True, text=True, env={**self.env, "MATHREPS_DATA": str(self.data / str(turn))})
+            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--file", photo, out], capture_output=True, text=True, env={**self.env, "MATHLEET_DATA": str(self.data / str(turn))})
             self.assertEqual(r.returncode, 0, r.stderr)
             # The page is taller than wide, so any other shape means it's on its side or part of it is missing.
             return self.shape(out)
@@ -512,7 +972,7 @@ class Tap(Case):
         r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--tap", "--stay", "--again", "--rehearse", photo, folder], input=lines, capture_output=True, text=True, env=self.env, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("taken by: a double tap", (folder / "1.txt").read_text())
-        self.assertLess(self.shape(folder / "1.jpg"), 0.95)
+        self.assertLess(self.shape(folder / "1.jpg"), 1)   # upright: the page itself is 920 by 940
 
     def test_choose_camera(self):
         """A camera that isn't connected is never swapped for another one, and a wrong name changes nothing."""
@@ -524,6 +984,389 @@ class Tap(Case):
         self.assertNotIn("in use", r.stdout)
         subprocess.run([ROOT / "bin/deskshot", "--camera", "auto"], capture_output=True, env=self.env, check=True)
         self.assertFalse((self.data / "camera").exists())
+
+
+class RealDesk(Case):
+    """REQ-101/117. Drawn Desk View scene: two leaves low in the raw frame, no person."""
+    def setUp(self):
+        super().setUp()
+        (self.data / "voice").write_text("off\n")
+        self.folder = self.data / "desk"
+        self.folder.mkdir()
+        self.log = self.data / "tap.log"
+
+    def tapping(self, x, y, start=1):
+        # Stop sending tips after the second touch. The detector waits 0.3 s for a departing hand.
+        rows = []
+        for i in range(50):
+            t = (i - 30) / 30
+            bob = 0.03 * abs(math.sin(math.pi * t / 0.3)) if 0 < t < 0.6 else 0
+            rows.append(f"{start + t:.4f} {x} {y + bob:.4f}\n")
+        return "".join(rows)
+
+    def frames(self, start, stop):
+        return "".join(f"{i / 30:.4f}\n" for i in range(round(30 * start), round(30 * stop)))
+
+    def working(self, start, stop):
+        """A hand lying still on the page."""
+        return "".join(f"{i / 30:.4f} 0.45 0.30\n" for i in range(round(30 * start), round(30 * stop)))
+
+    def rehearse(self, photo, rows, *more):
+        r = subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", *more, "--rehearse", ROOT / "tests" / photo,
+                            "--tap-log", self.log, self.folder], input=rows, env=self.env, text=True, capture_output=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def decisions(self, *expected):
+        # Frame rows contain only numbers. The final comment for a gesture has two times, scores and a decision code.
+        decision = re.compile(r"\b(save(?:d)?|take|taken|refuse(?:d)?|reject(?:ed)?|no_photo)\b", re.I)
+        lines = [s for s in self.log.read_text().splitlines() if s.startswith("#") and decision.search(s)]
+        self.assertEqual(len(lines), len(expected), lines)
+        for line, want in zip(lines, expected):
+            self.assertRegex(decision.search(line)[0].lower(), r"^(sav|tak)" if want == "save" else r"^(refus|reject|no_photo)")
+            self.assertRegex(line, r"^#[-+\w\s.:=,]*$", "no paths or student messages in a gesture record")
+            self.assertGreaterEqual(len(re.findall(r"(?<!\w)[-+]?\d+(?:\.\d+)?(?!\w)", line)), 3, line)
+
+    def saved_page(self, left):
+        self.assertEqual([p.name for p in self.folder.glob("[0-9]*.txt")], ["1.txt"])
+        self.assertIn("taken by: a double tap", (self.folder / "1.txt").read_text())
+        refused = self.folder / "refused.txt"
+        self.assertFalse(refused.exists() and refused.read_text(), "a saved gesture was also refused")
+        # Read actual JPEG pixels, not just the crop dimensions. The room is violet, the desk ochre,
+        # and only the left leaf has green equations. Allow JPEG bleed at the outline, not a corner of desk.
+        bmp = self.data / "saved.bmp"
+        subprocess.run(["sips", "-Z", "640", "-s", "format", "bmp", self.folder / "1.jpg", "--out", bmp], capture_output=True, check=True)
+        raw = bmp.read_bytes()
+        at, w, h, bits = (int.from_bytes(raw[a:b], "little", signed=True) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
+        self.assertIn(bits, (24, 32))
+        stride = (w * bits + 31) // 32 * 4
+        outside = ink = 0
+        for y in range(abs(h)):
+            for x in range(w):
+                i = at + y * stride + x * (bits // 8)
+                b, g, r = raw[i:i + 3]
+                outside += (b > r + 42 and b > g + 42) or (r > b + 48 and g > b + 24)
+                ink += (g > r + 17 and g > b + 12) if left else (r < 150 and abs(r - g) < 4 and 15 < b - r < 40)
+        self.assertLess(outside, w * abs(h) * 0.005, "room or bare desk in the saved page")
+        self.assertGreater(ink, 20, "writing on the tapped leaf must survive")
+        self.decisions("save")
+
+    def bitmap(self, photo, *options):
+        bmp = self.data / "pixels.bmp"
+        subprocess.run(["sips", *options, "-s", "format", "bmp", photo, "--out", bmp], check=True, capture_output=True)
+        raw = bmp.read_bytes()
+        at, w, h, bits = (int.from_bytes(raw[a:b], "little", signed=True) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
+        self.assertIn(bits, (24, 32))
+        stride = (w * bits + 31) // 32 * 4
+        rows = [raw[at+i*stride:at+(i+1)*stride] for i in range(abs(h))]
+        return raw[:at], rows[::-1] if h > 0 else rows, bits // 8, h > 0
+
+    def drawn_scene(self, sheets, desk=(175, 82, 38), pen=False, writing=True, faded_edge=False):
+        # Paste the public fixture's equations on sheets of different colors and positions.
+        # Sheet coordinates are top-down; colors are BMP's blue, green, red.
+        header, source, depth, bottom_up = self.bitmap(ROOT / "tests/page.png")
+        def pixel(bgr): return bytes(bgr) + b"\xff" * (depth - 3)
+        rows = [bytearray(pixel(desk) * 1440) for _ in source]
+        for x, y, w, h, shear, paper in sheets:
+            tint = [bytes(min(255, v * c // 250) for v in range(256)) for c in paper]
+            for j in range(h):
+                # Keep the size of the writing relative to the width, even on a short sheet.
+                src = source[70 + min(939, j * 920 // w)]
+                gray = bytes(src[(260 + i * 920 // w) * depth] for i in range(w))
+                strip = bytearray(pixel(paper) * w)
+                if writing:
+                    for c in range(3): strip[c::depth] = gray.translate(tint[c])
+                if faded_edge and j >= 570:   # the last equation is beyond the visible paper edge
+                    strip = b"".join(pixel((22, 92, 26) if v < 155 else desk) for v in gray)
+                left = x + j * shear // h
+                rows[y+j][left*depth:(left+w)*depth] = strip
+        if pen:   # a dark vertical stroke covers the gutter except for a short bridge at the bottom
+            for row in rows[864:1030]: row[674*depth:691*depth] = pixel((35, 30, 29)) * 17
+        photo = self.data / "scene.bmp"
+        photo.write_bytes(header + b"".join(rows[::-1] if bottom_up else rows))
+        return photo
+
+    def captured_pixels(self, photo, x, y, webcam=False):
+        rows = self.tapping(x, y) + self.frames(1.67, 10)
+        if webcam:
+            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--tap", "--stay", "--again", "--rehearse", photo,
+                                self.folder], input=rows, env=self.env, text=True, capture_output=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        else: self.rehearse(photo, rows)
+        self.assertTrue((self.folder / "1.jpg").exists(), (self.folder / "view.txt").read_text())
+        _, rows, depth, _ = self.bitmap(self.folder / "1.jpg", "-Z", "400")
+        return [tuple(row[i:i+3]) for row in rows[::2] for i in range(0, len(row)-depth+1, 2*depth)]
+
+    def test_lines(self):
+        out = subprocess.run([ROOT / "bin/deskshot", "--lines"], capture_output=True, text=True, check=True).stdout
+        kinds = {}
+        for row in out.splitlines():
+            kind, line = row.split("\t")
+            kinds.setdefault(kind, []).append(line)
+        self.assertEqual(set(kinds), {"check", "part", "beside", "unseen", "wait", "hello", "found"})
+        self.assertGreaterEqual(len(set(kinds["check"])), 10)
+        for kind, lines in kinds.items():
+            half = len(lines) // 2
+            self.assertEqual(len(set(lines[:half])), half, "all are heard before one comes back")
+            self.assertEqual(set(lines[:half]), set(lines[half:]))
+            self.assertTrue(all(a != b for a, b in zip(lines, lines[1:])), kind)
+            for line in lines:
+                self.assertLessEqual(len(line.split()), 17, line)
+                self.assertNotRegex(line.lower(), r"\b(right answer|correct|wrong|mistake|messy|handwriting)\b", "nothing is judged yet, and nobody is teased")
+        source = (ROOT / "camera/Director.swift").read_text()
+        self.assertIn('lastWhy == "beside" ? Talk.beside.next()', source, "a refused tap is answered out loud")
+
+    def test_touch_on_the_laptop(self):
+        # Typing lands below the picture. With desk showing between the page and the laptop, that is no tap.
+        ys = [.15, .10, .05, -.02] + [-.05] * 4 + [-.02, .01, .01, -.02] + [-.05] * 5 + [0, .05, .15]
+        rows = self.frames(0, 5) + "".join(f"{5 + k / 30:.4f} 0.5 {y}\n" for k, y in enumerate(ys)) + self.frames(5.8, 12)
+        self.rehearse("low-notebook.png", rows)
+        self.assertNotIn("# received", self.log.read_text())
+        self.assertEqual((self.folder / "refused.txt").read_text(), "")
+        # The same touch counts when the page itself runs out of the picture there.
+        cut = self.data / "cut.png"
+        subprocess.run(["sips", "-c", "1260", "1920", "--cropOffset", "0", "0", ROOT / "tests/low-notebook.png",
+                        "--out", cut], check=True, capture_output=True)
+        self.folder = self.data / "again"
+        self.folder.mkdir()
+        self.rehearse(cut, rows)
+        self.assertEqual(self.log.read_text().count("# received"), 1)
+
+    def test_framing_words(self):
+        # One short spoken correction, in the physical direction that reveals more paper.
+        source = (ROOT / "camera/Director.swift").read_text()
+        self.assertIn('"Tilt the screen down a little, or slide your page toward you."', source)
+        self.assertIn("That's good, I can see your page now.", source)
+
+    def test_bottom_cut_without_a_hand(self):
+        # Remove the near edge of the drawn notebook. Ava should not need a tap to notice.
+        cut = self.data / "cut.png"
+        subprocess.run(["sips", "-c", "1260", "1920", "--cropOffset", "0", "0", ROOT / "tests/low-notebook.png",
+                        "--out", cut], check=True, capture_output=True)
+        self.rehearse(cut, self.frames(0, 10))
+        self.assertEqual((self.folder / "view.txt").read_text().strip(),
+                         "Bottom edge cut off. Tilt the screen down a little, or slide your page toward you.")
+        self.assertEqual(re.findall(r"^# framing \S+ (\d+)$", self.log.read_text(), re.M), ["1"])
+
+    def test_waiting_at_bottom_edge(self):
+        # A visible notebook, then repeated low tips without a gesture, then hands away.
+        rows = self.frames(0, 4)
+        rows += "".join(f"{i / 30:.4f} 0.45 0.003\n" for i in range(120, 300))
+        self.rehearse("low-notebook.png", rows + self.frames(10, 18))
+        events = re.findall(r"^# framing \S+ (\d+)$", self.log.read_text(), re.M)
+        self.assertEqual(events, ["2", "0"], "one edge warning and one recovery")
+        self.assertEqual((self.folder / "view.txt").read_text().strip(), "whole")
+        self.assertFalse(list(self.folder.glob("*.jpg")))
+
+    def test_no_page_advice_while_working(self):
+        # Hands come and go at the bottom while writing. The window may show advice, but Ava says nothing.
+        rows = self.frames(0, 4)
+        for start in (4, 14, 24):
+            rows += "".join(f"{i / 30:.4f} 0.45 0.003\n" for i in range(start * 30, start * 30 + 90)) + self.frames(start + 3, start + 10)
+        self.rehearse("low-notebook.png", rows)
+        self.assertIn("# framing", self.log.read_text())
+        self.assertNotIn("said framing", self.log.read_text())
+        self.assertEqual((self.folder / "view.txt").read_text().strip(), "whole")
+
+    def test_read_ahead(self):
+        # A pause with new writing keeps one picture, without a word. The same page again keeps none, and a hand on the page means wait.
+        self.rehearse("low-notebook.png", self.working(0, 1) + self.frames(1, 8) + self.working(8, 9) + self.frames(9, 17), "--ahead", "2")
+        early = self.folder / "ahead"
+        self.assertEqual(sorted(p.name for p in early.glob("[0-9]*")), ["1.jpg", "1.txt"])
+        self.assertEqual((early / "1.jpg").stat().st_mode & 0o777, 0o600)
+        self.assertIn("nobody asked", (early / "1.txt").read_text())
+        self.assertFalse(list(self.folder.glob("[0-9]*")), "nobody tapped")
+        self.assertNotIn("said framing", self.log.read_text())
+
+    def test_read_ahead_sees_another_page(self):
+        other = self.data / "other.png"
+        subprocess.run(["sips", "-f", "horizontal", ROOT / "tests/low-notebook.png", "--out", other], check=True, capture_output=True)
+        self.rehearse("low-notebook.png", self.working(0, 1) + self.frames(1, 8) + f"page {other}\n" + self.working(8, 9) + self.frames(9, 18), "--ahead", "2")
+        self.assertEqual(sorted(p.name for p in (self.folder / "ahead").glob("[0-9]*.jpg")), ["1.jpg", "2.jpg"])
+
+    def test_no_picture_without_writing(self):
+        # The page looks different, but no hand was on it: the notebook only shifted.
+        other = self.data / "other.png"
+        subprocess.run(["sips", "-f", "horizontal", ROOT / "tests/low-notebook.png", "--out", other], check=True, capture_output=True)
+        self.rehearse("low-notebook.png", self.working(0, 1) + self.frames(1, 8) + f"page {other}\n" + self.frames(8, 17), "--ahead", "2")
+        self.assertEqual([p.name for p in (self.folder / "ahead").glob("[0-9]*.jpg")], ["1.jpg"])
+
+    def test_no_picture_after_the_keyboard(self):
+        self.rehearse("low-notebook.png", "".join(r + "pointer\n" for r in self.working(0, 1).splitlines(True)) + self.frames(1, 10), "--ahead", "2")
+        self.assertFalse(list((self.folder / "ahead").glob("[0-9]*")))
+
+    def test_read_ahead_waits_for_the_hand(self):
+        self.rehearse("low-notebook.png", "".join(f"{i / 30:.4f} 0.45 0.30\n" for i in range(12 * 30)), "--ahead", "2")
+        self.assertFalse(list((self.folder / "ahead").glob("[0-9]*")))
+
+    def test_trackpad_is_no_tap(self):
+        # The same two touches, near the laptop: with the trackpad in use nothing happens, without it they count as before.
+        taps = self.tapping(0.32, 0.08)
+        self.rehearse("low-notebook.png", "".join(r + "pointer\n" for r in taps.splitlines(True)) + self.frames(1.67, 8))
+        self.assertNotIn("# received tap", self.log.read_text())
+        self.assertIn("# laptop", self.log.read_text())
+        self.assertFalse(list(self.folder.glob("[0-9]*")))
+        self.assertEqual((self.folder / "refused.txt").read_text(), "")
+
+    def test_same_touch_without_trackpad(self):
+        self.rehearse("low-notebook.png", self.tapping(0.32, 0.08) + self.frames(1.67, 8))
+        self.assertIn("# received tap", self.log.read_text())
+
+    def test_tap_right_after_the_trackpad(self):
+        # Higher up on the page a tap counts, also when the pointer moved a moment ago.
+        self.rehearse("low-notebook.png", "".join(r + "pointer\n" for r in self.tapping(0.32, 0.18).splitlines(True)) + self.frames(1.67, 8))
+        self.decisions("save")
+
+    def test_no_reading_ahead_unless_asked(self):
+        self.rehearse("low-notebook.png", self.frames(0, 10))
+        self.assertFalse((self.folder / "ahead").exists())
+
+    def test_quiet_while_checking(self):
+        # After capture the camera is waiting again, but the coach is still reading.
+        (self.data / "checking.json").write_text(json.dumps({"shot": "desk/1", "stage": "checking"}))
+        rows = self.tapping(0.32, 0.18) + self.frames(1.67, 9)
+        rows += "".join(f"{i / 30:.4f} 0.45 0.003\n" for i in range(270, 450))
+        self.rehearse("low-notebook.png", rows)
+        self.decisions("save")
+        self.assertNotIn("# framing", self.log.read_text())
+
+    def test_working_without_visible_paper(self):
+        rows = self.frames(0, 4) + "".join(f"{i / 30:.4f} 0.45 0.40\n" for i in range(120, 330))
+        self.rehearse("bare-desk.png", rows)
+        self.assertEqual(re.findall(r"^# framing \S+ (\d+)$", self.log.read_text(), re.M), ["1"])
+        self.assertIn("Tilt the screen down a little, or slide your page toward you.", (self.folder / "view.txt").read_text())
+
+    def test_tilted_webcam(self):
+        photo = self.drawn_scene([(160, 70, 920, 940, 220, (250, 250, 250))])
+        pixels = self.captured_pixels(photo, 0.45, 0.45, webcam=True)
+        desk = sum(b > r + 55 and b > g + 40 for b, g, r in pixels)
+        self.assertLess(desk, len(pixels) * 0.02, "blue desk in the corners of the saved page")
+        self.assertGreater(sum(max(p) < 130 for p in pixels), 50, "writing missing")
+
+    def test_webcam_writing_beyond_edge(self):
+        photo = self.drawn_scene([(160, 70, 920, 940, 160, (250, 250, 250))], desk=(231, 200, 163), faded_edge=True)
+        pixels = self.captured_pixels(photo, 0.42, 0.58, webcam=True)
+        self.assertGreater(sum(g > b + 22 and g > r + 22 for b, g, r in pixels), 10,
+                           "green steps beyond the detected edge were clipped")
+
+    def test_offset_neighbor(self):
+        photo = self.drawn_scene([(224, 864, 460, 200, 0, (250, 250, 250)),
+                                  (684, 696, 460, 200, 0, (135, 235, 245))])
+        pixels = self.captured_pixels(photo, 0.32, 0.11)
+        self.assertLess(sum(g > b + 45 and r > b + 45 for b, g, r in pixels), len(pixels) * 0.01,
+                        "yellow neighbor retained across the short contact")
+        self.assertGreater(sum(max(p) < 130 for p in pixels), 50)
+
+    def test_tap_across_offset_seam(self):
+        # Half-height contact between two neutral sheets. The only seam cue is brightness.
+        photo = self.drawn_scene([(224, 864, 464, 200, 0, (250, 250, 250)),
+                                  (688, 760, 460, 200, 0, (180, 180, 180))])
+        pixels = self.captured_pixels(photo, 0.65, 0.21)
+        self.assertGreater(sum(140 < min(p) and max(p) < 215 for p in pixels), len(pixels) * 0.85)
+
+    def test_pen_across_gutter(self):
+        photo = self.drawn_scene([(224, 864, 460, 200, 0, (250, 250, 250)),
+                                  (684, 864, 460, 200, 0, (135, 235, 245))], pen=True)
+        pixels = self.captured_pixels(photo, 0.32, 0.11)
+        self.assertGreater(sum(g > b + 45 and r > b + 45 for b, g, r in pixels), len(pixels) * 0.2,
+                           "a dark pen in an aligned spread discarded the far leaf")
+
+    def test_blue_page_on_gray(self):
+        photo = self.drawn_scene([(300, 716, 660, 324, 0, (250, 194, 158))], desk=(195, 195, 195))
+        pixels = self.captured_pixels(photo, 0.40, 0.18)
+        self.assertGreater(sum(b > r + 45 for b, g, r in pixels), len(pixels) * 0.7)
+        self.assertGreater(sum(max(p) < 130 for p in pixels), 50)
+
+    def test_pink_page_on_white(self):
+        photo = self.drawn_scene([(300, 716, 660, 324, 0, (187, 162, 250))], desk=(248, 248, 248))
+        pixels = self.captured_pixels(photo, 0.40, 0.18)
+        self.assertGreater(sum(r > g + 45 for b, g, r in pixels), len(pixels) * 0.7)
+        self.assertGreater(sum(max(p) < 130 for p in pixels), 50)
+
+    def test_unmarked_blue_rectangle(self):
+        # The same corners and colors as the written page, without the corroborating lines.
+        photo = self.drawn_scene([(300, 716, 660, 324, 0, (250, 194, 158))], desk=(195, 195, 195), writing=False)
+        self.rehearse(photo, self.tapping(0.40, 0.18) + self.frames(1.67, 10))
+        self.assertFalse(list(self.folder.glob("*.jpg")))
+        self.decisions("refuse")
+
+    def test_photo_by_the_clock(self):
+        """A recording session gets a photo without a tap, and one that finds no page doesn't stop the camera from seeing the next tap."""
+        def run(scene, x, y, *mode):
+            folder = self.data / scene.stem
+            folder.mkdir()
+            (folder / "take").touch()
+            later = [line.split(" ", 1) for line in self.tapping(x, y).splitlines()]
+            rows = self.frames(0, 7) + "".join(f"{7 + float(t):.4f} {p}\n" for t, p in later) + self.frames(8.67, 16)
+            r = subprocess.run([ROOT / "bin/deskshot", *mode, "--tap", "--stay", "--again", "--rehearse", scene, folder],
+                               input=rows, env=self.env, text=True, capture_output=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertFalse((folder / "take").exists())
+            return [re.search("taken by: (.*)", p.read_text())[1] for p in sorted(folder.glob("[0-9].txt"))], len((folder / "refused.txt").read_text().splitlines())
+        page = self.drawn_scene([(160, 70, 920, 940, 0, (250, 250, 250))])
+        self.assertEqual(run(page, 0.42, 0.58, "--webcam"), (["the Space bar", "a double tap"], 0))
+        self.assertEqual(run(ROOT / "tests/bare-desk.png", 0.42, 0.15), ([], 1))
+
+    def test_open_notebook(self):
+        self.rehearse("low-notebook.png", self.tapping(0.32, 0.18) + self.frames(1.67, 9))
+        self.saved_page(left=True)
+        self.assertEqual((self.folder / "view.txt").read_text().splitlines(), ["whole"])
+
+    def test_shaded_top_edge(self):
+        # The writing faces the student, so the top of the right leaf is near the bottom of the raw frame.
+        self.rehearse("low-notebook.png", self.tapping(0.67, 0.073) + self.frames(1.67, 9))
+        self.saved_page(left=False)
+
+    def test_low_touch_with_live_paper_check(self):
+        # --tap-test bypasses looksLikePaper. Put the left leaf under t4's real y=0.017 touch.
+        low = self.data / "low.png"
+        subprocess.run(["sips", "-c", "1360", "1920", "--cropOffset", "0", "0", ROOT / "tests/low-notebook.png", "--out", low],
+                       check=True, capture_output=True)
+        rows = self.frames(0, 1.33)
+        for line in (ROOT / "tests/t4.txt").read_text().splitlines():
+            t, *tips = map(float, line.split())
+            if 109.35 <= t <= 110.31:
+                # Rehearsal accepts one hand; the pointing index reaches farther than the resting one.
+                i = max(range(0, len(tips), 4), key=lambda k: tips[k + 2])
+                rows += f"{t - 108:.4f} {tips[i]} {tips[i + 1]}\n"
+        self.rehearse(low, rows + self.frames(2.33, 10))
+        self.saved_page(left=True)
+
+    def test_bad_frame_after_good(self):
+        # Shift the notebook sideways between reads so a hand-free drawing doesn't settle for
+        # 0.35 s and finish early. Each pose lasts long enough for a fresh page analysis.
+        def crop(name, source, offset):
+            dest = self.data / name
+            subprocess.run(["sips", "-c", "1440", "1780", "--cropOffset", "0", str(offset), ROOT / "tests" / source,
+                            "--out", dest], check=True, capture_output=True)
+            return dest
+        poses = [crop(f"pose{i}.png", "low-notebook.png", i * 140) for i in range(2)]
+        bare = crop("empty.png", "bare-desk.png", 0)
+        rows = self.tapping(0.32, 0.18) + "2.0000\n"  # the hand is gone; the double tap is complete
+        for i in range(12):
+            first = 2 + (1 + i * 8) / 30
+            rows += f"page {poses[i % 2]}\n" + self.frames(first, first + 8 / 30)
+        # First frame after the old deadline is bare desk. It also overwrites the lighting buffer.
+        self.rehearse(poses[0], rows + f"page {bare}\n" + self.frames(5.4, 9))
+        self.saved_page(left=True)
+
+    def test_bare_desk(self):
+        # First let the finder see a page. Once it is removed, a stale outline must not authorize either tap.
+        rows = self.frames(0, 3) + f"page {ROOT / 'tests/bare-desk.png'}\n"
+        rows += self.tapping(0.45, 0.19, 4) + self.frames(4.67, 11) + self.tapping(0.45, 0.19, 12) + self.frames(12.67, 20)
+        self.rehearse("low-notebook.png", rows)
+        self.assertFalse(list(self.folder.glob("*.jpg")) + list(self.folder.glob("[0-9]*.txt")))
+        self.assertFalse((self.data / "current-page.jpg").exists())
+        messages = (self.folder / "refused.txt").read_text().splitlines()
+        self.assertEqual(len(messages), 2, "append once per refused gesture")
+        times = []
+        for row in messages:
+            seconds, advice = row.split("\t")
+            times.append(float(seconds))
+            self.assertRegex(advice.lower(), r"\b(page|sheet|paper|notebook)\b")
+        self.assertLess(times[0], times[1])
+        view, = (self.folder / "view.txt").read_text().splitlines()
+        self.assertRegex(view.lower(), r"\b(page|sheet|paper|notebook)\b")
+        self.decisions("refuse", "refuse")
 
 
 class Pages(Case):
@@ -904,7 +1747,7 @@ class Pages(Case):
         self.made(page, "check")   # its open line is kept for the quiz
         self.assertEqual([r["status"] for r in json.loads((self.data / "review.json").read_text(encoding="utf-8")).values()], ["recheck"])
         self.assertIn("nothing missed", self.run_("quiz/weekly.py", "--now"))   # nobody wrote a question yet
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         self.run_("log/mistakes.py", "add", "--topic", "t", "--problem", "p", "--where", "w", "--detail", "d", "--type", "sign")
         question = {"kind": "choose", "ask": "Which?", "problem": "$x^2$", "choices": ["1", "2"], "right": 2, "why": "w"}
         self.run_("log/mistakes.py", "quiz", "1", json.dumps({**question, "right": 3}), ok=False)
@@ -1042,7 +1885,7 @@ class Progress(Case):
         (main / "Makefile").write_text("build:\n\t@true\n")
         (stub / "claude").write_text('#!/bin/sh\necho "in $PWD as $BEADS_ACTOR"\n')
         (stub / "claude").chmod(0o755)
-        env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}", "MATHREPS_DATA": str(self.data / "none")}
+        env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}", "MATHLEET_DATA": str(self.data / "none")}
         def do(*args, cwd=main, code=0):
             r = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, code, r.stdout + r.stderr)
@@ -1074,6 +1917,33 @@ class Progress(Case):
         (main.parent / "main-notes").mkdir()
         do("app/helper.sh", "notes", code=1)          # somebody else's folder is left alone
 
+    def test_read_ahead_steps(self):
+        """What was read before the tap changes nothing on the screen, and saves reading it again after the tap."""
+        desk = self.data / "desk"
+        (desk / "ahead").mkdir(parents=True)
+        (self.data / "voice").write_text("off")
+        (desk / "1.txt").write_text("1.jpg\nsent: double tap")
+        (desk / "ahead/1.jpg").write_bytes(b"x")
+        def tap(*args, given=None, code=0):
+            r = subprocess.run([sys.executable, "app/tap.py", *args], input=given, cwd=ROOT, env=self.env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+            return r.stdout + r.stderr
+        self.assertEqual(tap("ahead", str(desk), "1", given="2x+1=7\n2x=6\nx=3"), "")
+        self.assertFalse((self.data / "checking.json").exists())
+        self.assertFalse((desk / "ahead/1.jpg").exists(), "read, so removed")
+        out = tap("got", str(desk), "1")
+        self.assertIn("read ahead", out)
+        self.assertIn("2 compare with the photo: $x=3$", out)
+        self.assertIn("had 2 lines", tap("read", "--ahead", "--keep", "3", given="2x+1=7", code=1))
+        tap("read", "--ahead", "--keep", "2", given="2x+1=7\n3=x")
+        live = json.loads((self.data / "checking.json").read_text(encoding="utf-8"))
+        self.assertEqual([x["math"] for x in live["lines"]], ["$2x=6$", "$x=3$", "$3=x$"])
+        self.assertTrue(all(x["status"] is None for x in live["lines"]), "read ahead, never judged ahead")
+        other = self.data / "other"
+        other.mkdir()
+        (other / "1.txt").write_text("1.jpg\nsent: double tap")
+        self.assertNotIn("read ahead", tap("got", str(other), "1"))
+
     def test_tap_steps(self):
         """A tap is answered in steps, and nothing is called checked before it was."""
         desk = self.data / "desk"
@@ -1095,6 +1965,8 @@ class Progress(Case):
         self.assertEqual([x["math"] for x in live()["lines"]], ["$x &lt; 5 \\text{ and } y&gt;1$", "so &lt;b&gt;it works&lt;/b&gt;", "by $u=x^2$ we get"])
         self.assertIn("katex", live()["html"]["lines"][0]["math"])
         self.assertIn("still to judge: 3", tap("judge", "1-2 holds the limit is right"))
+        first_judged = live()["times"][3]
+        self.assertGreater(first_judged, 0)
         for bad in ("4 holds", "2-1 holds", "1 fine"):
             tap("judge", bad, code=1)
         self.assertIn("line 3", tap("done", "a-check", "--skill", "integrals", "--say", "x", code=1))
@@ -1104,6 +1976,9 @@ class Progress(Case):
         tap("done", "a-check", "--skill", "integrals", "--say", "Look at line three.", "--extra", given=json.dumps(extra))
         self.assertEqual((live()["stage"], live()["status"], live()["page"]), ("done", "recheck", "data/lessons/a-check.html"))
         self.assertTrue((self.data / "lessons/a-check.html").exists())
+        row, = json.loads((self.data / "tap-times.json").read_text())
+        self.assertEqual(row, [0, live()["at"], live()["times"][2], first_judged, live()["times"][4]])
+        self.assertEqual(row, sorted(row))
         # A tap on an unchanged page says so, and the hints stay in reach.
         tap("got", str(desk), "2")
         tap("nothing", "Line three reads the same as before.")
@@ -1123,11 +1998,123 @@ class Progress(Case):
         self.assertEqual((live()["stage"], live()["html"]["show"], live()["lines"]), ("done", "Nothing new yet.", []))
         self.assertIn("3 holds: $x^3/3 + C$", tap("got", str(desk), "2"))
 
+    def capture_speech(self):
+        spy = self.data / "say"
+        self.env["FILE_SAY"] = shutil.which("say")
+        spy.write_text('#!/bin/sh\nif [ "$#" != 6 ]; then exec "$FILE_SAY" "$@"; fi\ncat > "$MATHLEET_DATA/spoken"\n')
+        spy.chmod(0o700)
+        self.env["PATH"] = str(self.data) + os.pathsep + self.env["PATH"]
+
+    def test_result_openings(self):
+        desk = self.data
+        (desk / "1.txt").touch()
+        self.capture_speech()
+        def tap(*args, given=None):
+            r = subprocess.run([sys.executable, "app/tap.py", *args], cwd=ROOT, env=self.env, input=given, text=True, capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        def check(verdict, text="Here are the details.", problem="x", *flags):
+            tap("got", desk, "1")
+            tap("read", given=problem + "\nx=1")
+            tap("judge", "1 " + verdict)
+            tap("done", "result", "--skill", "equations", "--say", text, *flags)
+            said = json.loads((desk / "lessons/result.json").read_text())["answer"]["say"]
+            self.assertEqual((desk / "spoken").read_text(), "[[pbas -2]] " + said)
+            self.assertTrue(said.endswith(text))
+            return said[:-len(text)].strip()
+        a, b = check("holds"), check("holds")
+        self.assertTrue(a and b and a != b)
+        self.assertEqual(check("holds", a + " Here are the details."), "")
+        self.assertEqual(check("holds", "Both sides agree.", "x", "--unfinished"), "")
+        self.assertEqual(check("open"), "")
+        self.assertRegex(check("holds"), r"(?i)now|this time")
+        self.assertRegex(check("recheck"), r"(?i)look|recheck")
+        self.assertNotRegex(check("holds", "Here are the details.", "y"), r"(?i)now|this time")
+        self.assertEqual(check("holds", "Every line holds."), "")
+        self.assertEqual(check("holds", "All correct."), "")
+        tap("got", desk, "1")
+        tap("read", given="x\nx+3=4")
+        tap("judge", "1 open")
+        self.assertNotRegex(check("holds"), r"(?i)open|now|this time")  # a replacement, not the same step
+        tap("got", desk, "1")
+        tap("nothing", "That was an accidental tap.")
+        said = (desk / "spoken").read_text()
+        self.assertEqual(said, "[[pbas -2]] That was an accidental tap.")   # the coach also asks questions this way, so nothing is put in front
+        tap("nothing", "Nothing new yet.")
+        self.assertEqual((desk / "spoken").read_text(), "[[pbas -2]] Nothing new yet.")
+
+    def test_check_times(self):
+        self.assertIn("No finished checks", self.run_("app/tap.py", "times"))
+        # One outlier outside the last ten; one gesture without a tap time.
+        rows = [[1, 99, 100, 102, 105]] + [[100, 100 + n, 120, 122, 125] for n in range(1, 10)] + [[0, 111, 120, 122, 125]]
+        (self.data / "tap-times.json").write_text(json.dumps(rows))
+        out = self.run_("app/tap.py", "times")
+        self.assertEqual(len(out.splitlines()), 12)  # headings, ten checks, middle values
+        self.assertIn("tap to got", out)
+        self.assertEqual([s.strip() for s in out.splitlines()[-1].split("|")], ["Middle", "5.00", "14.50", "2.00", "3.00", "19.50", "25.00"])
+
+    def test_next_gesture(self):
+        # Use the real CLI, but don't start a camera or wait in the test.
+        for part in ("app", "bin", "desk"):
+            (self.data / part).mkdir()
+        script = self.data / "app/tap.py"
+        shutil.copy(ROOT / "app/tap.py", script)
+        for part in ("facet", "home", "plan"):
+            (self.data / part).symlink_to(ROOT / part, target_is_directory=True)
+        camera = self.data / "bin/deskshot"
+        camera.write_text('#!/bin/sh\nprintf "%s|%s|%s\\n" "$@"\nif test -f "$2/$3.txt"; then cat "$2/$3.txt"; exit 0; fi\necho closed >&2\nexit 6\n')
+        camera.chmod(0o700)
+        desk = (self.data / "desk").resolve()
+        (self.data / "voice").write_text("off")
+        note = desk / "1.txt"
+        photo, close = desk / "1.jpg", desk / "1.close.jpg"
+        pid = desk / "pid"
+        pid.write_text("12345")
+        note.write_text(f"{photo}\nsent: double tap\nclose-up: {close}\ntapped at: 1234.25")
+        for f in (photo, close, desk / "2.jpg"):
+            f.touch()
+        def next_check(code, folder=desk, n="1"):
+            r = subprocess.run([sys.executable, script, "next", folder, n], env=self.env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, code, r.stderr)
+            if code == 6:
+                self.assertEqual((r.stdout, r.stderr), (f"--next|{desk}|2\n", "closed\n"))
+            if code == 0:
+                self.assertEqual((r.stdout, r.stderr), (f"--next|{desk}|2\nqueued tap\n", ""))
+        def got(): self.run_(script, "got", desk, "1")
+        got()
+        next_check(1)
+        self.run_(script, "nothing", "not inspected")
+        next_check(6)
+        self.assertTrue(photo.exists() and close.exists())
+        got()
+        self.run_(script, "nothing", "--read-photos", "unchanged")
+        next_check(1, n="2")
+        next_check(1, folder=self.data)
+        pid.rename(desk / "saved-pid")
+        next_check(1)
+        (desk / "saved-pid").rename(pid)
+        got()
+        read = subprocess.run([sys.executable, script, "read"], input="x+1=2\nx=1", env=self.env, capture_output=True, text=True)
+        self.assertEqual(read.returncode, 0, read.stderr)
+        self.run_(script, "judge", "1 holds")
+        next_check(1)
+        self.assertTrue(photo.exists() and close.exists())
+        self.run_("app/tap.py", "done", "addition", "--skill", "adding", "--say", "It holds.")
+        next_check(6)
+        self.assertFalse(photo.exists() or close.exists())
+        photo.touch()  # another file in the same spot must survive a retry
+        (desk / "2.txt").write_text("queued tap\n")
+        next_check(0)
+        self.assertTrue(all(f.exists() for f in (photo, note, pid, desk / "2.jpg")))
+        rows = json.loads((self.data / "tap-times.json").read_text())
+        self.assertEqual([r[0] for r in rows], [1234.25] * 3)
+        self.assertEqual(rows[0][2:4], [0, 0])
+        self.assertLessEqual(rows[1][2], rows[1][4])
+
     def test_unclear_symbol(self):
         """A sign that can't be read is asked about, and its line can't be judged on a guess."""
         desk = self.data / "desk"
         desk.mkdir(parents=True)
-        (self.data / "voice").write_text("off")
+        self.capture_speech()
         for n in (1, 2): (desk / f"{n}.txt").write_text(f"{n}.jpg\nsent: double tap")
         def tap(*args, given=None, code=0):
             r = subprocess.run([sys.executable, "app/tap.py", *args], input=given, cwd=ROOT, env=self.env, capture_output=True, text=True)
@@ -1142,11 +2129,20 @@ class Progress(Case):
         tap("read", given=r"x+\boxed{?}=7" + "\nx=5")
         tap("judge", "1 holds", code=1)
         tap(*done, "The line holds.", code=1)
+        self.assertFalse((self.data / "spoken").exists())  # no generic question before the specific one
+        tap("ask", "Which sign", code=1)
+        q = "Is the boxed sign < or > in the problem?"
+        tap("ask", q)
+        self.assertEqual((self.data / "spoken").read_text(), "[[pbas -2]] " + q)
+        self.assertIn("&lt; or &gt;", live()["html"]["show"])
+        self.assertIn("katex", live()["html"]["show"])
+        self.assertGreater(live()["times"][4], 0)
         self.assertEqual((live()["stage"], live()["status"], live()["lines"][0]["status"]), ("done", "unclear", None))
         self.assertRegex(live()["html"]["show"], r"problem.*\?")
         self.assertFalse((self.data / "lessons/sign.html").exists())
         self.assertFalse((self.data / "solved.json").exists())
         tap("read", given=rows)
+        tap("ask", q, code=1)  # a box in a work line is handled by judge, not ask
         for guess in ("2 holds", "1-2 holds", "2 recheck", "2 unclear", "2 unclear the sign is faint", "1 unclear Is it a 3?"):
             tap("judge", guess, code=1)
         tap("judge", "1 holds", "2 unclear " + question, "3 open")
@@ -1268,6 +2264,11 @@ bad = [(r"\frac{x^2 - 1}{x - 1}", "x + 1", []), ("3x + 7 = 22", "3x = 29", [{"x"
 for a, b, k in good: assert L.same(a, b, k) is None, (a, b, L.same(a, b, k))
 for a, b, k in bad: assert L.same(a, b, k), (a, b)
 assert L.same(r"\sqrt{x} = x - 2", "x = (x - 2)^2", [{"x": 4}], only=True) is None
+assert L.letters(r"x-9=11\\y=x+4") == ["x", "y"]
+system = r"x-9=11\\y=x+4"
+assert not L.answered(system, [{"x": 20, "y": 24}]) and L.answered(system, [{"x": 20, "y": 25}])
+assert not L.answered("x^2-y^2=64", [{"y": r"\sqrt{x^2-64}"}, {"y": r"-\sqrt{x^2-64}"}]) and L.answered("x^2-y^2=64", [{"y": r"\sqrt{x^2-60}"}])
+assert not L.answered(r"U+\sqrt{d}=\sqrt{d}", [{"U": 0}], given="d>0")
 assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}, {"x": -3}]) and L.answered("2x = 8", [{"x": 5}])"""
         r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-900:])
@@ -1298,6 +2299,9 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
                     self.assertTrue(source.is_file(), f"Finished chapter {n} needs a mixed set")
                     mixed = json.loads(source.read_text(encoding="utf-8"))
                     self.assertEqual((mixed["kind"], mixed["chapter"], len(mixed["items"])), ("mixed", n, 8))
+        page = (ROOT / "plan/template.html").read_text(encoding="utf-8")   # names and captions arrive as HTML, so they must not be put in as text
+        for shown in ('rich("span", "", " " + p.name)', 'rich("dt", "", f)', 'rich("span", "", ". " + g.caption)'):
+            self.assertIn(shown, page)
         with ThreadPoolExecutor(4) as pool:
             built = list(pool.map(lambda p: subprocess.run([sys.executable, "plan/make_plan.py", str(p)], cwd=ROOT, env=self.env, capture_output=True, text=True), ours))
         for source, r in zip(ours, built):
@@ -1312,7 +2316,7 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         script = self.data / "paper.js"
         script.write_text("const P = " + json.dumps({"paper": [sheet]}) + ";\n" + """
             let button;
-            const el = (tag, cls, ...kids) => ({kids, style:{}, append(x) { kids.push(x); }});
+            const el = (tag, cls, ...kids) => ({kids: kids = kids.filter(k => k != null), style:{}, append(x) { kids.push(x); }});
             const rich = el, btn = (label, cls, click) => button = {textContent:label, click, remove() { this.removed = true; }};
         """ + renderer + """
             const text = e => typeof e === "string" ? e : (e.kids || []).map(text).join(" ");
@@ -1327,10 +2331,12 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         engine = ["osascript", "-l", "JavaScript"] if sys.platform == "darwin" else ["node"]
         result = subprocess.run([*engine, str(script)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        both = [any("\\\\" in s["before"] for e in json.loads(p.read_text(encoding="utf-8")).get("examples", []) for s in e["steps"]) for p in ours]
+        both = [any("\\\\" in s.get("before", "") for e in json.loads(p.read_text(encoding="utf-8")).get("examples", []) for s in e["steps"]) for p in ours]
         self.assertIn(True, both)
         for p, html, system in zip(ours, pages, both):   # two equations stand under each other, not in one line
-            self.assertEqual(re.search(r'class=.{0,2}col-align-l', html) is not None, system, p.name)
+            lined = re.search(r'class=.{0,2}col-align-l', html) is not None
+            if system or r"\\\\" not in p.read_text(encoding="utf-8"):   # rows may also stand in an "after", a warm-up or a division
+                self.assertEqual(lined, system, p.name)
         sys.path[:0] = [str(ROOT / "home"), str(ROOT / "algebra")]
         import section
         import xp
@@ -1355,7 +2361,7 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
             folder = self.data / name / "plans"
             folder.mkdir(parents=True)
             (folder / first.name).write_text(json.dumps(bad))
-            return subprocess.run([sys.executable, "plan/make_plan.py", str(folder / first.name)], cwd=ROOT, env={**self.env, "MATHREPS_DATA": str(self.data / name)}, capture_output=True, text=True)
+            return subprocess.run([sys.executable, "plan/make_plan.py", str(folder / first.name)], cwd=ROOT, env={**self.env, "MATHLEET_DATA": str(self.data / name)}, capture_output=True, text=True)
         with ThreadPoolExecutor(4) as pool:
             for name, r in zip(spoils, pool.map(refused, spoils)):
                 with self.subTest(name):
@@ -1422,7 +2428,7 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
 
 
 class Server(Case):
-    def start_server(self):
+    def start_server(self, timeout=5):
         s = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env=self.env)
         self.addCleanup(s.wait)
         self.addCleanup(s.terminate)
@@ -1435,7 +2441,7 @@ class Server(Case):
         def status(path, data=None, **headers):
             request = urllib.request.Request(url + path, data, {k.replace("_", "-"): v for k, v in headers.items()})
             try:
-                with urllib.request.urlopen(request, timeout=5) as r:
+                with urllib.request.urlopen(request, timeout=timeout) as r:
                     return r.status, r.read()
             except urllib.error.HTTPError as e:
                 return e.code, b""
@@ -1461,7 +2467,7 @@ class Server(Case):
         path.write_text(json.dumps({"answers": [dict(id="cancel-4-if", kind="cancel", ok=False,
             at=int(time.time()*1000), verdict="if", chose="if", named=False)]}))
         def request_quiz():
-            self.assertEqual(status("/action", b'{"do":"quiz-now"}', X_MathReps="1")[0], 204)
+            self.assertEqual(status("/action", b'{"do":"quiz-now"}', X_MathLeet="1")[0], 204)
             ready = json.loads(status("/state")[1])["week"]["ready"]
             self.assertIsNotNone(ready)
             self.assertEqual(status(f"/data/quizzes/{ready}.html")[0], 200)
@@ -1482,7 +2488,7 @@ class Server(Case):
         at = lambda d: (now - timedelta(days=d)).timestamp() * 1000
         reps = {"starts": [{"at": at(d), "ok": ok} for d, ok in ((0, True), (0, True), (0, False), (1, True))],
                 "answers": [{"id": "final1", "at": at(0), "ok": True}]}
-        self.assertEqual(status("/progress/quiz-plan-one", json.dumps(reps).encode(), X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/quiz-plan-one", json.dumps(reps).encode(), X_MathLeet="1")[0], 204)
         state = json.loads(status("/state")[1])
         self.assertEqual(state["activity"][-1], [now.date().isoformat(), 4])
         self.assertEqual(state["activity"][-2][1], 1)
@@ -1492,7 +2498,7 @@ class Server(Case):
         status = self.start_server()
         path = "/progress/atlas"
         def save(**fields):
-            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathReps="1")[0], 204)
+            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathLeet="1")[0], 204)
             return json.loads(status(path)[1])
 
         today, tomorrow = "Wed Dec 31 2025", "Thu Jan 01 2026"
@@ -1518,7 +2524,7 @@ class Server(Case):
         stale = json.loads(status("/progress/minds")[1])
         drill = {"day": "Monday", "reps": {"d": 1}, "times": {}, "cards": {}}
         def post(path, data, **headers):
-            return status(path, json.dumps(data).encode(), X_MathReps="1", **headers)[0]
+            return status(path, json.dumps(data).encode(), X_MathLeet="1", **headers)[0]
         self.assertEqual(post("/progress/minds", drill), 204)
         self.assertEqual(post("/game/minds", {**stale, "hero": "Ahmes", "team": [], "restDay": "Tuesday",
                                              "future": {}, "reps": {}}, X_Minds_Revision="0"), 204)
@@ -1536,7 +2542,7 @@ class Server(Case):
         file.parent.mkdir(exist_ok=True)
         file.write_text(json.dumps({"team": [], "record": 1, "xp": 7}))  # before revisions
         def save(game, **headers):
-            return status(path, json.dumps(game).encode(), X_MathReps="1", **headers)[0]
+            return status(path, json.dumps(game).encode(), X_MathLeet="1", **headers)[0]
         old = json.loads(status(path)[1])
         self.assertEqual(save({**old, "record": 0}), 409)  # already-open old game
         self.assertEqual(save(old, X_Minds_Revision="0"), 204)
@@ -1553,16 +2559,29 @@ class Server(Case):
             miss = {"at": 20, "ok": False}
             right = {"at": 20, "ok": True}
             for rows in ([old, old, miss], [old, old, right], [old, old, right], [old]):
-                self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathReps="1")[0], 204)
+                self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathLeet="1")[0], 204)
             self.assertEqual(json.loads(status(path)[1])[key], [old, old, miss, right])
 
+    def test_devices(self):
+        status = self.start_server(timeout=15)
+        found = json.loads(status("/devices")[1])
+        for name in ("camera", "mic"):
+            for d in found[name]["found"][:1]:
+                self.assertEqual(status("/settings", json.dumps({"set": name, "to": d["id"]}).encode(), X_MathLeet="1")[0], 204)
+                self.assertEqual(json.loads(status("/devices")[1])[name]["chosen"], {"id": d["id"], "name": d["name"]})
+            (self.data / name).write_text("gone-id\nOld One\n")
+            self.assertTrue(json.loads(status("/devices")[1])[name]["missing"])
+            self.assertEqual(status("/settings", json.dumps({"set": name, "to": "auto"}).encode(), X_MathLeet="1")[0], 204)
+            self.assertFalse((self.data / name).exists())
+        self.assertEqual(status("/settings", b'{"set":"camera","to":"../x"}', X_MathLeet="1")[0], 400)
+
     def test_server(self):
-        status = self.start_server()
+        status = self.start_server(timeout=60)   # the first look at a lesson waits for Lean
         self.run_("home/study.py", "add", "--course", "c", "--title", "One")
         self.run_("home/study.py", "add", "--course", "c", "--title", "Two")
         (self.data / "current-page.jpg").write_text("private")
         home = status("/")[1].decode()
-        self.assertIn("Math_Reps", home)
+        self.assertIn("MathLeet", home)
         self.assertEqual(set(re.findall(r'<a [^>]*data-to="(\w+)"', home)), set(re.findall(r'data-view="(\w+)"', home)))   # each tab has its place
         ids = re.findall(r'\bid="([\w-]+)"', home)
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', home)) - set(ids), set())   # nothing the page uses went missing
@@ -1578,7 +2597,7 @@ class Server(Case):
         self.assertIn(b'id="givens"', status("/modes")[1])
         self.assertEqual(status("/progress/givens")[1], b"{}")
         givens = {"saved": "2030-01-01T00:00:00Z", "givens": [{"letter": "x", "kind": "real", "is": "∈ ℝ", "conditions": "x ≠ 0"}]}
-        self.assertEqual(status("/progress/givens", json.dumps(givens).encode(), X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/givens", json.dumps(givens).encode(), X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/progress/givens")[1]), givens)
         self.assertEqual(json.loads((self.data / "progress/givens.json").read_text(encoding="utf-8")), givens)
         self.assertEqual(status("/state")[0], 200)   # the home page must not mistake it for a drill
@@ -1590,10 +2609,10 @@ class Server(Case):
         self.assertEqual(set(json.loads(status("/state")[1])["week"]), {"ready", "collected", "questions", "next"})
         self.assertIn(b"QuackEvoy", status("/duck.js")[1])
         self.assertIn(b"Wittgenstein", status("/people.js")[1])
-        self.assertEqual(status("/action", b'{"do":"next","on":2}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/action", b'{"do":"next","on":2}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/state")[1])["modules"][0]["title"], "Two")
         for bad in (b'{"do":"remove","on":1}', b'{"do":"done","on":"1"}', b'{"do":"day-done","on":"--help"}', b"[]"):
-            self.assertEqual(status("/action", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/action", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/action", b'{"do":"done","on":1}')[0], 403)
         for private in ("/data/current-page.jpg", "/data/study.json", "/COACH.md", "/data/lessons/../study.json", "/data/lessons/..%2fstudy.json"):
             self.assertEqual(status(private)[0], 404, private)
@@ -1603,47 +2622,39 @@ class Server(Case):
         self.assertIn(b"QUALITY", status("/gear.js")[1])
         self.assertEqual(json.loads(status("/state")[1])["xp"]["level"], 1)
         self.assertEqual([s["title"] for s in json.loads(status("/state")[1])["suggest"]], ["Two"])
-        self.assertEqual(status("/study", b'{"topic":"optics"}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/study", b'{"topic":"optics"}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/study")[1])["requests"][0]["topic"], "optics")
         self.assertFalse(json.loads(status("/study")[1])["listening"])
-        # Algebra Reps: a lesson that comes with the program is built when it is opened, and one that isn't written leads to the menu.
+        # Algebra Reps: every lesson comes with the program and is built when it is opened.
         chapters = json.loads(status("/state")[1])["algebra"]
-        self.assertEqual((len(chapters), chapters[1]["sections"][0]["ready"], chapters[20]["sections"][5]["ready"]), (21, True, False))
+        self.assertEqual((len(chapters), chapters[1]["sections"][0]["ready"], chapters[20]["sections"][5]["ready"]), (21, True, True))   # all 98 are written
         self.assertIn(b"Isolation", status("/algebra/1.1")[1])
-        self.assertIn(b'id="algebra"', status("/algebra/20.6")[1])
+        self.assertIn(b"Symmetric Sums Revisited", status("/algebra/20.6")[1])
         self.assertEqual(status("/algebra/99.9")[0], 404)
         self.assertEqual(status("/study", b'{"topic":"optics"}')[0], 403)
         for bad in (b'{"topic":""}', b'{"topic":["x"]}', b"[]"):
-            self.assertEqual(status("/study", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/study", bad, X_MathLeet="1")[0], 400, bad)
         # Settings: only known values, and only devices that are connected.
         found = json.loads(status("/settings")[1])
-        self.assertEqual((found["voice"], found["palm"], found["level"], found["camera"]["chosen"], found["mic"]["chosen"]), ("on", "off", "2", None, None))
-        for change in (("voice", "off"), ("palm", "on"), ("level", "3")):
-            self.assertEqual(status("/settings", json.dumps(dict(zip(("set", "to"), change))).encode(), X_MathReps="1")[0], 204)
+        self.assertEqual(found, {"voice": "on", "palm": "off", "level": "2", "trigger": "tap"})
+        for change in (("voice", "off"), ("palm", "on"), ("level", "3"), ("trigger", "key"), ("trigger", "palm"), ("trigger", "tap")):
+            self.assertEqual(status("/settings", json.dumps(dict(zip(("set", "to"), change))).encode(), X_MathLeet="1")[0], 204)
             self.assertEqual((self.data / change[0]).read_text(), change[1] + "\n")
         self.assertEqual(json.loads(status("/state")[1])["level"], "3")
-        for name in ("camera", "mic"):
-            for d in found[name]["found"][:1]:
-                self.assertEqual(status("/settings", json.dumps({"set": name, "to": d["id"]}).encode(), X_MathReps="1")[0], 204)
-                self.assertEqual(json.loads(status("/settings")[1])[name]["chosen"], {"id": d["id"], "name": d["name"]})
-            (self.data / name).write_text("gone-id\nOld One\n")
-            self.assertTrue(json.loads(status("/settings")[1])[name]["missing"])
-            self.assertEqual(status("/settings", json.dumps({"set": name, "to": "auto"}).encode(), X_MathReps="1")[0], 204)
-            self.assertFalse((self.data / name).exists())
-        for bad in (b'{"set":"level","to":"5"}', b'{"set":"study.json","to":"on"}', b'{"set":"camera","to":"../x"}', b'{"set":["level"],"to":"1"}', b"[]"):
-            self.assertEqual(status("/settings", bad, X_MathReps="1")[0], 400, bad)
+        for bad in (b'{"set":"level","to":"5"}', b'{"set":"study.json","to":"on"}', b'{"set":"trigger","to":"other"}', b'{"set":["level"],"to":"1"}', b"[]"):
+            self.assertEqual(status("/settings", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/settings", b'{"set":"level","to":"1"}')[0], 403)
         # A lesson that is already open is told to show the next page, instead of a second window opening.
         page = b'{"page": "data/lessons/a.html#hint=1"}'
-        self.assertEqual(json.loads(status("/now", page, X_MathReps="1")[1]), {"open": False})
+        self.assertEqual(json.loads(status("/now", page, X_MathLeet="1")[1]), {"open": False})
         self.assertEqual(json.loads(status("/now")[1])["page"], "data/lessons/a.html#hint=1")
-        self.assertEqual(json.loads(status("/now", page, X_MathReps="1")[1]), {"open": True})
+        self.assertEqual(json.loads(status("/now", page, X_MathLeet="1")[1]), {"open": True})
         self.assertEqual(json.loads(status("/now")[1])["turn"], 2)
         self.assertEqual(status("/now", page)[0], 403)
         # A gesture brings up the window at once, and the page that answers it takes over.
         self.assertIn(b"Reading your page", status("/facet")[1])
         self.assertNotIn(b"__NONCE__", status("/facet")[1])
-        status("/now", b'{"busy": "palm"}', X_MathReps="1")
+        status("/now", b'{"busy": "palm"}', X_MathLeet="1")
         now = json.loads(status("/now")[1])
         self.assertEqual((now["busy"], now["busyTurn"], now["turn"]), ("palm", 1, 2))
         self.assertEqual((now["photo"], now["live"], status("/photo")[0]), (False, None, 404))
@@ -1665,20 +2676,20 @@ class Server(Case):
         self.assertEqual((now["live"]["stage"], now["live"]["page"], now["page"], now["busy"]), ("done", "data/lessons/two-x.html", "data/lessons/two-x.html", None))
         (self.data / "level").write_text("1")
         self.assertEqual(json.loads(status("/now")[1])["live"]["level"], "1")
-        status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathReps="1")   # not a picture, and the old check isn't shown for a new tap
+        status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathLeet="1")   # not a picture, and the old check isn't shown for a new tap
         self.assertEqual(status("/photo")[0], 404)
         self.assertIsNone(json.loads(status("/now")[1])["live"])
-        status("/now", page, X_MathReps="1")
+        status("/now", page, X_MathLeet="1")
         self.assertIsNone(json.loads(status("/now")[1])["busy"])
         for bad in (b'{"page": "https://evil.example"}', b'{"page": "data/study.json"}', b'{"busy": "wave"}', b"[]"):
-            self.assertEqual(status("/now", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/now", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/progress/a", b'{"x":1}')[0], 403)
-        self.assertEqual(status("/progress/a", b'{"x":1}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/a", b'{"x":1}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/progress/a")[1]), {"x": 1})
         with ThreadPoolExecutor(12) as pool:   # saves arriving together must all succeed
-            codes = list(pool.map(lambda i: status("/progress/b", b'{"n":%d}' % i, X_MathReps="1")[0], range(60)))
+            codes = list(pool.map(lambda i: status("/progress/b", b'{"n":%d}' % i, X_MathLeet="1")[0], range(60)))
         self.assertEqual(set(codes), {204})
-        self.assertEqual(status("/progress/a", b"nope", X_MathReps="1")[0], 400)
+        self.assertEqual(status("/progress/a", b"nope", X_MathLeet="1")[0], 400)
 
 
 class Rewrites(Case):
@@ -2009,6 +3020,77 @@ class Ideas(unittest.TestCase):
 
 class AvaSession(Case):
     """The handwriting session, with a camera and a voice that are only stand-ins."""
+    def session(self, name, steps=None):
+        import ava_session as ava
+        with patch.object(ava, "DATA", self.data):
+            session = ava.Session(self.data / name, steps)
+        self.addCleanup(session.plan_file.close)
+        self.addCleanup(shutil.rmtree, session.settings, True)
+        return session
+
+    def test_cue_time(self):
+        for source in ("timestamp", "mtime"):
+            with self.subTest(source):
+                session = self.session(source, [])
+                if source == "mtime":   # copying the note out of a resumed feed must preserve its time
+                    session.plan_file.close()
+                    session = self.session(source)
+                def cue(step):
+                    for n, when in enumerate((100.5, 102.5), 1):
+                        (session.feed / f"{n}.jpg").touch()
+                        note = session.feed / f"{n}.txt"
+                        note.write_text(f"sent\ntapped at: {when}\n" if source == "timestamp" else "sent")
+                        os.utime(note, (104 if source == "timestamp" else when,) * 2)
+                session.tell, session.say = cue, lambda words: None
+                session.start_camera = lambda: True
+                with patch("ava_session.time.time", return_value=101), patch("ava_session.subprocess.run"):
+                    self.assertTrue(session.step(dict(say="Write.", lines=[], truth=["x"], tests="line")))
+                self.assertEqual([(r["photo"], r["tests"]) for r in session.key], [(1, "extra"), (2, "line")])
+
+    def test_saved_before_view(self):
+        session = self.session("view", [])
+        session.start_camera = lambda: True
+        session.ready = lambda setup, **kw: "ready" if not (session.photos / "1.txt").exists() else "q"
+        def cue(step):
+            (session.photos / "1.jpg").touch()
+            (session.photos / "view.txt").write_text("Move the page.")
+            (session.photos / "1.txt").write_text("tapped at: 102.1")
+        session.tell, session.say = cue, lambda words: None
+        with patch("ava_session.time.time", return_value=101), patch("ava_session.subprocess.run"):
+            self.assertTrue(session.step(dict(setup="Notebook.", say="Write.", truth=["x"], tests="line")))
+        self.assertEqual(session.key[-1]["photo"], 1)
+
+    def test_patience(self):
+        """A page that never fits the view can't hold up the second recording."""
+        session = self.session("patience", [])
+        said, now = [], [0.]
+        (session.photos / "view.txt").write_text("Part of your page may be out of view.")
+        def typed(seconds):
+            now[0] += 1
+            self.assertLess(now[0], 30, "still waiting")
+        session.typed, session.say, session.camera = typed, said.append, types.SimpleNamespace(poll=lambda: None)
+        with patch("ava_session.time.monotonic", lambda: now[0]):
+            self.assertEqual(session.ready("Notebook.", patience=25), "ready")
+        self.assertEqual(said[-1], "That's close enough. Let's start.")
+
+    def test_leftover_pairs(self):
+        session = self.session("resume", [])
+        for run in range(3):
+            feed = session.feed
+            (feed / "1.jpg").write_text(str(run))
+            (feed / "1.close.jpg").write_text("detail")
+            (feed / "1.txt").write_text(f"close-up: {feed}/1.close.jpg")
+            (feed / "2.jpg").write_text("unfinished")
+            session.plan_file.close()  # interrupted before it could drain the feed
+            session = self.session("resume")
+            self.assertEqual(len(session.key), run + 1)
+            photo = session.key[-1]["photo"]
+            self.assertEqual(photo, 2 * run + 1)
+            self.assertEqual((session.photos / "2.jpg").read_text(), "unfinished")
+            self.assertEqual(session.key[-1]["tests"], "extra")
+            self.assertEqual((session.photos / f"{photo}.jpg").read_text(), str(run))
+            self.assertEqual((session.photos / f"{photo}.txt").read_text(), f"close-up: {session.photos}/{photo}.close.jpg")
+
     def test_session(self):
         sys.path.insert(0, str(ROOT / "tests"))
         import ava_session as ava
@@ -2023,31 +3105,277 @@ class AvaSession(Case):
         (stubs / "say").write_text(f'#!/bin/sh\ncat >> "{self.data}/said"\n')
         (stubs / "afplay").write_text("#!/bin/sh\n")
         fake = stubs / "camera"   # a photo each time the test asks for one
-        fake.write_text('#!/bin/sh\nfor last; do :; done\necho "$MATHREPS_DATA" > "$last/../settings"\nexec sleep 60\n')
+        fake.write_text('#!/bin/sh\nfor last; do :; done\necho "$MATHLEET_DATA" > "$last/../settings"\necho $$ > "$last/pid"\nexec sleep 60\n')
         for f in stubs.iterdir(): f.chmod(0o755)
-        steps = [("One", [{"say": "Empty desk.", "lines": [], "truth": [], "tests": "no paper", "empty": True}, {"say": "Write.", "lines": ["x = 1"], "truth": ["x = 1"], "tests": "normal"},
+        steps = [("One", [{"say": "Empty desk.", "lines": [], "truth": [], "tests": "no paper", "empty": True}, {"say": "Write.", "lines": ["x = 1"], "truth": ["x = 1"], "tests": "normal", "setup": "Open your notebook."},
                           {"say": "Skip me.", "lines": [], "truth": ["x = 2"], "tests": "skipped"}, {"say": "Last.", "lines": [], "truth": ["x = 3"], "tests": "last"}])]
-        code = f"import sys, json; sys.path.insert(0, {str(ROOT / 'tests')!r}); import ava_session as a; a.time.time = lambda t=a.time.time: t() * 20; from pathlib import Path; a.Session(Path({str(self.data / 'out')!r}), json.loads({json.dumps(steps)!r}), [{str(fake)!r}]).run()"
+        code = f"""import sys, json
+sys.path.insert(0, {str(ROOT / 'tests')!r})
+import ava_session as a
+from pathlib import Path
+a.time.time = lambda t=a.time.time: t() * 20
+session = a.Session(Path({str(self.data / 'out')!r}), json.loads({json.dumps(steps)!r}), [{str(fake)!r}])
+poll = session.typed
+def typed(seconds):
+    Path({str(self.data / 'waiting')!r}).write_text(Path({str(self.data / 'said')!r}).read_text())
+    return poll(seconds)
+session.typed = typed
+session.run()
+"""
         p = subprocess.Popen([sys.executable, "-c", code], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env={**self.env, "PATH": f"{stubs}:{os.environ['PATH']}"})
-        said = lambda words: any(words in (self.data / "said").read_text() if (self.data / "said").exists() else False for _ in [0])
-        def until(words):
+        def until(words, count=1):
+            path = self.data / "waiting"   # Ava has finished speaking and is waiting for a tap
             end = time.monotonic() + 15
-            while not said(words) and time.monotonic() < end: time.sleep(0.05)
-            self.assertTrue(said(words), words)
+            while time.monotonic() < end:
+                if path.exists() and path.read_text().count(words) >= count: return
+                time.sleep(0.03)
+            self.fail(words)
         until("Good. No picture.")
         until("x equals one")
-        (self.data / "out/photos/1.txt").write_text("sent")
+        (self.data / "out/photos/1.jpg").touch()
+        (self.data / "out/photos/1.txt").write_text(f"tapped at: {time.time() * 20}")
         until("Skip me.")
         p.stdin.write("s\n"); p.stdin.flush()
         until("Last.")
         p.stdin.write("b\n"); p.stdin.flush()   # nothing to take again right after a skip: she only repeats herself
-        (self.data / "out/photos/2.txt").write_text("sent")
+        until("Last.", 2)
+        (self.data / "out/photos/2.jpg").touch()
+        (self.data / "out/photos/2.txt").write_text(f"tapped at: {time.time() * 20}")
+        p.wait(timeout=20)   # closing stdin would ask Ava to quit
         out, err = p.communicate(timeout=20)
         self.assertEqual((p.returncode, err), (0, ""))
         key = json.loads((self.data / "out/key.json").read_text(encoding="utf-8"))
         self.assertEqual([(k["photo"], k["tests"], k["truth"]) for k in key], [(None, "no paper", []), (1, "normal", ["x = 1"]), (None, "skipped", None), (2, "last", ["x = 3"])])
         self.assertFalse(Path((self.data / "out/settings").read_text().strip()).exists(), "its settings are cleaned up")
         self.assertNotIn("x = 3", out)   # the terminal shows only what has to be written
+
+    def test_filmed_report(self):
+        """Each request counts what was seen until the next one: a miss, a false tap and a lost second tap are all named."""
+        import recording_report
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            recording_report.filmed(["1 .5 .5 .9 1", "# prompt 10 laptop Scroll.", "# saw 12 tap .5 .01", "# prompt 20 tap Middle.", "# saw 22 tap .5 .2", "# prompt 30 tap Bottom.",
+                                     "# prompt 40 two Twice.", "# saw 42 tap .5 .2", "# prompt 50 light Move it.", "# saw 52 tap .5 .2", "# prompt 60 none Write."])
+        self.assertEqual(out.getvalue().splitlines(), ["On the laptop, none: 0 of 1 right", "One double tap: 1 of 2 right", "Two double taps: 0 of 1 right", "Ordinary work, none: 1 of 1 right",
+                                                      "Wrong:", "  laptop: Scroll. 1 seen, 0 asked for", "  tap: Bottom. 0 seen, 1 asked for", "  two: Twice. 1 seen, 2 asked for"])
+
+    def test_second(self):
+        """Eleven minutes by the clock: a bell never overlaps the next cue, a miss never holds it up, and every photo lands in its own stretch."""
+        import ava_session as ava
+        import recording_report
+        camera = self.data / "bin/deskshot"
+        camera.parent.mkdir()
+        camera.write_text('#!/bin/sh\nfor feed; do :; done\necho whole > "$feed/view.txt"\necho $$ > "$feed/pid"\nexec sleep 60\n')
+        camera.chmod(0o755)
+        now, n, said, bells, takes = [1000.], [0], [], [], []
+        def shot(feed, when, how="tapped at: "):
+            n[0] += 1
+            (feed / f"{n[0]}.jpg").touch()
+            (feed / f"{n[0]}.txt").write_text(f"{how}{when}" if how else "sent")
+            if not how: os.utime(feed / f"{n[0]}.txt", (when, when))
+        feed = lambda: next((self.data / "handwriting").glob("*/photos"))
+        def say(session, words):
+            said.append((now[0], words))
+            now[0] += len(words.split()) / 2.5   # 150 words a minute
+            if words == "Blue.": shot(session.feed, now[0])   # writing passed for a tap
+        def poll(session, seconds):
+            now[0] += seconds
+            if (session.feed / "take").exists():
+                (session.feed / "take").unlink()
+                takes.append(now[0])
+                shot(session.feed, now[0], "")
+            return "again" if "Take a break" in said[-1][1] else None
+        def bell():
+            bells.append(now[0])
+            if len(bells) % 4: shot(feed(), now[0] + 1)   # every fourth tap is missed
+        out = io.StringIO()
+        with patch.object(ava, "ROOT", self.data), patch.object(ava, "DATA", self.data), \
+             patch.object(ava, "time", types.SimpleNamespace(time=lambda: now[0], sleep=time.sleep, monotonic=time.monotonic)), \
+             patch.object(ava.Session, "say", say), patch.object(ava.Session, "typed", poll), patch.object(ava, "bell", bell), \
+             patch.object(sys, "argv", ["ava_session.py", "--second"]), contextlib.redirect_stdout(out):
+            ava.main()
+        folder = feed().parent
+        rows = json.loads((folder / "key.json").read_text())
+        kinds = lambda kind: [r for r in rows if r["tests"] == kind]
+        for part in (1, 2):
+            some = [r for r in rows if r["part"] == part]
+            self.assertLess(some[-1]["end"] - some[0]["start"], 345, "six minutes with the introduction")
+            self.assertEqual(len([r for r in some if r["tests"] == "tap"]), 18)
+        self.assertEqual([len(r["photos"]) for r in kinds("writing")], [0, 1, 0, 0, 0] * 2)
+        self.assertEqual([len(r["photos"]) for r in kinds("page")], [1, 1])
+        self.assertFalse(any(r["photos"] for r in kinds("moving")))
+        self.assertEqual([len(r["photos"]) for r in kinds("tap") + kinds("bare desk")], [int(i % 4 > 0) for i in range(1, 38)])
+        self.assertEqual([r["start"] for r in kinds("tap") + kinds("bare desk")], bells)
+        for a, b in zip(rows, rows[1:]): self.assertLessEqual(a["end"], b["start"] + 0.01)
+        for start, words in said:   # nothing is said while a tap is awaited
+            self.assertFalse(any(b < start < b + 4.9 for b in bells), words)
+        for words, wait in [(w, 3.5) for w in ava.TAPS] + ava.PEN: self.assertLess(len(words.split()) / 2.5, wait, words)
+        self.assertIsNone(re.search("[½⅓¼]", out.getvalue()), "too small to tell apart in a terminal")
+        self.assertIn("Tell Claude: the second recording is done.", out.getvalue())
+        (folder / "clock.txt").write_text("500\n")
+        (folder / "fingers-1.txt").write_text("1 0.5 0.5\n" + "".join(f"# gesture {b - 499} 0 0\n" for b in bells[:18]))
+        blind = self.run_("tests/recording_report.py", folder)
+        self.assertIn("Taps: 18 seen, 14 with a photo, of 18", blind)
+        self.assertIn("Taps: 0 seen, 13 with a photo, of 18", blind)
+        self.assertIn("1 photos, in 75 seconds", blind)
+        self.assertNotIn("black:", blind)
+        self.assertIn("black:", self.run_("tests/recording_report.py", folder, "--answers"))
+
+    def test_framing_refusals_and_resume(self):
+        """REQ-117. Run the real command twice. The stand-ins use text markers, never a camera or voice."""
+        programs = self.data / "bin"
+        programs.mkdir()
+        script = self.data / "tests/ava_session.py"
+        script.parent.mkdir()
+        shutil.copy(ROOT / "tests/ava_session.py", script)
+        (programs / "say").write_text('#!/bin/sh\ncat >> "$FIXTURE/said"\n')
+        (programs / "afplay").write_text('#!/bin/sh\necho bell >> "$FIXTURE/bells"\n')
+        (programs / "deskshot").write_text('''#!/bin/sh
+for folder; do :; done
+[ ! -f "$folder/pid" ] || exit 2
+sh -c 'echo child-stdout; echo child-stderr >&2; sleep 0.02'
+if [ "${folder##*/}" = photos ]; then
+    echo intro > "$folder/1.jpg"
+    echo sent > "$folder/1.txt"
+    echo '0.1	Put the notebook in view.' > "$folder/refused.txt"
+fi
+echo "$folder" > "$FIXTURE/feed"
+echo $$ > "$folder/pid"
+exec sleep 90
+''')
+        for p in programs.iterdir(): p.chmod(0o755)
+        env = {**self.env, "FIXTURE": str(self.data), "PATH": f"{programs}:{os.environ['PATH']}"}
+        def run(*args):
+            p = subprocess.Popen([sys.executable, script, *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, text=True, env=env)
+            self.addCleanup(lambda: p.communicate("q\n", timeout=10) if p.poll() is None else None)
+            return p
+        def read(name):
+            path = self.data / name
+            return path.read_text() if path.exists() else ""
+        def wait(name, words):
+            end = time.monotonic() + 8
+            while words not in read(name) and time.monotonic() < end: time.sleep(0.03)
+            self.assertIn(words, read(name))
+        def command(p, word):
+            p.stdin.write(word + "\n"); p.stdin.flush()
+        def stop(p):
+            out, err = p.communicate("q\n", timeout=10)
+            self.assertEqual((p.returncode, err), (0, ""))
+            self.assertNotIn("child-stdout", out)
+            return out
+
+        p = run()
+        wait("bells", "bell")
+        photos = Path(read("feed").strip())
+        folder = photos.parent
+        self.assertGreaterEqual((photos / "pid").stat().st_mtime_ns, (self.data / "feed").stat().st_mtime_ns,
+                                "pid announces that setup is finished")
+        command(p, "s")   # skip the 14-second empty-desk trial
+        wait("said", "open to a clean page")
+        time.sleep(2.2)   # a refusal identifies the newer camera even before its first view report
+        self.assertNotIn("Pick up your black pen", read("said"))
+        (photos / "view.txt").write_text("Move the notebook to the left.\n")
+        wait("said", "Move the notebook to the left.")
+        self.assertNotIn("Pick up your black pen", read("said"))
+        (photos / "view.txt").write_text("whole\n")
+        wait("said", "Pick up your black pen")
+        with (photos / "refused.txt").open("a") as f:
+            f.write("12.1\tTap on the page.\n12.5\tMove your hand"); f.flush()
+            wait("said", "Tap on the page.")
+            f.write(" away.\n")
+        wait("said", "Move your hand away.")
+        (photos / "2.jpg").write_text("original")
+        (photos / "2.txt").write_text("sent")
+        wait("said", "Write these two lines")
+        command(p, "b")
+        wait("said", "Put the last page back")
+        out = stop(p)   # an unfinished retake must leave the original answer intact
+        for words in ("Move the notebook to the left.", "Tap on the page.", "Move your hand away."):
+            self.assertEqual(out.count(words), 1)
+        key = lambda: json.loads((folder / "key.json").read_text())
+        before = key()
+        self.assertEqual([(k["tests"], k["photo"]) for k in before], [("extra", 1), ("no paper", None), ("normal", 2)])
+        plan = (folder / "plan.json").read_text()
+        lines = json.loads(plan)[1][1][0]["lines"]
+        (self.data / "said").write_text("")
+        (self.data / "bells").write_text("")
+        p = run("--resume", folder)
+        wait("said", "Write these two lines")
+        wait("bells", "bell")
+        wait("feed", "camera-")
+        feed = Path(read("feed").strip())
+        self.assertNotEqual(feed, photos)
+        (feed / "1.jpg").write_text("resumed")
+        (feed / "1.close.jpg").write_text("detail")
+        (feed / "1.txt").write_text(f"close-up: {feed}/1.close.jpg")
+        wait("said", "A clean page, and still the black pen")
+        out = stop(p)
+        self.assertNotIn("Tap on the page.", out)
+        self.assertNotIn("Pick up your black pen", out)
+        self.assertIn("\n        ".join(lines), out)
+        self.assertEqual((folder / "plan.json").read_text(), plan)
+        self.assertEqual(key()[:-1], before)
+        self.assertEqual((key()[-1]["photo"], key()[-1]["truth"]), (3, lines))
+        self.assertEqual([(photos / path).read_text() for path in ("1.jpg", "2.jpg", "3.jpg", "3.close.jpg", "3.txt")],
+                         ["intro\n", "original", "resumed", "detail", f"close-up: {photos.resolve()}/3.close.jpg"])
+
+
+class CameraCompare(Case):
+    def compare(self, interrupt=False):
+        import camera_compare as compare
+        cameras = [dict(id=k, name=k.upper(), kind=v) for k, v in
+                   [("face", "built in, faces you"), ("desk", "desk view"), ("usb", "webcam"), ("ios", "phone")]]
+        chosen = []
+        def deskshot(args, *, env, **kw):
+            settings = Path(env["MATHLEET_DATA"])
+            self.assertNotEqual(settings, self.data)
+            if args[1:] == ["--camera", "--json"]:
+                return subprocess.CompletedProcess(args, 0, json.dumps(cameras))
+            if args[1] == "--camera":
+                chosen.append(args[2])
+                (settings / "camera").write_text(args[2])
+            else:
+                self.assertIn("--whole", args)
+                self.assertIn("--tap", args)
+                device = (settings / "camera").read_text()
+                if device == "usb":
+                    if interrupt: raise KeyboardInterrupt
+                    raise subprocess.CalledProcessError(4, args, stderr="busy")
+                Path(args[-1]).write_text(device)
+            return subprocess.CompletedProcess(args, 0, "")
+        out = io.StringIO()
+        with patch.object(compare, "DATA", self.data), patch.object(compare.subprocess, "run", side_effect=deskshot), patch("builtins.input", return_value=""), contextlib.redirect_stdout(out):
+            if interrupt:
+                with self.assertRaises(KeyboardInterrupt): compare.main()
+            else: compare.main()
+        folder, = (self.data / "handwriting").glob("*-cameras")
+        self.assertIn(str(folder), out.getvalue())
+        return out.getvalue(), chosen, folder, json.loads((folder / "key.json").read_text())
+
+    def test_same_page(self):
+        out, chosen, folder, key = self.compare()
+        self.assertEqual(chosen, ["desk", "usb", "ios"])
+        self.assertFalse((self.data / "camera").exists())
+        for size in ("normal", "half size"):
+            lines = key["page"][size]
+            self.assertEqual(len(lines), 3)
+            for symbol in "½⅓¼²³+−": self.assertIn(symbol, "".join(lines))
+            for line in lines: self.assertIn(__import__("ava_session").shown(line), out)
+        desk, usb, phone = key["cameras"]
+        for row, device in ((desk, "desk"), (phone, "ios")):
+            self.assertEqual((folder / row["photo"]).read_text(), device)
+            self.assertEqual(row["name"], device.upper())
+        self.assertIn("busy", usb["error"])
+        self.assertIn("Tell Claude: the camera comparison is done.", out)
+
+    def test_interrupt(self):
+        choice = self.data / "camera"
+        choice.write_bytes(b"saved-id\nMy camera\n")
+        _, chosen, folder, key = self.compare(interrupt=True)
+        self.assertEqual(choice.read_bytes(), b"saved-id\nMy camera\n")
+        self.assertEqual(chosen, ["desk", "usb"])
+        self.assertEqual((folder / key["cameras"][0]["photo"]).read_text(), "desk")
 
 
 class Docs(Case):
@@ -2072,7 +3400,7 @@ class Org(Case):
         shutil.copy(ROOT / "app/org.sh", main / "app")
         shutil.copy(ROOT / "home/study.py", main / "home")
         shutil.copytree(ROOT / "docs/roles", main / "docs/roles")
-        (stub / "claude").write_text('#!/bin/sh\necho "$MATHREPS_ROLE $BEADS_ACTOR: $*"\n')
+        (stub / "claude").write_text('#!/bin/sh\necho "$MATHLEET_ROLE $BEADS_ACTOR: $*"\n')
         (stub / "claude").chmod(0o755)
         env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}"}
         def do(*args, code=0, **more):
@@ -2093,7 +3421,7 @@ class Org(Case):
         self.assertEqual(do("app/org.sh", "senior").strip(), f"senior senior: --resume {senior}")
         do("app/org.sh", "new", "senior")
         self.assertNotEqual((main / "org/senior.session").read_text().strip(), senior)
-        brief = do(sys.executable, "home/study.py", "brief", MATHREPS_ROLE="it")
+        brief = do(sys.executable, "home/study.py", "brief", MATHLEET_ROLE="it")
         self.assertIn("do NOT start the desk camera", brief)
         self.assertNotIn("Desk camera: read", brief)
 
@@ -2319,10 +3647,82 @@ class MyWeek(Case):
         good = {"key": key, "id": "p1", "pick": 2}
         self.assertEqual(ask("/myweek", good)[0], 403)
         for bad in ([], {}, {**good, "pick": "2"}, {**good, "pick": True}, {**good, "ok": True}, {"key": key, "id": "p1", "ok": 1}, {**good, "key": ["x"]}):
-            self.assertEqual(ask("/myweek", bad, X_MathReps="1")[0], 400, bad)
-        self.assertEqual(json.loads(ask("/myweek", good, X_MathReps="1")[1])["stage"], 2)
-        self.assertEqual(ask("/myweek", good, X_MathReps="1")[0], 409)
+            self.assertEqual(ask("/myweek", bad, X_MathLeet="1")[0], 400, bad)
+        self.assertEqual(json.loads(ask("/myweek", good, X_MathLeet="1")[1])["stage"], 2)
+        self.assertEqual(ask("/myweek", good, X_MathLeet="1")[0], 409)
         self.assertNotIn("watch", json.loads(ask("/myweek.json")[1])["now"]["problem"])   # on their own now
+
+
+class Division(unittest.TestCase):
+    # REQ-204, REQ-205: each checked step reveals only its new entries.
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        self.section = section
+        self.lesson = json.loads((ROOT / "algebra/sections/algebra-1-1.json").read_text())
+
+    def steps(self, kind, p, d, count):
+        steps = [{"kind": kind, "dividend": p, "divisor": d, "through": i,
+                  "do": "Fill the next part.", "legal": "Use the division rule"} for i in range(1, count + 1)]
+        self.lesson["examples"][0].update(answers=[], steps=steps)
+        return steps
+
+    def tables(self):
+        self.section.check(self.lesson)
+        return [s["table"] for s in self.section.page(self.lesson)["examples"][0]["steps"]]
+
+    def test_both_layouts(self):
+        for kind, count in (("long division", 9), ("synthetic division", 7)):
+            self.steps(kind, [1, -2, 5, -3], [1, -2], count)
+            tables = self.tables()
+            rows = {r["label"]: r["cells"] for r in tables[-1]["rows"]}
+            if kind == "long division":
+                self.assertEqual(rows["Quotient"], [None, "1", "0", "5"])
+                self.assertEqual(rows["Remainder"][-1], "7")
+            else:
+                self.assertEqual(rows["Result"], ["1", "0", "5", "7"])
+                self.assertEqual(rows["Multiply"], [None, "2", "0", "10"])
+            self.assertEqual(tables[-1]["answer"], "Quotient: $x^{2}+5$. Remainder: $7$.")
+            previous = {}
+            for t in tables:
+                row, start, length = t["new"]
+                filled = {(r, c): v for r, line in enumerate(t["rows"]) if line["label"] != "Dividend"
+                          for c, v in enumerate(line["cells"]) if v is not None}
+                self.assertEqual(filled.keys() - previous.keys(), {(row, c) for c in range(start, start + length)})
+                self.assertTrue(previous.items() <= filled.items())
+                previous = filled
+
+    def test_missing_powers_and_fractions(self):
+        for kind, d, count, result in (("long division", [2, -1], 9, [None, "1/2", "1/4", "1/8"]),
+                                       ("synthetic division", [1, "-1/2"], 7, ["1", "1/2", "1/4", "-7/8"])):
+            self.steps(kind, [1, 0, 0, -1], d, count)
+            rows = {r["label"]: r["cells"] for r in self.tables()[-1]["rows"]}
+            self.assertEqual(rows["Dividend"], ["1", "0", "0", "-1"])
+            self.assertEqual(rows.get("Quotient", rows.get("Result")), result)
+            if "Remainder" in rows:
+                self.assertEqual(rows["Remainder"][-1], "-7/8")
+
+    def test_non_linear_and_short_dividends(self):
+        for p, d, count, answer in (([1, 0, 0, 0, -1], [1, 0, -1], 9, "Quotient: $x^{2}+1$. Remainder: $0$."),
+                                    ([2, 1], [1, 1, 2], 2, "Quotient: $0$. Remainder: $2x+1$."),
+                                    ([2, 1], [-1], 6, "Quotient: $-2x-1$. Remainder: $0$.")):
+            self.steps("long division", p, d, count)
+            self.assertEqual(self.tables()[-1]["answer"], answer)
+
+    def test_refuses_bad_work(self):
+        for kind, d in (("synthetic division", [2, -4]), ("synthetic division", [1, 0, -1]), ("long division", [0])):
+            self.steps(kind, [1, -2, 5, -3], d, 7)
+            with self.assertRaisesRegex(SystemExit, "form x − c|nonzero divisor"):
+                self.section.check(self.lesson)
+        for change in ({"values": [8]}, {"through": 6}, {"dividend": [2, -2, 5, -3]}, {"divisor": [2, -4]}):
+            steps = self.steps("synthetic division", [1, -2, 5, -3], [1, -2], 7)
+            steps[-1].update(change)
+            with self.assertRaises(SystemExit):
+                self.section.check(self.lesson)
+        steps = self.steps("long division", [1, -2, 5, -3], [1, -2], 9)
+        steps[1]["values"] = [1, 2]  # the product should be x³ − 2x²
+        with self.assertRaises(SystemExit):
+            self.section.check(self.lesson)
 
 
 class Boxes(unittest.TestCase):
@@ -2336,6 +3736,36 @@ class Boxes(unittest.TestCase):
 
 
 class Lines(unittest.TestCase):
+    def test_complex_parts(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for eq in (r"\overline{3+4i}=3-4i", r"\operatorname{Re}(3+4i)=3",
+                   r"2\operatorname{Im}(\overline{3+4i})^2=32"):
+            self.assertTrue(lines.truth(eq, {}), eq)
+        self.assertEqual(lines.letters(r"\operatorname{Re}(z)+\operatorname{Im}(w)"), ["w", "z"])
+        for z, inside in ((2+2j, True), (2+3j, False), (2+4j, False)):
+            self.assertEqual(lines.truth("|z-2|<3", {"z": z}), inside)
+        self.assertIsNone(lines.same("|z|^2", "z^2"))  # real unless the problem says otherwise
+
+    def test_complex_lesson_lines(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        def check(a, b, domain="z w"):
+            section.honest(a, b, [], False, "step", {"complex": domain})
+        for letter in "zw":
+            check(f"|{letter}|^2", rf"{letter}\overline{{{letter}}}")
+            with self.assertRaisesRegex(SystemExit, "doesn't hold"):
+                check(f"|{letter}|^2", f"{letter}^2")
+        check(r"\overline{a+bi}+z", "a-bi+z")
+        check("|z-2|<3", r"(\operatorname{Re}(z)-2)^2+\operatorname{Im}(z)^2<9")
+        with self.assertRaisesRegex(SystemExit, "real"):
+            check("z<3", "z<3")
+        section.solved(r"\overline{z}=2+i", [{"z": "2-i"}], "paper", {"complex": "z"})
+        with self.assertRaisesRegex(SystemExit, "outside"):
+            section.solved("z=i", [{"z": "i"}], "paper", {"complex": "z", "given": "|z|>2"})
+        with self.assertRaisesRegex(SystemExit, "solves it too"):
+            section.solved(r"\operatorname{Re}(z)=0", [{"z": 0}], "paper", {"complex": "z"})
+
     def test_cancellation_domain(self):
         sys.path.insert(0, str(ROOT / "algebra"))
         import lines
@@ -2519,5 +3949,14 @@ class Kiro(unittest.TestCase):
                 draft.write_text(json.dumps(bad), encoding="utf-8")
                 self.assertRegex(kiro.check(draft), says)
 
+
+sys.path.insert(0, str(ROOT / "plan"))
+from test_section_lean import SectionLean  # noqa: E402
+from test_algebra_prove import Proofs  # noqa: E402
+from test_review import Review  # noqa: E402
+from test_stuck import Stuck  # noqa: E402
+from test_stuck_more import LessonLookBackChecks, LiveHelpQueue, TapHelp  # noqa: E402
+from test_skeptic import Skeptic  # noqa: E402
+from test_which import Which  # noqa: E402
 
 unittest.main()

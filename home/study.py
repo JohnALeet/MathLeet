@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Study plan for Math_Reps. The home page shows changes within a few seconds.
+"""Study plan for MathLeet. The home page shows changes within a few seconds.
 
   study.py left-off --topic T --problem HTML --warmup HTML [--stopped TEXT] [--graph FUNCTION] [--similar QUIZ]
                                    record the last problem, with a similar one to restart on
@@ -30,7 +30,7 @@ import os
 from datetime import date, datetime
 from pathlib import Path
 
-DATA = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data")
 FIELDS = ("course", "title", "method", "why", "reps", "drill")
 
 
@@ -68,7 +68,7 @@ def app_tasks():
     """For whoever works on the app itself: what is next in Beads. Nothing for a student, who has no .beads folder."""
     root = Path(__file__).resolve().parent.parent
     tasks = git_folder().parents[2] if (root / ".git").is_file() else root   # every folder of the project shares the main one's list
-    if not (tasks / ".beads").is_dir() or not shutil.which("bd") or os.environ.get("MATHREPS_DATA"):
+    if not (tasks / ".beads").is_dir() or not shutil.which("bd") or os.environ.get("MATHLEET_DATA"):
         return
     try:
         rows = lambda *a: json.loads(subprocess.run(["bd", *a, "--json", "--readonly"], cwd=root, capture_output=True, text=True, timeout=5, check=True).stdout) or []
@@ -130,23 +130,23 @@ if a.command not in ("show", "brief"):
 state = load()
 modules = state["modules"]
 notes = state.setdefault("notes", [])
-role = os.environ.get("MATHREPS_ROLE")   # set by app/org.sh
+role = os.environ.get("MATHLEET_ROLE")   # set by app/org.sh
 if a.command == "brief" and role:
-    print(f"You work on the Math_Reps app as: {role}. Your job is in docs/roles/{role}.md, and docs/roles/README.md says who does the rest.")
+    print(f"You work on the MathLeet app as: {role}. Your job is in docs/roles/{role}.md, and docs/roles/README.md says who does the rest.")
     print("- This replaces COACH.md's rules for starting: do NOT start the desk camera, `deskshot --next` or `plan/ask.py wait`, and never stop the ones that are running. Another Claude coaches the user.")
     print("- data/ is the user's private work: leave it alone.")
     app_tasks()
     raise SystemExit
 if a.command == "brief" and helper():
-    print("You are a Math_Reps helper: you work on the app, in your own copy of the code and on your own branch. Another Claude coaches the user from the main folder.")
+    print("You are a MathLeet helper: you work on the app, in your own copy of the code and on your own branch. Another Claude coaches the user from the main folder.")
     print("- This replaces COACH.md's rules for starting: do NOT start the desk camera, `deskshot --next` or `plan/ask.py wait`, and never stop the ones that are running.")
-    print("- Change files only in this folder. data/ is empty here on purpose: the user's own work stays in the main folder. Try things out with MATHREPS_DATA set to a temporary folder.")
+    print("- Change files only in this folder. data/ is empty here on purpose: the user's own work stays in the main folder. Try things out with MATHLEET_DATA set to a temporary folder.")
     print("- Commit to this branch when the tests pass. Don't merge it, push it or switch branches: when a task is ready, tell the user to ask the Claude in the main folder to merge this branch.")
     app_tasks()
     raise SystemExit
 if a.command == "brief":
     now, last, todo, exam = state.get("working_on"), state["last"], [m for m in modules if not m["done"]], state.get("exam")
-    print("Math_Reps memory from earlier sessions (follow COACH.md):")
+    print("MathLeet memory from earlier sessions (follow COACH.md):")
     print("- Desk camera: read COACH.md and start it on the user's first message, without being asked.")
     print("- Topics from the main menu: at the same time, run `python3 plan/ask.py wait` in the background (see the study skill).")
     app_tasks()

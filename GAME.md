@@ -1,6 +1,6 @@
 # Great Minds: the game version
 
-This branch is Math_Reps with a game built in. Everything the study version does is here too. The [README](README.md) describes that, and how the agents work.
+This branch is MathLeet with a game built in. Everything the study version does is here too. The [README](README.md) describes that, and how the agents work.
 
 **Resting for now.** Work goes into the study version until the helper does its job properly. Finished work from there is merged into this branch, never the other way round.
 

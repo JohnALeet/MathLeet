@@ -1,0 +1,436 @@
+{
+ "kind": "section",
+ "section": "17.1",
+ "topic": "Algebra of Recursive Sequences",
+ "skill": "turn a repeated update into a formula for any term",
+ "goal": "Find the term at index $n$ without listing all the earlier terms. Check that your formula starts at the right value and follows the update.",
+ "useful": {
+  "why": "An update tells you how to get one more term. A formula lets you go straight to the term you want.",
+  "when": "Look for an update that adds the same amount or multiplies by the same factor each time. If it does both, call the current value $x$ and try tracking $x+s$. Choose $s$ so that updating $x$ and then adding $s$ gives the same result as multiplying $x+s$ by the factor in the rule.",
+  "where": [
+   [
+    "Stockroom",
+    "You count 18 empty trays before the first delivery. Each delivery adds 6 trays and none leave. After $n$ deliveries you have $18+6n$ trays."
+   ],
+   [
+    "Folding paper",
+    "You start with one layer. Each fold puts one whole half of the stack over the other. Wherever all the layers overlap, you have $2^n$ layers after $n$ such folds."
+   ],
+   [
+    "Cooling",
+    "A room stays at 20 degrees. In a model, a cup starts at 68 degrees and its excess above room temperature halves each hour. After $n$ whole hours the excess is $48(1/2)^n$. Add 20 to get the cup's temperature."
+   ]
+  ],
+  "without": "To find term 80 by applying the update one step at a time, you would have to keep track of 80 separate moves."
+ },
+ "idea": "\\p{seed}{a_0=7}\\qquad\\p{rule}{a_{n+1}=a_n+4}\\qquad\\p{term}{a_n=7+4n}",
+ "inwords": "You start at 7 at index zero. Each move adds 4. At index $n$ you have made $n$ moves, so you have added $4n$ to 7. Throughout this lesson each update applies at every nonnegative integer index $n$.",
+ "pieces": [
+  {
+   "id": "seed",
+   "tex": "a_0=7",
+   "name": "starting value",
+   "means": "The term at index zero, before you make a move."
+  },
+  {
+   "id": "rule",
+   "tex": "a_{n+1}=a_n+4",
+   "name": "one update",
+   "means": "The instruction that takes you from index $n$ to index $n+1$."
+  },
+  {
+   "id": "change",
+   "tex": "4n",
+   "name": "change after $n$ moves",
+   "means": "What $n$ additions of 4 do to the starting value."
+  },
+  {
+   "id": "term",
+   "tex": "a_n=7+4n",
+   "name": "term formula",
+   "means": "A value you can compute from the index alone."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "change",
+   "from": [
+    "rule"
+   ],
+   "how": "Count the moves from zero to $n$. Each of the $n$ moves contributes 4."
+  },
+  {
+   "to": "term",
+   "from": [
+    "seed",
+    "change"
+   ],
+   "how": "Add the change $4n$ to the starting value 7."
+  }
+ ],
+ "back": [
+  {
+   "to": "seed",
+   "from": [
+    "term"
+   ],
+   "how": "Put zero in place of $n$: $7+4\\cdot0=7$."
+  },
+  {
+   "to": "rule",
+   "from": [
+    "term"
+   ],
+   "how": "Compare neighboring terms: $7+4(n+1)=(7+4n)+4$. The next term is the current one plus 4."
+  }
+ ],
+ "links": [
+  {
+   "to": "10.1",
+   "why": "A fixed addition makes an arithmetic sequence. Starting at index zero puts $n$ copies of the difference in term $n$."
+  },
+  {
+   "to": "10.3",
+   "why": "A fixed multiplier makes a geometric sequence. Sometimes the shifted terms are geometric even when the original terms are not."
+  },
+  {
+   "to": "11.3",
+   "why": "Checking index zero gives the base case. Checking that one update carries the formula from $n$ to $n+1$ gives the induction step."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Count additions from zero",
+   "problem": "Start with $a_0=7$ and use $a_{n+1}=a_n+4$ at every nonnegative integer $n$. The first move gives $7+4=11$ and the second gives $11+4=15$. After $n$ moves you have $7+4n$. Apply the update to that expression and find the index in the result.",
+   "answers": [],
+   "steps": [
+    {
+     "kind": "rewrite",
+     "do": "Keep the starting value separate from the additions.",
+     "before": "\\x{(7+4n)+4}",
+     "after": "\\x{7+(4n+4)}",
+     "legal": "regrouping additions keeps their value"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Write the last 4 as one more copy of 4.",
+     "before": "7+(4n+\\x{4})",
+     "after": "7+(4n+\\x{4\\cdot1})",
+     "legal": "multiplying by one leaves 4 unchanged"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Take out the common factor of 4.",
+     "before": "7+\\x{(4n+4\\cdot1)}",
+     "after": "7+\\x{4(n+1)}",
+     "legal": "both terms inside have a factor of 4",
+     "then": "The new index is $n+1$. The starting value, also called the seed, is already there before the first addition."
+    }
+   ],
+   "end": "At index zero, $7+4\\cdot0=7$, and one update gives $(7+4n)+4=7+4(n+1)$, the formula at the next index."
+  },
+  {
+   "title": "Count factors instead",
+   "problem": "Start with $b_0=5$ and use $b_{n+1}=2b_n$ at every nonnegative integer $n$. The next terms are $2\\cdot5=10$ and $2\\cdot10=20$. Each move supplies a factor of 2, so after $n$ moves you have $5\\cdot2^n$. What does one more doubling give?",
+   "answers": [],
+   "steps": [
+    {
+     "kind": "rewrite",
+     "do": "Group the new factor with the earlier twos.",
+     "before": "\\x{2(5\\cdot2^n)}",
+     "after": "\\x{5\\cdot(2^n\\cdot2)}",
+     "legal": "you may reorder and regroup factors"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Show how many twos the new factor adds.",
+     "before": "5\\cdot(2^n\\cdot\\x{2})",
+     "after": "5\\cdot(2^n\\cdot\\x{2^1})",
+     "legal": "the first power of 2 is 2"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Count the factors together.",
+     "before": "5\\cdot\\x{(2^n\\cdot2^1)}",
+     "after": "5\\cdot\\x{2^{n+1}}",
+     "legal": "multiplying powers of the same positive base adds their exponents"
+    }
+   ],
+   "end": "The formula $b_n=5\\cdot2^n$ gives $5\\cdot2^0=5$ at zero, and doubling it gives $5\\cdot2^{n+1}$ as required."
+  },
+  {
+   "title": "Find what doubles",
+   "problem": "Start with $c_0=-4$ and use $c_{n+1}=2c_n+5$ at every nonnegative integer $n$. The next terms are $2(-4)+5=-3$, $2(-3)+5=-1$, and $2(-1)+5=3$. What could you add to every term so the new values double? Call that number $s$ and the current original value $x$. The next shifted value is $2x+5+s$. Twice the current shifted value is $2(x+s)=2x+2s$. Subtract $2x$ from both expressions. You need $5+s=2s$, so subtracting $s$ gives $5=s$. Adding 5 to the first four terms gives $1,2,4,8$. Check the shift for any current value $x$.",
+   "answers": [],
+   "steps": [
+    {
+     "kind": "rewrite",
+     "do": "Group the two fives. The first belongs to the update. The second shifts its result.",
+     "before": "\\x{(2x+5)+5}",
+     "after": "\\x{2x+(5+5)}",
+     "legal": "the three terms are being added"
+    },
+    {
+     "kind": "evaluate",
+     "do": "Add the two fives.",
+     "before": "2x+\\x{(5+5)}",
+     "after": "2x+\\x{10}",
+     "legal": "two fives make ten"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Show the factor of 2 in ten.",
+     "before": "2x+\\x{10}",
+     "after": "2x+\\x{2\\cdot5}",
+     "legal": "twice five is ten"
+    },
+    {
+     "kind": "rewrite",
+     "do": "Take out the common 2.",
+     "before": "\\x{2x+2\\cdot5}",
+     "after": "\\x{2(x+5)}",
+     "legal": "distributing 2 gives both terms back",
+     "then": "The next shifted value is twice the current shifted value. The shifted seed is $-4+5=1$, so $c_n+5=1\\cdot2^n$. Subtract 5 to return to the original term: $c_n=2^n-5$."
+    }
+   ],
+   "end": "At zero you get $2^0-5=-4$, and one original update gives $2(2^n-5)+5=2\\cdot2^n-10+5=2^{n+1}-5$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "You have 13 counters at round zero. After every round you add 6 and remove none. How many do you have after two rounds?",
+   "move": "Name the count you want $t$. Start its equation with 13 and write one addition for each completed round.",
+   "lines": [
+    "t=13+6+6",
+    "t=13+\\x{2\\cdot6}",
+    "t=13+\\x{12}",
+    "t=\\x{25}"
+   ],
+   "answers": [
+    {
+     "t": "25"
+    }
+   ]
+  },
+  {
+   "problem": "Start at 34 at index zero and subtract 3 at every update. What is the change from term $n$ to term $n+1$? Use next minus current.",
+   "move": "You subtract the whole current term. Keep its parentheses while you open the parentheses in the next term.",
+   "lines": [
+    "(34-3(n+1))-(34-3n)",
+    "(34\\x{-3n-3})-(34-3n)",
+    "(34-3n-3)\\x{-34+3n}",
+    "\\x{-3}"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "Start at 12 at index zero and triple at every update. Evaluate the term formula at zero.",
+   "move": "Evaluate the power before multiplying. Its exponent counts the moves you have made.",
+   "lines": [
+    "12\\cdot3^0",
+    "12\\cdot\\x{1}",
+    "\\x{12}"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "At index zero you have 80. At each update you halve the current value. Use the term formula to find the value at index 3.",
+   "move": "Cube the factor, not the seed. The seed enters only once.",
+   "lines": [
+    "80\\left(\\frac{1}{2}\\right)^3",
+    "80\\x{\\left(\\frac{1}{8}\\right)}",
+    "\\x{10}"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "Start at 9 at index zero and use $x\\mapsto 2x-6$ at each update. Subtract 6 from each term. Write the next shifted value as a multiple of the current shifted value.",
+   "move": "The current shifted value is $x-6$. To get the next shifted value, update the original $x$ first, then subtract 6 from the result. Group the two subtractions.",
+   "lines": [
+    "(2x-6)-6",
+    "\\x{2x-(6+6)}",
+    "2x-\\x{12}",
+    "\\x{2(x-6)}"
+   ],
+   "answers": []
+  },
+  {
+   "problem": "Start at $-1$ at index zero and use $x\\mapsto 2x+4$ at each update. Adding 4 to each term gives a sequence starting at 3 that doubles. Find the original term $t$ at index 4.",
+   "move": "Write what the shifted term equals. The power of 2 belongs to $t+4$.",
+   "lines": [
+    "t+4=3\\cdot2^4",
+    "t+4=3\\cdot\\x{16}",
+    "t+4=\\x{48}",
+    "\\x{t=48-4}",
+    "t=\\x{44}"
+   ],
+   "answers": [
+    {
+     "t": "44"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "distribute",
+  "like-terms",
+  "factor-out",
+  "multiply-powers",
+  "both-add"
+ ],
+ "paper": [
+  {
+   "problem": "You start at 19 at index zero and add 8 at each update. Write an expression for the term at index 6, explain why it works, and find its value.",
+   "level": "easy",
+   "hints": [
+    "How many moves separate index zero and index 6?",
+    "Keep the starting 19 separate from the copies of 8."
+   ],
+   "check": [
+    "19+6\\cdot8",
+    "67"
+   ],
+   "answer": "Six moves add six copies of 8 to the starting 19, so $19+6\\cdot8=19+48=67$."
+  },
+  {
+   "problem": "You start at 6 at index zero and triple the term at each update. Write an expression for the term at index 4 using a power, explain your choice of exponent, and find the value of the term.",
+   "level": "easy",
+   "hints": [
+    "Does a move add a 3 or supply a factor of 3?",
+    "Write the factors beside the starting 6 before you multiply."
+   ],
+   "check": [
+    "6\\cdot3^4",
+    "486"
+   ],
+   "answer": "Four moves supply four factors of 3, so $6\\cdot3^4=6\\cdot81=486$."
+  },
+  {
+   "problem": "You start at 23 at index zero and subtract 7 at each update. The term at index $n$ is $23-7n$. What is the term after one more update? Write it in a form that shows the new index.",
+   "level": "medium",
+   "hints": [
+    "Which part of the expression stays fixed?",
+    "Group the amount already taken away with the amount taken away in this move."
+   ],
+   "check": [
+    "(23-7n)-7",
+    "23-7(n+1)"
+   ],
+   "answer": "$(23-7n)-7=23-(7n+7)=23-7(n+1)$."
+  },
+  {
+   "problem": "You start at 11 at index zero and use $x\\mapsto 3x-8$ at each update. A shifted term is the original term minus 4. What multiplier takes one shifted term to the next? Explain why it works.",
+   "level": "medium",
+   "hints": [
+    "Which subtraction belongs to the update, and which one shifts its result?",
+    "Combine the constants and look for the current shifted value inside a product."
+   ],
+   "check": [
+    "(3x-8)-4",
+    "3(x-4)"
+   ],
+   "answer": "$(3x-8)-4=3x-12=3(x-4)$. The shifted values triple."
+  },
+  {
+   "problem": "You start at 11 at index zero and use $x\\mapsto 3x-8$ at each update. The shifted terms, each 4 less than its original term, triple at each update. Write an expression for the original term at index 5, explain why it works, and find its value.",
+   "level": "medium",
+   "hints": [
+    "What is the shifted seed?",
+    "Once you have the shifted term at index 5, which operation returns it to the original scale?"
+   ],
+   "check": [
+    "(11-4)\\cdot3^5+4",
+    "1705"
+   ],
+   "answer": "The shifted seed is $11-4=7$. Five updates give a shifted value of $7\\cdot243=1701$. Add 4 to get $1705$."
+  },
+  {
+   "problem": "Two displays start at 14 and 12 at index zero. Both replace their reading $x$ by $f(x)=3x+7$ at every tick. How far apart are the readings after 9 ticks? Find the gap without computing either final reading.",
+   "level": "exam",
+   "functions": {
+    "f(x)": "3x+7"
+   },
+   "hints": [
+    "Which quantity do you need to carry from one tick to the next?",
+    "Write the two new readings with letters. Subtract the smaller from the larger and see which terms remain."
+   ],
+   "check": [
+    "f(f(f(f(f(f(f(f(f(14)))))))))-f(f(f(f(f(f(f(f(f(12)))))))))",
+    "39366"
+   ],
+   "answer": "If the readings are $u$ and $v$, their next difference is $(3u+7)-(3v+7)=3(u-v)$. The gap starts at 2 and triples, so after 9 ticks it is $2\\cdot19683=39366$.",
+   "think": {
+    "understand": [
+     "Before either display ticks, how much higher is the reading of 14 than the reading of 12?",
+     "Their starting gap is $14-12=2$. This is the quantity you want to follow."
+    ],
+    "plan": [
+     "Where will the two copies of $+7$ go when you compare the displays?",
+     "Subtract the updated readings. The two sevens cancel, so you can follow the gap alone."
+    ],
+    "carry": [
+     "Why can you use $3^9$ on the gap even though neither display just triples?",
+     "At every tick, $(3u+7)-(3v+7)=3(u-v)$. Each of the nine ticks supplies a factor of 3 to the gap."
+    ],
+    "look": [
+     "If the lower display started at 13 instead of 12, what would the gap be after 9 ticks?",
+     "The new gap starts at $14-13=1$. It becomes $3^9=19683$, half the gap you found."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "problem": "Start at 16 at index zero and add 3 at every update.",
+   "ask": "Which formula gives the original term at every index $n$?",
+   "choices": [
+    "$16+3(n+1)$",
+    "$16+3n$",
+    "$16\\cdot3^n$",
+    "$3+16n$"
+   ],
+   "right": 2,
+   "why": "At zero you need 16. After that you need one more 3 per move. Only $16+3n$ does both."
+  },
+  {
+   "kind": "choose",
+   "problem": "Start at 9 at index zero and double at every update.",
+   "ask": "Which expression gives the term at index 3?",
+   "choices": [
+    "$9\\cdot2^2$",
+    "$9+2\\cdot3$",
+    "$9\\cdot2^4$",
+    "$9\\cdot2^3$"
+   ],
+   "right": 4,
+   "why": "Write the index labels $0,1,2,3$. There are three moves between them, so the seed gets three factors of 2."
+  },
+  {
+   "kind": "method",
+   "problem": "Start at 8 at index zero and replace $x$ by $2x-3$ at each update. Which quantity should you track if you want its next value to be exactly twice its current value?",
+   "choices": [
+    "$x+3$",
+    "$x-6$",
+    "$x-3$",
+    "$2x$"
+   ],
+   "right": 3,
+   "why": "Subtract 3 from the next term: $(2x-3)-3=2x-6=2(x-3)$. The same shift appears inside the parentheses."
+  },
+  {
+   "kind": "choose",
+   "problem": "Start at $-2$ at index zero and replace $x$ by $2x+6$ at each update. You find $a_n+6=4\\cdot2^n$.",
+   "ask": "Which expression gives the original term?",
+   "choices": [
+    "$4\\cdot2^n-6$",
+    "$4\\cdot2^n$",
+    "$4\\cdot2^n+6$",
+    "$(4-6)\\cdot2^n$"
+   ],
+   "right": 1,
+   "why": "Subtract 6 after multiplying. As a check, the formula gives $-2$ at zero and $2$ at index one, just as the original update does."
+  }
+ ]
+}

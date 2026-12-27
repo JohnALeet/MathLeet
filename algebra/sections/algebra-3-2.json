@@ -1,0 +1,775 @@
+{
+ "kind": "section",
+ "section": "3.2",
+ "topic": "The Complex Plane",
+ "skill": "measure in the complex plane",
+ "goal": "place a complex number, follow its arrow, and use the picture to find a sum, a distance, or a quarter turn.",
+ "useful": {
+  "why": "The same number can tell you where a point is or how to get there. Its size tells you how far you would travel if you went straight there.",
+  "when": "Use the plane when a question asks where you finish, how far apart two numbers are, or what multiplying by $i$ does to a direction.",
+  "where": [
+   [
+    "Navigation",
+    "On a flat map, take east as right and north as up, with both axes in meters. If you walk 8 meters west and 6 north, your displacement is $-8+6i$. Its size tells you that you finish 10 meters from the start."
+   ],
+   [
+    "Drawing",
+    "A drawing uses square grid cells, with up positive. A handle sits at $5+2i$ relative to its pivot. Multiplying by $i$ places it at $-2+5i$ after a counterclockwise quarter turn about that pivot."
+   ],
+   [
+    "Measurement",
+    "Two instruments report the same signal on the same real and imaginary axes, in volts. If their readings are $6+i$ and $6-2i$, the size of their difference tells you that the readings are 3 volts apart."
+   ]
+  ],
+  "without": "Adding the lengths of two moves tells you how far you walked. It does not usually tell you how far you are from where you started."
+ },
+ "idea": "|\\p{number}{a+bi}|=\\p{length}{\\sqrt{a^2+b^2}}",
+ "inwords": "For real $a$ and $b$, put $a+bi$ at $(a,b)$. You can also draw it as the arrow from zero to that point. Its size is the length of the arrow. A size is never negative. It is zero only for zero, because both coordinates must then be zero.",
+ "pieces": [
+  {
+   "id": "number",
+   "tex": "\\p{number}{a+bi}",
+   "name": "the number",
+   "means": "In $a+bi$, $\\operatorname{Re}(a+bi)=a$ is the real part. $\\operatorname{Im}(a+bi)=b$ is the imaginary part: it is the coefficient of $i$, not the whole term $bi$."
+  },
+  {
+   "id": "point",
+   "tex": "\\p{point}{(a,b)}",
+   "name": "the point",
+   "means": "Read across first and up second. A negative coordinate sends you left or down."
+  },
+  {
+   "id": "arrow",
+   "tex": "\\p{arrow}{0\\to a+bi}",
+   "name": "the arrow",
+   "means": "Start at the origin and draw to the point."
+  },
+  {
+   "id": "length",
+   "tex": "\\p{length}{\\sqrt{a^2+b^2}}",
+   "name": "the size",
+   "means": "The straight distance from zero uses the same unit on both axes."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "number"
+   ],
+   "to": "point",
+   "how": "Read the real part as the horizontal coordinate and the coefficient of $i$ as the height."
+  },
+  {
+   "from": [
+    "point"
+   ],
+   "to": "arrow",
+   "how": "Put the tail at zero and the tip at your point."
+  },
+  {
+   "from": [
+    "arrow"
+   ],
+   "to": "length",
+   "how": "Square the horizontal and vertical changes, add, and take the nonnegative square root."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "arrow"
+   ],
+   "to": "point",
+   "how": "For an arrow starting at zero, read the coordinates of its tip."
+  },
+  {
+   "from": [
+    "point"
+   ],
+   "to": "number",
+   "how": "Keep the first coordinate and add $i$ times the second. Length alone cannot give you the point: $1$ and $i$ have the same length."
+  }
+ ],
+ "links": [
+  {
+   "to": "3.1",
+   "why": "Adding real parts and imaginary parts separately is what lets you follow one arrow with another. The turn uses $i^2=-1$."
+  },
+  {
+   "to": "0.5",
+   "why": "A length is nonnegative, so you take the nonnegative square root of the sum of the squares."
+  },
+  {
+   "to": "5.4",
+   "why": "A circle consists of all points at one fixed positive distance from one center. You can measure that distance by subtracting the center and taking the size."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Across, then up or down",
+   "problem": "Place $A=2+i$, $B=-3+2i$, $C=-2-3i$, $D=3-i$, $F=-4$, and $G=3i$. For $B$, write its horizontal coordinate $x$ and height $y$.",
+   "answers": [
+    {
+     "x": "-3",
+     "y": "2"
+    }
+   ],
+   "graph": {
+    "plane": "complex",
+    "complex": "z",
+    "x": [
+     -5,
+     4
+    ],
+    "y": [
+     -4,
+     4
+    ],
+    "points": [
+     {
+      "name": "A",
+      "value": "2+i"
+     },
+     {
+      "name": "B",
+      "value": "-3+2i"
+     },
+     {
+      "name": "C",
+      "value": "-2-3i"
+     },
+     {
+      "name": "D",
+      "value": "3-i"
+     },
+     {
+      "name": "F",
+      "value": "-4"
+     },
+     {
+      "name": "G",
+      "value": "3i"
+     }
+    ],
+    "arrows": [
+     {
+      "to": "B",
+      "add": "-3+2i"
+     }
+    ],
+    "caption": "From zero, go right and up for $A$, left and up for $B$, left and down for $C$, and right and down for $D$. For $F$ go only left. For $G$ go only up."
+   },
+   "steps": [
+    {
+     "do": "Read how far across to go for $B$.",
+     "kind": "evaluate",
+     "before": "x=\\x{\\operatorname{Re}(-3+2i)} \\\\ y=\\operatorname{Im}(-3+2i)",
+     "after": "x=\\x{-3} \\\\ y=\\operatorname{Im}(-3+2i)",
+     "legal": "the real part is the horizontal coordinate"
+    },
+    {
+     "do": "Read the height.",
+     "kind": "evaluate",
+     "before": "x=-3 \\\\ y=\\x{\\operatorname{Im}(-3+2i)}",
+     "after": "x=-3 \\\\ y=\\x{2}",
+     "legal": "the vertical coordinate is the real coefficient of $i$",
+     "then": "The height is $2$, not $2i$. The $i$ tells you which axis to use."
+    }
+   ],
+   "end": "Check by rebuilding the number at the tip: $x+yi=-3+2i$."
+  },
+  {
+   "title": "Measure the diagonal",
+   "problem": "Find the length $d$ of the arrow for $3+4i$.",
+   "given": "d\\ge 0",
+   "answers": [
+    {
+     "d": "5"
+    }
+   ],
+   "graph": {
+    "plane": "complex",
+    "complex": "z",
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     -1,
+     5
+    ],
+    "points": [
+     {
+      "name": "H",
+      "value": "3"
+     },
+     {
+      "name": "T",
+      "value": "3+4i"
+     }
+    ],
+    "arrows": [
+     {
+      "to": "H",
+      "add": "3"
+     },
+     {
+      "from": "H",
+      "to": "T",
+      "add": "4i"
+     },
+     {
+      "to": "T",
+      "add": "3+4i"
+     }
+    ],
+    "caption": "The two short sides meet at $H$. You want the longest side, straight from zero to $T$. Going by way of $H$ would measure a different trip."
+   },
+   "steps": [
+    {
+     "do": "Write the right triangle rule for the diagonal.",
+     "kind": "rewrite",
+     "before": "\\x{d=|3+4i|}",
+     "after": "\\x{d^2=3^2+4^2}",
+     "legal": "the legs are perpendicular with lengths 3 and 4, and $d$ is nonnegative",
+     "then": "The vertical side measures 4 units. Squaring $4i$ would square the number on the axis instead of the length of the side."
+    },
+    {
+     "do": "Square the leg lengths.",
+     "kind": "evaluate",
+     "before": "d^2=\\x{3^2}+\\x{4^2}",
+     "after": "d^2=\\x{9}+\\x{16}",
+     "legal": "each square multiplies a real length by itself"
+    },
+    {
+     "do": "Add the squares.",
+     "kind": "evaluate",
+     "before": "d^2=\\x{9+16}",
+     "after": "d^2=\\x{25}",
+     "legal": "9 and 16 add to 25"
+    },
+    {
+     "do": "Read the length.",
+     "kind": "evaluate",
+     "before": "\\x{d^2=25}",
+     "after": "\\x{d=5}",
+     "legal": "$d$ is a length, and 5 is the nonnegative number whose square is 25"
+    }
+   ],
+   "end": "Check the original length against the triangle: $5^2=3^2+4^2$, while the route of length $3+4=7$ goes around the corner."
+  },
+  {
+   "title": "Start the next arrow at the first tip",
+   "problem": "Follow $4+i$ with $-2+3i$. Where do you finish?",
+   "answers": [],
+   "graph": {
+    "plane": "complex",
+    "complex": "z",
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     -1,
+     5
+    ],
+    "points": [
+     {
+      "name": "A",
+      "value": "4+i"
+     },
+     {
+      "name": "B",
+      "value": "2+4i"
+     }
+    ],
+    "arrows": [
+     {
+      "to": "A",
+      "add": "4+i"
+     },
+     {
+      "from": "A",
+      "to": "B",
+      "add": "-2+3i"
+     },
+     {
+      "to": "B",
+      "add": "2+4i"
+     }
+    ],
+    "caption": "At $A$, go left 2 and up 3. The arrow straight from zero to $B$ has the same endpoint as the two moves."
+   },
+   "steps": [
+    {
+     "do": "Put the two horizontal moves together and the two vertical moves together.",
+     "kind": "rewrite",
+     "before": "\\x{(4+i)+(-2+3i)}",
+     "after": "\\x{(4-2)+(1+3)i}",
+     "legal": "real parts add along the horizontal axis and coefficients of $i$ add along the vertical axis"
+    },
+    {
+     "do": "Read the new horizontal position.",
+     "kind": "evaluate",
+     "before": "\\x{(4-2)}+(1+3)i",
+     "after": "\\x{2}+(1+3)i",
+     "legal": "moving 2 left from 4 leaves 2"
+    },
+    {
+     "do": "Read the new height.",
+     "kind": "evaluate",
+     "before": "2+\\x{(1+3)}i",
+     "after": "2+\\x{4}i",
+     "legal": "moving 3 up from 1 reaches 4"
+    }
+   ],
+   "end": "Check by taking away the first move: $(2+4i)-(4+i)=-2+3i$, the second arrow you were given."
+  },
+  {
+   "title": "Measure between two tips",
+   "problem": "Find the distance between $z=1+2i$ and $w=4-2i$. Start at $w$.",
+   "answers": [],
+   "graph": {
+    "plane": "complex",
+    "complex": "z",
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     -3,
+     3
+    ],
+    "points": [
+     {
+      "name": "W",
+      "value": "4-2i"
+     },
+     {
+      "name": "Z",
+      "value": "1+2i"
+     },
+     {
+      "name": "H",
+      "value": "1-2i"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "W",
+      "to": "H",
+      "add": "-3"
+     },
+     {
+      "from": "H",
+      "to": "Z",
+      "add": "4i"
+     },
+     {
+      "from": "W",
+      "to": "Z",
+      "add": "-3+4i"
+     }
+    ],
+    "caption": "Read the arrow from $W$ to $Z$: left 3 and up 4. Moving the tail to zero without changing those moves leaves the length unchanged."
+   },
+   "steps": [
+    {
+     "do": "Subtract the starting coordinates from the ending coordinates.",
+     "kind": "rewrite",
+     "before": "|\\x{(1+2i)-(4-2i)}|",
+     "after": "|\\x{(1-4)+(2-(-2))i}|",
+     "legal": "the arrow that takes you from $w$ to $z$ must add to $w$ to give $z$, so its displacement is $z-w$",
+     "then": "The bars measure that arrow. The distance between the tips is $|z-w|$."
+    },
+    {
+     "do": "Find each change.",
+     "kind": "evaluate",
+     "before": "|\\x{(1-4)}+\\x{(2-(-2))}i|",
+     "after": "|\\x{-3}+\\x{4}i|",
+     "legal": "1 is 3 left of 4, and 2 is 4 above $-2$"
+    },
+    {
+     "do": "Measure the displacement.",
+     "kind": "rewrite",
+     "before": "\\x{|-3+4i|}",
+     "after": "\\x{\\sqrt{(-3)^2+4^2}}",
+     "legal": "the displacement has perpendicular components and its length is nonnegative"
+    },
+    {
+     "do": "Square the real components.",
+     "kind": "evaluate",
+     "before": "\\sqrt{\\x{(-3)^2}+\\x{4^2}}",
+     "after": "\\sqrt{\\x{9}+\\x{16}}",
+     "legal": "a negative number times itself is positive, as is a positive number times itself"
+    },
+    {
+     "do": "Add under the root.",
+     "kind": "evaluate",
+     "before": "\\sqrt{\\x{9+16}}",
+     "after": "\\sqrt{\\x{25}}",
+     "legal": "9 and 16 add to 25"
+    },
+    {
+     "do": "Take the root.",
+     "kind": "evaluate",
+     "before": "\\x{\\sqrt{25}}",
+     "after": "\\x{5}",
+     "legal": "5 is nonnegative and its square is 25"
+    }
+   ],
+   "end": "Check by going back: $(4-2i)-(1+2i)=3-4i$, which has the same length, $5$."
+  },
+  {
+   "title": "Turn the same arrow four times",
+   "problem": "Start at $2+3i$. Multiply by $i$ four times, marking the tip after each turn about zero.",
+   "answers": [],
+   "graph": {
+    "plane": "complex",
+    "complex": "z",
+    "x": [
+     -4,
+     4
+    ],
+    "y": [
+     -4,
+     4
+    ],
+    "points": [
+     {
+      "name": "A",
+      "value": "2+3i"
+     },
+     {
+      "name": "B",
+      "value": "-3+2i"
+     },
+     {
+      "name": "C",
+      "value": "-2-3i"
+     },
+     {
+      "name": "D",
+      "value": "3-2i"
+     }
+    ],
+    "arrows": [
+     {
+      "to": "A",
+      "add": "2+3i"
+     },
+     {
+      "to": "B",
+      "add": "-3+2i"
+     },
+     {
+      "to": "C",
+      "add": "-2-3i"
+     },
+     {
+      "to": "D",
+      "add": "3-2i"
+     }
+    ],
+    "caption": "Keep the tail at zero. Follow the tips from $A$ to $B$, $C$, $D$, and back to $A$. Each tip is one counterclockwise quarter turn from the last."
+   },
+   "steps": [
+    {
+     "do": "Work from the innermost product. Multiply both parts by $i$.",
+     "kind": "expand",
+     "before": "i(i(i(\\x{i(2+3i)})))",
+     "after": "i(i(i(\\x{2i+3i^2})))",
+     "legal": "multiplication distributes over addition"
+    },
+    {
+     "do": "Use the square of $i$.",
+     "kind": "plug in",
+     "before": "i(i(i(2i+3\\x{i^2})))",
+     "after": "i(i(i(2i+3\\x{(-1)})))",
+     "legal": "the defining rule is $i^2=-1$"
+    },
+    {
+     "do": "Work out the new real part.",
+     "kind": "evaluate",
+     "before": "i(i(i(2i\\x{+3(-1)})))",
+     "after": "i(i(i(2i\\x{-3})))",
+     "legal": "adding $3(-1)$ is adding $-3$"
+    },
+    {
+     "do": "Read the first new tip, real part first.",
+     "kind": "rewrite",
+     "before": "i(i(i(\\x{2i-3})))",
+     "after": "i(i(i(\\x{-3+2i})))",
+     "legal": "you can add $2i$ and $-3$ in either order",
+     "then": "Right 2 became up 2. Up 3 became left 3. For any real $a,b$, the same multiplication gives $i(a+bi)=ai+bi^2=-b+ai$. So $(a,b)$ becomes $(-b,a)$."
+    },
+    {
+     "do": "Turn the tip $(-3,2)$ once more.",
+     "kind": "evaluate",
+     "before": "i(i(\\x{i(-3+2i)}))",
+     "after": "i(i(\\x{-2-3i}))",
+     "legal": "the new horizontal coordinate is the negative of 2 and the new height is $-3$"
+    },
+    {
+     "do": "Turn the tip $(-2,-3)$.",
+     "kind": "evaluate",
+     "before": "i(\\x{i(-2-3i)})",
+     "after": "i(\\x{3-2i})",
+     "legal": "the negative of the old height is 3 and the old horizontal coordinate is $-2$"
+    },
+    {
+     "do": "Make the fourth turn.",
+     "kind": "evaluate",
+     "before": "\\x{i(3-2i)}",
+     "after": "\\x{2+3i}",
+     "legal": "the negative of the old height is 2 and the old horizontal coordinate is 3"
+    }
+   ],
+   "end": "Check the four multiplications together: $i^4=(-1)^2=1$, so the original arrow must come back."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the height of $-7-i$.",
+   "answers": [],
+   "lines": [
+    "\\operatorname{Im}(-7-i)",
+    "\\operatorname{Im}(-7\\x{+(-1)i})",
+    "-1"
+   ],
+   "move": "You need the coefficient of $i$. Write the hidden coefficient before you read it."
+  },
+  {
+   "problem": "Measure $-9i$ from zero.",
+   "answers": [],
+   "lines": [
+    "|-9i|",
+    "\\x{\\sqrt{0^2+(-9)^2}}",
+    "\\sqrt{81}",
+    "9"
+   ],
+   "move": "There is no horizontal part. Use zero for that coordinate and keep the minus inside the square."
+  },
+  {
+   "problem": "From the origin on a flat square grid, you walk twelve units right and five down. How far are you from the origin?",
+   "answers": [
+    {
+     "d": "13"
+    }
+   ],
+   "lines": [
+    "d=|12-5i|",
+    "d=\\x{\\sqrt{12^2+(-5)^2}}",
+    "d=\\sqrt{144+25}",
+    "d=\\sqrt{169}",
+    "d=13"
+   ],
+   "move": "The bars ask for the straight distance. The 12 units right and 5 units down form perpendicular legs, so square the two coordinates, add, and take the nonnegative square root."
+  },
+  {
+   "problem": "Follow $-6+2i$ with $6+5i$. Find the endpoint.",
+   "answers": [],
+   "lines": [
+    "(-6+2i)+(6+5i)",
+    "\\x{(-6+6)+(2+5)i}",
+    "0+7i",
+    "7i"
+   ],
+   "move": "The horizontal moves undo each other. Group them before you add the heights."
+  },
+  {
+   "problem": "Measure the distance from $-4-3i$ to $-4+5i$.",
+   "answers": [],
+   "lines": [
+    "|(-4+5i)-(-4-3i)|",
+    "|\\x{(-4-(-4))+(5-(-3))i}|",
+    "|0+8i|",
+    "8"
+   ],
+   "move": "The real parts match, so the points are one above the other. Subtract the starting height with its sign."
+  },
+  {
+   "problem": "Turn $-5+2i$ a quarter turn counterclockwise about zero.",
+   "answers": [],
+   "lines": [
+    "i(-5+2i)",
+    "\\x{-5i+2i^2}",
+    "-5i-2",
+    "-2-5i"
+   ],
+   "move": "Multiply by $i$. Let it reach both parts before you use $i^2=-1$."
+  }
+ ],
+ "rewrites": [
+  "distribute",
+  "minus-parens",
+  "like-terms",
+  "root-of-square"
+ ],
+ "paper": [
+  {
+   "problem": "Give the height of the point for $8-6i$.",
+   "level": "easy",
+   "check": [
+    "\\operatorname{Im}(8-6i)",
+    "-6"
+   ],
+   "hints": [
+    "Which term tells you to move vertically?",
+    "Read the signed coefficient of $i$, rather than the whole term."
+   ],
+   "answer": "The height is $-6$, so you go down 6."
+  },
+  {
+   "problem": "Measure the arrow for $7-24i$.",
+   "level": "easy",
+   "check": [
+    "|7-24i|",
+    "25"
+   ],
+   "hints": [
+    "Draw the horizontal and vertical legs.",
+    "Add the squares of the leg lengths before taking the root."
+   ],
+   "answer": "$\\sqrt{49+576}=25$"
+  },
+  {
+   "problem": "You start at $-8+i$ and move by $3-7i$. Give the endpoint.",
+   "level": "medium",
+   "check": [
+    "(-8+i)+(3-7i)",
+    "-5-6i"
+   ],
+   "hints": [
+    "Start the second arrow at the given point.",
+    "Keep a separate total for the horizontal moves and the vertical moves."
+   ],
+   "answer": "$-5-6i$"
+  },
+  {
+   "problem": "How far apart are $-5+4i$ and $3-2i$?",
+   "level": "medium",
+   "check": [
+    "|(3-2i)-(-5+4i)|",
+    "10"
+   ],
+   "hints": [
+    "Find the move from the first tip to the second.",
+    "The real coordinates have opposite signs. Count the whole horizontal gap across zero."
+   ],
+   "answer": "The displacement is $8-6i$, so the distance is $\\sqrt{64+36}=10$."
+  },
+  {
+   "problem": "Turn $-7-4i$ counterclockwise through one quarter turn about zero. Give its new position.",
+   "level": "medium",
+   "check": [
+    "i(-7-4i)",
+    "4-7i"
+   ],
+   "hints": [
+    "Track what happens to a move to the left and a move down.",
+    "Distribute $i$ to both terms, then replace $i^2$ with $-1$."
+   ],
+   "answer": "$-7i-4i^2=4-7i$"
+  },
+  {
+   "problem": "A point $t$ on the real axis is as far from $-2+6i$ as it is from $8+4i$. Find $t$.",
+   "level": "exam",
+   "check": "|t-(-2+6i)|=|t-(8+4i)|",
+   "answers": [
+    {
+     "t": "2"
+    }
+   ],
+   "hints": [
+    "Sketch both trips starting at $(t,0)$. Which leg of each trip has a known length?",
+    "Compare the squared lengths. Look for a term that disappears when you expand."
+   ],
+   "answer": "$(t+2)^2+36=(t-8)^2+16$ gives $4t+40=-16t+80$, so $t=2$.",
+   "think": {
+    "understand": [
+     "From $(t,0)$, how far up must you go to reach the height of $-2+6i$? How far up for $8+4i$?",
+     "You start at height zero in both cases. The vertical legs measure 6 and 4."
+    ],
+    "plan": [
+     "How could you compare the trips to $-2+6i$ and $8+4i$ without finding either square root?",
+     "Use the two right triangles. Their squared lengths must match."
+    ],
+    "carry": [
+     "Why does matching $(t+2)^2+36$ to $(t-8)^2+16$ enforce the original condition?",
+     "These are squared distances. Both distances are nonnegative, so equal squares give equal distances."
+    ],
+    "look": [
+     "From $t=2$, what two arrows check the result without expanding either square in $t$?",
+     "The arrows are $-4+6i$ and $6+4i$. Both lengths are $\\sqrt{52}$ because their leg lengths are 4 and 6 in opposite orders."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which point do you mark?",
+   "problem": "$-6+4i$",
+   "choices": [
+    "$(4,-6)$",
+    "$(-6,4i)$",
+    "$(-6,4)$",
+    "$(6,-4)$"
+   ],
+   "right": 3,
+   "why": "Go left 6 and up 4. Both coordinates are real numbers."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value measures the straight arrow?",
+   "problem": "$|5-12i|$",
+   "choices": [
+    "$17$",
+    "$13$",
+    "$\\sqrt{25-144}$",
+    "$169$"
+   ],
+   "right": 2,
+   "why": "The leg lengths are 5 and 12. Their squares add to 169, so the straight length is 13."
+  },
+  {
+   "kind": "method",
+   "problem": "You want the arrow starting at $u=2-3i$ and ending at $v=-4+i$. Which expression gives its displacement, with that direction?",
+   "choices": [
+    "$u-v$",
+    "$|v-u|$",
+    "$u+v$",
+    "$v-u$"
+   ],
+   "right": 4,
+   "why": "Adding $v-u$ to the starting point $u$ brings you to $v$. Taking its size would lose the direction."
+  },
+  {
+   "kind": "choose",
+   "ask": "What is the size of the sum?",
+   "problem": "$z=6i$, $w=-8i$",
+   "choices": [
+    "$14$",
+    "$-2$",
+    "$2$",
+    "$2i$"
+   ],
+   "right": 3,
+   "why": "The arrows point opposite ways. Their sum is $-2i$, whose length is 2. Adding the lengths instead would give 14."
+  },
+  {
+   "kind": "choose",
+   "ask": "Where does the tip land after one counterclockwise quarter turn about zero?",
+   "problem": "$1-6i$",
+   "choices": [
+    "$6+i$",
+    "$-6-i$",
+    "$-6+i$",
+    "$-1+6i$"
+   ],
+   "right": 1,
+   "why": "The move down 6 becomes a move right 6. The move right 1 becomes a move up 1."
+  }
+ ]
+}

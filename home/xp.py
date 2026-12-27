@@ -17,7 +17,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-DATA = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data")
 BY_TYPE = (100, 70, 50, 40)
 # The same ten steps as the hands on the main menu.
 RANKS = ("Counter", "Earth Measurer", "Planet Pacer", "Apple Watcher", "Comet Caller", "Planet Finder", "Light Reader", "Space Bender", "Galaxy Chaser", "Wave Listener")

@@ -72,7 +72,7 @@ SIGNS = {"pm": "±", "ne": "≠", "neq": "≠", "le": "≤", "leq": "≤", "ge":
          "int": "∫", "sum": "∑", "prod": "∏", "land": "∧", "wedge": "∧", "lor": "∨", "vee": "∨", "neg": "¬", "lnot": "¬", "in": "∈", "notin": "∉", "cup": "∪", "cap": "∩", "subseteq": "⊆",
          "forall": "∀", "exists": "∃", "perp": "⊥", "angle": "∠", "pi": "π", "theta": "θ", "Delta": "Δ", "epsilon": "ε", "varepsilon": "ε", "infty": "∞", "partial": "∂", "nabla": "∇",
          "R": "ℝ", "Z": "ℤ", "N": "ℕ", "Q": "ℚ", "C": "ℂ", "emptyset": "∅", "varnothing": "∅", "sqrt": "√"}
-VOICE = os.environ.get("MATHREPS_VOICE", "Ava (Premium)")
+VOICE = os.environ.get("MATHLEET_VOICE", "Ava (Premium)")
 FUNCTIONS = {n: getattr(math, n) for n in ("sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "exp", "log", "sqrt", "floor", "ceil")}
 FUNCTIONS["abs"] = abs
 FUNCTIONS["factorial"] = lambda n: math.factorial(round(n))
@@ -168,7 +168,7 @@ def prepare_plot(v, slots):
 
 def record(text, path):
     """Speak text into an audio file with VOICE and return it as a data URI. The same words are only ever recorded once."""
-    kept = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "cache" / "voice" / f"{hashlib.sha256(f'{VOICE} 150 -2 {text}'.encode()).hexdigest()}.m4a"
+    kept = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "cache" / "voice" / f"{hashlib.sha256(f'{VOICE} 150 -2 {text}'.encode()).hexdigest()}.m4a"
     if kept.is_file():
         os.utime(kept)
         return "data:audio/mp4;base64," + base64.b64encode(kept.read_bytes()).decode()
@@ -304,11 +304,12 @@ def brief_card(item, n, folder):
     if hints:
         hints += f'<p class="ask"><span>Want a hint?</span> <button class="more">Show a hint</button></p>{AGAIN if here else ""}'
     start = f'<div class="spot"><strong>{SPOT[item["status"]]}</strong>{spot["math"]}<p>{spot["text"]}</p></div>' if spot else ""
+    look = f'<details class="use look"><summary>One more look, if you like</summary><p>{item["look"]}</p></details>' if item.get("look") else ""
     use = f'<div class="use"><strong>Why it’s useful:</strong> {item["useful"]}</div>' if item.get("useful") else ""
     why = (f'<a class="see" href="{lesson}.html">Show me why: every step, with a picture →</a>' if lesson and (folder / f"{lesson}.html").is_file()
            else '<p class="lead">Want every step, a picture and the rest? Say “show me why”.</p>')
     return (f'<section id="p{n}" class="pick lines {item["status"]}{" here" if here else ""}"><header><span class="wrote">{TAPPED if here else ""}{item["math"]}</span>'
-            f'<span class="note">{STATUS[item["status"]]} {item.get("note") or item["status"]}</span></header>{f"""<ol class="wrote">{rows}</ol>""" if rows else ""}{start}{use}{hints}{why}</section>')
+            f'<span class="note">{STATUS[item["status"]]} {item.get("note") or item["status"]}</span></header>{f"""<ol class="wrote">{rows}</ol>""" if rows else ""}{start}{use}{hints}{look}{why}</section>')
 
 
 def library_cards(names, library, symbols):
@@ -415,9 +416,20 @@ def prepare_play(play):
         l["tex"] = f"${l.get('tex', name)}$"
 
 
+def check_look(question, status, lines):
+    need(status == "holds" and lines and all(x.get("status") == "holds" for x in lines),
+         "look is for a finished problem where every line holds")
+    need(isinstance(question, str) and re.fullmatch(r"[^?]+\?", question.strip()),
+         "look needs one question")
+
+
 def prepare(lesson, library):
     """Check that every facet is there and complete, and put the pieces together."""
     work = lesson.get("work", {}).get("items", [])
+    need(sum("look" in item for item in work) <= 1, "offer at most one look back on the page")
+    for item in work:
+        if "look" in item:
+            check_look(item["look"], item.get("status"), item.get("lines"))
     tapped = [i for i in work if i.get("here")]
     need(len(tapped) < 2, "only one problem can be the one that was tapped")
     lines = tapped[0].get("lines", []) if tapped else []
@@ -600,7 +612,7 @@ def solved(items, uses, data, now):
 
 def collect(items, out, uses=None):
     """Keep everything on a check page that doesn't hold yet, for the weekly quiz. quiz/weekly.py reads it."""
-    data = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data")
+    data = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data")
     if out.resolve().parent != (data / "lessons").resolve():
         return   # an example or a test page is not the user's own work
     store = data / "review.json"
@@ -668,7 +680,7 @@ def main():
         lesson["work"]["html"] = "".join(problem_card(i, lesson["steps"], n, out.parent if lesson.get("brief") else None) for n, i in enumerate(items, 1))
         lesson["work"]["list"] = [{"math": i["math"], "status": i["status"], "mark": STATUS[i["status"]], "here": bool(i.get("here"))} for i in items]
     lesson["audio"] = spoken.result()
-    setting = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "voice"
+    setting = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "voice"
     lesson["voiceOn"] = not setting.exists() or setting.read_text().strip() != "off"
     write(lesson, out)
     every = out.with_name("library.html")   # every equation is one click away from any page

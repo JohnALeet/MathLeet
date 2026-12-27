@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modes · Math_Reps</title>
+<title>Modes · MathLeet</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1f2d);--page:light-dark(#fbfaf6,#12151f);--ink:light-dark(#1b1f2a,#eef0f7);--mute:light-dark(#5d6478,#9aa3ba);--rule:light-dark(#d9dce7,#2c3347);--grid:light-dark(#e8e9f0,#1b2030);--hi:#ffdf5c;--blue:light-dark(#1d4fa3,#7eabff);--pink:light-dark(#ffb7d5,#8c3560)}
 *{box-sizing:border-box;min-width:0}
@@ -445,7 +445,7 @@ function mode(navigate=false){
  if(navigate&&location.hash.slice(1).split(/[=&]/)[0]!==tab)history.replaceState(null,'','#'+tab);
  $('shell').hidden=st.m==='map'||st.m==='sym';$('sym').hidden=st.m!=='sym';for(const m of['map','collapse','sub','relate'])$(m).hidden=m!==st.m;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));keep()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){halt();st.m=b.dataset.m;mode(true);paint()}};
-function keep(){if(!ready)return;drawN();const now=JSON.stringify(st.seen);if(saved&&now!==saved){saved=now;fetch('/progress/modes',{method:'POST',headers:{'X-MathReps':'1'},body:JSON.stringify({seen:st.seen})}).catch(()=>{})}}
+function keep(){if(!ready)return;drawN();const now=JSON.stringify(st.seen);if(saved&&now!==saved){saved=now;fetch('/progress/modes',{method:'POST',headers:{'X-MathLeet':'1'},body:JSON.stringify({seen:st.seen})}).catch(()=>{})}}
 /* ---------- links from the coach. Everything after # is data and is escaped before it is shown.
    #collapse=(p∧q)→¬r&p=T&q=F&ask=1        ask=1 hides each value until it is guessed or revealed
    #sub=(x+1)^2-5(x+1)+6                   finds the repeated chunk
@@ -496,17 +496,17 @@ for(const t of['≠','≤','≥','∈','≠ 0','> 0']){const b=document.createEl
 function changed(){dirty=true;gsum();gsay('Saving…');clearTimeout(timer);timer=setTimeout(gsave,400)}
 async function gsave(){
  clearTimeout(timer);if(!loaded||busy||!dirty)return;busy=true;dirty=false;
- try{const r=await fetch('/progress/givens',{method:'POST',keepalive:true,headers:{'X-MathReps':'1'},body:JSON.stringify({saved:new Date().toISOString(),givens:full()})});if(!r.ok)throw 0;
+ try{const r=await fetch('/progress/givens',{method:'POST',keepalive:true,headers:{'X-MathLeet':'1'},body:JSON.stringify({saved:new Date().toISOString(),givens:full()})});if(!r.ok)throw 0;
   const names=full().map(g=>g.letter),twice=names.find((n,i)=>names.indexOf(n)!==i);
   if(!dirty)gsay(G.some(g=>!g.letter.trim()&&(g.conditions.trim()||g.other.trim()))?'One row needs a letter before it can be saved.':twice?`Saved. ${twice} is listed twice.`:'Saved')}
- catch{dirty=true;gsay('Not saved. Is Math_Reps still running? I’ll keep trying.');timer=setTimeout(gsave,5000)}
+ catch{dirty=true;gsay('Not saved. Is MathLeet still running? I’ll keep trying.');timer=setTimeout(gsave,5000)}
  finally{busy=false}
  if(dirty&&$('gstate').textContent==='Saving…')timer=setTimeout(gsave,400)}
 async function gload(){
  try{const r=await fetch('/progress/givens');if(!r.ok)throw 0;const p=await r.json();if(dirty||busy)return;
   const next=(Array.isArray(p.givens)?p.givens:[]).map(g=>({letter:String(g.letter||''),kind:KIND.some(k=>k[0]===g.kind)?g.kind:'other',other:g.kind==='other'?String(g.is||''):'',conditions:String(g.conditions||'')}));
   if(!loaded||JSON.stringify(next)!==JSON.stringify(G)){G=next;gdraw()}loaded=true;$('gadd').disabled=$('gnew').disabled=false;if(/^Couldn/.test($('gstate').textContent))gsay('')}
- catch{if(!loaded){gsay('Couldn’t load your givens. Is Math_Reps still running?');setTimeout(gload,5000)}}}
+ catch{if(!loaded){gsay('Couldn’t load your givens. Is MathLeet still running?');setTimeout(gload,5000)}}}
 $('gadd').onclick=()=>{G.push(blank());gdraw();$('grows').lastElementChild.querySelector('input').focus()};
 $('gnew').onclick=()=>{if(!G.length)return;before=G.map(g=>({...g}));G=[];$('gundo').hidden=false;gdraw();changed()};
 $('gundo').onclick=()=>{if(before)G=before;before=null;$('gundo').hidden=true;gdraw();changed();$('gadd').focus()};

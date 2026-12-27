@@ -52,7 +52,7 @@ if "$" in json.dumps(items):
 quiz["name"] = "quiz-" + source.stem
 page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
 page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("__QUIZ__", json.dumps(quiz, ensure_ascii=False).replace("<", "\\u003c"))
-out = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data") / "quizzes" / f"{source.stem}.html"
+out = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "quizzes" / f"{source.stem}.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 source_file.keep(source, text, out)
 out.write_text(page, encoding="utf-8")

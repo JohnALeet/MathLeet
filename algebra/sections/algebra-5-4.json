@@ -1,0 +1,721 @@
+{
+ "kind": "section",
+ "section": "5.4",
+ "topic": "Circles",
+ "skill": "read a circle",
+ "goal": "Use distance to write a circle's equation, read its center and radius, and find where a line meets it.",
+ "useful": {
+  "why": "A circle is every point at one fixed positive distance from a center. An equation lets you test that distance without drawing or measuring.",
+  "when": "Look for a fixed distance from a point. In a quadratic equation, look for an $x^2$ and a $y^2$ with equal nonzero coefficients and no $xy$ term. Divide both sides by the common coefficient of $x^2$ and $y^2$, then complete the squares. Once the sum of those squares is alone on the left, a positive right side gives a circle, zero gives one point, and a negative right side gives no real points.",
+  "where": [
+   [
+    "Drawing",
+    "On a flat drawing board, a compass pin stays at $(4,7)$ and its pencil stays 3 units away. You can find the two heights where the pencil crosses the vertical line $x=5$."
+   ],
+   [
+    "Machine setup",
+    "On a flat plate, you know the center and radius of a circular opening. If you also know the straight path of a tool tip in the same plane, you can find where the tip crosses the rim."
+   ],
+   [
+    "Mapping",
+    "On a level grid measured in meters, a marker is exactly 8 meters in a straight line from a survey peg. If you know the peg's coordinates, you can write an equation for all possible marker locations."
+   ]
+  ],
+  "without": "In an expanded equation, the center is hidden. Even the constant term can have the wrong sign to be a squared radius."
+ },
+ "idea": "\\p{offset}{(x-h)^2+(y-k)^2}=\\p{square}{r^2}",
+ "inwords": "Subtract the center coordinates from the point coordinates. The two differences are the horizontal and vertical parts of the trip. By the Pythagorean theorem, their squares add up to the straight distance squared. On a circle, that distance is the radius.",
+ "pieces": [
+  {
+   "id": "center",
+   "tex": "(h,k)",
+   "name": "center",
+   "means": "The fixed point you measure from."
+  },
+  {
+   "id": "offset",
+   "tex": "(x-h)^2+(y-k)^2",
+   "name": "squared distance",
+   "means": "The squares of the two coordinate differences, added together."
+  },
+  {
+   "id": "radius",
+   "tex": "r",
+   "name": "radius",
+   "means": "The positive distance from the center to any point on the circle."
+  },
+  {
+   "id": "square",
+   "tex": "r^2",
+   "name": "squared radius",
+   "means": "The number you compare with the squared distance."
+  },
+  {
+   "id": "circle",
+   "tex": "(x-h)^2+(y-k)^2=r^2",
+   "name": "circle equation",
+   "means": "A test that picks out exactly the points at distance $r$ from $(h,k)$ when $r>0$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "offset",
+   "from": [
+    "center"
+   ],
+   "how": "Subtract each center coordinate from the matching point coordinate. Square each difference and add."
+  },
+  {
+   "to": "square",
+   "from": [
+    "radius"
+   ],
+   "how": "Multiply the radius by itself."
+  },
+  {
+   "to": "circle",
+   "from": [
+    "offset",
+    "square"
+   ],
+   "how": "Set the squared distance equal to the squared radius."
+  }
+ ],
+ "back": [
+  {
+   "to": "center",
+   "from": [
+    "circle"
+   ],
+   "how": "With the two squares on the left, find the coordinate that makes each one zero. Read the $x$ coordinate first."
+  },
+  {
+   "to": "square",
+   "from": [
+    "circle"
+   ],
+   "how": "Read the constant on the right once the sum of the two squares is alone on the left and each square has coefficient 1."
+  },
+  {
+   "to": "radius",
+   "from": [
+    "square"
+   ],
+   "how": "If the constant is positive, take its positive square root. Zero leaves just the center. A negative constant leaves no real points."
+  }
+ ],
+ "links": [
+  {
+   "to": "4.3",
+   "why": "Completing the square puts each coordinate difference back in parentheses so you can read the center."
+  },
+  {
+   "to": "3.4",
+   "why": "In the complex plane, the real and imaginary parts are coordinates. A fixed positive distance from a complex number gives a circle there too."
+  },
+  {
+   "to": "5.5",
+   "why": "A circle has the same reach horizontally and vertically from its center. An ellipse can have different reaches in those directions."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Measure one trip",
+   "problem": "How far is $(5,5)$ from $(1,2)$? Call the distance $d$.",
+   "answers": [
+    {
+     "d": "5"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Find the horizontal change.",
+     "kind": "evaluate",
+     "before": "d=\\sqrt{(\\x{5-1})^2+(5-2)^2}",
+     "after": "d=\\sqrt{(\\x{4})^2+(5-2)^2}",
+     "legal": "the horizontal coordinates differ by 4"
+    },
+    {
+     "do": "Find the vertical change.",
+     "kind": "evaluate",
+     "before": "d=\\sqrt{(4)^2+(\\x{5-2})^2}",
+     "after": "d=\\sqrt{(4)^2+(\\x{3})^2}",
+     "legal": "the vertical coordinates differ by 3"
+    },
+    {
+     "do": "Square each change.",
+     "kind": "evaluate",
+     "before": "d=\\sqrt{\\x{(4)^2}+\\x{(3)^2}}",
+     "after": "d=\\sqrt{\\x{16}+\\x{9}}",
+     "legal": "$4\\cdot4=16$ and $3\\cdot3=9$"
+    },
+    {
+     "do": "Add under the root.",
+     "kind": "evaluate",
+     "before": "d=\\sqrt{\\x{16+9}}",
+     "after": "d=\\sqrt{\\x{25}}",
+     "legal": "the sum is 25"
+    },
+    {
+     "do": "Take the square root.",
+     "kind": "evaluate",
+     "before": "d=\\x{\\sqrt{25}}",
+     "after": "d=\\x{5}",
+     "legal": "5 is nonnegative and its square is 25"
+    }
+   ],
+   "end": "Check the trip: a horizontal change of 4 and a vertical change of 3 give $4^2+3^2=5^2$."
+  },
+  {
+   "title": "Keep the distance fixed",
+   "problem": "Write the equation for all points 3 units from $(-3,1)$. Then read the center and radius back from your equation.",
+   "answers": [
+    {
+     "y": "1+\\sqrt{9-(x+3)^2}"
+    },
+    {
+     "y": "1-\\sqrt{9-(x+3)^2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the horizontal difference without a double negative.",
+     "kind": "rewrite",
+     "before": "\\sqrt{(\\x{x-(-3)})^2+(y-1)^2}=3",
+     "after": "\\sqrt{(\\x{x+3})^2+(y-1)^2}=3",
+     "legal": "subtracting a negative number adds its opposite",
+     "then": "The left side measures the same kind of trip as before. This time the endpoint can move."
+    },
+    {
+     "do": "Square both distances.",
+     "kind": "both sides",
+     "before": "\\sqrt{(x+3)^2+(y-1)^2}=3",
+     "after": "\\x{(\\sqrt{(x+3)^2+(y-1)^2})^2}=\\x{3^2}",
+     "op": "(\\cdot)^2",
+     "legal": "both sides are nonnegative, so they are equal exactly when their squares are equal"
+    },
+    {
+     "do": "Undo the square root.",
+     "kind": "rewrite",
+     "before": "\\x{(\\sqrt{(x+3)^2+(y-1)^2})^2}=3^2",
+     "after": "\\x{(x+3)^2+(y-1)^2}=3^2",
+     "legal": "the sum under the root is nonnegative for all real coordinates"
+    },
+    {
+     "do": "Find the squared radius.",
+     "kind": "evaluate",
+     "before": "(x+3)^2+(y-1)^2=\\x{3^2}",
+     "after": "(x+3)^2+(y-1)^2=\\x{9}",
+     "legal": "$3\\cdot3=9$",
+     "then": "To read it back, ask what makes each difference zero. You get $x=-3$ and $y=1$, so the center is $(-3,1)$. The radius is $\\sqrt{9}=3$."
+    }
+   ],
+   "end": "Check $(0,1)$ in the distance equation: $\\sqrt{(0+3)^2+(1-1)^2}=3$."
+  },
+  {
+   "title": "Make one square at a time",
+   "problem": "Find the center and radius of $x^2+y^2-6x+4y+4=0$.",
+   "answers": [
+    {
+     "y": "-2+\\sqrt{9-(x-3)^2}"
+    },
+    {
+     "y": "-2-\\sqrt{9-(x-3)^2}"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the two $x$ terms together.",
+     "kind": "rewrite",
+     "before": "x^2\\x{+y^2-6x}+4y+4=0",
+     "after": "x^2\\x{-6x+y^2}+4y+4=0",
+     "legal": "terms in a sum can change order"
+    },
+    {
+     "do": "Complete the $x$ group by adding 9 on both sides.",
+     "kind": "both sides",
+     "before": "x^2-6x+y^2+4y+4=0",
+     "after": "x^2-6x\\x{+9}+y^2+4y+4=0\\x{+9}",
+     "op": "+9",
+     "legal": "adding the same number preserves equality",
+     "then": "Half of $-6$ is $-3$. Squaring $-3$ tells you which constant the group needs."
+    },
+    {
+     "do": "Fold the three $x$ terms into a square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2-6x+9}+y^2+4y+4=0+9",
+     "after": "\\x{(x-3)^2}+y^2+4y+4=0+9",
+     "legal": "multiplying $(x-3)(x-3)$ gives $x^2-3x-3x+9$"
+    },
+    {
+     "do": "Read the $y$ group before adding anything else.",
+     "kind": "rewrite",
+     "before": "(x-3)^2+\\x{y^2+4y+4}=0+9",
+     "after": "(x-3)^2+\\x{(y+2)^2}=0+9",
+     "legal": "$(y+2)(y+2)=y^2+2y+2y+4$",
+     "then": "Half of 4 is 2, and the $2^2$ you need is already there."
+    },
+    {
+     "do": "Read the number on the right.",
+     "kind": "evaluate",
+     "before": "(x-3)^2+(y+2)^2=\\x{0+9}",
+     "after": "(x-3)^2+(y+2)^2=\\x{9}",
+     "legal": "adding zero leaves 9",
+     "then": "The center is $(3,-2)$ and the radius is 3. The point $(6,-2)$ is 3 units to the right of the center."
+    }
+   ],
+   "end": "Check that rim point in the original equation: $36+4-36-8+4=0$."
+  },
+  {
+   "title": "Check whether any points remain",
+   "problem": "Which real points satisfy $x^2+y^2+2x+5=0$?",
+   "none": true,
+   "answers": [],
+   "steps": [
+    {
+     "do": "Group the $x$ terms.",
+     "kind": "rewrite",
+     "before": "x^2\\x{+y^2+2x}+5=0",
+     "after": "x^2\\x{+2x+y^2}+5=0",
+     "legal": "the same terms are added in a different order"
+    },
+    {
+     "do": "Split off the 1 needed for the square.",
+     "kind": "rewrite",
+     "before": "x^2+2x+\\x{y^2+5}=0",
+     "after": "x^2+2x+\\x{1+y^2+4}=0",
+     "legal": "$1+4=5$ and the order of addition does not change the sum"
+    },
+    {
+     "do": "Write the square.",
+     "kind": "rewrite",
+     "before": "\\x{x^2+2x+1}+y^2+4=0",
+     "after": "\\x{(x+1)^2}+y^2+4=0",
+     "legal": "the two cross terms in $(x+1)(x+1)$ add to $2x$"
+    },
+    {
+     "do": "Subtract the leftover 4.",
+     "kind": "both sides",
+     "before": "(x+1)^2+y^2+4=0",
+     "after": "(x+1)^2+y^2+4\\x{-4}=0\\x{-4}",
+     "op": "-4",
+     "legal": "both sides decrease by 4"
+    },
+    {
+     "do": "Simplify each side.",
+     "kind": "evaluate",
+     "before": "(x+1)^2+\\x{y^2+4-4}=\\x{0-4}",
+     "after": "(x+1)^2+\\x{y^2}=\\x{-4}",
+     "legal": "the two fours cancel on the left and subtracting 4 from zero gives $-4$",
+     "then": "Two real squares cannot add to a negative number. If the right side were zero, both squares would have to vanish, leaving just $(-1,0)$."
+    }
+   ],
+   "end": "Check the original left side at its minimum: at $(-1,0)$ it is $1+0-2+5=4$, already above zero."
+  },
+  {
+   "title": "Find both meeting points",
+   "problem": "Where does $y=x+1$ meet $x^2+y^2=25$?",
+   "answers": [
+    {
+     "x": "3",
+     "y": "4"
+    },
+    {
+     "x": "-4",
+     "y": "-3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the line to replace $y$ in the circle.",
+     "kind": "plug in",
+     "before": "y=x+1 \\\\ x^2+\\x{y}^2=25",
+     "after": "y=x+1 \\\\ x^2+\\x{(x+1)}^2=25",
+     "legal": "the first row says that $y$ equals $x+1$ at every meeting point"
+    },
+    {
+     "do": "Expand the square.",
+     "kind": "expand",
+     "before": "y=x+1 \\\\ x^2+\\x{(x+1)^2}=25",
+     "after": "y=x+1 \\\\ x^2+\\x{x^2+2x+1}=25",
+     "legal": "multiplying $(x+1)(x+1)$ gives two copies of $x$ in the middle"
+    },
+    {
+     "do": "Collect the squared terms.",
+     "kind": "evaluate",
+     "before": "y=x+1 \\\\ \\x{x^2+x^2}+2x+1=25",
+     "after": "y=x+1 \\\\ \\x{2x^2}+2x+1=25",
+     "legal": "there are two copies of $x^2$"
+    },
+    {
+     "do": "Subtract 25 to get zero on the right.",
+     "kind": "both sides",
+     "before": "y=x+1 \\\\ 2x^2+2x+1=25",
+     "after": "y=x+1 \\\\ 2x^2+2x+1\\x{-25}=25\\x{-25}",
+     "op": "-25",
+     "legal": "the same number is subtracted from both sides of the second row"
+    },
+    {
+     "do": "Combine the constants.",
+     "kind": "evaluate",
+     "before": "y=x+1 \\\\ 2x^2+2x\\x{+1-25}=\\x{25-25}",
+     "after": "y=x+1 \\\\ 2x^2+2x\\x{-24}=\\x{0}",
+     "legal": "$1-25=-24$ and $25-25=0$"
+    },
+    {
+     "do": "Divide the second row by 2.",
+     "kind": "both sides",
+     "before": "y=x+1 \\\\ 2x^2+2x-24=0",
+     "after": "y=x+1 \\\\ \\frac{2x^2+2x-24}{\\x{2}}=\\frac{0}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "2 is nonzero"
+    },
+    {
+     "do": "Simplify the quotients.",
+     "kind": "evaluate",
+     "before": "y=x+1 \\\\ \\x{\\frac{2x^2+2x-24}{2}}=\\x{\\frac{0}{2}}",
+     "after": "y=x+1 \\\\ \\x{x^2+x-12}=\\x{0}",
+     "legal": "each numerator term is divided by 2"
+    },
+    {
+     "do": "Factor the quadratic.",
+     "kind": "rewrite",
+     "before": "y=x+1 \\\\ \\x{x^2+x-12}=0",
+     "after": "y=x+1 \\\\ \\x{(x-3)(x+4)}=0",
+     "legal": "$-3$ and 4 multiply to $-12$ and add to 1"
+    },
+    {
+     "do": "Set each factor equal to zero in turn.",
+     "kind": "rewrite",
+     "before": "y=x+1 \\\\ \\x{(x-3)(x+4)=0}",
+     "after": "y=x+1 \\\\ \\x{x-3=0 \\text{ or } x+4=0}",
+     "legal": "a real product is zero exactly when at least one factor is zero"
+    },
+    {
+     "do": "Read each possible $x$.",
+     "kind": "rewrite",
+     "before": "y=x+1 \\\\ \\x{x-3=0} \\text{ or } \\x{x+4=0}",
+     "after": "y=x+1 \\\\ \\x{x=3} \\text{ or } \\x{x=-4}",
+     "legal": "adding 3 to both sides isolates $x$ in the first case and subtracting 4 does so in the second",
+     "then": "Use the line for each height. For $x=3$, you get $y=3+1=4$. For $x=-4$, you get $y=-4+1=-3$."
+    }
+   ],
+   "end": "Both pairs pass the circle check: $(3,4)$ gives $9+16=25$, and $(-4,-3)$ gives $16+9=25$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "On a flat map in meters, a peg is 12 meters east and 5 meters north of a post. How far apart are they in a straight line?",
+   "lines": [
+    "d=\\sqrt{12^2+5^2}",
+    "d=\\sqrt{\\x{144}+5^2}",
+    "d=\\sqrt{144+25}",
+    "d=\\sqrt{169}",
+    "d=13"
+   ],
+   "move": "Call the unknown distance $d$. East and north are perpendicular, so the first line adds the squares of the two changes under a square root. Start by multiplying 12 by itself.",
+   "answers": [
+    {
+     "d": "13"
+    }
+   ]
+  },
+  {
+   "problem": "Write the circle with center $(2,-6)$ and radius 4.",
+   "lines": [
+    "(x-2)^2+(y-(-6))^2=4^2",
+    "(x-2)^2+(\\x{y+6})^2=4^2",
+    "(x-2)^2+(y+6)^2=16"
+   ],
+   "move": "Subtract the center coordinate in each direction. Look closely at the subtraction in the $y$ term.",
+   "answers": [
+    {
+     "y": "-6+\\sqrt{16-(x-2)^2}"
+    },
+    {
+     "y": "-6-\\sqrt{16-(x-2)^2}"
+    }
+   ]
+  },
+  {
+   "problem": "Find both heights on $(x+2)^2+(y-3)^2=20$ at $x=0$.",
+   "lines": [
+    "x=0 \\\\ (x+2)^2+(y-3)^2=20",
+    "x=0 \\\\ (\\x{0}+2)^2+(y-3)^2=20",
+    "x=0 \\\\ 4+(y-3)^2=20",
+    "x=0 \\\\ (y-3)^2=16",
+    "x=0 \\\\ |y-3|=4",
+    "x=0 \\\\ y-3=4 \\text{ or } y-3=-4",
+    "x=0 \\\\ y=7 \\text{ or } y=-1"
+   ],
+   "move": "You know the horizontal coordinate. Put it in the circle equation and leave the height open. When you reach $|y-3|=4$, read it as a distance: the height can be 4 above or 4 below 3.",
+   "answers": [
+    {
+     "x": "0",
+     "y": "7"
+    },
+    {
+     "x": "0",
+     "y": "-1"
+    }
+   ]
+  },
+  {
+   "problem": "Read the center and radius of $x^2+y^2-8y=0$.",
+   "lines": [
+    "x^2+y^2-8y=0",
+    "x^2+y^2-8y\\x{+16}=0\\x{+16}",
+    "x^2+(y-4)^2=0+16",
+    "x^2+(y-4)^2=16"
+   ],
+   "move": "Only $y$ has a linear term. Half its coefficient is $-4$, so add its square on both sides. Once you have the two squares, ask which coordinates make them zero and which positive radius squares to the number on the right.",
+   "answers": [
+    {
+     "y": "4+\\sqrt{16-x^2}"
+    },
+    {
+     "y": "4-\\sqrt{16-x^2}"
+    }
+   ]
+  },
+  {
+   "problem": "Find every point on $x^2+10x+25+y^2=0$.",
+   "lines": [
+    "x^2+10x+25+y^2=0",
+    "\\x{(x+5)^2}+y^2=0",
+    "x+5=0 \\\\ y=0",
+    "x=-5 \\\\ y=0"
+   ],
+   "move": "The first three terms already make a square. For two real squares to add to zero, each must be zero.",
+   "answers": [
+    {
+     "x": "-5",
+     "y": "0"
+    }
+   ]
+  },
+  {
+   "problem": "Does $x^2+y^2-4y+7=0$ have any real points?",
+   "lines": [
+    "x^2+y^2-4y+7=0",
+    "x^2+y^2-4y+\\x{4+3}=0",
+    "x^2+(y-2)^2+3=0",
+    "x^2+(y-2)^2=-3"
+   ],
+   "move": "Split the constant so the $y$ terms get the 4 they need. Once the squares are alone on the left, compare the number on the right with zero.",
+   "answers": [],
+   "none": true
+  }
+ ],
+ "rewrites": [
+  "complete-square",
+  "both-add",
+  "substitute",
+  "power-of-sum",
+  "root-of-square",
+  "zero-product"
+ ],
+ "paper": [
+  {
+   "problem": "Find the distance $d$ between $(-2,4)$ and $(4,12)$.",
+   "level": "easy",
+   "hints": [
+    "What are the horizontal and vertical changes?",
+    "Square the two changes before you add them."
+   ],
+   "answer": "$d=10$",
+   "check": "d=\\sqrt{(4-(-2))^2+(12-4)^2}",
+   "answers": [
+    {
+     "d": "10"
+    }
+   ]
+  },
+  {
+   "problem": "A circle has center $(-4,6)$ and radius $2$. Write its equation in $x$ and $y$ in simplified center-radius form.",
+   "level": "easy",
+   "hints": [
+    "Which subtraction contains a negative number?",
+    "Rewrite subtraction of a negative as addition. Then square the radius."
+   ],
+   "answer": "$(x+4)^2+(y-6)^2=4$",
+   "check": "(x-(-4))^2+(y-6)^2=2^2",
+   "answers": [
+    {
+     "y": "6+\\sqrt{4-(x+4)^2}"
+    },
+    {
+     "y": "6-\\sqrt{4-(x+4)^2}"
+    }
+   ]
+  },
+  {
+   "problem": "Read the center and radius of $(x+7)^2+(y-4)^2=36$.",
+   "level": "easy",
+   "hints": [
+    "What value makes each parenthesis zero?",
+    "What positive length has the square shown on the right?"
+   ],
+   "answer": "Center $(-7,4)$, radius $6$.",
+   "check": "(x+7)^2+(y-4)^2=36",
+   "answers": [
+    {
+     "y": "4+\\sqrt{36-(x+7)^2}"
+    },
+    {
+     "y": "4-\\sqrt{36-(x+7)^2}"
+    }
+   ]
+  },
+  {
+   "problem": "Find the center and radius of $x^2+y^2+8x-10y+5=0$.",
+   "level": "medium",
+   "hints": [
+    "Group the terms by letter and move the constant to the right.",
+    "For each group, square half the linear coefficient. Keep track of both amounts on the right."
+   ],
+   "answer": "$(x+4)^2+(y-5)^2=36$, so the center is $(-4,5)$ and the radius is 6.",
+   "check": "x^2+y^2+8x-10y+5=0",
+   "answers": [
+    {
+     "y": "5+\\sqrt{36-(x+4)^2}"
+    },
+    {
+     "y": "5-\\sqrt{36-(x+4)^2}"
+    }
+   ]
+  },
+  {
+   "problem": "Find all real points satisfying $x^2-12x+y^2+38=0$.",
+   "level": "medium",
+   "hints": [
+    "How much of the constant belongs inside the $x$ square?",
+    "Once the squares are alone on the left, check the sign on the right."
+   ],
+   "answer": "There are no real points because $(x-6)^2+y^2=-2$.",
+   "check": "x^2-12x+y^2+38=0",
+   "answers": [],
+   "none": true
+  },
+  {
+   "problem": "Find both ends of the chord cut by $y=x-2$ on $x^2+y^2=34$.",
+   "level": "exam",
+   "hints": [
+    "A chord joins two points on the rim. Which equation gives you a replacement for $y$?",
+    "After substituting, bring the terms to one side and divide by their common factor before factoring."
+   ],
+   "answer": "$(5,3)$ and $(-3,-5)$",
+   "check": "y=x-2 \\\\ x^2+y^2=34",
+   "answers": [
+    {
+     "x": "5",
+     "y": "3"
+    },
+    {
+     "x": "-3",
+     "y": "-5"
+    }
+   ]
+  },
+  {
+   "problem": "A circle has center $(c,2)$ and squared radius $s$. It passes through $(1,4)$ and $(7,8)$. Find $c$ without finding $s$ first.",
+   "level": "contest",
+   "hints": [
+    "What does $s$ measure for each rim point?",
+    "Write one equation without $s$. Expand the two squares involving $c$ and look for a term that cancels."
+   ],
+   "answer": "$c=\\frac{20}{3}$",
+   "check": "(1-c)^2+(4-2)^2=s \\\\ (7-c)^2+(8-2)^2=s",
+   "answers": [
+    {
+     "c": "\\frac{20}{3}",
+     "s": "\\frac{325}{9}"
+    }
+   ],
+   "think": {
+    "understand": [
+     "What can move in $(c,2)$ while $(1,4)$ and $(7,8)$ stay fixed?",
+     "The center can move horizontally. You want the horizontal coordinate that puts both rim points the same distance from it."
+    ],
+    "plan": [
+     "How can the distances from $(c,2)$ to $(1,4)$ and $(7,8)$ tell you about $c$ before you know $s$?",
+     "Both squared distances equal $s$, so you can set their expressions equal to each other."
+    ],
+    "carry": [
+     "Why do $(1-c)^2$ and $(7-c)^2$ leave only a linear equation for $c$?",
+     "Both contain $c^2$. Subtract it from both sides and you get $5-2c=85-14c$. Adding $14c$ and subtracting 5 gives $12c=80$."
+    ],
+    "look": [
+     "Does $(\\frac{20}{3},2)$ really lie equally far from $(1,4)$ and $(7,8)$?",
+     "For $(1,4)$ the squared distance is $\\frac{289}{9}+4=\\frac{325}{9}$. For $(7,8)$ it is $\\frac{1}{9}+36=\\frac{325}{9}$. The distances match."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "choose",
+   "ask": "Which center and radius can you read?",
+   "problem": "$(x+3)^2+(y-8)^2=9$",
+   "choices": [
+    "Center $(3,8)$, radius 3",
+    "Center $(-3,8)$, radius 9",
+    "Center $(-3,8)$, radius 3",
+    "Center $(-3,-8)$, radius 3"
+   ],
+   "right": 3,
+   "why": "The differences vanish at $x=-3$ and $y=8$. The radius is the positive square root of 9."
+  },
+  {
+   "kind": "method",
+   "problem": "Starting with $x^2+14x+y^2=11$, which addition both completes the $x$ square and preserves the equation?",
+   "choices": [
+    "Add 49 to the left only.",
+    "Add 7 to both sides.",
+    "Add 196 to both sides.",
+    "Add 49 to both sides."
+   ],
+   "right": 4,
+   "why": "Half of 14 is 7, and $(x+7)^2$ needs the constant $7^2$. Adding it on both sides keeps the same points."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does this equation describe in the real plane?",
+   "problem": "$(x-6)^2+(y+4)^2=0$",
+   "choices": [
+    "No points",
+    "Only $(6,-4)$",
+    "Only $(-6,4)$",
+    "The two lines $x=6$ and $y=-4$, including every point on either line"
+   ],
+   "right": 2,
+   "why": "Each square is nonnegative. Their sum is zero only where both vanish together."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which line finishes the second square without changing the circle?",
+   "problem": "$(x-1)^2+y^2+6y=7$",
+   "choices": [
+    "$(x-1)^2+(y+3)^2=7$",
+    "$(x-1)^2+(y-3)^2=16$",
+    "$(x-1)^2+(y+3)^2=16$",
+    "$(x-1)^2+(y+6)^2=43$"
+   ],
+   "right": 3,
+   "why": "The $x$ square is ready. The $y$ group needs 9, so add 9 to the right as well."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which list contains every meeting point?",
+   "problem": "$y=x$ and $x^2+y^2=18$",
+   "choices": [
+    "$(3,3)$ only",
+    "$(3,-3)$ and $(-3,3)$",
+    "$(9,9)$ and $(-9,-9)$",
+    "$(3,3)$ and $(-3,-3)$"
+   ],
+   "right": 4,
+   "why": "Putting $x$ in place of $y$ gives $2x^2=18$. Both signs of 3 work, and the line requires the two coordinates to match."
+  }
+ ]
+}

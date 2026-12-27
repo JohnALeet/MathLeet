@@ -1,0 +1,523 @@
+{
+ "kind": "section",
+ "section": "15.1",
+ "topic": "Rational Functions and Their Graphs",
+ "skill": "sketch a quotient and show where its graph breaks",
+ "goal": "Sketch a rational function, place its intercepts and asymptotes, and mark a hole without filling it in.",
+ "useful": {
+  "why": "A table can skip the one input where a graph breaks. If you check the denominator first, you know where to look before you plot any points.",
+  "when": "Use this when you have a quotient of polynomials and the denominator contains the input.",
+  "where": [
+   [
+    "Travel",
+    "For a trip of 84 miles at a constant positive speed of $v$ miles per hour, the time is $84/v$ hours. The positive branch shows why halving your speed doubles your travel time."
+   ],
+   [
+    "Printing",
+    "A printer charges 48 dollars to set up a run and 2 dollars per poster, with no other charges. For a positive whole number $n$ of posters, the average cost is $2+48/n$ dollars. The points approach 2 dollars from above as the run gets longer."
+   ],
+   [
+    "Motion",
+    "Suppose a cart's position at time $t\\ge 0$ seconds is $t^2$ meters. Its average velocity between times 3 and $t$ is $(t^2-9)/(t-3)$ meters per second for $t\\ne3$. The hole shows the value the averages approach as the time interval shrinks."
+   ]
+  ],
+  "without": "A plotting program might draw a solid line through a missing point. The original denominator tells you whether that point belongs."
+ },
+ "idea": "\\p{original}{\\frac{x^2-16}{x-4}}=\\p{simple}{x+4}\\qquad\\p{domain}{x\\ne4}",
+ "inwords": "Keep the original denominator's zeros off your graph. After you cancel all common factors, suppose the denominator is still zero at $x=c$. As $x$ approaches $c$, the heights grow without bound in magnitude. Draw the vertical line $x=c$ as a dashed guide. It is called a vertical asymptote. If the simplified rule has a finite value at an excluded input, mark a hole at that height.",
+ "pieces": [
+  {
+   "id": "original",
+   "tex": "\\p{original}{\\frac{x^2-16}{x-4}}",
+   "name": "original quotient",
+   "means": "Start here to see every input that would divide by zero."
+  },
+  {
+   "id": "domain",
+   "tex": "\\p{domain}{x\\ne4}",
+   "name": "input restriction",
+   "means": "The graph has no point with this excluded input."
+  },
+  {
+   "id": "simple",
+   "tex": "\\p{simple}{x+4}",
+   "name": "simplified rule",
+   "means": "This gives the same heights at every allowed input."
+  },
+  {
+   "id": "hole",
+   "tex": "\\p{hole}{(4,8)}",
+   "name": "open circle",
+   "means": "Nearby heights approach 8, but the graph has no point at $(4,8)$."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "domain",
+   "from": [
+    "original"
+   ],
+   "how": "Set the original denominator equal to zero. Cross that input off your list of allowed inputs."
+  },
+  {
+   "to": "simple",
+   "from": [
+    "original",
+    "domain"
+   ],
+   "how": "Factor the numerator. Cancel the common factor only on the inputs you kept."
+  },
+  {
+   "to": "hole",
+   "from": [
+    "domain",
+    "simple"
+   ],
+   "how": "Put 4 into the simplified rule to find the height to leave open."
+  }
+ ],
+ "back": [
+  {
+   "to": "domain",
+   "from": [
+    "hole"
+   ],
+   "how": "Read the first coordinate of the open circle. Here it tells you to exclude 4."
+  },
+  {
+   "to": "original",
+   "from": [
+    "simple",
+    "domain"
+   ],
+   "how": "To recover this quotient for $x\\ne4$, multiply $x+4$ by $(x-4)/(x-4)$ and expand the numerator."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.2",
+   "why": "You still plot input and output pairs. Now you check for missing inputs before joining points."
+  },
+  {
+   "to": "6.2",
+   "why": "Polynomial division writes a quotient as a polynomial plus a remainder over the divisor. That form can show which line the graph approaches."
+  },
+  {
+   "to": "15.2",
+   "why": "The breaks you mark here will also separate intervals when you solve rational inequalities."
+  }
+ ],
+ "graph": {
+  "rule": "y = 6/x",
+  "x": [
+   -8,
+   8
+  ],
+  "y": [
+   -8,
+   8
+  ],
+  "equal": true,
+  "caption": "Follow each branch toward the vertical axis. Its height grows in magnitude. Follow it away from that axis and it draws closer to the horizontal axis.",
+  "points": [
+   {
+    "name": "Right branch",
+    "x": 2,
+    "y": 3
+   },
+   {
+    "name": "Left branch",
+    "x": -2,
+    "y": -3
+   }
+  ],
+  "guides": [
+   {
+    "name": "Vertical asymptote",
+    "rule": "x = 0"
+   },
+   {
+    "name": "Horizontal asymptote",
+    "rule": "y = 0"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "title": "One point on each branch",
+   "problem": "Sketch $y=6/x$. First exclude $x=0$. Find the height at $x=2$. Then try $x=-2$: predict the sign of the height before you calculate it.",
+   "answers": [
+    {
+     "x": "2",
+     "y": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the input for the right branch.",
+     "kind": "plug in",
+     "before": "x=2 \\\\ y=\\frac{6}{\\x{x}}",
+     "after": "x=2 \\\\ y=\\frac{6}{\\x{2}}",
+     "legal": "the first row fixes the denominator at 2"
+    },
+    {
+     "do": "Divide to find the height.",
+     "kind": "evaluate",
+     "before": "x=2 \\\\ y=\\x{\\frac{6}{2}}",
+     "after": "x=2 \\\\ y=\\x{3}",
+     "legal": "$2\\cdot3=6$",
+     "then": "Plot $(2,3)$. At the opposite input, $6/(-2)=-3$, so plot $(-2,-3)$. Near zero, $6/(1/10)=60$ and $6/(-1/10)=-60$. The smaller $|x|$ gets, the larger $6/|x|$ gets. Far from zero the same fraction shrinks toward zero. Draw each branch toward both axes without touching them."
+    }
+   ],
+   "end": "Check both points in the original rule: $3=6/2$ and $-3=6/(-2)$."
+  },
+  {
+   "title": "Find the lines a shifted graph approaches",
+   "problem": "Sketch $y=(2x+5)/(x-1)$. Record $x=1$ as excluded before you rewrite.",
+   "given": "x\\ne1",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Double $x-1$ to match the $2x$ in the numerator. That gives $2x-2$, so write $5$ as $-2+7$.",
+     "kind": "rewrite",
+     "before": "\\frac{2x+\\x{5}}{x-1}",
+     "after": "\\frac{2x+\\x{(-2+7)}}{x-1}",
+     "legal": "$-2+7=5$"
+    },
+    {
+     "do": "Group the first two terms.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{2x+(-2+7)}}{x-1}",
+     "after": "\\frac{\\x{(2x-2)+7}}{x-1}",
+     "legal": "regrouping a sum preserves its value"
+    },
+    {
+     "do": "Take 2 out of the group.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{(2x-2)}+7}{x-1}",
+     "after": "\\frac{\\x{2(x-1)}+7}{x-1}",
+     "legal": "distributing the 2 gives $2x-2$"
+    },
+    {
+     "do": "Split the sum over its denominator.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{2(x-1)+7}{x-1}}",
+     "after": "\\x{\\frac{2(x-1)}{x-1}+\\frac{7}{x-1}}",
+     "legal": "the two fractions have the same nonzero denominator"
+    },
+    {
+     "do": "Cancel in the first fraction only.",
+     "kind": "cancel",
+     "before": "\\x{\\frac{2(x-1)}{x-1}}+\\frac{7}{x-1}",
+     "after": "\\x{2}+\\frac{7}{x-1}",
+     "legal": "$x\\ne1$, so $(x-1)/(x-1)=1$",
+     "then": "Draw guides at $x=1$ and $y=2$. Near 1 the fraction grows in magnitude. Far from 1 it approaches zero, so $y=2$ is the horizontal asymptote. To the right of 1 the fraction is positive, so draw that branch above 2. Draw the left branch below 2. For the horizontal intercept, $2x+5=0$ gives $x=-5/2$, an allowed input. For the vertical intercept, use $x=0$."
+    }
+   ],
+   "end": "Check the intercepts in the original rule: $(2(-5/2)+5)/(-5/2-1)=0$ gives $(-5/2,0)$, and $(2(0)+5)/(0-1)=-5$ gives $(0,-5)$."
+  },
+  {
+   "title": "A line with one point missing",
+   "problem": "Sketch $y=(x^2-16)/(x-4)$. Record $x=4$ as excluded. What should you draw there?",
+   "given": "x\\ne4",
+   "answers": [],
+   "steps": [
+    {
+     "do": "Write 16 as a square.",
+     "kind": "rewrite",
+     "before": "\\frac{x^2-\\x{16}}{x-4}",
+     "after": "\\frac{x^2-\\x{4^2}}{x-4}",
+     "legal": "$4^2=16$"
+    },
+    {
+     "do": "Factor the difference of squares.",
+     "kind": "rewrite",
+     "before": "\\frac{\\x{x^2-4^2}}{x-4}",
+     "after": "\\frac{\\x{(x+4)(x-4)}}{x-4}",
+     "legal": "the product expands to $x^2-4x+4x-16=x^2-16$"
+    },
+    {
+     "do": "Separate the factor that can cancel.",
+     "kind": "rewrite",
+     "before": "\\x{\\frac{(x+4)(x-4)}{x-4}}",
+     "after": "\\x{(x+4)\\frac{x-4}{x-4}}",
+     "legal": "the denominator is nonzero on the original domain"
+    },
+    {
+     "do": "Replace the equal factors' quotient by 1.",
+     "kind": "cancel",
+     "before": "(x+4)\\x{\\frac{x-4}{x-4}}",
+     "after": "(x+4)\\x{\\cdot1}",
+     "legal": "$x-4$ is nonzero at every input you kept"
+    },
+    {
+     "do": "Read the line you can draw.",
+     "kind": "evaluate",
+     "before": "\\x{(x+4)\\cdot1}",
+     "after": "\\x{x+4}",
+     "legal": "multiplying by 1 preserves the value",
+     "then": "Draw $y=x+4$. At the excluded input the line gives $4+4=8$, so leave an open circle at $(4,8)$. Nearby heights stay close to 8. You do not need a vertical asymptote."
+    }
+   ],
+   "end": "Check an included point and the break: at $x=5$ the original gives $(25-16)/(5-4)=9=5+4$, but at 4 it gives $0/0$, which is undefined."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the height of $y=-12/x$ at $x=-4$. The denominator excludes zero.",
+   "lines": [
+    "x=-4 \\\\ y=\\frac{-12}{x}",
+    "x=-4 \\\\ y=\\frac{-12}{\\x{(-4)}}",
+    "x=-4 \\\\ y=\\x{3}"
+   ],
+   "move": "Put the signed input in the denominator. Keep its minus sign until you divide.",
+   "answers": [
+    {
+     "x": "-4",
+     "y": "3"
+    }
+   ]
+  },
+  {
+   "problem": "Locate the vertical asymptote of $y=9/(2x+8)$.",
+   "lines": [
+    "2x+8=0",
+    "\\x{2(x+4)}=0",
+    "\\x{x+4}=0",
+    "\\x{x=-4}"
+   ],
+   "move": "Find the zero of the denominator. Its factor of 2 does not affect where it vanishes, and the numerator cannot cancel the remaining factor.",
+   "answers": [
+    {
+     "x": "-4"
+    }
+   ]
+  },
+  {
+   "problem": "Find the horizontal intercept of $y=(3x-15)/(x+6)$. First exclude $-6$.",
+   "lines": [
+    "y=0 \\\\ \\frac{3x-15}{x+6}=0",
+    "y=0 \\\\ \\x{3x-15}=0",
+    "y=0 \\\\ \\x{3(x-5)}=0",
+    "y=0 \\\\ \\x{x=5}"
+   ],
+   "given": "x\\ne-6",
+   "move": "A fraction with a nonzero denominator is zero exactly when its numerator is zero. Keep the row that tells you the height.",
+   "answers": [
+    {
+     "y": "0",
+     "x": "5"
+    }
+   ]
+  },
+  {
+   "problem": "Rewrite $(5x+13)/(x+2)$ so you can read the horizontal asymptote. Exclude $-2$ first.",
+   "given": "x\\ne-2",
+   "lines": [
+    "\\frac{5x+13}{x+2}",
+    "\\frac{\\x{5(x+2)+3}}{x+2}",
+    "\\x{\\frac{5(x+2)}{x+2}+\\frac{3}{x+2}}",
+    "\\x{5}+\\frac{3}{x+2}"
+   ],
+   "move": "Try five copies of the denominator. They account for $5x+10$. Keep the part still needed to make $5x+13$. The final fraction shrinks toward zero far from the break.",
+   "answers": []
+  },
+  {
+   "problem": "Sketch $(49-x^2)/(x-7)$. Record the excluded input 7 first.",
+   "given": "x\\ne7",
+   "lines": [
+    "\\frac{49-x^2}{x-7}",
+    "\\frac{\\x{(7-x)(7+x)}}{x-7}",
+    "\\frac{\\x{(-(x-7))}(7+x)}{x-7}",
+    "\\x{-(7+x)}"
+   ],
+   "move": "Factor the top before you cancel. The factor $7-x$ is the opposite of $x-7$. Keep that minus sign when you cancel. What height does the resulting line have at $x=7$?",
+   "answers": []
+  },
+  {
+   "problem": "A studio charges 36 dollars per session plus 4 dollars per student. Nine students split the whole bill equally. What does each pay?",
+   "lines": [
+    "p=\\frac{36+4(9)}{9}",
+    "p=\\frac{36+\\x{36}}{9}",
+    "p=\\frac{\\x{72}}{9}",
+    "p=\\x{8}"
+   ],
+   "move": "Call the price per student $p$. Put the whole bill over the positive number of students. Work out the charge for nine students before you add the session fee.",
+   "answers": [
+    {
+     "p": "8"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "factor-out",
+  "difference-of-squares",
+  "split-fraction",
+  "cancel"
+ ],
+ "paper": [
+  {
+   "problem": "On $y=\\frac{18}{x}$, find the point with $x=-6$.",
+   "level": "easy",
+   "check": "y=\\frac{18}{x} \\\\ x=-6",
+   "answers": [
+    {
+     "x": "-6",
+     "y": "-3"
+    }
+   ],
+   "hints": [
+    "Which coordinate does the rule give you?",
+    "Keep the sign of the input when you divide."
+   ],
+   "answer": "$(-6,-3)$, since $18/(-6)=-3$."
+  },
+  {
+   "problem": "Find the vertical intercept of the graph of $y=3-\\frac{8}{x+4}$.",
+   "level": "easy",
+   "check": "y=3-\\frac{8}{x+4} \\\\ x=0",
+   "answers": [
+    {
+     "x": "0",
+     "y": "1"
+    }
+   ],
+   "hints": [
+    "Which part of the fraction changes when you put in zero?",
+    "Work out the denominator first. Then divide before you subtract from 3."
+   ],
+   "answer": "$(0,1)$, since $3-8/(0+4)=1$."
+  },
+  {
+   "problem": "Sketch the graph of $y=\\frac{4x-7}{x-3}$ and label both asymptotes.",
+   "level": "medium",
+   "given": "x\\ne3",
+   "check": [
+    "\\frac{4x-7}{x-3}",
+    "4+\\frac{5}{x-3}"
+   ],
+   "hints": [
+    "What could you multiply $x-3$ by to get a leading term of $4x$?",
+    "Compare the numerator with four copies of the denominator. How much is left?"
+   ],
+   "answer": "$4+5/(x-3)$ has guides $x=3$ and $y=4$. The right branch lies above 4 and the left branch below 4. You can place them with $(4,9)$ and $(2,-1)$."
+  },
+  {
+   "problem": "Sketch $\\frac{x^2-81}{x+9}$ and label the missing point.",
+   "level": "medium",
+   "given": "x\\ne-9",
+   "check": [
+    "\\frac{x^2-81}{x+9}",
+    "x-9"
+   ],
+   "hints": [
+    "Can you write $81$ as a square so that the numerator is a difference of squares?",
+    "Factor the numerator. Which rule gives the heights next to the excluded input?"
+   ],
+   "answer": "$(x-9)(x+9)/(x+9)=x-9$ for $x\\ne-9$. Draw that line with an open circle at $(-9,-18)$."
+  },
+  {
+   "problem": "Classify both breaks of $\\frac{x^2-25}{(x-5)(x+2)}$ and sketch the branches.",
+   "level": "exam",
+   "given": "(x-5)(x+2)\\ne0",
+   "check": [
+    "\\frac{x^2-25}{(x-5)(x+2)}",
+    "1+\\frac{3}{x+2}"
+   ],
+   "hints": [
+    "List both denominator zeros before you factor the top.",
+    "After canceling, test each excluded input in the simplified denominator."
+   ],
+   "answer": "Exclude 5 and $-2$. Cancel $x-5$ to get $(x+5)/(x+2)=1+3/(x+2)$. Draw the left branch below $y=1$ and the right branch above it, with vertical asymptote $x=-2$. Leave a hole at $(5,10/7)$ on the right branch."
+  },
+  {
+   "problem": "The graph of $y=h+\\frac{a}{x-7}$ passes through $(4,1)$ and $(10,9)$. Find its horizontal asymptote and the value of $a$.",
+   "level": "contest",
+   "check": "1=h+\\frac{a}{4-7} \\\\ 9=h+\\frac{a}{10-7}",
+   "answers": [
+    {
+     "h": "5",
+     "a": "12"
+    }
+   ],
+   "hints": [
+    "Where are 4 and 10 relative to the break?",
+    "Compare the two denominators. What happens to the fractional parts when you add the heights?"
+   ],
+   "answer": "The heights are $h-a/3$ and $h+a/3$. Their sum is $2h=10$, so the horizontal asymptote is $y=5$. Then $9=5+a/3$ gives $a=12$.",
+   "think": {
+    "understand": [
+     "What do the heights 1 and 9 tell you about $h+a/(x-7)$?",
+     "The rule gives 1 at 4 and 9 at 10. Neither input is the break at 7."
+    ],
+    "plan": [
+     "How are the changes from $h$ at 4 and 10 related?",
+     "The denominators are opposites, so the changes have equal size and opposite signs."
+    ],
+    "carry": [
+     "Why can you read $h$ from the sum $1+9$?",
+     "Adding $h-a/3$ and $h+a/3$ leaves exactly two copies of $h$."
+    ],
+    "look": [
+     "If you move the inputs to 1 and 13, do their heights still have the same midpoint?",
+     "Yes. The heights are $5+12/(-6)=3$ and $5+12/6=7$. Their midpoint is $(3+7)/2=5$."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "Before you simplify $(x-8)/((x-8)(x+3))$, which move records exactly the inputs the original graph excludes?",
+   "choices": [
+    "Set only the numerator equal to zero.",
+    "Cancel first and set the remaining denominator equal to zero.",
+    "Set each factor of the original denominator equal to zero.",
+    "Set the whole quotient equal to zero."
+   ],
+   "right": 3,
+   "why": "Both 8 and $-3$ make the original denominator zero. Looking only after cancellation would lose 8."
+  },
+  {
+   "kind": "choose",
+   "ask": "What belongs at the break?",
+   "problem": "$y=(x^2-36)/(x-6)$",
+   "choices": [
+    "A filled point at $(6,12)$",
+    "A hole at $(6,12)$",
+    "A vertical asymptote at $x=6$",
+    "A hole at $(6,0)$"
+   ],
+   "right": 2,
+   "why": "Away from 6 the rule is $x+6$, so nearby heights approach 12. At 6 the original denominator is zero."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which pair of guides should you draw?",
+   "problem": "$y=-4+11/(x+8)$",
+   "choices": [
+    "$x=8$ and $y=-4$",
+    "$x=-8$ and $y=4$",
+    "$x=-4$ and $y=-8$",
+    "$x=-8$ and $y=-4$"
+   ],
+   "right": 4,
+   "why": "The denominator vanishes at $-8$. Far from $-8$, the fraction approaches zero, leaving a height close to $-4$."
+  },
+  {
+   "kind": "choose",
+   "ask": "What happens at $x=3$?",
+   "problem": "$y=(x-3)/(x-3)^2$",
+   "choices": [
+    "There is a vertical asymptote.",
+    "There is a hole at $(3,1)$.",
+    "There is a hole at $(3,0)$.",
+    "There is a filled point at $(3,0)$."
+   ],
+   "right": 1,
+   "why": "Cancel one copy of $x-3$ for $x\\ne3$. The rule is still $1/(x-3)$, so its magnitude grows without bound near 3."
+  }
+ ]
+}

@@ -25,4 +25,4 @@ fi
 
 touch "$(git -C "$copy" rev-parse --absolute-git-dir)/helper"   # home/study.py looks for this, so a helper leaves the camera alone
 cd "$copy" && make -s -j3 build || exit 1
-BEADS_ACTOR="$name" exec claude --name "Math_Reps $name" "Read docs/WORKER.md and follow it. First show me the open tasks, say which one you would take, and wait for my yes."
+BEADS_ACTOR="$name" exec claude --name "MathLeet $name" "Read docs/WORKER.md and follow it. First show me the open tasks, say which one you would take, and wait for my yes."

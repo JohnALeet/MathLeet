@@ -19,7 +19,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 MOST = 12
 sys.path.insert(0, str(ROOT / "home"))
 sys.path.insert(0, str(ROOT / "algebra"))
@@ -137,7 +137,7 @@ def make(name, title, found):
         def build(batch):
             staged.write_text(json.dumps({"title": title, "items": batch}, ensure_ascii=False, indent=1), encoding="utf-8")
             return subprocess.run([sys.executable, str(ROOT / "quiz" / "make_quiz.py"), str(staged)],
-                                  env={**os.environ, "MATHREPS_DATA": folder}, capture_output=True, text=True)
+                                  env={**os.environ, "MATHLEET_DATA": folder}, capture_output=True, text=True)
 
         result = build(items[:MOST])
         if result.returncode:

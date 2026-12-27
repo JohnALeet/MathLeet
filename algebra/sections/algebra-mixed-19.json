@@ -1,0 +1,263 @@
+{
+ "kind": "mixed",
+ "chapter": 19,
+ "topic": "Mixed set: Functional Equations",
+ "items": [
+  {
+   "section": "19.1",
+   "skill": "find a requested value without finding the whole function",
+   "problem": "For every real $x$, $f(4x+1)=x^2-3x$. Find $a=f(-11)$.",
+   "check": "a=\\left(\\frac{-11-1}{4}\\right)^2-3\\left(\\frac{-11-1}{4}\\right)",
+   "answers": [
+    {
+     "a": "18"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 1,
+    "why": "You need one reading. Choose $x$ so that $4x+1$ is $-11$."
+   },
+   "solve": {
+    "ask": "Find the reading on paper, then choose.",
+    "choices": [
+     "$a = -3$",
+     "$a = 0$",
+     "$a = 18$",
+     "$a = 154$"
+    ],
+    "right": 3,
+    "why": "$4x+1=-11$ gives $x=-3$. The reading is $(-3)^2-3(-3)=9+9=18$."
+   }
+  },
+  {
+   "section": "19.2",
+   "skill": "choose an input that reveals the formula for f",
+   "problem": "For every real $x$, $f(7-2x)=3x^2+x-8$. Write $f(t)$ as a quadratic in $t$ and state which inputs it covers. Choose the coefficient $a$ of $t$.",
+   "check": "2a=(3(3)^2+3-8)-(3(4)^2+4-8)",
+   "answers": [
+    {
+     "a": "-11"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 2,
+    "why": "The coefficient belongs to a formula for a changing input $t$. Set $7-2x=t$."
+   },
+   "solve": {
+    "ask": "Write the formula and its input range on paper. Which coefficient did you get?",
+    "choices": [
+     "$a = -11$",
+     "$a = -10$",
+     "$a = -\\frac{23}{4}$",
+     "$a = 11$"
+    ],
+    "right": 1,
+    "why": "Use $x=(7-t)/2$. Expanding gives $f(t)=\\frac{3}{4}t^2-11t+\\frac{129}{4}$ for every real $t$. To check the middle term, subtract $f(-1)$ from $f(1)$. The square and constant cancel, leaving $2a=22-44$."
+   }
+  },
+  {
+   "section": "19.3",
+   "skill": "separate two inputs to find what stays constant",
+   "problem": "For every real pair $x,y$, $f(x)+g(y)=x^2+3y$. You also know $f(2)+2g(-1)=7$. Find the constant $c$ in $f(x)=x^2+c$.",
+   "check": "(2^2+c)+2(3(-1)-c)=7",
+   "answers": [
+    {
+     "c": "-9"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 3,
+    "why": "$x$ and $y$ can change independently. Moving terms gives $f(x)-x^2=3y-g(y)$, so both sides must stay constant."
+   },
+   "solve": {
+    "ask": "Use the extra reading on paper, then choose the constant.",
+    "choices": [
+     "$c = 9$",
+     "$c = -6$",
+     "$c = 3$",
+     "$c = -9$"
+    ],
+    "right": 4,
+    "why": "The shared constant gives $g(y)=3y-c$. The extra reading becomes $4+c+2(-3-c)=7$, so $-2-c=7$ and $c=-9$. This gives $f(2)=-5$ and $g(-1)=6$, which satisfy the reading."
+   }
+  },
+  {
+   "section": "19.4",
+   "skill": "follow an input until it returns, then solve for the outputs",
+   "problem": "For every nonzero real $x$, $f(x)+2f(\\frac{30}{x})=3x+1$. Start at $-5$. Find $a=f(-5)$.",
+   "check": "a=3(-5)+1-2\\left(3(-6)+1-2a\\right)",
+   "answers": [
+    {
+     "a": "-\\frac{20}{3}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 4,
+    "why": "At $-5$ the rule also needs the reading at $-6$. At $-6$ it uses the starting input again."
+   },
+   "solve": {
+    "ask": "Write a row for each visit on paper. Choose the reading at the start.",
+    "choices": [
+     "$a = -\\frac{11}{3}$",
+     "$a = -\\frac{20}{3}$",
+     "$a = \\frac{20}{3}$",
+     "$a = -\\frac{14}{3}$"
+    ],
+    "right": 2,
+    "why": "Write $b=f(-6)$. The rows are $a+2b=-14$ and $2a+b=-17$. Twice the second row minus the first gives $3a=-20$. The other reading is $b=-\\frac{11}{3}$."
+   }
+  },
+  {
+   "section": "19.1",
+   "skill": "find a requested value without finding the whole function",
+   "problem": "For every real $x$, $f(2x-3)=3f(x)-4$. You know $f(19)=23$. Find $a=f(7)$.",
+   "check": "3(3a-4)-4=23",
+   "answers": [
+    {
+     "a": "\\frac{13}{3}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 1,
+    "why": "You have a known reading at $19$. Choosing $x=11$ reaches $19$, and choosing $x=7$ reaches $11$."
+   },
+   "solve": {
+    "ask": "Work back from the known reading on paper, then choose.",
+    "choices": [
+     "$a = 9$",
+     "$a = \\frac{5}{3}$",
+     "$a = 191$",
+     "$a = \\frac{13}{3}$"
+    ],
+    "right": 4,
+    "why": "First $23=3f(11)-4$, so $f(11)=9$. Then $9=3a-4$, so $a=\\frac{13}{3}$. Going forward from that value gives $9$ and then $23$."
+   }
+  },
+  {
+   "section": "19.2",
+   "skill": "choose an input that reveals the formula for f",
+   "problem": "For every real $x$, $f(6-(x-3)^2)=5x^2-30x+7$. Write $f(t)$ as a line on the inputs this rule reaches. State those inputs and choose the slope $m$.",
+   "check": "m\\left((6-(4-3)^2)-(6-(3-3)^2)\\right)=(5(4)^2-30(4)+7)-(5(3)^2-30(3)+7)",
+   "answers": [
+    {
+     "m": "-5"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 2,
+    "why": "You need the line across all reachable inputs. Naming the argument $t$ lets you replace $(x-3)^2$ in the output."
+   },
+   "solve": {
+    "ask": "Write the line and its input range on paper. Which slope did you get?",
+    "choices": [
+     "$m = 5$",
+     "$m = -8$",
+     "$m = -5$",
+     "$m = -\\frac{1}{5}$"
+    ],
+    "right": 3,
+    "why": "The output is $5(x-3)^2-38$. Since $(x-3)^2=6-t$, the line is $f(t)=-5t-8$. Every $t\\le 6$ is reached, including $6$ at $x=3$. From $x=3$ to $x=4$, the argument falls by $1$ and the output rises by $5$, confirming the slope."
+   }
+  },
+  {
+   "section": "19.3",
+   "skill": "separate two inputs to find what stays constant",
+   "problem": "For every real pair $x,y$, $f(x)+2g(y)=3x^2-y$. Find the sum $s=f(2)+g(3)+g(-1)$, even though neither function is fixed on its own.",
+   "check": "2s=(3(2)^2-3)+(3(2)^2-(-1))",
+   "answers": [
+    {
+     "s": "11"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 3,
+    "why": "The rule pairs any $x$ with any $y$. Once the two parts are separated, you can see how the same unknown constant enters each reading."
+   },
+   "solve": {
+    "ask": "Work out the sum on paper, then choose.",
+    "choices": [
+     "$s = 11$",
+     "$s = 22$",
+     "$s = 10$",
+     "$s = 12$"
+    ],
+    "right": 1,
+    "why": "Write $f(x)-3x^2=-y-2g(y)=c$. Then the sum is $12+c+\\frac{-3-c}{2}+\\frac{1-c}{2}=11$. You can also add the readings at $(2,3)$ and $(2,-1)$. Their left sides add to $2s$, and their right sides add to $9+13=22$."
+   }
+  },
+  {
+   "section": "19.4",
+   "skill": "follow an input until it returns, then solve for the outputs",
+   "problem": "For real $x$ other than $0$ and $-1$, let $T(x)=-1-\\frac{1}{x}$. Suppose $f(x)+f(T(x))=4x+3$. Start at $1$ and find $a=f(1)$.",
+   "check": "a=(4(1)+3)-\\left((4(-2)+3)-\\left((4\\left(-\\frac{1}{2}\\right)+3)-a\\right)\\right)",
+   "answers": [
+    {
+     "a": "\\frac{13}{2}"
+    }
+   ],
+   "method": {
+    "choices": [
+     "Match a number inside the parentheses to get the reading you need",
+     "Put a letter inside the parentheses to find a formula and its range of inputs",
+     "Put the parts that depend on different inputs on opposite sides",
+     "Follow the inputs back to the start and link the readings"
+    ],
+    "right": 4,
+    "why": "$T$ takes $1$ to $-2$, then to $-\\frac{1}{2}$, then back to $1$. Each row shares a reading with the next."
+   },
+   "solve": {
+    "ask": "Write the rows in visit order on paper. Choose the reading at $1$.",
+    "choices": [
+     "$a = \\frac{1}{2}$",
+     "$a = \\frac{13}{2}$",
+     "$a = 13$",
+     "$a = \\frac{3}{2}$"
+    ],
+    "right": 2,
+    "why": "Call the next readings $b$ and $c$. Then $a+b=7$, $b+c=-5$, and $c+a=1$. Add the first and last rows and subtract the middle row. This leaves $2a=7+1-(-5)=13$. The neighbors are $\\frac{1}{2}$ and $-\\frac{11}{2}$, whose sum is $-5$."
+   }
+  }
+ ]
+}

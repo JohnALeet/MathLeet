@@ -1,0 +1,265 @@
+{
+ "kind": "mixed",
+ "chapter": 2,
+ "topic": "Mixed set: Functions Review",
+ "items": [
+  {
+   "section": "2.1",
+   "skill": "read a function rule",
+   "problem": "For $f(x) = x^2-3x$, find $y=f(-4)$.",
+   "check": "y = (-4)^2-3(-4)",
+   "answers": [
+    {
+     "y": "28"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 1,
+    "why": "You know what goes in: $-4$."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$y = 4$",
+     "$y = 28$",
+     "$y = -4$",
+     "$y = -28$"
+    ],
+    "right": 2,
+    "why": "$(-4)^2-3(-4) = 16+12 = 28$. The minus belongs to the input, so put $-4$ in parentheses both times."
+   }
+  },
+  {
+   "section": "2.4",
+   "skill": "find the input",
+   "problem": "For $f(x) = 5x+9$, find $a=f^{-1}(44)$.",
+   "check": "5a+9 = 44",
+   "answers": [
+    {
+     "a": "7"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 2,
+    "why": "The inverse takes an output, $44$, and asks which input made it."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$a = 229$",
+     "$a = \\frac{53}{5}$",
+     "$a = 7$",
+     "$a = 35$"
+    ],
+    "right": 3,
+    "why": "$5a+9 = 44$ gives $5a = 35$, so $a = 7$. Check: $5(7)+9 = 44$."
+   }
+  },
+  {
+   "section": "2.3",
+   "skill": "compose two functions",
+   "problem": "Use $f(x) = x^2$ and $g(x) = x-9$. Find $y=f(g(4))$.",
+   "check": "y = (4-9)^2",
+   "answers": [
+    {
+     "y": "25"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 3,
+    "why": "$g(4)$ sits inside $f$, so its value is what $f$ gets."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$y = 7$",
+     "$y = -25$",
+     "$y = 5$",
+     "$y = 25$"
+    ],
+    "right": 4,
+    "why": "$g(4) = -5$, and $f(-5) = (-5)^2 = 25$. Squaring first would give $g(f(4)) = 7$."
+   }
+  },
+  {
+   "section": "2.2",
+   "skill": "read and plot points",
+   "problem": "The point $(5,-2)$ is on the graph of $y=f(x)$. Its copy on $y=f(x-3)+6$ is $(a,b)$. Find $a$ and $b$.",
+   "check": "a-3 = 5 \\\\ b = -2+6",
+   "answers": [
+    {
+     "a": "8",
+     "b": "4"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 4,
+    "why": "You have no rule for $f$, just one point. The inside must be $5$ again for $f$ to give $-2$."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$a = 8, b = 4$",
+     "$a = 2, b = 4$",
+     "$a = 8, b = -8$",
+     "$a = 2, b = -8$"
+    ],
+    "right": 1,
+    "why": "$a-3 = 5$ gives $a = 8$. The 6 is added to the height: $b = -2+6 = 4$."
+   }
+  },
+  {
+   "section": "2.3",
+   "skill": "compose two functions",
+   "problem": "Use $f(x) = 2x+1$ and $g(x) = x-6$. Find $y=g(f(10))$.",
+   "check": "y = (2(10)+1)-6",
+   "answers": [
+    {
+     "y": "15"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 3,
+    "why": "$f(10)$ is inside $g$, so $f$ goes first."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$y = 9$",
+     "$y = 15$",
+     "$y = 21$",
+     "$y = 4$"
+    ],
+    "right": 2,
+    "why": "$f(10) = 21$, and $g(21) = 21-6 = 15$. The other order, $f(g(10))$, gives $9$."
+   }
+  },
+  {
+   "section": "2.2",
+   "skill": "read and plot points",
+   "problem": "At which $x$ does the graph of $f(x) = 24-3x$ meet the horizontal axis?",
+   "check": "24-3x = 0",
+   "answers": [
+    {
+     "x": "8"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 2,
+    "why": "On the horizontal axis the height is $0$, so you know the output."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$x = 24$",
+     "$x = -8$",
+     "$x = 8$",
+     "$x = 0$"
+    ],
+    "right": 3,
+    "why": "$24-3x = 0$ gives $3x = 24$, so $x = 8$. The number $24$ is $f(0)$, where the graph meets the vertical axis."
+   }
+  },
+  {
+   "section": "2.1",
+   "skill": "read a function rule",
+   "problem": "For $f(x) = \\frac{8}{x+3}$, find $y=f(-5)$.",
+   "check": "y = \\frac{8}{-5+3}",
+   "answers": [
+    {
+     "y": "-4"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 1,
+    "why": "The input is $-5$. It is allowed, because the bottom isn't $0$ there."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$y = -4$",
+     "$y = 4$",
+     "$y = 1$",
+     "$y = -1$"
+    ],
+    "right": 1,
+    "why": "The bottom is $-5+3 = -2$, and $\\frac{8}{-2} = -4$."
+   }
+  },
+  {
+   "section": "2.2",
+   "skill": "read and plot points",
+   "problem": "The tip of the graph of $y=f(x)$ is at $(-4,1)$. The tip of $y=f(x+5)-3$ is at $(a,b)$. Find $a$ and $b$.",
+   "check": "a+5 = -4 \\\\ b = 1-3",
+   "answers": [
+    {
+     "a": "-9",
+     "b": "-2"
+    }
+   ],
+   "method": {
+    "choices": [
+     "The input is given: put it in place of $x$",
+     "The output is given: set the rule equal to it and solve for the input",
+     "Two rules in a chain: work out the inner one first",
+     "The graph is shifted: match the inside of the new rule to the old input"
+    ],
+    "right": 4,
+    "why": "Nothing is said about the rule itself. Ask which new input makes the inside $-4$."
+   },
+   "solve": {
+    "ask": "Solve it on paper, then choose.",
+    "choices": [
+     "$a = 1, b = -2$",
+     "$a = -9, b = 4$",
+     "$a = 1, b = 4$",
+     "$a = -9, b = -2$"
+    ],
+    "right": 4,
+    "why": "$a+5 = -4$ gives $a = -9$, so adding inside moves the graph left. The height drops by 3: $b = 1-3 = -2$."
+   }
+  }
+ ]
+}

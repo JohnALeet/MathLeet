@@ -1,0 +1,703 @@
+{
+ "kind": "section",
+ "section": "6.4",
+ "topic": "The Remainder Theorem",
+ "skill": "find a remainder without dividing",
+ "goal": "choose an input that makes the divisor zero and use it to find what is left over.",
+ "useful": {
+  "why": "One value of a polynomial can tell you the remainder even when the quotient would take many lines to write.",
+  "when": "Use this when you need only the remainder and the divisor has degree one. If the divisor has degree two, two different inputs that make it zero can tell you the remainder.",
+  "where": [
+   [
+    "Calibration",
+    "A sensor uses the exact rule $P(t)=t^2+3t+8$. You want to write it as $(t-4)Q(t)+R$. At the reference setting $t=4$, the reading is $36$. That is the constant you must keep."
+   ],
+   [
+    "Software testing",
+    "A routine divides $x^{75}+6$ by $x+1$ using exact arithmetic. You can check its reported remainder against $(-1)^{75}+6=5$ without trusting its quotient."
+   ],
+   [
+    "Curve fitting",
+    "A polynomial model must read $7$ at $x=1$ and $3$ at $x=-1$. If you set aside a multiple of $x^2-1$ and keep a remainder of degree below two, that remainder must still give both readings. The line $2x+5$ gives them."
+   ]
+  ],
+  "without": "You could divide to find the quotient, even if the only part you need is the last number."
+ },
+ "idea": "\\p{dividend}{P(x)}=(\\p{divisor}{x-c})Q(x)+\\p{remainder}{R}\\qquad \\p{input}{x=c}\\qquad \\p{value}{P(c)}=\\p{remainder}{R}",
+ "inwords": "The division equation holds for every input. At $c$ it reads $P(c)=(c-c)Q(c)+R=0+R=R$. The divisor has degree one, so the remainder can only be a number. The value of $Q(c)$ drops out.",
+ "pieces": [
+  {
+   "id": "dividend",
+   "tex": "\\p{dividend}{P(x)}",
+   "name": "dividend",
+   "means": "The polynomial you are dividing."
+  },
+  {
+   "id": "divisor",
+   "tex": "\\p{divisor}{x-c}",
+   "name": "divisor",
+   "means": "The factor multiplying the quotient."
+  },
+  {
+   "id": "input",
+   "tex": "\\p{input}{x=c}",
+   "name": "input to use",
+   "means": "The value that makes the divisor zero."
+  },
+  {
+   "id": "value",
+   "tex": "\\p{value}{P(c)}",
+   "name": "value at that input",
+   "means": "What you get when you put the input into the dividend."
+  },
+  {
+   "id": "remainder",
+   "tex": "\\p{remainder}{R}",
+   "name": "remainder",
+   "means": "What is left after you take away the divisor times the quotient."
+  }
+ ],
+ "ladder": [
+  {
+   "from": [
+    "divisor"
+   ],
+   "to": "input",
+   "how": "Choose the input that makes the divisor zero. For $ax-b$ with $a\\ne0$, use $x=\\frac{b}{a}$."
+  },
+  {
+   "from": [
+    "input",
+    "dividend"
+   ],
+   "to": "value",
+   "how": "Put that number in every place where the dividend has $x$."
+  },
+  {
+   "from": [
+    "value"
+   ],
+   "to": "remainder",
+   "how": "For a divisor of degree one, keep this value as the whole remainder."
+  }
+ ],
+ "back": [
+  {
+   "from": [
+    "remainder",
+    "input"
+   ],
+   "to": "value",
+   "how": "If you know the remainder on division by $x-c$, you know what $P(c)$ must equal."
+  },
+  {
+   "from": [
+    "value",
+    "dividend",
+    "input"
+   ],
+   "to": "dividend",
+   "how": "If the dividend has one missing coefficient, write its rule at the known input. Set it equal to the known value. If that equation determines the coefficient, you can fill it in."
+  },
+  {
+   "from": [
+    "input"
+   ],
+   "to": "divisor",
+   "how": "If the input is $c$ and the divisor has leading coefficient one and degree one, write $x-c$."
+  }
+ ],
+ "links": [
+  {
+   "to": "6.1",
+   "why": "The remainder must have smaller degree than the divisor, unless it is zero. That tells you what form to try."
+  },
+  {
+   "to": "2.1",
+   "why": "Finding $P(c)$ means using $c$ as the input to the function $P$."
+  },
+  {
+   "to": "7.1",
+   "why": "When $P(c)=0$, division by $x-c$ leaves nothing over. The quotient then multiplies back exactly."
+  },
+  {
+   "to": "1.3",
+   "why": "Two inputs can give two equations for the coefficients of a linear remainder. Elimination lets you find them."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Let the quotient drop out",
+   "problem": "Find the remainder when $P(x)=x^3+1$ is divided by $x-2$. Write $P(x)=(x-2)Q(x)+R$. You do not need the rule for $Q$ to find $R$. For the division check below, it is $Q(x)=x^2+2x+4$.",
+   "functions": {
+    "P(x)": "x^3+1",
+    "Q(x)": "x^2+2x+4"
+   },
+   "answers": [
+    {
+     "R": "9"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use 2 everywhere the identity takes an input.",
+     "kind": "plug in",
+     "before": "\\x{P(x)}=(\\x{x}-2)\\x{Q(x)}+R",
+     "after": "\\x{P(2)}=(\\x{2}-2)\\x{Q(2)}+R",
+     "legal": "the division identity holds at every input, including 2"
+    },
+    {
+     "do": "Work out the divisor first.",
+     "kind": "evaluate",
+     "before": "P(2)=\\x{(2-2)}Q(2)+R",
+     "after": "P(2)=\\x{0}Q(2)+R",
+     "legal": "subtracting 2 from 2 leaves zero"
+    },
+    {
+     "do": "Work out the product.",
+     "kind": "evaluate",
+     "before": "P(2)=\\x{0Q(2)}+R",
+     "after": "P(2)=\\x{0}+R",
+     "legal": "zero times any polynomial value is zero"
+    },
+    {
+     "do": "Keep what is left.",
+     "kind": "evaluate",
+     "before": "P(2)=\\x{0+R}",
+     "after": "P(2)=\\x{R}",
+     "legal": "adding zero leaves a number unchanged"
+    },
+    {
+     "do": "Use the dividend's rule.",
+     "kind": "plug in",
+     "before": "\\x{P(2)}=R",
+     "after": "\\x{2^3+1}=R",
+     "legal": "the dividend cubes its input and adds one"
+    },
+    {
+     "do": "Cube the input.",
+     "kind": "evaluate",
+     "before": "\\x{2^3}+1=R",
+     "after": "\\x{8}+1=R",
+     "legal": "three factors of 2 give 8"
+    },
+    {
+     "do": "Add one.",
+     "kind": "evaluate",
+     "before": "\\x{8+1}=R",
+     "after": "\\x{9}=R",
+     "legal": "one more than 8 is 9"
+    }
+   ],
+   "end": "Check by dividing once: subtract $x^2(x-2)$ from $x^3+1$ to leave $2x^2+1$, subtract $2x(x-2)$ to leave $4x+1$, then subtract $4(x-2)$ to leave $9$."
+  },
+  {
+   "title": "Read a plus sign in the divisor",
+   "problem": "Find the remainder when $P(x)=x^3+5$ is divided by $x+3$. Here $P(x)=(x+3)Q(x)+R$. Since $-3+3=0$, the identity gives $R=P(-3)$.",
+   "functions": {
+    "P(x)": "x^3+5"
+   },
+   "answers": [
+    {
+     "R": "-22"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Put the whole negative input in parentheses.",
+     "kind": "plug in",
+     "before": "R=\\x{P(-3)}",
+     "after": "R=\\x{(-3)^3+5}",
+     "legal": "the cube applies to the whole input"
+    },
+    {
+     "do": "Cube the negative number.",
+     "kind": "evaluate",
+     "before": "R=\\x{(-3)^3}+5",
+     "after": "R=\\x{-27}+5",
+     "legal": "the first two negative factors give 9 and the third gives a negative product"
+    },
+    {
+     "do": "Add five.",
+     "kind": "evaluate",
+     "before": "R=\\x{-27+5}",
+     "after": "R=\\x{-22}",
+     "legal": "moving five places up from negative 27 gives negative 22"
+    }
+   ],
+   "end": "At $-3$ the division equation reads $-22=0\\cdot Q(-3)-22$, as required."
+  },
+  {
+   "title": "Use a remainder you already know",
+   "problem": "Dividing $P(x)=x^3+kx-4$ by $x-2$ leaves $10$. Find $k$. At $x=2$, the identity $P(x)=(x-2)Q(x)+10$ gives $P(2)=10$. Put $2$ in both input positions: $2^3+k(2)-4=10$. The only unknown now is $k$.",
+   "functions": {
+    "P(x)": "x^3+kx-4"
+   },
+   "answers": [
+    {
+     "k": "3"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Write the number first in the product.",
+     "kind": "rewrite",
+     "before": "2^3+\\x{k(2)}-4=10",
+     "after": "2^3+\\x{2k}-4=10",
+     "legal": "changing the order of two factors keeps their product"
+    },
+    {
+     "do": "Work out the cube.",
+     "kind": "evaluate",
+     "before": "\\x{2^3}+2k-4=10",
+     "after": "\\x{8}+2k-4=10",
+     "legal": "two cubed is eight"
+    },
+    {
+     "do": "Collect the numbers.",
+     "kind": "evaluate",
+     "before": "\\x{8+2k-4}=10",
+     "after": "\\x{2k+4}=10",
+     "legal": "the constants add to 4"
+    },
+    {
+     "do": "Subtract four from both sides.",
+     "kind": "both sides",
+     "before": "2k+4=10",
+     "after": "2k+4\\x{-4}=10\\x{-4}",
+     "op": "-4",
+     "legal": "subtracting equal amounts preserves equality"
+    },
+    {
+     "do": "Cancel the fours on the left.",
+     "kind": "evaluate",
+     "before": "\\x{2k+4-4}=10-4",
+     "after": "\\x{2k}=10-4",
+     "legal": "adding four and then subtracting four leaves the term unchanged"
+    },
+    {
+     "do": "Subtract on the right.",
+     "kind": "evaluate",
+     "before": "2k=\\x{10-4}",
+     "after": "2k=\\x{6}",
+     "legal": "four less than ten is six"
+    },
+    {
+     "do": "Divide both sides by two.",
+     "kind": "both sides",
+     "before": "2k=6",
+     "after": "\\frac{2k}{\\x{2}}=\\frac{6}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "two is nonzero"
+    },
+    {
+     "do": "Take each half.",
+     "kind": "evaluate",
+     "before": "\\x{\\frac{2k}{2}}=\\x{\\frac{6}{2}}",
+     "after": "\\x{k}=\\x{3}",
+     "legal": "half of two copies is one copy and half of six is three"
+    }
+   ],
+   "end": "Check the first line at $k=3$: $2^3+3(2)-4=10$."
+  },
+  {
+   "title": "Keep room for a linear remainder",
+   "problem": "Find the remainder when $P(x)=x^{51}+2$ is divided by $x^2-1$. Write $P(x)=(x^2-1)Q(x)+ax+b$. A remainder of degree below two fits $ax+b$, including a constant if $a=0$. At both $1$ and $-1$ the divisor is zero, so $ax+b$ must match the dividend at both inputs.",
+   "functions": {
+    "P(x)": "x^{51}+2"
+   },
+   "answers": [
+    {
+     "a": "1",
+     "b": "2"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Work out the powers at both inputs.",
+     "kind": "evaluate",
+     "before": "a(1)+b=\\x{1^{51}}+2 \\\\ a(-1)+b=\\x{(-1)^{51}}+2",
+     "after": "a(1)+b=\\x{1}+2 \\\\ a(-1)+b=\\x{-1}+2",
+     "legal": "every power of 1 is 1 and 51 is odd"
+    },
+    {
+     "do": "Add two to each power.",
+     "kind": "evaluate",
+     "before": "a(1)+b=\\x{1+2} \\\\ a(-1)+b=\\x{-1+2}",
+     "after": "a(1)+b=\\x{3} \\\\ a(-1)+b=\\x{1}",
+     "legal": "the two sums are 3 and 1"
+    },
+    {
+     "do": "Read the coefficient of $a$ in each row.",
+     "kind": "evaluate",
+     "before": "\\x{a(1)}+b=3 \\\\ \\x{a(-1)}+b=1",
+     "after": "\\x{a}+b=3 \\\\ \\x{-a}+b=1",
+     "legal": "multiplication by 1 keeps the sign and multiplication by negative 1 reverses it"
+    },
+    {
+     "do": "Keep the first row and add it to the second.",
+     "kind": "rewrite",
+     "before": "a+b=3 \\\\ \\x{-a+b}=\\x{1}",
+     "after": "a+b=3 \\\\ \\x{-a+b+a+b}=\\x{1+3}",
+     "legal": "the first row supplies equal amounts to add and stays available to undo the addition"
+    },
+    {
+     "do": "Collect the terms in the second row.",
+     "kind": "evaluate",
+     "before": "a+b=3 \\\\ \\x{-a+b+a+b}=\\x{1+3}",
+     "after": "a+b=3 \\\\ \\x{2b}=\\x{4}",
+     "legal": "opposite terms cancel and the two copies of $b$ add"
+    },
+    {
+     "do": "Halve the second row.",
+     "kind": "both sides",
+     "before": "a+b=3 \\\\ 2b=4",
+     "after": "a+b=3 \\\\ \\frac{2b}{\\x{2}}=\\frac{4}{\\x{2}}",
+     "op": "\\div 2",
+     "legal": "two is nonzero"
+    },
+    {
+     "do": "Simplify the halves.",
+     "kind": "evaluate",
+     "before": "a+b=3 \\\\ \\x{\\frac{2b}{2}}=\\x{\\frac{4}{2}}",
+     "after": "a+b=3 \\\\ \\x{b}=\\x{2}",
+     "legal": "half of twice a number gives the number back"
+    },
+    {
+     "do": "Use the value of $b$ in the first row.",
+     "kind": "plug in",
+     "before": "a+\\x{b}=3 \\\\ b=2",
+     "after": "a+\\x{2}=3 \\\\ b=2",
+     "legal": "the second row gives the value of $b$"
+    },
+    {
+     "do": "Subtract two from both sides of the first row.",
+     "kind": "both sides",
+     "before": "a+2=3 \\\\ b=2",
+     "after": "a+2\\x{-2}=3\\x{-2} \\\\ b=2",
+     "op": "-2",
+     "legal": "the same amount is taken from both sides"
+    },
+    {
+     "do": "Read the two coefficients.",
+     "kind": "evaluate",
+     "before": "\\x{a+2-2}=\\x{3-2} \\\\ b=2",
+     "after": "\\x{a}=\\x{1} \\\\ b=2",
+     "legal": "the twos cancel and one remains on the right"
+    }
+   ],
+   "end": "The remainder $x+2$ gives $3$ at $1$ and $1$ at $-1$, just as the dividend does."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "Find the remainder for $P(x)=3x^2+4$ divided by $x-5$. What input makes the divisor zero?",
+   "functions": {
+    "P(x)": "3x^2+4"
+   },
+   "answers": [
+    {
+     "c": "5",
+     "R": "79"
+    }
+   ],
+   "lines": [
+    "c-5=0 \\\\ R=P(c)",
+    "\\x{c=5} \\\\ R=P(c)",
+    "c=5 \\\\ R=P(\\x{5})",
+    "c=5 \\\\ R=3(5)^2+4",
+    "c=5 \\\\ R=3(25)+4",
+    "c=5 \\\\ R=75+4",
+    "c=5 \\\\ R=79"
+   ],
+   "move": "Call the input $c$. Look at what you subtract from it in the divisor. Choose $c$ before you work out the square."
+  },
+  {
+   "problem": "Find the remainder for $P(x)=x^4+x$ divided by $x+2$. What input makes the divisor zero?",
+   "functions": {
+    "P(x)": "x^4+x"
+   },
+   "answers": [
+    {
+     "c": "-2",
+     "R": "14"
+    }
+   ],
+   "lines": [
+    "c+2=0 \\\\ R=P(c)",
+    "\\x{c=-2} \\\\ R=P(c)",
+    "c=-2 \\\\ R=P(\\x{-2})",
+    "c=-2 \\\\ R=(-2)^4+(-2)",
+    "c=-2 \\\\ R=16+(-2)",
+    "c=-2 \\\\ R=14"
+   ],
+   "move": "Choose the number that cancels the addition in the divisor. Put that input in both places. Only the first copy is raised to an even power."
+  },
+  {
+   "problem": "Find the remainder for $P(x)=8x^3-1$ divided by $2x-3$. What input makes the divisor zero?",
+   "functions": {
+    "P(x)": "8x^3-1"
+   },
+   "answers": [
+    {
+     "c": "\\frac{3}{2}",
+     "R": "26"
+    }
+   ],
+   "lines": [
+    "2c-3=0 \\\\ R=P(c)",
+    "\\x{2c=3} \\\\ R=P(c)",
+    "c=\\frac{3}{2} \\\\ R=P(c)",
+    "c=\\frac{3}{2} \\\\ R=P(\\frac{3}{2})",
+    "c=\\frac{3}{2} \\\\ R=8(\\frac{3}{2})^3-1",
+    "c=\\frac{3}{2} \\\\ R=8\\cdot\\frac{27}{8}-1",
+    "c=\\frac{3}{2} \\\\ R=27-1",
+    "c=\\frac{3}{2} \\\\ R=26"
+   ],
+   "move": "Find what twice the input has to equal. Check your fraction in the divisor before you cube it in the dividend."
+  },
+  {
+   "problem": "A program stores the square of its input plus a fixed offset. On division by the input minus four, its rule leaves nineteen. What is the offset?",
+   "answers": [
+    {
+     "k": "3"
+    }
+   ],
+   "lines": [
+    "4^2+k=19",
+    "\\x{16}+k=19",
+    "k=19-16",
+    "k=3"
+   ],
+   "move": "Name the offset $k$. At input four the square plus that offset must equal the stated remainder."
+  },
+  {
+   "problem": "Find the remainder for $P(x)=(x-6)^{18}+2x$ divided by $x-6$. What input makes the divisor zero?",
+   "functions": {
+    "P(x)": "(x-6)^{18}+2x"
+   },
+   "answers": [
+    {
+     "c": "6",
+     "R": "12"
+    }
+   ],
+   "lines": [
+    "c-6=0 \\\\ R=P(c)",
+    "\\x{c=6} \\\\ R=P(c)",
+    "c=6 \\\\ R=P(\\x{6})",
+    "c=6 \\\\ R=(6-6)^{18}+2(6)",
+    "c=6 \\\\ R=0^{18}+2(6)",
+    "c=6 \\\\ R=0+12",
+    "c=6 \\\\ R=12"
+   ],
+   "move": "Look for the divisor inside the dividend. Once you choose the input, you can use the power as written."
+  },
+  {
+   "problem": "The remainder on dividing a polynomial by $x^2-4$ is $ax+b$. The dividend has value $9$ at $2$ and $1$ at $-2$. Find $a$ and $b$.",
+   "answers": [
+    {
+     "a": "2",
+     "b": "5"
+    }
+   ],
+   "lines": [
+    "2a+b=9 \\\\ -2a+b=1",
+    "2a+b=9 \\\\ \\x{-2a+b+2a+b}=\\x{1+9}",
+    "2a+b=9 \\\\ 2b=10",
+    "2a+b=9 \\\\ b=5",
+    "2a+5=9 \\\\ b=5",
+    "2a=4 \\\\ b=5",
+    "a=2 \\\\ b=5"
+   ],
+   "move": "Both inputs make the divisor zero. Write the two readings for the remainder, then add the first row to the second to cancel the terms in $a$."
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "like-terms",
+  "both-add",
+  "both-divide"
+ ],
+ "paper": [
+  {
+   "level": "easy",
+   "problem": "Find the remainder when $P(x)=x^2+7$ is divided by $x-4$. Explain how you know your answer is correct.",
+   "functions": {
+    "P(x)": "x^2+7"
+   },
+   "check": [
+    "P(4)",
+    "23"
+   ],
+   "hints": [
+    "Which part of the division equation do you want to make zero?",
+    "Try your input in $x-4$ before you use it in $x^2+7$."
+   ],
+   "answer": "$P(4)=4^2+7=23$. At $4$ the divisor is zero, so the division equation gives $23=0\\cdot Q(4)+R=R$."
+  },
+  {
+   "level": "easy",
+   "problem": "Find the remainder when $P(x)=x^3-6$ is divided by $x+4$.",
+   "functions": {
+    "P(x)": "x^3-6"
+   },
+   "check": [
+    "P(-4)",
+    "-70"
+   ],
+   "hints": [
+    "Choose the input that cancels the addition in $x+4$.",
+    "Write the whole input in parentheses. Check the sign of its cube before you subtract six."
+   ],
+   "answer": "$P(-4)=(-4)^3-6=-64-6=-70$."
+  },
+  {
+   "level": "medium",
+   "problem": "Find the remainder when $P(x)=12x^2+3$ is divided by $2x-5$. Explain why your method works.",
+   "functions": {
+    "P(x)": "12x^2+3"
+   },
+   "check": [
+    "P(\\frac{5}{2})",
+    "78"
+   ],
+   "hints": [
+    "What must twice the input equal for the divisor to vanish?",
+    "Square the denominator as well as the numerator before multiplying by twelve."
+   ],
+   "answer": "$2(\\frac{5}{2})-5=0$, so the quotient term vanishes. The remainder is $P(\\frac{5}{2})=12\\cdot\\frac{25}{4}+3=78$."
+  },
+  {
+   "level": "medium",
+   "problem": "When you divide $x^2+kx+1$ by $x+5$, the remainder is $11$. Find $k$.",
+   "check": "(-5)^2-5k+1=11",
+   "answers": [
+    {
+     "k": "3"
+    }
+   ],
+   "hints": [
+    "Try your input in the divisor. What happens to the quotient term?",
+    "Keep the sign of the input in the linear term, even though its square is positive."
+   ],
+   "answer": "The input $-5$ makes $x+5$ zero. You get $(-5)^2+k(-5)+1=11$. This gives $26-5k=11$, so $-5k=-15$ and $k=3$."
+  },
+  {
+   "level": "exam",
+   "problem": "Find the remainder when $P(x)=4x^{802}-3x^{501}+8$ is divided by $x+1$. Work without a calculator.",
+   "functions": {
+    "P(x)": "4x^{802}-3x^{501}+8"
+   },
+   "check": [
+    "P(-1)",
+    "15"
+   ],
+   "hints": [
+    "Once you have the input, group the factors in each power in pairs. Does either power have a factor left over?",
+    "Work out each power's sign before using its coefficient."
+   ],
+   "answer": "$P(-1)=4(1)-3(-1)+8=15$."
+  },
+  {
+   "level": "contest",
+   "problem": "Dividing $x^{63}+3x^2-4$ by $x^2-1$ leaves $ax+b$. Find both coefficients and write the remainder. Explain why your method determines the remainder uniquely.",
+   "check": "a+b=1^{63}+3(1)^2-4 \\\\ -a+b=(-1)^{63}+3(-1)^2-4",
+   "answers": [
+    {
+     "a": "1",
+     "b": "-1"
+    }
+   ],
+   "hints": [
+    "You need two readings for $ax+b$. When does the division equation give you a reading without the quotient?",
+    "At the two inputs you choose, compare the signs of the terms containing $a$. What happens when you add the readings?"
+   ],
+   "answer": "At $1$ you get $a+b=0$. At $-1$ you get $-a+b=-2$. Add to get $2b=-2$, so $b=-1$ and $a=1$. The remainder is $x-1$. These inputs make the divisor zero, and the equations leave only one choice for each coefficient.",
+   "think": {
+    "understand": [
+     "What does $ax+b$ let you keep when you divide $x^{63}+3x^2-4$ by $x^2-1$?",
+     "The remainder must be zero or have degree below two. You need room for an $x$ term as well as a constant."
+    ],
+    "plan": [
+     "How could you get equations for $a$ and $b$ without dividing the degree $63$ dividend by $x^2-1$?",
+     "Use $1$ and $-1$, where $x^2-1=0$. At each input, $ax+b$ must equal the dividend."
+    ],
+    "carry": [
+     "Why can you use the sum of the readings $0$ and $-2$ to find $b$ in this remainder?",
+     "At $1$ and $-1$, the terms $a$ and $-a$ cancel when you add. Each reading includes $b$, so $2b=0+(-2)$."
+    ],
+    "look": [
+     "If you replace $x^{63}$ by $x^{64}$ and keep $3x^2-4$, what remainder do you get?",
+     "Both readings now equal $1+3-4=0$. Adding $a+b=0$ and $-a+b=0$ gives $2b=0$, then $a=0$. The remainder is zero."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "You have $P(x)=(3x-7)Q(x)+R$. Which input makes the quotient term zero regardless of $Q$?",
+   "choices": [
+    "$-7$",
+    "$\\frac{3}{7}$",
+    "$\\frac{7}{3}$",
+    "$-\\frac{7}{3}$"
+   ],
+   "right": 3,
+   "why": "You need three times the input to equal seven."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which value gives the remainder?",
+   "problem": "Divide $P(x)=x^3+4$ by $x-2$.",
+   "choices": [
+    "$P(-2)$",
+    "$P(2)$",
+    "$P(0)$",
+    "$P(2)-2$"
+   ],
+   "right": 2,
+   "why": "At $2$ the divisor is $2-2=0$, so only the remainder survives."
+  },
+  {
+   "kind": "choose",
+   "ask": "What remainder do you get?",
+   "problem": "Divide $x^3-x$ by $x+4$.",
+   "choices": [
+    "$60$",
+    "$-68$",
+    "$68$",
+    "$-60$"
+   ],
+   "right": 4,
+   "why": "The input is $-4$. Its cube is $-64$, and subtracting $-4$ gives $-60$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which form allows every possible remainder?",
+   "problem": "You divide a polynomial by $x^2+5$ and have not yet seen the dividend.",
+   "choices": [
+    "A single number $b$",
+    "A multiple $ax$",
+    "A polynomial $ax+b$",
+    "A monic quadratic $x^2+ax+b$"
+   ],
+   "right": 3,
+   "why": "A nonzero remainder must have degree below two. Either coefficient in $ax+b$ may be zero."
+  },
+  {
+   "kind": "choose",
+   "ask": "What does that reading determine by itself?",
+   "problem": "You know only that $P(6)=14$. You divide $P(x)$ by $x-6$.",
+   "choices": [
+    "The quotient is $14$.",
+    "The remainder is $14$.",
+    "The remainder is $6$.",
+    "The quotient at $6$ is $14$."
+   ],
+   "right": 2,
+   "why": "At that input the identity reads $14=0\\cdot Q(6)+R$. You can read off $R$, but the equation gives no value for $Q(6)$."
+  }
+ ]
+}

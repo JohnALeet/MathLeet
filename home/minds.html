@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Great Minds · Math_Reps</title>
+<title>Great Minds · MathLeet</title>
 <style>
 :root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
@@ -57,14 +57,14 @@ function save() {
   return saving = saving.then(async () => {
     if (reloading) return false;
     try {
-      const r = await fetch("/game/minds", { method:"POST", headers:{ "X-MathReps":"1", "X-Minds-Revision":String(revision) }, body });
+      const r = await fetch("/game/minds", { method:"POST", headers:{ "X-MathLeet":"1", "X-Minds-Revision":String(revision) }, body });
       if (r.status === 409) {
         reloading = true; stop = keys = null;
         sessionStorage.setItem("minds-updated", "1"); location.reload(); return false;
       }
       if (!r.ok) throw 0;
       revision++;
-    } catch { note = "This couldn’t be saved. Is Math_Reps still running?"; }
+    } catch { note = "This couldn’t be saved. Is MathLeet still running?"; }
     return true;
   });
 }
@@ -230,7 +230,7 @@ async function duel({ key, name }) {
     if (G.team.length && (fresh.length || G.restDay !== today() || !g.hero)) { G.restDay = today(); G.healed = Date.now(); if (!await save()) return; }
     if (sessionStorage.getItem("minds-updated")) { sessionStorage.removeItem("minds-updated"); note = "Another tab saved newer progress. It’s shown here now."; }
     hub();
-  } catch { $("app").replaceChildren(el("section", "card", el("p", "", "I can’t reach your progress. Close Math_Reps and start it again with make."))); }
+  } catch { $("app").replaceChildren(el("section", "card", el("p", "", "I can’t reach your progress. Close MathLeet and start it again with make."))); }
 })();
 </script>
 </body>

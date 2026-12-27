@@ -86,7 +86,7 @@ struct PageMemory {
             if s > closeness { (fit, closeness) = (candidate, s) }
         }
         let score = overlap(fit, near)
-        if ProcessInfo.processInfo.environment["MATHREPS_DEBUG"] != nil { print("debug overlap", score, "tight", closeness) }
+        if ProcessInfo.processInfo.environment["MATHLEET_DEBUG"] != nil { print("debug overlap", score, "tight", closeness) }
         // Most old ink must still be there, or this is another page.
         guard closeness > 0.8 else { return .wholePage }
         var known = [Bool](repeating: false, count: na.w * na.h)
@@ -122,13 +122,15 @@ struct PageMemory {
             for r in 0..<8 where r != i { let f = m[r][i] / m[i][i]; for k in i..<9 { m[r][k] -= f * m[i][k] } }
         }
         let h = (0..<8).map { m[$0][8] / m[$0][$0] }, w = Double(width)
+        // The same page only slides, turns and leans a little. A fit that squashes it flat puts any writing on any other.
+        guard (0.7...1.4).contains(h[0]), (0.7...1.4).contains(h[4]), abs(h[1]) < 0.35, abs(h[3]) < 0.35, abs(h[6]) < 0.4, abs(h[7]) < 0.4 else { return nil }
         return simd_float3x3(rows: [[Float(h[0]), Float(h[1]), Float(h[2] * w)], [Float(h[3]), Float(h[4]), Float(h[5] * w)],
                                     [Float(h[6] / w), Float(h[7] / w), 1]])
     }
 
     func remember(_ page: CIImage) throws {
         try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try writeJPEG(shrink(page, Self.width / page.extent.width).applyingFilter("CIPhotoEffectMono"), to: file)
+        try writeJPEG(shrink(page, Self.width / page.extent.width).applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0]), to: file)   // gray, but no paler: a filter that fades ink makes old writing look new
     }
 
     private func shrink(_ image: CIImage, _ scale: CGFloat) -> CIImage {

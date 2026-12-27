@@ -1,0 +1,578 @@
+{
+ "kind": "section",
+ "section": "15.3",
+ "topic": "Even and Odd Functions",
+ "skill": "tell what happens to the output when the input changes sign",
+ "goal": "Use the domain and the rule to decide whether a graph has symmetry about the vertical axis, about the origin, both, or neither.",
+ "useful": {
+  "why": "If you know what happens when an input changes sign, one point on a graph can tell you exactly where to put another.",
+  "when": "Reach for this when you see opposite inputs. First check that each allowed input has its opposite in the domain. Then compare the two outputs.",
+  "where": [
+   [
+    "Electric circuits",
+    "For a resistor with constant resistance $R>0$, the heating power at signed current $i$ is $Ri^2$. If both current directions are allowed, reversing the current leaves the heating power unchanged."
+   ],
+   [
+    "Mechanics",
+    "An ideal spring exerts force $-kx$ at signed displacement $x$ from equilibrium. Within a symmetric range where the same spring constant $k$ applies, reversing the displacement reverses the force."
+   ],
+   [
+    "Drawing software",
+    "You are drawing an arch whose outline is a function of horizontal position measured from its center. If the design has mirror symmetry about the vertical axis, a measured height on the right gives you the height at the matching position on the left."
+   ]
+  ],
+  "without": "A few points can look like mirror images. You need a way to tell whether the rest of the graph must match too."
+ },
+ "idea": "\\begin{aligned}\\p{even}{f(-x)=f(x)\\quad(\\forall x\\in D)}&\\iff\\p{mirror}{(x,y)\\mapsto(-x,y)\\text{ takes every point of }G\\text{ to a point of }G}\\\\\\p{odd}{f(-x)=-f(x)\\quad(\\forall x\\in D)}&\\iff\\p{turn}{(x,y)\\mapsto(-x,-y)\\text{ takes every point of }G\\text{ to a point of }G}\\end{aligned}",
+ "inwords": "Let $G$ be the graph of $f$. Its real domain $D$ must contain $-x$ whenever it contains $x$. If every pair gives equal outputs, the function is even: reflecting any point across the $y$ axis gives another point on the graph, possibly the same point. If every pair gives opposite outputs, the function is odd: a half turn about the origin takes every graph point to a point on the graph.",
+ "pieces": [
+  {
+   "id": "even",
+   "tex": "\\p{even}{f(-x)=f(x)}",
+   "name": "equal heights",
+   "means": "The two outputs agree for every allowed input and its opposite."
+  },
+  {
+   "id": "mirror",
+   "tex": "\\p{mirror}{(x,y)\\mapsto(-x,y)}",
+   "name": "vertical mirror",
+   "means": "Reflect each graph point across the vertical axis. For this symmetry, the point at the same height on the other side must also be on the graph."
+  },
+  {
+   "id": "odd",
+   "tex": "\\p{odd}{f(-x)=-f(x)}",
+   "name": "opposite heights",
+   "means": "The two outputs add to zero for every allowed input and its opposite."
+  },
+  {
+   "id": "turn",
+   "tex": "\\p{turn}{(x,y)\\mapsto(-x,-y)}",
+   "name": "half turn",
+   "means": "Turn halfway around the origin. Both coordinates change sign. For this symmetry, every point you get must also be on the graph."
+  }
+ ],
+ "ladder": [
+  {
+   "to": "mirror",
+   "from": [
+    "even"
+   ],
+   "how": "Take any graph point $(x,y)$. At $-x$ the output is still $y$, so its reflection is on the graph."
+  },
+  {
+   "to": "turn",
+   "from": [
+    "odd"
+   ],
+   "how": "Take any graph point $(x,y)$. At $-x$ the output is $-y$, so its image after a half turn is on the graph."
+  }
+ ],
+ "back": [
+  {
+   "to": "even",
+   "from": [
+    "mirror"
+   ],
+   "how": "Read the height of each reflected point. It gives the same output at the opposite input."
+  },
+  {
+   "to": "odd",
+   "from": [
+    "turn"
+   ],
+   "how": "Read the height after the turn. At the opposite input you get the negative of the original output."
+  }
+ ],
+ "links": [
+  {
+   "to": "2.1",
+   "why": "Function notation tells you where the change goes. In $f(-x)$ you change the input before you use the rule."
+  },
+  {
+   "to": "2.2",
+   "why": "The point $(x,f(x))$ lets you read an output comparison as a statement about two heights on a graph."
+  },
+  {
+   "to": "20.1",
+   "why": "Reflect the graph across the $y$ axis or turn it halfway around the origin. If the moved graph covers exactly the original graph, it has that symmetry."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Keep the height",
+   "problem": "On the real line, $f(x)=4x^2-7$. Work out $f(-x)$ and decide which symmetry you get.",
+   "functions": {
+    "f(x)": "4x^2-7"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put the opposite input into the rule.",
+     "kind": "plug in",
+     "before": "\\x{f(-x)}",
+     "after": "\\x{4(-x)^2-7}",
+     "legal": "the rule squares the whole input before multiplying by four"
+    },
+    {
+     "do": "Write the square as a product.",
+     "kind": "rewrite",
+     "before": "4\\x{(-x)^2}-7",
+     "after": "4\\x{(-x)(-x)}-7",
+     "legal": "a square multiplies its base by itself"
+    },
+    {
+     "do": "Multiply the two factors.",
+     "kind": "evaluate",
+     "before": "4\\x{(-x)(-x)}-7",
+     "after": "4\\x{x^2}-7",
+     "legal": "the two minus signs cancel in the product"
+    },
+    {
+     "do": "Read the original rule.",
+     "kind": "rewrite",
+     "before": "\\x{4x^2-7}",
+     "after": "\\x{f(x)}",
+     "legal": "the expression is the output at $x$",
+     "then": "You have shown that $f(-x)=f(x)$ for every real $x$. The graph point at $-x$ has the same height as the one at $x$."
+    }
+   ],
+   "end": "The function is even only: at $1$ and $-1$ the original rule gives $-3$ both times, and $-3$ is not its own opposite."
+  },
+  {
+   "title": "Reverse the height",
+   "problem": "On the real line, $g(x)=3x^3-8x$. Compare $g(-x)$ with the whole output $g(x)$.",
+   "functions": {
+    "g(x)": "3x^3-8x"
+   },
+   "answers": [],
+   "steps": [
+    {
+     "do": "Put $-x$ in both input slots.",
+     "kind": "plug in",
+     "before": "\\x{g(-x)}",
+     "after": "\\x{3(-x)^3-8(-x)}",
+     "legal": "both occurrences of the input take the same value"
+    },
+    {
+     "do": "Work out the cubed term.",
+     "kind": "evaluate",
+     "before": "\\x{3(-x)^3}-8(-x)",
+     "after": "\\x{-3x^3}-8(-x)",
+     "legal": "two of the three minus signs cancel and one remains"
+    },
+    {
+     "do": "Work out the linear term.",
+     "kind": "evaluate",
+     "before": "-3x^3\\x{-8(-x)}",
+     "after": "-3x^3\\x{+8x}",
+     "legal": "the product of the two minus signs is positive"
+    },
+    {
+     "do": "Take one minus sign outside.",
+     "kind": "rewrite",
+     "before": "\\x{-3x^3+8x}",
+     "after": "\\x{-(3x^3-8x)}",
+     "legal": "distributing the outside minus restores both terms"
+    },
+    {
+     "do": "Name the output inside the parentheses.",
+     "kind": "rewrite",
+     "before": "-\\x{(3x^3-8x)}",
+     "after": "-\\x{g(x)}",
+     "legal": "the expression inside is the original rule",
+     "then": "Since $g(-x)=-g(x)$, each point $(x,y)$ has a partner $(-x,-y)$ on the graph. That is a half turn about the origin."
+    }
+   ],
+   "end": "The function is odd only: the rule gives $g(1)=-5$ and $g(-1)=5$, so the two heights need not agree."
+  },
+  {
+   "title": "One pair can rule out both",
+   "problem": "On the real line, $h(x)=x^2+2x$. Find the heights $a=h(1)$ and $b=h(-1)$. Can either identity hold everywhere?",
+   "functions": {
+    "h(x)": "x^2+2x"
+   },
+   "answers": [
+    {
+     "a": "3",
+     "b": "-1"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Use the rule at the first input.",
+     "kind": "plug in",
+     "before": "a=\\x{h(1)} \\\\ b=h(-1)",
+     "after": "a=\\x{1^2+2(1)} \\\\ b=h(-1)",
+     "legal": "one replaces the input in both terms"
+    },
+    {
+     "do": "Find the first height.",
+     "kind": "evaluate",
+     "before": "a=\\x{1^2+2(1)} \\\\ b=h(-1)",
+     "after": "a=\\x{3} \\\\ b=h(-1)",
+     "legal": "one squared is one and twice one is two"
+    },
+    {
+     "do": "Now use the opposite input.",
+     "kind": "plug in",
+     "before": "a=3 \\\\ b=\\x{h(-1)}",
+     "after": "a=3 \\\\ b=\\x{(-1)^2+2(-1)}",
+     "legal": "the whole input takes the value $-1$ in both terms"
+    },
+    {
+     "do": "Square the input.",
+     "kind": "evaluate",
+     "before": "a=3 \\\\ b=\\x{(-1)^2}+2(-1)",
+     "after": "a=3 \\\\ b=\\x{1}+2(-1)",
+     "legal": "$(-1)(-1)=1$"
+    },
+    {
+     "do": "Find the second height.",
+     "kind": "evaluate",
+     "before": "a=3 \\\\ b=\\x{1+2(-1)}",
+     "after": "a=3 \\\\ b=\\x{-1}",
+     "legal": "adding twice negative one subtracts two"
+    }
+   ],
+   "end": "The rule gives $h(1)=3$ and $h(-1)=-1$, so this pair rules out both labels: $-1$ is neither $3$ nor $-3$."
+  },
+  {
+   "title": "A height that is its own opposite",
+   "problem": "On the real line, $z(x)=0$. Compare the height $a=z(-x)$ with $b=-z(x)$, the opposite of the height at $x$. Check each identity.",
+   "functions": {
+    "z(x)": "0"
+   },
+   "answers": [
+    {
+     "a": "0",
+     "b": "0"
+    }
+   ],
+   "steps": [
+    {
+     "do": "Read the output at the opposite input.",
+     "kind": "plug in",
+     "before": "a=\\x{z(-x)} \\\\ b=-z(x)",
+     "after": "a=\\x{0} \\\\ b=-z(x)",
+     "legal": "the rule returns zero at every real input",
+     "then": "The output at $x$ is zero too. You have $z(-x)=z(x)$, so the function is even."
+    },
+    {
+     "do": "Use the rule inside the second row. Keep the minus sign.",
+     "kind": "plug in",
+     "before": "a=0 \\\\ b=-\\x{z(x)}",
+     "after": "a=0 \\\\ b=-\\x{0}",
+     "legal": "the output at $x$ is zero"
+    },
+    {
+     "do": "Take the opposite of zero.",
+     "kind": "evaluate",
+     "before": "a=0 \\\\ b=\\x{-0}",
+     "after": "a=0 \\\\ b=\\x{0}",
+     "legal": "zero plus zero is zero, so $-0=0$",
+     "then": "The rows agree for every $x$. That gives $z(-x)=-z(x)$, so the function is odd too."
+    }
+   ],
+   "end": "The zero function is both even and odd: in the original rule both the reflection and the half turn take $(x,0)$ to $(-x,0)$."
+  }
+ ],
+ "starts": [
+  {
+   "problem": "For $p(x)=13-x^4$ on the real line, simplify $p(-x)$ and identify the symmetry.",
+   "functions": {
+    "p(x)": "13-x^4"
+   },
+   "lines": [
+    "p(-x)",
+    "\\x{13-(-x)^4}",
+    "13-\\x{x^4}",
+    "\\x{p(x)}"
+   ],
+   "move": "Keep the subtraction in the rule. Put $-x$ in parentheses as the base of the fourth power, then compare the result with $p(x)$.",
+   "end": "The heights agree at every opposite pair, so the graph has mirror symmetry across the $y$ axis.",
+   "answers": []
+  },
+  {
+   "problem": "For $q(x)=-11x^5$ on the real line, write $q(-x)$ in terms of $q(x)$.",
+   "functions": {
+    "q(x)": "-11x^5"
+   },
+   "lines": [
+    "q(-x)",
+    "\\x{-11(-x)^5}",
+    "-11\\x{(-x^5)}",
+    "\\x{11x^5}",
+    "\\x{-q(x)}"
+   ],
+   "move": "Keep the coefficient separate from the input. The fifth power keeps one minus sign.",
+   "answers": []
+  },
+  {
+   "problem": "For $r(x)=x(x+6)$ on the real line, find the heights $a=r(-6)$ and $b=r(6)$. Compare them.",
+   "functions": {
+    "r(x)": "x(x+6)"
+   },
+   "lines": [
+    "a=r(-6) \\\\ b=r(6)",
+    "a=\\x{(-6)(-6+6)} \\\\ b=r(6)",
+    "a=(-6)\\x{(0)} \\\\ b=r(6)",
+    "a=\\x{0} \\\\ b=r(6)",
+    "a=0 \\\\ b=\\x{6(6+6)}",
+    "a=0 \\\\ b=6\\x{(12)}",
+    "a=0 \\\\ b=\\x{72}"
+   ],
+   "move": "Put the signed input in each factor. If one height is zero, both tests require the other height to be zero too.",
+   "end": "The opposite of $0$ is $0$. Since $72\\ne0$, the heights are neither equal nor opposite, so $r$ is neither even nor odd.",
+   "answers": [
+    {
+     "a": "0",
+     "b": "72"
+    }
+   ]
+  },
+  {
+   "problem": "For $s(x)=\\frac{9}{x}$ on the nonzero real numbers, compare $s(-x)$ with $s(x)$.",
+   "functions": {
+    "s(x)": "\\frac{9}{x}"
+   },
+   "given": "x\\ne0",
+   "lines": [
+    "s(-x)",
+    "\\x{\\frac{9}{-x}}",
+    "\\x{-\\frac{9}{x}}",
+    "-\\x{s(x)}"
+   ],
+   "move": "Check the missing input first. The opposite of a nonzero number is nonzero, so both fractions exist.",
+   "answers": []
+  },
+  {
+   "problem": "The rule $t(x)=x^2$ is used only for nonnegative inputs. Which input would need to be allowed to reflect the point at $x=7$? Name the missing input $a$.",
+   "functions": {
+    "t(x)": "x^2"
+   },
+   "lines": [
+    "a+7=0",
+    "\\x{a=0-7}",
+    "a=\\x{-7}"
+   ],
+   "move": "Opposite inputs add to zero. Write that condition using $a$ and $7$, then check whether the partner you find belongs to the domain.",
+   "end": "The missing input is $-7$, so this restricted function is neither even nor odd.",
+   "answers": [
+    {
+     "a": "-7"
+    }
+   ]
+  },
+  {
+   "problem": "A wheel turns thirteen degrees per click. Clockwise clicks and angles are positive, and counterclockwise ones are negative. Starting at zero, what signed angle do you get when you make four counterclockwise clicks instead of four clockwise clicks?",
+   "lines": [
+    "a=13(-4)",
+    "a=\\x{-(13\\cdot4)}",
+    "a=\\x{-52}"
+   ],
+   "move": "Let $a$ be the signed angle in degrees. Name it with the rate times the signed click count. Reversing the direction changes the sign of the count.",
+   "answers": [
+    {
+     "a": "-52"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  "substitute",
+  "power-of-product",
+  "minus-parens",
+  "factor-out",
+  "distribute"
+ ],
+ "paper": [
+  {
+   "problem": "On the real line, $u(x)=17x^2+1$. Write $u(-x)$ using $u(x)$ and name the symmetry.",
+   "functions": {
+    "u(x)": "17x^2+1"
+   },
+   "level": "easy",
+   "hints": [
+    "Which part of the rule receives the new input?",
+    "Write the square as two factors before you compare heights."
+   ],
+   "check": [
+    "u(-x)",
+    "u(x)"
+   ],
+   "answer": "$u(-x)=17(-x)^2+1=17x^2+1=u(x)$. The graph has vertical mirror symmetry."
+  },
+  {
+   "problem": "On the real line, $v(x)=14x-x^3$. Write $v(-x)$ using $v(x)$ and name the symmetry.",
+   "functions": {
+    "v(x)": "14x-x^3"
+   },
+   "level": "easy",
+   "hints": [
+    "Mark both input slots.",
+    "After simplifying, take a minus sign outside the whole expression. What remains inside?"
+   ],
+   "check": [
+    "v(-x)",
+    "-v(x)"
+   ],
+   "answer": "$v(-x)=-14x+x^3=-(14x-x^3)=-v(x)$. The graph has half turn symmetry about the origin."
+  },
+  {
+   "problem": "On the real line, $b(x)=x^2+x+9$. Find the heights $u=b(2)$ and $v=b(-2)$. Which symmetries, if any, does the graph have: symmetry about the vertical axis, symmetry about the origin, or both?",
+   "functions": {
+    "b(x)": "x^2+x+9"
+   },
+   "level": "medium",
+   "hints": [
+    "Keep the sign inside the parentheses when you square the input.",
+    "Compare the second height with both the first height and its negative."
+   ],
+   "check": "u=b(2) \\\\ v=b(-2)",
+   "answers": [
+    {
+     "u": "15",
+     "v": "11"
+    }
+   ],
+   "answer": "$b(2)=4+2+9=15$ and $b(-2)=4-2+9=11$. Eleven is neither fifteen nor negative fifteen, so both tests fail."
+  },
+  {
+   "problem": "On the real line, $c(x)=(x+1)^2-(x-1)^2$. Simplify $c(-x)$ in terms of $c(x)$.",
+   "functions": {
+    "c(x)": "(x+1)^2-(x-1)^2"
+   },
+   "level": "medium",
+   "hints": [
+    "At the opposite input, which two quantities get squared?",
+    "Try taking a minus sign out of each base before squaring. Keep track of which square comes first."
+   ],
+   "check": [
+    "c(-x)",
+    "-c(x)"
+   ],
+   "answer": "$-x+1=-(x-1)$ and $-x-1=-(x+1)$. Squaring removes those minus signs. The squares switch places, so $c(-x)=(x-1)^2-(x+1)^2=-c(x)$. The function is odd."
+  },
+  {
+   "problem": "On the real line, $d(x)=x^3-16x+6$. The heights at $4$ and $-4$ are both $6$. Find the heights $u=d(1)$ and $v=d(-1)$. What can you conclude?",
+   "functions": {
+    "d(x)": "x^3-16x+6"
+   },
+   "level": "medium",
+   "hints": [
+    "Does agreement at $4$ and $-4$ guarantee agreement at $1$ and $-1$?",
+    "At $-1$, work out the cubic and linear terms separately before adding the constant."
+   ],
+   "check": "u=d(1) \\\\ v=d(-1)",
+   "answers": [
+    {
+     "u": "-9",
+     "v": "21"
+    }
+   ],
+   "answer": "$d(1)=1-16+6=-9$ and $d(-1)=-1+16+6=21$. The new pair is neither equal nor opposite. The function is neither even nor odd."
+  },
+  {
+   "problem": "On the real line, $p(x)=(x+a)^2-12x$. Find the value of $a$ for which the heights at $1$ and $-1$ are equal. Does that value make $p$ even? Show why your answer holds for every real input.",
+   "functions": {
+    "p(x)": "(x+a)^2-12x"
+   },
+   "level": "exam",
+   "hints": [
+    "Write each square as a product. Which terms are the same on both sides?",
+    "Once you find $a$, put it back into $p(x)$. Look for terms that cancel before you compare $p(-x)$ with $p(x)$."
+   ],
+   "check": "(1+a)^2-12=(-1+a)^2+12",
+   "answers": [
+    {
+     "a": "6"
+    }
+   ],
+   "answer": "Expanding the two squares gives $a^2+2a-11=a^2-2a+13$, so $4a=24$ and $a=6$. With that value, $p(x)=x^2+12x+36-12x=x^2+36$. Now $p(-x)=(-x)^2+36=x^2+36=p(x)$ for every real $x$. No other value of $a$ works, because evenness requires the heights at $1$ and $-1$ to agree.",
+   "think": {
+    "understand": [
+     "If the two heights of $p$ at $1$ and $-1$ agree, what is still left to show?",
+     "This pair gives a condition on $a$. You still need equal heights at every pair of opposite inputs."
+    ],
+    "plan": [
+     "After you find $a$, how could you compare all the heights of $(x+a)^2-12x$ without testing another pair?",
+     "Expand the square with that value of $a$. See which terms survive when you subtract $12x$."
+    ],
+    "carry": [
+     "Why can you stop testing pairs after $(x+6)^2-12x$ becomes $x^2+36$?",
+     "Replacing $x$ by $-x$ leaves that expression unchanged for every real $x$."
+    ],
+    "look": [
+     "If $-12x$ became $+12x$, which shift would work?",
+     "The expansion would have linear term $(2a+12)x$. With $a=-6$ it vanishes, leaving $x^2+36$ again."
+    ]
+   }
+  }
+ ],
+ "final": [
+  {
+   "kind": "method",
+   "problem": "A function is defined on the whole real line. Which check, by itself, proves that it is even?",
+   "choices": [
+    "Check that its outputs agree at $8$ and $-8$.",
+    "Check that its output at zero is zero.",
+    "Show from its rule that $f(-x)=f(x)$ for every real $x$.",
+    "Show from its rule that $f(-x)=-f(x)$ for every real $x$."
+   ],
+   "right": 3,
+   "why": "Evenness asks for equal outputs at every opposite pair. One pair cannot settle that. The last check proves oddness."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which expression puts the opposite input into both slots?",
+   "problem": "$m(x)=x^2-13x$",
+   "choices": [
+    "$-(x^2-13x)$",
+    "$(-x)^2-13(-x)$",
+    "$x^2-13x$",
+    "$(-x)^2-13x$"
+   ],
+   "right": 2,
+   "why": "Write $(-x)$ in each place where the rule has $x$. The square acts on the whole input, and the coefficient stays where it was."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which point must also be on the graph?",
+   "problem": "An odd function on the real line has the point $(-6,11)$.",
+   "choices": [
+    "$(6,11)$",
+    "$(-6,-11)$",
+    "$(11,-6)$",
+    "$(6,-11)$"
+   ],
+   "right": 4,
+   "why": "A half turn changes both signs. The opposite input is $6$, and its output is $-11$."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which classification uses the stated domain?",
+   "problem": "$n(x)=0$ for $x>0$, with no other inputs allowed.",
+   "choices": [
+    "Even only",
+    "Odd only",
+    "Both even and odd",
+    "Neither even nor odd"
+   ],
+   "right": 4,
+   "why": "The input $1$ is allowed but $-1$ is missing. Both labels require the domain to contain the opposite of every input."
+  },
+  {
+   "kind": "choose",
+   "ask": "Which conclusion follows from these two readings alone?",
+   "problem": "A function on the real line gives $12$ at $7$ and $12$ at $-7$.",
+   "choices": [
+    "It is even.",
+    "It cannot be odd.",
+    "It is both even and odd.",
+    "It is neither even nor odd."
+   ],
+   "right": 2,
+   "why": "Oddness would require $-12$ at $-7$. Evenness still needs a check at every other pair."
+  }
+ ]
+}
