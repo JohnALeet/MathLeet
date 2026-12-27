@@ -17,7 +17,7 @@ copy() {   # copy TREE TEXT PARENT...
 }
 old() { git rev-parse -q --verify "refs/share/$1"; }
 main=$(old main) game=$(old game)
-[ -n "$main" ] && git diff --quiet "$main" study || { main=$(copy study "${NOTE:-Math_Reps, the study version}" "$main"); git update-ref refs/share/main "$main"; }
+[ -n "$main" ] && git diff --quiet "$main" study || { main=$(copy study "${NOTE:-MathLeet, the study version}" "$main"); git update-ref refs/share/main "$main"; }
 if [ -z "$game" ] || ! git diff --quiet "$game" game || ! git merge-base --is-ancestor "$main" "$game"; then game=$(copy game "${NOTE:-The game version: Great Minds on top of the study version}" "$game" "$main"); git update-ref refs/share/game "$game"; fi
 git log --graph --format='%h %an <%ae> %s' refs/share/main refs/share/game | head
 [ "$1" = push ] || { echo "Ready, not uploaded. app/share.sh push uploads it."; exit; }

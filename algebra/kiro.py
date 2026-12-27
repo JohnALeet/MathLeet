@@ -243,7 +243,7 @@ def mixed(chapter, model):
 
 def check(draft):
     with tempfile.TemporaryDirectory() as empty:
-        r = subprocess.run([sys.executable, str(ROOT / "plan" / "make_plan.py"), str(draft)], env={**os.environ, "MATHREPS_DATA": empty}, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(ROOT / "plan" / "make_plan.py"), str(draft)], env={**os.environ, "MATHLEET_DATA": empty}, capture_output=True, text=True)
     if r.returncode == 0 and "mixed" not in draft.name:   # what the builder can't know: a check line that says something else than the problem on the page
         d, tight = json.loads(draft.read_text(encoding="utf-8")), lambda t: re.sub(r"[\s$]", "", section.lines.bare(t))
         odd = [f"paper {n} shows {x['problem']} but checks {x['check']}" for n, x in enumerate(d["paper"], 1) if x.get("check") and any(tight(row) not in tight(x["problem"]) for row in (x["check"][:1] if isinstance(x["check"], list) else re.split(r"\\\\", x["check"])))]

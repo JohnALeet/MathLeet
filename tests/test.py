@@ -29,7 +29,7 @@ class Case(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.data = Path(folder.name)
-        self.env = {**os.environ, "MATHREPS_DATA": folder.name, "MATHREPS_LOG": folder.name + "/m.jsonl"}
+        self.env = {**os.environ, "MATHLEET_DATA": folder.name, "MATHLEET_LOG": folder.name + "/m.jsonl"}
 
     def run_(self, *args, ok=True):
         r = subprocess.run([sys.executable, *args], cwd=ROOT, env=self.env, capture_output=True, text=True)
@@ -235,7 +235,7 @@ class Log(Case):
     def test_concurrent_mistakes(self):
         args = ["log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--where", "row", "--detail", "demo", "--problem"]
         seed = [{"id": i, "problem": "seed", "where": "row", "fixed": None, "type": "sign"} for i in range(1, 501)]
-        path = Path(self.env["MATHREPS_LOG"])
+        path = Path(self.env["MATHLEET_LOG"])
         path.write_text("".join(json.dumps(row) + "\n" for row in seed))
         problems = [f"p{i}" for i in range(6)]
         with ThreadPoolExecutor(6) as pool:
@@ -246,7 +246,7 @@ class Log(Case):
         self.assertEqual({r["problem"]: f"logged {r['id']}" for r in rows[500:]}, dict(zip(problems, results)))
 
     def test_unicode_detail(self):
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         detail = "first\u2028second\u2029third"
         self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "sign", "--problem", "p", "--where", "row", "--detail", detail)
         self.assertEqual(json.loads(self.run_("log/mistakes.py", "list"))["detail"], detail)
@@ -254,11 +254,11 @@ class Log(Case):
         self.assertEqual(json.loads(self.run_("home/xp.py"))["total"], 30)
 
     def test_selected_data_folder(self):
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         self.run_("log/mistakes.py", "add", "--topic", "demo", "--type", "copying", "--problem", "demo", "--where", "row", "--detail", "fixture")
-        del self.env["MATHREPS_LOG"]
+        del self.env["MATHLEET_LOG"]
         self.assertIn("1 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
-        self.env["MATHREPS_LOG"] = str(self.data / "other.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "other.jsonl")
         self.assertIn("0 mistakes (all time)", self.run_("log/mistakes.py", "summary"))
 
     def test_log(self):
@@ -850,7 +850,7 @@ class Tap(Case):
                     a, b = y + edges[c], y + edges[c + 1]
                     pixels[a:b] = pixels[a:b].translate(table[c])
             (self.data / f"{name}.bmp").write_bytes(raw[:start] + pixels)
-            self.run_env = {**self.env, "MATHREPS_DATA": str(self.data / name)}
+            self.run_env = {**self.env, "MATHLEET_DATA": str(self.data / name)}
             return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env=self.run_env)
         for name, light in (("dark", lambda c: 0.22), ("shadow", lambda c: 0.25 + 0.75 * c)):
             with self.subTest(name):
@@ -887,7 +887,7 @@ class Tap(Case):
                 out.append(bytes(line).ljust(row, b"\0"))
             if height > 0: out.reverse()
             (self.data / f"{name}.bmp").write_bytes(raw[:start] + b"".join(out))
-            return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env={**self.env, "MATHREPS_DATA": str(self.data / name)})
+            return subprocess.run([ROOT / "bin/deskshot", "--file", self.data / f"{name}.bmp", self.data / f"{name}.jpg"], capture_output=True, text=True, env={**self.env, "MATHLEET_DATA": str(self.data / name)})
         near = tuple(v * 95 // 100 for v in white)
         cases = {"white": (white, near), "brown": (brown, brown), "fading": (white, near, 0, 0, 0.5),
                  "cut": (white, dark, 100), "cut corner": (white, dark, 100, 300), "cut line": (white, white, 150), "line missing": (white, near, 190), "empty": (white, white, 0, 0, 0, True)}
@@ -954,7 +954,7 @@ class Tap(Case):
         def sent(turn):
             photo, out = self.data / f"in{turn}.png", self.data / f"out{turn}.jpg"
             subprocess.run(["sips", "-r", str(turn), *(["-Z", "4000"] if turn == 270 else []), ROOT / "tests/page.png", "--out", photo], capture_output=True, check=True)
-            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--file", photo, out], capture_output=True, text=True, env={**self.env, "MATHREPS_DATA": str(self.data / str(turn))})
+            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", "--file", photo, out], capture_output=True, text=True, env={**self.env, "MATHLEET_DATA": str(self.data / str(turn))})
             self.assertEqual(r.returncode, 0, r.stderr)
             # The page is taller than wide, so any other shape means it's on its side or part of it is missing.
             return self.shape(out)
@@ -1747,7 +1747,7 @@ class Pages(Case):
         self.made(page, "check")   # its open line is kept for the quiz
         self.assertEqual([r["status"] for r in json.loads((self.data / "review.json").read_text(encoding="utf-8")).values()], ["recheck"])
         self.assertIn("nothing missed", self.run_("quiz/weekly.py", "--now"))   # nobody wrote a question yet
-        self.env["MATHREPS_LOG"] = str(self.data / "mistakes.jsonl")
+        self.env["MATHLEET_LOG"] = str(self.data / "mistakes.jsonl")
         self.run_("log/mistakes.py", "add", "--topic", "t", "--problem", "p", "--where", "w", "--detail", "d", "--type", "sign")
         question = {"kind": "choose", "ask": "Which?", "problem": "$x^2$", "choices": ["1", "2"], "right": 2, "why": "w"}
         self.run_("log/mistakes.py", "quiz", "1", json.dumps({**question, "right": 3}), ok=False)
@@ -1875,7 +1875,7 @@ class Progress(Case):
         (main / "Makefile").write_text("build:\n\t@true\n")
         (stub / "claude").write_text('#!/bin/sh\necho "in $PWD as $BEADS_ACTOR"\n')
         (stub / "claude").chmod(0o755)
-        env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}", "MATHREPS_DATA": str(self.data / "none")}
+        env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}", "MATHLEET_DATA": str(self.data / "none")}
         def do(*args, cwd=main, code=0):
             r = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, code, r.stdout + r.stderr)
@@ -1991,7 +1991,7 @@ class Progress(Case):
     def capture_speech(self):
         spy = self.data / "say"
         self.env["FILE_SAY"] = shutil.which("say")
-        spy.write_text('#!/bin/sh\nif [ "$#" != 6 ]; then exec "$FILE_SAY" "$@"; fi\ncat > "$MATHREPS_DATA/spoken"\n')
+        spy.write_text('#!/bin/sh\nif [ "$#" != 6 ]; then exec "$FILE_SAY" "$@"; fi\ncat > "$MATHLEET_DATA/spoken"\n')
         spy.chmod(0o700)
         self.env["PATH"] = str(self.data) + os.pathsep + self.env["PATH"]
 
@@ -2351,7 +2351,7 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
             folder = self.data / name / "plans"
             folder.mkdir(parents=True)
             (folder / first.name).write_text(json.dumps(bad))
-            return subprocess.run([sys.executable, "plan/make_plan.py", str(folder / first.name)], cwd=ROOT, env={**self.env, "MATHREPS_DATA": str(self.data / name)}, capture_output=True, text=True)
+            return subprocess.run([sys.executable, "plan/make_plan.py", str(folder / first.name)], cwd=ROOT, env={**self.env, "MATHLEET_DATA": str(self.data / name)}, capture_output=True, text=True)
         with ThreadPoolExecutor(4) as pool:
             for name, r in zip(spoils, pool.map(refused, spoils)):
                 with self.subTest(name):
@@ -2418,7 +2418,7 @@ class Server(Case):
         path.write_text(json.dumps({"answers": [dict(id="cancel-4-if", kind="cancel", ok=False,
             at=int(time.time()*1000), verdict="if", chose="if", named=False)]}))
         def request_quiz():
-            self.assertEqual(status("/action", b'{"do":"quiz-now"}', X_MathReps="1")[0], 204)
+            self.assertEqual(status("/action", b'{"do":"quiz-now"}', X_MathLeet="1")[0], 204)
             ready = json.loads(status("/state")[1])["week"]["ready"]
             self.assertIsNotNone(ready)
             self.assertEqual(status(f"/data/quizzes/{ready}.html")[0], 200)
@@ -2439,7 +2439,7 @@ class Server(Case):
         at = lambda d: (now - timedelta(days=d)).timestamp() * 1000
         reps = {"starts": [{"at": at(d), "ok": ok} for d, ok in ((0, True), (0, True), (0, False), (1, True))],
                 "answers": [{"id": "final1", "at": at(0), "ok": True}]}
-        self.assertEqual(status("/progress/quiz-plan-one", json.dumps(reps).encode(), X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/quiz-plan-one", json.dumps(reps).encode(), X_MathLeet="1")[0], 204)
         state = json.loads(status("/state")[1])
         self.assertEqual(state["activity"][-1], [now.date().isoformat(), 4])
         self.assertEqual(state["activity"][-2][1], 1)
@@ -2449,7 +2449,7 @@ class Server(Case):
         status = self.start_server()
         path = "/progress/atlas"
         def save(**fields):
-            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathReps="1")[0], 204)
+            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathLeet="1")[0], 204)
             return json.loads(status(path)[1])
 
         today, tomorrow = "Wed Dec 31 2025", "Thu Jan 01 2026"
@@ -2475,7 +2475,7 @@ class Server(Case):
             miss = {"at": 20, "ok": False}
             right = {"at": 20, "ok": True}
             for rows in ([old, old, miss], [old, old, right], [old, old, right], [old]):
-                self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathReps="1")[0], 204)
+                self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathLeet="1")[0], 204)
             self.assertEqual(json.loads(status(path)[1])[key], [old, old, miss, right])
 
     def test_devices(self):
@@ -2483,13 +2483,13 @@ class Server(Case):
         found = json.loads(status("/devices")[1])
         for name in ("camera", "mic"):
             for d in found[name]["found"][:1]:
-                self.assertEqual(status("/settings", json.dumps({"set": name, "to": d["id"]}).encode(), X_MathReps="1")[0], 204)
+                self.assertEqual(status("/settings", json.dumps({"set": name, "to": d["id"]}).encode(), X_MathLeet="1")[0], 204)
                 self.assertEqual(json.loads(status("/devices")[1])[name]["chosen"], {"id": d["id"], "name": d["name"]})
             (self.data / name).write_text("gone-id\nOld One\n")
             self.assertTrue(json.loads(status("/devices")[1])[name]["missing"])
-            self.assertEqual(status("/settings", json.dumps({"set": name, "to": "auto"}).encode(), X_MathReps="1")[0], 204)
+            self.assertEqual(status("/settings", json.dumps({"set": name, "to": "auto"}).encode(), X_MathLeet="1")[0], 204)
             self.assertFalse((self.data / name).exists())
-        self.assertEqual(status("/settings", b'{"set":"camera","to":"../x"}', X_MathReps="1")[0], 400)
+        self.assertEqual(status("/settings", b'{"set":"camera","to":"../x"}', X_MathLeet="1")[0], 400)
 
     def test_server(self):
         status = self.start_server(timeout=60)   # the first look at a lesson waits for Lean
@@ -2497,7 +2497,7 @@ class Server(Case):
         self.run_("home/study.py", "add", "--course", "c", "--title", "Two")
         (self.data / "current-page.jpg").write_text("private")
         home = status("/")[1].decode()
-        self.assertIn("Math_Reps", home)
+        self.assertIn("MathLeet", home)
         self.assertEqual(set(re.findall(r'<a [^>]*data-to="(\w+)"', home)), set(re.findall(r'data-view="(\w+)"', home)))   # each tab has its place
         ids = re.findall(r'\bid="([\w-]+)"', home)
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', home)) - set(ids), set())   # nothing the page uses went missing
@@ -2513,7 +2513,7 @@ class Server(Case):
         self.assertIn(b'id="givens"', status("/modes")[1])
         self.assertEqual(status("/progress/givens")[1], b"{}")
         givens = {"saved": "2030-01-01T00:00:00Z", "givens": [{"letter": "x", "kind": "real", "is": "∈ ℝ", "conditions": "x ≠ 0"}]}
-        self.assertEqual(status("/progress/givens", json.dumps(givens).encode(), X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/givens", json.dumps(givens).encode(), X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/progress/givens")[1]), givens)
         self.assertEqual(json.loads((self.data / "progress/givens.json").read_text(encoding="utf-8")), givens)
         self.assertEqual(status("/state")[0], 200)   # the home page must not mistake it for a drill
@@ -2525,10 +2525,10 @@ class Server(Case):
         self.assertEqual(set(json.loads(status("/state")[1])["week"]), {"ready", "collected", "questions", "next"})
         self.assertIn(b"QuackEvoy", status("/duck.js")[1])
         self.assertIn(b"Wittgenstein", status("/people.js")[1])
-        self.assertEqual(status("/action", b'{"do":"next","on":2}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/action", b'{"do":"next","on":2}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/state")[1])["modules"][0]["title"], "Two")
         for bad in (b'{"do":"remove","on":1}', b'{"do":"done","on":"1"}', b'{"do":"day-done","on":"--help"}', b"[]"):
-            self.assertEqual(status("/action", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/action", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/action", b'{"do":"done","on":1}')[0], 403)
         for private in ("/data/current-page.jpg", "/data/study.json", "/COACH.md", "/data/lessons/../study.json", "/data/lessons/..%2fstudy.json"):
             self.assertEqual(status(private)[0], 404, private)
@@ -2537,7 +2537,7 @@ class Server(Case):
         self.assertNotIn("Great Minds", home)
         self.assertEqual(json.loads(status("/state")[1])["xp"]["level"], 1)
         self.assertEqual([s["title"] for s in json.loads(status("/state")[1])["suggest"]], ["Two"])
-        self.assertEqual(status("/study", b'{"topic":"optics"}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/study", b'{"topic":"optics"}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/study")[1])["requests"][0]["topic"], "optics")
         self.assertFalse(json.loads(status("/study")[1])["listening"])
         # Algebra Reps: every lesson comes with the program and is built when it is opened.
@@ -2548,28 +2548,28 @@ class Server(Case):
         self.assertEqual(status("/algebra/99.9")[0], 404)
         self.assertEqual(status("/study", b'{"topic":"optics"}')[0], 403)
         for bad in (b'{"topic":""}', b'{"topic":["x"]}', b"[]"):
-            self.assertEqual(status("/study", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/study", bad, X_MathLeet="1")[0], 400, bad)
         # Settings: only known values, and only devices that are connected.
         found = json.loads(status("/settings")[1])
         self.assertEqual(found, {"voice": "on", "palm": "off", "level": "2", "trigger": "tap"})
         for change in (("voice", "off"), ("palm", "on"), ("level", "3"), ("trigger", "key"), ("trigger", "palm"), ("trigger", "tap")):
-            self.assertEqual(status("/settings", json.dumps(dict(zip(("set", "to"), change))).encode(), X_MathReps="1")[0], 204)
+            self.assertEqual(status("/settings", json.dumps(dict(zip(("set", "to"), change))).encode(), X_MathLeet="1")[0], 204)
             self.assertEqual((self.data / change[0]).read_text(), change[1] + "\n")
         self.assertEqual(json.loads(status("/state")[1])["level"], "3")
         for bad in (b'{"set":"level","to":"5"}', b'{"set":"study.json","to":"on"}', b'{"set":"trigger","to":"other"}', b'{"set":["level"],"to":"1"}', b"[]"):
-            self.assertEqual(status("/settings", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/settings", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/settings", b'{"set":"level","to":"1"}')[0], 403)
         # A lesson that is already open is told to show the next page, instead of a second window opening.
         page = b'{"page": "data/lessons/a.html#hint=1"}'
-        self.assertEqual(json.loads(status("/now", page, X_MathReps="1")[1]), {"open": False})
+        self.assertEqual(json.loads(status("/now", page, X_MathLeet="1")[1]), {"open": False})
         self.assertEqual(json.loads(status("/now")[1])["page"], "data/lessons/a.html#hint=1")
-        self.assertEqual(json.loads(status("/now", page, X_MathReps="1")[1]), {"open": True})
+        self.assertEqual(json.loads(status("/now", page, X_MathLeet="1")[1]), {"open": True})
         self.assertEqual(json.loads(status("/now")[1])["turn"], 2)
         self.assertEqual(status("/now", page)[0], 403)
         # A gesture brings up the window at once, and the page that answers it takes over.
         self.assertIn(b"Reading your page", status("/facet")[1])
         self.assertNotIn(b"__NONCE__", status("/facet")[1])
-        status("/now", b'{"busy": "palm"}', X_MathReps="1")
+        status("/now", b'{"busy": "palm"}', X_MathLeet="1")
         now = json.loads(status("/now")[1])
         self.assertEqual((now["busy"], now["busyTurn"], now["turn"]), ("palm", 1, 2))
         self.assertEqual((now["photo"], now["live"], status("/photo")[0]), (False, None, 404))
@@ -2591,20 +2591,20 @@ class Server(Case):
         self.assertEqual((now["live"]["stage"], now["live"]["page"], now["page"], now["busy"]), ("done", "data/lessons/two-x.html", "data/lessons/two-x.html", None))
         (self.data / "level").write_text("1")
         self.assertEqual(json.loads(status("/now")[1])["live"]["level"], "1")
-        status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathReps="1")   # not a picture, and the old check isn't shown for a new tap
+        status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathLeet="1")   # not a picture, and the old check isn't shown for a new tap
         self.assertEqual(status("/photo")[0], 404)
         self.assertIsNone(json.loads(status("/now")[1])["live"])
-        status("/now", page, X_MathReps="1")
+        status("/now", page, X_MathLeet="1")
         self.assertIsNone(json.loads(status("/now")[1])["busy"])
         for bad in (b'{"page": "https://evil.example"}', b'{"page": "data/study.json"}', b'{"busy": "wave"}', b"[]"):
-            self.assertEqual(status("/now", bad, X_MathReps="1")[0], 400, bad)
+            self.assertEqual(status("/now", bad, X_MathLeet="1")[0], 400, bad)
         self.assertEqual(status("/progress/a", b'{"x":1}')[0], 403)
-        self.assertEqual(status("/progress/a", b'{"x":1}', X_MathReps="1")[0], 204)
+        self.assertEqual(status("/progress/a", b'{"x":1}', X_MathLeet="1")[0], 204)
         self.assertEqual(json.loads(status("/progress/a")[1]), {"x": 1})
         with ThreadPoolExecutor(12) as pool:   # saves arriving together must all succeed
-            codes = list(pool.map(lambda i: status("/progress/b", b'{"n":%d}' % i, X_MathReps="1")[0], range(60)))
+            codes = list(pool.map(lambda i: status("/progress/b", b'{"n":%d}' % i, X_MathLeet="1")[0], range(60)))
         self.assertEqual(set(codes), {204})
-        self.assertEqual(status("/progress/a", b"nope", X_MathReps="1")[0], 400)
+        self.assertEqual(status("/progress/a", b"nope", X_MathLeet="1")[0], 400)
 
 
 class Rewrites(Case):
@@ -3020,7 +3020,7 @@ class AvaSession(Case):
         (stubs / "say").write_text(f'#!/bin/sh\ncat >> "{self.data}/said"\n')
         (stubs / "afplay").write_text("#!/bin/sh\n")
         fake = stubs / "camera"   # a photo each time the test asks for one
-        fake.write_text('#!/bin/sh\nfor last; do :; done\necho "$MATHREPS_DATA" > "$last/../settings"\necho $$ > "$last/pid"\nexec sleep 60\n')
+        fake.write_text('#!/bin/sh\nfor last; do :; done\necho "$MATHLEET_DATA" > "$last/../settings"\necho $$ > "$last/pid"\nexec sleep 60\n')
         for f in stubs.iterdir(): f.chmod(0o755)
         steps = [("One", [{"say": "Empty desk.", "lines": [], "truth": [], "tests": "no paper", "empty": True}, {"say": "Write.", "lines": ["x = 1"], "truth": ["x = 1"], "tests": "normal", "setup": "Open your notebook."},
                           {"say": "Skip me.", "lines": [], "truth": ["x = 2"], "tests": "skipped"}, {"say": "Last.", "lines": [], "truth": ["x = 3"], "tests": "last"}])]
@@ -3243,7 +3243,7 @@ class CameraCompare(Case):
                    [("face", "built in, faces you"), ("desk", "desk view"), ("usb", "webcam"), ("ios", "phone")]]
         chosen = []
         def deskshot(args, *, env, **kw):
-            settings = Path(env["MATHREPS_DATA"])
+            settings = Path(env["MATHLEET_DATA"])
             self.assertNotEqual(settings, self.data)
             if args[1:] == ["--camera", "--json"]:
                 return subprocess.CompletedProcess(args, 0, json.dumps(cameras))
@@ -3315,7 +3315,7 @@ class Org(Case):
         shutil.copy(ROOT / "app/org.sh", main / "app")
         shutil.copy(ROOT / "home/study.py", main / "home")
         shutil.copytree(ROOT / "docs/roles", main / "docs/roles")
-        (stub / "claude").write_text('#!/bin/sh\necho "$MATHREPS_ROLE $BEADS_ACTOR: $*"\n')
+        (stub / "claude").write_text('#!/bin/sh\necho "$MATHLEET_ROLE $BEADS_ACTOR: $*"\n')
         (stub / "claude").chmod(0o755)
         env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}"}
         def do(*args, code=0, **more):
@@ -3336,7 +3336,7 @@ class Org(Case):
         self.assertEqual(do("app/org.sh", "senior").strip(), f"senior senior: --resume {senior}")
         do("app/org.sh", "new", "senior")
         self.assertNotEqual((main / "org/senior.session").read_text().strip(), senior)
-        brief = do(sys.executable, "home/study.py", "brief", MATHREPS_ROLE="it")
+        brief = do(sys.executable, "home/study.py", "brief", MATHLEET_ROLE="it")
         self.assertIn("do NOT start the desk camera", brief)
         self.assertNotIn("Desk camera: read", brief)
 
@@ -3562,9 +3562,9 @@ class MyWeek(Case):
         good = {"key": key, "id": "p1", "pick": 2}
         self.assertEqual(ask("/myweek", good)[0], 403)
         for bad in ([], {}, {**good, "pick": "2"}, {**good, "pick": True}, {**good, "ok": True}, {"key": key, "id": "p1", "ok": 1}, {**good, "key": ["x"]}):
-            self.assertEqual(ask("/myweek", bad, X_MathReps="1")[0], 400, bad)
-        self.assertEqual(json.loads(ask("/myweek", good, X_MathReps="1")[1])["stage"], 2)
-        self.assertEqual(ask("/myweek", good, X_MathReps="1")[0], 409)
+            self.assertEqual(ask("/myweek", bad, X_MathLeet="1")[0], 400, bad)
+        self.assertEqual(json.loads(ask("/myweek", good, X_MathLeet="1")[1])["stage"], 2)
+        self.assertEqual(ask("/myweek", good, X_MathLeet="1")[0], 409)
         self.assertNotIn("watch", json.loads(ask("/myweek.json")[1])["now"]["problem"])   # on their own now
 
 

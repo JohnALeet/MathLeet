@@ -27,7 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA", ROOT / "data"))
+DATA = Path(os.environ.get("MATHLEET_DATA", ROOT / "data"))
 NUMBERS = "zero one two three four five six seven eight nine".split()
 SPOKEN = [("x²", "x squared"), ("x³", "x cubed"), ("½", "one half"), ("⅓", "one third"), ("¼", "one quarter"), ("−", " minus "), ("+", " plus "), ("=", " equals "), ("(", ", open parenthesis, "), (")", ", close parenthesis, "), ("/", " over ")]
 
@@ -202,7 +202,7 @@ class Session:
 
     def start_camera(self):
         if self.camera is None:
-            self.camera = subprocess.Popen(self.command, env={**os.environ, "MATHREPS_DATA": str(self.settings)},
+            self.camera = subprocess.Popen(self.command, env={**os.environ, "MATHLEET_DATA": str(self.settings)},
                                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             # Even older --stay cameras write pid once the capture session is running.
             deadline = time.monotonic() + 60
@@ -449,7 +449,7 @@ def taps(kind="--taps-only"):
         if (DATA / "camera").exists(): shutil.copy(DATA / "camera", settings / "camera")
         print("  This films what the camera sees, your hands and lap too. The film stays in the folder below. Space pauses. Close the camera window to stop.")
         subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--tap-log", folder / "log.txt", "--practice", folder / "desk.mov", kind, folder / "photos"],
-                       env={**os.environ, "MATHREPS_DATA": str(settings)})
+                       env={**os.environ, "MATHLEET_DATA": str(settings)})
     finally:
         shutil.rmtree(settings, ignore_errors=True)
     film = folder / "desk.mov"

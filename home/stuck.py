@@ -16,7 +16,7 @@ from pathlib import Path
 
 import xp
 
-DATA = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data")
 MOST, DAY = 3, 24 * 3600
 
 

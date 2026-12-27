@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serves the Math_Reps pages to this Mac only, and saves practice results in data/progress.
+"""Serves the MathLeet pages to this Mac only, and saves practice results in data/progress.
 
   server.py                run until stopped
   server.py --home         run, and open the home page
@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
@@ -528,7 +528,7 @@ class Handler(BaseHTTPRequestHandler):
         action, turn, change, topic, mine = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek"))
         match, size = PROGRESS.fullmatch(self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
-        if not (match or action or turn or change or topic or mine) or self.headers.get("X-MathReps") != "1":
+        if not (match or action or turn or change or topic or mine) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
             return self.reply(403)
         if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
             return self.reply(413)
@@ -600,7 +600,7 @@ def running():
 
 def shown(base, **what):
     """Tell the window that is already open what to show. False when there is none, None when the server doesn't understand."""
-    request = urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathReps": "1"})
+    request = urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathLeet": "1"})
     try:
         with urllib.request.urlopen(request, timeout=2) as r:
             return json.load(r)["open"]
@@ -630,7 +630,7 @@ elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
     base = running()
     if page in ("home", "modes", "myweek"):
         if not base:
-            raise SystemExit("Math_Reps isn't running. Start it with make, or make home for the pages alone.")
+            raise SystemExit("MathLeet isn't running. Start it with make, or make home for the pages alone.")
         page = "" if page == "home" else page
     after = urllib.parse.quote(after, safe="%=&,*()/+-~!|:;@?'$")   # macOS refuses addresses with raw symbols
     if base and LESSON.fullmatch(sys.argv[2]) and shown(base, page=sys.argv[2]):
@@ -648,7 +648,7 @@ elif sys.argv[1:] in ([], ["--home"]):
     mine = f"http://127.0.0.1:{server.server_address[1]}"
     URL.write_text(mine)
     if sys.argv[1:]:
-        print(f"Math_Reps is at {mine}. Press Control-C to stop.")
+        print(f"MathLeet is at {mine}. Press Control-C to stop.")
         threading.Timer(0.3, show, [mine, True]).start()
     try:
         server.serve_forever()

@@ -102,7 +102,7 @@ const VIEWS = {
       const ideas = study(s).map(i => { const d = make("div"), a = make("a", "", i.label); a.href = i.url || "#"; d.append(make("h3", "", i.why), i.url ? a : know(i.command)); return d; });
       if (!ideas.length) ideas.push(make("h3", "", "A clean pond! Start with a problem"), know("/problem"));
       spot.replaceChildren(...ideas.slice(0, 3));
-    }).catch(() => spot.replaceChildren(make("p", "", "I can’t reach your notes. Is Math_Reps still running? Start it with make.")));
+    }).catch(() => spot.replaceChildren(make("p", "", "I can’t reach your notes. Is MathLeet still running? Start it with make.")));
     return [spot];
   },
   "Think out loud"() {
@@ -124,8 +124,9 @@ document.body.append(laptop, house, duck, box);
 
 // ---------- flying ----------
 const bubble = make("div"), still = matchMedia("(prefers-reduced-motion:reduce)"), pause = ms => new Promise(done => setTimeout(done, ms)); bubble.id = "ducksay"; bubble.hidden = true; bubble.setAttribute("role", "status"); document.body.append(bubble);
-let flies = true, out = false, where = [0, 0], turnN = 0, leave = null; try { flies = localStorage.getItem("mathreps:duckfly") !== "0"; } catch {}
-function settle(on) { flies = on; perch.textContent = on ? "Stay put, please" : "You can fly again"; try { localStorage.setItem("mathreps:duckfly", on ? "1" : "0"); } catch {} }
+try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
+let flies = true, out = false, where = [0, 0], turnN = 0, leave = null; try { flies = localStorage.getItem("mathleet:duckfly") !== "0"; } catch {}
+function settle(on) { flies = on; perch.textContent = on ? "Stay put, please" : "You can fly again"; try { localStorage.setItem("mathleet:duckfly", on ? "1" : "0"); } catch {} }
 perch.onclick = () => settle(!flies); settle(flies);
 window.duck = { flies: () => flies, settle };   // for Settings on the main menu
 async function glide(to) {

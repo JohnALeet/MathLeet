@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Cathedral · Math_Reps</title>
+<title>The Cathedral · MathLeet</title>
 <style>
 :root { color-scheme:dark; --ink:#f7eedb; --muted:#c3b69d; --gold:#f0cb7e; --line:#f0cb7e40; }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
@@ -193,7 +193,7 @@ $("enter").onclick = () => { $("doors").classList.add("open"); startMusic(); arr
 function panel(title, ...parts) { $("body").replaceChildren(h("h2", "", title), ...parts); $("panel").hidden = false; $("panel").scrollTop = 0; }
 $("x").onclick = () => $("panel").hidden = true;
 const link = (t, u) => { const a = h("a", "btn go", t); a.href = u; return a; };
-const post = (p, v) => fetch(p, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(v) });
+const post = (p, v) => fetch(p, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(v) });
 
 // ---------- walking ----------
 const step = d => { $("walk").querySelector("span").hidden = true; want.z = Math.max(-22, Math.min(15, want.z + d)); };
@@ -247,7 +247,7 @@ function card() {
   const d = S.drills.find(d => d.card); if (!d) return panel("The candles", h("p", "", lit ? "Every candle is lit. Cards return when it’s time to review them." : "No cards are due right now. Come back later, or ask Claude for /flashcards."));
   const c = d.card, q = h("div", "card"), row = h("div", "row"), show = h("button", "go", "Show answer"); q.innerHTML = c.front; row.append(show); panel("Light a candle", q, row);
   show.onclick = () => { const a = h("div", "card"); a.innerHTML = c.back; q.after(a); const yes = h("button", "go", "Got it"), no = h("button", "", "Again"); row.replaceChildren(no, yes); yes.focus();
-    const done = async ok => { yes.disabled = no.disabled = true; try { const p = "/progress/" + d.name, s = await (await fetch(p)).json(), box = s.cards?.[c.id]?.box || 0; (s.cards ||= {})[c.id] = ok ? { box:Math.min(box + 1, 4), due:Date.now() + [1, 3, 7, 16, 35][box] * 864e5 } : { box:0, due:Date.now() + 6e5 }; if (!(await post(p, s)).ok) throw 0; if (ok) { lit++; note(RATIOS[lit % 8], 4); } await refresh(true); card(); } catch { panel("That didn’t save", h("p", "", "Is Math_Reps still running? Start it with make.")); } };
+    const done = async ok => { yes.disabled = no.disabled = true; try { const p = "/progress/" + d.name, s = await (await fetch(p)).json(), box = s.cards?.[c.id]?.box || 0; (s.cards ||= {})[c.id] = ok ? { box:Math.min(box + 1, 4), due:Date.now() + [1, 3, 7, 16, 35][box] * 864e5 } : { box:0, due:Date.now() + 6e5 }; if (!(await post(p, s)).ok) throw 0; if (ok) { lit++; note(RATIOS[lit % 8], 4); } await refresh(true); card(); } catch { panel("That didn’t save", h("p", "", "Is MathLeet still running? Start it with make.")); } };
     yes.onclick = () => done(true); no.onclick = () => done(false); };
 }
 
@@ -288,7 +288,7 @@ function frame(ms) {
 requestAnimationFrame(frame);
 
 async function refresh(force) {
-  try { const t = await (await fetch("/state")).text(); if (t === seen && !force) return; seen = t; S = JSON.parse(t); } catch { $("count").textContent = "Math_Reps isn’t running"; seen = ""; return; }
+  try { const t = await (await fetch("/state")).text(); if (t === seen && !force) return; seen = t; S = JSON.parse(t); } catch { $("count").textContent = "MathLeet isn’t running"; seen = ""; return; }
   drawWindows(); const due = S.drills.reduce((n, d) => n + d.due, 0); altar.t.textContent = due ? `${due} ${due === 1 ? "candle" : "candles"} to light` : "Candles"; altar.b.setAttribute("aria-label", `Candles: ${due} cards due`); $("count").textContent = `${S.total} ${S.total === 1 ? "rep" : "reps"} so far`;
 }
 refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 4000); addEventListener("focus", () => refresh());

@@ -1,6 +1,6 @@
 ---
 name: reps
-description: Math_Reps mode: build muscle memory for the current topic by writing definitions and chunked procedures again and again. Use when the user asks for reps, drills, fluency or math_reps mode.
+description: Reps mode: build muscle memory for the current topic by writing definitions and chunked procedures again and again. Use when the user asks for reps, drills, fluency or reps mode.
 ---
 
 Read COACH.md in the project folder and follow it.

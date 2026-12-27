@@ -1,4 +1,4 @@
-# Math_Reps. Type `make` to start, or `make help` for everything else.
+# MathLeet. Type `make` to start, or `make help` for everything else.
 COMMANDS := desk check legal explain show reps mixed find-mistake teach-back flashcards problem practice myweek study stuck weekly-test exam duck
 
 .PHONY: run build test home help clean helper it senior orchestrator $(COMMANDS)
@@ -47,7 +47,7 @@ home:
 	@python3 app/server.py --open home 2>/dev/null || python3 app/server.py --home
 
 help:
-	@echo "make            start Math_Reps: home page, coach and desk camera"
+	@echo "make            start MathLeet: home page, coach and desk camera"
 	@echo "make home       open only the home page"
 	@echo "make test       run the tests"
 	@echo "make helper     start a second Claude that works on the app, in its own copy"

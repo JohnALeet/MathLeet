@@ -86,7 +86,7 @@ struct PageMemory {
             if s > closeness { (fit, closeness) = (candidate, s) }
         }
         let score = overlap(fit, near)
-        if ProcessInfo.processInfo.environment["MATHREPS_DEBUG"] != nil { print("debug overlap", score, "tight", closeness) }
+        if ProcessInfo.processInfo.environment["MATHLEET_DEBUG"] != nil { print("debug overlap", score, "tight", closeness) }
         // Most old ink must still be there, or this is another page.
         guard closeness > 0.8 else { return .wholePage }
         var known = [Bool](repeating: false, count: na.w * na.h)

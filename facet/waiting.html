@@ -40,7 +40,7 @@ function help(now, live, stage) {
   const ask = topic => async () => {
     posting = live.at; $("stuckGo").disabled = $("stuckMove").disabled = true;
     try {
-      const reply = await fetch("/study", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ topic, at:live.at, n:S ? S.n : 0 }) });
+      const reply = await fetch("/study", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ topic, at:live.at, n:S ? S.n : 0 }) });
       if (!reply.ok) throw Error();
     } catch { $("stuckSays").textContent = "That request didn’t go through. Check the current page and try again."; }
     finally { if (posting === live.at) posting = null; drawn = ""; }
@@ -83,7 +83,7 @@ async function follow() {
   } catch {
     if (!$("stuck").hidden) {
       $("stuckGo").disabled = $("stuckMove").disabled = true;
-      $("stuckSays").textContent = "The connection to Math_Reps was lost. Waiting to reconnect.";
+      $("stuckSays").textContent = "The connection to MathLeet was lost. Waiting to reconnect.";
       drawn = "";
     }
   } finally { polling = false; }

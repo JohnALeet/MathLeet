@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My week · Math_Reps</title>
+<title>My week · MathLeet</title>
 <style>/*KATEX*/</style>
 <style>
 :root { color-scheme:dark; --card:#0d0e1de0; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --good:#7fd6a4; --bad:#ff9a8a; --p1:#62b0ff; --p2:#ff9a62; --p3:#5fd9b4; --p4:#f48ac0; --s1:var(--p1); --s2:var(--p2); --s7:var(--p3); --s4:var(--p4); --serif:"Iowan Old Style", Palatino, Georgia, serif; }
@@ -39,8 +39,8 @@ nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8p
 <script type="module" nonce="__NONCE__">
 const $ = id => document.getElementById(id), el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; }, rich = (tag, cls, html) => { const e = el(tag, cls); e.innerHTML = html; return e; };
 const btn = (text, cls, fn) => { const b = el("button", "btn " + cls, text); b.type = "button"; b.onclick = fn; return b; }, plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const STAGES = ["with the spot marked", "on your own", "a few days later"], send = (path, body) => fetch(path, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(body) });
-const GONE = "I couldn’t reach Math_Reps. Is it still running?", say = text => { $("note").textContent = text; };
+const STAGES = ["with the spot marked", "on your own", "a few days later"], send = (path, body) => fetch(path, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(body) });
+const GONE = "I couldn’t reach MathLeet. Is it still running?", say = text => { $("note").textContent = text; };
 let S = null, later = [], open = null, timer = 0;   // open: the problem on the page, until its answer is in and Next is pressed
 
 const when = iso => { const d = new Date(iso + "T12:00"), n = Math.round((d - new Date(new Date().setHours(12, 0, 0, 0))) / 864e5); return n < 1 ? "today" : n === 1 ? "tomorrow" : "on " + d.toLocaleDateString("en-US", n < 7 ? { weekday:"long" } : { month:"long", day:"numeric" }); };
@@ -111,7 +111,7 @@ function play() {
     P.append(place); let saved = Promise.resolve();
     mountRewrites(place, [p.item], { lit:N.stage === 1, moreText:"Next", more:async () => { await saved; await next(); }, onAnswer:a => {
       const line = el("p", "end"); place.querySelector(".rw-next").before(line);
-      const save = () => saved = keep({ ok:a.ok }).then(r => { line.textContent = r ? outcome(r) : ""; }).catch(() => { line.replaceChildren("That didn’t save. Is Math_Reps still running? ", btn("Try again", "", save)); });
+      const save = () => saved = keep({ ok:a.ok }).then(r => { line.textContent = r ? outcome(r) : ""; }).catch(() => { line.replaceChildren("That didn’t save. Is MathLeet still running? ", btn("Try again", "", save)); });
       save(); } });
     if (skip) P.append(el("div", "row", skip)); return;
   }
@@ -121,7 +121,7 @@ function play() {
   const turn = () => color(el("div", "turn", rich("div", "from", p.turn.before), rich("div", "by", p.turn.also ? "↓ " + p.turn.also : "↓"), rich("div", "to", p.turn.after)));
   const finish = async what => {   // the reason is on the page already, so a save that fails can be tried again
     const line = el("p", "end", "Saving…"), row = el("div", "row"); after.append(line, row);
-    const save = async () => { try { const r = await keep(what); line.textContent = r ? outcome(r) : ""; const b = btn("Next", "go", next); row.replaceChildren(b); if (!line.textContent) line.remove(); b.focus({ preventScroll:true }); b.scrollIntoView({ block:"nearest" }); } catch { line.textContent = "That didn’t save. Is Math_Reps still running?"; row.replaceChildren(btn("Try again", "", save)); } };
+    const save = async () => { try { const r = await keep(what); line.textContent = r ? outcome(r) : ""; const b = btn("Next", "go", next); row.replaceChildren(b); if (!line.textContent) line.remove(); b.focus({ preventScroll:true }); b.scrollIntoView({ block:"nearest" }); } catch { line.textContent = "That didn’t save. Is MathLeet still running?"; row.replaceChildren(btn("Try again", "", save)); } };
     await save();
   };
 

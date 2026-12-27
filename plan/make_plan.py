@@ -75,7 +75,7 @@ if __name__ == "__main__":
     source = Path(sys.argv[1])
     need(re.fullmatch(r"[a-z0-9-]{1,60}", source.stem), "name the file in small letters, digits and dashes")
     plan = json.loads(source.read_text(encoding="utf-8"))
-    out = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "plans" / f"{source.stem}.html"
+    out = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "plans" / f"{source.stem}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(plan, ensure_ascii=False, indent=1)
     check(plan)

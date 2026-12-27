@@ -46,9 +46,9 @@ const P = JSON.parse(document.getElementById("data").textContent), web = locatio
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; }, rich = (tag, cls, html) => { const e = el(tag, cls); e.innerHTML = html; return e; };
 const btn = (text, cls, fn) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; };
 let saved = {}; if (web) try { saved = await (await fetch("/progress/" + P.name)).json(); } catch {} saved.answers ||= [];
-let saving = Promise.resolve(); const store = () => { if (web) saving = saving.then(() => fetch("/progress/" + P.name, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(saved) })).then(facts).catch(() => {}); };
+let saving = Promise.resolve(); const store = () => { if (web) saving = saving.then(() => fetch("/progress/" + P.name, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(saved) })).then(facts).catch(() => {}); };
 const last = id => saved.answers.filter(a => a.id === id).at(-1), right = q => !!last(q.id)?.ok;
-document.title = P.topic + " · Math_Reps";
+document.title = P.topic + " · MathLeet";
 
 // A question. The wording says what a wrong answer means; the reason is always shown.
 function question(q, after) {
@@ -74,7 +74,7 @@ function mastery() {
 async function teach(topic, spot) {
   spot.replaceChildren(el("p", "muted", "Sending…")); let id;
   const say = (...kids) => spot.replaceChildren(el("p", "", ...kids));
-  try { const r = await fetch("/study", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ topic }) }); if (!r.ok) throw 0; } catch { return say("I couldn’t send that. Is Math_Reps still running?"); }
+  try { const r = await fetch("/study", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ topic }) }); if (!r.ok) throw 0; } catch { return say("I couldn’t send that. Is MathLeet still running?"); }
   const look = async () => { try { const s = await (await fetch("/study")).json(), r = s.requests.find(r => id ? r.id === id : r.topic.toLowerCase() === topic.toLowerCase()); if (!r) return; id = r.id; if (r.status === "ready") { const a = el("a", "", "Open your lesson"); a.href = `/data/plans/${r.plan}.html`; return say(a); } if (r.status === "sorry") return say(r.why); say(s.listening ? "Claude is writing your lesson. It opens from here when it’s ready." : "Saved, but Claude isn’t listening. Type /study to Claude and it will start on it."); } catch {} setTimeout(look, 2500); }; look();
 }
 
@@ -270,7 +270,7 @@ if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then
 
   if (P.rewrites) { const spot = el("div"); app.append(card("legal", "Legal rewrites", el("p", "", "Two lines, one made from the other. Was that allowed? Then say which rule decides it."), spot));
     // Kept with the answers from the page of rewrites, so that what was missed here comes back there too.
-    const keep = a => { saving = saving.then(async () => { const now = await (await fetch("/progress/algebra-rewrites")).json(); await fetch("/progress/algebra-rewrites", { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify({ ...now, answers:[...(now.answers || []), a].slice(-500) }) }); }).catch(() => {}); };
+    const keep = a => { saving = saving.then(async () => { const now = await (await fetch("/progress/algebra-rewrites")).json(); await fetch("/progress/algebra-rewrites", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ ...now, answers:[...(now.answers || []), a].slice(-500) }) }); }).catch(() => {}); };
     mountRewrites(spot, P.rewrites.items, { onAnswer:a => { if (web) keep(a); }, moreText:"8 more", more:web ? async () => (await (await fetch("/rewrites.json?n=8&kinds=" + P.rewrites.kinds.join(","))).json()).items : null }); }
 
   // Four stages of one problem. Each question stands open, and one way to answer it waits behind a click.

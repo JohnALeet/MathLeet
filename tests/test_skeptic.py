@@ -22,7 +22,7 @@ class Skeptic(unittest.TestCase):
         self.data = self.root / 'data'  # initially absent, including lessons and the library
         self.desk = self.root / 'desk'
         self.desk.mkdir()
-        self.env = dict(os.environ, MATHREPS_DATA=str(self.data), MATHREPS_LOG=str(self.root / 'mistakes'),
+        self.env = dict(os.environ, MATHLEET_DATA=str(self.data), MATHLEET_LOG=str(self.root / 'mistakes'),
                         PATH=str(self.root) + os.pathsep + os.environ['PATH'], PYTHONDONTWRITEBYTECODE='1')
         say = self.root / 'say'
         say.write_text('#!' + sys.executable + '\n' + '''import os, sys
@@ -30,7 +30,7 @@ from pathlib import Path
 if '?' in sys.argv: print('Ava (Premium) en_US')
 elif '-o' in sys.argv: Path(sys.argv[sys.argv.index('-o') + 1]).touch()
 else:
-    with (Path(os.environ['MATHREPS_DATA']) / 'speech').open('a') as f: print(sys.stdin.read(), file=f)
+    with (Path(os.environ['MATHLEET_DATA']) / 'speech').open('a') as f: print(sys.stdin.read(), file=f)
 ''')
         say.chmod(0o700)
         self.shot(self.desk)

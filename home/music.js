@@ -1,13 +1,14 @@
 // Background music, played live by the browser: J. S. Bach, Prelude in C major, BWV 846 (opening bars), looped.
 // The piece is in the public domain and there is no recording, so there is nothing to license.
 "use strict";
+try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
 function musicButton(button, onByDefault = false, hall = false) {
   // Each bar is five notes, played 1 2 3 4 5 3 4 5, twice. Numbers are MIDI pitches.
   const BARS = [[60, 64, 67, 72, 76], [60, 62, 69, 74, 77], [59, 62, 67, 74, 77], [60, 64, 67, 72, 76], [60, 64, 69, 76, 81], [60, 62, 66, 69, 74],
     [59, 62, 67, 74, 79], [59, 60, 64, 67, 72], [57, 60, 64, 67, 72], [50, 57, 62, 66, 72], [55, 59, 62, 67, 71]], ORDER = [0, 1, 2, 3, 4, 2, 3, 4], STEP = hall ? 0.36 : 0.23;
   let ctx = null, out = null, timer = null, next = 0, at = 0;
-  const remember = v => { try { localStorage.setItem("mathreps:music", v); } catch {} };
-  const saved = () => { try { return localStorage.getItem("mathreps:music"); } catch { return null; } };
+  const remember = v => { try { localStorage.setItem("mathleet:music", v); } catch {} };
+  const saved = () => { try { return localStorage.getItem("mathleet:music"); } catch { return null; } };
   function pluck(midi, time, long) {
     const f = 440 * 2 ** ((midi - 69) / 12);
     for (const [m, v] of [[1, 0.07], [2, 0.022], [3, 0.008]]) {

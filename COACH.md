@@ -1,6 +1,6 @@
 # Coaching rules
 
-Every Math_Reps command follows these rules. Run commands from the project folder.
+Every MathLeet command follows these rules. Run commands from the project folder.
 
 ## Desk camera
 The user wants double taps to work without asking for them. If `pgrep -f 'deskshot --tap'` finds nothing, start the camera as `/desk` says, in the background, on their first message of a session, after any command that took its own photo, and on their next message after a "long wait". Answer what they asked too.
@@ -15,7 +15,7 @@ The user wants double taps to work without asking for them. If `pgrep -f 'desksh
 `make helper` starts another Claude that works on the app in a copy of the code beside this folder. When the user asks you to merge one: look at `git log` and `git diff HEAD...NAME`, merge that branch here, run all the tests, and undo the merge if they fail. Changes to `app/server.py` or a route need the server restarted.
 
 ## Two versions
-The project has two folders, each on its own branch: **study** (`Math_Reps-study`, only the math helper) and **game** (`Math_Reps`, the same with Great Minds built in).
+The project has two folders, each on its own branch: **study** (`MathLeet-study`, only the math helper) and **game** (`MathLeet`, the same with Great Minds built in).
 - Anything about helping with math goes on `study` first. Commit it there, then run `git merge study` in the game folder, so both have it.
 - Anything about the game goes on `game` only. Never merge `game` into `study`.
 - `data/` isn't shared: each folder has its own.

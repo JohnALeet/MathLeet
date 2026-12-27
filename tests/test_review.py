@@ -24,7 +24,7 @@ class Review(unittest.TestCase):
         self.desk.mkdir()
         (self.desk / "pid").write_text(str(os.getpid()))
         (self.data / "voice").write_text("off")
-        self.env = dict(os.environ, MATHREPS_DATA=temp.name, PYTHONDONTWRITEBYTECODE="1")
+        self.env = dict(os.environ, MATHLEET_DATA=temp.name, PYTHONDONTWRITEBYTECODE="1")
 
     def shot(self, n):
         photo = self.desk / f"{n}.jpg"
@@ -50,7 +50,7 @@ class Review(unittest.TestCase):
 
         def now(message=None):
             request = urllib.request.Request(url, json.dumps(message).encode() if message else None,
-                                             {'X-MathReps': '1'})
+                                             {'X-MathLeet': '1'})
             with urllib.request.urlopen(request, timeout=2) as response:
                 return json.load(response)
 

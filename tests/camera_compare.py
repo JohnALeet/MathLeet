@@ -11,15 +11,15 @@ from pathlib import Path
 from ava_session import shown
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA", ROOT / "data"))
+DATA = Path(os.environ.get("MATHLEET_DATA", ROOT / "data"))
 PAGE = {"normal": ["x² + ½ = 4", "x³ − ⅓ = 7", "2x + ¼ = 3"],
         "half size": ["x³ − ¼ = 5", "3x + ⅓ = 2", "x² − ½ = 9"]}
 
 
 def main():
-    # deskshot stores its choice and its page memory in MATHREPS_DATA. Never change the student's copies.
+    # deskshot stores its choice and its page memory in MATHLEET_DATA. Never change the student's copies.
     with tempfile.TemporaryDirectory() as settings:
-        env = {**os.environ, "MATHREPS_DATA": settings}
+        env = {**os.environ, "MATHLEET_DATA": settings}
         (Path(settings) / "voice").write_text("off\n")
 
         def shot(*args, timeout=10):

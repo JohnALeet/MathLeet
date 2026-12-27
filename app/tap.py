@@ -41,7 +41,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("MATHREPS_DATA") or ROOT / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 LIVE = DATA / "checking.json"
 AHEAD = DATA / "ahead.json"  # what was read before anybody asked
 TIMES = DATA / "tap-times.json"  # rows of Unix seconds; zero means missing
@@ -567,7 +567,7 @@ else:
                                      "ok": status == "holds", "first": first}) + "\n")
     try:   # the page is ready: the open screen offers it
         base = (DATA / "server-url").read_text().strip()
-        urllib.request.urlopen(urllib.request.Request(base + "/now", json.dumps({"page": live["page"], "shot": live["shot"]}).encode(), {"X-MathReps": "1"}), timeout=2).close()
+        urllib.request.urlopen(urllib.request.Request(base + "/now", json.dumps({"page": live["page"], "shot": live["shot"]}).encode(), {"X-MathLeet": "1"}), timeout=2).close()
     except (OSError, ValueError):
         pass
     print(live["page"])

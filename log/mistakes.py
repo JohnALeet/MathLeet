@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mistake log for Math_Reps. One JSON object per line in data/mistakes.jsonl.
+"""Mistake log for MathLeet. One JSON object per line in data/mistakes.jsonl.
 
   mistakes.py add --topic T --type TYPE --problem P --where W --detail D [--mode check|continuous] [--sure yes|no]
   mistakes.py quiz ID JSON      the question that brings this mistake back in the weekly quiz: {kind: "choose", ask, problem, choices, right, why}, with new numbers
@@ -18,7 +18,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-LOG = Path(os.environ.get("MATHREPS_LOG") or Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data") / "mistakes.jsonl")
+LOG = Path(os.environ.get("MATHLEET_LOG") or Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "mistakes.jsonl")
 
 # A fixed list, so the same kind of mistake is always counted together.
 TYPES = {
@@ -137,7 +137,7 @@ def summary(a):
             print(f"by {field}: " + ", ".join(f"{k} {n}" for k, n in Counter(e[field] for e in entries).most_common()))
 
 
-parser = argparse.ArgumentParser(description="Math_Reps mistake log")
+parser = argparse.ArgumentParser(description="MathLeet mistake log")
 commands = parser.add_subparsers(required=True)
 p = commands.add_parser("add", epilog="types: " + "; ".join(f"{k} = {v}" for k, v in TYPES.items()))
 for name in ("topic", "problem", "where", "detail"):

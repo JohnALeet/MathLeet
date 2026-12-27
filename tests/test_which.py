@@ -15,21 +15,21 @@ class Which(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.data = Path(tmp.name)
-        self.env = {**os.environ, 'MATHREPS_DATA': tmp.name, 'MATHREPS_LOG': str(self.data / 'mistakes'), 'PATH': tmp.name + os.pathsep + os.environ['PATH']}
+        self.env = {**os.environ, 'MATHLEET_DATA': tmp.name, 'MATHLEET_LOG': str(self.data / 'mistakes'), 'PATH': tmp.name + os.pathsep + os.environ['PATH']}
         spy = self.data / 'say'
         spy.write_text(f"#!{sys.executable}\n" + """import os, signal, sys, time
 from pathlib import Path
 if '?' in sys.argv:
     print('Ava (Premium) en_US'); sys.exit()
 if '-o' in sys.argv:
-    data = Path(os.environ['MATHREPS_DATA'])
+    data = Path(os.environ['MATHLEET_DATA'])
     if (data / 'hold-build').exists():
         (data / 'building').touch()
         for _ in range(500):
             if not (data / 'hold-build').exists(): break
             time.sleep(.01)
     Path(sys.argv[sys.argv.index('-o') + 1]).touch(); sys.exit()
-os.chdir(os.environ['MATHREPS_DATA'])
+os.chdir(os.environ['MATHLEET_DATA'])
 text = sys.stdin.read()
 with open('speech', 'a') as f: print('start', text, file=f)
 def stopped(*_):

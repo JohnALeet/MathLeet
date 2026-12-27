@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math_Reps</title>
+<title>MathLeet</title>
 <style>
 :root { color-scheme:dark; --paper:#05050c; --card:#0d0e1dd9; --ink:#f3eee2; --muted:#aeb0c6; --line:#c9cdf026; --gold:#f0cb7e; --fill:#f0cb7e; --sun:#f0cb7e; --soft:#c9cdf014; --serif:"Iowan Old Style", Palatino, Georgia, serif; }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
@@ -66,10 +66,10 @@ nav { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; } nav a { 
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
-<nav aria-label="Main menu"><a id="logo" href="#home" data-to="home">Math_Reps</a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Where do I go?</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav>
+<nav aria-label="Main menu"><a id="logo" href="#home" data-to="home">MathLeet</a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Where do I go?</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav>
 <div data-view="home">
 <header class="hero">
-  <div><div class="host"><button class="coach" id="coach"></button><div><h1 id="guest">Math_Reps</h1><p id="say" aria-live="polite">Hi! Getting your page ready…</p></div></div>
+  <div><div class="host"><button class="coach" id="coach"></button><div><h1 id="guest">MathLeet</h1><p id="say" aria-live="polite">Hi! Getting your page ready…</p></div></div>
     <section class="mine" id="mine" aria-label="Your page"></section>
     <div class="stats"><div><b id="streak">0</b><span>day streak</span></div><div><b id="todayN">0</b><span>reps today</span></div><div><b id="dueN">0</b><span>cards due</span></div></div></div>
   <section id="cosmos" aria-labelledby="cosmosTitle"><div id="heavens"></div><svg id="hands" viewBox="0 0 520 296" role="group" aria-label="Two hands. Each fingertip is a step from counting to the cosmos"></svg>
@@ -211,7 +211,7 @@ void main() { float a = sign_.x < 0 ? smoothstep(.5, .1, length(gl_PointCoord - 
 musicButton(document.getElementById("music"));
 "use strict";
 const $ = id => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const post = (path, value) => fetch(path, { method:"POST", headers:{ "X-MathReps":"1" }, body:JSON.stringify(value) });
+const post = (path, value) => fetch(path, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(value) });
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`, day = s => new Date(s + "T12:00");
 let S = null, stopOpen = false, seen = "", toastT, talkT;
 let guest = null;
@@ -360,7 +360,7 @@ function algebra() {
     b.dataset.key = "c" + c.n; b.setAttribute("aria-expanded", openChapter === c.n); b.append(el("b", "", c.n), el("span", "", c.title), el("span", "muted small", `${done} of ${c.sections.length} mastered`), m); return b; }));
   const c = S.algebra.find(c => c.n === openChapter); if (!c) return; const box = el("div"); box.id = "sections"; $("chapters").querySelector(`[data-key="c${c.n}"]`).after(box);   // opens under the row of its chapter
   box.append(el("h3", "", `Chapter ${c.n}: ${c.title}`), ...c.sections.map(s => { const r = el("div", "item"), going = s.asked && !s.ready; let go;
-    if (s.ready) go = link(s.state === "new" ? "Start" : "Open", "/algebra/" + s.n, "btn go"); else if (going) go = el("span", "muted small", S.study.listening ? "Claude is writing it. A few minutes." : "Saved. Type /study to Claude to start it."); else go = button("Write this lesson", "", async () => { let ok = false; try { ok = (await post("/study", { topic:s.ask })).ok; } catch {} toast(ok ? `Asked for ${s.n} ${s.title}` : "That couldn’t be sent. Is Math_Reps still running?"); refresh(); });
+    if (s.ready) go = link(s.state === "new" ? "Start" : "Open", "/algebra/" + s.n, "btn go"); else if (going) go = el("span", "muted small", S.study.listening ? "Claude is writing it. A few minutes." : "Saved. Type /study to Claude to start it."); else go = button("Write this lesson", "", async () => { let ok = false; try { ok = (await post("/study", { topic:s.ask })).ok; } catch {} toast(ok ? `Asked for ${s.n} ${s.title}` : "That couldn’t be sent. Is MathLeet still running?"); refresh(); });
     go.dataset.key = "s" + s.n; r.append(el("span", "", `${s.n}  ${s.title}`), el("span", "muted small", SECTION[s.state]), go); if (s.n === wanted) r.classList.add("wanted"); return r; }));
   if (c.mixed) { const r = el("div", "item"), go = link("Start", "/algebra/mixed-" + c.n, "btn go"); go.dataset.key = "m" + c.n; r.append(el("span", "", "Mixed set"), el("span", "muted small", "Different sections, shuffled: which way would you go?"), go); box.append(r); }
   if (wanted && !algebra.found) { algebra.found = true; box.scrollIntoView({ block:"center" }); }
@@ -376,7 +376,7 @@ function asked() {
     t.append(el("b", "", r.topic), el("span", "muted small", r.status === "ready" ? "Your lesson is ready." : r.status === "done" ? "Your new problems are ready." : r.status === "sorry" ? r.why : listening ? "Claude is writing this one. It shows up here by itself." : "Saved, but Claude isn’t listening. Type " + call + " to Claude and it will start on it.")); d.append(t, go);
     if ((r.status === "ready" || r.status === "done") && !announced.has(r.id)) { announced.add(r.id); if (!firstLook) toast(`Ready: ${r.topic}`); } return d; })); firstLook = false;
 }
-$("topicForm").onsubmit = async e => { e.preventDefault(); const topic = $("topic").value.trim(); if (topic.length < 2) return; let ok = false; try { ok = (await post("/study", { topic })).ok; } catch {} if (ok) $("topic").value = ""; toast(ok ? "Sent to Claude" : "That couldn’t be sent. Is Math_Reps still running?"); refresh(); };
+$("topicForm").onsubmit = async e => { e.preventDefault(); const topic = $("topic").value.trim(); if (topic.length < 2) return; let ok = false; try { ok = (await post("/study", { topic })).ok; } catch {} if (ok) $("topic").value = ""; toast(ok ? "Sent to Claude" : "That couldn’t be sent. Is MathLeet still running?"); refresh(); };
 
 let shown = null, flipping = false;
 function drawCard() {
@@ -392,14 +392,14 @@ async function grade(ok) {
     (saved.cards ||= {})[shown.id] = ok ? { box:Math.min(box + 1, 4), due:Date.now() + gaps[box] * 864e5 } : { box:0, due:Date.now() + 6e5 };
     if (!(await post(path, saved)).ok) throw 0;
     if (ok) hop(); say(ok ? "Got it! That one can rest for a while." : "No problem. I’ll bring it back in ten minutes.");
-  } catch { toast("Couldn’t save that. Is Math_Reps still running?"); }
+  } catch { toast("Couldn’t save that. Is MathLeet still running?"); }
   $("card").classList.remove("open"); $("grade").style.visibility = "hidden"; setTimeout(() => { flipping = false; refresh(true); }, 350);
 }
 $("got").onclick = () => grade(true); $("again").onclick = () => grade(false);
 
 async function refresh(force) {
   try { const text = await (await fetch("/state")).text(); if (text !== seen || force) { const first = !S; seen = text; S = JSON.parse(text); draw(); if (first) { chat(); if (location.hash === "#quick") fromHash(); } } }
-  catch { say("I’ve lost touch with Math_Reps. Start it again with make."); seen = ""; }
+  catch { say("I’ve lost touch with MathLeet. Start it again with make."); seen = ""; }
 }
 refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 3000); addEventListener("focus", () => refresh());
 
@@ -409,7 +409,7 @@ const pick = n => document.querySelector(`[data-set="${n}"]`);
 let setN = 0, deviceN = 0;
 async function fillSettings(note = "") {
   const mine = ++setN, say = text => { $("setNote").textContent = text; }; if ($("setBody").hidden) say("Loading settings…");
-  let s; try { const r = await fetch("/settings"); if (!r.ok) throw r; s = await r.json(); } catch (e) { if (mine === setN) { $("setBody").hidden = true; say(e.status === 404 ? "Settings need the newest version. Close Math_Reps and start it again with make." : "I’ve lost touch with Math_Reps. Start it again with make."); } return; }
+  let s; try { const r = await fetch("/settings"); if (!r.ok) throw r; s = await r.json(); } catch (e) { if (mine === setN) { $("setBody").hidden = true; say(e.status === 404 ? "Settings need the newest version. Close MathLeet and start it again with make." : "I’ve lost touch with MathLeet. Start it again with make."); } return; }
   if (mine !== setN) return;   // a newer answer is on its way
   for (const n of ["voice", "level", "trigger", "palm"]) pick(n).value = s[n];
   pick("palm").disabled = s.trigger !== "tap";
@@ -442,7 +442,7 @@ try { navigator.mediaDevices?.addEventListener("devicechange", () => { if ($("se
 // ---------- camera ----------
 let stream = null, timer = null, stopAt = null, before = null, steady = 0;
 const eye = document.createElement("canvas"); eye.width = 64; eye.height = 48; const pen = eye.getContext("2d", { willReadFrequently:true });
-try { $("video").classList.toggle("flip", localStorage.getItem("mathreps:flip") === "1"); } catch {}
+try { $("video").classList.toggle("flip", localStorage.getItem("mathleet:flip") === "1"); } catch {}
 function camStop(text) {
   stream?.getTracks().forEach(t => t.stop()); stream = null; clearInterval(timer); clearTimeout(stopAt); $("video").srcObject = null; before = null;
   for (const i of ["video", "frame", "live", "hint", "camBar"]) $(i).hidden = true; $("off").hidden = false; if (text) $("offText").textContent = text;
@@ -454,7 +454,7 @@ async function camStart(id) {
     // Camera names stay hidden until permission is given, so ask once, then let go of whichever camera that was.
     if (!list.some(d => d.label)) { const ask = await navigator.mediaDevices.getUserMedia({ video:true }); ask.getTracks().forEach(t => t.stop()); list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput"); }
     // The one chosen last time, then Desk View, then the only camera that isn't the one facing you.
-    let last = null; try { if (id) localStorage.setItem("mathreps:camera", id); last = localStorage.getItem("mathreps:camera"); } catch {}
+    let last = null; try { if (id) localStorage.setItem("mathleet:camera", id); last = localStorage.getItem("mathleet:camera"); } catch {}
     const others = list.filter(d => !/desk view|facetime|macbook|imac|built-?in|integrated|front/i.test(d.label));
     const use = id || list.find(d => d.deviceId === last)?.deviceId || list.find(d => /desk view/i.test(d.label))?.deviceId || (others.length === 1 ? others[0].deviceId : null);
     if (!use) {
@@ -479,7 +479,7 @@ function watch() {
   $("hint").textContent = bright[2700] < 80 ? "It’s dark. Add some light" : steady < 3 ? "Hold still…" : "Steady, light is good";
 }
 $("camOn").onclick = () => camStart(); $("camOff").onclick = () => { camStop("Camera off. Turn it on whenever you want to line up a page."); say("Camera’s off. What’s next?"); };
-$("cams").onchange = () => { if ($("cams").value) camStart($("cams").value); }; $("flip").onclick = () => { const f = $("video").classList.toggle("flip"); try { localStorage.setItem("mathreps:flip", f ? "1" : "0"); } catch {} };
+$("cams").onchange = () => { if ($("cams").value) camStart($("cams").value); }; $("flip").onclick = () => { const f = $("video").classList.toggle("flip"); try { localStorage.setItem("mathleet:flip", f ? "1" : "0"); } catch {} };
 addEventListener("pagehide", () => camStop());
 document.addEventListener("visibilitychange", () => { if (document.hidden && stream) camStop("I turned the camera off while you were in another tab."); });
 

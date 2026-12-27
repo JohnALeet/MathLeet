@@ -29,7 +29,7 @@ func fail(_ message: String, code: Int32 = 1) -> Never {
     exit(code)
 }
 
-let data = ProcessInfo.processInfo.environment["MATHREPS_DATA"].map { URL(fileURLWithPath: $0) }
+let data = ProcessInfo.processInfo.environment["MATHLEET_DATA"].map { URL(fileURLWithPath: $0) }
     ?? (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]))
         .resolvingSymlinksInPath().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data")
 let memory = PageMemory(file: data.appendingPathComponent("current-page.jpg"))

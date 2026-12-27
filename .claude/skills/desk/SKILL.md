@@ -5,7 +5,7 @@ description: Sit with the user while they work. The camera waits. A double tap o
 
 Read COACH.md in the project folder and follow it.
 
-1. Say the camera stays on until they close its window. Explain only their chosen way to ask for a check (Settings → Ask for a check, or `bin/deskshot --trigger tap|palm|key`; changes take effect at the next camera start). Read `trigger` from the settings folder (`MATHREPS_DATA`, otherwise `data/`); if missing, use `tap`.
+1. Say the camera stays on until they close its window. Explain only their chosen way to ask for a check (Settings → Ask for a check, or `bin/deskshot --trigger tap|palm|key`; changes take effect at the next camera start). Read `trigger` from the settings folder (`MATHLEET_DATA`, otherwise `data/`); if missing, use `tap`.
    - `tap`: Double-tap with a finger, not a pen, to check every step. To pick a part, slide from the second tap and hold still: along a line for a piece of it, or down the margin for those steps. If `palm` is `on` in the settings folder (`--palm on`), holding up an open palm for two seconds works too.
    - `palm`: Hold up one open palm, still, for two seconds. Lower it before asking again. No taps or Space.
    - `key`: Click the camera window, then press the Space bar. Gestures do nothing.

@@ -6,7 +6,7 @@ assumed: a new denominator or radical must be legal there too. A listed answer
 must satisfy the original check, not just the last (possibly squared) line.
 --write keeps the attempted statements, including failed ones. Exit 1 means
 some claims were not translated or proved. It does not mean the lesson is wrong.
-Set MATHREPS_LEAN to a Lake project with Mathlib (default: data/lean, as for the pages).
+Set MATHLEET_LEAN to a Lake project with Mathlib (default: data/lean, as for the pages).
 """
 import argparse
 import json
@@ -303,7 +303,7 @@ def tasks(doc):
                     yield f'{label} all answers', answer, (problem, item)
 
 
-PROJECT = Path(os.environ.get('MATHREPS_LEAN') or Path(__file__).resolve().parent.parent / 'data/lean')
+PROJECT = Path(os.environ.get('MATHLEET_LEAN') or Path(__file__).resolve().parent.parent / 'data/lean')
 LAKE = shutil.which('lake') or shutil.which('lake', path=str(Path.home() / '.elan/bin'))
 
 

@@ -72,7 +72,7 @@ SIGNS = {"pm": "±", "ne": "≠", "neq": "≠", "le": "≤", "leq": "≤", "ge":
          "int": "∫", "sum": "∑", "prod": "∏", "land": "∧", "wedge": "∧", "lor": "∨", "vee": "∨", "neg": "¬", "lnot": "¬", "in": "∈", "notin": "∉", "cup": "∪", "cap": "∩", "subseteq": "⊆",
          "forall": "∀", "exists": "∃", "perp": "⊥", "angle": "∠", "pi": "π", "theta": "θ", "Delta": "Δ", "epsilon": "ε", "varepsilon": "ε", "infty": "∞", "partial": "∂", "nabla": "∇",
          "R": "ℝ", "Z": "ℤ", "N": "ℕ", "Q": "ℚ", "C": "ℂ", "emptyset": "∅", "varnothing": "∅", "sqrt": "√"}
-VOICE = os.environ.get("MATHREPS_VOICE", "Ava (Premium)")
+VOICE = os.environ.get("MATHLEET_VOICE", "Ava (Premium)")
 FUNCTIONS = {n: getattr(math, n) for n in ("sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "exp", "log", "sqrt", "floor", "ceil")}
 FUNCTIONS["abs"] = abs
 FUNCTIONS["factorial"] = lambda n: math.factorial(round(n))
@@ -168,7 +168,7 @@ def prepare_plot(v, slots):
 
 def record(text, path):
     """Speak text into an audio file with VOICE and return it as a data URI. The same words are only ever recorded once."""
-    kept = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "cache" / "voice" / f"{hashlib.sha256(f'{VOICE} 150 -2 {text}'.encode()).hexdigest()}.m4a"
+    kept = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "cache" / "voice" / f"{hashlib.sha256(f'{VOICE} 150 -2 {text}'.encode()).hexdigest()}.m4a"
     if kept.is_file():
         os.utime(kept)
         return "data:audio/mp4;base64," + base64.b64encode(kept.read_bytes()).decode()
@@ -612,7 +612,7 @@ def solved(items, uses, data, now):
 
 def collect(items, out, uses=None):
     """Keep everything on a check page that doesn't hold yet, for the weekly quiz. quiz/weekly.py reads it."""
-    data = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data")
+    data = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data")
     if out.resolve().parent != (data / "lessons").resolve():
         return   # an example or a test page is not the user's own work
     store = data / "review.json"
@@ -680,7 +680,7 @@ def main():
         lesson["work"]["html"] = "".join(problem_card(i, lesson["steps"], n, out.parent if lesson.get("brief") else None) for n, i in enumerate(items, 1))
         lesson["work"]["list"] = [{"math": i["math"], "status": i["status"], "mark": STATUS[i["status"]], "here": bool(i.get("here"))} for i in items]
     lesson["audio"] = spoken.result()
-    setting = Path(os.environ.get("MATHREPS_DATA") or HERE.parent / "data") / "voice"
+    setting = Path(os.environ.get("MATHLEET_DATA") or HERE.parent / "data") / "voice"
     lesson["voiceOn"] = not setting.exists() or setting.read_text().strip() != "off"
     write(lesson, out)
     every = out.with_name("library.html")   # every equation is one click away from any page

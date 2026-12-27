@@ -37,6 +37,7 @@ const web = location.protocol === "http:";
 const Q = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
 const pending = [];   // only attempts made in this tab and not yet acknowledged
 let sending = false, retry;
+try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
 function warnOnLeave(e) { e.preventDefault(); e.returnValue = true; }
 async function flush() {
   if (sending || !pending.length) return;
@@ -45,7 +46,7 @@ async function flush() {
   try {
     while (pending.length) {
       const answers = pending.slice(), body = JSON.stringify({ answers });
-      const r = await fetch("/progress/" + Q.name, { method: "POST", headers: { "X-MathReps": "1" }, body, keepalive: body.length < 60000 });
+      const r = await fetch("/progress/" + Q.name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
       if (!r.ok) throw new Error();
       pending.splice(0, answers.length);
     }
@@ -63,7 +64,7 @@ function store(answer) {
     $("saveStatus").textContent = "Saving. Keep this tab open.";
     flush();
   } else try {
-    const key = "mathreps:" + Q.name, saved = JSON.parse(localStorage.getItem(key)) || {};
+    const key = "mathleet:" + Q.name, saved = JSON.parse(localStorage.getItem(key)) || {};
     (saved.answers ||= []).push(answer);
     localStorage.setItem(key, JSON.stringify(saved));
   } catch { $("saveStatus").textContent = "This answer could not be saved in the browser."; }

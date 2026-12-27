@@ -269,7 +269,7 @@ def wants(slip):
 def fix(ids):
     """Mark them corrected the way it is always done, so XP and the counts agree."""
     for i in ids:
-        r = subprocess.run([sys.executable, str(ROOT / "log" / "mistakes.py"), "fixed", str(i)], env={**os.environ, "MATHREPS_LOG": str(DATA / "mistakes.jsonl")}, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(ROOT / "log" / "mistakes.py"), "fixed", str(i)], env={**os.environ, "MATHLEET_LOG": str(DATA / "mistakes.jsonl")}, capture_output=True, text=True)
         if r.returncode:   # it was removed from the log meanwhile
             print(r.stderr.strip(), file=sys.stderr)
 

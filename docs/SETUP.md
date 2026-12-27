@@ -1,4 +1,4 @@
-# Set up and use Math_Reps
+# Set up and use MathLeet
 
 You work on paper, as usual. By default, when you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and the screen shows each line you wrote and which one to look at again. You get a hint before you get an answer.
 
@@ -19,7 +19,7 @@ Optional: Lean, which checks the logic on some pages. Without it, those pages sa
 
 1. Open Terminal. Type `xcode-select --install` and follow the window. If it says the tools are already installed, go on.
 2. Install Claude Code from the link above. Type `claude` once, sign in, then type `/exit`.
-3. Put the Math_Reps folder where you want to keep it. In Terminal, type `cd`, a space, drag the folder in, and press Return.
+3. Put the MathLeet folder where you want to keep it. In Terminal, type `cd`, a space, drag the folder in, and press Return.
 4. Type `make build`. It builds three small programs, which takes a little while the first time.
 5. Type `make`. The home page opens in its own window, and Claude starts in Terminal.
 
@@ -96,12 +96,12 @@ Type `/duck` to Claude to see every command.
 
 - **Page photos go to Claude to be read.** So does what you type. While the camera is on, it also takes a picture when you pause after new writing, at most one every 75 seconds, so that the next check is quicker. Nothing is said about it. Keep anything private off the page.
 - Claude is told to delete each photo from the Mac once it has been read. One small gray picture of your last page stays in `data/`, so that new writing can be found. `bin/deskshot --new-page` deletes it.
-- Your answers, mistakes, settings and pages are kept in `data/` on this Mac. There is no Math_Reps account or server. Claude reads what it needs from there to coach you, such as your recent mistakes and where you stopped.
+- Your answers, mistakes, settings and pages are kept in `data/` on this Mac. There is no MathLeet account or server. Claude reads what it needs from there to coach you, such as your recent mistakes and where you stopped.
 - **Claude Code keeps its own history of your conversations on this Mac**, outside this folder, in `~/.claude/projects`. The page pictures it has read are in there too, also after the photo itself is deleted. It clears old conversations by itself after a while.
 - If you explain a step out loud, the sound is turned into text on this Mac. Only the text goes to Claude.
 - **The second writer** is an optional tool for the people who write the lessons. It sends lessons, and the rules for writing them, to another company's model, which drafts new ones and reviews them. It never gets your photos, your work or anything in `data/`. You don't need it.
 
-To erase your work, close the study tabs, quit Math_Reps, then delete the `data` folder (or the folder set by `MATHREPS_DATA`). Older quizzes and quizzes opened as files can also keep answers in your browser. In each browser profile you used, clear site data for the local Math_Reps addresses and any quiz files you opened. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
+To erase your work, close the study tabs, quit MathLeet, then delete the `data` folder (or the folder set by `MATHLEET_DATA`). Older quizzes and quizzes opened as files can also keep answers in your browser. In each browser profile you used, clear site data for the local MathLeet addresses and any quiz files you opened. To erase the pictures too, delete this project's folder in `~/.claude/projects`. That removes your past conversations with Claude about it.
 
 ## When something doesn't work
 

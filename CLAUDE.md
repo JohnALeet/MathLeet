@@ -1,4 +1,4 @@
-# Math_Reps
+# MathLeet
 
 A study aid for students: it reads their paper with a camera and coaches the math.
 

@@ -1,4 +1,4 @@
-// The Facet window: shows Math_Reps pages from this Mac, and nothing from the internet.
+// The Facet window: shows MathLeet pages from this Mac, and nothing from the internet.
 //   Facet URL                          open a page (http://127.0.0.1:… or a file)
 //   Facet --shot URL OUT.png W [JS]    save a picture of the whole page, W points wide, after running JS (for the tests and for checking a page)
 import AppKit

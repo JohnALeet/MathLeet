@@ -1,4 +1,4 @@
-# Math_Reps
+# MathLeet
 
 A calm study aid for people who do math on paper. You write as usual. When you want a check, you double tap the page with a finger. The camera saves a picture of the page, Claude reads it, and you hear and see which line to look at again. Finding out what went wrong stays with you, and you get a hint only when you ask for one.
 
@@ -7,6 +7,8 @@ A calm study aid for people who do math on paper. You write as usual. When you w
 *A practice run with a drawn page.*
 
 This repository is also an experiment in **building software with several AI agents at once**. The first part of this page is about the program, the second about the agents.
+
+*Called Math_Reps until December 27, 2026. Task numbers still start with `mr-`, and pages and answers saved under the old name keep working.*
 
 - [What a student does](#what-a-student-does)
 - [Where it stands](#where-it-stands)
@@ -62,6 +64,7 @@ It is a working prototype on one Mac. **No student other than its maker has used
 **Not tried yet:**
 - how often it reads real handwriting right. A test for adult volunteers is ready ([`tests/handwriting.py`](tests/handwriting.py)): 20 pages with a correction and 4 without, and it keeps apart whether a new check happened, what was read, and whether the feedback was right
 - real webcams, iPhones and Android phones
+- the camera and the microphone since the program was renamed. macOS may ask for permission again
 - Intel Macs, and somebody new following the setup guide from the start
 
 **Known faults.** On December 25, 2026 a second model went through the whole program in eight separate reviews, and the lead repeated or confirmed what it found: 52 faults, none fixed yet. The ones that matter most:
@@ -88,7 +91,7 @@ It is a working prototype on one Mac. **No student other than its maker has used
 
 The game has its own branch so that it can't get in the way of the helper. Changes go one way: finished work on study is merged into game, never the other way round. To see exactly what the game adds, compare the branches: [`main...game`](../../compare/main...game).
 
-    git clone -b game git@github.com:JohnALeet/Math_Reps.git Math_Reps-game
+    git clone -b game git@github.com:JohnALeet/MathLeet.git MathLeet-game
 
 ## Run it
 
@@ -96,7 +99,9 @@ A Mac with macOS 14 or newer, Apple's command line tools, and [Claude Code](http
 
     make build     # three small Swift programs
     make           # the home page opens, and Claude starts in Terminal
-    make test      # all tests, without a camera
+    make test      # all tests, without a camera (about 15 minutes)
+
+To test only one part, name it: `python3 tests/test.py Docs Server`. A few camera tests depend on timing and can fail while the Mac is busy. Run those again on their own before looking for a fault.
 
 [docs/SETUP.md](docs/SETUP.md) goes through it step by step, with the camera, a first problem to try, and what to do when something doesn't work.
 
@@ -236,20 +241,20 @@ After the first two, everything that had to be repaired went into the instructio
 
 ### 5. Watching the agents
 
-`app/agents.command` opens a window that refreshes every five seconds and only looks. It shows which agent holds which task, and what each copy of the code changed last. This is real output, from just before the setup guide's task was closed:
+`app/agents.command` opens a window that refreshes every five seconds and only looks. It shows which agent holds which task, and what each copy of the code changed last. This is real output, from just before the setup guide's task was closed, with the folders' new names:
 
     Who is working on what   15:12:43
 
     BEADS: claimed right now
       readme         mr-gss  Write a README for students
 
-    Math_Reps  (branch game)
+    MathLeet  (branch game)
       last saved: Merge study: Chapter 0, 1.3 Elimination, README, lessons drafted through Kiro, 4 minutes ago
 
-    Math_Reps-page-edge  (branch readme)
+    MathLeet-page-edge  (branch readme)
       last saved: Write a README for students: setup, cameras, a first problem and privacy (REQ-504), 17 minutes ago
 
-    Math_Reps-study  (branch study)
+    MathLeet-study  (branch study)
       last saved: Lesson 1.4 Larger Systems, drafted by GPT 6.2 Astra; more room around a boxed fraction
 
 While an agent is working, the files it changed last are listed under its copy, with how long ago.

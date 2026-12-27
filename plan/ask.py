@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-DATA = Path(os.environ.get("MATHREPS_DATA") or Path(__file__).resolve().parent.parent / "data")
+DATA = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data")
 HELP = ("i'm stuck", "show a first move")   # buttons on the live screen: about the problem that was tapped last, and not a topic
 HELP_TTL = 120    # no student should be waiting on a missing reply for a whole lesson
 STUCK = 15 * 60   # a session that ended while writing leaves its request behind, so it is handed out again

@@ -26,7 +26,7 @@ class LiveHelpQueue(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.data = Path(tmp.name)
-        self.env = {**os.environ, 'MATHREPS_DATA': tmp.name}
+        self.env = {**os.environ, 'MATHLEET_DATA': tmp.name}
         self.root = ROOT
         self.page = dict(shot='desk/1', at=12.5, stage='done', status='open', lines=[], html={})
         (self.data / 'checking.json').write_text(json.dumps(self.page))
@@ -44,7 +44,7 @@ class LiveHelpQueue(unittest.TestCase):
         self.http('/now', dict(busy='tap', shot='desk/1'))
 
     def http(self, route, body=None):
-        req = urllib.request.Request(self.url + route, None if body is None else json.dumps(body).encode(), {'X-MathReps': '1'})
+        req = urllib.request.Request(self.url + route, None if body is None else json.dumps(body).encode(), {'X-MathLeet': '1'})
         try:
             with urllib.request.urlopen(req, timeout=3) as out:
                 return out.status, out.read()
@@ -203,7 +203,7 @@ runpy.run_path(sys.argv[0], run_name='__main__')"""
 sys.argv.pop(0)
 def recording(frame, event, arg):
     if event == 'call' and frame.f_code.co_name == 'record':
-        with open(os.environ['MATHREPS_DATA']+'/study.lock', 'a') as competing:
+        with open(os.environ['MATHLEET_DATA']+'/study.lock', 'a') as competing:
             try: fcntl.flock(competing, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError: return
             raise AssertionError('request can be retired mid-publication')

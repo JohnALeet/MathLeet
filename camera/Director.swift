@@ -128,7 +128,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         voiceButton.target = self; voiceButton.action = #selector(toggleVoice)
         voiceButton.bezelStyle = .rounded
         voiceButton.title = voice.on ? "Voice on (V)" : "Voice off (V)"
-        window.title = "Math_Reps"
+        window.title = "MathLeet"
         for v in [picture, advice, voiceButton, wishLabel, wish] as [NSView] { window.contentView?.addSubview(v) }
         window.delegate = self
         window.center()

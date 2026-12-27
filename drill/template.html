@@ -43,9 +43,10 @@ a { color:var(--accent); }
 <script type="module" nonce="__NONCE__">
 // Saved by the local server when it's running (so Claude can read it), and in the browser either way.
 const web = location.protocol === "http:";
+try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
 async function load(name) {
   let mine = {};
-  try { mine = JSON.parse(localStorage.getItem("mathreps:" + name)) || {}; } catch {}
+  try { mine = JSON.parse(localStorage.getItem("mathleet:" + name)) || {}; } catch {}
   if (web) try { const r = await fetch("/progress/" + name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
   return mine;
 }
@@ -53,11 +54,11 @@ let saving = Promise.resolve();   // one at a time, so an older save never lands
 const changedCards = new Map();   // send only reviews from this tab, until acknowledged
 function store(name, value) {
   const text = JSON.stringify(value);
-  try { localStorage.setItem("mathreps:" + name, text); } catch {}
+  try { localStorage.setItem("mathleet:" + name, text); } catch {}
   if (web) saving = saving.then(async () => {
     const cards = new Map(changedCards);
     const body = JSON.stringify({ ...JSON.parse(text), cards: Object.fromEntries(cards) });
-    const r = await fetch("/progress/" + name, { method: "POST", headers: { "X-MathReps": "1" }, body, keepalive: body.length < 60000 });
+    const r = await fetch("/progress/" + name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
     if (r.ok) for (const [id, review] of cards) if (changedCards.get(id) === review) changedCards.delete(id);
   }).catch(() => {});
 }

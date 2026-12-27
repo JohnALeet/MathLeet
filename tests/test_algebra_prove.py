@@ -65,7 +65,7 @@ class Proofs(unittest.TestCase):
             source.write_text(json.dumps({'starts': [{'lines': ['x=2', 'x^2=4', r'\sqrt[3]{x}=1'],
                                                       'gains': [2], 'answers': [{'x': '2'}]}]}))
             run = subprocess.run([sys.executable, prove.__file__, source, '--write', code],
-                                 env={**os.environ, 'MATHREPS_LEAN': str(folder/'missing')},
+                                 env={**os.environ, 'MATHLEET_LEAN': str(folder/'missing')},
                                  capture_output=True, text=True)
             self.assertEqual(run.returncode, 1)
             for part in ('proved: 0\n', 'not translated: 1\n', 'not proved: 3\n',
