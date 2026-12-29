@@ -378,9 +378,13 @@ $("build").onclick = () => build(built + 1); $("whole").onclick = () => build(-1
 
 // ---------- equations ----------
 const pathHTML = c => c.path.length ? `<details><summary>Build every piece that leads here (${c.path.length})</summary><ol class="path">${c.path.map(n => `<li><strong>${L.basics[n].title}</strong>${L.basics[n].equation}${L.basics[n].say}</li>`).join("")}<li><strong>${c.title}</strong>${c.equation}${c.say}</li></ol></details>` : "";
-const link = ([id, title, why]) => `<li><a href="${rules[id] ? "" : "library.html"}#${id}">${title}</a>: ${why}</li>`;
+const to = ([id, title]) => `<a href="${rules[id] ? "" : "library.html"}#${id}">${title}</a>`, served = /^http/.test(location.protocol);
+const link = c => ([id, title, why]) => `<li>${to([id, title])}: ${why}${served ? ` <a class="own" href="/connect#${[c.id, id].sort().join("~")}">Explain it yourself</a>` : ""}</li>`;
+// Three ways a formula belongs with the others (REQ-417): what it stands on, what stands on it, and what it is mistaken for.
+const kin = c => [["Built from", c.from], ["Leads to", c.to]].filter(([, x]) => x.length).map(([name, x]) => `<dt>${name}</dt><dd>${x.map(to).join(", ")}</dd>`).join("");
+const unlike = c => c.confused ? `<dt>Easily confused with</dt><dd><strong>${c.confused[0] ? to(c.confused) : c.confused[1]}.</strong> ${c.confused[2]}</dd>` : "";
 $("cards").innerHTML = (L.cards || []).map(c => `<article class="card" id="${c.id}"><div><h3>${c.title}</h3><div class="big">${c.equation}</div><p class="inwords" style="font-size:17px">${c.say}</p>
-  <dl><dt>When you can use it</dt><dd>${c.when}</dd><dt>Why it's useful</dt><dd>${c.useful}</dd>${c.links.length ? `<dt>Connects to</dt><dd><ul style="margin:0;padding-left:18px">${c.links.map(link).join("")}</ul></dd>` : ""}${c.lean ? `<dt>In Lean</dt><dd class="mono">${c.lean.replace(/</g, "&lt;")}</dd>` : ""}</dl>${pathHTML(c)}</div>
+  <dl><dt>When you can use it</dt><dd>${c.when}</dd><dt>Why it's useful</dt><dd>${c.useful}</dd>${kin(c)}${c.links.length ? `<dt>Connects to</dt><dd><ul style="margin:0;padding-left:18px">${c.links.map(link(c)).join("")}</ul></dd>` : ""}${unlike(c)}${c.lean ? `<dt>In Lean</dt><dd class="mono">${c.lean.replace(/</g, "&lt;")}</dd>` : ""}</dl>${pathHTML(c)}</div>
   <div class="scroll"><table><thead><tr><th>Piece</th><th>What it is</th><th>How to get it</th></tr></thead><tbody>${c.pieces.map(p => `<tr><td><span class="chip" data-sym="${p.id}">${p.tex}</span></td><td>${p.what}<br><span data-sym="${p.id}">${role(p.role)}</span>${p.here.map(h => ` <span class="lead">here: ${chip(h)}</span>`).join("")}</td><td>${p.get}</td></tr>`).join("")}</tbody></table></div></article>`).join("");
 if (L.library) {
   $("find").hidden = false; $("every").hidden = true; $("eqtitle").textContent = `${L.cards.length} equations and identities`;

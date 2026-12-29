@@ -1,4 +1,5 @@
 """Run with `make test`. Uses temporary folders, never your data, camera or microphone."""
+import base64
 import contextlib
 import io
 import json
@@ -3853,11 +3854,142 @@ for _name in [n for n in dir(Pages) if n.startswith("test_")]:
     setattr(Changes, _name, None)
 
 
+class Connect(Case):
+    """How ideas belong together: the question, what comes of it, and the menu's Today."""
+    start_server = Server.start_server
+
+    def setUp(self):
+        super().setUp()
+        sys.path.insert(0, str(ROOT / "home"))
+        import connect
+        self.c = connect
+        old, connect.DATA = connect.DATA, self.data
+        self.addCleanup(setattr, connect, "DATA", old)
+
+    def test_every_link(self):
+        """Every link between two formulas has its own question and an answer that can be typeset, and nothing is left over."""
+        lib, asked = self.c.library(), self.c.questions()
+        self.assertEqual(set(asked), {"~".join(sorted((a, b))) for a, e in lib.items() for b, _ in e["links"]})
+        for key, (ask, why) in self.c.tex.fill(asked).items():
+            self.assertTrue(ask.rstrip().endswith("?"), key)
+            self.assertNotIn("$", ask + why, key)
+            self.assertNotIn("**", why, key)
+        for e in lib.values():
+            self.assertNotIn(r"\p{", self.c.plain(e["equation"]))
+
+    def test_kin(self):
+        """What a formula is built from and leads to are the same relation, read from its two ends. What it is confused with is never itself."""
+        sys.path.insert(0, str(ROOT / "facet"))
+        import make_facet
+        lib = make_facet.read("library.json")
+        cards = {c["id"]: c for c in make_facet.library_cards(list(lib), lib, [])}
+        for name, c in cards.items():
+            for other, title in c["from"]:
+                self.assertIn([name, lib[name]["title"]], cards[other]["to"])
+                self.assertEqual(title, lib[other]["title"])
+        self.assertEqual(sum(len(c["from"]) for c in cards.values()), sum(len(c["to"]) for c in cards.values()))
+        confused = make_facet.read("confused.json")
+        self.assertLessEqual(set(confused), set(lib))
+        for name, (other, tell) in make_facet.tex.fill(confused).items():
+            self.assertNotEqual(name, other)
+            self.assertNotIn("$", other + tell, name)
+        self.assertEqual(cards["product-rule"]["confused"][:2], ["chain-rule", "Chain rule"])
+        self.assertEqual(cards["ftc"]["confused"][:2], [None, "The indefinite integral"])
+
+    def test_about(self):
+        """The formulas come from what the page names, from the rules on its lines, or from its title. Otherwise there is no question."""
+        rule = {"lines": [{"math": "x", "rule": {"id": "chain-rule", "fit": {}}}]}
+        self.assertEqual(self.c.touched({"about": ["geometric"], "title": "A ratio test", "work": {"items": [rule]}}), ["geometric", "chain-rule", "ratio-test"])
+        self.assertEqual(self.c.after({"about": ["geometric", "ratio-test"]})["key"], "geometric~ratio-test")
+        self.assertIsNone(self.c.after({"title": "Something else"}))
+
+    def test_coming_back(self):
+        day, key = 864e5, "geometric~maclaurin"
+        due = lambda *oks: (self.c.due({"tries": [{"at": 0, "ok": ok, "text": ""} for ok in oks]})) / day
+        self.assertEqual([due(False), due(True), due(True, True), due(True, True, True), due(*[True] * 6), due(True, True, False), due(False, True)], [1, 3, 7, 21, 60, 1, 3])
+        self.assertTrue(self.c.answer({"key": key, "ok": False, "text": " not sure "}, now=1000))
+        self.assertEqual(self.c.saved()[key]["tries"], [{"at": 1000, "ok": False, "text": "not sure"}])
+        self.assertNotEqual(self.c.pick(["geometric"], now=1000 + .5 * day), key)   # not the same one again the same day
+        self.assertEqual(self.c.pick(["chain-rule"], now=1000 + day), key)          # what is due comes before anything new
+        self.assertIsNone(self.c.pick([], now=1000))
+        self.assertNotEqual((self.c.after({"about": ["chain-rule"]}) or {})["key"], key, "after a problem it is about that problem, whatever else is due")
+
+    def test_web(self):
+        threads = lambda: re.findall(r'class="(thread[^"]*)"', self.c.web())
+        self.assertEqual(threads(), ["thread"] * len(self.c.questions()))
+        (self.data / "solved.json").write_text(json.dumps({"x": {"skill": "geometric series", "first": "2026-12-01T12:00:00"}}))
+        self.c.answer({"key": "geometric~maclaurin", "ok": False, "text": ""}, now=1)
+        self.assertNotIn("thread lit", threads(), "neither a right answer on paper nor a try that missed the link lights it")
+        self.c.answer({"key": "geometric~maclaurin", "ok": True, "text": ""}, now=2)
+        self.assertEqual(threads().count("thread lit"), 1)
+        self.c.answer({"key": "geometric~maclaurin", "ok": False, "text": ""}, now=3)
+        self.assertNotIn("thread lit", threads(), "it goes out again when they have lost it")
+
+    def test_offered_after_it_holds(self):
+        (self.data / "lessons").mkdir()
+        (self.data / "lessons/a.json").write_text(json.dumps({"about": ["geometric", "ratio-test"], "title": "T", "work": {"items": []}}))
+        get = self.start_server(20)
+        photo = base64.b64encode(b"\xff\xd8x").decode()
+        for n, (status, page, offered) in enumerate([("recheck", "data/lessons/a.html", False), ("open", "data/lessons/a.html", False), ("holds", None, False), ("holds", "data/lessons/../study.html", False), ("holds", "data/lessons/a.html", True)]):
+            self.assertEqual(get("/now", json.dumps({"busy": "tap", "photo": photo, "shot": f"s{n}"}).encode(), X_MathLeet="1")[0], 200)
+            (self.data / "checking.json").write_text(json.dumps({"at": n, "shot": f"s{n}", "stage": "done", "status": status, "lines": [], "html": {}, "page": page}))
+            link = json.loads(get("/now")[1])["live"]["connect"]
+            self.assertEqual(link and link["key"], "geometric~ratio-test" if offered else None, (status, page))
+
+    def test_server(self):
+        get = self.start_server(20)
+        put = lambda value, **h: get("/connect", json.dumps(value).encode(), **h)[0]
+        good = {"key": "gcd~inverse-mod", "ok": True, "text": "x is the inverse"}
+        self.assertEqual(put(good), 403)
+        for bad in ([], {**good, "key": "a~b"}, {**good, "ok": 1}, {**good, "text": 3}, {**good, "text": "x" * 4001}, {**good, "key": ["gcd"]}):
+            self.assertEqual(put(bad, X_MathLeet="1"), 400, bad)
+        self.assertFalse((self.data / "links.json").exists())
+        self.assertEqual(put(good, X_MathLeet="1"), 204)
+        page = json.loads(get("/connect.json?link=gcd~inverse-mod")[1])
+        self.assertEqual((page["before"]["text"], page["lit"], page["a"]["title"]), ("x is the inverse", 1, "Greatest common divisor"))
+        self.assertEqual(get("/connect.json?link=nope")[0], 400)
+        self.assertEqual(get("/connect.json")[0], 200)
+        self.assertEqual(get("/data/links.json")[0], 404)   # their own words are only on the page that asks for them
+        self.assertIn(b"thread lit", get("/web.json")[1])
+        self.assertEqual(json.loads(get("/state")[1])["connect"]["today"], 1)
+
+    def test_done_today(self):
+        get, day, now = self.start_server(20), 864e5, time.time() * 1000
+        did = lambda: json.loads(get("/state")[1])["did"]
+        (self.data / "progress").mkdir(exist_ok=True)
+        self.assertEqual(did(), {"fix": False, "learn": False, "remember": False})
+        save = lambda name, value: (self.data / "progress" / name).write_text(json.dumps(value))
+        save("quiz-plan-x.json", {"answers": [{"id": "a", "ok": True, "at": now - 2 * day}]})
+        save("reps.json", {"cards": {"a": {"box": 2, "due": now - 2 * day + 3 * day}, "b": {"box": 0, "due": now}}})
+        self.assertEqual(did(), {"fix": False, "learn": False, "remember": False}, "that was two days ago")
+        save("quiz-plan-x.json", {"answers": [{"id": "a", "ok": True, "at": now - 1}]})
+        save("reps.json", {"cards": {"a": {"box": 2, "due": now - 1 + 3 * day}}})
+        self.assertEqual(did(), {"fix": False, "learn": True, "remember": True})
+
+    def test_places(self):
+        """Every address the menu knows leads to a place that exists, and every page has the same way around."""
+        menu = (ROOT / "home/home.html").read_text(encoding="utf-8")
+        views = set(re.findall(r'data-view="(\w+)"', menu))
+        self.assertEqual(views, {"home", "learn", "practice", "lookup", "me"})
+        places = dict(re.findall(r'(\w+):"(\w+)"', re.search(r"const PLACES = \{(.*?)\}", menu)[1]))
+        self.assertLessEqual(set(places.values()), views)
+        self.assertLessEqual({"explore", "map", "guests", "algebra", "quick"}, set(places))   # addresses from before
+        sys.path.insert(0, str(ROOT / "facet"))
+        import tex
+        self.assertEqual([to for to, _ in tex.TABS], re.findall(r'data-to="(\w+)"', menu[menu.index("<nav"):menu.index("</nav>")])[1:])
+        for f in ROOT.glob("*/*.html"):
+            for to in re.findall(r'href="/?#(\w+)"' if f.name == "home.html" else r'href="/#(\w+)"', f.read_text(encoding="utf-8")):
+                self.assertIn(to, {*places, "home"}, f)
+        ids = re.findall(r'\bid="([\w-]+)"', menu)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertLessEqual(set(re.findall(r'\$\("([\w-]+)"\)', menu)), set(ids), "the script asks for something that isn't on the page")
+
+
 class Look(Server):
     """The shared look, the search, the live problem and moving terms by hand."""
     def test_theme_everywhere(self):
         theme = (ROOT / "home/theme.css").read_text(encoding="utf-8")
-        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html", "home/minds.html"):
+        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "home/connect.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html", "home/minds.html"):
             self.assertEqual((ROOT / f).read_text(encoding="utf-8").count("/*THEME*/"), 1, f)
         tokens = theme[theme.index(":root"):theme.index("html {")]
         self.assertIn(tokens, (ROOT / "graph/graph.html").read_text(encoding="utf-8"), "the graph has its own copy, because it is also opened as a file")
@@ -3866,7 +3998,7 @@ class Look(Server):
         self.assertEqual(light - dark, {"--serif", "--sans"})
         self.assertLessEqual(dark, light)
         get = self.start_server(20)   # a lesson is built when it is first opened
-        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1", "/minds"):
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1", "/minds"):
             code, page = get(path)
             self.assertEqual(code, 200, path)
             self.assertIn(b"--pen:", page, path)
