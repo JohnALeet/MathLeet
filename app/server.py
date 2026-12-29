@@ -3,16 +3,20 @@
 
   server.py                run until stopped
   server.py --home         run, and open the home page
+  server.py --app PID      run for the MathLeet app: print the address, and stop once that program and the last session have ended
+  server.py --running      print the address if it runs already, for this data folder
   server.py --open PAGE    open a page such as data/drills/NAME.html, through the server if it is running
                            (a lesson appears in the window that already shows one)
   server.py --busy tap|drag|palm         a gesture was seen: bring up the Facet window, which says the page is being read
   server.py --open "modes#collapse=..."   show an expression in one of the modes; modes/modes.html lists the links
 """
 import base64
+import hashlib
 import json
 import os
 import re
 import secrets
+import shlex
 import subprocess
 import sys
 import threading
@@ -28,7 +32,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/myweek": "quiz/myweek.html"}
+WHO = hashlib.sha256(str(DATA.resolve()).encode()).hexdigest()[:20]   # an old address may lead to the server of another copy
+APP, SESSION = DATA / "app-pid", DATA / "session-pid"   # the MathLeet app, and app/run.sh with Claude in it
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -172,9 +178,9 @@ def with_menu(body):
     """Pages made before the menu existed, and the graph, get a way back to it."""
     if b'id="menu"' in body:
         return body
-    look = "color:#fff;text-decoration:none;padding:8px 14px"
+    look = "color:inherit;text-decoration:none;padding:8px 14px"
     links = ("" if "← Home<".encode() in body else f'<a href="/" style="{look}">☰ Menu</a>') + (f'<a href="/mypage" style="{look}">My page</a>' if recent() else "")
-    bar = f'<div style="position:fixed;z-index:40;right:16px;bottom:16px;background:#191919;border:1px solid #777;border-radius:22px;display:flex;font:600 15px system-ui,sans-serif">{links}</div>' if links else ""
+    bar = f'<div style="position:fixed;z-index:40;right:16px;bottom:16px;background:var(--ink,#191919);color:var(--bg,#fff);border-radius:9px;display:flex;font:600 15px system-ui,sans-serif">{links}</div>' if links else ""
     head, end, tail = body.rpartition(b"</body>")
     return head + bar.encode() + end + tail if end else body
 
@@ -223,6 +229,43 @@ def picture(id_):
         return ideas.shown(id_)
     except (SystemExit, OSError, subprocess.SubprocessError) as e:
         print(f"No picture for {id_}: {e}", file=sys.stderr)
+
+
+def finder():
+    """Everything the menu's search can open: equations, signs, words, lessons and practice (REQ-409)."""
+    library, words = read(ROOT / "facet" / "library.json", {}), glossary()
+    out = [{"kind": "Equation", "title": e["title"], "more": e["subject"], "url": f"/data/lessons/library.html#{name}"} for name, e in library.items()]
+    out += [{"kind": "Sign", "title": s["sign"], "more": s["means"], "url": "/symbols"} for s in words["signs"]]
+    out += [{"kind": "Word", "title": word, "more": means, "url": "/symbols"} for word, means in words["terms"].items()]
+    out += [{"kind": "Algebra lesson", "title": s["title"], "more": f"Section {n}", "url": f"/algebra/{n}"} for n, s in section.book().items() if (ROOT / "algebra" / "sections" / f"{s['name']}.json").is_file()]
+    for folder, kind in (("plans", "Your lesson"), ("drills", "Reps"), ("quizzes", "Quiz")):
+        for page in sorted((DATA / folder).glob("*.html")):
+            if not page.stem.startswith("algebra-"):
+                saved = read(page.with_suffix(".json"), {})
+                out.append({"kind": kind, "title": saved.get("title") or saved.get("topic") or page.stem, "more": "", "url": f"/data/{folder}/{page.name}"})
+    return out
+
+
+def last_problem():
+    """The pieces of the newest page that explains them, so the menu can light up a piece, its word and its place in the picture together. None without one."""
+    library = make_facet.read("library.json")
+    for name in recent():
+        lesson = read(DATA / "lessons" / f"{name}.json", {})
+        if not (lesson.get("equation") and lesson.get("symbols")):
+            continue
+        try:
+            make_facet.prepare(lesson, library)
+            v = lesson["visual"]
+            # What a closed step works out stays out of the menu too.
+            shown = [s for s in lesson["symbols"] if not s.get("wait")]
+            ids = {s["id"] for s in shown}
+            plot = {"x": v["x"], "y": v["y"], "curves": [{k: c.get(k) for k in ("sym", "slot", "points")} for c in v["curves"] if c.get("sym") is None or c["sym"] in ids],
+                    "marks": [{k: m.get(k) for k in ("sym", "slot", "kind", "at", "line", "points")} for m in v["marks"] if m.get("sym") in ids]} if v["type"] == "plot" else None
+            return {"name": name, "url": f"/data/lessons/{name}.html", "plot": plot, **tex.fill({"title": lesson["title"], "equation": lesson["equation"],
+                    "symbols": [{"id": s["id"], "slot": s["slot"], "sign": f"${s['tex']}$", "name": s["name"], "means": s["means"], "get": s["get"]} for s in shown]})}
+        except (SystemExit, KeyError, TypeError, ValueError) as e:   # an older page that no longer passes the builder's checks
+            print(f"No live problem from {name}: {e}", file=sys.stderr)
+    return None
 
 
 def suggest(modules, due, mistakes, known):
@@ -317,7 +360,7 @@ def state():
         name = latest.stem.removeprefix("quiz-")
         page = next(p for p in (quizzes if kind == "quizzes" else drills) if p["name"] == name)
         resume = {"title": page["title"], "url": f"/data/{kind}/{name}.html", "chunk": read(latest, {}).get("chunk") if kind == "drills" else None}
-    return {"last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
+    return {"session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
             "drills": drills, "quizzes": quizzes, "streak": streak, "total": sum(activity.values()), "unfixed": unfixed,
             "mistakes": sorted(kinds.items(), key=lambda k: -k[1]), "level": level.read_text().strip() if level.exists() else "2",
             "activity": [[d.isoformat(), activity.get(d.isoformat(), 0)] for d in (today - timedelta(n) for n in range(13, -1, -1))]}
@@ -353,7 +396,7 @@ def section_page(n):
         return None
     ours, page = ROOT / "algebra" / "sections" / f"{s['name']}.json", DATA / "plans" / f"{s['name']}.html"
     with SAVING:
-        if ours.is_file() and not (page.is_file() and page.stat().st_mtime >= max(p.stat().st_mtime for p in (ours, *(ROOT / "plan").glob("*.*"), *(ROOT / "algebra").glob("*.*")))):
+        if ours.is_file() and not (page.is_file() and page.stat().st_mtime >= max(p.stat().st_mtime for p in (ours, ROOT / "home" / "theme.css", *(ROOT / "plan").glob("*.*"), *(ROOT / "algebra").glob("*.*")))):
             made = subprocess.run([sys.executable, str(ROOT / "plan" / "make_plan.py"), str(ours)], capture_output=True, text=True)
             if made.returncode:
                 print(f"Section {n} wasn't built: {made.stderr.strip()}", file=sys.stderr)
@@ -416,9 +459,48 @@ def choose(value):
     return True
 
 
+def alive(file, name):
+    """Whether the program with the number in this file still runs, and is the one we mean."""
+    try:
+        pid = int(file.read_text())
+        os.kill(pid, 0)
+    except (OSError, ValueError):
+        return False
+    return name in subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True).stdout
+
+
+asked_at = -99.0   # when the menu last asked for a session
+
+
+def session():
+    """on: Claude is open. starting: its window was just asked for. off: neither."""
+    return "on" if alive(SESSION, "run.sh") else "starting" if time.monotonic() - asked_at < 45 else "off"
+
+
+def start_session():
+    """Open a terminal window with Claude in it, which turns the desk camera on. Only the student's own click does this."""
+    global asked_at
+    with SAVING:
+        if session() != "off":
+            return True
+        asked_at = time.monotonic()
+    # A program that was opened from the Dock knows few folders, so the new window gets the ones this server has.
+    keep = {k: v for k, v in os.environ.items() if k == "PATH" or k.startswith("MATHLEET_")}
+    script = DATA / "session.command"
+    script.write_text("#!/bin/sh\n" + "".join(f"export {k}={shlex.quote(v)}\n" for k, v in keep.items()) + f"cd {shlex.quote(str(ROOT))} && exec make -s run\n", encoding="utf-8")
+    script.chmod(0o700)
+    ghostty = Path("/Applications/Ghostty.app").exists()
+    opened = subprocess.run(["open", "-na", "Ghostty", "--args", "-e", str(script)] if ghostty else ["open", str(script)], capture_output=True).returncode == 0
+    if not opened:
+        asked_at = -99.0
+    return opened
+
+
 def act(value):
-    """The few changes the home page may make to the study plan."""
+    """The few changes the home page may make to the study plan, and starting a session."""
     do, on = (value.get("do"), value.get("on")) if isinstance(value, dict) else (None, None)
+    if do == "session":
+        return start_session()
     if do in ("done", "undo", "next") and type(on) is int:
         command = ["move", str(on), "1"] if do == "next" else [do, str(on)]
     elif do == "day-done" and isinstance(on, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", on):
@@ -458,7 +540,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path in HOME:
             nonce = secrets.token_urlsafe(16)
-            page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce)
+            page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*THEME*/", tex.theme())
             policy = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; frame-ancestors 'none'"
             if "/*KATEX*/" in page:   # a page with typeset math carries the fonts in it
                 page, policy = page.replace("/*KATEX*/", tex.styles()), policy + "; font-src data:"
@@ -466,14 +548,16 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/now":
             showing["seen"] = time.monotonic()
             if time.monotonic() - showing["since"] > 240:   # nobody is answering
-                showing["busy"] = None
+                showing.update(busy=None, photo=None)
             return self.reply(200, json.dumps({**{k: showing[k] for k in ("turn", "page", "busy", "busyTurn", "kind")}, "photo": bool(showing["photo"]), "age": time.monotonic() - showing["since"], "live": live()}).encode(), "application/json")
-        if path == "/photo":   # the page being checked. It is only kept in memory, until the next one
+        if path == "/photo":   # the page being checked. It is only kept in memory, until it has been read
             return self.reply(200, showing["photo"], "image/jpeg") if showing["photo"] else self.reply(404)
         if path == "/facet":
             nonce = secrets.token_urlsafe(16)
-            return self.reply(200, (ROOT / "facet" / "waiting.html").read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
+            return self.reply(200, (ROOT / "facet" / "waiting.html").read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*THEME*/", tex.theme()).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
                               f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; img-src 'self'; font-src data:; frame-ancestors 'none'")
+        if path == "/whoami":
+            return self.reply(200, WHO.encode())
         if path == "/state":
             return self.reply(200, json.dumps(state(), ensure_ascii=False).encode(), "application/json")
         if path == "/study":
@@ -500,8 +584,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.end_headers()
         if path == "/symbols.json":
             return self.reply(200, json.dumps(glossary(), ensure_ascii=False).encode(), "application/json")
-        if path == "/rewrites.js":
-            return self.reply(200, (ROOT / "algebra" / "rewrites.js").read_bytes(), "text/javascript")
+        if path == "/find.json":
+            return self.reply(200, json.dumps(finder(), ensure_ascii=False).encode(), "application/json")
+        if path == "/last.json":
+            return self.reply(200, json.dumps(last_problem(), ensure_ascii=False).encode(), "application/json")
+        if path in ("/rewrites.js", "/move.js"):
+            return self.reply(200, (ROOT / "algebra" / path[1:]).read_bytes(), "text/javascript")
         if path == "/rewrites.json":
             body = rewrite_set(urllib.parse.urlsplit(self.path).query)
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
@@ -545,10 +633,13 @@ class Handler(BaseHTTPRequestHandler):
             if not photo.startswith(b"\xff\xd8"):   # only a JPEG
                 photo = None
             with SAVING:
-                if isinstance(page, str) and LESSON.fullmatch(page) and showing["busy"] and shot and showing["shot"] and shot != showing["shot"]:
+                if isinstance(value, dict) and isinstance(value.get("read"), str):   # read, or given up: the full photo isn't needed any more
+                    if value["read"] == showing["shot"]:
+                        showing["photo"] = None
+                elif isinstance(page, str) and LESSON.fullmatch(page) and showing["busy"] and shot and showing["shot"] and shot != showing["shot"]:
                     keep_page(page)   # a newer tap is on the screen already
                 elif isinstance(page, str) and LESSON.fullmatch(page):
-                    showing.update(turn=showing["turn"] + 1, page=page, busy=None)
+                    showing.update(turn=showing["turn"] + 1, page=page, busy=None, photo=None)
                     keep_page(page)
                 elif busy in GESTURES:
                     study_requests.new_gesture(shot)
@@ -561,13 +652,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(code, json.dumps(done).encode(), "application/json")
         if topic:
             name = value.get("topic") if isinstance(value, dict) else None
-            if isinstance(name, str) and name.lower() in study_requests.HELP:
-                with SAVING:
-                    check = read(DATA / "checking.json", {})
-                    if not showing["shot"] or check.get("shot") != showing["shot"] or not study_requests.queue_help(name, value.get("at"), value.get("n")):
-                        return self.reply(409)
-                return self.reply(204)
-            return self.reply(204 if isinstance(value, dict) and study_requests.add(value.get("topic")) else 400)
+            try:
+                if isinstance(name, str) and name.lower() in study_requests.HELP:
+                    with SAVING:
+                        check = read(DATA / "checking.json", {})
+                        if not showing["shot"] or check.get("shot") != showing["shot"] or not study_requests.queue_help(name, value.get("at"), value.get("n")):
+                            return self.reply(409)
+                    return self.reply(204)
+                return self.reply(204 if isinstance(value, dict) and study_requests.add(value.get("topic")) else 400)
+            except study_requests.Damaged as e:
+                return self.reply(503, str(e).encode())
         if action or change:
             return self.reply(204 if (act if action else choose)(value) else 400)
         file = DATA / "progress" / f"{match[1]}.json"
@@ -592,8 +686,8 @@ class Handler(BaseHTTPRequestHandler):
 def running():
     try:
         url = URL.read_text().strip()
-        with urllib.request.urlopen(url + "/progress/ping", timeout=1) as r:
-            return url if r.status == 200 else None
+        with urllib.request.urlopen(url + "/whoami", timeout=1) as r:
+            return url if r.read(64) == WHO.encode() else None
     except (OSError, ValueError):
         return None
 
@@ -606,6 +700,13 @@ def shown(base, **what):
             return json.load(r)["open"]
     except (OSError, ValueError):
         return None
+
+
+def stop_with_the_app(server):
+    """The app may be opened again, or a session may go on without it, so look at both."""
+    while alive(APP, "MathLeet") or alive(SESSION, "run.sh"):
+        time.sleep(2)
+    server.shutdown()
 
 
 def show(address, facet):
@@ -637,7 +738,16 @@ elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
         raise SystemExit
     address = f"{base}/{urllib.parse.quote(page)}" if base else (ROOT / page).as_uri()
     show(address + ("#" + after if after else ""), page.startswith("data/lessons/") or not page)   # the main menu lives in the Facet window too
-elif sys.argv[1:] in ([], ["--home"]):
+elif sys.argv[1:] == ["--running"]:
+    print(running() or sys.exit(1))
+elif sys.argv[1:] in ([], ["--home"]) or sys.argv[1:2] == ["--app"] and len(sys.argv) == 3 and sys.argv[2].isdigit():
+    for_app = sys.argv[1:2] == ["--app"]
+    if for_app:
+        DATA.mkdir(parents=True, exist_ok=True)
+        APP.write_text(sys.argv[2])
+        if base := running():
+            print(base)
+            raise SystemExit
     for port in [*range(8765, 8775), 0]:
         try:
             server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
@@ -647,12 +757,17 @@ elif sys.argv[1:] in ([], ["--home"]):
     DATA.mkdir(parents=True, exist_ok=True)
     mine = f"http://127.0.0.1:{server.server_address[1]}"
     URL.write_text(mine)
-    if sys.argv[1:]:
+    if for_app:
+        print(mine, flush=True)
+        threading.Thread(target=stop_with_the_app, args=(server,), daemon=True).start()
+    elif sys.argv[1:]:
         print(f"MathLeet is at {mine}. Press Control-C to stop.")
         threading.Timer(0.3, show, [mine, True]).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    if for_app and URL.exists() and URL.read_text() == mine:
+        URL.unlink()
 else:
     raise SystemExit(__doc__)

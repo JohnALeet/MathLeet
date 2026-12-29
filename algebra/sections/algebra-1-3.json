@@ -570,6 +570,7 @@
     "14x-8y=66 \\\\ 0=-1"
    ],
    "move": "Check whether doubling the first row matches the whole second row. Compare the totals as well as the letters.",
+   "end": "No. Doubling the first row makes $14x-8y$ equal to $66$, but the second row says $65$. One expression can't equal both, so no pair $(x,y)$ works.",
    "answers": [],
    "none": true
   }

@@ -48,6 +48,16 @@ class LessonGraphs(Case):
                            ("y = 2*3^2*x", r"y = 2 \cdot 3^{2}x"), ("y = exp(x)^2", r"y = \left(e^{x}\right)^{2}"), ("y = sqrt(x+1) - -2", r"y = \sqrt{x + 1} - (-2)")):
             self.assertEqual(graph.latex(rule), want)
 
+    def test_small_and_large_numbers_in_labels(self):
+        """Never 1e-05, which reads as e minus 5, and no digit is rounded away."""
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import graph
+        for rule, want in (("y = 0.00001*x", "y = 0.00001x"), ("y = 1.2345678*x", "y = 1.2345678x"), ("y = 2.0*x", "y = 2x"), ("y = 1000000.0*x", "y = 1000000x"),
+                           ("y = 0.00000000025*x", r"y = 2.5 \cdot 10^{-10}x"), ("y = 3*0.00000001*x", r"y = 3 \cdot 10^{-8}x"), ("y = 0.00000001^2*x", r"y = (10^{-8})^{2}x")):
+            self.assertEqual(graph.latex(rule), want)
+        points = self.plot("y = 0.00001*x", x=[-2, 2], y=[-1, 1], points=[dict(name="P", x=1, y=0.00001), dict(name="Q", x=-0.5, y=-0.000005), dict(name="O", x=-0.0, y=0)])["points"]
+        self.assertEqual([p["at"] for p in points], ["$(1, 0.00001)$", "$(-0.5, -0.000005)$", "$(0, 0)$"])
+
     def plot(self, rule, **options):
         sys.path.insert(0, str(ROOT / "algebra"))
         import section
@@ -749,6 +759,24 @@ class Tap(Case):
         self.assertNotIn("hint", note)
         self.assertFalse((self.data / "opened").exists())
 
+    def test_gray_copy_goes(self):
+        """The gray copy of the page goes when the camera ends, also when its task is stopped (REQ-109)."""
+        (self.data / "voice").write_text("off\n")
+        copy = self.data / "current-page.jpg"
+        for n, stop in enumerate((None, "terminate")):
+            folder = self.data / f"desk{n}"
+            folder.mkdir()
+            copy.write_text("the last page")
+            run = subprocess.Popen([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--rehearse", ROOT / "tests/page.png", folder], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=self.env)
+            until = time.monotonic() + 10
+            while not (folder / "pid").exists() and time.monotonic() < until: time.sleep(0.05)
+            time.sleep(0.5)
+            self.assertTrue(copy.exists(), "it is needed while the camera is on")
+            if stop: run.terminate()
+            run.stdin.close()
+            run.wait(20)
+            self.assertFalse(copy.exists(), stop or "closed")
+
     def test_stay(self):
         """One camera run answers one gesture after another, even when the page isn't framed well."""
         (self.data / "voice").write_text("off\n")
@@ -1401,6 +1429,32 @@ class Pages(Case):
             assert.equal(safeRange(expr,a,b), ok, expr);`);''')
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_graph_tangent(self):
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('graph/graph.html','utf8');
+        const P = {};
+        eval(src.slice(src.indexOf('const FN'), src.indexOf('const hash')) +
+             src.slice(src.indexOf('const at ='), src.indexOf('function reset')) + `
+          const look = (expr, x, width = 12) => tangent(parse(expr).f, x, width);
+          for (const [expr,x,m,width] of [['100*x^2',0,0],['100*x^2',.5,100],['x^2',3,6],['10000*x^2',0,0],
+              ['x^3',0,0],['x^2+1000000',1,2],['sin(50*x)',0,50],['cos(1000*x)',0,0],['exp(x)',2,Math.exp(2)],['1/x',.001,-1e6],
+              ['ln(x)',.001,1000],['sqrt(x)',.0001,50],['x*abs(x)',0,0],['abs(x)^1.5',0,0],['abs(x-2)',2.001,1],['abs(x-2)',1.999,-1],
+              ['x^(1/3)',1,1/3],['floor(x)',.3,0],['7',0,0],['x/1000',0,.001],['(x+100000000)-100000000',0,1],
+              ['tan(x)',1.57,1/Math.cos(1.57)**2],['x^2',0,0,100000],['100*x^2',1e-16,0]]) {
+            const t = look(expr, x, width);
+            assert.ok(t && Math.abs(t.slope-m) <= .0005+.001*Math.abs(m), expr+' at '+x+': '+JSON.stringify(t));
+          }
+          for (const [expr,x] of [['abs(x)/1000',0],['abs(x)/1000',1e-16],['abs(x)/1000+100*x^2',0],['abs(x)',0],['abs(x-2)',2],['abs(x)+x',0],
+              ['abs(x)/1000+1000',0],['abs(sin(x))',Math.PI],['sqrt(x^2)',0],['x^(2/3)',0],['sqrt(abs(x))',0],['floor(x)',1],['floor(x)',0]])
+            assert.match(look(expr,x)?.why || '', /^No single slope/, expr+' at '+x+': '+JSON.stringify(look(expr,x)));
+          for (const [expr,x] of [['x^(1/3)',0],['x^(3/5)',0],['(x-1)^(1/3)',1],['0-x^(1/3)',0]])
+            assert.match(look(expr,x)?.why || '', /vertical tangent/, expr+': '+JSON.stringify(look(expr,x)));
+          for (const [expr,x] of [['sqrt(x)',0],['asin(x)',1],['sqrt(1-x^2)',-1],['ln(x)',0],['1/x',0]])
+            assert.equal(look(expr,x), null, expr);
+          assert.match(look('abs(x)^1.02',0)?.why || '', /unclear/);
+          assert.match(look('x^2',50000,.001)?.why || '', /unclear/);   // rounding hides the slope at this zoom`);''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_graph_area_confirmation(self):
         self.page_js(r'''const assert = require('assert/strict');
         const src = require('fs').readFileSync('graph/graph.html','utf8');
@@ -1575,6 +1629,86 @@ class Pages(Case):
           assert.deepEqual(posts[1].answers.map(a=>a.id),['q']);
           assert.equal(listeners.beforeunload,undefined);
         })().catch(e=>{console.error(e);process.exitCode=1;});''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_drill_keeps_unsaved_reps(self):
+        """REQ-403: what was marked while the server was away is sent when it is back, also after a reload."""
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('drill/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
+        let elements, retry, online = true, server = {}; const kept = {};
+        const element = () => ({children:[], dataset:{}, style:{}, setAttribute(){}, append(){}, replaceChildren(...kids){this.children=kids;}});
+        global.document = {getElementById:id=>elements[id] ||= element(), createElement:element, querySelector:element, querySelectorAll:()=>[]};
+        global.location = {protocol:'http:', hash:''};
+        global.localStorage = new Proxy(kept, {get:(o,k)=>({getItem:n=>o[n] ?? null, setItem:(n,v)=>{o[n]=v;}, removeItem:n=>{delete o[n];}})[k]});
+        global.addEventListener = () => {}; global.clearTimeout = () => {}; global.setTimeout = fn => { retry = fn; };
+        global.fetch = async (_, opts) => {
+          if (!online) throw new TypeError('no server');
+          if (opts) { const v = JSON.parse(opts.body), reps = {...server.reps};
+            for (const k in v.reps) reps[k] = Math.max(reps[k] || 0, v.reps[k]);
+            server = {...server, ...v, reps, cards:{...server.cards, ...v.cards}}; }
+          return {ok:true, json:async()=>structuredClone(server)};
+        };
+        const tick = () => new Promise(resolve=>setImmediate(resolve));
+        const open = async () => { elements = {}; retry = null; document.getElementById('data').textContent = JSON.stringify({name:'adding',title:'Adding',definitions:[],
+          chunks:[{name:'sum',cue:'Add',html:'3'}], cards:[{id:'a',from:'key',front:'1',back:'1'},{id:'b',from:'key',front:'2',back:'2'}]});
+          await new (Object.getPrototypeOf(async()=>{}).constructor)(src)(); await tick(); };
+        const dots = () => elements.dots.children.filter(e=>e.className === 'on').length, unsent = () => Object.keys(kept).filter(k=>k.startsWith('mathleet:pending:'));
+        (async()=>{
+          await open(); elements.rep.onclick(); await tick();
+          assert.equal(server.reps.sum, 1); assert.equal(elements.saveStatus.textContent, ''); assert.deepEqual(unsent(), []);
+          online = false; elements.rep.onclick(); elements.got.onclick(); await tick();
+          assert.equal(dots(), 2); assert.match(elements.saveStatus.textContent, /not saved yet/i);
+          server.cards.b = {box:3, due:9};   // reviewed in another window
+          online = true; await open();       // the server is back, and the page is loaded again
+          assert.equal(dots(), 2); assert.equal(server.reps.sum, 2); assert.equal(server.cards.a.box, 1);
+          assert.deepEqual(server.cards.b, {box:3, due:9}); assert.deepEqual(unsent(), []);
+          online = false; elements.rep.onclick(); await tick(); await open();   // loaded again too early
+          assert.equal(dots(), 3); assert.match(elements.saveStatus.textContent, /not saved yet/i);
+          online = true; retry(); await tick();
+          assert.equal(server.reps.sum, 3); assert.equal(elements.saveStatus.textContent, ''); assert.deepEqual(unsent(), []);
+        })().catch(e=>{console.error(e);process.exitCode=1;});''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_lesson_retries_unsaved_answer(self):
+        """REQ-403: a lesson says when an answer isn't saved, and sends it when the server is back."""
+        self.page_js(r'''const assert = require('assert/strict');
+        const src = require('fs').readFileSync('plan/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
+        const made = [], ids = {}, listeners = {}, server = {}; let online = true, broken = false, lost = false, retry;
+        const element = () => { const e = {children:[], dataset:{}, style:{}, setAttribute(){}, focus(){}, scrollIntoView(){}, getBoundingClientRect:()=>({top:0}),
+          querySelectorAll:()=>[], classList:{add(){},toggle(){}}, append(...kids){this.children.push(...kids);}, replaceChildren(...kids){this.children=kids;}}; made.push(e); return e; };
+        global.document = {getElementById:id=>ids[id] ||= element(), createElement:element, body:element(), querySelector:element};
+        const q = (id, right) => ({id, kind:'choose', ask:'Which?', problem:'1+2', choices:[id+' three',id+' four'], right, why:'Three.'});
+        document.getElementById('data').textContent = JSON.stringify({name:'quiz-plan-sum', kind:'steps', topic:'Sum', skill:'sum', goal:'add',
+          steps:[{title:'One',idea:'Add',example:['3'],check:[q('step1-1',1)]}], paper:['1'], final:[q('final1',1)]});
+        global.location = {protocol:'http:', hash:''};
+        global.addEventListener = (name, fn) => listeners[name] = fn; global.removeEventListener = name => delete listeners[name];
+        global.clearTimeout = () => {}; global.setTimeout = fn => { retry = fn; };
+        global.fetch = async (url, opts) => {
+          if (!online) throw new TypeError('no server');
+          if (opts && broken) return {ok:false, status:500};
+          if (opts) server[url] = JSON.parse(opts.body);
+          if (opts && lost) throw new TypeError('the reply was lost');
+          return {ok:true, json:async()=>structuredClone(server[url] || {})};
+        };
+        const tick = () => new Promise(resolve=>setTimeout_(resolve, 5)), press = text => made.find(e=>e.innerHTML === text).onclick();
+        const said = () => ids.saveStatus?.textContent || '', kept = () => (server['/progress/quiz-plan-sum']?.answers || []).map(a=>a.id);
+        (async()=>{
+          const rewrites = src.split('\n').find(l=>l.includes('const keep = ')).replace('const keep = ', 'globalThis.keep = ');
+          await new (Object.getPrototypeOf(async()=>{}).constructor)(src + rewrites)(); await tick();
+          press('step1-1 three'); await tick();
+          assert.deepEqual(kept(), ['step1-1']); assert.equal(said(), ''); assert.equal(listeners.beforeunload, undefined);
+          for (const fail of [()=>{online=false;}, ()=>{online=true;broken=true;}]) {
+            fail(); press('final1 three'); await tick();
+            assert.match(said(), /not saved yet/i); assert.equal(typeof listeners.beforeunload, 'function'); assert.deepEqual(kept(), ['step1-1']);
+          }
+          broken = false; retry(); await tick();
+          assert.deepEqual(kept(), ['step1-1','final1','final1']); assert.equal(said(), ''); assert.equal(listeners.beforeunload, undefined);
+          // An answer about a rewrite is added to a shared list: once, also when only the reply was lost.
+          lost = true; keep({id:'cancel-1', at:1, ok:false}); await tick(); assert.match(said(), /not saved yet/i);
+          lost = false; retry(); await tick(); assert.equal(said(), '');
+          keep({id:'cancel-1', at:2, ok:true}); await tick();
+          assert.deepEqual(server['/progress/algebra-rewrites'].answers.map(a=>a.at), [1,2]);
+        })().catch(e=>{console.error(e);process.exitCode=1;});'''.replace("const assert", "const setTimeout_ = setTimeout, assert", 1))
 
     def test_quiz_question_math(self):
         q = dict(id="sum", kind="choose", ask="What is $1+2$? Use <b> here.", problem="Add.", choices=["3", "4"], right=1, why="Three.")
@@ -1988,6 +2122,88 @@ class Progress(Case):
         self.assertEqual((live()["stage"], live()["html"]["show"], live()["lines"]), ("done", "Nothing new yet.", []))
         self.assertIn("3 holds: $x^3/3 + C$", tap("got", str(desk), "2"))
 
+    def tap_(self, *args, given=None, code=0):
+        r = subprocess.run([sys.executable, "app/tap.py", *map(str, args)], input=given, cwd=ROOT, env=self.env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+        return r.stdout + r.stderr
+
+    def live_(self):
+        return json.loads((self.data / "checking.json").read_text(encoding="utf-8"))
+
+    def test_stopped_read(self):
+        """A page that is still being written down when its check is stopped can't land on the next one (REQ-104, REQ-107)."""
+        (self.data / "voice").write_text("off")
+        for n in (1, 2): (self.data / f"{n}.txt").touch()
+        self.tap_("got", self.data, 1)
+        late = subprocess.Popen([sys.executable, "-u", "app/tap.py", "read"], cwd=ROOT, env=self.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        self.addCleanup(late.stdout.close)
+        time.sleep(1.5)   # it waits for its text now
+        self.tap_("wrong")
+        self.tap_("got", self.data, 2)
+        self.tap_("read", given="2+2\n5")
+        out, _ = late.communicate("x+1=2\nx=1", 20)
+        self.assertEqual(late.returncode, 1, out)
+        self.assertIn("newer tap", out)
+        self.assertEqual((self.live_()["number"], self.live_()["problem"], [x["math"] for x in self.live_()["lines"]]), (2, "$2+2$", ["$5$"]))
+
+    def test_replaced_photo(self):
+        """When another tap answers "which problem?", or follows "wrong problem", the first photos go and the new ones stay (REQ-109)."""
+        (self.data / "voice").write_text("off")
+        desk = (self.data / "desk").resolve()
+        desk.mkdir()
+        (desk / "pid").write_text(str(os.getpid()))
+        for n in (1, 2, 3):
+            for kind in ("", ".close"): (desk / f"{n}{kind}.jpg").write_text(f"page {n}")
+            (desk / f"{n}.txt").write_text(f"{desk}/{n}.jpg\nsent: double tap\nclose-up: {desk}/{n}.close.jpg\n")
+        left = lambda: sorted(p.name for p in desk.glob("*.jpg"))
+        self.tap_("got", desk, 1)
+        self.tap_("which", "A or B?")
+        self.tap_("got", desk, 1, code=1)
+        self.assertEqual(len(left()), 6, "kept until there is an answer")
+        self.tap_("got", desk, 2)
+        self.assertEqual(left(), ["2.close.jpg", "2.jpg", "3.close.jpg", "3.jpg"])
+        self.tap_("wrong")
+        (desk / "2.close.jpg").unlink()
+        (desk / "2.close.jpg").write_text("somebody else's file")
+        self.tap_("got", desk, 3)
+        self.assertEqual(left(), ["2.close.jpg", "3.close.jpg", "3.jpg"], "a file that isn't the camera's stays")
+
+    def test_interrupted_done(self):
+        """A done that is cut off at any point can be run again, and the check counts exactly once (REQ-403)."""
+        self.capture_speech()
+        kept, spoken = self.data / "paper-checks.jsonl", self.data / "spoken"
+        done = ("done", "sum", "--skill", "addition", "--say", "Four is correct.")
+        # A stand-in that stops the program at one place, as a kill would.
+        for n, cut in enumerate(("speech", "building", "counting"), 1):
+            with self.subTest(cut):
+                (self.data / f"{n}.txt").touch()
+                self.tap_("got", self.data, n)
+                self.tap_("read", given=f"{n}+2\n{n + 2}")
+                self.tap_("judge", "1 holds")
+                spoken.unlink(missing_ok=True)
+                source = (ROOT / "app/tap.py").read_text(encoding="utf-8").replace("Path(__file__)", f"Path({str(ROOT / 'app/tap.py')!r})")
+                place = {"speech": "        speak(say)\n", "building": "        built = subprocess.run(", "counting": "    make_facet.collect([item], page)\n"}[cut]
+                self.assertEqual(source.count(place), 1)
+                pad = place[:len(place) - len(place.lstrip())]
+                broken = self.data / "broken.py"
+                broken.write_text(source.replace(place, f"{pad}import signal; os.kill(os.getpid(), signal.SIGKILL)\n{place}"), encoding="utf-8")
+                r = subprocess.run([sys.executable, broken, *done], cwd=ROOT, env=self.env, capture_output=True, text=True)
+                self.assertEqual(r.returncode, -9, r.stderr)
+                self.assertIn("run the same tap.py done again", self.tap_("next", self.data, n, code=1))
+                heard = spoken.exists()
+                spoken.unlink(missing_ok=True)
+                self.tap_(*done)
+                self.assertEqual(spoken.exists(), not heard, "said once")
+                rows = [json.loads(x) for x in kept.read_text().splitlines()]
+                self.assertEqual([x["first"] for x in rows], [True] * n)
+                self.assertTrue((self.data / "lessons/sum.html").exists())
+                self.assertIn("already finished", self.tap_(*done, code=1))
+                self.assertEqual(len(kept.read_text().splitlines()), n)
+        # Reading the page again makes it a new result, which is said again.
+        self.tap_("got", self.data, 1)
+        self.tap_("read", given="5+5\n10")
+        self.assertNotIn("saving", self.live_())
+
     def capture_speech(self):
         spy = self.data / "say"
         self.env["FILE_SAY"] = shutil.which("say")
@@ -2275,6 +2491,80 @@ assert L.answered("x^2 = 9", [{"x": 3}]) and not L.answered("x^2 = 9", [{"x": 3}
         rep["lines"].append("x=4")
         section.check(lesson)
 
+    def ways(self, n, part):
+        """The ways to go for one problem. One that also solves it must not be offered as a wrong one."""
+        items = json.loads((ROOT / f"algebra/sections/algebra-mixed-{n}.json").read_text(encoding="utf-8"))["items"]
+        m = next(x["method"] for x in items if part in x["problem"])
+        return m["choices"], m["right"]
+
+    def test_mixed_3_methods_do_not_overlap(self):
+        # Matching parts solves (1-2i)(a+bi) = 3-4i, and multiplying by -i turns an arrow, so both choices must say when they apply.
+        choices, right = self.ways(3, "3-4i")
+        self.assertEqual(right, 1)
+        self.assertIn("the problem says are zero or equal", choices[2])
+        choices, right = self.ways(3, "quarter turn")
+        self.assertEqual(right, 2)
+        self.assertIn("a given expression with no unknown", choices[0])
+
+    def test_mixed_20_methods_do_not_overlap(self):
+        # 4 is a root of the cubic, x and 1/x are the roots of 10x^2-29x+10, and the roots of the cubic with a add up to -3.
+        for part, answer in (("greatest common divisor", 3), ("frac{29}{10}", 1), ("Fill in $a$", 3)):
+            choices, right = self.ways(20, part)
+            self.assertEqual(right, answer)
+            self.assertRegex(choices[3], "^Build a polynomial from all of its roots, or find a sum of powers")
+
+    def one_step(self, name, *have):
+        """The pieces a lesson says you can get in one step from these."""
+        p = json.loads((ROOT / f"algebra/sections/algebra-{name}.json").read_text(encoding="utf-8"))
+        return {r["to"] for r in p["ladder"] + p["back"] if set(r["from"]) <= set(have)} - set(have)
+
+    def test_turning_height_needs_the_quadratic(self):
+        # x^2 and x^2+7 have the same multiplier, square and input at the turn, but not the same height there.
+        self.assertNotIn("k", self.one_step("5-3", "a", "s", "h"))
+        self.assertIn("k", self.one_step("5-3", "f", "a", "s", "h"))
+        self.assertNotIn("s", self.one_step("5-3", "k", "a"))
+        self.assertIn("s", self.one_step("5-3", "f", "k", "a"))
+
+    def test_later_difference_is_its_own_piece(self):
+        # For x^2 at 0 the first difference is 1 and the second is 2. Their sum, 3, is the first difference at 1.
+        self.assertEqual(self.one_step("17-5", "change", "second"), {"later"})
+        self.assertNotIn("second", self.one_step("17-5", "change"))
+        self.assertIn("second", self.one_step("17-5", "change", "later"))
+
+    def test_difference_answer_names_the_row_of_each_equation(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        x = json.loads((ROOT / "algebra/sections/algebra-17-5.json").read_text(encoding="utf-8"))["paper"][2]
+        for equation, row in (("v-5=1", "first"), ("(v-5)-(5-7)=(5-7)-(7-12)", "second")):
+            self.assertIn(f"${equation}$ has a {row} difference on each side", x["answer"])
+            self.assertIsNone(lines.answered(equation, x["answers"]))
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_starting_reps_show_the_conclusion(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        for name, n, said in (("20-5", 1, "is $1$"), ("12-6", 1, "$s=4$"), ("15-3", 0, "mirror symmetry"),
+                              ("1-3", 5, "No."), ("5-4", 5, "No."), ("18-3", 3, "No."), ("15-4", 0, "strictly increasing"), ("15-4", 1, "both nondecreasing and nonincreasing"),
+                              ("15-4", 2, "$r(a)<r(b)$"), ("15-4", 3, "$s(a)<s(b)$"), ("15-4", 5, "negative")):
+            start = section.page(json.loads((ROOT / f"algebra/sections/algebra-{name}.json").read_text(encoding="utf-8")))["starts"][n]
+            src = (ROOT / "plan/template.html").read_text(encoding="utf-8")
+            reps = src[src.index("  saved.starts ||= [];"):src.index('  app.append(card("start"')]
+            code = "const P = " + json.dumps({"starts": [start]}) + ", said = " + json.dumps(said) + """;
+                const el = (tag, cls, ...kids) => ({kids:kids.filter(k => k != null), style:{}, setAttribute() {}, append(...x) { this.kids.push(...x); }, replaceChildren(...x) { this.kids = x; }, remove() {}});
+                const rich = el, btn = (label, cls, click) => ({...el("button", cls, label), click}), saved = {}, store = () => {};
+                const text = e => typeof e === "string" ? e : (e?.kids || []).map(text).join(" ");
+                const find = (e, label) => e.kids?.[0] === label && e.click ? e : (e.kids || []).map(k => find(k, label)).find(Boolean);
+                """ + reps + """
+                for (const i of [0, 1, 2]) {
+                    stage = i; rep();
+                    if (text(place).includes(P.starts[0].end)) throw Error("The answer shows before the comparison");
+                    find(place, "I wrote it. Compare").click();
+                    if (text(place).includes(P.starts[0].end) !== (i === 2)) throw Error("Wrong conclusion at stage " + i);
+                }
+                if (!text(place).includes(said)) throw Error("The conclusion is missing");"""
+            done = subprocess.run(["node", "-e", code], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, f"{name}: {done.stderr}")
+
     def test_algebra_sections(self):
         book = json.loads((ROOT / "algebra/book.json").read_text(encoding="utf-8"))["chapters"]
         self.assertEqual([c["n"] for c in book], list(range(21)))
@@ -2399,6 +2689,101 @@ class Server(Case):
 
         return status
 
+    def test_old_address(self):
+        """An address that is left over may lead to another copy's server. A page or a photo must not go there."""
+        self.start_server()
+        ask = lambda **env: subprocess.run([sys.executable, "app/server.py", "--running"], cwd=ROOT, env={**self.env, **env}, capture_output=True, text=True)
+        address = (self.data / "server-url").read_text()
+        self.assertEqual(ask().stdout.strip(), address)
+        other = self.data / "other"
+        other.mkdir()
+        (other / "server-url").write_text(address)
+        r = ask(MATHLEET_DATA=str(other))
+        self.assertEqual((r.returncode, r.stdout), (1, ""))
+
+    def stand_ins(self, **programs):
+        """Programs that only write down how they were called, so a test opens no window and starts no Claude."""
+        folder = self.data / "programs"
+        folder.mkdir(exist_ok=True)
+        for name, body in programs.items():
+            (folder / name).write_text(f'#!/bin/sh\necho "$*" >> "{self.data}/{name}-called"\n{body}\n')
+            (folder / name).chmod(0o755)
+        self.env["PATH"] = f"{folder}:{os.environ['PATH']}"
+
+    def until(self, ready, seconds=12):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            if ready(): return True
+            time.sleep(0.1)
+        return False
+
+    def test_session_from_the_menu(self):
+        """Start opens one terminal window, only for a click on the page, and the menu shows how far it is."""
+        self.stand_ins(open="")
+        status = self.start_server()
+        state = lambda: json.loads(status("/state")[1])["session"]
+        go, opened = b'{"do": "session"}', self.data / "open-called"
+        self.assertEqual(state(), "off")
+        self.assertEqual(status("/action", go)[0], 403)
+        self.assertFalse(opened.exists())
+        for _ in range(2):
+            self.assertEqual(status("/action", go, X_MathLeet="1")[0], 204)
+        self.assertEqual(len(opened.read_text().splitlines()), 1, "a second click doesn't open a second one")
+        self.assertEqual(state(), "starting")
+        script = (self.data / "session.command").read_text()
+        self.assertIn(f"export MATHLEET_DATA={self.data}", script)
+        self.assertEqual(subprocess.run(["sh", "-n", self.data / "session.command"]).returncode, 0)
+        (self.data / "session-pid").write_text(str(os.getpid()))   # some other program that got the old number
+        self.assertEqual(state(), "starting")
+
+    def test_app_and_session_share_a_server(self):
+        """A session uses the server of the app and leaves it running. It stops when both have ended."""
+        self.stand_ins(open="", claude=f'while [ ! -e "{self.data}/enough" ]; do sleep 0.1; done')
+        app = subprocess.Popen(["/bin/bash", "-c", "sleep 60; :", "MathLeet"])   # a stand-in with the app's name
+        self.addCleanup(app.wait)
+        self.addCleanup(app.kill)
+        start = lambda: subprocess.Popen([sys.executable, "app/server.py", "--app", str(app.pid)], cwd=ROOT, env=self.env, stdout=subprocess.PIPE, text=True)
+        server = start()
+        self.addCleanup(server.stdout.close)
+        self.addCleanup(server.kill)
+        address = server.stdout.readline().strip()
+        self.assertTrue(address.startswith("http://127.0.0.1:"))
+        again = start()
+        self.assertEqual(again.communicate(timeout=20)[0].strip(), address, "opened twice: the same server")
+        session = subprocess.Popen(["sh", "app/run.sh"], cwd=ROOT, env=self.env, stdin=subprocess.DEVNULL)
+        self.addCleanup(session.wait)
+        self.addCleanup(lambda: (self.data / "enough").touch())
+        self.assertTrue(self.until((self.data / "claude-called").exists))
+        self.assertEqual((self.data / "claude-called").read_text(), "/desk\n")
+        self.assertFalse((self.data / "open-called").exists(), "the menu is open already")
+        self.assertEqual((self.data / "server-url").read_text(), address)
+        with urllib.request.urlopen(address + "/state", timeout=5) as r:
+            self.assertEqual(json.load(r)["session"], "on")
+        app.kill(); app.wait()
+        time.sleep(3)
+        self.assertIsNone(server.poll(), "the session still needs it")
+        (self.data / "enough").touch()
+        session.wait(10)
+        self.assertEqual(server.wait(10), 0)
+        self.assertFalse((self.data / "server-url").exists())
+        self.assertFalse((self.data / "session-pid").exists())
+
+    def test_level_skill_uses_the_selected_folder(self):
+        """What /level saves is what the Settings screen shows, also when MATHLEET_DATA selects another folder."""
+        skill = (ROOT / ".claude/skills/level/SKILL.md").read_text(encoding="utf-8")
+        command = re.search(r"`(echo N > [^`]+)`", skill)
+        self.assertIsNotNone(command, "the skill gives no command that saves the level")
+        status = self.start_server()
+        (self.data / "data").mkdir()
+        save = lambda n, env: subprocess.run(["sh", "-c", command[1].replace("N", str(n), 1)], cwd=self.data, env=env, check=True)   # never in the project's own folder
+        save(4, self.env)
+        self.assertEqual(json.loads(status("/settings")[1])["level"], "4")
+        self.assertEqual(list((self.data / "data").iterdir()), [])
+        save(3, {k: v for k, v in self.env.items() if k != "MATHLEET_DATA"})
+        self.assertEqual((self.data / "data/level").read_text().strip(), "3")
+        for text in ("COACH.md", ".claude/skills/level/SKILL.md", ".claude/skills/show/SKILL.md"):
+            self.assertNotIn("`data/level`", (ROOT / text).read_text(encoding="utf-8"), text)
+
     def test_greek_check_page(self):
         status = self.start_server()
         lessons = self.data / "lessons"
@@ -2477,6 +2862,33 @@ class Server(Case):
             for rows in ([old, old, miss], [old, old, right], [old, old, right], [old]):
                 self.assertEqual(status(path, json.dumps({key: rows}).encode(), X_MathLeet="1")[0], 204)
             self.assertEqual(json.loads(status(path)[1])[key], [old, old, miss, right])
+
+    def test_damaged_study_requests(self):
+        """REQ-401: a list of requests that can't be read is kept for repair, and never replaced by a new one."""
+        status = self.start_server()
+        ask = lambda topic: status("/study", json.dumps({"topic": topic}).encode(), X_MathLeet="1")[0]
+        self.assertEqual([ask("Fractions"), ask("Ratios")], [204, 204])
+        path = self.data / "study-requests.json"
+        whole = path.read_bytes()
+        for damaged in (whole[:-1], b"", b"{}", b"\xff"):
+            with self.subTest(damaged=damaged):
+                path.write_bytes(damaged)
+                self.assertEqual(ask("Graphs"), 503)
+                self.run_("plan/ask.py", "done", "1", ok=False)
+                waiting = subprocess.run([sys.executable, "plan/ask.py", "wait"], cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=10)
+                self.assertNotEqual(waiting.returncode, 0)
+                self.assertIn("study-requests.json", waiting.stderr)
+                self.assertNotIn("Traceback", waiting.stderr)
+                self.assertEqual(status("/study")[0], 200)
+                self.assertEqual(status("/state")[0], 200)
+                # Checking a page goes on without the list.
+                self.assertEqual(status("/now", b'{"busy": "tap", "shot": "desk/1"}', X_MathLeet="1")[0], 200)
+                (self.data / "checking.json").write_text(json.dumps({"shot": "desk/1", "at": 1, "stage": "reading"}))
+                self.assertEqual(json.loads(status("/now")[1])["live"]["stage"], "reading")
+                self.assertEqual(path.read_bytes(), damaged)
+        path.write_bytes(whole)   # mended: everything is there again
+        self.assertEqual(ask("Graphs"), 204)
+        self.assertEqual([r["topic"] for r in json.loads(status("/study")[1])["requests"]], ["Graphs", "Ratios", "Fractions"])
 
     def test_devices(self):
         status = self.start_server(timeout=15)
@@ -2585,10 +2997,21 @@ class Server(Case):
         self.assertEqual(json.loads(status("/now")[1])["live"]["stage"], "reading")
         (self.data / "voice").write_text("off")
         subprocess.run([sys.executable, "app/tap.py", "read"], input="2x + 1 = 7\n2x = 6\nx = 3", cwd=ROOT, env=self.env, text=True, check=True)
+        # Once it has been read, the server lets go of the full photo. A late word about another one changes nothing.
+        self.assertEqual((status("/photo")[0], json.loads(status("/now")[1])["photo"], json.loads(status("/now")[1])["busy"]), (404, False, "tap"))
+        (desk / "4.jpg").write_bytes(b"\xff\xd8 the next")
+        self.run_("app/server.py", "--busy", "tap", str(desk / "4.jpg"))
+        self.assertEqual(status("/now", b'{"read": "desk/3"}', X_MathLeet="1")[0], 200)
+        self.assertEqual(status("/photo"), (200, b"\xff\xd8 the next"))
+        self.assertEqual(status("/now", b'{"read": "desk/4"}')[0], 403)
+        self.assertEqual(status("/now", b'{"read": "desk/4"}', X_MathLeet="1")[0], 200)
+        self.assertEqual(status("/photo")[0], 404)
+        self.run_("app/server.py", "--busy", "tap", str(desk / "3.jpg"))
         self.run_("app/tap.py", "judge", "1-2 holds")
         self.run_("app/tap.py", "done", "two-x", "--skill", "linear equations", "--say", "Both lines hold.")
         now = json.loads(status("/now")[1])
         self.assertEqual((now["live"]["stage"], now["live"]["page"], now["page"], now["busy"]), ("done", "data/lessons/two-x.html", "data/lessons/two-x.html", None))
+        self.assertEqual(status("/photo")[0], 404, "nothing is left after the check either")
         (self.data / "level").write_text("1")
         self.assertEqual(json.loads(status("/now")[1])["live"]["level"], "1")
         status("/now", b'{"busy": "tap", "photo": "PGI+", "shot": "x/1"}', X_MathLeet="1")   # not a picture, and the old check isn't shown for a new tap
@@ -3291,6 +3714,133 @@ class CameraCompare(Case):
         self.assertEqual(choice.read_bytes(), b"saved-id\nMy camera\n")
         self.assertEqual(chosen, ["desk", "usb"])
         self.assertEqual((folder / key["cameras"][0]["photo"]).read_text(), "desk")
+
+
+class Changes(Pages):
+    """What changed from one written line to the next, on the check page."""
+    def test_between(self):
+        sys.path.insert(0, str(ROOT / "facet"))
+        import moves
+        pairs = lambda a, b: [(p["was"], p["now"], p["crossed"]) for p in (moves.between(a, b) or ("", []))[1]]
+        self.assertEqual(pairs("$2x+3=11$", "$2x=11-3$"), [("$+ 3$", "$- 3$", True)])
+        self.assertEqual(pairs("$x^2-x=6$", "$x^2-x-6=0$"), [("$6$", "$- 6$", True)])
+        self.assertEqual(pairs("$2x=8$", "$x=4$"), [("$2 x$", "$x$", False), ("$8$", "$4$", False)])
+        self.assertEqual(pairs(r"$\frac12+x$", r"$\frac24+x$"), [(r"$\frac{1}{2}$", r"$\frac{2}{4}$", False)])
+        self.assertEqual(pairs("$x + 1 &lt; 3$", "$x &lt; 3 - 1$"), [("$+ 1$", "$- 1$", True)], "written lines are escaped for the page")
+        same = moves.between("$2x+3=11$", "$2x=11-3$")[0]
+        self.assertEqual(re.sub(r"\\x|[{}\s]", "", same), "$2x=11-3$", "the line itself stays as written")
+        for a, b in (("$x>3$", "$x<3$"), ("$x=1$", "$x=1$"), ("so $x=1$", "$x=2$"), ("$3(x+1$", "$3(x+2$"), (r"$x \text{ or } y$", "$x$"), (r"$3x\mathbin{\boxed{?}}6=18$", "$3x=12$"), ("$a$", "$b+c+d$"), (r"$\begin{cases}x=1\\y=2\end{cases}$", "$x=1$"), ("$$", "$x$"), ("$+$", "$x$")):
+            self.assertIsNone(moves.between(a, b), f"{a} to {b}: nothing useful to show")
+
+    def quick(self, *lines):
+        item = {"math": "$2x + 3 = 11$", "status": "recheck", "here": True, "lines": list(lines)}
+        return {"brief": True, "title": "T", "problem": "$2x + 3 = 11$", "answer": {"title": "Check", "html": "<p>Line 2</p>", "say": "Line two."}, "work": {"items": [item]}}
+
+    def test_page(self):
+        card = self.made(self.quick({"math": "$2x = 11 - 3$", "status": "holds"}, {"math": "$x^2 = 8$", "status": "recheck"}))["work"]["html"]
+        self.assertIn("on the other side, with the opposite sign", card)
+        self.assertEqual(card.count('class="shift"'), 2)
+        self.assertIn('data-box="1"', card)
+        page = self.quick({"math": "$2x + 3 = 11$", "status": "holds", "rule": {"id": "squaring", "fit": {"n": "4"}}})
+        made = self.made(page)
+        self.assertIn("What line 1 uses: <b>Squaring</b>", made["work"]["html"])
+        self.assertIn("Here it is", made["work"]["html"])
+        self.assertIn("squaring:n", made["tints"])
+        page["work"]["items"][0]["lines"][0]["rule"]["fit"] = {"zz": "4"}
+        self.made(page, ok=False)
+
+    def test_no_rule_on_a_mistake(self):
+        self.made(self.quick({"math": "$2x = 14$", "status": "recheck", "rule": {"id": "squaring"}}), ok=False)
+        code = """import sys, json
+sys.argv = ["tap.py"]; src = open("app/tap.py").read(); at = src.index("def name_rules"); words = str; from pathlib import Path; import re; ROOT = Path(".")
+exec(src[at:src.index("\\n\\n\\n", at)])
+live = {"lines": [{"status": "holds"}, {"status": "recheck"}]}
+name_rules(live, ["1 power-rule n=3"]); assert live["lines"][0]["rule"] == {"id": "power-rule", "fit": {"n": "3"}}
+for bad in ("2 power-rule n=3", "1 no-such-rule", "1 power-rule zz=3", "9 power-rule", "power-rule"):
+    try: name_rules(live, [bad])
+    except SystemExit: continue
+    raise AssertionError(bad)"""
+        self.run_("-c", code)
+
+
+# Only its own tests: the ones it inherits run in Pages already.
+for _name in [n for n in dir(Pages) if n.startswith("test_")]:
+    setattr(Changes, _name, None)
+
+
+class Look(Server):
+    """The shared look, the search, the live problem and moving terms by hand."""
+    def test_theme_everywhere(self):
+        theme = (ROOT / "home/theme.css").read_text(encoding="utf-8")
+        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html"):
+            self.assertEqual((ROOT / f).read_text(encoding="utf-8").count("/*THEME*/"), 1, f)
+        tokens = theme[theme.index(":root"):theme.index("html {")]
+        self.assertIn(tokens, (ROOT / "graph/graph.html").read_text(encoding="utf-8"), "the graph has its own copy, because it is also opened as a file")
+        # Both color schemes set the same names, so nothing keeps a light color in the dark. The fonts are the same in both.
+        light, dark = (set(re.findall(r"(--[\w-]+):", part)) for part in tokens.split("@media"))
+        self.assertEqual(light - dark, {"--serif", "--sans"})
+        self.assertLessEqual(dark, light)
+        get = self.start_server()
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/move", "/facet"):
+            code, page = get(path)
+            self.assertEqual(code, 200, path)
+            self.assertIn(b"--pen:", page, path)
+            self.assertNotIn(b"/*THEME*/", page, path)
+        self.run_("facet/make_facet.py", "facet/examples/tangent.json", str(self.data / "lessons/t.html"))
+        self.assertIn("--pen:", (self.data / "lessons/t.html").read_text(encoding="utf-8"))
+
+    def test_finder(self):
+        get = self.start_server(20)
+        found = json.loads(get("/find.json")[1])
+        self.assertLessEqual({"Equation", "Sign", "Word", "Algebra lesson"}, {x["kind"] for x in found})
+        self.assertTrue(all(x["title"] and x["url"].startswith("/") for x in found))
+        self.assertEqual(get(next(x["url"] for x in found if x["kind"] == "Algebra lesson"))[0], 200)
+
+    def test_last_problem(self):
+        page = Pages.example("check")
+        (self.data / "lessons").mkdir()
+        (self.data / "lessons/check.json").write_text(json.dumps(page), encoding="utf-8")
+        (self.data / "lessons/check.html").write_text("x")
+        get = self.start_server(20)
+        self.assertEqual(json.loads(get("/last.json")[1]), None, "no page of their own yet")
+        (self.data / "pages.json").write_text('["check"]')
+        live = json.loads(get("/last.json")[1])
+        self.assertEqual([s["id"] for s in live["symbols"]], ["g"], "the other three are worked out in a step that is still closed")
+        self.assertEqual({m["sym"] for m in live["plot"]["marks"]}, {"g"})
+        self.assertNotIn("6(3x+1)", json.dumps(live))
+        (self.data / "lessons/check.json").write_text(json.dumps({**page, "relations": []}))   # an older page the builder no longer accepts
+        self.assertEqual(json.loads(get("/last.json")[1]), None)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_moves_keep_the_answers(self):
+        """Hundreds of random moves: a value that made the equation true still does, and one that didn't still doesn't."""
+        Pages.page_js(self, r"""const M = require('./algebra/move.js'), assert = require('assert/strict');
+        let seed = 7; const rnd = n => (seed = seed * 48271 % 2147483647) % n;
+        const off = (e, at) => M.worth(e[0], at) - M.worth(e[1], at);
+        const cases = [['2x+3=11', [{x:4}]], ['5x-4=2x+8', [{x:4}]], ['x/3-2=5', [{x:21}]], ['PV=nRT', [{P:6, V:2, n:3, R:2, T:2}]], ['F=9C/5+32', [{F:212, C:100}, {F:32, C:0.0000001 * 0 + 1e-300}]], ['x^2+x=6', [{x:2}, {x:-3}]], ['x/(2y)=3', [{x:12, y:2}]], ['2(x+3)=10', [{x:2}]], ['-x=4', [{x:-4}]], ['0.5x=-2', [{x:-4}]]];
+        let moves = 0;
+        for (const [text, right] of cases) for (let run = 0; run < 12; run++) {
+          let e = M.read(text).sides;
+          for (let k = 0; k < 8; k++) {
+            const s = rnd(2), i = rnd(e[s].length), all = [];
+            if (!M.zero(e[s][i])) all.push(() => M.across(e, s, i));
+            e[s].forEach((t, j) => { if (j !== i && M.alike(t, e[s][i])) all.push(() => M.combine(e, s, i, j)); });
+            for (const f of M.factors(e[s])) all.push(() => M.undo(e, f));
+            all.push(() => M.both(e, '+−×÷'[rnd(4)], M.term(rnd(5) + 1, rnd(3) + 1)), () => M.turn(e));
+            let m; try { m = all[rnd(all.length)](); } catch (x) { assert.match(x.message, /too large/); break; } e = m.sides; moves++;
+            assert.ok(m.how && m.why); assert.ok(e.every(x => x.length));
+            for (const at of right) assert.ok(Math.abs(off(e, at)) < 1e-6 * (1 + Math.abs(M.worth(e[0], at))), text + ': ' + M.text(e));
+            const wrong = Object.fromEntries(Object.entries(right[0]).map(([k, v], n) => [k, v + 1.37 + n])); if (text !== 'x^2+x=6') assert.ok(Math.abs(off(e, wrong)) > 1e-12, text + ' lost its meaning: ' + M.text(e));
+          } }
+        assert.ok(moves > 600, String(moves));
+        let e = M.read('2x+3=11').sides; e = M.across(e, 0, 1).sides; assert.equal(M.text(e), '2x = 11 − 3'); e = M.combine(e, 1, 0, 1).sides; e = M.undo(e, M.factors(e[0])[0]).sides; assert.equal(M.text(e), 'x = 4'); assert.equal(M.alone(e), 'x');
+        const pv = M.read('PV=nRT').sides, by = M.undo(pv, M.factors(pv[1]).find(f => M.words(f.by) === 'T')); assert.deepEqual(by.needs, ['T']);
+        for (const bad of ['2x', 'x=1=2', 'sin(x)=1', '1/(x+1)=2', '2x+=3', '', '1/0=x', 'x=(2', 'x=<b>']) assert.throws(() => M.read(bad), Error, bad);
+        assert.throws(() => M.both(pv, '×', M.term(0))); assert.throws(() => M.both(pv, '÷', M.term(0)));""")
+
+
+for _name in [n for n in dir(Server) if n.startswith("test_")]:
+    setattr(Look, _name, None)
 
 
 class Docs(Case):

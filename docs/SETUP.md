@@ -65,7 +65,7 @@ In Settings, "How much help" goes from 1, only whether you are on track, to 4, w
 
 **With a photo instead:** get the photo onto the Mac. Type `check this photo` to Claude, drag the file into Terminal, and press Return.
 
-To stop, close the camera window and type `/exit`. Next time, open Terminal in the folder and type `make`.
+To stop, close the camera window and type `/exit`. Next time, open Terminal in the folder and type `make`. Or type `make app` once: then MathLeet is in the Applications folder of your home folder, and **Start** on the menu opens the session. Type it again if you move the project folder.
 
 ## Ava’s handwriting session
 
@@ -95,7 +95,7 @@ Type `/duck` to Claude to see every command.
 ## Privacy
 
 - **Page photos go to Claude to be read.** So does what you type. While the camera is on, it also takes a picture when you pause after new writing, at most one every 75 seconds, so that the next check is quicker. Nothing is said about it. Keep anything private off the page.
-- Claude is told to delete each photo from the Mac once it has been read. One small gray picture of your last page stays in `data/`, so that new writing can be found. `bin/deskshot --new-page` deletes it.
+- Claude is told to delete each photo from the Mac once it has been read. One small gray picture of your last page stays in `data/` while you work, so that new writing can be found. It is deleted when the camera or the session ends, or with `bin/deskshot --new-page`.
 - Your answers, mistakes, settings and pages are kept in `data/` on this Mac. There is no MathLeet account or server. Claude reads what it needs from there to coach you, such as your recent mistakes and where you stopped.
 - **Claude Code keeps its own history of your conversations on this Mac**, outside this folder, in `~/.claude/projects`. The page pictures it has read are in there too, also after the photo itself is deleted. It clears old conversations by itself after a while.
 - If you explain a step out loud, the sound is turned into text on this Mac. Only the text goes to Claude.

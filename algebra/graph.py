@@ -2,6 +2,7 @@
 import ast
 import math
 import re
+from decimal import Decimal
 from fractions import Fraction
 from html import escape
 
@@ -131,12 +132,23 @@ def equation(rule):
     return ast.BinOp(tree(left), ast.Sub(), tree(right))
 
 
+def numeral(v):
+    """A number as the student writes it, with every digit: 0.00001, or 2.5 times a power of ten when it is very small or large. Never 1e-05."""
+    d = Decimal(str(v + 0)).normalize()   # + 0 turns -0.0 into 0
+    power = d.adjusted()
+    if -6 <= power <= 12:
+        return f"{d:f}"
+    lead = f"{d.scaleb(-power):f}"
+    return {"1": "", "-1": "-"}.get(lead, rf"{lead} \cdot ") + f"10^{{{power}}}"
+
+
 def latex(n, tight=0):
     """The rule as the student writes it. tight is how closely it is tied to what is around it: 1 in a product, 2 under a power."""
     if isinstance(n, str):
         return " = ".join(latex(tree(side)) for side in n.split("="))
     if isinstance(n, ast.Constant):
-        return f"{n.value:g}" if isinstance(n.value, float) else str(n.value)
+        text = numeral(n.value)
+        return f"({text})" if "^" in text and tight > 1 else text
     if isinstance(n, ast.Name):
         return n.id
     if isinstance(n, ast.Call):
@@ -404,5 +416,5 @@ def prepare(g):
         ends = sorted({(float(x), float(y)) for x, y in ends if x0 <= x <= x1 and y0 <= y <= y1})
         need(len(ends) >= 2, "dashed line misses the graph window")
         guides.append(dict(name=line['name'], rule=line['rule'], shown=f"${latex(line['rule'])}$", ends=[ends[0], ends[-1]]))
-    points = [{**p, 'at': f"$({p['x']}, {p['y']})$"} for p in g.get('points') or []]
+    points = [{**p, 'at': f"$({numeral(p['x'])}, {numeral(p['y'])})$"} for p in g.get('points') or []]
     return {**g, 'shown': f"${latex(g['rule'])}$", 'points': points, 'paths': visible, 'open': open_points, 'guides': guides, 'gaps': sorted(float(x) for x in excluded if x0 <= x <= x1)}

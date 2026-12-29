@@ -266,7 +266,20 @@ if let source {
     exit(0)
 }
 
+/// The gray copies are only for finding new writing while the camera is on. They go when it stops, also when its task is stopped.
+var stopping: [DispatchSourceSignal] = []
+func forgetAtTheEnd() {
+    atexit { memory.forget(); aheadMemory.forget() }
+    for s in [SIGTERM, SIGINT, SIGHUP] {
+        signal(s, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: s, queue: .global())
+        source.setEventHandler { memory.forget(); aheadMemory.forget(); _exit(128 + s) }
+        source.resume(); stopping.append(source)
+    }
+}
+
 func show(_ director: Director) {
+    if stay { forgetAtTheEnd() }
     let app = NSApplication.shared
     app.setActivationPolicy(tapMode ? .accessory : .regular)   // an accessory doesn't come to the front by itself
     app.delegate = director

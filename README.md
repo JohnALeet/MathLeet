@@ -43,6 +43,9 @@ Around that loop:
 | | |
 |---|---|
 | **Algebra lessons** | All 98 in 21 chapters, each chapter with a mixed set. Every change in a worked example has a color and a reason. Lines are checked with numbers where they can be, and many are proved with [Lean](https://lean-lang.org) as well. |
+| **What changed** | Under each written line: which piece changed since the line above, in the same color as in the line, and the identity it uses with the part each piece plays. |
+| **Rearrange an equation** | Drag a term across the equals sign. Each move is written down with the reason why it is allowed and what may not be 0. |
+| **Search** | ⌘K on the menu finds every tool, lesson, equation, sign and word. What you use often can be pinned. |
 | **My week** | The slips of the last seven days, by kind. Each one comes back three times: with the spot marked, alone, and at least three days later. |
 | **Legal rewrites** | Two lines: is the second one allowed, and which rule says so? |
 | **Study anything** | Type a topic. A broad one becomes a map with a question for each part, a narrow one a lesson in small steps. |
@@ -59,7 +62,7 @@ It is a working prototype on one Mac. **No student other than its maker has used
 
 **How long a check takes:** about half a minute from the tap to the finished answer. That is the middle of only five timed checks, which took 25 to 61 seconds. Reading ahead should shorten it, but that hasn't been measured yet.
 
-**New and hardly tried:** reading ahead, ignoring the trackpad, and "I’m stuck" with the camera and the voice. They pass their tests, but they need more real sessions.
+**New and hardly tried:** the menu, the colors under written lines, rearranging by hand, reading ahead, ignoring the trackpad, and "I’m stuck" with the camera and the voice. They pass their tests, but they need more real sessions.
 
 **Not tried yet:**
 - how often it reads real handwriting right. A test for adult volunteers is ready ([`tests/handwriting.py`](tests/handwriting.py)): 20 pages with a correction and 4 without, and it keeps apart whether a new check happened, what was read, and whether the feedback was right
@@ -67,20 +70,19 @@ It is a working prototype on one Mac. **No student other than its maker has used
 - the camera and the microphone since the program was renamed. macOS may ask for permission again
 - Intel Macs, and somebody new following the setup guide from the start
 
-**Known faults.** On December 25, 2026 a second model went through the whole program in eight separate reviews, and the lead repeated or confirmed what it found: 52 faults, none fixed yet. The ones that matter most:
-- a check that is stopped while it is being read can put its lines on the next page
-- a check that is interrupted while it is saved can't be saved again, and lesson answers given while the local server is down are lost without a warning
-- the last page photo can stay viewable on the same Mac after a check, and a small gray copy of the page stays too (`mr-ejl`)
-- two mixed sets call a correct method wrong, and some full solutions leave out their last sentence
+**Known faults.** On December 25, 2026 a second model went through the whole program in eight separate reviews, and the lead repeated or confirmed what it found: 52 faults. The first ones are fixed. The ones that matter most now:
+- the separate page of legal rewrites says when an answer isn't saved, but doesn't try again (`mr-otoy`)
+- Claude Code's own history on the same Mac keeps the page pictures that it read (`mr-ejl`)
 - the line checker accepts a few wrong steps, such as $\sin(x)^2 \to \sin(x^2)$
 - a second double tap within about two seconds of the first is ignored
 
 ## What comes next
 
-1. **Fix what the reviews found,** the 14 urgent ones first.
+1. **Fix what the reviews found.** Eleven of the 14 urgent ones are done. The other three give credit that wasn't earned.
 2. **Stay on the page.** Everything by double tap: a written **?** asks for a hint and **next** for a new problem read aloud. Being built, not in this version yet.
 3. **The handwriting test,** then one worksheet with one teacher.
 4. **Without a Mac.** Today the camera, the voice and the typesetting need macOS. The plan is a website: lessons first, then checking a photo from any phone or laptop. Not started.
+5. **Bridge lessons** (`mr-5kgs`). One problem in the middle: from the big question down to its parts, then back up to what it connects to. On every step, "What is this made of?" and "What is this for?". Settings for clear and predictable pages come after that. Not started.
 
 ## Two versions: study and game
 
@@ -99,6 +101,7 @@ A Mac with macOS 14 or newer, Apple's command line tools, and [Claude Code](http
 
     make build     # three small Swift programs
     make           # the home page opens, and Claude starts in Terminal
+    make app       # or: puts MathLeet in your Applications folder, to open it from the Dock
     make test      # all tests, without a camera (about 15 minutes)
 
 To test only one part, name it: `python3 tests/test.py Docs Server`. A few camera tests depend on timing and can fail while the Mac is busy. Run those again on their own before looking for a fault.
@@ -208,7 +211,7 @@ This is a real one, `mr-go0.4`, the lesson on exponent rules:
 7. **Test, commit, close.** `bd close mr-go0.4 --reason "Drafted by Astra, 6.88 credits. Example on negative exponents replaced by two short ones. Lead solved every problem."`
 8. **The next one.** Tasks that waited for this one show up in `bd ready`.
 
-Another real one, `mr-gss`: a fresh worker wrote the setup guide in its own copy. While it checked its own claims against the code, it found that a small gray copy of the last page stays on the disk, although a requirement said that photos are deleted. It didn't fix that and didn't hide it. It opened `mr-ejl`, linked it, and finished its own task. It also listed six places where its brief was unclear, and the brief was repaired for the next worker.
+Another real one, `mr-gss`: a fresh worker wrote the setup guide in its own copy. While it checked its own claims against the code, it found that a small gray copy of the last page stays on the disk, although a requirement said that photos are deleted. It didn't fix that and didn't hide it. It opened `mr-ejl` (that copy now goes when the camera or the session ends), linked it, and finished its own task. It also listed six places where its brief was unclear, and the brief was repaired for the next worker.
 
 ### 4. A model from another company
 

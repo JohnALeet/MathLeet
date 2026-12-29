@@ -1,0 +1,74 @@
+{
+ "title": "If n² is even, then n is even",
+ "useful": {
+  "why": "It turns a statement you can’t start on into one you can. From “$n^2$ is even” you can’t get to $n$ without a square root. From “$n$ is odd” you can write $n = 2k+1$ and just multiply.",
+  "when": "Reach for it when the “if” side is hard to use and the opposite of the “then” side gives you something to write down.",
+  "where": [["Proofs", "This is the step in the proof that $\\sqrt{2}$ is not a fraction: from $a^2 = 2b^2$ you conclude that $a$ is even."]]
+ },
+ "problem": "$$\\text{Prove: if } n^2 \\text{ is even, then } n \\text{ is even.}\\qquad n \\in \\mathbb{Z}$$",
+ "answer": {
+  "html": "<p>Prove it backwards: if $n$ is odd, then $n^2$ is odd. That says the same thing.</p>",
+  "say": "We prove it backwards. If n is odd, then n squared is odd. That says exactly the same thing, and it gives us something to calculate with."
+ },
+ "equation": "$$(\\p{p}{n^2 \\text{ even}} \\to \\p{q}{n \\text{ even}}) \\equiv (\\p{nq}{n \\text{ odd}} \\to \\p{np}{n^2 \\text{ odd}})$$",
+ "inwords": "Saying “an even square comes from an even number” is the same as saying “an odd number has an odd square”.",
+ "symbols": [
+  {"id": "p", "tex": "p", "name": "the “if” side", "role": "statement", "means": "The statement “$n^2$ is even”.", "brief": "$n^2$ is even", "get": "Read what comes after “if”.", "value": "$n^2$ is even", "lean": "Even (n ^ 2)", "as": ["contrapositive:p"], "off": "the picture shows an odd square, which is the case where it is false"},
+  {"id": "q", "tex": "q", "name": "the “then” side", "role": "statement", "means": "The statement “$n$ is even”. This is the goal.", "brief": "$n$ is even", "get": "Read what comes after “then”.", "value": "$n$ is even", "lean": "Even n", "as": ["contrapositive:q"], "off": "the picture shows an odd side, which is the case where it is false"},
+  {"id": "nq", "tex": "\\lnot q", "name": "the new start", "role": "statement", "means": "The opposite of $q$. A whole number that is not even is odd.", "brief": "$n$ is odd", "get": "Say the opposite of the “then” side.", "value": "$n$ is odd", "lean": "¬ Even n", "as": ["contrapositive:nq"]},
+  {"id": "k", "tex": "k", "name": "how many pairs", "role": "parameter", "means": "The whole number that being odd promises you: $n$ is $k$ pairs and one left over.", "brief": "from “odd”", "get": "Open the definition of odd: some whole number $k$ has $n = 2k+1$.", "value": "any whole number", "lean": "k"},
+  {"id": "m", "tex": "m", "name": "how many pairs in the square", "role": "compression", "means": "A short name for $2k^2+2k$. It is a whole number, because $k$ is.", "brief": "$2k^2+2k$", "get": "Take a 2 out of $4k^2+4k$.", "value": "$2k^2+2k$", "lean": "2 * k ^ 2 + 2 * k"},
+  {"id": "np", "tex": "\\lnot p", "name": "the new goal", "role": "output", "means": "The opposite of $p$: the square has one left over too.", "brief": "$n^2$ is odd", "get": "Show that $n^2$ is two times a whole number, plus 1.", "value": "$n^2$ is odd", "lean": "¬ Even (n ^ 2)", "as": ["contrapositive:np"]}
+ ],
+ "relations": [
+  {"to": "nq", "from": ["q"], "how": "Say the opposite."},
+  {"to": "k", "from": ["nq"], "how": "Open the definition of odd: $n = 2k+1$."},
+  {"to": "m", "from": ["k"], "how": "Square $2k+1$ and take a 2 out of the first two terms."},
+  {"to": "np", "from": ["m"], "how": "$n^2 = 2m+1$ is the definition of odd."},
+  {"to": "p", "from": ["np"], "how": "If $p$ were true, $\\lnot p$ would be false. So an even square can’t come from an odd $n$."}
+ ],
+ "visual": {
+  "type": "svg",
+  "caption": "An odd square always has one tile left over. Here $n = 5$, so $k = 2$",
+  "svg": "<svg viewBox='0 0 440 330' role='img' aria-label='A 5 by 5 square. Two blocks of 2 by 5 and 2 by 2 pairs fill everything except one corner tile'><g data-sym='m'><rect x='40' y='40' width='100' height='100' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><rect x='140' y='40' width='100' height='100' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><rect x='40' y='140' width='100' height='100' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><rect x='140' y='140' width='100' height='100' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><rect x='240' y='40' width='50' height='200' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><rect x='40' y='240' width='200' height='50' fill='var(--k)' fill-opacity='.2' stroke='var(--k)' stroke-width='3'/><text x='312' y='150' style='font-size:16px;fill:var(--ink)'>two times m</text></g><g stroke='var(--ink)' stroke-opacity='.22'><path d='M90 40V290M140 40V290M190 40V290M240 40V290M40 90H290M40 140H290M40 190H290M40 240H290'/></g><g data-sym='np'><rect x='240' y='240' width='50' height='50' fill='var(--k)' fill-opacity='.5' stroke='var(--k)' stroke-width='3'/><text x='312' y='270' style='font-size:16px;fill:var(--ink)'>one left over</text></g><g data-sym='k'><path d='M40 28H138M142 28H240' stroke='var(--k)' stroke-width='4'/><text x='82' y='20' style='font-size:16px;fill:var(--ink)'>k</text><text x='186' y='20' style='font-size:16px;fill:var(--ink)'>k</text></g><g data-sym='nq'><path d='M28 40V290' stroke='var(--k)' stroke-width='4'/><text x='8' y='170' style='font-size:16px;fill:var(--ink)'>n</text><text x='258' y='20' style='font-size:16px;fill:var(--ink)'>1</text></g></svg>"
+ },
+ "geometry": "A side of $n = 2k+1$ is $k$ and $k$ and one more. Every block has a twin, so the blocks come in pairs. Only the corner tile has no partner, whatever $k$ is.",
+ "steps": [
+  {"title": "Name the two sides", "math": "$$\\p{p}{p}:\\ n^2 \\text{ is even} \\qquad \\p{q}{q}:\\ n \\text{ is even}$$", "why": "A proof of “if $p$, then $q$” starts from $p$ and ends at $q$. So first say what each one is.",
+   "still": "the statement only gets two short names", "say": "Step one. Give the two sides a name. P says n squared is even. Q says n is even."},
+  {"title": "Turn it around", "math": "$$\\p{nq}{\\lnot q}:\\ n \\text{ is odd} \\qquad \\p{np}{\\lnot p}:\\ n^2 \\text{ is odd}$$", "why": "Starting from $p$ you would need a square root. Starting from $\\lnot q$ you can calculate.", "rule": "contrapositive",
+   "swap": {"kind": "rewrite", "before": "$$\\x{p \\to q}$$", "after": "$$\\x{\\lnot q \\to \\lnot p}$$", "legal": "an if-then statement and its contrapositive are true in exactly the same cases", "then": "You may now assume that $n$ is odd, and your goal is that $n^2$ is odd."},
+   "say": "Step two. Turn it around. If not q, then not p. It is true in exactly the same cases, so proving this one proves the other. Now we may assume that n is odd."},
+  {"title": "Open the word “odd”", "math": "$$n = 2\\p{k}{k}+1$$", "why": "“Odd” is a word. Its definition is an equation, and an equation is something you can use.",
+   "swap": {"kind": "expand", "before": "$$\\x{n \\text{ is odd}}$$", "after": "$$\\x{n = 2k+1 \\text{ for some } k \\in \\mathbb{Z}}$$", "legal": "that is the definition of odd", "then": "$k$ is now a fixed whole number. You didn’t choose it, so what follows works for every odd $n$."},
+   "say": "Step three. Open the definition. Odd means that n is two k plus one, for some whole number k."},
+  {"title": "Square it", "math": "$$n^2 = (2k+1)^2$$", "why": "The goal is about $n^2$, so make $n^2$ appear.", "rule": "squaring",
+   "swap": {"kind": "plug in", "before": "$$n^2 = (\\x{n})^2$$", "after": "$$n^2 = (\\x{2k+1})^2$$", "legal": "step 3 says that they are equal", "then": "The right side no longer has $n$ in it, only $k$."},
+   "say": "Step four. The goal is about n squared. So square both sides, and put two k plus one where n was."},
+  {"title": "Multiply it out", "math": "$$n^2 = 4k^2 + 4k + 1$$", "why": "The middle term comes from $2k \\cdot 1$ twice.",
+   "swap": {"kind": "rewrite", "before": "$$n^2 = \\x{(2k+1)^2}$$", "after": "$$n^2 = \\x{4k^2+4k+1}$$", "legal": "each part of the first parenthesis multiplies each part of the second", "then": "The 1 at the end is already standing apart. That is the tile left over."},
+   "say": "Step five. Multiply it out. Four k squared, plus four k, plus one."},
+  {"title": "Take out a 2", "math": "$$n^2 = 2(2k^2+2k) + 1$$", "why": "You are aiming for “two times something, plus 1”, because that is what odd means.",
+   "swap": {"kind": "rewrite", "before": "$$n^2 = \\x{4k^2+4k}+1$$", "after": "$$n^2 = \\x{2(2k^2+2k)}+1$$", "legal": "both terms have a factor 2, and multiplying it back in gives the same thing", "then": "What is inside the parentheses is the number of pairs."},
+   "say": "Step six. Take a two out of the first two terms. We are aiming for two times something, plus one."},
+  {"title": "Name what is inside", "math": "$$n^2 = 2\\p{m}{m}+1$$", "why": "$m$ is a whole number, because adding and multiplying whole numbers gives whole numbers. Leave this out and the proof has a hole.",
+   "swap": {"kind": "compress", "before": "$$n^2 = 2(\\x{2k^2+2k})+1$$", "after": "$$n^2 = 2(\\x{m})+1$$", "legal": "$m$ is only a short name for $2k^2+2k$", "then": "This has exactly the form in the definition of odd."},
+   "say": "Step seven. Call the inside m. It is a whole number, because k is."},
+  {"title": "Close the word “odd”", "math": "$$\\p{np}{n^2 \\text{ is odd}}$$", "why": "This is step 3 backwards: there you opened the definition, here you close it.",
+   "swap": {"kind": "compress", "before": "$$\\x{n^2 = 2m+1 \\text{ with } m \\in \\mathbb{Z}}$$", "after": "$$\\x{n^2 \\text{ is odd}}$$", "legal": "that is the definition of odd again", "then": "$\\lnot q \\to \\lnot p$ is proved."},
+   "say": "Step eight. Two times a whole number, plus one. That is what odd means. So n squared is odd."},
+  {"title": "Turn it back", "math": "$$\\p{p}{n^2 \\text{ is even}} \\to \\p{q}{n \\text{ is even}} \\qquad \\blacksquare$$", "why": "Always say this last line. Without it you have proved the contrapositive, and the reader has to notice that it is enough.", "rule": "contrapositive",
+   "swap": {"kind": "rewrite", "before": "$$\\x{\\lnot q \\to \\lnot p}$$", "after": "$$\\x{p \\to q}$$", "legal": "it is the same rule as in step 2, used the other way", "then": "That is the statement you were asked to prove. The same path works for “if $n^2$ is odd, then $n$ is odd”: start from $n = 2k$."},
+   "say": "Step nine. Turn it back around. If n squared is even, then n is even. That is what we had to prove."}
+ ],
+ "uses": ["contrapositive", "squaring", "implication"],
+ "lean": {
+  "lines": [
+   {"code": "theorem even_of_sq (n : Int) (h : n * n % 2 = 0) : n % 2 = 0 := by", "means": "For a whole number $n$: if $n \\cdot n$ leaves 0 when divided by 2, then so does $n$.", "paper": "$n^2 \\text{ even} \\to n \\text{ even}$", "step": 1},
+   {"code": "  rcases Int.emod_two_eq n with h0 | h1", "means": "$n$ leaves 0 or 1. Look at each case.", "paper": "even or odd", "step": 2},
+   {"code": "  · exact h0", "means": "If it leaves 0, that is already the goal.", "paper": "$n$ even: done", "step": 2},
+   {"code": "  · simp [Int.mul_emod, h1] at h", "means": "If it leaves 1, then $n \\cdot n$ leaves $1 \\cdot 1 = 1$. But $h$ says 0, so this case can’t happen.", "paper": "$n$ odd $\\Rightarrow n^2$ odd", "step": 8}
+  ],
+  "blank": {"line": 3, "word": "exact", "hint": "It means “this is precisely what was asked for”. Five letters, starts with e."}
+ }
+}

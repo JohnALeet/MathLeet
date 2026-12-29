@@ -503,6 +503,7 @@
     "x^2+(y-2)^2=-3"
    ],
    "move": "Split the constant so the $y$ terms get the 4 they need. Once the squares are alone on the left, compare the number on the right with zero.",
+   "end": "No. Two real squares never add up to a negative number, so $x^2+(y-2)^2=-3$ has no real points.",
    "answers": [],
    "none": true
   }

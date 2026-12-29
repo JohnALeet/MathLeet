@@ -6,17 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; font-src data:; connect-src 'self'">
 <title>Quiz</title>
 <style>/*KATEX*/</style>
-<style>
-:root { color-scheme: light dark; --page:light-dark(#fbfaf6,#12151f); --rule:light-dark(#e8e9f0,#1b2030); --surface:light-dark(#fff,#1a1f2d); --ink:light-dark(#1b1f2a,#eef0f7); --muted:light-dark(#5d6478,#9aa3ba);
-  --line:light-dark(#d9dce7,#2c3347); --accent:light-dark(#1d4fa3,#7eabff); --button:#2459b8; --good:#0aac23; --bad:#dc3c3d; }
+<style>/*THEME*/
+:root { --surface:var(--field); --muted:var(--soft); --line:var(--hair); --accent:var(--pen); --button:var(--pen); }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
-body { margin:0; padding:32px 24px; background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/28px 28px, linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/28px 28px, var(--page); color:var(--ink); font:17px/1.5 ui-rounded, system-ui, sans-serif; }
-main { max-width:760px; margin:auto; } h1 { font-size:22px; margin:0 0 16px; } .muted { color:var(--muted); font-size:15px; }
-section { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 28px; } #problem { font-size:21px; margin:6px 0 14px; }
+body { margin:0; padding:32px 24px; background:var(--bg); color:var(--ink); font:17px/1.5 var(--sans); }
+main { max-width:760px; margin:auto; } h1 { font:400 34px/1.2 var(--serif); margin:0 0 16px; } .muted { color:var(--muted); font-size:15px; }
+section { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px 28px; } #problem { font-size:21px; margin:6px 0 14px; }
 button { font:inherit; font-size:16px; padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
 #options button { display:block; width:100%; text-align:left; font-size:19px; margin-bottom:8px; } #options button[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
 #options .right { border-color:var(--good); } #options .right::after { content:" ✓ " attr(data-tag); font-size:15px; } #options .miss { border-color:var(--bad); } #options .miss::after { content:" ✕ your pick"; font-size:15px; }
-.go { background:var(--button); border-color:var(--button); color:#fff; font-weight:600; } .row { display:flex; gap:8px; align-items:center; margin-top:16px; flex-wrap:wrap; } a { color:var(--accent); } button:disabled { cursor:default; }
+.go { background:var(--button); border-color:var(--button); color:var(--onpen); font-weight:600; } .row { display:flex; gap:8px; align-items:center; margin-top:16px; flex-wrap:wrap; } a { color:var(--accent); } button:disabled { cursor:default; }
 </style>
 </head>
 <body>

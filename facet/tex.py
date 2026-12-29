@@ -80,6 +80,11 @@ def fill(value):
     return walk(value, lambda m: done[(unescape(m[1] or m[2]).strip(), bool(m[1]))])
 
 
+def theme():
+    """The look all pages share (REQ-408). It takes the place of /*THEME*/ in a page."""
+    return (HERE.parent / "home" / "theme.css").read_text(encoding="utf-8")
+
+
 def styles():
     """KaTeX's stylesheet with its fonts inside, so a page needs nothing else."""
     import base64

@@ -50,7 +50,7 @@ The user says what each letter is in the Givens panel on the modes page. It is s
 - Log it as `incomplete` only once they confirm they missed it, not if they just hadn't written it down.
 
 ## Feedback level
-The level is in `data/level` (2 if missing).
+The level is in the file `level` in the settings folder (`MATHLEET_DATA`, otherwise `data/`), 2 if missing.
 1. **Nudge:** only "on track" or "something's off".
 2. **Locate:** the line to recheck, not what is wrong with it.
 3. **Hint:** the kind of mistake, and one leading question.
@@ -92,7 +92,7 @@ The user wants an answer quickly, and the depth only when they ask. For every do
 1. **Show each step as you do it,** with `app/tap.py`. Commands run only once you stop writing. Send each step as its own short message, with nothing between:
    - **First message:** `python3 app/tap.py got FOLDER N`, and inspect its photo and listed close-up. If the ring's center lies between two problems, don't guess: run `python3 app/tap.py which '4 a or 4 b?'` with their real names, and wait. Their answer goes with the same photo.
    - **`read`:** the problem and every line as written, **before you work anything out**. Add `--name '4 b'` with the label on the page, so Ava says which problem she is checking and they can stop her. `--keep K` reuses unchanged lines.
-   - **`judge`:** as soon as the first lines are settled, then the rest: about three lines at a time. Judge every line yourself, also the ones that held last time. Never judge a line to make the screen move. The notes follow the feedback level.
+   - **`judge`:** as soon as the first lines are settled, then the rest: about three lines at a time. Judge every line yourself, also the ones that held last time. Never judge a line to make the screen move. The notes follow the feedback level. When a line that holds uses an identity from `facet/library.json`, add it: `--rule '3 power-rule n=3'` names the line, the identity and which of their pieces plays which part. The page itself shows what changed from line to line.
    - **`done`:** speaks the result, shows it, and builds the quick check page from those lines, so never write that page yourself. For a line to recheck, give two or three `hints` with `--extra`. For a drag, `--show` has the answer.
    - **“Wrong problem”:** run `python3 app/tap.py wrong` instead of finishing or logging anything, then `next`. For unchanged work or an accident use `nothing TEXT --read-photos` after inspection.
    - **Read ahead:** with `--ahead`, the camera keeps a picture in `FOLDER/ahead` when their hand has left the page and there is new writing. Nobody asked for a check, so **say nothing, show nothing, judge nothing and log nothing**, even if you see a mistake. Read the picture, send the problem and lines with `python3 app/tap.py ahead FOLDER K` (written as for `read`; it removes the picture), and wait for the next one with `bin/deskshot --next FOLDER/ahead K+1` in the background. A gesture always goes first: leave the picture until it is answered. After a tap, `got` lists what you read ahead. Compare every line with the new photo, because one sign may have changed, then `read --ahead --keep K` takes over the lines that are the same.
@@ -106,7 +106,7 @@ The user wants an answer quickly, and the depth only when they ask. For every do
 
 ## Show everything: Facet
 Facet is the window that comes up after a gesture: one problem. After a double tap it shows the quick page (see Fast first). After a drag, an explanation, a math question or "show me why" it shows the full page, in all its facets, described here.
-- Write a page in `data/lessons/`. `facet/make_facet.py` starts with the full format, and `facet/examples/` has one of each kind: `check` (their own lines), `factor` and `maclaurin` (an answer), `by_parts` (a mistake), `clock` (mod n), `logic` (T and F).
+- Write a page in `data/lessons/`. `facet/make_facet.py` starts with the full format, and `facet/examples/` has one of each kind: `check` (their own lines), `factor` and `maclaurin` (an answer), `by_parts` (a mistake), `clock` (mod n), `logic` (T and F), `proof` (a proof, with every definition opened and closed).
 - Build it with `python3 facet/make_facet.py data/lessons/NAME.json data/lessons/NAME.html` and open it. It refuses to build if a facet is missing, LaTeX can't be read, a swap changes something outside its box, or Lean says no. Fix the page, never the check. The page speaks, so say only the one-line result aloud yourself. Start the camera again first, so nobody waits.
 - **All math in LaTeX,** between dollar signs. In the equation and the steps, mark each piece with `\p{id}{...}`, so it has the same color everywhere.
 - **Every step, in order.** One idea each, none skipped, even the small ones. Check each yourself. On a check page every line they wrote gets the step that confirms it (`line`), and a step they jumped over is `"skipped": true`. If a line is right but clumsy, say how to write it more carefully in its `notation`.

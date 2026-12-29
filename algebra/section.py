@@ -8,7 +8,8 @@
    "links": [{"to": "1.2", "why"}],                      other sections, and how this one is related to them
    "examples": [{"title", "problem": text, "answers": [{"x": "4"}, ...] all of them, or [] for an expression or a line that is true for every value (and with "none": true for an equation that nothing solves),
                  "steps": [{"do", "kind", "before", "after", "legal", "op", "then", "also"}], "end": one sentence}],     at least 3
-   "starts": [{"problem": text, "lines": [the problem written as math, the first move, the next, ..., the end], "move": what the first move is and why, "answers"}],   at least 6
+   "starts": [{"problem": text, "lines": [the problem written as math, the first move, the next, ..., the end], "move": what the first move is and why, "answers",
+              "end": one sentence with the answer, if the last line of math isn't the whole answer}],   at least 6
    "rewrites": [kinds from algebra/rewrites.py that belong here],   at least 3 if there are any (rewrites.py --list), otherwise []
    "paper": [{"problem": text, "level": easy | medium | exam | contest, "hints": [two, mildest first], "answer": text, "check": the problem as one line, "answers"}],
              a problem without an unknown has "check": [the problem, its answer], two lines that say the same, and no "answers"
@@ -332,6 +333,6 @@ def page(p):
     out["examples"] = [{"title": e["title"], "problem": text(e), "end": e["end"], "steps": [
         {k: s[k] for k in ("kind", "do", "legal", "table")} if s["kind"] in division.KINDS else
         {**{k: s[k] for k in ("do", "kind", "legal", "then", "also", "verb", "about", "pairs", "gains") if k in s}, "before": big(s["before"]), "after": big(s["after"]), **({"op": f"${s['op']}$"} if s.get("op") else {})} for s in e["steps"]]} for e in p["examples"]]
-    out["starts"] = [{"problem": text(s), "move": s["move"], "lines": [big(x) for x in s["lines"]]} for s in p["starts"]]
+    out["starts"] = [{"problem": text(s), "move": s["move"], "lines": [big(x) for x in s["lines"]], **({"end": s["end"]} if s.get("end") else {})} for s in p["starts"]]
     out["paper"] = [{**{k: x[k] for k in ("level", "hints", "answer")}, "problem": text(x), **({"think": [[name, *(escape(t, quote=False) for t in x["think"][k])] for k, name in THINK.items()]} if "think" in x else {})} for x in p["paper"]]
     return out

@@ -1,0 +1,11 @@
+/* The look of every MathLeet page (REQ-408): type, space, hairlines and one ink. The server and the page builders put this file into each page.
+   Plain values, not light-dark(): the graph and the curve read them into a canvas. */
+:root { color-scheme:light dark; --bg:#f4f5f6; --ink:#191c20; --soft:#5c636c; --hair:#191c2017; --edge:#191c2038; --pen:#2446c4; --onpen:#ffffff; --dot:#191c2021; --field:#ffffff; --tint:#191c200a; --good:#157a3c; --bad:#b3362c; --look:#9a4a00; --mark:#a87400;
+  --p1:#1f6fd0; --p2:#c2500f; --p3:#0b8465; --p4:#c0357a; --p5:#6a4ce2; --p6:#7d7200; --serif:"STIX Two Text", "Iowan Old Style", Palatino, Georgia, serif; --sans:-apple-system, system-ui, sans-serif; }
+@media (prefers-color-scheme:dark) { :root { --bg:#111315; --ink:#e9ebed; --soft:#9aa1aa; --hair:#e9ebed1a; --edge:#e9ebed3d; --pen:#a3b8ff; --onpen:#111315; --dot:#e9ebed1f; --field:#181b1e; --tint:#e9ebed0d; --good:#7fd6a4; --bad:#ff9a8a; --look:#ffb27a; --mark:#f0cb7e;
+  --p1:#62b0ff; --p2:#ff9a62; --p3:#5fd9b4; --p4:#f48ac0; --p5:#b9a2ff; --p6:#d9d36a; } }
+html { background:var(--bg); }
+/* The pictures of home/ideas.py carry fixed colors. Here they take the theme's. The marked piece stays gold, because the captions say so. */
+.pic [fill="#f0cb7e"] { fill:var(--mark); } .pic [stroke="#f0cb7e"] { stroke:var(--mark); } .pic [fill="#f0cb7e33"] { fill:color-mix(in srgb,var(--mark) 22%,transparent); } [mathcolor="#f0cb7e"] { color:var(--mark); }
+.pic [fill="#f3eee2"], .pic [fill="#fff"] { fill:var(--ink); } .pic [stroke="#f3eee2"] { stroke:var(--ink); } .pic [fill="#14152a"] { fill:var(--bg); }
+.pic [fill="#9a9db8"] { fill:var(--soft); } .pic [stroke="#9a9db8"] { stroke:var(--soft); } .pic [fill="#8fb8ef"] { fill:var(--pen); } .pic [stroke="#8fb8ef"] { stroke:var(--pen); } .pic [fill="#8fb8ef33"] { fill:color-mix(in srgb,var(--pen) 20%,transparent); }

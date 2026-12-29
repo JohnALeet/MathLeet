@@ -9,6 +9,7 @@ Everything runs on this Mac except Claude, which reads photos and writes lessons
 | Pages | `facet/`, `modes/`, `quiz/`, `drill/`, `plan/` | a JSON file goes in, a checked HTML page comes out |
 | Algebra Reps | `algebra/` | `lines.py` checks lines with numbers, `section.py` checks a lesson, `rewrites.py` makes legal rewrites |
 | Server | `app/server.py` | pages, saved answers, 127.0.0.1 only |
+| App | `launcher/`, `make app` | the MathLeet app: starts the server, shows the menu in the window of `facet/window/`, brings the server back if it stops |
 | Menu | `home/` | the front page, XP and mastery (`xp.py`), memory (`study.py`) |
 | Queue | `plan/ask.py` | what the student asks for in the menu, on its way to Claude and back |
 

@@ -160,6 +160,8 @@ def camera_files(folder, n, note):
 
 def wait_next(live, folder, n):
     folder = folder.resolve()
+    if live.get("saving") and not live.get("unbuilt"):
+        raise SystemExit("that result isn't saved yet: run the same tap.py done again first")
     if (n < 1 or str(folder) != live.get("folder") or live.get("number") != n or
             live.get("stage") != "done" or not live.get("times") or not live["times"][DONE]):
         raise SystemExit("finish that gesture in that folder first")
@@ -173,6 +175,23 @@ def wait_next(live, folder, n):
                 photo.unlink(missing_ok=True)
     camera = ROOT / "bin/deskshot"
     os.execv(camera, [str(camera), "--next", str(folder), str(n + 1)])
+
+
+def retire(live):
+    """A newer tap took the place of this check, so nobody will ask for its photos again. Only the files that the camera made for it."""
+    for suffix in (".jpg", ".close.jpg"):
+        photo = Path(live["folder"]) / f"{live['number']}{suffix}"
+        if live.get("camera", {}).get(suffix) and identity(photo) == live["camera"][suffix]:
+            photo.unlink(missing_ok=True)
+
+
+def tell(**what):
+    """Tell the page server, if it is running."""
+    try:
+        base = (DATA / "server-url").read_text().strip()
+        urllib.request.urlopen(urllib.request.Request(base + "/now", json.dumps(what).encode(), {"X-MathLeet": "1"}), timeout=2).close()
+    except (OSError, ValueError):
+        pass
 
 
 def math(row):
@@ -274,6 +293,25 @@ def judge(live, verdicts):
             if m[3] == "unclear" and not (UNREAD in line["math"] and m[4].strip().endswith("?")):
                 raise SystemExit(f"for line {n}, write {UNREAD} in place of the symbol in read, and end with a question, such as 'Is that sign a plus or a minus?'")
             line.update(status=m[3], note=words(m[4].strip()))
+            if m[3] != "holds":
+                line.pop("rule", None)   # it would say what went wrong
+
+
+def name_rules(live, rules):
+    """'3 power-rule n=3': the identity a line uses, and which of their pieces plays which part."""
+    library = json.loads((ROOT / "facet" / "library.json").read_text(encoding="utf-8"))
+    for r in rules or []:
+        m = re.fullmatch(r"(\d+)\s+([\w-]+)((?:\s+\w+=\S+)*)", r.strip())
+        if not m or not 1 <= int(m[1]) <= len(live["lines"]):
+            raise SystemExit(f"write a rule as '3 power-rule n=3': the line, its name in library.json and the pieces, not {r!r}")
+        line, fit = live["lines"][int(m[1]) - 1], dict(x.split("=", 1) for x in m[3].split())
+        if m[2] not in library:
+            raise SystemExit(f"{m[2]} is not in library.json. Leave it out, or add it there first")
+        if line["status"] != "holds":
+            raise SystemExit(f"line {m[1]} doesn't hold, so its rule would give the mistake away. Put it in a hint")
+        if unknown := set(fit) - set(library[m[2]]["pieces"]):
+            raise SystemExit(f"{m[2]} has no piece {', '.join(sorted(unknown))}: it has {', '.join(library[m[2]]['pieces'])}")
+        line["rule"] = {"id": m[2], "fit": {k: words(v) for k, v in fit.items()}}
 
 
 if sys.argv[1:2] == ["--preview"]:  # detached so read returns while the label is spoken
@@ -294,7 +332,9 @@ p.add_argument("--name")
 p.add_argument("--keep", type=int, default=0)
 p.add_argument("--ahead", action="store_true", help="--keep counts lines that were read ahead")
 commands.add_parser("ask", help="ask about the boxed symbol in the problem").add_argument("question")
-commands.add_parser("judge").add_argument("verdicts", nargs="+")
+p = commands.add_parser("judge")
+p.add_argument("verdicts", nargs="+")
+p.add_argument("--rule", action="append", help="the identity a line that holds uses, such as '3 power-rule n=3'")
 p = commands.add_parser("stuck")
 p.add_argument("question")
 p.add_argument("--when", required=True, choices=("blank", "restated", "started"))
@@ -317,6 +357,7 @@ a = parser.parse_args()
 if a.command == "times":
     report()
     raise SystemExit
+asked_for = load().get("at")   # the check this command is about: another tap may come while its text is still being written
 typed = sys.stdin.read() if a.command in ("read", "ahead") or getattr(a, "extra", False) else ""   # before the lock, or a slow writer blocks "wrong"
 # A wrong-problem report during typesetting must not be overwritten by that read.
 DATA.mkdir(parents=True, exist_ok=True)
@@ -333,6 +374,8 @@ if a.command == "ahead":   # never touches the check on the screen
 state_lock = (DATA / "tap-state.lock").open("a")
 fcntl.flock(state_lock, fcntl.LOCK_EX)  # released at exit or exec of --next
 live = load()
+if typed and live.get("at") != asked_for:
+    raise SystemExit("a newer tap has replaced that check, so nothing was saved: run tap.py got for the new one")
 if live.get("awaiting") and a.command in ("next", "got"):   # a new double tap is an answer too
     newer = a.number > live["number"] or str(a.folder.resolve()) != live["folder"] if a.command == "got" else (a.folder / f"{a.number + 1}.txt").exists()
     if not newer:
@@ -353,6 +396,8 @@ if a.command == "got":
     before = {k: live[k] for k in ("problem", "lines", "page") if k in live} if live.get("lines") else live.get("before", {})
     save({"shot": f"{a.folder.name}/{a.number}", "folder": str(a.folder), "stage": "reading", "at": now, "before": before, "stopped": live["at"] if live.get("cancelled") else live.get("stopped"),
           "number": a.number, "drag": bool(re.search(r"marks the (?:piece|steps)", note)), "camera": camera_files(a.folder, a.number, note), "times": [float(stamp[1]) if stamp else 0, now, 0, 0, 0]})
+    if (live.get("folder"), live.get("number")) != (str(a.folder), a.number) and (live.get("awaiting") or live.get("cancelled")):
+        retire(live)
     requests.helped()
     print(note.strip())
     if "small pink ring" in note:
@@ -381,6 +426,8 @@ if not live.get("shot"):
     raise SystemExit("run tap.py got FOLDER N first")
 if live.get("cancelled"):
     raise SystemExit("this check was stopped; wait for the next tap")
+if a.command != "done":   # anything else changes the check, so its result is new again
+    live.pop("saving", None)
 if a.command == "which":
     if live.get("stage") != "reading":
         raise SystemExit("use which for an unresolved tap before read")
@@ -406,6 +453,7 @@ elif a.command in ("nothing", "wrong"):
     if a.command == "nothing" and a.read_photos and "times" in live and not live["times"][READ]:
         live["times"][READ] = time.time()
     finished(live)
+    tell(read=live["shot"])
     speak(a.text)
 elif a.command == "read":
     rows = [r for r in typed.splitlines() if r.strip()]
@@ -417,7 +465,7 @@ elif a.command == "read":
     lines = [x["math"] for x in old[:a.keep]] + [math(r) for r in rows[1:]]
     live.update(stage="checking", problem=math(rows[0]), lines=[{"math": m, "status": None, "note": ""} for m in lines])
     requests.helped()
-    for key in ("show", "status", "page", "stuck"):
+    for key in ("show", "status", "page", "stuck", "unbuilt"):
         live.pop(key, None)
     live.pop("awaiting", None)
     label = (a.name or "").strip().rstrip(".")
@@ -426,6 +474,7 @@ elif a.command == "read":
         live["times"][READ] = live["times"][READ] or time.time()
         live["times"][DONE] = 0
     save(live)
+    tell(read=live["shot"])   # the open screen keeps the picture it has; the server lets go of it
     if label and len(label) <= 40 and len(label.split()) <= 5 and "[[" not in label and UNREAD not in live["problem"]:
         subprocess.Popen([sys.executable, __file__, "--preview", str(live["at"]), "Checking " + label + "."],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
@@ -495,6 +544,7 @@ elif not live.get("lines"):
     raise SystemExit("run tap.py read first. If nothing is written under the problem, ask how to start: tap.py stuck")
 elif a.command == "judge":
     judge(live, a.verdicts)
+    name_rules(live, a.rule)
     typeset(live)
     if "times" in live and not live["times"][JUDGED] and any(x["status"] in ("holds", "recheck") for x in live["lines"]):
         live["times"][JUDGED] = time.time()
@@ -502,7 +552,8 @@ elif a.command == "judge":
     left = [str(n) for n, x in enumerate(live["lines"], 1) if not x["status"]]
     print("still to judge: " + ", ".join(left) if left else "every line is judged")
 else:
-    again = live.get("unbuilt", False)   # the result was heard already, and only its page is missing
+    saving = live.get("saving")   # set until everything is saved, so an interrupted done can be run again
+    again = live.get("unbuilt", False) or bool(saving)
     if live["stage"] == "done" and not again:
         raise SystemExit("that check has already finished")
     left = [str(n) for n, x in enumerate(live["lines"], 1) if not x["status"]]
@@ -516,16 +567,19 @@ else:
     if "look" in extra:
         from make_facet import check_look
         check_look(extra["look"], status, live["lines"])
-    show, say = a.show or a.say, lead(result_kind(live, status), a.say)
+    show, say = a.show or a.say, saving["say"] if saving else lead(result_kind(live, status), a.say)
     for line in live["lines"]:   # a question is always asked, also when the result forgets it
         if line["status"] == "unclear":
             question = html.unescape(line["note"])
             show, say = (t if question in t else f"{t} {question}" for t in (show, say))
-    live.update(stage="done", status=status, show=words(show))
+    saving = saving or {"say": say, "heard": False}
+    live.update(stage="done", status=status, show=words(show), saving=saving)
     typeset(live)
     save(live)   # on the screen first, then aloud, then the page
-    if not again:
+    if not saving["heard"]:
         speak(say)
+        saving["heard"] = True
+        save(live)
     page = DATA / "lessons" / f"{a.name}.json"
     page.parent.mkdir(parents=True, exist_ok=True)
     item = {"math": live["problem"], "status": status, "skill": a.skill, "here": True, "note": {"holds": "every line holds", "recheck": "one line needs another look", "open": "holds so far, not finished", "unclear": "one symbol is hard to read, so its line isn’t judged yet"}[status],
@@ -554,20 +608,22 @@ else:
     sys.path.insert(0, str(ROOT / "home"))
     import xp
     key = xp.same(item["math"])
-    first = status == "holds" and key not in xp.read(DATA / "solved.json", {})
+    # Kept for a second try, which would find this problem among the solved ones already.
+    first = saving.setdefault("first", status == "holds" and key not in xp.read(DATA / "solved.json", {}))
     live["page"] = f"data/lessons/{a.name}.html"
     live.pop("unbuilt", None)
     finished(live)   # before anything is counted: from here on it can't be stopped any more
     make_facet.collect([item], page)
     count_next_tap(live)
     if status in ("holds", "recheck"):
-        # One dated result per finished check, even when the same page name is reused.
-        with (DATA / "paper-checks.jsonl").open("a", encoding="utf-8") as checks:
-            checks.write(json.dumps({"at": time.time() * 1000, "skill": a.skill.strip().lower(), "what": key,
-                                     "ok": status == "holds", "first": first}) + "\n")
-    try:   # the page is ready: the open screen offers it
-        base = (DATA / "server-url").read_text().strip()
-        urllib.request.urlopen(urllib.request.Request(base + "/now", json.dumps({"page": live["page"], "shot": live["shot"]}).encode(), {"X-MathLeet": "1"}), timeout=2).close()
-    except (OSError, ValueError):
-        pass
+        # One dated result per finished check, even when the same page name is reused, or done had to be run twice.
+        kept = DATA / "paper-checks.jsonl"
+        if f'"check": {json.dumps(live["at"])}}}' not in (kept.read_text(encoding="utf-8") if kept.exists() else ""):
+            with kept.open("a", encoding="utf-8") as checks:
+                checks.write(json.dumps({"at": time.time() * 1000, "skill": a.skill.strip().lower(), "what": key,
+                                         "ok": status == "holds", "first": first, "check": live["at"]}) + "\n")
+    live.pop("saving")
+    if load().get("at") == live["at"]:
+        save(live)
+    tell(page=live["page"], shot=live["shot"])   # the page is ready: the open screen offers it
     print(live["page"])

@@ -23,7 +23,7 @@
   ],
   "without": "You might find an input that works well and still have no way to tell whether another input works better."
  },
- "idea": "\\p{a}{a}\\p{s}{(x-h)^2}+\\p{k}{k}",
+ "idea": "\\p{f}{f(x)}=\\p{a}{a}\\p{s}{(x-h)^2}+\\p{k}{k}",
  "inwords": "A real square is never negative. If $a>0$, you add to $k$ or leave it alone. If $a<0$, you subtract from $k$ or leave it alone. At $x=h$ the square is zero, so the value is $k$ if that input is allowed. Over all real inputs, a positive $a$ gives a smallest value and no largest; a negative $a$ gives a largest value and no smallest. The square can grow as large as you like.",
  "pieces": [
   {
@@ -49,6 +49,12 @@
    "tex": "\\p{k}{k}",
    "name": "the value at the turn",
    "means": "This is what remains when the square is zero."
+  },
+  {
+   "id": "f",
+   "tex": "\\p{f}{f(x)}",
+   "name": "the quadratic",
+   "means": "The whole rule you start from. You need it for the height: $x^2$ and $x^2+7$ both turn at $x=0$, one at $0$ and the other at $7$."
   }
  ],
  "ladder": [
@@ -61,6 +67,7 @@
   },
   {
    "from": [
+    "f",
     "h",
     "s",
     "a"
@@ -72,6 +79,7 @@
  "back": [
   {
    "from": [
+    "f",
     "k",
     "a"
    ],

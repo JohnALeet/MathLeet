@@ -22,20 +22,44 @@ HELP_TTL = 120    # no student should be waiting on a missing reply for a whole 
 STUCK = 15 * 60   # a session that ended while writing leaves its request behind, so it is handed out again
 
 
-def change(edit):
-    """Read the requests, let `edit` change them, and save. The menu and Claude may both do this at once."""
+class Damaged(Exception):
+    """The requests can't be read. The file is left alone, so that it can be mended."""
+    def __str__(self):
+        return f"{DATA / 'study-requests.json'} can't be read, so nothing was changed. Mend it, or move it away to start a new list."
+
+
+def saved():
+    try:
+        rows = json.loads((DATA / "study-requests.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError) as e:
+        raise Damaged from e
+    if not isinstance(rows, list):
+        raise Damaged
+    return rows
+
+
+def change(edit, needed=False):
+    """Read the requests, let `edit` change them, and save. The menu and Claude may both do this at once.
+    If they can't be read, a check goes on as if there were none, but nothing is saved. needed: `edit` is no use without them."""
     DATA.mkdir(parents=True, exist_ok=True)
     with open(DATA / "study.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         path = DATA / "study-requests.json"
+        damaged = None
         try:
-            rows = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            rows = []
+            rows = saved()
+        except Damaged as e:
+            if needed:
+                raise
+            rows, damaged = [], e
         before = [r.copy() for r in rows]
         result = edit(rows)
         if before == rows:
             return result
+        if damaged:
+            raise damaged
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         temp.replace(path)
@@ -177,7 +201,7 @@ def take():
             if r["status"] == "waiting" or (r["status"] == "working" and time.time() - r["since"] > STUCK):
                 r.update(status="working", since=time.time())
                 return dict(r)
-    return change(edit)
+    return change(edit, needed=True)
 
 
 def finish(id_, **what):
@@ -186,7 +210,7 @@ def finish(id_, **what):
             if r["id"] == id_:
                 r.update(what)
                 return True
-    if not change(edit):
+    if not change(edit, needed=True):
         raise SystemExit(f"no request {id_}")
 
 
@@ -202,14 +226,13 @@ def helped():
 def status(limit=4, all_=False):
     """What the menu shows."""
     try:
-        rows = json.loads((DATA / "study-requests.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        rows = saved()
+    except Damaged:
         rows = []
     return {"listening": listening() or any(r["status"] == "working" and r["topic"].lower() not in HELP for r in rows), "requests": [{k: r.get(k) for k in ("id", "topic", "status", "plan", "why")} for r in [r for r in rows[::-1] if all_ or r["topic"].lower() not in HELP][:limit]]}
 
 
-if __name__ == "__main__":
-    a = sys.argv[1:]
+def main(a):
     if a == ["wait"]:
         beat = DATA / "study-listening"
         DATA.mkdir(parents=True, exist_ok=True)
@@ -240,6 +263,14 @@ if __name__ == "__main__":
     elif a[:1] == ["sorry"] and len(a) == 3 and a[1].isdigit():
         finish(int(a[1]), status="sorry", why=a[2])
     elif a == ["list"]:
+        saved()   # says so when they can't be read
         print(json.dumps(status(None)["requests"], ensure_ascii=False, indent=1))
     else:
         raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except Damaged as e:
+        raise SystemExit(str(e))
