@@ -89,6 +89,9 @@ def theme():
     return (HERE.parent / "home" / "theme.css").read_text(encoding="utf-8")
 
 
+TABS = (("learn", "Learn"), ("practice", "Practice"), ("lookup", "Look up"), ("me", "Me"))   # the four places on the menu
+
+
 def dress(page):
     """Put the shared look into a page: the theme, the mark beside the name, and the small drawing it asked for (REQ-412)."""
     sys.path.insert(0, str(HERE.parent / "home"))
@@ -97,7 +100,7 @@ def dress(page):
     finally:
         sys.path.pop(0)
     name = (HERE.parent / "home" / "mark.svg").read_text(encoding="utf-8").strip() + 'MathLeet<i aria-hidden="true">1337 = 7 · 191</i>'
-    page = page.replace("/*THEME*/", theme()).replace("<!--MARK-->", name)
+    page = page.replace("/*THEME*/", theme()).replace("<!--MARK-->", name).replace("<!--NAV-->", "".join(f'<a href="/#{to}">{text}</a>' for to, text in TABS))
     return re.sub(r"<!--FIGURE (\w+)-->", lambda m: figure(m[1]), page)
 
 

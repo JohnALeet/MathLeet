@@ -562,6 +562,10 @@ else:
     if not re.fullmatch(r"[\w-]+", a.name):
         raise SystemExit("name the page with letters, digits and dashes")
     extra = json.loads(typed) if a.extra else {}
+    about = extra.get("about") or []   # the formulas this problem is about, for the question after it holds (REQ-414)
+    known = json.loads((ROOT / "facet" / "library.json").read_text(encoding="utf-8")) if about else {}
+    if not isinstance(about, list) or any(x not in known for x in about):
+        raise SystemExit(f"about must be a list of names from facet/library.json: {', '.join(known)}")
     states = {x["status"] for x in live["lines"]}
     status = next((s for s in ("recheck", "unclear") if s in states), "open" if a.unfinished or "open" in states else "holds")
     if "look" in extra:
@@ -592,7 +596,7 @@ else:
             os.link(library, draft.with_name(library.name))
         fcntl.flock(state_lock, fcntl.LOCK_UN)
         draft.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(show)}</p>", "say": say},
-                                    "work": {"items": [item]}}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                    "work": {"items": [item]}, **({"about": about} if about else {})}, ensure_ascii=False, indent=1), encoding="utf-8")
         built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(draft), str(draft.with_suffix(".html"))], capture_output=True, text=True)
         fcntl.flock(state_lock, fcntl.LOCK_EX)
         current = load()

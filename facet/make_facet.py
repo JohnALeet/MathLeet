@@ -359,7 +359,7 @@ def brief_card(item, n, folder):
 
 def library_cards(names, library, symbols):
     """The equations behind a problem, each with its pieces explained. A piece is named EQUATION:PIECE so that a and a in two equations don't mix."""
-    cards = []
+    cards, confused = [], read("confused.json")
     for name in names:
         need(name in library, f"{name} is not in library.json: add it, with every piece")
         e = library[name]
@@ -370,8 +370,15 @@ def library_cards(names, library, symbols):
             need(link in library, f"{name} links to {link}, which is not in library.json")
         cards.append({**e, "id": name, "equation": marked, "links": [[link, library[link]["title"], why] for link, why in e.get("links", [])],
                       "pieces": [{"id": f"{name}:{part}", "tex": f"${sign}$", "what": what, "get": get, "role": role, "here": here[part]} for part, (sign, what, get, role) in e["pieces"].items()],
-                      "path": path(name, library)[:-1]})
+                      "path": path(name, library)[:-1], "from": [[n, library[n]["title"]] for n in e["needs"]], "to": [[n, x["title"]] for n, x in library.items() if name in x["needs"]],
+                      "confused": mixed_up(confused[name], library) if name in confused else None})
     return cards
+
+
+def mixed_up(entry, library):
+    """What a formula is easily confused with (REQ-417): another one here, or something by its own name, and how to tell them apart."""
+    other, tell = entry
+    return [other if other in library else None, library[other]["title"] if other in library else other, tell]
 
 
 def path(name, library, above=()):
@@ -631,7 +638,7 @@ def write(lesson, out):
 
 
 def ensure_library(every):
-    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")] + tex.LOOK
+    sources = [HERE / name for name in ("library.json", "confused.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")] + tex.LOOK
     if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
         make_library(every)
 

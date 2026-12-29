@@ -29,6 +29,9 @@ nav { display:flex; flex-wrap:wrap; gap:4px 26px; align-items:baseline; font-siz
 #lastOne [data-sym] { --k:var(--s0); transition:background .15s, opacity .15s; } #liveEq [data-sym] { display:inline-block; padding-bottom:2px; border-bottom:2px solid var(--k); cursor:default; } #lastOne [data-sym].lit { background:color-mix(in srgb,var(--k) 24%,transparent); border-radius:4px; }
 #liveWords { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:12px; } #liveWords button { border:0; border-bottom:2px solid var(--k); border-radius:0; padding:5px 2px; font-weight:400; color:var(--ink); } #liveSay { min-height:4.6em; margin-top:14px; color:var(--soft); } #livePlot { width:100%; display:block; overflow:visible; } #livePlot g[data-sym] { transition:opacity .15s; } #lastOne.on #livePlot g[data-sym]:not(.lit) { opacity:.2; }
 .cols { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:52px 72px; margin-top:56px; } .cols > div { display:grid; gap:44px; align-content:start; min-width:0; } .head { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding-bottom:10px; border-bottom:1px solid var(--line); } .head span, .head button { font-weight:400; color:var(--soft); font-size:14px; }
+#today { margin-top:52px; } #today .head { position:relative; } #today .head::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--pen); transform:scaleX(var(--done,0)); transform-origin:0 0; transition:transform 1.2s ease; }
+#todayRows > * { display:grid; grid-template-columns:112px minmax(0,1fr) auto; gap:16px; align-items:baseline; width:100%; text-align:left; padding:15px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; color:var(--ink); text-decoration:none; font-weight:400; font-size:16px; } #todayRows > * * { pointer-events:none; } #todayRows i { font:400 15px var(--sans); color:var(--soft); } #todayRows b { display:block; font:400 21px/1.35 var(--serif); overflow-wrap:anywhere; transition:color .15s; } #todayRows small { display:block; font-size:14px; color:var(--soft); margin-top:2px; } #todayRows .to { color:var(--soft); transition:transform .2s, color .15s; } #todayRows > :not(.done):hover :is(b, .to) { color:var(--pen); } #todayRows > :not(.done):hover .to { transform:translateX(4px); } #todayRows .done :is(b, .to) { color:var(--soft); }
+#toolRow { display:flex; justify-content:space-between; gap:20px; align-items:baseline; margin-top:22px; } #toolRow #pins { padding:0; } #desk { margin-top:34px; } #desk .view { margin:18px 0 12px; } .quiet { margin-top:16px; gap:22px; } .quiet > *, .quiet > button:hover { color:var(--soft); text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:4px; font-size:15px; font-weight:400; } .quiet > :hover { color:var(--ink); } #paper:not(.is-on) h2 { display:none; }
 .course { display:grid; gap:4px; padding:14px 0; border-bottom:1px solid var(--line); } .course:last-child { border:0; } .course b { font-weight:500; } .meter { height:2px; background:var(--line); overflow:hidden; } .meter i { display:block; height:100%; background:var(--pen); transition:width .5s; } .course .meter { margin-top:8px; }
 #pins { display:flex; flex-wrap:wrap; gap:4px 22px; padding-top:12px; } #pins > span { display:inline-flex; gap:8px; align-items:baseline; } #pins a, #pins .tool { color:var(--soft); text-decoration:none; padding:5px 0; border:0; font-weight:400; font-size:15px; } #pins a:hover, #pins .tool:hover { color:var(--ink); }
 .stats3 { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:12px; padding-top:14px; } .stats3 b { display:block; font:400 32px/1.1 var(--serif); } .stats3 span { font-size:14px; color:var(--soft); } .stats { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:14px; color:var(--soft); padding-top:10px; } .stats b { color:var(--ink); font-weight:500; }
@@ -62,39 +65,31 @@ math { font-size:1.1em; } summary { cursor:pointer; color:var(--soft); font-size
 #visitors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } #visitors button { border:1px solid transparent; border-radius:11px; padding:10px; text-align:center; line-height:1.3; } #visitors button:hover, #visitors [aria-expanded=true] { border-color:var(--edge); } #visitors svg { display:block; height:130px; margin:0 auto 8px; max-width:100%; overflow:visible; } #visitors small { display:block; font-weight:400; color:var(--soft); font-size:14px; } #talk { padding:14px 0; display:grid; gap:10px; justify-items:start; } #talk p { max-width:68ch; } #talk .ask { font:400 21px/1.4 var(--serif); }
 #chapters { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:0 32px; grid-auto-flow:dense; } #chapters > button { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; align-content:start; text-align:left; border:0; border-radius:0; padding:14px 0; font-weight:400; white-space:normal; line-height:1.3; } #chapters b { font:400 23px/1 var(--serif); grid-row:span 2; min-width:26px; } #chapters .meter { grid-column:1/-1; margin-top:8px; } #chapters [aria-expanded=true] { color:var(--pen); }
 #sections { grid-column:1/-1; border-left:2px solid var(--pen); padding:8px 0 8px 22px; margin:8px 0 18px; display:grid; } #sections h3 { margin-bottom:8px; } #sections .wanted { outline:2px solid var(--pen); outline-offset:6px; border-radius:4px; }
-/* A night scene of its own, in Explore */
+/* A night scene of its own, in Learn */
 #cosmos { --ink:#f3eee2; --gold:#f0cb7e; color-scheme:dark; color:var(--ink); position:relative; overflow:hidden; background:#05050c; border-radius:12px; padding:24px 20px 30px; display:grid; justify-items:center; text-align:center; grid-column:span 12; } #cosmos > * { position:relative; } #sky { position:absolute !important; inset:0; width:100%; height:100%; } #heavens { height:clamp(150px,27vh,270px); } #hands { width:min(100%,400px); display:block; overflow:visible; } #step { max-width:460px; min-height:176px; } #step h2 { color:var(--gold); margin-bottom:8px; } #step p { text-wrap:balance; } #stepEq { font:italic 400 23px/1.5 var(--serif); color:#bfe0ff; } #stepEq sub, #stepEq sup { font-size:.65em; line-height:0; }
 #hands .edge { fill:none; stroke:#8d9be8; stroke-linecap:round; stroke-linejoin:round; } #hands .skin { fill:none; stroke:#0c0d22; stroke-linecap:round; stroke-linejoin:round; } #hands .bone { fill:none; stroke:#bfe0ff; stroke-opacity:.45; stroke-width:1.3; } #hands .joint { fill:#dcecff; } #hands .tip { cursor:pointer; opacity:.35; transition:opacity .5s; } #hands .tip.lit { opacity:1; } #hands .tip:focus { outline:none; }
 #hands .glow { fill:url(#spark); transition:r .4s; } #hands .star { fill:#fff6dc; } #hands .tip text { font:600 14px system-ui, sans-serif; fill:var(--gold); text-anchor:middle; } #hands .tip:hover .glow, #hands .tip[aria-pressed=true] .glow { r:27px; } #hands .tip[aria-pressed=true] text { fill:#fff; } #hands .tip:focus-visible .ring { stroke:var(--gold); stroke-width:2.5; } #hands .ring { fill:transparent; }
 .lids { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; } .headg { transform-origin:100px 165px; animation:nod 5s ease-in-out infinite; } .coach.hop { animation:hop .5s; } .talk .mouth { transform-box:fill-box; transform-origin:center; animation:talk .22s infinite alternate; }
 @keyframes blink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.08); } } @keyframes wave { 50% { transform:rotate(7deg); } } @keyframes nod { 50% { transform:rotate(-2.5deg); } } @keyframes talk { to { transform:scaleY(1.7); } } @keyframes zap { 0%,58%,72% { opacity:1; } 52%,66%,80% { opacity:.15; } } @keyframes drop { 0%,70%,100% { transform:none; } 78% { transform:translateY(-20px) rotate(-8deg); } 86% { transform:none; } 91% { transform:translateY(-7px); } 96% { transform:none; } } @keyframes trace { 0% { stroke-dashoffset:100; } 45%,85% { stroke-dashoffset:0; } 100% { stroke-dashoffset:-100; } } @keyframes hop { 40% { transform:translateY(-14px); } } @keyframes pulse { 50% { opacity:.25; } }
 @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
-body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox) { display:none; } @media (min-width:901px) and (max-width:1390px) { body[data-at=explore] { padding-left:146px; } }   /* the duck lives in Explore, and needs room for his laptop */
+body:not([data-at=learn]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox) { display:none; } @media (min-width:901px) and (max-width:1390px) { body[data-at=learn] { padding-left:146px; } }   /* the duck lives in Learn, and needs room for his laptop */
 @media (max-width:900px) { .grid { grid-template-columns:minmax(0,1fr); } .grid > * { grid-column:1/-1 !important; } }
-@media (max-width:760px) { body { padding:20px 20px 60px; } .now { padding:40px 0 34px; } #curve { position:static; width:100%; height:170px; margin-bottom:14px; -webkit-mask:none; mask:none; } .cols, #lastOne .both, .plan { grid-template-columns:minmax(0,1fr); } .cols { gap:44px; } #visitors { grid-template-columns:repeat(2,minmax(0,1fr)); } #suggest .first { grid-template-columns:minmax(0,1fr); } #suggest .first .words { order:0; } #found [role=option] { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:760px) { body { padding:20px 20px 60px; } nav { gap:4px 15px; } .now { padding:40px 0 34px; } #curve { position:static; width:100%; height:170px; margin-bottom:14px; -webkit-mask:none; mask:none; } .cols, #lastOne .both, .plan { grid-template-columns:minmax(0,1fr); } .cols { gap:44px; } #visitors { grid-template-columns:repeat(2,minmax(0,1fr)); } #suggest .first { grid-template-columns:minmax(0,1fr); } #suggest .first .words { order:0; } #found [role=option] { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:560px) { #guide thead { display:none; } #guide tr, #guide th, #guide td { display:block; border:0; padding:3px 0; } #guide tr { padding:12px 0; border-bottom:1px solid var(--line); } #guide td::before { content:attr(data-l) ": "; color:var(--soft); } .set { grid-template-columns:minmax(0,1fr); } .off { padding:14px; } .view { aspect-ratio:auto; } #suggest .less { grid-template-columns:minmax(0,1fr); } #paper { grid-template-columns:minmax(0,1fr); justify-items:start; } }
 </style>
 </head>
 <body>
 <main>
-<nav class="mast" aria-label="Main menu"><a id="logo" class="logo" href="#home" data-to="home"><!--MARK--></a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Guide</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav><p id="lost" role="alert" hidden>I’ve lost touch with MathLeet. Close it and open it again.</p>
+<nav class="mast" aria-label="Main menu"><a id="logo" class="logo" href="#home" data-to="home"><!--MARK--></a><a href="#learn" data-to="learn">Learn</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#me" data-to="me">Me</a></nav><p id="lost" role="alert" hidden>I’ve lost touch with MathLeet. Close it and open it again.</p>
 <div data-view="home">
 <section class="now" aria-label="Where you are"><canvas id="curve" role="img" aria-label="A sine wave, and a drawing of it that gains one term for each thing you finish today"></canvas>
   <p id="date"></p><div class="mine" id="mine"></div>
-  <div id="paper"><button class="go" id="paperGo">Start</button><div><h2>Work on paper</h2><p id="paperSay" aria-live="polite">Write as usual. Double tap your page when you want it checked.</p></div></div>
+  <div id="paper"><button class="go" id="paperGo">Work on paper</button><div><h2>Work on paper</h2><p id="paperSay" aria-live="polite">Write as usual. Double tap your page when you want it checked.</p></div></div>
+  <p class="row quiet"><a id="lastCheck" href="/mypage" hidden>See the last check</a><button class="bare" id="seeDesk" aria-expanded="false" aria-controls="desk">Line up your page</button></p>
   <p id="curveSays" role="status"></p></section>
 <form id="topicForm" role="search"><input id="topic" maxlength="200" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found" aria-label="Find a tool, lesson, equation or sign, or name a topic to learn" placeholder="Find anything, or name a topic to learn"><kbd aria-hidden="true">⌘K</kbd><div id="found" role="listbox" aria-label="What I found" hidden></div></form>
 <div id="asked" class="rows" aria-live="polite"></div>
-<section id="lastOne" aria-labelledby="liveTitle" hidden><div class="head"><h2 id="liveTitle"></h2><a class="small muted" id="liveOpen">Every step</a></div><div class="both"><div><div id="liveEq" data-nojargon></div><div id="liveWords"></div><p id="liveSay" aria-live="polite"></p></div><svg id="livePlot" viewBox="0 0 400 260" role="img" aria-label="The same pieces in a picture"></svg></div></section>
-<div class="cols">
-  <div><section id="nextUp" aria-labelledby="nextTitle"><div class="head"><h2 id="nextTitle">What to study next</h2></div><div id="suggest"></div></section>
-    <section id="exam" hidden></section></div>
-  <div><section><div class="head"><h2>Courses</h2><span id="examIn"></span></div><div id="courses"></div></section>
-    <section><div class="head"><h2>Your tools</h2><button class="bare" id="editPins" aria-pressed="false">Edit</button></div><div id="pins"></div></section>
-    <section id="right"><div class="head"><h2>Right answers</h2></div><div class="stats3"><div><b id="rWeek">0</b><span>this week</span></div><div><b id="rBefore">0</b><span>last week</span></div><div><b id="rMonth">0</b><span>last 30 days</span></div></div><p class="muted small" id="rNote"></p><div class="stats" id="stats" hidden><span><b id="streak">0</b> day streak</span><span><b id="todayN">0</b> reps today</span><span><b id="dueN">0</b> cards due</span></div></section></div>
-</div>
-<details id="more"><summary>More: desk preview, modules and activity</summary><div class="grid">
-  <section class="card w7"><h2>Your desk</h2>
+<section id="desk" hidden><div class="head"><h2>Your desk</h2><button class="bare" id="hideDesk">Close</button></div>
     <div class="view"><video id="video" autoplay muted playsinline hidden></video><div class="frame" id="frame" hidden></div><span class="live" id="live" hidden>Live</span><span class="hint" id="hint" hidden></span>
       <div class="off" id="off"><svg class="euclid" viewBox="0 0 260 220" role="img" aria-label="Euclid, drawing a triangle with a compass">
 <g stroke="#2c2733" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -110,37 +105,55 @@ body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox)
     <div class="row" id="camBar" hidden><button id="camOff">Turn off</button><button id="flip">Turn picture around</button><select id="cams" class="btn" aria-label="Camera"></select></div>
     <div class="row end"><span class="muted small">Ask your coach:</span><button class="chip" data-copy="/desk">/desk</button><button class="chip" data-copy="/check">/check</button><button class="chip" data-copy="/legal">/legal</button><button class="chip" data-copy="/explain">/explain</button><button class="chip" data-copy="/problem">/problem</button></div>
   </section>
-  <section class="card w5" id="nextCard"><h2>Next module</h2><div id="next" class="row" style="flex-direction:column;align-items:flex-start"></div><div id="todo"></div></section>
-  <section class="card w12"><h2>Last 14 days</h2><div class="bars" id="bars" role="img"></div><div class="axis small muted"><span id="from"></span><span>Today</span></div><p class="small muted" id="barNote">Timed reps and quiz answers. Hover a bar for its count.</p></section>
-</div></details>
+<section id="today" aria-labelledby="todayTitle"><div class="head"><h2 id="todayTitle">Today</h2><span id="todaySays"></span></div><div id="todayRows" data-nojargon></div></section>
+<section id="toolRow"><div id="pins"></div><button class="bare" id="editPins" aria-pressed="false">Edit</button></section>
+<section id="lastOne" aria-labelledby="liveTitle" hidden><div class="head"><h2 id="liveTitle"></h2><a class="small muted" id="liveOpen">Every step</a></div><div class="both"><div><div id="liveEq" data-nojargon></div><div id="liveWords"></div><p id="liveSay" aria-live="polite"></p></div><svg id="livePlot" viewBox="0 0 400 260" role="img" aria-label="The same pieces in a picture"></svg></div></section>
+
+
+
 </div>
-<div data-view="practice" hidden><!--FIGURE fibonacci--><header class="top"><h1>Practice</h1><p class="muted">Get faster at what you know, and fix the slips that keep coming back.</p></header><div class="grid">
-  <section class="card w12" id="myweek"><div class="row"><div><h2>My week</h2><p class="muted" id="myweekSays"></p></div><a class="btn go" id="myweekGo" href="/myweek">Start</a></div></section>
-  <section class="card w12" id="algebra"><div><h2>Algebra Reps</h2><p class="muted">Pick a chapter, then a section. Each one shows you how, gets you started, and has you practice until it sticks.</p></div><div class="row"><a class="btn" href="/rewrites">Legal rewrites, all kinds mixed</a></div><div id="chapters"></div></section>
-  <section class="card w7" id="practiceCard"><h2>Reps and quizzes</h2><div id="practice" style="display:contents"></div></section>
-  <section class="card w5" id="slips"><h2>What trips you up</h2><div id="kinds" style="display:contents"></div></section>
-  <section class="card w7" id="quick"><h2>Quick card</h2><button class="flip3" id="card" aria-label="Flashcard: press to flip"><span class="inner"><span class="face" id="front"></span><span class="face back" id="back"></span></span></button><div class="row" id="grade" style="visibility:hidden"><button id="again">Again</button><button class="go" id="got">Got it</button></div></section>
-  <section class="card w5" id="week"><h2>Weekly quiz</h2><div id="weekly" class="row"></div></section>
-</div></div>
-<div data-view="lookup" hidden><!--FIGURE pythagoras--><header class="top"><h1>Look up</h1><p class="muted">Find a formula, a sign or a word.</p></header><div class="grid">
-  <section class="card w6"><h2>Equations</h2><p>Every formula here: its pieces, when it holds and what it’s for.</p><p class="muted">Use it when you need a formula, or aren’t sure you’re allowed to use it.</p><div class="row end"><a class="btn go" href="/data/lessons/library.html">Find an equation</a></div></section>
-  <section class="card w6"><h2>Signs and words</h2><p>What each sign and word means, and how that changes between subjects.</p><p class="muted">Use it when you can’t read a line because of one sign or word.</p><div class="row end"><a class="btn go" href="/symbols">Find a sign or word</a></div></section>
-  <section class="card w12 modes"><div><h2>See how it works</h2><p class="muted">Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p></div><div class="row"><a class="btn" href="/modes#collapse">Collapse</a><a class="btn" href="/modes#sub">Substitute</a><a class="btn" href="/modes#relate">Relate</a><a class="btn" href="/modes#symbols">Symbols</a><a class="btn" href="/move">Rearrange an equation</a></div></section>
-</div></div>
-<div data-view="explore" hidden><!--FIGURE euler--><header class="top"><h1>Explore</h1><p class="muted">See how it all fits together, and who worked it out.</p></header><div class="grid">
+<div data-view="learn" hidden><!--FIGURE euler--><header class="top"><h1>Learn</h1><p class="muted">Something new, and how it belongs with what you know.</p></header><div class="grid">
+  <section class="card w7" id="nextUp" aria-labelledby="nextTitle"><h2 id="nextTitle">What to study next</h2><div id="suggest"></div></section>
+  <section class="card w5"><h2>Courses</h2><span class="muted small" id="examIn"></span><div id="courses"></div></section>
+  <section class="card w12" id="links"><h2>What you can connect</h2><div class="plan"><div class="web" id="web"></div><div><h3 id="webSays"></h3><p class="muted">Every dot is a formula, every thread a link between two. A thread takes the ink once you can explain it yourself. Right answers alone don’t light it.</p><p id="webName" data-nojargon aria-live="polite"></p><div class="row"><a class="btn" id="webGo" href="/connect">Explain a link</a></div></div></div></section>
+  <section class="card w7" id="nextCard"><h2>Next module</h2><div id="next" class="row" style="flex-direction:column;align-items:flex-start"></div><div id="todo"></div></section>
+  <section class="card w5" id="exam" hidden></section>
+  <section class="card w12" id="algebra"><div><h2>Algebra Reps</h2><p class="muted">Pick a chapter, then a section. Each one shows you how, gets you started, and has you practice until it sticks.</p></div><div id="chapters"></div></section>
   <section class="card w12" id="map"><h2>How it all connects</h2>
     <div class="plan"><svg id="floor" viewBox="0 0 400 560" role="group" aria-label="Map of mathematics as a cathedral. Choose a subject or a corridor"></svg>
       <div><h3 id="wn"></h3><p id="wd" class="muted"></p><div id="link" aria-live="polite"></div><div id="doors"></div>
         <div class="row"><a class="btn" id="pieces" href="/mypage#links" hidden>How the pieces on my page connect</a></div></div></div></section>
-  <section class="card w12 modes"><div><h2>The Cathedral of Mathematics</h2><p class="muted">Walk through the map. Your topics light its windows. Your reps turn it gold.</p></div><a class="btn go" href="/cathedral">Enter</a></section>
+  <section class="card w12 modes"><div><h2>The Cathedral of Mathematics</h2><p class="muted">Walk through the map. Your topics light its windows. Your reps turn it gold.</p></div><a class="btn" href="/cathedral">Enter</a></section>
   <section class="card w12" id="guests"><h2>Today’s guests</h2><div class="host"><button class="coach" id="coach"></button><div><p id="guest"></p><p id="say" aria-live="polite"></p></div></div><div id="visitors"></div><div id="talk" hidden aria-live="polite"></div></section>
   <section id="cosmos" aria-labelledby="cosmosTitle"><canvas id="sky" aria-hidden="true"></canvas><div id="heavens"></div><svg id="hands" viewBox="0 0 520 296" role="group" aria-label="Two hands. Each fingertip is a step from counting to the cosmos"></svg>
     <div id="step"><h2 id="cosmosTitle">From ten fingers to the cosmos</h2><h3 id="stepName"></h3><p id="stepText"></p><p id="stepEq"></p></div></section>
 </div></div>
+<div data-view="practice" hidden><!--FIGURE fibonacci--><header class="top"><h1>Practice</h1><p class="muted">Get faster at what you know, and fix the slips that keep coming back.</p></header><div class="grid">
+  <section class="card w12" id="myweek"><div class="row"><div><h2>My week</h2><p class="muted" id="myweekSays"></p></div><a class="btn go" id="myweekGo" href="/myweek">Start</a></div></section>
+  
+  <section class="card w12 modes" id="rewritesCard"><div><h2>Legal rewrites</h2><p class="muted">Two lines of algebra. Is the second one allowed, and which rule says so?</p></div><a class="btn" href="/rewrites">Start</a></section>
+  <section class="card w7" id="practiceCard"><h2>Reps and quizzes</h2><div id="practice" style="display:contents"></div></section>
+  
+  <section class="card w5" id="week"><h2>Weekly quiz</h2><div id="weekly" class="row"></div></section>
+  <section class="card w12" id="quick"><h2>Flashcard</h2><button class="flip3" id="card" aria-label="Flashcard: press to flip"><span class="inner"><span class="face" id="front"></span><span class="face back" id="back"></span></span></button><div class="row" id="grade" style="visibility:hidden"><button id="again">Again</button><button class="go" id="got">Got it</button></div></section>
+</div></div>
+<div data-view="lookup" hidden><!--FIGURE pythagoras--><header class="top"><h1>Look up</h1><p class="muted">Find a formula, a sign or a word.</p></header><div class="grid">
+  <section class="card w6"><h2>Equations</h2><p>Every formula here: its pieces, when it holds and what it’s for.</p><p class="muted">Use it when you need a formula, or aren’t sure you’re allowed to use it.</p><div class="row end"><a class="btn" href="/data/lessons/library.html">Find an equation</a></div></section>
+  <section class="card w6"><h2>Signs and words</h2><p>What each sign and word means, and how that changes between subjects.</p><p class="muted">Use it when you can’t read a line because of one sign or word.</p><div class="row end"><a class="btn" href="/symbols">Find a sign or word</a></div></section>
+  <section class="card w12 modes"><div><h2>Graph</h2><p class="muted">Plot a function, change its letters, and trace along it.</p></div><a class="btn" href="/graph/graph.html">Open the graph</a></section>
+  <section class="card w12 modes"><div><h2>See how it works</h2><p class="muted">Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p></div><div class="row"><a class="btn" href="/modes#collapse">Collapse</a><a class="btn" href="/modes#sub">Substitute</a><a class="btn" href="/modes#relate">Relate</a><a class="btn" href="/modes#symbols">Symbols</a><a class="btn" href="/move">Rearrange an equation</a></div></section>
+</div></div>
+<div data-view="me" hidden><!--FIGURE stairs--><header class="top"><h1>Me</h1><p class="muted">Your own pages, and what has come of them.</p></header><div class="grid">
+  <section class="card w7" id="myPages"><h2>My pages</h2><div id="pageList"></div></section>
+  <section class="card w5" id="right"><h2>Right answers</h2><div class="stats3"><div><b id="rWeek">0</b><span>this week</span></div><div><b id="rBefore">0</b><span>last week</span></div><div><b id="rMonth">0</b><span>last 30 days</span></div></div><p class="muted small" id="rNote"></p><div class="stats" id="stats" hidden><span><b id="streak">0</b> day streak</span><span><b id="todayN">0</b> reps today</span><span><b id="dueN">0</b> cards due</span></div></section>
+  <section class="card w7"><h2>Last 14 days</h2><div class="bars" id="bars" role="img"></div><div class="axis small muted"><span id="from"></span><span>Today</span></div><p class="small muted" id="barNote">Timed reps and quiz answers. Hover a bar for its count.</p></section>
+  <section class="card w5" id="slips"><h2>What trips you up</h2><div id="kinds" style="display:contents"></div></section>
+  <section class="card w12 modes"><div><h2>Settings</h2><p class="muted">Camera, voice, and how much help you get.</p></div><div class="row"><button id="openSettings" aria-haspopup="dialog">Open settings</button><button id="openGuide" aria-haspopup="dialog">Where do I go?</button></div></section>
+</div></div>
 </main>
 <dialog id="guide" class="panel" aria-labelledby="guideTitle"><div class="setHead"><h2 id="guideTitle">Where do I go?</h2><button data-close>Close</button></div>
-  <table><thead><tr><th>Tab</th><th>What it is</th><th>Use it when</th></tr></thead><tbody><tr><th scope="row"><a href="/mypage" id="guideMine">My page</a></th><td data-l="What it is">Your own problems from the last check, line by line, with hints.</td><td data-l="Use it when">You just had your work checked, or want to go back to it.</td></tr><tr><th scope="row"><a href="#practice">Practice</a></th><td data-l="What it is">Algebra Reps, chapter by chapter, and reps, flashcards and quizzes made from your topics and mistakes.</td><td data-l="Use it when">You understand it but you’re slow, or you keep making the same slip.</td></tr><tr><th scope="row"><a href="#lookup">Look up</a></th><td data-l="What it is">Every formula, sign and word, with what it means and when it holds.</td><td data-l="Use it when">You’re stuck on a line because of one formula, sign or word.</td></tr><tr><th scope="row"><a href="#explore">Explore</a></th><td data-l="What it is">The map of how subjects connect, the Cathedral, and today’s guests.</td><td data-l="Use it when">You wonder why you’re learning something, or want a break.</td></tr></tbody></table>
-  <p class="muted small">Not sure? Start with My page if you have work to fix, and Practice if you don’t. For help with a problem, double-tap your notebook while the desk camera is on.</p></dialog>
+  <table><thead><tr><th>Tab</th><th>What it is</th><th>Use it when</th></tr></thead><tbody><tr><th scope="row"><a href="#learn">Learn</a></th><td data-l="What it is">Your courses, every algebra lesson, the links between ideas, and the map.</td><td data-l="Use it when">You want something new, or wonder how two things belong together.</td></tr><tr><th scope="row"><a href="#practice">Practice</a></th><td data-l="What it is">My week, reps, flashcards and quizzes, made from your own topics and mistakes.</td><td data-l="Use it when">You understand it but you’re slow, or you keep making the same slip.</td></tr><tr><th scope="row"><a href="#lookup">Look up</a></th><td data-l="What it is">Every formula, sign and word, and the graph.</td><td data-l="Use it when">You’re stuck on a line because of one formula, sign or word.</td></tr><tr><th scope="row"><a href="#me">Me</a></th><td data-l="What it is">Your own checked pages, your results, and the settings.</td><td data-l="Use it when">You want to go back to your work, or change how MathLeet helps.</td></tr></tbody></table>
+  <p class="muted small">Not sure? Take the first line under Today. For help with a problem, double-tap your notebook while the desk camera is on.</p></dialog>
 <dialog id="settings" class="panel" aria-labelledby="setTitle"><div class="setHead"><h2 id="setTitle">Settings</h2><button data-close>Close</button></div>
   <p id="setNote" role="status" class="muted small"></p>
   <div id="setBody" hidden>
@@ -150,7 +163,7 @@ body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox)
     <label class="set"><span><b>How much help</b><small id="levelSay"></small></span><select data-set="level"><option value="1">1. Nudge</option><option value="2">2. Locate</option><option value="3">3. Hint</option><option value="4">4. Teach</option></select></label>
     <label class="set"><span><b>Ask for a check</b><small>Double-tap with a finger, hold up an open palm for two seconds, or click the camera window and press Space.</small></span><select data-set="trigger"><option value="tap">Double tap</option><option value="palm">Raised palm only</option><option value="key">Space bar only</option></select></label>
     <label class="set"><span><b>Also accept a raised palm</b><small>Applies only when Double tap is selected.</small></span><select data-set="palm"><option value="off">Off</option><option value="on">On</option></select></label>
-    <label class="set"><span><b>Flying duck</b><small>In Explore, Dr. QuackEvoy flies over now and then with a tip.</small></span><select id="duckSet"><option value="on">On</option><option value="off">Stays on his laptop</option></select></label>
+    <label class="set"><span><b>Flying duck</b><small>In Learn, Dr. QuackEvoy flies over now and then with a tip.</small></span><select id="duckSet"><option value="on">On</option><option value="off">Stays on his laptop</option></select></label>
     <div class="set"><span><b>Music</b><small>A Bach prelude, played quietly while the menu is open.</small></span><button id="music" aria-pressed="false">♪ Music off</button></div>
     <p class="muted small">Camera, voice and check settings apply the next time the desk camera starts. Page photos go to Claude to be read. What you say into the microphone is turned into text on this Mac, and only the text goes to Claude.</p>
   </div>
@@ -218,6 +231,7 @@ void main() { float a = sign_.x < 0 ? smoothstep(.5, .1, length(gl_PointCoord - 
 <script nonce="__NONCE__" src="/music.js"></script>
 <script nonce="__NONCE__" src="/people.js"></script>
 <script nonce="__NONCE__" src="/map.js"></script>
+<script nonce="__NONCE__" src="/web.js"></script>
 <script nonce="__NONCE__" src="/follow.js"></script>
 <script nonce="__NONCE__" src="/duck.js"></script>
 <script nonce="__NONCE__">
@@ -242,18 +256,18 @@ function plan() {
 function choose(e) { const g = e.target.closest("[data-w],[data-c]"); if (!g) return; const inMap = $("floor").contains(g), w = g.dataset.w; chosen = true; if (w) { wing = w; via = null; } else via = +g.dataset.c; plan(); (inMap ? w && $("floor").querySelector(`[data-w="${w}"]`) : $("doors").firstChild)?.focus({ preventScroll:true }); }
 $("floor").onclick = $("doors").onclick = choose; $("floor").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } };
 // Four places, one shown at a time. Older addresses such as #guests and #map=calc still work.
-const PLACES = { practice:"practice", practiceCard:"practice", quick:"practice", algebra:"practice", myweek:"practice", lookup:"lookup", explore:"explore", map:"explore", guests:"explore" };
+const PLACES = { learn:"learn", explore:"learn", algebra:"learn", links:"learn", map:"learn", guests:"learn", practice:"practice", practiceCard:"practice", quick:"practice", myweek:"practice", lookup:"lookup", me:"me", slips:"me" };
 function show(name) {
   for (const v of document.querySelectorAll("[data-view]")) v.hidden = v.dataset.view !== name;
   for (const a of document.querySelectorAll("nav [data-to]")) a.dataset.to === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  document.body.dataset.at = name; if (name !== "home" && stream) camStop("I turned the camera off when you left this page.");
+  document.body.dataset.at = name; if (name !== "home") { if (stream) camStop("I turned the camera off when you left this page."); desk(false); }
 }
 function fromHash() {
-  const h = location.hash.slice(1), k = h.match(/^map=(\w+)$/)?.[1]; show(k ? "explore" : PLACES[h] || "home"); if (k && k in WINGS) { chosen = true; wing = k; via = null; plan(); }
-  if (k || h === "map" || h === "guests" || h === "quick") $(k ? "map" : h).scrollIntoView(); else scrollTo(0, 0);
+  const h = location.hash.slice(1), k = h.match(/^map=(\w+)$/)?.[1]; show(k ? "learn" : PLACES[h] || "home"); if (k && k in WINGS) { chosen = true; wing = k; via = null; plan(); }
+  if (k || ["map", "guests", "quick", "links", "algebra", "slips"].includes(h)) $(k ? "map" : h).scrollIntoView(); else scrollTo(0, 0);
 }
 addEventListener("hashchange", fromHash);
-window.showCorridor = i => { chosen = true; via = i; plan(); history.pushState(null, "", "#map"); show("explore"); $("map").scrollIntoView({ block:"start", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }; addEventListener("popstate", fromHash);
+window.showCorridor = i => { chosen = true; via = i; plan(); history.pushState(null, "", "#map"); show("learn"); $("map").scrollIntoView({ block:"start", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }; addEventListener("popstate", fromHash);
 // ---------- today's guests: the host and the three from the cathedral ----------
 let visiting = "";
 function visitors() {
@@ -269,7 +283,7 @@ function say(t) { if ($("say").textContent === t) return; $("say").textContent =
 function button(text, cls, fn) { const b = el("button", cls, text); b.onclick = fn; return b; }
 function link(text, href, cls = "btn") { const a = el("a", cls, text); a.href = href; return a; }
 // Work on paper: a session opens Claude in a terminal window, and Claude turns the desk camera on.
-const PAPER = { off:["Start", "Opens your coach in a terminal window and turns the desk camera on. Double tap your page when you want it checked."], starting:["Opening…", "A terminal window is opening. Your coach says when the camera is on."], on:["", "Your coach is open. Write as usual, and double tap your page when you want it checked."] };
+const PAPER = { off:["Work on paper", "Opens your coach in a terminal window and turns the desk camera on. Double tap your page when you want it checked."], starting:["Opening…", "A terminal window is opening. Your coach says when the camera is on."], on:["", "Your coach is open. Write as usual, and double tap your page when you want it checked."] };
 function begin() { const [go, words] = PAPER[S.session] || PAPER.off; $("paper").className = "is-" + S.session; $("paperGo").textContent = go; $("paperGo").disabled = S.session === "starting"; if ($("paperSay").textContent !== words) $("paperSay").textContent = words; }
 async function coach() { $("paperGo").disabled = true; let ok = false; try { ok = (await post("/action", { do:"session" })).ok; } catch {} toast(ok ? "Opening your coach…" : "The terminal didn’t open. Type make in the MathLeet folder instead."); refresh(true); }
 $("paperGo").onclick = coach;
@@ -313,17 +327,17 @@ function draw() {
   $("stats").hidden = !(S.streak || S.activity.at(-1)[1] || S.drills.some(d => d.due));   // three zeros help nobody
   $("streak").textContent = S.streak; $("todayN").textContent = S.activity.at(-1)[1]; $("dueN").textContent = S.drills.reduce((n, d) => n + d.due, 0);
   // Your last equation
-  const mine = S.pages[0], M = $("mine"); $("navMine").hidden = !mine; $("pieces").hidden = !mine?.links; M.replaceChildren();
+  const mine = S.pages[0], M = $("mine"); $("lastCheck").hidden = !mine; myPages(); $("pieces").hidden = !mine?.links; M.replaceChildren();
   const cur = S.working || S.last;
   if (cur) {   // problems are written by Claude as MathML; the page's security policy blocks any script in them
     const eq = el("div", "eq"), row = el("div", "row"), ask = text => el("button", "", text); eq.innerHTML = cur.problem; M.append(eq, el("p", "muted", `${cur.topic}. ${S.working ? "You haven’t finished this one." : "The last one you worked on."}`));
-    if (mine) row.append(link("Get back in", "/mypage")); else { const b = ask("Get back in"); b.dataset.copy = "Let’s pick up where I left off."; row.append(b); }
+    if (!mine) { const b = ask("Get back in"); b.dataset.copy = "Let’s pick up where I left off."; row.append(b); }
     if (S.similar) row.append(link("Try a similar one", S.similar)); else { const b = ask("Try a similar one"); b.dataset.copy = `Make me some problems like my last one (${cur.topic}).`; row.append(b); }
     const n = ask("Something new"); n.dataset.copy = "/problem"; row.append(n);
     M.append(row); const where = cur.status || cur.stopped; if (where) { const d = el("details"); d.append(el("summary", "", "Where you stopped"), el("p", "small", where)); d.open = stopOpen; d.ontoggle = () => stopOpen = d.open; M.append(d); }
-  } else if (mine) M.append(el("h1", "", mine.title), el("p", "muted", "The last page you had checked."), link("Get back in", "/mypage"));
+  } else if (mine) M.append(el("h1", "", mine.title), el("p", "muted", mine.recheck ? `${mine.recheck === 1 ? "One problem" : `${mine.recheck} problems`} here needs another look.`.replace("problems here needs", "problems here need") : "The last page you had checked."));
   else M.append(el("h1", "", "What are you working on?"), el("p", "muted", "Put a problem on paper, or find something below."));
-  lastPiece(mine?.name); courses(); curve.finish(S.activity.at(-1)[1]);
+  lastPiece(mine?.name); courses(); today(); web(); curve.finish(S.activity.at(-1)[1]);
   begin();
   // Right answers, what next
   const X = S.xp; for (const i of ["right", "nextUp"]) $(i).hidden = !X;
@@ -344,7 +358,7 @@ function draw() {
   if (w.ready) K7.append(el("h3", "", "Your quiz is ready"), el("p", "muted", "Made from what you missed or weren’t sure about."), link("Take the quiz", `/data/quizzes/${w.ready}.html`, "btn go"));
   else { K7.append(el("p", "", w.collected ? `${plural(w.collected, "thing")} collected this week. Your quiz is made on ${when}.` : `Nothing collected yet this week. Anything you miss or mark “not sure” lands here, and turns into a quiz on ${when}.`)); if (w.questions) K7.append(button("Quiz me now", "", () => act("quiz-now", null, "Your quiz is ready"))); }
   // Next module
-  const todo = S.modules.filter(m => !m.done), m = todo[0], N = $("next"); N.replaceChildren(); $("todo").replaceChildren();
+  const todo = S.modules.filter(m => !m.done), m = todo[0], N = $("next"); N.replaceChildren(); $("todo").replaceChildren(); $("nextCard").hidden = !S.modules.length;
   if (m) {
     N.append(el("span", "muted small", m.course), el("h3", "", m.title)); if (m.method) N.append(el("p", "", "Method: " + m.method)); if (m.why) N.append(el("p", "muted", m.why)); if (m.reps) N.append(el("p", "", "Suggested reps: " + m.reps));
     const r = el("div", "row"); if (m.drill && S.drills.some(d => d.name === m.drill)) r.append(link("Start reps", `/data/drills/${m.drill}.html`, "btn go")); r.append(button("Mark done", "", () => act("done", m.id, `${m.title}: done!`))); N.append(r);
@@ -364,8 +378,8 @@ function draw() {
   $("bars").setAttribute("aria-label", "Reps per day: " + S.activity.map(a => a.join(" ")).join(", ")); $("from").textContent = day(S.activity[0][0]).toLocaleDateString("en-US", { month:"short", day:"numeric" });
   // Practice
   const P = $("practice"); P.replaceChildren();
-  for (const d of S.drills) { const i = el("div", "item"); i.append(el("span", "", d.title), el("span", "muted small", `${d.finished}/${d.chunks} chunks today`), link("Start", `/data/drills/${d.name}.html`, "btn go")); P.append(i); }
-  for (const q of S.quizzes) { const i = el("div", "item"); i.append(el("span", "", q.title), el("span", "muted small", q.answered ? `${Math.round(q.right / q.answered * 100)}% right` : plural(q.items, "question")), link("Start", `/data/quizzes/${q.name}.html`, "btn go")); P.append(i); }
+  for (const d of S.drills) { const i = el("div", "item"); i.append(el("span", "", d.title), el("span", "muted small", `${d.finished}/${d.chunks} chunks today`), link("Start", `/data/drills/${d.name}.html`)); P.append(i); }
+  for (const q of S.quizzes) { const i = el("div", "item"); i.append(el("span", "", q.title), el("span", "muted small", q.answered ? `${Math.round(q.right / q.answered * 100)}% right` : plural(q.items, "question")), link("Start", `/data/quizzes/${q.name}.html`)); P.append(i); }
   if (!P.children.length) P.append(el("p", "muted", "Ask Claude for /reps, /flashcards or /find-mistake."));
   // Mistakes
   const K = $("kinds"); K.replaceChildren();
@@ -400,7 +414,7 @@ function asked() {
 }
 // ---------- one field: find anything, or name a topic to learn (REQ-409) ----------
 const TOOLS = [["Graph", "Plot functions and trace them", "/graph/graph.html"], ["Equations", "Every formula, its pieces and when it holds", "/data/lessons/library.html"], ["Signs and words", "What each one means, subject by subject", "/symbols"], ["Collapse", "Watch a piece turn into its value", "/modes#collapse"], ["Substitute", "Swap a chunk for a letter", "/modes#sub"], ["Relate", "See how ideas connect", "/modes#relate"],
-  ["Rearrange an equation", "Move terms across the equals sign yourself", "/move"], ["Legal rewrites", "Is this step allowed?", "/rewrites"], ["My week", "New problems for this week’s slips", "/myweek"], ["Quick card", "One flashcard", "#quick"], ["Algebra Reps", "Chapter by chapter", "#algebra"], ["Subject map", "How it all connects", "#map"], ["The Cathedral", "Walk through the map", "/cathedral"], ["Settings", "Camera, voice and how much help", "", "settings"]].map(([title, more, url, run]) => ({ kind:"Tool", title, more, url, run }));
+  ["Rearrange an equation", "Move terms across the equals sign yourself", "/move"], ["Legal rewrites", "Is this step allowed?", "/rewrites"], ["My week", "New problems for this week’s slips", "/myweek"], ["Flashcard", "One card that is due", "#quick"], ["Connect", "Explain how two ideas belong together", "/connect"], ["My last check", "Your own page, line by line", "/mypage"], ["Algebra Reps", "Chapter by chapter", "#algebra"], ["Subject map", "How it all connects", "#map"], ["The Cathedral", "Walk through the map", "/cathedral"], ["Settings", "Camera, voice and how much help", "", "settings"], ["Where do I go?", "What each tab is for", "", "guide"]].map(([title, more, url, run]) => ({ kind:"Tool", title, more, url, run }));
 let everything = null, found = [], pick_ = 0, pinned = null;
 const stuckTool = { kind:"Ask your coach", title:"I’m stuck", more:"/stuck", copy:"/stuck" };
 try { pinned = JSON.parse(localStorage.getItem("mathleet:pins")); } catch {} if (!Array.isArray(pinned)) pinned = [TOOLS[0], TOOLS[2], TOOLS[1], stuckTool];
@@ -426,13 +440,38 @@ async function open_(x) {
   $("topic").value = ""; $("topic").blur(); $("found").hidden = true;
   if (x.ask) { let ok = false; try { ok = (await post("/study", { topic:x.ask })).ok; } catch {} toast(ok ? "Sent to Claude" : "That couldn’t be sent. Is MathLeet still running?"); if (!ok) $("topic").value = x.ask; return refresh(); }
   if (x.copy) { const b = el("button"); b.dataset.copy = x.copy; b.hidden = true; document.body.append(b); b.click(); return b.remove(); }
-  if (x.run === "settings") return $("openSettings").click();
+  if (x.run) return $(x.run === "guide" ? "openGuide" : "openSettings").click();
   location.href = x.url;
 }
 $("topic").onfocus = () => { load(); look(); }; $("topic").onblur = () => setTimeout(list, 0); $("topic").oninput = look;
 $("topic").onkeydown = e => { if (/^Arrow(Up|Down)$/.test(e.key) && found.length) { e.preventDefault(); pick_ = (pick_ + (e.key === "ArrowDown" ? 1 : found.length - 1)) % found.length; list(); } else if (e.key === "Escape") { $("topic").value = ""; $("topic").blur(); } };
 $("topicForm").onsubmit = e => { e.preventDefault(); if (found[pick_]) open_(found[pick_]); };
 addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); if (document.querySelector("dialog[open]")) return; if (location.hash && location.hash !== "#home") { history.pushState(null, "", "#home"); fromHash(); } $("topic").focus(); $("topic").select(); } });
+
+// ---------- today (REQ-413): at most one thing of each kind, and only what there is ----------
+// The line under the word takes the ink as you go: the part of today's list that you have done.
+function today() {
+  const cards = S.drills.reduce((n, d) => n + d.due, 0), V = S.myweek, new_ = V.slips - V.waiting, L = S.connect.next, plan = S.exam?.days[S.today], rows = [], add = (kind, done, x) => { if (x || done) rows.push({ kind, done:!x || (done && kind !== "Fix" && kind !== "Remember"), ...(x || {}) }); };
+  add("Fix", S.did.fix, V.ready ? { title:`${plural(V.ready, "new problem")} for this week’s slips`, url:"/myweek" } : S.unfixed ? { title:`${plural(S.unfixed, "mistake")} to go back to`, copy:"/practice" } : new_ > 0 ? { title:`${plural(new_, "slip")} from this week`, url:"/myweek" } : null);
+  const idea = S.suggest.find(x => !x.cards && !(x.say || "").startsWith("/practice")), section = S.algebra.flatMap(c => c.sections).find(s => s.ready && s.state !== "mastered" && s.state !== "refresh");
+  add("Learn", S.did.learn || plan?.done, plan ? { title:plan.text, more:S.exam.name, url:"#learn" } : idea ? { title:idea.title, more:idea.why, url:idea.url, copy:idea.say } : section ? { title:`${section.n} ${section.title}`, more:"The next algebra lesson", url:"/algebra/" + section.n } : null);
+  add("Connect", S.connect.today > 0, L && { title:`${L.a} ↔ ${L.b}`, more:"How do they belong together?", url:L.url });
+  add("Remember", S.did.remember, S.week.ready ? { title:"Your weekly quiz is ready", url:`/data/quizzes/${S.week.ready}.html` } : cards ? { title:`${plural(cards, "card")} due`, url:"#quick" } : null);
+  const DONE = { Fix:"The slips are done.", Learn:"You learned something new.", Connect:"You worked on a link.", Remember:"Nothing left to review." };
+  $("today").hidden = !rows.length; const n = rows.filter(r => r.done).length; $("today").style.setProperty("--done", n / Math.max(1, rows.length)); $("todaySays").textContent = n && n === rows.length ? "That’s all of it." : "";
+  $("todayRows").replaceChildren(...rows.map(r => { const e = r.done ? el("div") : r.url ? link("", r.url, "") : button("", "", null), t = el("span"); if (!r.done && !r.url) e.dataset.copy = r.copy; if (r.done) e.className = "done";
+    t.append(el("b", "", r.done ? DONE[r.kind] : r.title)); if (!r.done && r.more) t.append(el("small", "", r.more)); e.append(el("i", "", r.kind), t, el("span", "to", r.done ? "✓" : "→")); e.lastChild.setAttribute("aria-hidden", "true"); return e; }));
+}
+document.addEventListener("click", e => { const b = e.target.closest?.("#todayRows [data-copy]"); if (b && e.target !== b) b.click(); });   // the words inside a row count as the row
+function desk(on) { $("desk").hidden = !on; $("seeDesk").setAttribute("aria-expanded", on); if (!on && stream) camStop("Camera off."); }
+$("seeDesk").onclick = () => desk($("desk").hidden); $("hideDesk").onclick = () => { desk(false); $("seeDesk").focus(); };
+function myPages() { $("pageList").replaceChildren(...(S.pages.length ? S.pages.map(p => { const d = el("div", "item"); d.append(el("span", "", p.title), el("span", "muted small", p.recheck ? `${p.recheck} to look at again` : "All of it holds or is open"), link("Open", `/data/lessons/${p.name}.html`)); return d; }) : [el("p", "muted", "Nothing yet. A page you have checked shows up here.")])); }
+// ---------- the links they can explain (REQ-416) ----------
+let webShown = null;
+async function web() {
+  const C = S.connect, now = C.lit + "/" + C.today; $("webSays").textContent = C.lit ? `${C.lit} of ${C.all} links` : `${C.all} links, none in ink yet`; $("webGo").href = C.next ? C.next.url : "/connect"; if (now === webShown) return; webShown = now;
+  try { const w = await (await fetch("/web.json")).json(); $("web").innerHTML = w.svg; threads($("web"), w.names, $("webName")); } catch { webShown = null; }
+}
 
 // ---------- courses ----------
 function courses() {
@@ -540,7 +579,7 @@ async function fillDevices() {
 }
 $("openSettings").onclick = () => { $("settings").showModal(); $("duckSet").value = window.duck?.flies() ? "on" : "off"; fillSettings(); fillDevices(); };
 $("duckSet").onchange = () => { window.duck?.settle($("duckSet").value === "on"); $("setNote").textContent = "Saved."; };
-$("openGuide").onclick = () => { $("guideMine").closest("tr").hidden = !S?.pages.length; $("guide").showModal(); };
+$("openGuide").onclick = () => $("guide").showModal();
 for (const d of document.querySelectorAll(".panel")) d.onclick = e => { if (e.target === d || e.target.closest("a, [data-close]")) d.close(); };
 for (const p of document.querySelectorAll("[data-set]")) p.onchange = async () => { let ok = false; try { ok = (await post("/settings", { set:p.dataset.set, to:p.value })).ok; } catch {} fillSettings(ok ? "Saved." : "That couldn’t be saved, so nothing changed."); if (["camera", "mic"].includes(p.dataset.set)) fillDevices(); };
 try { navigator.mediaDevices?.addEventListener("devicechange", () => { if ($("settings").open) fillDevices(); }); } catch {}

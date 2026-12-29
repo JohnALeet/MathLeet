@@ -34,7 +34,7 @@ DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 WHO = hashlib.sha256(str(DATA.resolve()).encode()).hexdigest()[:20]   # an old address may lead to the server of another copy
 APP, SESSION = DATA / "app-pid", DATA / "session-pid"   # the MathLeet app, and app/run.sh with Claude in it
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html"}
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -58,8 +58,9 @@ import weekly  # noqa: E402
 import myweek  # noqa: E402
 import xp  # noqa: E402
 import ideas  # noqa: E402
+import connect  # noqa: E402
 
-SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/follow.js", "/jargon.js")
+SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/follow.js", "/jargon.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
 
@@ -67,7 +68,26 @@ def live():
     """The check being worked on, written by app/tap.py, if it answers the gesture on the screen."""
     now = read(DATA / "checking.json", {})
     if showing["shot"] and now.get("shot") == showing["shot"]:
-        return {"level": setting("level", "2"), **{k: now.get(k) for k in ("at", "stage", "lines", "html", "page", "status", "stuck")}, **study_requests.live_help(now.get("at"))}
+        return {"level": setting("level", "2"), **{k: now.get(k) for k in ("at", "stage", "lines", "html", "page", "status", "stuck")}, **study_requests.live_help(now.get("at")), "connect": connection(now)}
+
+
+def connection(now):
+    """The one question that is offered once a problem holds (REQ-414). Never while something is still to fix."""
+    page = now.get("page") or ""
+    if now.get("status") != "holds" or not re.fullmatch(r"data/lessons/[\w-]+\.html", page):
+        return None
+    if offered["at"] != now.get("at"):   # the screen asks several times a second, and the question must not change while it is read
+        offered.update(at=now.get("at"), link=connect.after(read(DATA / "lessons" / f"{Path(page).stem}.json", {})))
+    return offered["link"]
+
+
+offered = {"at": None, "link": None}
+
+
+def formulas():
+    """The formulas of their own latest pages, newest first."""
+    lib = connect.library()
+    return list(dict.fromkeys(k for name in recent() for k in connect.touched(read(DATA / "lessons" / f"{name}.json", {}), lib)))
 
 
 def read(path, default):
@@ -300,6 +320,17 @@ def suggest(modules, due, mistakes, known):
     return out
 
 
+def did():
+    """What was done today, worked out from saved answers only (REQ-413)."""
+    midnight, now = datetime.combine(date.today(), datetime.min.time()).timestamp() * 1000, time.time() * 1000
+    here = lambda at: midnight <= at <= now
+    answers = lambda plans: any(here(a["at"]) for f in (DATA / "progress").glob("quiz-*.json") if f.stem.startswith("quiz-plan-") == plans for a in read(f, {}).get("answers", []))
+    # A card keeps only when it comes back. A right answer moved it on by the gap of its old box, so that says when it was given.
+    gaps, cards = (1, 3, 7, 16, 35), [c for f in (DATA / "progress").glob("*.json") if not f.stem.startswith("quiz-") for c in (read(f, {}).get("cards") or {}).values() if isinstance(c, dict)]
+    moved = any(here(c["due"] - gap * 864e5) for c in cards if c.get("box") in (1, 2, 3, 4) for gap in ((16, 35) if c["box"] == 4 else gaps[c["box"] - 1:c["box"]]))
+    return {"fix": any(here(a["at"]) for s in myweek.load()["slips"].values() for a in s.get("answers", [])), "learn": answers(True), "remember": answers(False) or moved}
+
+
 def state():
     """Everything the home page shows."""
     study = read(DATA / "study.json", {})
@@ -360,7 +391,7 @@ def state():
         name = latest.stem.removeprefix("quiz-")
         page = next(p for p in (quizzes if kind == "quizzes" else drills) if p["name"] == name)
         resume = {"title": page["title"], "url": f"/data/{kind}/{name}.html", "chunk": read(latest, {}).get("chunk") if kind == "drills" else None}
-    return {"session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
+    return {"did": did(), "connect": connect.summary(formulas()), "session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
             "drills": drills, "quizzes": quizzes, "streak": streak, "total": sum(activity.values()), "unfixed": unfixed,
             "mistakes": sorted(kinds.items(), key=lambda k: -k[1]), "level": level.read_text().strip() if level.exists() else "2",
             "activity": [[d.isoformat(), activity.get(d.isoformat(), 0)] for d in (today - timedelta(n) for n in range(13, -1, -1))]}
@@ -594,6 +625,12 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/rewrites.json":
             body = rewrite_set(urllib.parse.urlsplit(self.path).query)
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path == "/connect.json":
+            key = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("link", [None])[0]
+            body = connect.page(key, formulas())
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path == "/web.json":
+            return self.reply(200, json.dumps({"svg": connect.web(), "names": {k: e["title"] for k, e in connect.library().items()}}, ensure_ascii=False).encode(), "application/json")
         if path == "/myweek.json":
             body = my_week(urllib.parse.urlsplit(self.path).query)
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
@@ -617,10 +654,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local():
             return
-        action, turn, change, topic, mine = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek"))
+        action, turn, change, topic, mine, link = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek", "/connect"))
         match, size = PROGRESS.fullmatch(self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
-        if not (match or action or turn or change or topic or mine) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
+        if not (match or action or turn or change or topic or mine or link) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
             return self.reply(403)
         if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
             return self.reply(413)
@@ -651,6 +688,9 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     return self.reply(400)
             return self.reply(200, json.dumps({"open": time.monotonic() - showing["seen"] < 3}).encode(), "application/json")
+        if link:
+            with SAVING:
+                return self.reply(204 if connect.answer(value) else 400)
         if mine:
             code, done = my_answer(value)
             return self.reply(code, json.dumps(done).encode(), "application/json")
