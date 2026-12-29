@@ -125,7 +125,6 @@
   {
    "title": "Match the factors above and below",
    "problem": "Simplify $\\frac{t^4}{t^2}$ for $t\\ne0$.",
-   "given": "t\\ne0",
    "answers": [],
    "steps": [
     {
@@ -238,7 +237,6 @@
   {
    "title": "What an exponent of zero has to be",
    "problem": "What is $x^0$, for $x \\ne 0$?",
-   "given": "x \\ne 0",
    "answers": [],
    "steps": [
     {

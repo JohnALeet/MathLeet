@@ -24,7 +24,7 @@
    ]
   },
   "say": "Far enough out, every term is as close to L as you like.",
-  "when": "The terms get close to L and stay as close as you want.",
+  "when": "Any list of numbers with a rule.",
   "useful": "It turns “goes on forever” into one number you can use, which is what every series and integral is built on.",
   "needs": [],
   "links": [
@@ -157,7 +157,7 @@
    ]
   },
   "say": "The sum of a never-ending list is the number its running totals settle on.",
-  "when": "The running totals must approach a finite number for the series to have a sum.",
+  "when": "Any infinite sum.",
   "useful": "Sigma packs endless adding into one symbol, so you can move it around an equation like a number, as long as it converges.",
   "needs": [
    "sequence-limit"
@@ -207,7 +207,7 @@
    ]
   },
   "say": "First term, over one minus the ratio, if the ratio is between −1 and 1.",
-  "when": "Each term is the last one times the same ratio, and that ratio is strictly between −1 and 1.",
+  "when": "Every term is the last one times the same number.",
   "useful": "It turns an endless sum into one fraction. Read backwards, it turns fractions into power series.",
   "needs": [
    "series-sum"
@@ -215,7 +215,7 @@
   "links": [
    [
     "maclaurin",
-    "the series equals 1/(1−x) for −1 < x < 1"
+    "1/(1−x) is its own Maclaurin series"
    ],
    [
     "ratio-test",
@@ -249,8 +249,8 @@
    ]
   },
   "say": "If each term ends up a fixed fraction of the last, the sum behaves like a geometric series.",
-  "when": "The ratios must be defined from some term onward and approach a limit. A limit of 1 leaves the test undecided.",
-  "useful": "Leave x in the ratio. Where the limit is below 1, the power series converges.",
+  "when": "Factorials, or something to the power n.",
+  "useful": "It finds where a power series works: leave x in, and solve L < 1.",
   "needs": [
    "geometric",
    "sequence-limit"
@@ -277,7 +277,7 @@
    "x": [
     "x",
     "where you want its value",
-    "check the remainder at this $x$",
+    "choose any $x$ close enough to $a$",
     "input"
    ],
    "sum": [
@@ -312,7 +312,7 @@
    ]
   },
   "say": "The coefficient of (x − a) to the n is the nth derivative at a, over n factorial.",
-  "when": "The derivatives at a give the terms. The series equals f(x) only if the remainder at x (the difference between f(x) and the partial sum) tends to zero as you add more terms.",
+  "when": "You know every derivative at one point a.",
   "useful": "It swaps a hard function for a polynomial, which you can add, integrate and compute by hand.",
   "needs": [
    "derivative-definition",
@@ -326,11 +326,11 @@
    ],
    [
     "ratio-test",
-    "checks where the series converges"
+    "says for which x it works"
    ],
    [
     "ftc",
-    "helps bound the remainder"
+    "repeating it proves this"
    ]
   ],
   "lean": "taylorWithinEval f n s a x"
@@ -349,7 +349,7 @@
    "x": [
     "x",
     "where you want its value",
-    "check the remainder at this $x$",
+    "choose any $x$ close enough to 0",
     "input"
    ],
    "sum": [
@@ -384,7 +384,7 @@
    ]
   },
   "say": "A Taylor series centered at zero.",
-  "when": "The derivatives at 0 give the terms. The series equals f(x) only if the remainder at x (the difference between f(x) and the partial sum) tends to zero as you add more terms.",
+  "when": "You know every derivative at 0.",
   "useful": "Calculators and computers get sine, cosine and e to the x this way.",
   "needs": [
    "taylor"
@@ -426,7 +426,7 @@
    ]
   },
   "say": "Slope is rise over run, as the run shrinks to nothing.",
-  "when": "The slopes from both sides approach the same finite value.",
+  "when": "The graph is smooth at x, with no corner or jump.",
   "useful": "Speed, growth, best values, and steepness are all this one limit.",
   "needs": [],
   "links": [
@@ -460,7 +460,7 @@
    ]
   },
   "say": "Bring the power down, then lower it by one.",
-  "when": "The power is fixed. For x above zero, any real power works. Elsewhere, check that the power and its derivative exist.",
+  "when": "The variable is in the base and the power is a fixed number.",
   "useful": "It handles every polynomial and every root.",
   "needs": [
    "derivative-definition"
@@ -504,7 +504,7 @@
    ]
   },
   "say": "Change the first and keep the second, plus keep the first and change the second.",
-  "when": "Both factors have derivatives at x.",
+  "when": "Two changing things are multiplied.",
   "useful": "A rectangle's area grows along both sides. This counts both strips.",
   "needs": [
    "derivative-definition"
@@ -552,7 +552,7 @@
    ]
   },
   "say": "Bottom times the derivative of the top, minus top times the derivative of the bottom, over the bottom squared.",
-  "when": "Both functions have derivatives at x, and the bottom is not zero there.",
+  "when": "One changing thing divided by another.",
   "useful": "The sign of the top alone tells you where a fraction rises or falls, because the bottom is squared.",
   "needs": [
    "product-rule"
@@ -600,7 +600,7 @@
    ]
   },
   "say": "Derivative of the outside, with the inside left alone, times the derivative of the inside.",
-  "when": "The inside has a derivative at x, and the outside has a derivative at the inside value.",
+  "when": "A function is inside another function.",
   "useful": "Rates multiply. If one gear turns twice as fast and the next three times, the last turns six times as fast.",
   "needs": [
    "derivative-definition"
@@ -644,7 +644,7 @@
    ]
   },
   "say": "When top and bottom both vanish, or both blow up, compare how fast they do it.",
-  "when": "Check for 0/0 or ∞/∞ first. Near the point, both derivatives must exist and the bottom derivative must stay nonzero. The ratio of derivatives must approach a limit (which may be infinite).",
+  "when": "Only for 0/0 or ∞/∞. Check first.",
   "useful": "It tells you who wins when two things race to zero or infinity.",
   "needs": [
    "derivative-definition"
@@ -700,7 +700,7 @@
    ]
   },
   "say": "The total change is the end value minus the start value.",
-  "when": "f has no breaks from a to b, and F has derivative f there.",
+  "when": "f has no breaks from a to b.",
   "useful": "It replaces endless adding with one subtraction.",
   "needs": [
    "derivative-definition"
@@ -758,7 +758,7 @@
    ]
   },
   "say": "Name the inside u. Its derivative, already sitting there, becomes du.",
-  "when": "Use u = g(x) where g has a continuous derivative and f is continuous at the values of u. Replace g′(x) dx with du.",
+  "when": "The integral holds a function and, up to a constant, its derivative.",
   "useful": "It's a pure renaming. Seeing a messy chunk as one letter is the most reused trick in math.",
   "needs": [
    "chain-rule",
@@ -809,7 +809,7 @@
    ]
   },
   "say": "Trade an integral you can't do for one where u is simpler.",
-  "when": "Choose u and v with continuous derivatives on the interval. Use the derivative of v for dv.",
+  "when": "Two different kinds of function are multiplied.",
   "useful": "It moves the derivative from one factor to the other. Physics and probability use that constantly.",
   "needs": [
    "product-rule",
@@ -860,7 +860,7 @@
    ]
   },
   "say": "Add up thin wedges, each one half r squared times a tiny angle.",
-  "when": "As the angle increases, the radius must sweep the region once without overlap.",
+  "when": "The region is swept out from the origin.",
   "useful": "Anything that turns, from orbits to radar, is easier this way.",
   "needs": [
    "ftc"
@@ -956,7 +956,7 @@
    ]
   },
   "say": "The answers sit the same distance to each side of −b over 2a.",
-  "when": "Use it when a is not zero. For real answers, the number under the square root must be zero or positive.",
+  "when": "Any a x² + b x + c = 0, with a not 0.",
   "useful": "The discriminant answers “does it cross the axis?” before you solve anything.",
   "needs": [
    "complete-square"
@@ -1778,8 +1778,8 @@
   ],
   "lean": "ZMod.pow_totient"
  },
- "trig-wave": {"title": "A wave, stretched and moved", "subject": "Algebra and trig", "equation": "$$y=\\p{A}{A}\\,\\sin\\big(\\p{B}{B}(x-\\p{C}{C})\\big)+\\p{D}{D}$$", "pieces": {"A": ["A", "how tall: it multiplies the height, outside the sine", "half the distance from lowest to highest", "parameter"], "B": ["B", "how fast: it multiplies the angle, inside the sine", "$2\\pi$ divided by the length of one wave", "parameter"], "C": ["C", "how far right it starts", "factor B out of the angle, then read it", "parameter"], "D": ["D", "the height of the middle line", "halfway between lowest and highest", "parameter"]}, "say": "Inside the sine changes the angle. Outside changes the height.", "when": "Use this for a sine wave with a fixed period and height. Factor B out before you read the shift.", "useful": "One pattern describes sound, light, tides and voltage.", "needs": [], "links": [["derivative-definition", "its slope is a wave too"]], "lean": "Real.sin"},
+ "trig-wave": {"title": "A wave, stretched and moved", "subject": "Algebra and trig", "equation": "$$y=\\p{A}{A}\\,\\sin\\big(\\p{B}{B}(x-\\p{C}{C})\\big)+\\p{D}{D}$$", "pieces": {"A": ["A", "how tall: it multiplies the height, outside the sine", "half the distance from lowest to highest", "parameter"], "B": ["B", "how fast: it multiplies the angle, inside the sine", "$2\\pi$ divided by the length of one wave", "parameter"], "C": ["C", "how far right it starts", "factor B out of the angle, then read it", "parameter"], "D": ["D", "the height of the middle line", "halfway between lowest and highest", "parameter"]}, "say": "Inside the sine changes the angle. Outside changes the height.", "when": "Any sine or cosine. Factor B out before you read the shift.", "useful": "One pattern describes sound, light, tides and voltage.", "needs": [], "links": [["derivative-definition", "its slope is a wave too"]], "lean": "Real.sin"},
  "counting-on": {"title": "Adding is counting on", "subject": "Algebra and trig", "equation": "$$\\p{a}{a}+(\\p{n}{n}+1)=(a+n)+1$$", "pieces": {"a": ["a", "where you start", "read it off", "input"], "n": ["n", "how many steps you have taken", "count them", "counter"]}, "say": "To add one more, take one more step.", "when": "Whole numbers.", "useful": "It is the rule every sum is built from.", "needs": [], "links": [], "lean": "Nat.add_succ"},
- "squaring": {"title": "Squaring", "subject": "Algebra and trig", "equation": "$$\\p{n}{n}^2=n\\cdot n$$", "pieces": {"n": ["n", "the number being squared", "read it off", "input"]}, "say": "A square is a number times itself.", "when": "Any real number. The result is never negative.", "useful": "Areas, distances and spread are all built from squares.", "needs": [], "links": [], "lean": "sq"},
+ "squaring": {"title": "Squaring", "subject": "Algebra and trig", "equation": "$$\\p{n}{n}^2=n\\cdot n$$", "pieces": {"n": ["n", "the number being squared", "read it off", "input"]}, "say": "A square is a number times itself.", "when": "Any number. The result is never negative.", "useful": "Areas, distances and spread are all built from squares.", "needs": [], "links": [], "lean": "sq"},
  "tangent-line": {"title": "Tangent line", "subject": "Derivatives", "equation": "$$y=\\p{fa}{f(a)}+\\p{m}{f'(a)}\\,(\\p{x}{x}-\\p{a}{a})$$", "pieces": {"a": ["a", "where the line touches the curve", "given, or choose it", "input"], "fa": ["f(a)", "the height there", "put $a$ into $f$", "part"], "m": ["f'(a)", "the slope there", "differentiate, then put in $a$", "part"], "x": ["x", "any place along the line", "let it move", "input"]}, "say": "Start at the point, and move along the slope.", "when": "The curve is smooth at a.", "useful": "It swaps a curve for a straight line close to one point.", "needs": ["derivative-definition"], "links": [["taylor", "the first two pieces of the series"], ["derivative-definition", "gives the slope"]], "lean": "HasDerivAt f f' x"}
 }

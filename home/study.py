@@ -22,7 +22,6 @@ reps says what to drill for a module; drill names its page in data/drills, witho
 Problems are HTML so they can hold MathML. All other fields are plain text.
 """
 import argparse
-import fcntl
 import json
 import subprocess
 import shutil
@@ -122,11 +121,6 @@ commands.add_parser("day-done").add_argument("date", type=date.fromisoformat)
 commands.add_parser("exam-clear")
 a = parser.parse_args()
 
-# Hold a separate lock until the command exits; write() replaces the data file.
-if a.command not in ("show", "brief"):
-    DATA.mkdir(parents=True, exist_ok=True)
-    lock = (DATA / "study.json.lock").open("a")
-    fcntl.flock(lock, fcntl.LOCK_EX)
 state = load()
 modules = state["modules"]
 notes = state.setdefault("notes", [])
@@ -220,4 +214,3 @@ if a.command == "show":
     print(json.dumps(state, ensure_ascii=False, indent=1))
 else:
     write(DATA / "study.json", json.dumps(state, ensure_ascii=False, indent=1))
-    lock.close()

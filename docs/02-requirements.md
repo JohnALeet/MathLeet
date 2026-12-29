@@ -13,15 +13,13 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-107 The live screen shows the photo at once, then each line as it is settled. Test: Progress.test_tap_steps. By hand: with a real double tap, mr-uph
 - REQ-108 Feedback names the line to recheck, and says no more than the chosen level allows. By hand: COACH.md, Feedback level
 - REQ-110 A symbol that can't be read is asked about by line, and its line stays unjudged: not right, not wrong, and not in the quiz. Test: Progress.test_unclear_symbol. By hand: with real handwriting
-- REQ-119 A student who asks gets one question at a time about their own problem, three at most, and the first move only on request. Never while a line needs another look, and never the answer. Test: Stuck.test_blank_page, Stuck.test_what_may_be_asked, Stuck.test_queue. By hand: COACH.md, Stuck
-- REQ-120 After a finished problem the check page may offer one closed question for looking back. It isn't spoken and delays nothing. Test: Stuck.test_look_back
-- REQ-121 My week counts what the next tap on a stuck problem showed, and doesn't say that the help was the reason. No tap within a day is not a failure. Test: Stuck.test_counts, Stuck.test_same_page_again
 - REQ-109 A page photo is deleted as soon as it has been read. Only a small gray copy of the last page stays, to find new writing. By hand: COACH.md, Seeing the page. Open: what Claude Code itself keeps, mr-ejl
-- REQ-117 A gesture with no sheet of paper in view saves no picture, and the window asks for the page. Test: Tap.test_no_paper. By hand: with a real shirt, desk and page
-- REQ-118 The student chooses how to ask the desk camera for a check: double tap (default, with an optional raised palm), raised palm only, or Space only after clicking the window. Test: Tap.test_trigger, Server.test_server. By hand: Ava’s greeting, the camera window and the Space bar on a Mac
-- REQ-124 Fingers on the trackpad, a mouse or the keyboard are not taken for a double tap. Test: RealDesk.test_trackpad_is_no_tap, RealDesk.test_tap_right_after_the_trackpad. By hand: with a real trackpad
-- REQ-122 While the student works, the voice says nothing about where the page lies. The window may show it, and a gesture that can't be read says why. Test: RealDesk.test_no_page_advice_while_working
-- REQ-123 When a hand has worked on the page for a while and left it, and there is new writing, the coach may read ahead. Nothing is said, shown, judged or counted until the student asks, and the picture is removed once it is read. Test: RealDesk.test_read_ahead, RealDesk.test_read_ahead_waits_for_the_hand, RealDesk.test_no_picture_without_writing, Progress.test_read_ahead_steps. By hand: that it makes an answer faster
+- REQ-111 A ? beside a line gets one hint about that line as it reads now, and another ? gets the next one. A line that holds gets "it holds", or a hint for the next step. A ? beside the problem gets a hint for the start. A mark is used up only once it was answered. Test: Marks.test_hints, Marks.test_hint_belongs_to_its_line, Marks.test_refused
+- REQ-112 "next" on the page gets a new problem read out, from the student's own slips first. "again" repeats the last words, slower. Test: Marks.test_next_and_again, NextProblem.test_order
+- REQ-113 What was copied down is compared with the problem that was read out. Test: Marks.test_copied. By hand: with a real page
+- REQ-114 Every problem in the bank has one right answer, checked with numbers, and is worded to be heard. Test: NextProblem.test_bank
+- REQ-115 Ava says at once that a tap was seen, in varied words, unless the voice is off. By hand: with a real tap
+- REQ-116 A problem sheet can be printed before a session. Test: NextProblem.test_sheet
 
 ## 2. Algebra Reps
 - REQ-201 The Practice tab lists every chapter and section, with progress, and each section opens its lesson or asks for it. Test: Progress.test_algebra_sections, Server.test_server
@@ -34,8 +32,6 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-208 Paper problems go from easy to contest level, with hints before the answer. Test: Progress.test_algebra_sections
 - REQ-209 A skill is mastered after three different problems right, one of them on paper, one 3 days after the first, the method picked first, and the last three right. Test: Progress.test_mastery. Open: is explaining it needed too, mr-c7n
 - REQ-210 A chapter ends with a mixed set, in a new order each time, where the student chooses the way to go first. Test: Progress.test_algebra_sections
-- REQ-213 At most one exam or contest problem of a lesson has "Think it through": four questions about that very problem, from understanding it to looking back, each with one way to answer that opens on its own. Test: Stuck.test_lesson_part. By hand: the lead reads each one
-- REQ-212 A lesson can end with a short, closed part that teaches how to read its claim in Lean, with one word to fill in. It counts for nothing, says whether Lean checked it, and a claim that Lean refuses doesn't build. Test: SectionLean.test_render, SectionLean.test_error
 - REQ-211 No explanation or problem is taken from the book. By hand: whoever writes the lesson
 
 ## 3. My week
@@ -49,7 +45,6 @@ After each one: **Test** names the test that proves it, **By hand** what has to 
 - REQ-403 Progress is worked out from saved answers, never typed in. Test: Progress.test_xp, Progress.test_solved_once
 - REQ-404 Each Monday there is a quiz made from the week's misses. Test: Pages.test_weekly_quiz
 - REQ-405 Pages work at 390 px wide without sideways scrolling. By hand: in a browser
-- REQ-406 What to study next shows an equation and a picture of the idea, with numbers of their own, and one piece that is gold in both. An idea without a match gets no picture. Test: Ideas.test_numbers, Ideas.test_shown, Ideas.test_match, Ideas.test_suggestions
 
 ## 5. Privacy and safety
 - REQ-501 The study version has no game in it. What is made there reaches the game version by merging, never the other way. By hand: docs/MERGE.md

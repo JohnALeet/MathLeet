@@ -1,14 +1,12 @@
 # MathLeet
 
-A calm study aid for people who do math on paper. You write as usual. When you want a check, you double tap the page with a finger. The camera saves a picture of the page, Claude reads it, and you hear and see which line to look at again. Finding out what went wrong stays with you, and you get a hint only when you ask for one.
+A calm study aid for people who do math on paper. You write as usual. When you want a check, you double tap the page with a finger. A camera takes one picture, Claude reads it, and you hear and see which line to look at again. Finding out what went wrong stays with you, and you get a hint only when you ask for one.
 
 ![After a double tap: the page as the camera saw it, line 1 marked "holds" and line 2 marked "look again", with a button for a hint](docs/check.png)
 
 *A practice run with a drawn page.*
 
 This repository is also an experiment in **building software with several AI agents at once**. The first part of this page is about the program, the second about the agents.
-
-*Called Math_Reps until December 27, 2026. Task numbers still start with `mr-`, and pages and answers saved under the old name keep working.*
 
 - [What a student does](#what-a-student-does)
 - [Where it stands](#where-it-stands)
@@ -34,53 +32,38 @@ This repository is also an experiment in **building software with several AI age
 4. **Fix the line and double tap again.** Every double tap is a new check, even if only one digit changed.
 5. **Stuck?** Ask for a hint. They come one at a time, mildest first. For the answer to one line, double tap, slide along the line, and hold still.
 
-**Until you ask, it stays quiet.** The voice, called Ava, doesn't comment on unfinished work or on where the page lies. If you pause and take your hand off the page after writing something new, the program may read ahead in silence, so that the next check has less to read. Nothing is judged or counted until you ask. Fingers on the trackpad or the keyboard don't count as taps. If you'd rather not tap, you can hold up an open palm or press Space in the camera window.
-
 If a symbol can't be read, it asks: "I can't tell whether that sign on line 2 is a plus or a minus. Which did you write?" That line isn't judged until it is clear, so it never counts as a mistake.
 
 Around that loop:
 
 | | |
 |---|---|
-| **Algebra lessons** | All 98 in 21 chapters, each chapter with a mixed set. Every change in a worked example has a color and a reason. Lines are checked with numbers where they can be, and many are proved with [Lean](https://lean-lang.org) as well. |
+| **Algebra lessons** | 27 of 98 so far. Every change in a worked example has a color and a reason, and each line is checked with numbers. |
 | **My week** | The slips of the last seven days, by kind. Each one comes back three times: with the spot marked, alone, and at least three days later. |
 | **Legal rewrites** | Two lines: is the second one allowed, and which rule says so? |
 | **Study anything** | Type a topic. A broad one becomes a map with a question for each part, a narrow one a lesson in small steps. |
-| **I’m stuck** | One question about your own problem to get you going, never the answer. The idea comes from George Pólya’s *How to Solve It*. |
-| **Think it through** | On the hardest paper problem of most lessons: one question each for understanding, planning, carrying out and looking back. |
-| **Reading Lean** | A small extra: the key claim of a problem as a computer checks it, one plain sentence for each line. |
 | **Mixed sets, weekly quiz, flashcards** | Practice in choosing the method, and a look back at what was missed. |
 
 ## Where it stands
 
 It is a working prototype on one Mac. **No student other than its maker has used it yet.**
 
-**Works:** checking a page with Desk View, a new check after every correction, all 98 algebra lessons, My week, legal rewrites, and study plans for other subjects.
+**Works:** checking a page with Desk View, a new check after every correction, My week, legal rewrites, study plans, and the lessons in the list.
 
-**How long a check takes:** about half a minute from the tap to the finished answer. That is the middle of only five timed checks, which took 25 to 61 seconds. Reading ahead should shorten it, but that hasn't been measured yet.
-
-**New and hardly tried:** reading ahead, ignoring the trackpad, and "I’m stuck" with the camera and the voice. They pass their tests, but they need more real sessions.
+**Lessons:** chapters 0, 1, 4, 13 and 14, and three of the four in chapter 2. The other chapters are in the menu without lessons.
 
 **Not tried yet:**
 - how often it reads real handwriting right. A test for adult volunteers is ready ([`tests/handwriting.py`](tests/handwriting.py)): 20 pages with a correction and 4 without, and it keeps apart whether a new check happened, what was read, and whether the feedback was right
 - real webcams, iPhones and Android phones
-- the camera and the microphone since the program was renamed. macOS may ask for permission again
 - Intel Macs, and somebody new following the setup guide from the start
 
-**Known faults.** On December 25, 2026 a second model went through the whole program in eight separate reviews, and the lead repeated or confirmed what it found: 52 faults, none fixed yet. The ones that matter most:
-- a check that is stopped while it is being read can put its lines on the next page
-- a check that is interrupted while it is saved can't be saved again, and lesson answers given while the local server is down are lost without a warning
-- the last page photo can stay viewable on the same Mac after a check, and a small gray copy of the page stays too (`mr-ejl`)
-- two mixed sets call a correct method wrong, and some full solutions leave out their last sentence
-- the line checker accepts a few wrong steps, such as $\sin(x)^2 \to \sin(x^2)$
-- a second double tap within about two seconds of the first is ignored
+**Known fault:** a small gray copy of the last page stays on the Mac after a check (`mr-ejl`).
 
 ## What comes next
 
-1. **Fix what the reviews found,** the 14 urgent ones first.
-2. **Stay on the page.** Everything by double tap: a written **?** asks for a hint and **next** for a new problem read aloud. Being built, not in this version yet.
-3. **The handwriting test,** then one worksheet with one teacher.
-4. **Without a Mac.** Today the camera, the voice and the typesetting need macOS. The plan is a website: lessons first, then checking a photo from any phone or laptop. Not started.
+1. **Stay on the page.** Everything by double tap: a written **?** asks for a hint and **next** for a new problem read aloud. Being built, not in this version yet.
+2. **The handwriting test,** then one worksheet with one teacher.
+3. **Without a Mac.** Today the camera, the voice and the typesetting need macOS. The plan is a website: lessons first, then checking a photo from any phone or laptop. Not started.
 
 ## Two versions: study and game
 
@@ -99,9 +82,7 @@ A Mac with macOS 14 or newer, Apple's command line tools, and [Claude Code](http
 
     make build     # three small Swift programs
     make           # the home page opens, and Claude starts in Terminal
-    make test      # all tests, without a camera (about 15 minutes)
-
-To test only one part, name it: `python3 tests/test.py Docs Server`. A few camera tests depend on timing and can fail while the Mac is busy. Run those again on their own before looking for a fault.
+    make test      # all tests, without a camera
 
 [docs/SETUP.md](docs/SETUP.md) goes through it step by step, with the camera, a first problem to try, and what to do when something doesn't work.
 
@@ -222,9 +203,7 @@ Claude writes most of the code. Lessons are now drafted by **GPT 6.2 Astra** thr
 
 It runs in an empty folder with every tool switched off. It gets the lesson format, the rules, an example and the brief, and never anything a student wrote.
 
-It has drafted 96 of the 98 lessons. It also reviews and tests: on a second computer, in a closed-off box with only the code and made-up data, several of them work at the same time, each with one area such as the camera, the math checker or saving. Whatever they report is repeated by the lead before it counts.
-
-These were the first eight lessons:
+It has drafted 25 of the 27 lessons. These were the first eight:
 
 | Lesson | Credits | First check by the builder | What the reviewer changed |
 |---|---|---|---|
@@ -241,7 +220,7 @@ After the first two, everything that had to be repaired went into the instructio
 
 ### 5. Watching the agents
 
-`app/agents.command` opens a window that refreshes every five seconds and only looks. It shows which agent holds which task, and what each copy of the code changed last. This is real output, from just before the setup guide's task was closed, with the folders' new names:
+`app/agents.command` opens a window that refreshes every five seconds and only looks. It shows which agent holds which task, and what each copy of the code changed last. This is real output, from just before the setup guide's task was closed:
 
     Who is working on what   15:12:43
 
@@ -291,8 +270,7 @@ Each new Claude session also starts with the tasks in progress and the next thre
 - A script that made many tasks left out three without a word. Now they are counted afterwards.
 - Colors were swapped inside fractions for a while: the top of a fraction had the color of the note about the bottom. The tests were all green. It was found by looking at a lesson, and now a test covers it.
 - After a correction, the second tap sometimes brought a hint about the old line, because the camera program hadn't noticed that a 2 had become a 6. All tests were green: one of them even demanded that hint. It was found by walking through a session as a student. Now a tap is always a new check.
-- During a real homework session the voice asked again and again to move a page that lay still, and announced taps nobody made. The camera was seeing fingers on the laptop's trackpad at the edge of its picture. The tests had only ever used hands on paper. The student found it, not an agent.
-- The page finder once took a T-shirt with large letters for a page (`mr-8q7`). It is fixed, and a test covers it.
+- The page finder once took a T-shirt with large letters for a page (`mr-8q7`, still open).
 
 ## Where things are
 
@@ -311,6 +289,6 @@ Python's own library, plain HTML and JavaScript, and Swift. [KaTeX](https://kate
 
 ## Privacy
 
-Page photos go to Claude to be read: one for each check, and while the camera is on also one now and then when you pause after new writing (at most one every 75 seconds). Each is removed once it has been read, unless you ask to keep a session. To avoid taps that aren't taps, the camera program asks the Mac how long ago the trackpad, mouse or keyboard was used, never what was typed. Everything a student makes is kept in `data/` on their own Mac, and git ignores that folder. [docs/SETUP.md](docs/SETUP.md#privacy) has the details, also about what Claude Code itself keeps.
+Page photos go to Claude to be read. Everything a student makes is kept in `data/` on their own Mac, and git ignores that folder. [docs/SETUP.md](docs/SETUP.md#privacy) has the details, also about what Claude Code itself keeps.
 
 This repository starts from a clean copy of the files. The earlier history, the Beads database and the agents' sessions stay on the Mac where they were made. To use the same workflow in your own copy, install Beads and run `bd init`.

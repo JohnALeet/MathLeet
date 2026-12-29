@@ -42,7 +42,6 @@ import ask  # noqa: E402
 import lines  # noqa: E402
 import moves  # noqa: E402
 import rewrites  # noqa: E402
-import stuck  # noqa: E402
 import tex  # noqa: E402
 import weekly  # noqa: E402
 import xp  # noqa: E402
@@ -130,7 +129,7 @@ def change(edit):
 
 def log():
     file = DATA / "mistakes.jsonl"
-    return [json.loads(row) for row in file.read_text(encoding="utf-8").split("\n") if row.strip()] if file.exists() else []
+    return [json.loads(row) for row in file.read_text(encoding="utf-8").splitlines() if row.strip()] if file.exists() else []
 
 
 # ---------- the slips ----------
@@ -164,12 +163,8 @@ def gather(saved, now):
 
     today = now.date()
     rows = weekly.slips(today - timedelta(days=6), today + timedelta(days=1))
-    for r in sorted(rows, key=lambda r: ("log", "page", "unsure", "quiz", "rewrites").index(r["source"])):   # a log entry says the most, so the others join it
+    for r in sorted(rows, key=lambda r: ("log", "page", "unsure", "quiz").index(r["source"])):   # a log entry says the most, so the others join it
         rec, at = r["record"], r["when"].timestamp() * 1000
-        if r["source"] == "rewrites":
-            kind, name = rec["kind"], r["what"]
-            put(short("rewrite:" + kind), None, at, source="rewrites", type="algebra", topic=name[0].lower() + name[1:], problem="", where="", detail="missed in Legal rewrites", rewrite=kind)
-            continue
         if r["source"] == "log":
             if not any(alike(rec["problem"], p) for p in mine):   # one of the problems given here, checked on paper, is not a new slip
                 logged(rec, at, rec.get("sure"))
@@ -195,6 +190,14 @@ def gather(saved, now):
         if not seen:
             put(short(xp.same(problem)), None, at, r["source"] == "quiz" and rec.get("sure"), source=r["source"], type=r["source"], topic=(skill or "").strip().lower(), problem=problem,
                 where=rec.get("note") or "", detail=(rec.get("spot") or {}).get("text", "") if r["source"] == "page" else rec.get("why", ""), rewrite=None)
+    answers, latest = read(DATA / "progress" / "algebra-rewrites.json", {}), {}
+    for a in answers.get("answers", []) if isinstance(answers, dict) else []:
+        if isinstance(a, dict) and a.get("kind") in rewrites.KINDS and isinstance(a.get("at"), (int, float)):
+            latest[a["kind"]] = a
+    for kind, a in latest.items():
+        if not a.get("ok") and datetime.fromtimestamp(a["at"] / 1000).date() >= today - timedelta(days=6):
+            name = rewrites.KINDS[kind]["name"]
+            put(short("rewrite:" + kind), None, a["at"], source="rewrites", type="algebra", topic=name[0].lower() + name[1:], problem="", where="", detail="missed in Legal rewrites", rewrite=kind)
     free = {k: st["slip"]["problem"] for k, st in saved["slips"].items() if k not in out and st.get("slip", {}).get("source") in ("page", "unsure")}
     for s in out.values():   # seen on a check page first, and logged later: it keeps the name it was practiced under
         if s["source"] == "log" and s["key"] not in saved["slips"]:
@@ -344,7 +347,7 @@ def page(skip=(), now=None):
     done = max(((st["answers"][-1], k, st) for k, st in saved["slips"].items() if st.get("answers")), key=lambda d: d[0]["at"], default=None)
     last = done and {"key": done[1], "id": done[0]["id"], "ok": done[0]["ok"], "stage": done[2]["stage"], "due": done[2]["due"], "done": bool(done[2]["done"]), "more": any(s["key"] == done[1] for s in ready)}   # so the page notices a double tap
     return {"groups": groups, "last": last, "now": here and {**name(here), "problem": shown(current(here), here["st"]["stage"])}, "ready": len(ready), "waiting": sorted([name(s) for s in left if s["waiting"]], key=lambda s: s["due"]),
-            "unwritten": sum(bool(wants(s)) for s in left), "asked": asked(), "stuck": stuck.counts()}
+            "unwritten": sum(bool(wants(s)) for s in left), "asked": asked()}
 
 
 # ---------- taking new problems ----------
@@ -376,12 +379,6 @@ def numbers(p, where):
             need(answers or len(one) == 1, f"{where}: give the answers that solve it")
             wrong = lines.answered(check, answers)
             need(not wrong, f"{where}: {wrong}")
-            shown = p["answer"]
-            if len(one) == 1 and not lines.letters(shown):
-                shown = f"{one[0]}={shown}"
-            if lines.is_statement(shown) and set(lines.letters(shown)) <= set(lines.letters(check)):
-                wrong = lines.same(check, shown, answers)
-                need(not wrong, f"{where}: the answer differs from the verified solution: {wrong}")
         wrong = lines.same(p["turn"]["before"], p["turn"]["after"], answers or [])
         need(not wrong, f"{where}: the step in turn doesn't hold: {wrong}")
     except (lines.Unreadable, KeyError, ZeroDivisionError) as e:

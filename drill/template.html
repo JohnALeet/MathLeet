@@ -51,16 +51,10 @@ async function load(name) {
   return mine;
 }
 let saving = Promise.resolve();   // one at a time, so an older save never lands last
-const changedCards = new Map();   // send only reviews from this tab, until acknowledged
 function store(name, value) {
   const text = JSON.stringify(value);
   try { localStorage.setItem("mathleet:" + name, text); } catch {}
-  if (web) saving = saving.then(async () => {
-    const cards = new Map(changedCards);
-    const body = JSON.stringify({ ...JSON.parse(text), cards: Object.fromEntries(cards) });
-    const r = await fetch("/progress/" + name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
-    if (r.ok) for (const [id, review] of cards) if (changedCards.get(id) === review) changedCards.delete(id);
-  }).catch(() => {});
+  if (web) saving = saving.then(() => fetch("/progress/" + name, { method: "POST", headers: { "X-MathLeet": "1" }, body: text, keepalive: text.length < 60000 })).catch(() => {});
 }
 const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
 const DAY = 86400000, COPY = 3, TOTAL = 6;   // three copies, then three from memory
@@ -99,7 +93,7 @@ $("rep").onclick = () => {
 // Only reps that match count. Very long ones were probably interrupted, so their time isn't kept.
 function judge(ok) {
   const s = Math.round(comparing * 10) / 10 || 0.1;
-  (saved.times[D.chunks[n].name] ||= []).push({ attempt: crypto.randomUUID(), at: Date.now(), s: s < 300 ? s : null, ok, peeked });
+  (saved.times[D.chunks[n].name] ||= []).push({ at: Date.now(), s: s < 300 ? s : null, ok, peeked });
   if (ok) count();
   fresh(); save(); reps(); progress();
 }
@@ -122,8 +116,8 @@ function cards() {
   $("face").innerHTML = c ? `<div>${c.front}</div>${open ? `<hr><div>${c.back}</div>` : ""}` : "All caught up. Cards come back when it's time to review them.";
 }
 $("flip").onclick = () => { open = true; cards(); };
-$("again").onclick = () => { const c = queue.shift(); saved.cards[c.id] = { box: 0, due: 0 }; changedCards.set(c.id, saved.cards[c.id]); queue.push(c); open = false; save(); cards(); };
-$("got").onclick = () => { const c = queue.shift(), box = saved.cards[c.id]?.box || 0; saved.cards[c.id] = { box: Math.min(box + 1, GAPS.length - 1), due: Date.now() + GAPS[box] * DAY }; changedCards.set(c.id, saved.cards[c.id]); open = false; save(); cards(); };
+$("again").onclick = () => { const c = queue.shift(); saved.cards[c.id] = { box: 0, due: 0 }; queue.push(c); open = false; save(); cards(); };
+$("got").onclick = () => { const c = queue.shift(), box = saved.cards[c.id]?.box || 0; saved.cards[c.id] = { box: Math.min(box + 1, GAPS.length - 1), due: Date.now() + GAPS[box] * DAY }; open = false; save(); cards(); };
 
 const NS = "http://www.w3.org/2000/svg";
 function progress() {
@@ -131,11 +125,7 @@ function progress() {
   for (const c of D.chunks) {
     const all = saved.times[c.name] || []; if (!all.length) continue;
     const days = {}; for (const r of all) if (r.ok && !r.peeked && r.s) (days[new Date(r.at).toLocaleDateString("en-CA")] ||= []).push(r.s);
-    const pts = Object.entries(days).sort().map(([d, v]) => {
-      v.sort((a, b) => a - b);
-      const mid = Math.floor(v.length / 2);
-      return [d, v.length % 2 ? v[mid] : Number(((v[mid - 1] + v[mid]) / 2).toFixed(2))];
-    }).slice(-30);
+    const pts = Object.entries(days).sort().map(([d, v]) => { v.sort((a, b) => a - b); return [d, v[Math.floor(v.length / 2)]]; }).slice(-30);
     const h = document.createElement("h3"), p = document.createElement("p"), ok = all.filter(r => r.ok).length;
     h.textContent = c.name; p.className = "muted";
     p.textContent = `${ok} of ${all.length} matched` + (pts.length ? `. Latest: ${pts.at(-1)[1]} s` + (pts.length > 1 ? `, first day: ${pts[0][1]} s.` : ". Come back another day to see a trend.") : ".");

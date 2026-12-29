@@ -8,7 +8,6 @@ const COMMANDS = [
   ["While you work", [
     ["/desk", "Sit with me. I tap the page when I want a look."],
     ["/check", "Look at my page now."],
-    ["/stuck", "Help me get started, without the answer."],
     ["/legal", "Is this step allowed?"],
     ["/level", "Get more help or less, from 1 (nudge) to 4 (teach)."]]],
   ["When something isn’t clicking", [

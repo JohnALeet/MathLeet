@@ -16,7 +16,6 @@ h1 { font-size:18px; margin:0 0 12px; } label { display:block; } .f { display:gr
 .f i { height:3px; } input[type=text] { width:100%; font:16px ui-monospace, monospace; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--page); color:var(--ink); }
 input.bad { border-color:#dc3c3d; } input[type=range] { width:100%; } .muted, #hint { color:var(--muted); font-size:14px; } .set { margin:14px 0; } .pair { display:flex; gap:8px; } button { font:inherit; padding:7px 12px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
 #read { white-space:pre-line; font-variant-numeric:tabular-nums; min-height:96px; } canvas { width:100%; height:100%; display:block; cursor:crosshair; touch-action:none; }
-canvas:focus-visible { outline:3px solid var(--s1); outline-offset:-3px; }
 @media (max-width:760px) { body { grid-template-columns:1fr; grid-template-rows:auto 60vh; height:auto; } }
 </style>
 </head>
@@ -31,9 +30,9 @@ canvas:focus-visible { outline:3px solid var(--s1); outline-offset:-3px; }
   <div class="pair" id="ab" hidden><input type="text" id="a" aria-label="from" value="0"><input type="text" id="b" aria-label="to" value="1"></div></div>
   <div id="read" aria-live="off"></div>
   <button id="reset">Reset view</button>
-  <p id="hint">Move the pointer to trace, or focus the graph and use the left and right arrow keys. Drag to pan, scroll to zoom. Letters other than x become sliders, so try a*x^2 + b.</p>
+  <p id="hint">Move the pointer to trace. Drag to pan, scroll to zoom. Letters other than x become sliders, so try a*x^2 + b.</p>
 </aside>
-<canvas id="c" role="slider" tabindex="0" aria-label="Trace the graph" aria-describedby="hint"></canvas>
+<canvas id="c" role="img" aria-label="Interactive graph"></canvas>
 <script>
 "use strict";
 const $ = id => document.getElementById(id), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -41,83 +40,32 @@ const FN = { sin:Math.sin, cos:Math.cos, tan:Math.tan, asin:Math.asin, acos:Math
 const K = { pi:Math.PI, "π":Math.PI, e:Math.E };
 
 // A small formula reader. Nothing typed here is ever run as code.
-// Bound the expression over the whole interval before sampling its area. Point
-// samples alone can miss a pole. An uncertain interval may be split below.
-function range(op, [l,h], [u,v] = []) {
-  const hull = (...xs) => [Math.min(...xs), Math.max(...xs)];
-  if (op === '+') return [l+u,h+v];
-  if (op === '-') return [l-v,h-u];
-  if (op === '*') return hull(l*u,l*v,h*u,h*v);
-  if (op === '/' && (v < 0 || u > 0)) return hull(l/u,l/v,h/u,h/v);
-  if (op === '^') {
-    if (u === v && Number.isInteger(u) && (u >= 0 || l*h > 0))
-      return l <= 0 && h >= 0 && u > 0 ? hull(l**u,h**u,0) : hull(l**u,h**u);
-    if (l > 0 || (l === 0 && u > 0)) return hull(l**u,l**v,h**u,h**v);
-  }
-  if (op === 'sin' || op === 'cos') {
-    const y = FN[op]((l+h)/2), d = (h-l)/2; // slopes have magnitude at most one
-    return [Math.max(-1,y-d), Math.min(1,y+d)];
-  }
-  if ((op === 'abs' || op === 'cosh') && l <= 0 && h >= 0) return hull(FN[op](l),FN[op](0),FN[op](h));
-  if (op === 'tan' && Math.ceil((l-Math.PI/2)/Math.PI) <= Math.floor((h-Math.PI/2)/Math.PI)) throw RangeError();
-  if (Object.hasOwn(FN, op)) return hull(FN[op](l),FN[op](h));
-  throw RangeError();
-}
-function parse(text, intervals = false) {
+function parse(text) {
   const t = text.replace(/\*\*/g, "^").replace(/−/g, "-").match(/\d+\.?\d*|\.\d+|[a-zπ]+|[-+*/^()]|\S/gi) || [], names = new Set();
   // Split runs like "ax" into a·x, keeping known names whole.
   const k = t.flatMap(w => /^[a-zπ]{2,}$/i.test(w) && !FN[w] && !(w in K) ? [...w] : [w]);
   let i = 0;
   const bad = () => { throw new Error("Can't read that"); }, eat = w => k[i] === w ? (i++, true) : false;
-  const constant = n => Object.assign(intervals ? () => [n,n] : () => n, {literal:n});
-  const binary = (op, f, a, b) => intervals ? v => checked(range(op,a(v),b(v))) : v => f(a(v),b(v));
-  function checked(r) { if (!r.every(Number.isFinite)) throw RangeError(); return r; }
-  function sum() { let l = product(); for (;;) { if (eat("+")) { const a = l, b = product(); l = binary("+", (x,y) => x + y, a,b); } else if (eat("-")) { const a = l, b = product(); l = binary("-", (x,y) => x - y, a,b); } else return l; } }
+  function sum() { let l = product(); for (;;) { if (eat("+")) { const a = l, b = product(); l = v => a(v) + b(v); } else if (eat("-")) { const a = l, b = product(); l = v => a(v) - b(v); } else return l; } }
   function product() {
     let l = sign();
     for (;;) {
-      if (eat("*")) { const a = l, b = sign(); l = binary("*", (x,y) => x * y, a,b); }
-      else if (eat("/")) {
-        const a = l, b = sign(); l = binary("/", (x,y) => x / y, a,b);
-        if (Number.isSafeInteger(a.literal) && Number.isSafeInteger(b.literal) && b.literal !== 0) {
-          let p = Math.abs(a.literal), q = Math.abs(b.literal);
-          while (q) [p,q] = [q,p%q];
-          if ((b.literal/p)%2) l.oddRoot = {power:a.literal/b.literal, odd:!!((a.literal/p)%2)};
-        }
-      }
-      else if (i < k.length && /^[\d.a-zπ(]/i.test(k[i])) { const a = l, b = power(); l = binary("*", (x,y) => x * y, a,b); }
+      if (eat("*")) { const a = l, b = sign(); l = v => a(v) * b(v); }
+      else if (eat("/")) { const a = l, b = sign(); l = v => a(v) / b(v); }
+      else if (i < k.length && /^[\d.a-zπ(]/i.test(k[i])) { const a = l, b = power(); l = v => a(v) * b(v); }
       else return l;
     }
   }
-  function sign() {
-    if (eat("-")) {
-      const a = sign(), neg = binary("-", (x,y) => x-y, constant(0),a);
-      if (a.literal !== undefined) neg.literal = -a.literal;
-      if (a.oddRoot) neg.oddRoot = {...a.oddRoot, power:-a.oddRoot.power};
-      return neg;
-    }
-    if (eat("+")) return sign(); return power();
-  }
-  function power() {
-    const a = atom(); if (!eat("^")) return a; const b = sign();
-    // Only an explicit integer fraction identifies a root. Never guess one from a slider or x.
-    if (!b.oddRoot) return binary("^", (x,y) => x**y, a,b);
-    const {power:n, odd} = b.oddRoot, value = x => (x < 0 && odd ? -1 : 1) * Math.abs(x)**n;
-    if (!intervals) return v => value(a(v));
-    return v => {
-      const [l,h] = a(v), ends = [value(l),value(h)];
-      if (l <= 0 && h >= 0) ends.push(value(0));
-      return checked([Math.min(...ends), Math.max(...ends)]);
-    };
-  }
+  function sign() { if (eat("-")) { const a = sign(); return v => -a(v); } if (eat("+")) return sign(); return power(); }
+  function power() { const a = atom(); if (!eat("^")) return a; const b = sign(); return v => a(v) ** b(v); }
   function atom() {
     const w = k[i++];
     if (w === undefined) bad();
-    if (/^[\d.]/.test(w)) return constant(+w);
+    if (/^[\d.]/.test(w)) return () => +w;
     if (w === "(") { const a = sum(); if (!eat(")")) bad(); return a; }
-    if (Object.hasOwn(FN, w)) { if (!eat("(")) bad(); const a = sum(); if (!eat(")")) bad(); return intervals ? v => checked(range(w,a(v))) : v => FN[w](a(v)); }
-    if (Object.hasOwn(K, w)) return constant(K[w]);
-    if (/^[a-z]$/i.test(w)) { names.add(w); return v => v[w]; }
+    if (Object.hasOwn(FN, w)) { if (!eat("(")) bad(); const a = sum(); if (!eat(")")) bad(); return v => FN[w](a(v)); }
+    if (Object.hasOwn(K, w)) return () => K[w];
+    if (/^[a-z]$/i.test(w)) { if (w !== "x") names.add(w); return v => v[w]; }
     bad();
   }
   const f = sum(); if (i < k.length) bad();
@@ -142,7 +90,7 @@ function inputs() {
 function compile() {
   const names = new Set();
   fs = texts.map((s, i) => { const n = $("fs").children[i].lastChild; n.classList.remove("bad"); if (!s.trim()) return null;
-    try { const p = parse(s); p.names.delete("x"); p.names.forEach(x => names.add(x)); return p.f; } catch { n.classList.add("bad"); return null; } });
+    try { const p = parse(s); p.names.forEach(x => names.add(x)); return p.f; } catch { n.classList.add("bad"); return null; } });
   for (const n of Object.keys(P)) if (!names.has(n)) delete P[n];
   for (const n of names) P[n] ??= 1;
   $("params").replaceChildren(...[...names].sort().map(n => { const l = document.createElement("label"), r = document.createElement("input"), t = document.createElement("span");
@@ -152,25 +100,6 @@ function compile() {
 const at = (f, x) => { const y = f({ ...P, x }); return Number.isFinite(y) ? y : null; };
 const num = v => v === null ? "undefined" : String(+v.toFixed(3)).replace("-", "−");
 const bound = id => { try { const p = parse($(id).value); return p.names.size ? null : at(p.f, 0); } catch { return null; } };
-function safeRange(expr, a, b) {
-  const f = parse(expr, true).f, params = Object.fromEntries(Object.entries(P).map(([k,n]) => [k,[n,n]]));
-  function safe(l, h, depth) {
-    try { return f({...params, x:[l,h]}).every(Number.isFinite); }
-    catch { const m = (l+h)/2; return depth > 0 && safe(l,m,depth-1) && safe(m,h,depth-1); }
-  }
-  return safe(Math.min(a,b),Math.max(a,b),8);
-}
-function sampledArea(f, a, b, steps, point) {
-  const h = (b-a)/steps; let sum = 0;
-  for (let i = 0; i <= steps; i++) {
-    const x = i === steps ? b : a+i*h, y = at(f,x);
-    if (y === null) return null;
-    sum += y * (i === 0 || i === steps ? 1 : i % 2 ? 4 : 2);
-    if (point) point(x,y);
-  }
-  const area = sum*h/3;
-  return Number.isFinite(area) ? area : null;
-}
 function reset() {
   const ys = []; for (const f of fs) if (f) for (let i = 0; i <= 200; i++) { const y = at(f, home[0] + (home[1] - home[0]) * i / 200); if (y !== null) ys.push(y); }
   ys.sort((a, b) => a - b); // skip extremes so asymptotes don't flatten everything
@@ -193,25 +122,18 @@ function draw() {
   if (first && $("areaOn").checked) {
     const a = bound("a"), b = bound("b");
     if (a === null || b === null) out.push("Enter numbers for the area’s ends");
-    else if (!safeRange(texts[0],a,b)) out.push("Area: the function may have a gap in this range");
     else {
-      g.beginPath(); g.moveTo(X(a), Y(0));
-      const coarse = sampledArea(first,a,b,1000,(x,y) => g.lineTo(X(x),Y(y)));
-      // A finer grid with different interior points can reveal a missed oscillation.
-      const fine = sampledArea(first,a,b,2002);
-      if (coarse === null || fine === null) out.push("Area: no finite estimate on this range");
-      else if (num(coarse) !== num(fine)) out.push("Area: finer sampling gives a different estimate");
-      else { g.lineTo(X(b), Y(0)); g.closePath(); g.globalAlpha = .18; g.fillStyle = css("--s1"); g.fill(); g.globalAlpha = 1; out.push(`Signed area ≈ ${num(fine)}`); }
+      const N = 1000, h = (b - a) / N; let s = 0, ok = true; g.beginPath(); g.moveTo(X(a), Y(0));
+      for (let i = 0; i <= N; i++) { const y = at(first, a + i * h); if (y === null) { ok = false; break; } s += y * (i === 0 || i === N ? 1 : i % 2 ? 4 : 2); g.lineTo(X(a + i * h), Y(y)); }
+      if (ok) { g.lineTo(X(b), Y(0)); g.closePath(); g.globalAlpha = .18; g.fillStyle = css("--s1"); g.fill(); g.globalAlpha = 1; out.push(`Signed area ≈ ${num(s * h / 3)}`); }
+      else out.push("Area: the function is undefined somewhere in that range");
     }
   }
   fs.forEach((f, i) => { if (!f) return; g.strokeStyle = css(`--s${i + 1}`); g.lineWidth = 2.5; g.beginPath(); let pen = false, last = null;
     for (let px = 0; px <= W; px++) { const y = at(f, v.x0 + px / W * (v.x1 - v.x0)); if (y === null || (last !== null && Math.abs(y - last) > 1.5 * (v.y1 - v.y0))) pen = false; if (y !== null) { const q = Math.max(-1e4, Math.min(1e4, Y(y))); pen ? g.lineTo(px, q) : g.moveTo(px, q); pen = true; } last = y; }
     g.stroke(); });
-  c.setAttribute("aria-valuemin", v.x0); c.setAttribute("aria-valuemax", v.x1);
-  const traceX = v.x0 + (mouse ?? W / 2) / W * (v.x1 - v.x0);
-  c.setAttribute("aria-valuenow", traceX);
   if (mouse !== null) {
-    const x = traceX; line(mouse, 0, mouse, H, css("--line")); out.push(`x = ${num(x)}`);
+    const x = v.x0 + mouse / W * (v.x1 - v.x0); line(mouse, 0, mouse, H, css("--line")); out.push(`x = ${num(x)}`);
     fs.forEach((f, i) => { if (!f) return; const y = at(f, x); out.push(`${texts[i]} = ${num(y)}`); if (y !== null) { g.fillStyle = css(`--s${i + 1}`); g.strokeStyle = css("--surface"); g.lineWidth = 2; g.beginPath(); g.arc(mouse, Y(y), 6, 0, 7); g.fill(); g.stroke(); } });
     if (first && $("tan").checked) { const h = (v.x1 - v.x0) * 1e-5, y = at(first, x), l = at(first, x - h), q = at(first, x + h);
       if (y !== null && l !== null && q !== null) { const left = (y - l) / h, right = (q - y) / h, m = (q - l) / (2 * h);
@@ -219,23 +141,11 @@ function draw() {
         else { g.setLineDash([6, 4]); line(0, Y(y + m * (v.x0 - x)), W, Y(y + m * (v.x1 - x)), css("--ink"), 1.5); g.setLineDash([]); out.push(`slope ≈ ${num(m)}`); } } }
   }
   $("read").textContent = out.join("\n");
-  c.setAttribute("aria-valuetext", mouse === null ? num(traceX) : out.join(", "));
 }
 const cv = $("c");
-cv.onfocus = () => { mouse ??= cv.clientWidth / 2; draw(); };
-cv.onblur = () => { mouse = null; draw(); };
-cv.onkeydown = e => {
-  const w = cv.clientWidth, delta = w / 100;
-  if (e.key === "Home") mouse = 0;
-  else if (e.key === "End") mouse = w;
-  else if (["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"].includes(e.key))
-    mouse = Math.max(0, Math.min(w, (mouse ?? w / 2) + (["ArrowLeft", "ArrowDown"].includes(e.key) ? -delta : delta)));
-  else return;
-  e.preventDefault(); draw();
-};
 cv.onpointerdown = e => { drag = [e.offsetX, e.offsetY, { ...view }]; cv.setPointerCapture(e.pointerId); };
 cv.onpointerup = () => drag = null;
-cv.onpointerleave = () => { if (!drag && document.activeElement !== cv) { mouse = null; draw(); } };
+cv.onpointerleave = () => { if (!drag) { mouse = null; draw(); } };
 cv.onpointermove = e => { mouse = e.offsetX; if (drag) { const [x, y, o] = drag, dx = (e.offsetX - x) / cv.clientWidth * (o.x1 - o.x0), dy = (e.offsetY - y) / cv.clientHeight * (o.y1 - o.y0); view = { x0:o.x0 - dx, x1:o.x1 - dx, y0:o.y0 + dy, y1:o.y1 + dy }; } draw(); };
 cv.addEventListener("wheel", e => { e.preventDefault(); const k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004), v = view, x = v.x0 + e.offsetX / cv.clientWidth * (v.x1 - v.x0), y = v.y1 - e.offsetY / cv.clientHeight * (v.y1 - v.y0);
   if ((v.x1 - v.x0) * k < 1e-3 || (v.x1 - v.x0) * k > 1e5) return; view = { x0:x + (v.x0 - x) * k, x1:x + (v.x1 - x) * k, y0:y + (v.y0 - y) * k, y1:y + (v.y1 - y) * k }; draw(); }, { passive:false });

@@ -32,7 +32,6 @@ nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8p
 <section class="card" id="write" hidden></section>
 <section class="card" id="back" hidden></section>
 <section class="card" id="week" hidden></section>
-<section class="card" id="stuck" hidden></section>
 <p class="muted" id="note" role="status"></p>
 </main>
 <script src="/rewrites.js" nonce="__NONCE__"></script>
@@ -70,8 +69,6 @@ function draw() {
     if (W.dataset.now !== now) { W.dataset.now = now; W.replaceChildren(el("h2", "", "New problems to write"), el("p", "", n === 1 ? "One slip needs new problems." : `${n} slips need new problems.`), el("p", "muted", text), ...(A.going ? [] : [el("div", "row", btn("Ask for new problems", S.now ? "" : "go", async e => { e.target.disabled = true; try { if (!(await send("/study", { topic:A.topic })).ok) throw 0; load(); } catch { e.target.disabled = false; say(GONE); } }))])); }
   }
   $("back").hidden = !S.waiting.length; $("back").replaceChildren(el("h2", "", "Coming back"), el("ul", "kinds", ...S.waiting.map(s => el("li", "", el("b", "", "↻"), el("span", "", about(s)), el("span", "muted small", when(s.due))))));
-  const K = S.stuck, bits = [[K.moved, "you wrote a new line that holds"], [K.movedAfterFirst, "the next tap showed a new line that holds after you saw the first move"], [K.same, "the next tap had nothing new that holds"], [K.unclear, "the next tap was hard to read"], [K.noTap, "no further tap on that problem within a day"], [K.waiting, "still waiting for another tap"]].filter(b => b[0]);
-  $("stuck").hidden = !K.times; $("stuck").replaceChildren(el("h2", "", "When you were stuck"), el("p", "", `You asked for a way in ${K.times === 1 ? "once" : plural(K.times, "time")} this week.`), el("ul", "kinds", ...bits.map(([n, t]) => el("li", "", el("b", "", n), el("span", "", t)))));
   $("week").hidden = !S.groups.length; $("week").replaceChildren(el("h2", "", "What tripped you up this week"), el("ul", "kinds", ...S.groups.map(g => el("li", "", el("b", "", g.count), el("span", "", g.name, g.topics.length ? el("small", "", g.topics.map(([t, n]) => n > 1 ? `${t} (${n})` : t).join(", ")) : null), g.fixed ? el("span", "ok", g.fixed === g.count ? "✓ fixed" : `✓ ${g.fixed} fixed`) : el("span")))));
 }
 
