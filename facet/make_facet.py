@@ -234,6 +234,51 @@ def key(value, extra=None):
     return [row for row in found if row[0] not in mine] + [[k, v, "", "", ""] for k, v in mine.items()]
 
 
+def show_changes(items):
+    """Every written line gets what changed since the line above it, and the identity that allows it (REQ-125). The lines themselves stay as written."""
+    library, tints = read("library.json"), {}
+
+    def readable(*some):   # a color is never worth losing the page for
+        try:
+            tex.fill(list(some))
+            return True
+        except SystemExit:
+            return False
+
+    every = {id(line): moves.between(above["math"], line["math"]) for item in items for above, line in zip([{"math": item.get("math", "")}, *item.get("lines", [])], item.get("lines", [])) if line.get("status") != "unclear"}
+    fine = readable(*every.values())
+    for item in items:
+        for n, line in enumerate(item.get("lines", []), 1):
+            found = every.get(id(line))
+            if found and (fine or readable(found)):
+                line["math"], line["changed"] = found
+            rule = line.get("rule")
+            if not rule:
+                continue
+            need(line.get("status") == "holds", f"line {n} names a rule, but only a line that holds can: on any other line it would give the mistake away")
+            need(rule.get("id") in library, f"line {n} names {rule.get('id')}, which is not in library.json")
+            e, fit = library[rule["id"]], rule.get("fit", {})
+            need(set(fit) <= set(e["pieces"]), f"{rule['id']} has no piece {', '.join(sorted(set(fit) - set(e['pieces'])))}: it has {', '.join(e['pieces'])}")
+            tints.update({f"{rule['id']}:{part}": i % SLOTS + 1 for i, part in enumerate(e["pieces"])})
+            rule.update(title=e["title"], equation=PIECE.sub(lambda m: f"\\p{{{rule['id']}:{m[1]}}}", e["equation"]), when=e["when"],
+                        pieces=[{"id": f"{rule['id']}:{part}", "math": f"${sign}$", "what": what, "here": f"${fit[part]}$" if part in fit else ""} for part, (sign, what, *_) in e["pieces"].items()])
+    return tints
+
+
+def line_extras(line, n):
+    """What goes under a written line: each piece that changed, in the color it has in the line, and the identity behind the step."""
+    out = ""
+    if line.get("changed"):
+        rows = [f'<span class="was">{p["was"]}</span> → <span class="now">{p["now"]}</span>{" on the other side, with the opposite sign" if p["crossed"] else ""}' if p["was"] and p["now"] else f'<span class="now">{p["now"]}</span> is new' if p["now"]
+                else f'<span class="was">{p["was"]}</span> is gone' for p in line["changed"]]
+        out += '<p class="shift">' + "".join(f'<span class="k{i if p["now"] else 0}">{row}</span>' for i, (row, p) in enumerate(zip(rows, line["changed"]), 1)) + "</p>"
+    if line.get("rule"):
+        r = line["rule"]
+        parts = "".join(f'<li><span class="chip" data-sym="{p["id"]}">{p["math"]}</span> {p["what"]}{f""". Here it is <span class="chip" data-sym="{p["id"]}">{p["here"]}</span>""" if p["here"] else ""}</li>' for p in r["pieces"])
+        out += f'<details class="by"><summary>What line {n} uses: <b>{r["title"]}</b></summary>{r["equation"]}<ul>{parts}</ul><p>{r["when"]}</p></details>'
+    return out
+
+
 def words_html(rows):
     return "".join(f"<div><dt>{escape(row[0])}</dt><dd>{escape(row[1])}</dd></div>" for row in rows)
 
@@ -270,7 +315,7 @@ def problem_card(item, steps, n=1, brief=None):
         holds, notation = holds + (line["status"] == "holds"), notation + bool(line.get("notation"))
         rows += "".join(f'<li class="gap"><b>+</b><span>Skipped here: {title}</span></li>' for title in before.get(n, []))
         better = f'<p class="tidy"><strong>Notation</strong> {line["notation"]}</p>' if line.get("notation") else ""
-        rows += f'<li class="{line["status"]}" data-line="{n}"><b>{STATUS[line["status"]]}</b><em>{n}</em><span>{line["math"]}</span><i>{line.get("note", "")}</i>{better}</li>'
+        rows += f'<li class="{line["status"]}" data-line="{n}"><b>{STATUS[line["status"]]}</b><em>{n}</em><span>{line["math"]}</span><i>{line.get("note", "")}</i>{line_extras(line, n)}{better}</li>'
     count = [f"{holds} of {len(item['lines'])} lines hold"]
     count += [f"{missing} skipped step{'s' * (missing > 1)}"] if missing else ["no steps skipped"] if here else []
     count += [f"{notation} note{'s' * (notation > 1)} on notation"] if notation else []
@@ -297,7 +342,7 @@ def brief_card(item, n, folder):
     for k, line in enumerate(item.get("lines", []), 1):
         need(line["status"] in STATUS, f"a line needs a status ({', '.join(STATUS)}): {line}")
         better = f'<p class="tidy"><strong>Notation</strong> {line["notation"]}</p>' if line.get("notation") else ""
-        rows += f'<li class="{line["status"]}" data-line="{k}"><b>{STATUS[line["status"]]}</b><em>{k}</em><span>{line["math"]}</span><i>{line.get("note", "")}</i>{better}</li>'
+        rows += f'<li class="{line["status"]}" data-line="{k}"><b>{STATUS[line["status"]]}</b><em>{k}</em><span>{line["math"]}</span><i>{line.get("note", "")}</i>{line_extras(line, k)}{better}</li>'
     for k, h in enumerate(item.get("hints", []), 1):
         need(h.get("text") and h.get("say"), f"hint {k} needs text and say")
         hints += f'<div class="hint" hidden><strong>Hint {k}</strong>{h.get("math", "")}<p>{h["text"]}</p><dl class="words">{words_html(h["key"])}</dl></div>'
@@ -576,8 +621,9 @@ def prepare_lean(lesson, asked=None):
 def write(lesson, out):
     data = json.dumps(lesson, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8")
+    page = tex.dress(page.replace("/*STYLE*/", (HERE / "page.css").read_text(encoding="utf-8")))
     page = page.replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", tex.styles()).replace("/*JARGON*/", (HERE / "jargon.js").read_text(encoding="utf-8"))
-    page = page.replace("/*STYLE*/", (HERE / "page.css").read_text(encoding="utf-8")).replace("/*SCRIPT*/", (HERE / "page.js").read_text(encoding="utf-8")).replace("__LESSON__", data)
+    page = page.replace("/*SCRIPT*/", (HERE / "page.js").read_text(encoding="utf-8")).replace("__LESSON__", data)
     out.parent.mkdir(parents=True, exist_ok=True)
     temp = out.with_suffix(f".{os.getpid()}.tmp")   # pages can be built at the same time
     temp.write_text(page, encoding="utf-8")
@@ -585,7 +631,7 @@ def write(lesson, out):
 
 
 def ensure_library(every):
-    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")]
+    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")] + tex.LOOK
     if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
         make_library(every)
 
@@ -667,6 +713,7 @@ def main():
         i.setdefault("where", found[:2])
     lesson.pop("quiz", None)   # only the weekly quiz reads it: the page must not hold its answers
     plain_items = json.loads(json.dumps(lesson.get("work", {}).get("items", [])))
+    lesson["tints"] = show_changes(lesson.get("work", {}).get("items", []))
     lesson = tex.fill(lesson)
     v = lesson["visual"]
     if v["type"] == "plot":

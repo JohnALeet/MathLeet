@@ -1,7 +1,7 @@
 # MathLeet. Type `make` to start, or `make help` for everything else.
-COMMANDS := desk check legal explain show reps mixed find-mistake teach-back flashcards problem practice myweek study stuck weekly-test exam duck
+COMMANDS := desk check legal explain show connect reps mixed find-mistake teach-back flashcards problem practice myweek study stuck weekly-test exam duck
 
-.PHONY: run build test home help clean helper it senior orchestrator $(COMMANDS)
+.PHONY: app run build test home help clean helper it senior orchestrator $(COMMANDS)
 
 run: build
 	@app/run.sh
@@ -24,12 +24,17 @@ bin/Listen.app/Contents/MacOS/Listen: listen/main.swift listen/Info.plist
 	@swiftc -O listen/main.swift -o $@
 	@codesign --force --sign - bin/Listen.app 2>/dev/null
 
-bin/Facet.app/Contents/MacOS/Facet: facet/window/main.swift facet/window/Info.plist
+bin/Facet.app/Contents/MacOS/Facet: $(wildcard facet/window/*.swift) facet/window/Info.plist
 	@mkdir -p $(@D)
 	@echo "Building the Facet window..."
 	@cp facet/window/Info.plist bin/Facet.app/Contents/Info.plist
-	@swiftc -O facet/window/main.swift -o $@
+	@swiftc -O facet/window/*.swift -o $@
 	@codesign --force --sign - bin/Facet.app 2>/dev/null
+
+# MathLeet in the Dock and in Spotlight. APPS=FOLDER puts it somewhere else.
+APPS ?= $(HOME)/Applications
+app: build
+	@launcher/install.sh "$(APPS)"
 
 # A second Claude that works on the app in its own copy of the code.
 NAME ?= helper

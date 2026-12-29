@@ -15,9 +15,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 1,
@@ -47,9 +47,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 2,
@@ -79,9 +79,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 3,
@@ -111,9 +111,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 4,
@@ -143,9 +143,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 1,
@@ -175,9 +175,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 2,
@@ -207,9 +207,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 3,
@@ -239,9 +239,9 @@
    ],
    "method": {
     "choices": [
-     "Simplify the given numbers using $i^2=-1$.",
+     "Simplify a given expression with no unknown in it, using $i^2=-1$.",
      "Draw the move or the distance between the given points.",
-     "Find the missing number by matching real or imaginary parts.",
+     "Find a missing number using real or imaginary parts that the problem says are zero or equal.",
      "Sketch all the points that fit the condition, then use the edge."
     ],
     "right": 4,

@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; connect-src 'self'">
 <title>Reps</title>
-<style>
-:root { color-scheme: light dark; --page:light-dark(#fbfaf6,#12151f); --rule:light-dark(#e8e9f0,#1b2030); --surface:light-dark(#fff,#1a1f2d); --ink:light-dark(#1b1f2a,#eef0f7);
-  --muted:light-dark(#5d6478,#9aa3ba); --line:light-dark(#d9dce7,#2c3347); --accent:light-dark(#1d4fa3,#7eabff); --button:#2459b8; }
+<style>/*THEME*/
+:root { --surface:var(--field); --muted:var(--soft); --line:var(--hair); --accent:var(--pen); --button:var(--pen); }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
-body { margin:0; padding:32px 24px; background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/28px 28px, linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/28px 28px, var(--page); color:var(--ink); font:17px/1.5 ui-rounded, system-ui, sans-serif; }
-main { max-width:760px; margin:auto; } h1 { font-size:22px; margin:0 0 16px; } h2 { font-size:20px; margin:0; } p { margin:6px 0; }
-nav { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
-button { font:inherit; font-size:15px; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
-nav button[aria-selected=true] { border-color:var(--accent); font-weight:600; } button.go { background:var(--button); border-color:var(--button); color:#fff; font-weight:600; }
-.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 28px; min-height:330px; display:flex; flex-direction:column; }
+body { margin:0; min-height:100vh; padding:26px 28px 90px; background:var(--bg); color:var(--ink); font:17px/1.5 var(--sans); }
+main { max-width:820px; margin:auto; } h1 { font:400 clamp(32px,4.2vw,44px)/1.15 var(--serif); letter-spacing:-.01em; margin:44px 0 46px; } h2 { font-size:20px; margin:0; } p { margin:6px 0; }
+nav[role] { display:flex; gap:4px 26px; margin-bottom:26px; flex-wrap:wrap; }
+button { font:inherit; font-size:15px; padding:9px 16px; border-radius:9px; border:1px solid var(--edge); background:var(--surface); color:var(--ink); cursor:pointer; }
+nav button { border:0; border-radius:0; background:none; padding:7px 0; color:var(--soft); border-bottom:1.5px solid transparent; } nav button:hover { color:var(--ink); } nav button[aria-selected=true] { color:var(--ink); border-color:var(--pen); } button.go { background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600; }
+.card { border-top:1px solid var(--hair); padding:26px 0 10px; min-height:330px; display:flex; flex-direction:column; }
 .muted { color:var(--muted); font-size:15px; } .show { font-size:22px; margin:18px 0; min-height:130px; }
 .show table { border-collapse:collapse; } .show th, .show td { padding:3px 18px; text-align:center; } .show th { border-bottom:1px solid var(--muted); font-weight:600; }
 .dots { display:flex; gap:8px; margin:auto 0 16px; } .dots i { width:14px; height:14px; border-radius:50%; border:2px solid var(--accent); } .dots i.on { background:var(--accent); }
@@ -24,8 +23,9 @@ a { color:var(--accent); }
 </head>
 <body>
 <main>
-<a id="home" href="/" hidden>← Home</a>
+<nav class="mast" id="menu" hidden><a class="logo" href="/"><!--MARK--></a><a href="/mypage">My page</a><a href="/#practice">Practice</a></nav><!--FIGURE halves-->
 <h1 id="title"></h1>
+<p class="muted" id="saveStatus" role="status"></p>
 <nav role="tablist"><button role="tab" data-tab="reps">Reps</button><button role="tab" data-tab="defs">Definitions</button><button role="tab" data-tab="cards">Flashcards</button><button role="tab" data-tab="speed">Speed</button></nav>
 <section class="card" id="reps">
   <span class="muted" id="where"></span><h2 id="name"></h2><p id="how"></p><p class="muted" id="cue"></p><div class="show" id="chunk"></div>
@@ -44,33 +44,57 @@ a { color:var(--accent); }
 // Saved by the local server when it's running (so Claude can read it), and in the browser either way.
 const web = location.protocol === "http:";
 try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
-async function load(name) {
-  let mine = {};
-  try { mine = JSON.parse(localStorage.getItem("mathleet:" + name)) || {}; } catch {}
-  if (web) try { const r = await fetch("/progress/" + name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
-  return mine;
-}
-let saving = Promise.resolve();   // one at a time, so an older save never lands last
-const changedCards = new Map();   // send only reviews from this tab, until acknowledged
-function store(name, value) {
-  const text = JSON.stringify(value);
-  try { localStorage.setItem("mathleet:" + name, text); } catch {}
-  if (web) saving = saving.then(async () => {
-    const cards = new Map(changedCards);
-    const body = JSON.stringify({ ...JSON.parse(text), cards: Object.fromEntries(cards) });
-    const r = await fetch("/progress/" + name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
-    if (r.ok) for (const [id, review] of cards) if (changedCards.get(id) === review) changedCards.delete(id);
-  }).catch(() => {});
-}
 const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+// What the server hasn't confirmed yet, by tab. It is also kept in the browser, so that a reload or a closed tab doesn't lose it.
+// Sending it twice does no harm: the server merges reps, times and cards.
+const PENDING = `mathleet:pending:${D.name}:`, mine = PENDING + Date.now() + ":" + crypto.randomUUID(), unsent = new Map();
+const changedCards = new Map();   // send only reviews from this tab, until acknowledged
+let sending = false, retry;
+try { for (const k of Object.keys(localStorage).filter(k => k.startsWith(PENDING)).sort()) unsent.set(k, localStorage.getItem(k)); } catch {}   // oldest first
+async function flush() {
+  if (sending || !unsent.size) return;
+  clearTimeout(retry);
+  sending = true;
+  try {
+    while (unsent.size) {   // one at a time, so an older save never lands last
+      const [key, body] = unsent.entries().next().value;
+      const r = await fetch("/progress/" + D.name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
+      if (!r.ok) throw new Error();
+      if (unsent.get(key) !== body) continue;   // something was added meanwhile
+      unsent.delete(key);
+      if (key === mine) changedCards.clear();
+      try { if (localStorage.getItem(key) === body) localStorage.removeItem(key); } catch {}
+    }
+    $("saveStatus").textContent = "";
+  } catch {
+    $("saveStatus").textContent = "Not saved yet. Keep this tab open while it tries again.";
+    retry = setTimeout(flush, 3000);
+  } finally { sending = false; }
+}
+async function load() {
+  let here = {};
+  try { here = JSON.parse(localStorage.getItem("mathleet:" + D.name)) || {}; } catch {}
+  if (!web) return here;
+  await flush();
+  if (!unsent.size) try { const r = await fetch("/progress/" + D.name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
+  return here;
+}
+function store(value) {
+  try { localStorage.setItem("mathleet:" + D.name, JSON.stringify(value)); } catch {}
+  if (!web) return;
+  const body = JSON.stringify({ ...value, cards: Object.fromEntries(changedCards) });
+  unsent.set(mine, body);
+  try { localStorage.setItem(mine, body); } catch {}
+  flush();
+}
 const DAY = 86400000, COPY = 3, TOTAL = 6;   // three copies, then three from memory
-const saved = await load(D.name);
+const saved = await load();
 saved.cards ||= {}; saved.times ||= {};
 const today = new Date().toDateString();
 if (saved.day !== today) { saved.day = today; saved.reps = {}; }   // reps start fresh each day
-const save = () => store(D.name, saved);
+const save = () => store(saved);
 
-$("home").hidden = !web;
+$("menu").hidden = !web;
 $("title").textContent = D.title;
 for (const d of D.definitions) { const t = document.createElement("dt"), x = document.createElement("dd"); t.textContent = d.term; x.innerHTML = d.html; $("list").append(t, x); }
 

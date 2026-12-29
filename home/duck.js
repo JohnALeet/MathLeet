@@ -14,6 +14,7 @@ const COMMANDS = [
   ["When something isn’t clicking", [
     ["/explain", "Walk me through my mistake, with a picture."],
     ["/show", "Collapse it, substitute it, or see how it connects."],
+    ["/connect", "Every piece, change and identity, and what leads to what."],
     ["/teach-back", "I explain it, you find the gaps."],
     ["/duck", "Bring Dr. QuackEvoy into the chat."]]],
   ["Practice", [
@@ -35,19 +36,19 @@ const QUESTIONS = ["What are you trying to find? Say it in one sentence.", "What
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const style = make("style"); style.textContent = `
 #duck { position:fixed; z-index:7; left:24px; bottom:62px; width:84px; height:84px; min-height:0; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; }
-#duck:hover, #duck:active { background:none; transform:none; } #duck svg { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 0 7px #f0cb7e80) drop-shadow(0 4px 6px #0007); }
-#duck:focus-visible, #duckbox :focus-visible { outline:2px solid #f0cb7e; outline-offset:3px; }
+#duck:hover, #duck:active { background:none; transform:none; } #duck svg { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 3px 5px #0003); }
+#duck:focus-visible, #duckbox :focus-visible { outline:2px solid var(--pen); outline-offset:3px; }
 #duck .bob { animation:duckbob 4s ease-in-out infinite; } #duck .blink { transform-box:fill-box; transform-origin:center; animation:duckblink 5.3s infinite; } #duck.quack .bill { transform-box:fill-box; transform-origin:0 0; animation:duckquack .18s 5 alternate; }
-#duckbox { position:fixed; z-index:8; left:18px; bottom:156px; width:min(400px, calc(100vw - 36px)); max-height:min(600px, calc(100vh - 174px)); overflow:auto; overscroll-behavior:contain; background:#0e0f1e; color:#f3eee2; border:1px solid #f0cb7e55; border-radius:20px; padding:18px 20px; font:16px/1.45 system-ui, sans-serif; box-shadow:0 12px 50px #000a; }
-#duckbox[hidden] { display:none; } #duckbox h2 { font:400 22px/1.2 "Iowan Old Style", Palatino, Georgia, serif; color:#f0cb7e; margin:0 40px 2px 0; } #duckbox h3 { font:600 15px/1.3 system-ui, sans-serif; color:#aeb0c6; margin:16px 0 6px; } #duckbox p { margin:0 0 10px; }
-#duckbox button, #duckbox a { font:600 15px/1.3 system-ui, sans-serif; min-height:0; color:#f3eee2; background:#1b1d35; border:1px solid #c9cdf026; border-radius:12px; padding:9px 13px; cursor:pointer; text-decoration:none; display:inline-block; } #duckbox button:hover, #duckbox a:hover { border-color:#f0cb7e; }
-#duckbox .x { position:absolute; right:14px; top:14px; padding:4px 11px; } #duckbox .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 4px; } #duckbox .tabs button { padding:7px 12px; border-radius:20px; } #duckbox .tabs [aria-pressed=true] { background:#f0cb7e; color:#201703; border-color:#f0cb7e; }
-#duckbox .c { display:grid; grid-template-columns:112px 1fr; gap:10px; width:100%; text-align:left; margin-bottom:5px; align-items:baseline; } #duckbox .c b { font:600 14px ui-monospace, monospace; color:#f0cb7e; } #duckbox .c span { font-weight:400; }
-#duckbox .say { font:400 21px/1.35 "Iowan Old Style", Palatino, Georgia, serif; min-height:4em; margin:14px 0; } #duckbox .note { color:#aeb0c6; font-size:14px; min-height:1.4em; margin:12px 0 0; } #duckbox dl { margin:0; } #duckbox dt { font-weight:600; } #duckbox dd { margin:0 0 7px; color:#c6c8da; }
+#duckbox { position:fixed; z-index:8; left:18px; bottom:156px; width:min(400px, calc(100vw - 36px)); max-height:min(600px, calc(100vh - 174px)); overflow:auto; overscroll-behavior:contain; background:var(--field); color:var(--ink); border:1px solid var(--edge); border-radius:12px; padding:18px 20px; font:16px/1.45 system-ui, sans-serif; box-shadow:0 12px 50px #000a; }
+#duckbox[hidden] { display:none; } #duckbox h2 { font:400 22px/1.2 var(--serif); color:var(--pen); margin:0 40px 2px 0; } #duckbox h3 { font:600 15px/1.3 system-ui, sans-serif; color:var(--soft); margin:16px 0 6px; } #duckbox p { margin:0 0 10px; }
+#duckbox button, #duckbox a { font:600 15px/1.3 system-ui, sans-serif; min-height:0; color:var(--ink); background:none; border:1px solid var(--hair); border-radius:12px; padding:9px 13px; cursor:pointer; text-decoration:none; display:inline-block; } #duckbox button:hover, #duckbox a:hover { border-color:var(--pen); }
+#duckbox .x { position:absolute; right:14px; top:14px; padding:4px 11px; } #duckbox .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 4px; } #duckbox .tabs button { padding:7px 12px; border-radius:20px; } #duckbox .tabs [aria-pressed=true] { background:var(--pen); color:var(--onpen); border-color:var(--pen); }
+#duckbox .c { display:grid; grid-template-columns:112px 1fr; gap:10px; width:100%; text-align:left; margin-bottom:5px; align-items:baseline; } #duckbox .c b { font:600 14px ui-monospace, monospace; color:var(--pen); } #duckbox .c span { font-weight:400; }
+#duckbox .say { font:400 21px/1.35 var(--serif); min-height:4em; margin:14px 0; } #duckbox .note { color:var(--soft); font-size:14px; min-height:1.4em; margin:12px 0 0; } #duckbox dl { margin:0; } #duckbox dt { font-weight:600; } #duckbox dd { margin:0 0 7px; color:var(--soft); }
 @keyframes duckbob { 50% { transform:translateY(-3px) rotate(-2deg); } } @keyframes duckblink { 0%,95%,100% { transform:scaleY(1); } 97.5% { transform:scaleY(.1); } } @keyframes duckquack { to { transform:rotate(9deg); } }
 #duck .flap { display:none; transform-box:fill-box; transform-origin:60% 100%; } #duck.fly .flap { display:block; animation:duckflap .16s infinite alternate; } #duck.fly .rest { display:none; } #duck.left svg { transform:scaleX(-1); } #duck { will-change:transform; }
-#ducksay { position:fixed; z-index:8; width:max-content; max-width:min(330px, calc(100vw - 24px)); background:#f3eee2; color:#201703; border-radius:16px; padding:13px 16px; font:16px/1.4 system-ui, sans-serif; box-shadow:0 8px 30px #000a; } #ducksay[hidden] { display:none; } #ducksay p { margin:0 0 10px; }
-#ducksay button, #ducksay a { font:600 14px/1.3 system-ui, sans-serif; min-height:0; display:inline-block; margin:0 6px 0 0; padding:7px 13px; border-radius:18px; border:1px solid #20170355; background:none; color:#201703; cursor:pointer; text-decoration:none; } #ducksay .do { background:#201703; color:#fff; } #ducksay :focus-visible { outline:2px solid #201703; outline-offset:2px; }
+#ducksay { position:fixed; z-index:8; width:max-content; max-width:min(330px, calc(100vw - 24px)); background:var(--ink); color:var(--bg); border-radius:12px; padding:13px 16px; font:16px/1.4 system-ui, sans-serif; box-shadow:0 8px 30px #000a; } #ducksay[hidden] { display:none; } #ducksay p { margin:0 0 10px; }
+#ducksay button, #ducksay a { font:600 14px/1.3 system-ui, sans-serif; min-height:0; display:inline-block; margin:0 6px 0 0; padding:7px 13px; border-radius:18px; border:1px solid currentColor; background:none; color:inherit; cursor:pointer; text-decoration:none; } #ducksay .do { background:var(--bg); color:var(--ink); } #ducksay :focus-visible { outline:2px solid #201703; outline-offset:2px; }
 #ducktop { position:fixed; z-index:6; left:8px; bottom:4px; width:118px; pointer-events:none; } #ducktop svg, #duckhouse svg { display:block; width:100%; height:auto; overflow:visible; } #ducktop text { font:600 17px "STIX Two Text", Palatino, serif; } #ducktop .cursor { animation:duckcursor 1.1s steps(1) infinite; } @keyframes duckcursor { 50% { opacity:0; } }
 #duckhouse { position:fixed; z-index:6; right:26px; bottom:0; width:158px; pointer-events:none; opacity:0; transform:translateY(24px); transition:opacity .7s, transform .7s; } #duckhouse.up { opacity:1; transform:none; }
 #duckhouse .z { opacity:0; animation:duckz 4.5s infinite; } #duckhouse .z:nth-of-type(2) { animation-delay:1.2s; } #duckhouse .z:nth-of-type(3) { animation-delay:2.4s; } @keyframes duckz { 0% { opacity:0; transform:translate(0,14px); } 30%,70% { opacity:1; } 100% { opacity:0; transform:translate(8px,-14px); } }
@@ -128,7 +129,7 @@ try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) 
 let flies = true, out = false, where = [0, 0], turnN = 0, leave = null; try { flies = localStorage.getItem("mathleet:duckfly") !== "0"; } catch {}
 function settle(on) { flies = on; perch.textContent = on ? "Stay put, please" : "You can fly again"; try { localStorage.setItem("mathleet:duckfly", on ? "1" : "0"); } catch {} }
 perch.onclick = () => settle(!flies); settle(flies);
-window.duck = { flies: () => flies, settle };   // for Settings on the main menu
+window.duck = { flies: () => flies, settle, commands: COMMANDS.flatMap(c => c[1]) };   // for Settings on the main menu
 async function glide(to) {
   const [x0, y0] = where, [x1, y1] = to, far = Math.hypot(x1 - x0, y1 - y0); where = to;
   if (far > 4 && !still.matches) {

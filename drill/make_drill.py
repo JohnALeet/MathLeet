@@ -19,6 +19,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "quiz"))
 import source_file
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "facet"))
+import tex
+
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
 source = Path(sys.argv[1])
@@ -45,7 +48,7 @@ for item in drill["chunks"] + drill["cards"]:
     if item.get("graph"):
         item["graph"] = graph + "#" + urllib.parse.urlencode([("f", f) for f in item["graph"]], quote_via=urllib.parse.quote)
 page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
-page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("__DRILL__", json.dumps(drill, ensure_ascii=False).replace("<", "\\u003c"))
+page = tex.dress(page).replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("__DRILL__", json.dumps(drill, ensure_ascii=False).replace("<", "\\u003c"))
 out = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "drills" / f"{source.stem}.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 source_file.keep(source, text, out)

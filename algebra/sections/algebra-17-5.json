@@ -45,6 +45,12 @@
    "means": "The signed change $f(x+1)-f(x)$ across one unit step. A drop gives a negative number."
   },
   {
+   "id": "later",
+   "tex": "\\p{later}{\\Delta f(x+1)}",
+   "name": "later first difference",
+   "means": "The same kind of change one step to the right: $f(x+2)-f(x+1)$."
+  },
+  {
    "id": "second",
    "tex": "\\p{second}{(f(x+2)-f(x+1))-(f(x+1)-f(x))}",
    "name": "second difference",
@@ -63,14 +69,15 @@
   {
    "to": "second",
    "from": [
-    "change"
+    "change",
+    "later"
    ],
    "how": "Take two neighboring first differences. Subtract the earlier one from the later one."
   }
  ],
  "back": [
   {
-   "to": "change",
+   "to": "later",
    "from": [
     "change",
     "second"
@@ -414,7 +421,7 @@
     "Write the three signed changes beneath the gaps.",
     "Which row should stay constant for a quadratic on unit steps, even if a first difference changes sign?"
    ],
-   "answer": "Each side is a second difference. The first differences are $-8,-5,-2$. They grow by $3$, so the next change is $1$ and $v=6$.",
+   "answer": "The first differences are $-8,-5,-2$. They grow by $3$, so the next one is $1$ and $v=6$. Here are two equations that work: $v-5=1$ has a first difference on each side, and $(v-5)-(5-7)=(5-7)-(7-12)$ has a second difference on each side.",
    "check": "(v-5)-(5-7)=(5-7)-(7-12)",
    "answers": [
     {

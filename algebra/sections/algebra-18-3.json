@@ -330,6 +330,7 @@
     "(x-12)^2=\\x{-2}"
    ],
    "move": "Subtract 19 from both sides to isolate the square. Can a real square have the sign you get on the right?",
+   "end": "No. A real square is never negative, so $(x-12)^2$ can't equal $-2$. The expression never goes below $19$.",
    "answers": [],
    "none": true
   },

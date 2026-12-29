@@ -7,6 +7,7 @@
 """
 import math
 import re
+from html import escape, unescape
 
 KINDS = {   # how the piece changes
     "compress": ["Compressed", "a whole chunk gets a one-letter name. Its value doesn't change"],
@@ -251,3 +252,189 @@ def clock(v):
         v["grid"] = [[next(r for r in range(n) if r % p == i and r % q == j) for j in range(q)] for i in range(p)]
     v["kinds"] = ["zero" if r == 0 else "unit" if math.gcd(r, n) == 1 else "p" if pair and r % pair[0] == 0 else "q" if pair else "shares" for r in range(n)]
     return v
+
+
+# ---------- from one written line to the next ----------
+TAKES = {"frac": 2, "dfrac": 2, "tfrac": 2, "binom": 2, "sqrt": 1, "mathrm": 1, "mathbf": 1, "mathbb": 1, "operatorname": 1, "overline": 1, "vec": 1, "hat": 1, "bar": 1}
+RELATE = {"=", "<", ">", "\\le", "\\ge", "\\leq", "\\geq", "\\ne", "\\neq", "\\to", "\\implies", "\\Rightarrow", "\\iff", "\\equiv"}
+MOST = 4   # more pieces than this isn't one step: it is a new line
+
+
+class Piece(str):
+    """One piece of a line. gap is the space written after it, which doesn't count when lines are compared."""
+    gap = ""
+
+
+def atoms(source):
+    r"""The pieces of a line that can be boxed whole: a number, a letter with its powers, a fraction, \left( to \right). None when the line can't be split safely."""
+    if "\\boxed" in source:
+        return None   # a symbol nobody could read
+    tokens = re.findall(r"\\[A-Za-z]+|\\.|\d+(?:\.\d+)?|[^\s]", source)
+    at = 0
+
+    def group():
+        nonlocal at
+        if at >= len(tokens):
+            raise ValueError
+        if tokens[at] != "{":
+            if tokens[at][0].isdigit() and len(tokens[at]) > 1:   # \\frac12 is one half, and x^12 is x¹2
+                tokens[at:at + 1] = [tokens[at][0], tokens[at][1:]]
+            return one()
+        depth, start = 0, at
+        while True:
+            if at >= len(tokens):
+                raise ValueError
+            depth += {"{": 1, "}": -1}.get(tokens[at], 0)
+            at += 1
+            if not depth:
+                return joined(tokens[start:at])
+
+    def one():
+        nonlocal at
+        t = tokens[at]
+        if t in ("}", "&", "^", "_", "\\\\", "\\right", "\\begin", "\\text", ")", "\\x", "\\p", "\\boxed", "\\htmlData", "\\tag", "\\label"):
+            raise ValueError
+        if t == "{":
+            return group()
+        at += 1
+        if t == "(":
+            depth, start = 1, at - 1
+            while depth:
+                if at >= len(tokens):
+                    raise ValueError
+                depth += {"(": 1, ")": -1}.get(tokens[at], 0)
+                at += 1
+            return joined(tokens[start:at])
+        if t == "\\left":
+            depth, start = 1, at - 1
+            while depth:
+                if at >= len(tokens):
+                    raise ValueError
+                depth += {"\\left": 1, "\\right": -1}.get(tokens[at], 0)
+                at += 1
+            at += 1   # the sign after \right
+            return joined(tokens[start:at])
+        if t[1:] in TAKES and t[0] == "\\":
+            option = ""
+            if t == "\\sqrt" and at < len(tokens) and tokens[at] == "[":
+                while tokens[at] != "]":
+                    option += tokens[at]
+                    at += 1
+                option += "]"
+                at += 1
+            return t + option + "".join(p if p.startswith("{") else "{" + p + "}" for p in (group() for _ in range(TAKES[t[1:]])))
+        return t
+
+    def joined(some):
+        return "".join(t + (" " if re.fullmatch(r"\\[A-Za-z]+", t) else "") for t in some)
+
+    out = []
+    try:
+        while at < len(tokens):
+            if tokens[at] in ("\\,", "\\;", "\\!", "\\:", "\\ ", "\\quad", "\\qquad", "\\displaystyle"):
+                if out:
+                    out[-1].gap += tokens[at] + " "
+                at += 1
+                continue
+            piece = one()
+            while at < len(tokens) and tokens[at] in ("^", "_", "'"):
+                sign = tokens[at]
+                at += 1
+                if sign == "'":
+                    piece += "'"
+                else:
+                    raised = group()
+                    piece += sign + (raised if raised.startswith("{") else "{" + raised + "}")
+            out.append(Piece(piece))
+    except (ValueError, IndexError):
+        return None
+    return out
+
+
+def terms(line):
+    """The sides of a line and the relations between them. A side is a list of (sign, body): terms with their sign, or a connective by itself."""
+    sides, relations = [[]], []
+    show = lambda some: " ".join(f"{x} {getattr(x, 'gap', '')}".strip() for x in some)
+    sign, body = "", []
+
+    def close():
+        nonlocal sign, body
+        if body:
+            sides[-1].append((sign, show(body)))
+        elif sign:
+            raise ValueError
+        sign, body = "", []
+
+    for x in line:
+        if x in RELATE:
+            close()
+            relations.append(str(x))
+            sides.append([])
+        elif x in ("+", "-") and (body or not sides[-1] or sides[-1][-1][0] == "·"):
+            close()
+            sign = str(x)
+        elif x in ("\\lor", "\\land", ","):
+            close()
+            sides[-1].append(("·", str(x)))
+        else:
+            body.append(x)
+    close()
+    return sides, relations
+
+
+def between(before, after):
+    r"""What changed from one written line to the next: (the next line with each new piece in \x{...}, [{"was", "now", "crossed"}, ...]), or None when there is nothing useful to show.
+    Whole terms are compared, one side at a time. It looks only at what is written, and never says whether the change is right."""
+    from difflib import SequenceMatcher
+    inner = [re.fullmatch(r"\s*\$\$?([^$]+)\$\$?\s*", t) for t in (before, after)]
+    if not all(inner):
+        return None   # words, or math in between words
+    a, b = (atoms(unescape(m[1])) for m in inner)   # written lines are escaped for the page
+    if not a or not b or a == b:
+        return None
+    try:
+        (old, joins), (new, same) = terms(a), terms(b)
+    except ValueError:
+        return None
+    if joins != same or not all(old) or not all(new):
+        return None   # another kind of statement, so there is no piece by piece
+    plain = lambda side: [("" if s == "+" and not i else s or ("" if not i else "+"), x) for i, (s, x) in enumerate(side)]
+    old, new = [plain(s) for s in old], [plain(s) for s in new]
+    signed = lambda t: (t[0] or "+", t[1])
+    write = lambda some, first: " ".join(x if s == "·" else f"{s} {x}".strip() if s != "+" or not (first and not i) else x for i, (s, x) in enumerate(some))
+    changes, kept = [], 0   # side, old terms, new terms, where the new ones start
+    for n, (x, y) in enumerate(zip(old, new)):
+        for what, i, j, k, m in SequenceMatcher(None, [*map(signed, x)], [*map(signed, y)], autojunk=False).get_opcodes():
+            if what == "equal":
+                kept += j - i
+            else:
+                changes.append([n, x[i:j], y[k:m], k])
+    if not changes or len(changes) > MOST or not kept and (not joins or max(map(len, old + new)) > 2) or any(s == "·" for c in changes for s, _ in c[1] + c[2]):
+        return None
+    pairs, boxed = [], {}
+    empty = lambda some: [*map(signed, some)] in ([], [("+", "0")])
+    for c in changes:   # a term that left one side and landed on another with the opposite sign
+        if empty(c[1]) and len(c[2]) == 1:
+            s, x = signed(c[2][0])
+            c.append(next((g for g in changes if g[0] != c[0] and empty(g[2]) and [("+" if s == "-" else "-", x)] == [*map(signed, g[1])]), None))
+    taken = [c[4] for c in changes if len(c) > 4 and c[4]]
+    for c in changes:
+        n, was, now, k = c[:4]
+        if any(c is g for g in taken):
+            continue
+        crossed = c[4] if len(c) > 4 else None
+        if now:
+            boxed[n, k] = len(now)
+        pairs.append({"was": f"${write(crossed[1] if crossed else was, not crossed)}$" if crossed or was else "", "now": f"${write(now, not crossed and k == 0)}$" if now else "", "crossed": bool(crossed)})
+    pairs.sort(key=lambda p: not p["now"])   # the numbers of the boxes come first, in the order they are read
+    out = []
+    for n, side in enumerate(new):
+        out += [same[n - 1]] if n else []
+        i = 0
+        while i < len(side):
+            many = boxed.get((n, i), 0)
+            text = write(side[i:i + (many or 1)], i == 0)
+            out.append(f"\\x{{{'{}' if text[0] in '+-' else ''}{text}}}" if many else text)
+            i += many or 1
+    wide, safe = "$$" if after.strip().startswith("$$") else "$", lambda s: escape(s, quote=False)
+    return safe(wide + " ".join(out) + wide), [{**p, "was": safe(p["was"]), "now": safe(p["now"])} for p in pairs]

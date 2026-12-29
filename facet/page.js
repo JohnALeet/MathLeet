@@ -10,6 +10,7 @@ const role = r => `<span class="role" title="${L.roles[r][0]}">${r}</span>`;
 {
   const css = [];
   for (const s of L.symbols || []) css.push(`[data-sym="${s.id}"]{--k:var(--s${s.slot})}`);
+  for (const [id, n] of Object.entries(L.tints || {})) css.push(`[data-sym="${id}"]{--k:var(--s${n})}`);
   for (const c of L.cards || []) c.pieces.forEach((p, i) => css.push(`[data-sym="${p.id}"]{--k:var(--s${p.here.length ? symbols[p.here[0]].slot : i < 8 ? i + 1 : 0})}`));
   document.head.append(make("style", { textContent: css.join("") }));
 }
@@ -48,6 +49,10 @@ function changeHTML(s) {
     + alone.map(c => `<div class="swap"><div class="turn"><div class="from"><span data-box="1">${c.was}</span></div><span aria-label="becomes">→</span><div class="to"><span data-box="1">${c.now}</span></div></div><p>${c.how}</p>${c.then ? `<p class="then"><strong>From here on:</strong> ${c.then}</p>` : ""}</div>`).join("")
     + (s.still ? `<p class="still"><strong>Nothing changes yet:</strong> ${s.still}</p>` : "");
 }
+// The identity behind a step, right beside the step: its general form, then which piece of this problem plays each part (REQ-125).
+function ruleHTML(r) {
+  return `<details class="by"><summary>Uses: <b>${r.title}</b></summary>${r.equation}<ul>${r.pieces.map(p => `<li><span class="chip" data-sym="${p.id}">${p.tex}</span> ${p.what}${p.here.length ? `. Here it is ${p.here.map(id => `<span class="chip" data-sym="${id}">${symbols[id].tex}</span> ${symbols[id].name}`).join(" or ")}` : ""}</li>`).join("")}</ul><p>${r.when}</p><p><button class="rule" data-rule="${r.id}">More about it</button></p></details>`;
+}
 function stepHTML(s, i) {
   const flag = s.skipped ? "You skipped this step" : s.line ? `Your line ${s.line}${s.status === "holds" ? " holds" : s.status === "recheck" ? ": look again" : ""}` : "";
   const lean = L.lean && L.lean.lines ? L.lean.lines.filter(l => l.step === i).map(l => l.html).join("\n") : "";
@@ -55,7 +60,7 @@ function stepHTML(s, i) {
   return `<i>${s.status === "holds" ? "✓" : s.status === "recheck" ? "↻" : i}</i><h3>${s.title}${flag ? `<span class="flag">${flag}</span>` : ""}</h3>
     <div class="inside">${s.latex ? '<button class="copy" title="Copy this step as LaTeX">Copy LaTeX</button>' : ""}${s.math || ""}${s.why ? `<p>${s.why}</p>` : ""}${changeHTML(s)}
     ${s.swap && s.swap.length ? (many ? '<div class="chain">' : "") + s.swap.map(swapHTML).join("") + (many ? `<p>Each time, one piece was replaced by what it equals, and everything else waited.${s.ends ? ` The whole statement is <strong>${s.ends}</strong>.` : ""}</p></div>` : "") : ""}
-    ${s.rows ? sumHTML(s.rows, i) : ""}${s.rule ? `<p>Uses: <button class="rule" data-rule="${s.rule}">${rules[s.rule].title}</button></p>` : ""}${lean ? `<code>${lean}</code>` : ""}</div>
+    ${s.rows ? sumHTML(s.rows, i) : ""}${s.rule ? ruleHTML(rules[s.rule]) : ""}${lean ? `<code>${lean}</code>` : ""}</div>
     <button class="shutter">Show this step</button>`;
 }
 function show(follow) {

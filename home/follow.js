@@ -3,7 +3,7 @@
 if (window.webkit?.messageHandlers?.front) {
   let turn = null, busy = null; const front = () => window.webkit.messageHandlers.front.postMessage("");
   const note = document.createElement("div"); note.setAttribute("role", "status"); note.hidden = true;
-  note.style.cssText = "position:fixed;z-index:30;top:16px;left:50%;transform:translateX(-50%);background:#f0cb7e;color:#201703;border-radius:22px;padding:10px 20px;font:600 16px system-ui,sans-serif";
+  note.style.cssText = "position:fixed;z-index:30;top:16px;left:50%;transform:translateX(-50%);background:var(--ink,#191c20);color:var(--bg,#f4f5f6);border-radius:9px;padding:10px 20px;font:600 16px system-ui,sans-serif";
   document.body.append(note);
   const follow = async () => {
     try {

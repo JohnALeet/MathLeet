@@ -239,7 +239,8 @@
     "\\x{4b-4a}",
     "\\x{4(b-a)}"
    ],
-   "move": "Substitute into $p(b)-p(a)$. Put the whole expression $4a-19$ in parentheses because you are subtracting that output."
+   "move": "Substitute into $p(b)-p(a)$. Put the whole expression $4a-19$ in parentheses because you are subtracting that output.",
+   "end": "Since $a<b$, the difference $4(b-a)$ is positive. A larger input always gives a larger output, so $p$ is strictly increasing on the real line."
   },
   {
    "problem": "Which descriptions hold for $q(x)=13$ on the real line: strictly increasing, strictly decreasing, nondecreasing, or nonincreasing?",
@@ -253,7 +254,8 @@
     "\\x{13}-\\x{13}",
     "\\x{0}"
    ],
-   "move": "Substitute $b$ and $a$ into $q$. Does the input appear anywhere in the rule?"
+   "move": "Substitute $b$ and $a$ into $q$. Does the input appear anywhere in the rule?",
+   "end": "The difference is $0$ for every $a<b$, so the output never goes down and never goes up. That makes $q$ both nondecreasing and nonincreasing. It is neither strictly increasing nor strictly decreasing."
   },
   {
    "problem": "For $r(x)=(x-7)^2$, compare $r(a)$ and $r(b)$ when $7\\leq a<b$.",
@@ -268,7 +270,8 @@
     "\\x{((b-7)-(a-7))((b-7)+(a-7))}",
     "\\x{(b-a)}((b-7)+(a-7))"
    ],
-   "move": "Substitute into $r(b)-r(a)$, leaving each shifted input in parentheses so you can recognize a difference of squares."
+   "move": "Substitute into $r(b)-r(a)$, leaving each shifted input in parentheses so you can recognize a difference of squares.",
+   "end": "Both factors are positive: $b-a>0$ because $a<b$, and $(b-7)+(a-7)>0$ because $b-7>0$ and $a-7\\geq 0$. So $r(a)<r(b)$."
   },
   {
    "problem": "For $s(x)=\\frac{-11}{x}$, compare $s(a)$ and $s(b)$ when $a<b<0$.",
@@ -284,7 +287,8 @@
     "\\x{\\frac{-11a+11b}{ab}}",
     "\\frac{\\x{11(b-a)}}{ab}"
    ],
-   "move": "Write $s(b)-s(a)$ as two fractions. Keep each minus sign when you substitute."
+   "move": "Write $s(b)-s(a)$ as two fractions. Keep each minus sign when you substitute.",
+   "end": "The top is positive because $a<b$. The bottom is positive because $a$ and $b$ are both negative. So $s(b)-s(a)>0$, which means $s(a)<s(b)$."
   },
   {
    "problem": "For $u(x)=x^2$, a table rises at every integer from zero through nine. Test strict increase on the real line using the inputs $-1$ and $0$.",
@@ -318,7 +322,8 @@
     "d=\\x{-2b+2a}",
     "d=\\x{-2(b-a)}"
    ],
-   "move": "Call the change $d$. Write $d=r(b)-r(a)$ because change means the later length minus the earlier length."
+   "move": "Call the change $d$. Write $d=r(b)-r(a)$ because change means the later length minus the earlier length.",
+   "end": "Since $a<b$, the change $-2(b-a)$ is negative. The ribbon left gets shorter by $2(b-a)$ meters."
   }
  ],
  "rewrites": [

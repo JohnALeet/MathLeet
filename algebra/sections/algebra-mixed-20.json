@@ -18,7 +18,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 1,
     "why": "Reflecting across the midpoint of $2$ and $12$ swaps the two distances. Their sum stays the same."
@@ -50,7 +50,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 2,
     "why": "The same square root appears once squared and once on its own."
@@ -82,7 +82,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 3,
     "why": "The identity must hold for every $t$. The coefficients of each power of $t$ must match on both sides."
@@ -114,7 +114,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 4,
     "why": "The roots tell you how to build the cubic. The double root supplies two copies of the same factor."
@@ -146,7 +146,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 3,
     "why": "The first polynomial has two copies of $t-4$. The cubic must share exactly one of them."
@@ -178,7 +178,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 4,
     "why": "The coefficient of $t$ gives the sum of the roots. The equation each root satisfies lets you reach the fifth powers."
@@ -210,7 +210,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 1,
     "why": "Taking the reciprocal of the known solution swaps the two terms without changing their sum."
@@ -242,7 +242,7 @@
      "Find a move that takes the known solution to its partner.",
      "Give a repeated expression a short name, then solve for the original letter.",
      "Compare coefficients or factors to see what two polynomials share.",
-     "Use what the roots tell you about the polynomial, or what the polynomial tells you about its roots."
+     "Build a polynomial from all of its roots, or find a sum of powers of its roots without finding them."
     ],
     "right": 2,
     "why": "The whole expression $x^3-4$ appears twice. Naming it leaves a quadratic."

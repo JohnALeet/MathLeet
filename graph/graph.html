@@ -7,21 +7,29 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Graph this</title>
 <style>
-:root { color-scheme:light; --page:#f6f6f5; --surface:#fff; --ink:#191919; --muted:#666; --line:#e3e3e1; --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; }
-@media (prefers-color-scheme:dark) { :root { color-scheme:dark; --page:#111; --surface:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#333; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; } }
+/* The colors of home/theme.css. They are here too because this page is also opened as a file. */
+:root { color-scheme:light dark; --bg:#f4f5f6; --ink:#191c20; --soft:#5c636c; --hair:#191c2017; --edge:#191c2038; --pen:#2446c4; --onpen:#ffffff; --dot:#191c2021; --field:#ffffff; --tint:#191c200a; --good:#157a3c; --bad:#b3362c; --look:#9a4a00; --mark:#a87400;
+  --p1:#1f6fd0; --p2:#c2500f; --p3:#0b8465; --p4:#c0357a; --p5:#6a4ce2; --p6:#7d7200; --serif:"STIX Two Text", "Iowan Old Style", Palatino, Georgia, serif; --sans:-apple-system, system-ui, sans-serif; }
+@media (prefers-color-scheme:dark) { :root { --bg:#111315; --ink:#e9ebed; --soft:#9aa1aa; --hair:#e9ebed1a; --edge:#e9ebed3d; --pen:#a3b8ff; --onpen:#111315; --dot:#e9ebed1f; --field:#181b1e; --tint:#e9ebed0d; --good:#7fd6a4; --bad:#ff9a8a; --look:#ffb27a; --mark:#f0cb7e;
+  --p1:#62b0ff; --p2:#ff9a62; --p3:#5fd9b4; --p4:#f48ac0; --p5:#b9a2ff; --p6:#d9d36a; } }
+:root { --page:var(--bg); --surface:var(--field); --muted:var(--soft); --line:var(--hair); --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; }
+@media (prefers-color-scheme:dark) { :root { --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; } }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
-body { margin:0; height:100vh; display:grid; grid-template-columns:320px minmax(0,1fr); background:var(--page); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+body { margin:0; height:100vh; display:grid; grid-template-columns:320px minmax(0,1fr); background:var(--page); color:var(--ink); font:15px/1.5 var(--sans); }
 aside { padding:20px; overflow:auto; border-right:1px solid var(--line); background:var(--surface); }
-h1 { font-size:18px; margin:0 0 12px; } label { display:block; } .f { display:grid; grid-template-columns:16px 1fr; gap:8px; align-items:center; margin-bottom:8px; }
+h1 { font:400 28px/1.15 var(--serif); margin:0 0 12px; } label { display:block; } .f { display:grid; grid-template-columns:16px 1fr; gap:8px; align-items:center; margin-bottom:8px; }
 .f i { height:3px; } input[type=text] { width:100%; font:16px ui-monospace, monospace; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--page); color:var(--ink); }
-input.bad { border-color:#dc3c3d; } input[type=range] { width:100%; } .muted, #hint { color:var(--muted); font-size:14px; } .set { margin:14px 0; } .pair { display:flex; gap:8px; } button { font:inherit; padding:7px 12px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+input.bad { border-color:#dc3c3d; } input[type=range] { width:100%; } .muted, #hint { color:var(--muted); font-size:14px; } .set { margin:14px 0; } .pair { display:flex; gap:8px; } button { font:inherit; padding:7px 12px; border-radius:9px; border:1px solid var(--edge); background:none; color:var(--ink); cursor:pointer; }
 #read { white-space:pre-line; font-variant-numeric:tabular-nums; min-height:96px; } canvas { width:100%; height:100%; display:block; cursor:crosshair; touch-action:none; }
-canvas:focus-visible { outline:3px solid var(--s1); outline-offset:-3px; }
+canvas:focus-visible { outline:2px solid var(--pen); outline-offset:-3px; }
 @media (max-width:760px) { body { grid-template-columns:1fr; grid-template-rows:auto 60vh; height:auto; } }
+#menu { display:block; margin-bottom:22px; } #menu:not(:has(svg)) { display:none; } button:hover { border-color:var(--pen); color:var(--pen); }
+/*THEME*/
 </style>
 </head>
 <body>
 <aside>
+  <a id="menu" class="logo" href="/"><!--MARK--></a>
   <h1>Graph this</h1>
   <p id="note"></p>
   <div id="fs"></div><button id="add">Add a function</button>
@@ -171,6 +179,37 @@ function sampledArea(f, a, b, steps, point) {
   const area = sum*h/3;
   return Number.isFinite(area) ? area : null;
 }
+// The slope at x, from both sides at smaller and smaller steps. At a smooth point the two sides
+// come together; at a corner a gap stays. Extrapolating removes the part of the gap that is only curvature.
+// null: the function stops here. Otherwise {slope} or {why} there is none to show.
+function tangent(f, x, width) {
+  const y = at(f, x), levels = [];
+  if (y === null) return null;
+  let sided = false;
+  for (let k = 0, h = 2 ** Math.floor(Math.log2(width * 1e-3)); k < 11 && h >= 64 * Number.EPSILON * Math.abs(x); k++, h /= 4) {
+    // Third differences of close neighbors show the rounding in f at this scale.
+    const near = side => Array.from({length:7}, (_, j) => at(f, x + side * h * (1 - j / 64)));
+    const l = near(-1), r = near(1), l2 = at(f, x - h / 2), r2 = at(f, x + h / 2), all = [...l, ...r, l2, r2];
+    if (all.includes(null)) continue;
+    sided = true;
+    const rough = v => Math.max(...v.slice(3).map((n, j) => Math.abs(n - 3 * v[j + 2] + 3 * v[j + 1] - v[j])));
+    const noise = 2 * Number.EPSILON * Math.max(Math.abs(y), ...all.map(Math.abs)) + Math.max(rough(l), rough(r));
+    const L = (y - l[0]) / h, R = (r[0] - y) / h, L2 = (y - l2) / (h / 2), R2 = (r2 - y) / (h / 2);
+    levels.push({ h, noise, L, R, gap:2 * (R2 - L2) - (R - L), m:(4 * (L2 + R2) - (L + R)) / 6 });
+  }
+  if (!sided) return null;
+  const clear = levels.filter(v => Math.max(Math.abs(v.L), Math.abs(v.R)) * v.h > 10 * v.noise).slice(-4);
+  const grows = side => clear.length === 4 && clear.every((v, i) => !i || Math.abs(v[side]) > 1.1 * Math.abs(clear[i - 1][side]));
+  const left = grows("L"), right = grows("R");
+  if (left && right && clear[3].L * clear[3].R > 0) return { why:"No slope here (vertical tangent)" };
+  if (left || right) return { why:"No single slope here (corner, cusp or jump)" };
+  let best = null;
+  levels.forEach((v, i) => { if (!i) return; const o = levels[i - 1], n = 20 * v.noise / v.h, gapError = n + Math.abs(v.gap - o.gap), error = gapError + Math.abs(v.m - o.m);
+    if (!best || error < best.error) best = { ...v, gapError, error }; });
+  if (best && Math.abs(best.gap) > 50 * best.gapError) return { why:"No single slope here (corner, cusp or jump)" };
+  if (!best || Math.abs(best.gap) > 3 * best.gapError || best.error > Math.max(.0005, .001 * Math.abs(best.m))) return { why:"Slope unclear here: the estimates don’t settle" };
+  return { slope:best.m };
+}
 function reset() {
   const ys = []; for (const f of fs) if (f) for (let i = 0; i <= 200; i++) { const y = at(f, home[0] + (home[1] - home[0]) * i / 200); if (y !== null) ys.push(y); }
   ys.sort((a, b) => a - b); // skip extremes so asymptotes don't flatten everything
@@ -213,10 +252,9 @@ function draw() {
   if (mouse !== null) {
     const x = traceX; line(mouse, 0, mouse, H, css("--line")); out.push(`x = ${num(x)}`);
     fs.forEach((f, i) => { if (!f) return; const y = at(f, x); out.push(`${texts[i]} = ${num(y)}`); if (y !== null) { g.fillStyle = css(`--s${i + 1}`); g.strokeStyle = css("--surface"); g.lineWidth = 2; g.beginPath(); g.arc(mouse, Y(y), 6, 0, 7); g.fill(); g.stroke(); } });
-    if (first && $("tan").checked) { const h = (v.x1 - v.x0) * 1e-5, y = at(first, x), l = at(first, x - h), q = at(first, x + h);
-      if (y !== null && l !== null && q !== null) { const left = (y - l) / h, right = (q - y) / h, m = (q - l) / (2 * h);
-        if (Math.abs(left - right) > .01 * (1 + Math.abs(m))) out.push("No single slope here (corner or jump)");
-        else { g.setLineDash([6, 4]); line(0, Y(y + m * (v.x0 - x)), W, Y(y + m * (v.x1 - x)), css("--ink"), 1.5); g.setLineDash([]); out.push(`slope ≈ ${num(m)}`); } } }
+    const t = first && $("tan").checked ? tangent(first, x, v.x1 - v.x0) : null;
+    if (t?.why) out.push(t.why);
+    else if (t) { const y = at(first, x), m = t.slope; g.setLineDash([6, 4]); line(0, Y(y + m * (v.x0 - x)), W, Y(y + m * (v.x1 - x)), css("--ink"), 1.5); g.setLineDash([]); out.push(`slope ≈ ${num(m)}`); }
   }
   $("read").textContent = out.join("\n");
   c.setAttribute("aria-valuetext", mouse === null ? num(traceX) : out.join(", "));

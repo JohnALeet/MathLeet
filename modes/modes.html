@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modes · MathLeet</title>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1f2d);--page:light-dark(#fbfaf6,#12151f);--ink:light-dark(#1b1f2a,#eef0f7);--mute:light-dark(#5d6478,#9aa3ba);--rule:light-dark(#d9dce7,#2c3347);--grid:light-dark(#e8e9f0,#1b2030);--hi:#ffdf5c;--blue:light-dark(#1d4fa3,#7eabff);--pink:light-dark(#ffb7d5,#8c3560)}
+<style>/*THEME*/
+:root{--hi:#f3d67a;--pink:light-dark(#ffb7d5,#8c3560)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;padding-bottom:90px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--page);color:var(--ink);font:17px/1.5 ui-rounded,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;padding-bottom:90px;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip}
 .band{padding:26px max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
-h1{font-size:clamp(26px,4vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
-h2{font-size:24px;line-height:1.15;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+h1{font:400 clamp(32px,4.2vw,44px)/1.15 var(--serif);letter-spacing:-.01em;margin:44px 0 6px}
+h2{font:400 25px/1.25 var(--serif);letter-spacing:-.005em;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
 .math{font-family:"STIX Two Text","Iowan Old Style",Palatino,serif}
-button,input{font:600 16px ui-rounded,system-ui,sans-serif;min-height:44px;border-radius:11px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 14px}
-button{cursor:pointer}button:hover{border-color:var(--blue)}button[aria-pressed=true],button.go{background:#2459b8;border-color:#2459b8;color:#fff}button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,input{font:500 15px var(--sans);min-height:44px;border-radius:9px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:6px 14px}
+button{cursor:pointer}button:hover{border-color:var(--pen)}button[aria-pressed=true],button.go{background:var(--ink);border-color:var(--ink);color:var(--bg)}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -22,14 +22,15 @@ button{cursor:pointer}button:hover{border-color:var(--blue)}button[aria-pressed=
 </head>
 <body>
 <style>
-header.band{padding-bottom:0}header a{display:inline-block;margin:0 14px 10px 0;color:var(--blue);font-weight:600}
-header p{font-size:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font-size:clamp(15px,2.4vw,18px);font-weight:700;padding:10px clamp(8px,2.6vw,26px)}
-.paper{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:18px clamp(12px,3vw,28px);margin-bottom:14px}
+header.band{padding-bottom:0}header .wrap{position:relative}header .fig{top:62px}
+header p{color:var(--soft);padding-right:176px}@media(max-width:760px){header p{padding-right:0}}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px}
+.tabs button,.tabs button[aria-pressed=true]{font-size:16px;border:0;border-bottom:1.5px solid transparent;border-radius:0;background:none;color:var(--soft);padding:7px 0}.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--pen)}
+@media(max-width:1500px){#duck,#ducktop,#duckhouse,#ducksay,#duckbox{display:none!important}}/* he would sit on the buttons */
+.paper{border-block:1px solid var(--hair);padding:18px 0;margin-bottom:18px}
 </style>
 <header class="band"><div class="wrap">
-<a href="/">☰ Menu</a><a href="/mypage">My page</a><a href="/cathedral">Enter the cathedral</a>
+<nav class="mast"><a class="logo" href="/"><!--MARK--></a><a href="/mypage">My page</a><a href="/cathedral">The Cathedral</a></nav><!--FIGURE gnomon-->
 <h1>See how it works</h1>
 <p>Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p>
 <div class="tabs" id="tabs" role="group" aria-label="Mode">
@@ -43,44 +44,44 @@ header p{font-size:18px}
 </details>
 </div></header>
 <style>
-#givens{margin-top:14px;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:10px 18px}
-#givens summary{cursor:pointer;min-height:30px;overflow-wrap:anywhere}#gsum{color:var(--mute);margin-left:6px}
+#givens{margin-top:22px;border-block:1px solid var(--hair);padding:10px 0}
+#givens summary{cursor:pointer;min-height:30px;overflow-wrap:anywhere}#gsum{color:var(--soft);margin-left:6px}
 #givens p{font-size:16px;margin:8px 0 10px}#grows{list-style:none;margin:0;padding:0}
 #grows li{display:grid;grid-template-columns:84px minmax(0,230px) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:10px}
-#grows label{display:block;font-size:14px;color:var(--mute)}#grows input,#grows select{width:100%;font-size:17px}
-#givens select{font:600 16px ui-rounded,system-ui,sans-serif;min-height:44px;border-radius:11px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 10px}
-#grows .own{grid-column:2/-1}#gsym{color:var(--mute);font-size:15px}#gsym button{padding:6px 12px}#gstate{color:var(--mute);font-size:15px}
-@media(max-width:640px){#grows li{grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid var(--rule);padding-bottom:12px}#grows .cond{grid-column:1/-1}#grows .own{grid-column:1/-1}#grows li>button{grid-column:1/-1;justify-self:start}}
+#grows label{display:block;font-size:14px;color:var(--soft)}#grows input,#grows select{width:100%;font-size:17px}
+#givens select{font:600 16px var(--sans);min-height:44px;border-radius:9px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:6px 10px}
+#grows .own{grid-column:2/-1}#gsym{color:var(--soft);font-size:15px}#gsym button{padding:6px 12px}#gstate{color:var(--soft);font-size:15px}
+@media(max-width:640px){#grows li{grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid var(--hair);padding-bottom:12px}#grows .cond{grid-column:1/-1}#grows .own{grid-column:1/-1}#grows li>button{grid-column:1/-1;justify-self:start}}
 </style>
 
 <style>
 .plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
 @media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}}
 #floor{width:100%;height:auto;display:block}
-#floor .w{fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}#floor .rib{stroke:var(--rule);stroke-width:1.5;fill:none}
-#floor .far{stroke-dasharray:7 4}#floor text{font:700 15px ui-rounded,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
-#floor .cor{fill:none;stroke:var(--ink);stroke-width:12}#floor .in{fill:none;stroke:var(--bg);stroke-width:7}
-#floor g{cursor:pointer}#floor g:focus{outline:none}#floor g:focus-visible .w,#floor g:focus-visible .cor{stroke:var(--blue)}
-#floor .near .w{stroke:var(--blue);stroke-width:4}#floor .near .in{stroke:var(--blue)}
+#floor .w{fill:var(--field);stroke:var(--soft);stroke-width:1.5;stroke-linejoin:round}#floor .rib{stroke:var(--hair);stroke-width:1.5;fill:none}
+#floor .far{stroke-dasharray:7 4}#floor text{font:400 16px var(--serif);fill:var(--ink);text-anchor:middle;pointer-events:none}
+#floor .cor{fill:none;stroke:var(--soft);stroke-width:9}#floor .in{fill:none;stroke:var(--field);stroke-width:6.5}
+#floor g{cursor:pointer}#floor g:focus{outline:none}#floor g:focus-visible .w,#floor g:focus-visible .cor{stroke:var(--pen)}
+#floor .near .w{stroke:var(--pen);stroke-width:4}#floor .near .in{stroke:var(--pen)}
 #floor .on .w{fill:var(--hi)}#floor .on .in{stroke:var(--hi)}#floor .on text{fill:#15161a}#floor .on .rib{stroke:#15161a30}
 #doors{display:grid;gap:8px;margin:12px 0}#doors button{text-align:left;font-weight:400;line-height:1.35;padding:9px 14px}#doors b{display:block}
 #doors button[aria-pressed=true]{background:var(--hi);color:#15161a}
-#link{border-top:3px solid var(--ink);padding-top:12px}#link:empty{display:none}
+#link{border-top:1px solid var(--edge);padding-top:12px}#link:empty{display:none}
 </style>
 <section class="band" id="map"><div class="wrap plan">
 <svg id="floor" viewBox="0 0 400 560" role="group" aria-label="Floor plan of mathematics as a cathedral"></svg>
 <div><h2 id="wn"></h2><p id="wd"></p><div id="link" aria-live="polite"></div><div id="doors"></div>
-<p style="color:var(--mute);font-size:15px">Dashed walls are other cathedrals: subjects next door that math has a corridor into. This is a starting set of links, not all of them.</p></div>
+<p style="color:var(--soft);font-size:15px">Dashed walls are other cathedrals: subjects next door that math has a corridor into. This is a starting set of links, not all of them.</p></div>
 </div></section>
 <style>
 .lines{list-style:none;margin:0;padding:0;font-size:clamp(20px,3.6vw,28px);line-height:1.45}
 .lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px 24px;padding:7px 0;align-items:baseline}
-.lines .why{font:16px/1.4 ui-rounded,system-ui,sans-serif;color:var(--mute)}
+.lines .why{font:16px/1.4 var(--sans);color:var(--soft)}
 .lines li:last-child .why{color:var(--ink)}
 .lines li:last-child{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
 .y{background:var(--hi);color:#15161a;border-radius:4px;padding:.04em .16em}
 .pk{background:var(--pink);border-radius:4px;padding:.04em .16em}
-.b{color:var(--blue);font-weight:600;border-bottom:3px solid var(--blue)}
+.b{color:var(--pen);font-weight:600;border-bottom:3px solid var(--pen)}
 sup{font-size:.68em;line-height:0}
 .field{flex:1 1 260px;font-size:20px!important}
 #msg,.msg{min-height:1.5em;font-weight:600;margin:0 0 10px}
@@ -89,22 +90,22 @@ sup{font-size:.68em;line-height:0}
 <style>
 .shell.band{padding-block:0}.shell .band{padding-inline:0}
 @media(min-width:900px){.shell>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px}#mini{order:2;position:sticky;top:16px;align-self:start}}
-#mini{margin-top:26px;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:10px 14px}
+#mini{margin-top:26px;border-top:1px solid var(--hair);padding:12px 0}
 #mini summary{font-weight:700;cursor:pointer;min-height:30px}
 #mini ul{list-style:none;margin:6px 0 0;padding:0}
-#mini .how{font-size:15px;line-height:1.35;border-left:3px solid var(--blue);margin:0 0 0 18px;padding:7px 0 9px 12px}
-#mini .nd{display:block;width:100%;text-align:left;font-size:16px;line-height:1.25;border:2px solid var(--blue);border-radius:6px;padding:7px 11px}
-#mini .nd small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+#mini .how{font-size:15px;line-height:1.35;border-left:1px solid var(--edge);margin:0 0 0 18px;padding:7px 0 9px 12px}
+#mini .nd{display:block;width:100%;text-align:left;font-size:16px;line-height:1.25;border:1px solid var(--edge);border-radius:9px;padding:7px 11px}
+#mini .nd small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 #mini .here{background:var(--hi);color:#15161a;border-color:#15161a;font-weight:700}#mini .here small{color:#15161a}
 </style>
 <style>
-.core{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:14px 20px;margin:0 0 6px}.core p{margin:0;font-size:20px;line-height:1.35}
+.core{border-top:1px solid var(--hair);padding:14px 0;margin:0 0 6px}.core p{margin:0;font-size:20px;line-height:1.35}
 #same{list-style:none;margin:0;padding:0}
-#same li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 28px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--rule)}
+#same li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 28px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--hair)}
 #same .sg{font-size:28px;line-height:1.3}#same p{margin:0}
-#same button{min-height:44px;border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:16px}
+#same button{min-height:44px;border:0;background:none;padding:0;color:var(--pen);text-decoration:underline;font-size:16px}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;gap:3px}.fr>:first-child{border-radius:4px 4px 0 0}.fr>i{display:block;height:2px;align-self:stretch;background:currentColor}
-#warn{margin:20px 0 0;background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:12px 18px}#warn p{margin:4px 0}
+#warn{margin:20px 0 0;border-left:2px solid var(--look);padding:4px 18px}#warn p{margin:4px 0}
 @media(max-width:560px){#same li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="sym" hidden><div class="wrap">
@@ -144,13 +145,13 @@ sup{font-size:.68em;line-height:0}
 .rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 @media(max-width:760px){.rel{grid-template-columns:minmax(0,1fr)}}
 #form{font-size:clamp(24px,4vw,34px);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
-#form button{font:inherit;padding:2px 10px;background:var(--bg);color:var(--ink);border:1.5px dashed var(--mute)}
+#form button{font:inherit;padding:2px 10px;background:var(--field);color:var(--ink);border:1.5px dashed var(--soft)}
 #form button[aria-pressed=true],#say b.on{background:var(--hi);color:#15161a;border:1.5px solid #15161a}
 #say{font-size:19px}#say b{font-weight:600;border-radius:4px;padding:0 .15em}#say b.on{border:0}
 #pic{width:100%;height:auto;display:block}
-#pic text{font:600 15px ui-rounded,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#pic text{font:600 15px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--field);stroke-width:4px}
 #read{font-size:20px;font-weight:600}
-input[type=range]{width:100%;padding:0;border:0;accent-color:var(--blue)}
+input[type=range]{width:100%;padding:0;border:0;accent-color:var(--pen)}
 dl{margin:0 0 14px}dt{font-weight:700;margin-top:8px}dd{margin:0}
 </style>
 <section class="band" id="relate" hidden><div class="wrap">
@@ -313,7 +314,7 @@ function drawO(){let L;try{
 $('own').oninput=()=>{st.own=$('own').value;drawO()};
 /* ---------- relate ---------- */
 const f=(n,k=3)=>n.toFixed(k),line=(a,b,c,d,s)=>`<line x1="${f(a,1)}" y1="${f(b,1)}" x2="${f(c,1)}" y2="${f(d,1)}" style="${s}"/>`,txt=(x,y,s,a='start')=>`<text x="${f(x,1)}" y="${f(y,1)}" text-anchor="${a}">${s}</text>`;
-const INK='stroke:var(--ink);stroke-width:2;fill:none',BL='stroke:var(--blue);stroke-width:3;fill:none',HOT='stroke:#15161a;stroke-width:9',HOT2='stroke:var(--hi);stroke-width:6';
+const INK='stroke:var(--ink);stroke-width:2;fill:none',BL='stroke:var(--pen);stroke-width:3;fill:none',HOT='stroke:#15161a;stroke-width:9',HOT2='stroke:var(--hi);stroke-width:6';
 const hot=(a,b,c,d)=>line(a,b,c,d,HOT)+line(a,b,c,d,HOT2);
 const REL=[
  {n:'Polar area',form:[['A ='],['int','∫'],['wedge','½ r² dθ']],extra:[['r','r'],['dth','dθ']],
@@ -321,7 +322,7 @@ const REL=[
   p:{int:['∫ adds up every wedge','It is a sum. More, thinner wedges fit the curve better, and the integral is where that sum settles.'],wedge:['½ r² dθ is the area of one wedge','A full circle has area πr². This wedge is dθ/2π of it, and the π cancels, leaving ½ r² dθ.'],r:['r is how far out the curve is','It changes with θ. It is squared because a wedge grows in both length and width as it reaches out.'],dth:['dθ is how wide one wedge opens','Move the slider: more wedges means a smaller dθ, while the total angle stays π.']},
   sl:[2,40,1,'Number of wedges'],
   draw(n,k){const O=[92,226],S=112,F=t=>1+Math.cos(t),P=(t,r)=>[O[0]+S*r*Math.cos(t),O[1]-S*r*Math.sin(t)],d=Math.PI/n,j=Math.min(n-1,Math.floor(n/5));let s='',sum=0;
-   for(let i=0;i<n;i++){const r=F(i*d);sum+=r*r*d/2;const a=P(i*d,r),b=P((i+1)*d,r),on=k==='int'||(k==='wedge'&&i===j);s+=`<path d="M${O} L${a} A${S*r} ${S*r} 0 0 0 ${b} Z" style="fill:${on?'var(--hi)':'var(--grid)'};stroke:var(--mute);stroke-width:1"/>`}
+   for(let i=0;i<n;i++){const r=F(i*d);sum+=r*r*d/2;const a=P(i*d,r),b=P((i+1)*d,r),on=k==='int'||(k==='wedge'&&i===j);s+=`<path d="M${O} L${a} A${S*r} ${S*r} 0 0 0 ${b} Z" style="fill:${on?'var(--hi)':'var(--hair)'};stroke:var(--soft);stroke-width:1"/>`}
    let c='';for(let i=0;i<=90;i++){const t=i*Math.PI/90;c+=(i?'L':'M')+P(t,F(t))}s+=`<path d="${c}" style="${BL}"/>`;
    const r=F(j*d),e=P(j*d,r);if(k==='r')s+=hot(...O,...e)+txt((O[0]+e[0])/2+4,(O[1]+e[1])/2-12,'r');
    if(k==='dth'){const q=.62*r,a=P(j*d,q),b=P((j+1)*d,q),m=P((j+.5)*d,q+.16);s+=`<path d="M${O} L${a} A${S*q} ${S*q} 0 0 0 ${b} Z" style="fill:var(--hi);stroke:#15161a;stroke-width:1.5"/>`+txt(m[0],m[1],'dθ')}
@@ -347,14 +348,14 @@ const REL=[
   draw(v,k){const at=[[180,135],[84,135],[276,135],[180,246]][v],p=v<2,q=v===0||v===2,ok=!p||q,C=(x,on)=>`<circle cx="${x}" cy="125" r="92" style="fill:${on?'var(--hi)':'none'};fill-opacity:.75;${INK.replace('fill:none','')}"/>`;
    let s=C(130,k==='p')+C(230,k==='q');
    if(k==='arrow')s+=`<path d="M180 ${125-77.2} A92 92 0 1 0 180 ${125+77.2} A92 92 0 0 1 180 ${125-77.2} Z" style="fill:var(--hi);stroke:#15161a;stroke-width:2"/>`+`<text x="88" y="86" text-anchor="middle" style="fill:#15161a;stroke:none">must be<tspan x="88" dy="17">empty</tspan></text>`;
-   s+=txt(52,34,'P')+txt(300,34,'Q')+`<circle cx="${at[0]}" cy="${at[1]}" r="10" style="fill:var(--blue);stroke:var(--bg);stroke-width:3"/>`;
+   s+=txt(52,34,'P')+txt(300,34,'Q')+`<circle cx="${at[0]}" cy="${at[1]}" r="10" style="fill:var(--pen);stroke:var(--field);stroke-width:3"/>`;
    return[s,`p = ${p?'T':'F'}, q = ${q?'T':'F'}, so p → q is ${ok?'T':'F'}.${ok?'':' The promise is broken here.'}`]}},
  {n:'Integral and derivative',form:[['d','d/dx'],['int','∫₀ˣ f(t) dt'],['='],['f','f(x)']],extra:[],
   say:'Collect <b data-k="int">the area under the curve so far</b>. Ask <b data-k="d">how fast that area is growing</b>, and you get back <b data-k="f">the height of the curve</b>.',
   p:{int:['The integral is the area so far','As x moves right, more area is collected. The lower graph plots that running total.'],d:['The derivative is a slope','Here it is the slope of the lower graph: how fast area is being added at x.'],f:['f(x) is the height of the curve','A tall curve adds area quickly and a short one adds it slowly. So the growth rate of the area is the height, and the derivative undoes the integral.']},
   sl:[.2,3,.05,'Move x'],
   draw(x,k){const X=v=>40+v*100,T=v=>118-v*30,B=v=>256-v*23,A=x*x/2;let c='';for(let i=0;i<=60;i++){const v=i/20;c+=(i?'L':'M')+f(X(v),1)+' '+f(B(v*v/2),1)}
-   let s=`<path d="M${X(0)} ${T(0)}L${X(x)} ${T(x)}V${T(0)}Z" style="fill:${k==='int'?'var(--hi)':'var(--grid)'};stroke:var(--mute)"/>`+line(34,118,350,118,INK)+line(34,256,350,256,INK)+line(X(0),T(0),X(3),T(3),BL)+`<path d="${c}" style="${BL}"/>`;
+   let s=`<path d="M${X(0)} ${T(0)}L${X(x)} ${T(x)}V${T(0)}Z" style="fill:${k==='int'?'var(--hi)':'var(--hair)'};stroke:var(--soft)"/>`+line(34,118,350,118,INK)+line(34,256,350,256,INK)+line(X(0),T(0),X(3),T(3),BL)+`<path d="${c}" style="${BL}"/>`;
    s+=k==='f'?hot(X(x),T(0),X(x),T(x)):line(X(x),T(0),X(x),T(x),INK);s+=k==='int'?hot(X(x),B(0),X(x),B(A)):line(X(x),B(0),X(x),B(A),INK+';stroke-dasharray:5 4');
    const w=Math.min(.55,.9/x),tg=st=>line(X(x-w),B(A-w*x),X(x+w),B(A+w*x),st);s+=k==='d'?tg(HOT)+tg(HOT2):tg(INK);
    return[s+`<circle cx="${X(x)}" cy="${B(A)}" r="5" fill="var(--ink)"/>`+txt(44,24,'f(t) = t')+txt(44,156,'area so far'),`At x = ${f(x,2)}: area ${f(A)}, slope of the area graph ${f(x,2)}, height of f ${f(x,2)}.`]}}];
