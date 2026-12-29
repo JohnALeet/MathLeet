@@ -9,17 +9,17 @@
 :root { --card:var(--field); --muted:var(--soft); --line:var(--edge); --gold:var(--pen); }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
 body { margin:0; min-height:100vh; padding:20px 28px 100px; color:var(--ink); font:17px/1.6 var(--sans); background:var(--bg); }
-main { max-width:820px; margin:auto; display:grid; gap:20px; } main > * { min-width:0; } h1,h2,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:600 17px/1.4 var(--sans); color:var(--ink); }
-nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8px 0; } nav a:hover { color:var(--gold); } header { display:grid; gap:10px; padding:14px 0 0; } .muted { color:var(--muted); }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px 26px; display:grid; gap:16px; } .card > * { min-width:0; }
-main button { font:inherit; font-weight:600; font-size:16px; min-height:48px; padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); cursor:pointer; } main button:hover { border-color:var(--gold); } main button:disabled { opacity:.5; cursor:default; } main .go { background:var(--gold); border-color:var(--gold); color:var(--onpen); } #groups [aria-pressed=true] { border-color:var(--gold); color:var(--gold); } #groups [aria-pressed=true]::before { content:"✓ "; }
+main { max-width:820px; margin:auto; display:grid; gap:20px; } main > * { min-width:0; } h1,h2,p { margin:0; } h1 { font:400 clamp(32px,4.2vw,44px)/1.15 var(--serif); letter-spacing:-.01em; } h2 { font:600 17px/1.4 var(--sans); color:var(--ink); }
+header { display:grid; gap:10px; padding:14px 0 0; } .muted { color:var(--muted); }
+.card { border-top:1px solid var(--hair); padding:26px 0 10px; display:grid; gap:16px; } .card > * { min-width:0; }
+main button { font:inherit; font-weight:600; font-size:16px; min-height:48px; padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); cursor:pointer; } main button:hover { border-color:var(--gold); } main button:disabled { opacity:.5; cursor:default; } main .go { background:var(--ink); border-color:var(--ink); color:var(--bg); } #groups [aria-pressed=true] { border-color:var(--gold); color:var(--gold); } #groups [aria-pressed=true]::before { content:"✓ "; }
 :focus-visible { outline:2px solid var(--gold); outline-offset:3px; } #done h2:focus, h1:focus { outline:none; } .row { display:flex; flex-wrap:wrap; gap:10px; }
 #done ul { list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px; } #done li { padding-left:26px; position:relative; overflow-wrap:anywhere; } #done .after { margin-top:12px; } #start { justify-self:start; } #done li::before { content:"✓"; position:absolute; left:0; color:var(--good); font-weight:700; } #done .again li::before { content:"↻"; color:var(--gold); } #done .rule { display:block; color:var(--muted); font-size:15px; }
-@media (max-width:560px) { body { padding-inline:14px; } .card { padding:18px 16px; } h1 { font-size:32px; } }
+@media (max-width:560px) { body { padding-inline:14px; } }
 </style>
 </head>
 <body><main>
-<nav><a href="/">← Home</a></nav>
+<nav class="mast"><a class="logo" href="/"><!--MARK--></a><a href="/mypage">My page</a><a href="/move">Rearrange an equation</a></nav><!--FIGURE square-->
 <header><h1 tabindex="-1">Legal rewrites</h1><p class="muted" id="intro">You see two lines of algebra. Decide whether the second one follows from the first, then name the rule.</p></header>
 <section class="card" id="pick"><h2>What would you like to work on?</h2>
 <div class="row"><button class="go" id="mix" type="button">Mix, my misses first</button></div>

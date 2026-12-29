@@ -32,7 +32,7 @@
   const PLAIN = /[∧∨¬⇔↔⇒±∂∫∑∏∈∉∪∩⊆∅∀∃≡⊥≠≤≥∞πΔ]|(?<=[\p{L}\d)] ?)→(?= ?(?!ℝ)[\p{L}(¬])/gu, TYPESET = /lim|sin|cos|tan|ln|log|mod|[∧∨¬→⇔↔⇒±∂′∫∑∏∈∉∪∩⊆⊂∅∀∃≡⊥≤≥<>∞πΔ]/gu;
   const SKIP = "script,style,textarea,input,select,nav,svg,.jg,.katex-mathml,[data-nojargon]";
   const style = document.createElement("style");
-  style.textContent = `.jg { background:color-mix(in oklab, var(--j) 48%, var(--page, var(--bg, Canvas))); border-radius:4px; box-shadow:0 0 0 1px color-mix(in oklab, var(--j) 48%, var(--page, var(--bg, Canvas))); cursor:help; }
+  style.textContent = `.jg { background:linear-gradient(var(--j),var(--j)) 0 100% / 100% 2px no-repeat, color-mix(in oklab, var(--j) 9%, transparent); border-radius:3px 3px 1px 1px; cursor:help; transition:background-color .2s; } .jg:hover { background-color:color-mix(in oklab, var(--j) 34%, transparent); }
     .jg.root { background:none; box-shadow:none; } .jg.root > .vlist-t > .vlist-r:first-child > .vlist > span:last-child svg, .jg.root .hide-tail > svg { fill:var(--j); } .jg.root .hide-tail { background:color-mix(in oklab, var(--j) 26%, transparent); }
     .large-op .jg, .large-op.jg { background:linear-gradient(color-mix(in oklab, var(--j) 48%, var(--page, var(--bg, Canvas))) 0 0) center / 100% 58% no-repeat; box-shadow:none; }
     .jg.lit { outline:2.5px solid var(--j); outline-offset:1px; }`;

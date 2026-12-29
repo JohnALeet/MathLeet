@@ -3772,7 +3772,7 @@ class Look(Server):
     """The shared look, the search, the live problem and moving terms by hand."""
     def test_theme_everywhere(self):
         theme = (ROOT / "home/theme.css").read_text(encoding="utf-8")
-        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html"):
+        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html"):
             self.assertEqual((ROOT / f).read_text(encoding="utf-8").count("/*THEME*/"), 1, f)
         tokens = theme[theme.index(":root"):theme.index("html {")]
         self.assertIn(tokens, (ROOT / "graph/graph.html").read_text(encoding="utf-8"), "the graph has its own copy, because it is also opened as a file")
@@ -3780,14 +3780,49 @@ class Look(Server):
         light, dark = (set(re.findall(r"(--[\w-]+):", part)) for part in tokens.split("@media"))
         self.assertEqual(light - dark, {"--serif", "--sans"})
         self.assertLessEqual(dark, light)
-        get = self.start_server()
-        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/move", "/facet"):
+        get = self.start_server(20)   # a lesson is built when it is first opened
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
             code, page = get(path)
             self.assertEqual(code, 200, path)
             self.assertIn(b"--pen:", page, path)
             self.assertNotIn(b"/*THEME*/", page, path)
+            self.assertEqual(page.count(b'<svg class="m"'), 1, f"{path}: the mark leads back to the menu from every page")
+            self.assertNotRegex(page, rb"<!--(MARK|FIGURE)", path)
         self.run_("facet/make_facet.py", "facet/examples/tangent.json", str(self.data / "lessons/t.html"))
         self.assertIn("--pen:", (self.data / "lessons/t.html").read_text(encoding="utf-8"))
+
+    def test_mark(self):
+        """The M on the menu is the curve it claims to be, and the four small dots cut its line in the golden ratio."""
+        mark = re.search(r'<svg class="m".*?</svg>', (ROOT / "home/mark.svg").read_text(encoding="utf-8"), re.S)[0]
+        points = [tuple(map(float, p.split(","))) for p in re.search(r'points="([^"]+)"', mark)[1].split()]
+        self.assertGreater(len(points), 50)
+        for x, y in points:
+            self.assertAlmostEqual(-y, 2 * x ** 2 - x ** 4, places=3)
+        a, b, c, d = (float(x) for x in re.findall(r'class="cut" cx="([^"]+)"', mark))
+        self.assertAlmostEqual((c - b) / (b - a), (1 + 5 ** 0.5) / 2, places=2)
+        self.assertAlmostEqual(-d, a)
+
+    def test_figures(self):
+        """The drawings beside the titles are what their sentences say they are."""
+        sys.path.insert(0, str(ROOT / "home"))
+        import figures as f
+        self.assertAlmostEqual(sum(w * h for _, _, w, h in f.halves(30)), 1)
+        for x, y in f.lemniscate(38):
+            self.assertAlmostEqual(math.hypot(x - 38, y) * math.hypot(x + 38, y), 38 ** 2, places=6)
+        corners = f.star()
+        self.assertEqual(len({(round(x, 9), round(y, 9)) for x, y in corners}), 7)
+        self.assertEqual(len({round(math.dist(a, b), 9) for a, b in zip(corners, corners[1:] + corners[:1])}), 1)
+        (x, y), = {f.arc(66, 72, 52, 62, 62, 1)[0]}   # Thales: the two sides from the ends of the half circle meet at a right angle
+        self.assertAlmostEqual((x - 14) * (x - 118) + (y - 72) ** 2, 0)
+        used = set()
+        for page in ROOT.glob("*/*.html"):
+            used |= set(re.findall(r"<!--FIGURE (\w+)-->", page.read_text(encoding="utf-8")))
+        self.assertLessEqual(used, set(f.FIGURES))
+        for name in f.FIGURES:
+            drawn = f.figure(name)
+            for x, y in re.findall(r"[ML](-?[\d.]+) (-?[\d.]+)", drawn):
+                self.assertTrue(-1 <= float(x) <= f.W + 1 and -1 <= float(y) <= f.H + 1, f"{name} leaves its frame at {x}, {y}")
+            self.assertRegex(drawn, r'aria-label="[^"]{30,}"')
 
     def test_finder(self):
         get = self.start_server(20)

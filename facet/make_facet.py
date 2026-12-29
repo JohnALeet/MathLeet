@@ -621,8 +621,9 @@ def prepare_lean(lesson, asked=None):
 def write(lesson, out):
     data = json.dumps(lesson, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8")
+    page = tex.dress(page.replace("/*STYLE*/", (HERE / "page.css").read_text(encoding="utf-8")))
     page = page.replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", tex.styles()).replace("/*JARGON*/", (HERE / "jargon.js").read_text(encoding="utf-8"))
-    page = page.replace("/*STYLE*/", (HERE / "page.css").read_text(encoding="utf-8").replace("/*THEME*/", tex.theme())).replace("/*SCRIPT*/", (HERE / "page.js").read_text(encoding="utf-8")).replace("__LESSON__", data)
+    page = page.replace("/*SCRIPT*/", (HERE / "page.js").read_text(encoding="utf-8")).replace("__LESSON__", data)
     out.parent.mkdir(parents=True, exist_ok=True)
     temp = out.with_suffix(f".{os.getpid()}.tmp")   # pages can be built at the same time
     temp.write_text(page, encoding="utf-8")
@@ -630,7 +631,7 @@ def write(lesson, out):
 
 
 def ensure_library(every):
-    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py", "../home/theme.css")]
+    sources = [HERE / name for name in ("library.json", "roles.json", "template.html", "uses.json", "page.css", "page.js", "jargon.js", "make_facet.py", "tex.py")] + tex.LOOK
     if not every.exists() or every.stat().st_mtime < max(s.stat().st_mtime for s in sources):
         make_library(every)
 

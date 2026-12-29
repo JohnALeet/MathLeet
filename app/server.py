@@ -396,7 +396,7 @@ def section_page(n):
         return None
     ours, page = ROOT / "algebra" / "sections" / f"{s['name']}.json", DATA / "plans" / f"{s['name']}.html"
     with SAVING:
-        if ours.is_file() and not (page.is_file() and page.stat().st_mtime >= max(p.stat().st_mtime for p in (ours, ROOT / "home" / "theme.css", *(ROOT / "plan").glob("*.*"), *(ROOT / "algebra").glob("*.*")))):
+        if ours.is_file() and not (page.is_file() and page.stat().st_mtime >= max(p.stat().st_mtime for p in (ours, *tex.LOOK, *(ROOT / "plan").glob("*.*"), *(ROOT / "algebra").glob("*.*")))):
             made = subprocess.run([sys.executable, str(ROOT / "plan" / "make_plan.py"), str(ours)], capture_output=True, text=True)
             if made.returncode:
                 print(f"Section {n} wasn't built: {made.stderr.strip()}", file=sys.stderr)
@@ -540,7 +540,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path in HOME:
             nonce = secrets.token_urlsafe(16)
-            page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*THEME*/", tex.theme())
+            page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce)
+            page = tex.dress(page)
             policy = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; frame-ancestors 'none'"
             if "/*KATEX*/" in page:   # a page with typeset math carries the fonts in it
                 page, policy = page.replace("/*KATEX*/", tex.styles()), policy + "; font-src data:"
@@ -554,7 +555,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, showing["photo"], "image/jpeg") if showing["photo"] else self.reply(404)
         if path == "/facet":
             nonce = secrets.token_urlsafe(16)
-            return self.reply(200, (ROOT / "facet" / "waiting.html").read_text(encoding="utf-8").replace("__NONCE__", nonce).replace("/*THEME*/", tex.theme()).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
+            return self.reply(200, tex.dress((ROOT / "facet" / "waiting.html").read_text(encoding="utf-8")).replace("__NONCE__", nonce).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
                               f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; img-src 'self'; font-src data:; frame-ancestors 'none'")
         if path == "/whoami":
             return self.reply(200, WHO.encode())
@@ -603,7 +604,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/data/lessons/library.html":
                 with SAVING:
                     make_facet.ensure_library(file)
-            return self.reply(200, with_menu(file.read_bytes()), "text/html") if file.is_file() else self.reply(404, b"No such page")
+            body = file.read_bytes() if file.is_file() else b""
+            if path == "/graph/graph.html":   # it is also opened as a file, so it is dressed only here
+                body = tex.dress(body.decode()).encode()
+            return self.reply(200, with_menu(body), "text/html") if body else self.reply(404, b"No such page")
         match = PROGRESS.fullmatch(path)
         if match:
             file = DATA / "progress" / f"{match[1]}.json"

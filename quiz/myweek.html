@@ -9,10 +9,10 @@
 :root { --card:var(--field); --muted:var(--soft); --line:var(--edge); --gold:var(--pen); --s1:var(--p1); --s2:var(--p2); --s7:var(--p3); --s4:var(--p4); }
 * { box-sizing:border-box; } [hidden] { display:none !important; }
 body { margin:0; min-height:100vh; padding:20px 28px 100px; color:var(--ink); font:17px/1.6 var(--sans); background:var(--bg); }
-main { max-width:820px; margin:auto; display:grid; gap:20px; } main > *, .card > * { min-width:0; } h1,h2,h3,p { margin:0; } h1 { font:400 40px/1.15 var(--serif); } h2 { font:600 17px/1.4 var(--sans); color:var(--ink); } h2:focus { outline:none; }
-nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8px 0; } nav a:hover { color:var(--gold); } header { display:grid; gap:10px; padding:14px 0 0; } .muted { color:var(--muted); } .small { font-size:15px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px 26px; display:grid; gap:16px; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-.btn { font:inherit; font-weight:600; font-size:16px; min-height:48px; padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); cursor:pointer; } .btn:hover { border-color:var(--gold); } .btn:disabled { opacity:.5; cursor:default; } .go { background:var(--gold); border-color:var(--gold); color:var(--onpen); } .plain { border-color:transparent; background:none; color:var(--muted); padding-inline:8px; }
+main { max-width:820px; margin:auto; display:grid; gap:20px; } main > *, .card > * { min-width:0; } h1,h2,h3,p { margin:0; } h1 { font:400 clamp(32px,4.2vw,44px)/1.15 var(--serif); letter-spacing:-.01em; } h2 { font:600 17px/1.4 var(--sans); color:var(--ink); } h2:focus { outline:none; }
+header { display:grid; gap:10px; padding:14px 0 0; } .muted { color:var(--muted); } .small { font-size:15px; }
+.card { border-top:1px solid var(--hair); padding:26px 0 10px; display:grid; gap:16px; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.btn { font:inherit; font-weight:600; font-size:16px; min-height:48px; padding:10px 20px; border-radius:9px; border:1px solid var(--line); background:var(--field); color:var(--ink); cursor:pointer; } .btn:hover { border-color:var(--gold); } .btn:disabled { opacity:.5; cursor:default; } .go { background:var(--ink); border-color:var(--ink); color:var(--bg); } .plain { border-color:transparent; background:none; color:var(--muted); padding-inline:8px; }
 :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
 .kinds { list-style:none; margin:0; padding:0; display:grid; gap:12px; } .kinds li { display:grid; grid-template-columns:2.2em minmax(0,1fr) auto; gap:0 12px; align-items:baseline; } .kinds b { font:400 24px/1 var(--serif); color:var(--gold); text-align:right; } .kinds span { overflow-wrap:anywhere; } .kinds small { display:block; color:var(--muted); font-size:15px; } .kinds .ok { color:var(--good); font-size:15px; }
 .stage { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; } .dots { display:flex; gap:7px; } .dots i { width:13px; height:13px; border-radius:50%; border:2px solid var(--gold); } .dots .on { background:var(--gold); }
@@ -22,11 +22,11 @@ nav a { color:var(--ink); text-decoration:none; display:inline-block; padding:8p
 .turn { background:var(--tint); border-radius:9px; padding:10px 18px; display:grid; gap:2px; } .turn .by { color:var(--muted); font-size:15px; } .katex-display { margin:0; overflow-x:auto; overflow-y:hidden; padding:6px 0 11px; text-align:left; } .katex-display > .katex { text-align:left; font-size:1.25em; }
 .katex [data-box] { --k:var(--p1); display:inline-block; padding:1px 4px; margin:0 3px; border-radius:7px; border:2px dashed var(--k); background:color-mix(in srgb,var(--k) 13%,transparent); } .to .katex [data-box] { border-style:solid; background:color-mix(in srgb,var(--k) 30%,transparent); }
 .rw .katex [data-box] { margin:0 1.5px; padding:0 2px; border:2px solid transparent; background:none; } #play .rw-top { display:none; }
-@media (max-width:560px) { body { padding-inline:14px; } .card { padding:18px 16px; } h1 { font-size:32px; } .turn { padding-inline:12px; } }
+@media (max-width:560px) { body { padding-inline:14px; } .turn { padding-inline:12px; } }
 </style>
 </head>
 <body><main>
-<nav><a href="/#practice">← Practice</a></nav>
+<nav class="mast"><a class="logo" href="/"><!--MARK--></a><a href="/mypage">My page</a><a href="/#practice">Practice</a></nav><!--FIGURE heptagon-->
 <header><h1>My week</h1><p class="muted">The lines that tripped you up in the last 7 days, with new problems of the same kind. Each one comes three times: with the spot marked, on your own, and again a few days later.</p></header>
 <section class="card" id="play" aria-live="polite" hidden></section>
 <section class="card" id="write" hidden></section>

@@ -102,7 +102,7 @@ if __name__ == "__main__":
     extra = page.get("kind") == "section" and page.get("lean")
     for marker, file in (("/*LEAN_STYLE*/", "lean.css"), ("/*LEAN_READING*/", "lean.js")):
         html = html.replace(marker, (HERE / file).read_text(encoding="utf-8") if extra else "")
-    html = html.replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*THEME*/", tex.theme()).replace("/*KATEX*/", fonts).replace("/*REWRITES*/", (HERE.parent / "algebra" / "rewrites.js").read_text(encoding="utf-8") if page.get("rewrites") else "").replace("__PLAN__", json.dumps(page, ensure_ascii=False).replace("<", "\\u003c"))
+    html = tex.dress(html).replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("/*REWRITES*/", (HERE.parent / "algebra" / "rewrites.js").read_text(encoding="utf-8") if page.get("rewrites") else "").replace("__PLAN__", json.dumps(page, ensure_ascii=False).replace("<", "\\u003c"))
     if source.resolve() != out.with_suffix(".json").resolve():   # a lesson that comes with the program: its questions count from data/plans too
         out.with_suffix(".json").write_text(raw, encoding="utf-8")
     out.write_text(html, encoding="utf-8")

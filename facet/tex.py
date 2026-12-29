@@ -6,6 +6,7 @@ All of it is done when the page is made, so a page never shows half-converted ma
 import json
 import re
 import subprocess
+import sys
 from html import unescape
 from pathlib import Path
 
@@ -80,9 +81,24 @@ def fill(value):
     return walk(value, lambda m: done[(unescape(m[1] or m[2]).strip(), bool(m[1]))])
 
 
+LOOK = [HERE.parent / "home" / f for f in ("theme.css", "mark.svg", "figures.py")]   # a page built before one of these changed is out of date
+
+
 def theme():
     """The look all pages share (REQ-408). It takes the place of /*THEME*/ in a page."""
     return (HERE.parent / "home" / "theme.css").read_text(encoding="utf-8")
+
+
+def dress(page):
+    """Put the shared look into a page: the theme, the mark beside the name, and the small drawing it asked for (REQ-412)."""
+    sys.path.insert(0, str(HERE.parent / "home"))
+    try:
+        from figures import figure
+    finally:
+        sys.path.pop(0)
+    name = (HERE.parent / "home" / "mark.svg").read_text(encoding="utf-8").strip() + 'MathLeet<i aria-hidden="true">1337 = 7 · 191</i>'
+    page = page.replace("/*THEME*/", theme()).replace("<!--MARK-->", name)
+    return re.sub(r"<!--FIGURE (\w+)-->", lambda m: figure(m[1]), page)
 
 
 def styles():

@@ -23,6 +23,9 @@ import choice_key
 
 import source_file
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "facet"))
+import tex
+
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
 source = Path(sys.argv[1])
@@ -47,11 +50,10 @@ for i in items:
 fonts = ""
 if "$" in json.dumps(items):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "facet"))
-    import tex
     quiz["items"], fonts = [tex.fill(i) for i in items], tex.styles()
 quiz["name"] = "quiz-" + source.stem
 page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
-page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("/*THEME*/", (Path(__file__).resolve().parent.parent / "home" / "theme.css").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("__QUIZ__", json.dumps(quiz, ensure_ascii=False).replace("<", "\\u003c"))
+page = tex.dress(page).replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("/*KATEX*/", fonts).replace("__QUIZ__", json.dumps(quiz, ensure_ascii=False).replace("<", "\\u003c"))
 out = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "quizzes" / f"{source.stem}.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 source_file.keep(source, text, out)

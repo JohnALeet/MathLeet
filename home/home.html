@@ -14,7 +14,6 @@ button, .btn { font:inherit; font-size:15px; font-weight:500; padding:8px 15px; 
 button:hover, .btn:hover { border-color:var(--pen); color:var(--pen); } .go { background:var(--ink); border-color:var(--ink); color:var(--bg); } .go:hover { background:var(--pen); border-color:var(--pen); color:var(--onpen); } button:disabled { opacity:.5; cursor:default; } .bare { border:0; padding:0; background:none; color:var(--soft); }
 :focus-visible { outline:2px solid var(--pen); outline-offset:3px; } .muted { color:var(--soft); } .small { font-size:14px; } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 nav { display:flex; flex-wrap:wrap; gap:4px 26px; align-items:baseline; font-size:15px; } nav a, nav button, nav button:hover { text-decoration:none; color:var(--soft); padding:6px 0; border:0; background:none; font-weight:400; transition:color .15s; } nav a:hover, nav button:hover, nav a[aria-current] { color:var(--ink); }
-nav #logo { margin-right:auto; color:var(--ink); font-weight:600; font-size:17px; letter-spacing:-.01em; } #logo i { font:400 14px var(--serif); color:var(--soft); margin-left:10px; opacity:0; transition:opacity .4s .15s; } #logo:hover i, #logo:focus-visible i { opacity:1; }
 #lost { margin-top:14px; color:var(--bad); }
 /* The first screen: what you were working on, beside one real picture */
 .now { position:relative; padding:76px 0 40px; } .now > :not(canvas) { position:relative; max-width:min(100%,590px); } #curve { position:absolute; right:-32px; top:20px; width:min(45%,520px); height:calc(100% - 40px); -webkit-mask:linear-gradient(90deg,transparent,#000 34%); mask:linear-gradient(90deg,transparent,#000 34%); }
@@ -78,7 +77,7 @@ body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox)
 </head>
 <body>
 <main>
-<nav aria-label="Main menu"><a id="logo" href="#home" data-to="home">MathLeet<i aria-hidden="true">1337 = 7 · 191</i></a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Guide</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav><p id="lost" role="alert" hidden>I’ve lost touch with MathLeet. Close it and open it again.</p>
+<nav class="mast" aria-label="Main menu"><a id="logo" class="logo" href="#home" data-to="home"><!--MARK--></a><a id="navMine" href="/mypage" hidden>My page</a><a href="#practice" data-to="practice">Practice</a><a href="#lookup" data-to="lookup">Look up</a><a href="#explore" data-to="explore">Explore</a><button id="openGuide" aria-haspopup="dialog">Guide</button><button id="openSettings" aria-haspopup="dialog">Settings</button></nav><p id="lost" role="alert" hidden>I’ve lost touch with MathLeet. Close it and open it again.</p>
 <div data-view="home">
 <section class="now" aria-label="Where you are"><canvas id="curve" role="img" aria-label="A sine wave, and a drawing of it that gains one term for each thing you finish today"></canvas>
   <p id="date"></p><div class="mine" id="mine"></div>
@@ -115,7 +114,7 @@ body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox)
   <section class="card w12"><h2>Last 14 days</h2><div class="bars" id="bars" role="img"></div><div class="axis small muted"><span id="from"></span><span>Today</span></div><p class="small muted" id="barNote">Timed reps and quiz answers. Hover a bar for its count.</p></section>
 </div></details>
 </div>
-<div data-view="practice" hidden><header class="top"><h1>Practice</h1><p class="muted">Get faster at what you know, and fix the slips that keep coming back.</p></header><div class="grid">
+<div data-view="practice" hidden><!--FIGURE fibonacci--><header class="top"><h1>Practice</h1><p class="muted">Get faster at what you know, and fix the slips that keep coming back.</p></header><div class="grid">
   <section class="card w12" id="myweek"><div class="row"><div><h2>My week</h2><p class="muted" id="myweekSays"></p></div><a class="btn go" id="myweekGo" href="/myweek">Start</a></div></section>
   <section class="card w12" id="algebra"><div><h2>Algebra Reps</h2><p class="muted">Pick a chapter, then a section. Each one shows you how, gets you started, and has you practice until it sticks.</p></div><div class="row"><a class="btn" href="/rewrites">Legal rewrites, all kinds mixed</a></div><div id="chapters"></div></section>
   <section class="card w7" id="practiceCard"><h2>Reps and quizzes</h2><div id="practice" style="display:contents"></div></section>
@@ -123,12 +122,12 @@ body:not([data-at=explore]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox)
   <section class="card w7" id="quick"><h2>Quick card</h2><button class="flip3" id="card" aria-label="Flashcard: press to flip"><span class="inner"><span class="face" id="front"></span><span class="face back" id="back"></span></span></button><div class="row" id="grade" style="visibility:hidden"><button id="again">Again</button><button class="go" id="got">Got it</button></div></section>
   <section class="card w5" id="week"><h2>Weekly quiz</h2><div id="weekly" class="row"></div></section>
 </div></div>
-<div data-view="lookup" hidden><header class="top"><h1>Look up</h1><p class="muted">Find a formula, a sign or a word.</p></header><div class="grid">
+<div data-view="lookup" hidden><!--FIGURE pythagoras--><header class="top"><h1>Look up</h1><p class="muted">Find a formula, a sign or a word.</p></header><div class="grid">
   <section class="card w6"><h2>Equations</h2><p>Every formula here: its pieces, when it holds and what it’s for.</p><p class="muted">Use it when you need a formula, or aren’t sure you’re allowed to use it.</p><div class="row end"><a class="btn go" href="/data/lessons/library.html">Find an equation</a></div></section>
   <section class="card w6"><h2>Signs and words</h2><p>What each sign and word means, and how that changes between subjects.</p><p class="muted">Use it when you can’t read a line because of one sign or word.</p><div class="row end"><a class="btn go" href="/symbols">Find a sign or word</a></div></section>
   <section class="card w12 modes"><div><h2>See how it works</h2><p class="muted">Watch a piece turn into its value, swap a chunk for a letter, or see how ideas connect.</p></div><div class="row"><a class="btn" href="/modes#collapse">Collapse</a><a class="btn" href="/modes#sub">Substitute</a><a class="btn" href="/modes#relate">Relate</a><a class="btn" href="/modes#symbols">Symbols</a><a class="btn" href="/move">Rearrange an equation</a></div></section>
 </div></div>
-<div data-view="explore" hidden><header class="top"><h1>Explore</h1><p class="muted">See how it all fits together, and who worked it out.</p></header><div class="grid">
+<div data-view="explore" hidden><!--FIGURE euler--><header class="top"><h1>Explore</h1><p class="muted">See how it all fits together, and who worked it out.</p></header><div class="grid">
   <section class="card w12" id="map"><h2>How it all connects</h2>
     <div class="plan"><svg id="floor" viewBox="0 0 400 560" role="group" aria-label="Map of mathematics as a cathedral. Choose a subject or a corridor"></svg>
       <div><h3 id="wn"></h3><p id="wd" class="muted"></p><div id="link" aria-live="polite"></div><div id="doors"></div>
