@@ -10,7 +10,7 @@
   "where": [
    [
     "Geometry",
-    "A panel design gives the length and width in meters as the two roots of $x^2-14x+31=0$. To order trim for the edge, you need only their sum: the perimeter is $2(14)=28$ meters, before allowing for waste."
+    "A rectangular panel has area $31$ square meters. Its length and width in meters are the roots of $x^2-14x+31=0$. Their sum is $14$, so you need $28$ meters of trim for its perimeter, before allowing for waste."
    ],
    [
     "Motion",
@@ -360,7 +360,7 @@
     "81-\\x{22}",
     "\\x{59}"
    ],
-   "move": "Squaring the sum gives $r^2+2rs+s^2$, so $r^2+s^2=(r+s)^2-2rs$. The quadratic gives $r+s=-\\frac{b}{a}$ and $rs=\\frac{c}{a}$. Square the whole sum."
+   "move": "Use $(r+s)^2-2rs$. The first fraction gives the sum, so square the whole fraction."
   }
  ],
  "rewrites": [
@@ -448,7 +448,7 @@
     "29"
    ],
    "hints": [
-    "What does each root become when you add $4$? Write the product of those two new values before expanding.",
+    "Write a factor for each increased root. What happens when you multiply them?",
     "Look for two terms you can collect into a multiple of the old sum."
    ],
    "answer": "$(r+4)(s+4)=rs+4(r+s)+16=-7+20+16=29$."

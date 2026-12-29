@@ -4,29 +4,19 @@ import Vision
 
 let ciContext = CIContext()
 
-private struct Bitmap {
-    let w: Int, h: Int
-    var rgba: [UInt8]
-
-    init(_ image: CIImage, scale: CGFloat = 1) {
-        let moved = image.transformed(by: CGAffineTransform(translationX: -image.extent.minX, y: -image.extent.minY))
-            .transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-        w = max(1, Int((image.extent.width * scale).rounded(.down)))
-        h = max(1, Int((image.extent.height * scale).rounded(.down)))
-        rgba = [UInt8](repeating: 0, count: w * h * 4)
-        ciContext.render(moved, toBitmap: &rgba, rowBytes: w * 4, bounds: CGRect(x: 0, y: 0, width: w, height: h),
-                         format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
-    }
-}
-
 struct Gray {
     let w: Int, h: Int
     var px: [UInt8]
     init(w: Int, h: Int, px: [UInt8]) { self.w = w; self.h = h; self.px = px }
 
     init(_ image: CIImage, scale: CGFloat = 1) {
-        let map = Bitmap(image, scale: scale), rgba = map.rgba
-        (w, h) = (map.w, map.h)
+        let moved = image.transformed(by: CGAffineTransform(translationX: -image.extent.minX, y: -image.extent.minY))
+            .transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        w = max(1, Int((image.extent.width * scale).rounded(.down)))
+        h = max(1, Int((image.extent.height * scale).rounded(.down)))
+        var rgba = [UInt8](repeating: 0, count: w * h * 4)
+        ciContext.render(moved, toBitmap: &rgba, rowBytes: w * 4, bounds: CGRect(x: 0, y: 0, width: w, height: h),
+                         format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
         px = [UInt8](repeating: 0, count: w * h)
         for i in 0..<(w * h) {
             let r = Int(rgba[i * 4]) * 77, g = Int(rgba[i * 4 + 1]) * 150, b = Int(rgba[i * 4 + 2]) * 29
@@ -38,16 +28,13 @@ struct Gray {
 struct Look {
     var upright: CIImage          // the frame turned so the writing reads normally, whichever side of the page the camera is on
     var crop = CGRect.zero        // the page, in upright's coordinates (origin bottom left)
-    var faces: [CGRect]? = nil   // padded upright boxes; nil if Vision could not check this frame
     var paper = 0.0              // how bright the page is
     var flipped = false           // upright was turned around
     var tap: CGPoint?             // where the page was tapped, in upright's coordinates
     var slide: CGPoint?           // where a drag that began at tap ended
-    var edgeless = false          // paper runs past every side of the picture, and several lines of handwriting are on it
     var all = false               // the user asked for the whole page to be checked without tapping a place
     var wish: String?             // what the user chose to do with a drag, if not a check
     var text: [CGRect] = []       // the lines of writing that were recognized
-    var cropText: [CGRect] = []   // every recognized box the original webcam crop would show, including separate notes
     var pointing = false          // a hand is on the page
     var score = 0.0              // how much writing was read, and how surely
     var mayClear = false          // the problem is blur or darkness, which can pass by itself; a cut-off page stays cut off
@@ -80,16 +67,6 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     let size = frame.extent.size, straight = Gray(frame), around = Gray(w: straight.w, h: straight.h, px: straight.px.reversed())
     let whole = CGRect(origin: .zero, size: size), views = [(straight, frame, CGImagePropertyOrientation.up), (around, frame.oriented(.down), .up)]
     func pixels(_ r: CGRect) -> CGRect { CGRect(x: r.minX * size.width, y: r.minY * size.height, width: r.width * size.width, height: r.height * size.height) }
-
-    func faceBoxes(flipped: Bool) -> [CGRect]? {
-        let request = VNDetectFaceRectanglesRequest()
-        do { try VNImageRequestHandler(ciImage: frame, options: [.ciContext: ciContext]).perform([request]) }
-        catch { return nil }
-        return request.results?.map {
-            let r = pixels($0.boundingBox).insetBy(dx: -40, dy: -40)
-            return flipped ? CGRect(x: size.width - r.maxX, y: size.height - r.maxY, width: r.width, height: r.height) : r
-        }
-    }
 
     // Read it both ways up. Writing counts only when it is on something paper-bright, which drops most book covers and posters.
     // Both ways share one idea of bright, so a shirt that reads one way can't outvote the page, which reads the other.
@@ -124,10 +101,6 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     var flipped = total(best[1]) > total(best[0])
     func seenFrom(_ p: CGPoint) -> CGPoint { flipped ? CGPoint(x: size.width - p.x, y: size.height - p.y) : p }
     let text = mainGroup(best[flipped ? 1 : 0], near: tap.map(seenFrom))
-    func writingInCrop(_ view: Look) -> [CGRect] {
-        guard !deskView else { return [] }
-        return ways[view.flipped ? 1 : 0].map { $0.box.intersection(view.crop) }.filter { !$0.isEmpty }
-    }
     if let tap, let page = barePage(straight, at: tap), text.isEmpty || !text.reduce(CGRect.null, { $0.union($1) }).insetBy(dx: -300, dy: -300).contains(seenFrom(tap)) {
         // Paper was tapped, but no writing near it could be read. Send the page anyway: the coach may read more than this can.
         flipped = turned
@@ -135,18 +108,18 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
         (result.flipped, result.paper) = (flipped, page.level)
         result.crop = (flipped ? CGRect(x: size.width - page.area.maxX, y: size.height - page.area.maxY, width: page.area.width, height: page.area.height) : page.area).integral
         result.problem = advice("I can see your page, but the writing is hard to read. Bring it closer to the laptop.", else: "I can see your page, but the writing is hard to read. Move the camera closer.")
-        result.faces = faceBoxes(flipped: flipped)
-        if result.faces?.contains(where: { $0.intersects(result.crop) }) != false { (result.crop, result.problem) = (.zero, advice("Your face is in the picture. Tilt the lid down a little.", else: "Your face is in the picture. Point the camera at the page only.")) }
-        result.cropText = writingInCrop(result)
+        let faces = VNDetectFaceRectanglesRequest()
+        try? VNImageRequestHandler(ciImage: frame, options: [.ciContext: ciContext]).perform([faces])
+        if (faces.results ?? []).contains(where: { pixels($0.boundingBox).insetBy(dx: -40, dy: -40).intersects(page.area) }) { (result.crop, result.problem) = (.zero, advice("Your face is in the picture. Tilt the lid down a little.", else: "Your face is in the picture. Point the camera at the page only.")) }
         return result
     }
     let gray = flipped ? around : straight, upright = flipped ? frame.oriented(.down) : frame
     var result = Look(upright: upright)
     (result.flipped, result.score) = (flipped, total(best[flipped ? 1 : 0]))
 
-    let hands = VNDetectHumanHandPoseRequest()
+    let hands = VNDetectHumanHandPoseRequest(), faces = VNDetectFaceRectanglesRequest()
     try? VNImageRequestHandler(ciImage: upright, options: [.ciContext: ciContext]).perform([hands])
-    result.faces = faceBoxes(flipped: flipped)
+    try? VNImageRequestHandler(ciImage: frame, options: [.ciContext: ciContext]).perform([faces])
 
     guard !text.isEmpty else {
         let middle = levels(gray, CGRect(x: size.width * 0.25, y: size.height * 0.25, width: size.width * 0.5, height: size.height * 0.5))
@@ -166,15 +139,15 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     // Paper that seems to go on past the top and a side may be a desk of the same color. If it goes on past every side, there are no edges to find.
     let top = size.height - 24, unsure = result.crop.maxY > top && spread.maxY > top && (spread.minX < 24 || spread.maxX > size.width - 48)
     let blended = unsure && fills(spread, size) || unsure && fills(pageArea(gray, around: text, level: brightest, fading: true), size)
-    result.edgeless = (blended || fills(spread, size)) && height < size.height / 9 && lineCount(text, height) >= 3
     if blended {   // so keep to the writing, and to the tapped spot, with a few lines' room for symbols the reader missed
         let room = min(200, max(60, 3 * height))
         result.crop = textArea.insetBy(dx: -room, dy: -room)
         if let spot = tap.map(seenFrom), nearby.contains(spot) { result.crop = result.crop.union(CGRect(x: spot.x - 60, y: spot.y - 60, width: 120, height: 120)) }
     }
     // Never include a face: fall back to the writing itself, then trim.
-    guard let faces = result.faces else { result.crop = .zero; result.problem = "I couldn't check the page. Hold still for a moment."; return result }
-    for box in faces {
+    for face in faces.results ?? [] {
+        var box = pixels(face.boundingBox).insetBy(dx: -40, dy: -40)
+        if flipped { box = CGRect(x: size.width - box.maxX, y: size.height - box.maxY, width: box.width, height: box.height) }
         if result.crop.intersects(box) { result.crop = textArea.insetBy(dx: -60, dy: -60) }
         if result.crop.intersects(box) {
             result.problem = advice("Your face is in the picture. Tilt the lid down a little.", else: "Your face is in the picture. Point the camera at the page only.")
@@ -184,7 +157,6 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     }
     result.crop = result.crop.intersection(upright.extent).integral
 
-    result.cropText = writingInCrop(result)
     let edge: CGFloat = 14
     for hand in hands.results ?? [] where hand.confidence > 0.5 {
         if let tips = try? hand.recognizedPoints(.all).values.filter({ $0.confidence > 0.3 }),
@@ -239,358 +211,6 @@ private func spacing(_ text: [CGRect], _ height: CGFloat) -> CGFloat {
     let middles = text.map(\.midY).sorted(), gaps = zip(middles.dropFirst(), middles).map { $0 - $1 }.filter { $0 > height / 2 }.sorted()
     return gaps.isEmpty ? 2 * height : gaps[gaps.count / 2]
 }
-
-/// How many lines the writing is on. Words side by side are one line.
-private func lineCount(_ text: [CGRect], _ height: CGFloat) -> Int {
-    let middles = text.map(\.midY).sorted()
-    return 1 + zip(middles.dropFirst(), middles).filter { $0 - $1 > height / 2 }.count
-}
-
-/// REQ-117. Both the crop and the closed outline use upright pixels, not camera fractions.
-struct PageOutline {
-    var crop: CGRect
-    var shape: CGPath
-    var score: Double
-    var why: String
-}
-
-/// Measure *across* each proposed edge. Compare the paper on its inside with the desk
-/// outside. Along the inside, look for lines or fine ink separated by areas of plain paper.
-private func pageSigns(_ map: Bitmap, in frame: CGRect, corners: [CGPoint]) -> (edges: Int, paper: Int, ruled: Int, rules: Int, ink: Int, gutter: Bool) {
-    func mix(_ a: CGPoint, _ b: CGPoint, _ t: CGFloat) -> CGPoint {
-        CGPoint(x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y))
-    }
-    func sample(_ u: CGFloat, _ v: CGFloat) -> (light: Int, color: Int)? {
-        let p = mix(mix(corners[0], corners[1], u), mix(corners[3], corners[2], u), v)
-        guard frame.contains(p) else { return nil }
-        let x = min(map.w - 1, Int((p.x - frame.minX) / frame.width * CGFloat(map.w)))
-        let y = min(map.h - 1, Int((frame.maxY - p.y) / frame.height * CGFloat(map.h)))
-        let i = 4 * (y * map.w + x), r = Int(map.rgba[i]), g = Int(map.rgba[i + 1]), b = Int(map.rgba[i + 2])
-        return ((r + 2 * g + b) / 4, max(r, g, b) - min(r, g, b))
-    }
-    var edges = 0
-    for side in 0..<4 {
-        var contrast = 0
-        for k in 1...11 {
-            let t = CGFloat(k) / 12
-            func sideAt(_ d: CGFloat) -> (light: Int, color: Int)? {
-                switch side {
-                case 0: return sample(t, d)
-                case 1: return sample(1 - d, t)
-                case 2: return sample(t, 1 - d)
-                default: return sample(d, t)
-                }
-            }
-            if let a = sideAt(0.025), let b = sideAt(-0.025), a.light - b.light > 12 || b.color - a.color > 16 { contrast += 1 }
-        }
-        if contrast >= 6 { edges += 1 }
-    }
-    // Work in the quadrilateral, so lines foreshortened by the low camera still run
-    // roughly along a row. A gutter is one dark valley that persists down the spread.
-    var neutral = 0, ruled = 0, rules = 0, lastRule = -2, ink = 0, valleys = [Int](repeating: 0, count: 49)
-    for j in 1...64 {
-        let v = CGFloat(j) / 65
-        var across = 0, strokes = 0
-        for i in 1...48 {
-            let u = CGFloat(i) / 49
-            guard let a = sample(u, v) else { continue }
-            if a.light > 82 && a.color < max(34, a.light / 4) { neutral += 1 }
-            func dip(_ du: CGFloat, _ dv: CGFloat, _ depth: Int) -> Bool {
-                guard let l = sample(u - du, v - dv), let r = sample(u + du, v + dv) else { return false }
-                return min(l.light, r.light) - a.light > depth
-            }
-            if dip(0, 0.012, 14) { across += 1 }
-            if dip(0.008, 0, 32) { strokes += 1 }
-            if (14...35).contains(i), dip(0.045, 0, 18) { valleys[i] += 1 }
-        }
-        if across >= 15 { ruled += 1 }
-        if across >= 28 {   // count separate long rules, not adjacent samples of one stripe
-            if j - lastRule >= 2 { rules += 1 }; lastRule = j
-        }
-        if (2...18).contains(strokes) { ink += 1 }
-    }
-    return (edges, neutral * 100 / (64 * 48), ruled, rules, ink, valleys.max()! >= 42)
-}
-
-/// Look for a short contact between two substantial silhouettes. Use the outer spans,
-/// not counts of pale cells: a line of ink inside the page is not a cut in its outline.
-private func tappedLobe(_ part: [Int], width: Int, depth: Int, at touch: Int, minimum: Int, tone: (Int, Bool) -> Int) -> [Int] {
-    for sideways in [true, false] {
-        func axis(_ i: Int) -> Int { sideways ? i % width : i / width }
-        let n = sideways ? width : depth
-        var low = [Int](repeating: max(width, depth), count: n), high = [Int](repeating: -1, count: n)
-        for i in part {
-            let x = axis(i), y = sideways ? i / width : i % width
-            low[x] = min(low[x], y); high[x] = max(high[x], y)
-        }
-        guard n > 10 else { continue }
-        for x in 5..<(n - 5) where abs(axis(touch) - x) > 4 {
-            let a = x - 4, b = x + 4, left = high[a] - low[a] + 1, right = high[b] - low[b] + 1
-            let small = min(left, right), overlap = min(high[a], high[b]) - max(low[a], low[b]) + 1
-            let contact = min(high[x - 1], high[x]) - max(low[x - 1], low[x]) + 1
-            // Aligned leaves (or one interrupted by a hand or pen) have similar outlines
-            // either side of the gap. Require an offset neighbor or a much smaller object.
-            guard small >= 8, contact > 0 else { continue }
-            let neck = 4 * contact <= small && (3 * overlap < small || 2 * small < max(left, right))
-            if !neck {
-                // A wider seam counts only between offset silhouettes, with a sharp,
-                // consistent change in paper tone (not the dark center of a gutter).
-                guard overlap >= 6, 3 * overlap < 2 * small else { continue }
-                func step(tint: Bool) -> Bool {
-                    var up = 0, down = 0
-                    for y in max(low[a], low[b])...min(high[a], high[b]) {
-                        func value(_ u: Int) -> Int { tone(sideways ? y * width + u : u * width + y, tint) }
-                        let l = value(a), r = value(b)
-                        if abs(value(x - 1) - l) < 12 && abs(value(x) - r) < 12 {
-                            if r - l > 30 { up += 1 }; if l - r > 30 { down += 1 }
-                        }
-                    }
-                    return max(up, down) * 4 >= 3 * overlap
-                }
-                guard step(tint: true) || step(tint: false) else { continue }
-            }
-            let before = part.filter { axis($0) < x }, after = part.filter { axis($0) >= x }
-            guard min(before.count, after.count) >= minimum else { continue }
-            // A hand can distort a few adjacent columns. If the full lobes still line
-            // up like notebook leaves, leave the original component alone.
-            guard let lo1 = low[..<x].min(), let lo2 = low[x...].min(),
-                  let hi1 = high[..<x].max(), let hi2 = high[x...].max() else { continue }
-            let shorter = min(hi1 - lo1, hi2 - lo2)
-            if 3 * (min(hi1, hi2) - max(lo1, lo2)) < 2 * shorter || 2 * shorter < max(hi1 - lo1, hi2 - lo2) {
-                return axis(touch) < x ? before : after
-            }
-        }
-    }
-    return part
-}
-
-/// The sheet lying on the desk, found by its color: white and yellow paper have about as much red as green, and wood, skin and most cloth have more red.
-/// On film a real notebook and a yellow pad at a low angle, with hands on them, have no straight outline that Vision can find.
-private func paleSheet(_ seen: Look, tap: CGPoint?) -> (page: PageOutline?, why: String) {
-    let frame = seen.upright.extent, cell: CGFloat = 8, map = Bitmap(seen.upright, scale: 1 / cell), w = map.w, deep = min(map.h, Int(0.38 * Double(map.h)))
-    // Row 0 is the top of the picture. The desk is at the top when the picture was turned around.
-    let first = seen.flipped ? 0 : map.h - deep
-    var light = [Int](repeating: 0, count: w * deep)
-    for i in 0..<(w * deep) {
-        let k = 4 * (i + first * w), r = Int(map.rgba[k]), g = Int(map.rgba[k + 1]), b = Int(map.rgba[k + 2])
-        if 100 * (r - g) <= 9 * r, 100 * (b - g) <= 9 * max(b, 1), 10 * b > 4 * g { light[i] = (r + 2 * g + b) / 4 }
-    }
-    let lit = light.filter { $0 > 0 }.sorted()
-    guard lit.count > w * deep / 50, case let level = lit[lit.count * 9 / 10], level > 90 else { return (nil, "pale_dark") }
-    let pale = light.map { 100 * $0 > 55 * level }
-    // Take one cell off all around, so a thin bright line doesn't join the page to something else.
-    var open = pale
-    for y in 0..<deep { for x in 0..<w where pale[y * w + x] {
-        if x == 0 || x == w - 1 || !pale[y * w + x - 1] || !pale[y * w + x + 1] || y > 0 && !pale[(y - 1) * w + x] || y < deep - 1 && !pale[(y + 1) * w + x] { open[y * w + x] = false }
-    } }
-    var sheets: [[Int]] = [], done = [Bool](repeating: false, count: w * deep)
-    for start in open.indices where open[start] && !done[start] {
-        var part = [start], at = 0
-        done[start] = true
-        while at < part.count {
-            let i = part[at], x = i % w; at += 1
-            for n in [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w] where n >= 0 && n < open.count && open[n] && !done[n] { done[n] = true; part.append(n) }
-        }
-        if part.count * 100 >= map.w * map.h { sheets.append(part) }   // at least 1 % of the picture
-    }
-    func spot(_ i: Int) -> CGPoint { CGPoint(x: frame.minX + (CGFloat(i % w) + 0.5) * cell, y: frame.maxY - (CGFloat(i / w + first) + 0.5) * cell) }
-    func away(_ part: [Int]) -> CGFloat { tap.map { t in part.map { hypot(spot($0).x - t.x, spot($0).y - t.y) }.min()! } ?? 0 }
-    // The page reaches down near the laptop. A shirt behind the desk doesn't.
-    sheets = sheets.filter { part in part.contains { seen.flipped ? $0 / w < deep * 55 / 100 : $0 / w > deep * 45 / 100 } }
-    guard var part = sheets.min(by: { let (a, b) = (away($0), away($1)); return abs(a - b) > cell ? a < b : $0.count > $1.count }) else { return (nil, "pale_none") }
-    // Only cut a bounded object under the finger, never turn a wall or desk running
-    // out of the search band into a bounded sheet by throwing away its other half.
-    if let tap, let touch = part.first(where: { hypot(spot($0).x - tap.x, spot($0).y - tap.y) <= 2 * cell }),
-       !part.contains(where: { $0 % w < 3 || $0 % w >= w - 3 || (seen.flipped ? $0 / w >= deep - 2 : $0 / w < 2) }) {
-        part = tappedLobe(part, width: w, depth: deep, at: touch, minimum: map.w * map.h / 100) { i, tint in
-            let k = 4 * (i + first * w)
-            let r = Int(map.rgba[k]), b = Int(map.rgba[k + 2])
-            return tint ? r - b : (r + 2 * Int(map.rgba[k + 1]) + b) / 4
-        }
-    }
-    // Its outline, with straight lines across whatever a hand hides.
-    let points = part.map(spot).sorted { $0.x != $1.x ? $0.x < $1.x : $0.y < $1.y }
-    func half(_ p: [CGPoint]) -> [CGPoint] {
-        var out: [CGPoint] = []
-        for q in p {
-            while out.count > 1, case let (a, b) = (out[out.count - 2], out[out.count - 1]), (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x) <= 0 { out.removeLast() }
-            out.append(q)
-        }
-        return Array(out.dropLast())
-    }
-    let corners = half(points) + half(points.reversed())
-    guard corners.count > 2 else { return (nil, "pale_line") }
-    let hull = CGMutablePath(); hull.addLines(between: corners); hull.closeSubpath()
-    var area: CGFloat = 0
-    for (a, b) in zip(corners, corners.dropFirst() + corners.prefix(1)) { area += (a.x * b.y - b.x * a.y) / 2 }
-    let solid = CGFloat(part.count) * cell * cell / max(area, 1), box = hull.boundingBoxOfPath
-    let code = String(format: "pale_%.0f_%.2f", away(part), solid)
-    // A desk or a wall of this color goes on past both sides, so it has no edges to go by.
-    guard solid > 0.45, !(box.minX < frame.minX + 3 * cell && box.maxX > frame.maxX - 3 * cell) else { return (nil, code) }
-    // Cloth and walls go on past the far side of the desk. A page ends before it.
-    let far = seen.flipped ? deep - 1 : 0, beyond = part.filter { abs($0 / w - far) <= 1 }.map { $0 % w }
-    guard CGFloat(Set(beyond).count) * cell < 0.3 * box.width else { return (nil, code + "_beyond") }
-    // Follow the page's own curved edge, and the straight line only where something as large as a hand hides it.
-    var low = [Int: CGFloat](), high = [Int: CGFloat]()
-    for i in part { let y = spot(i).y, x = i % w; low[x] = min(low[x] ?? y, y); high[x] = max(high[x] ?? y, y) }
-    func line(_ x: CGFloat) -> (CGFloat, CGFloat) {
-        var (a, b) = (CGFloat.infinity, -CGFloat.infinity)
-        for (p, q) in zip(corners, corners.dropFirst() + corners.prefix(1)) where min(p.x, q.x) <= x && x <= max(p.x, q.x) {
-            for y in p.x == q.x ? [p.y, q.y] : [p.y + (q.y - p.y) * (x - p.x) / (q.x - p.x)] { (a, b) = (min(a, y), max(b, y)) }
-        }
-        return (a, b)
-    }
-    var under: [CGPoint] = [], over: [CGPoint] = []
-    for column in Int(box.minX - frame.minX) / Int(cell)...Int(box.maxX - frame.minX) / Int(cell) {
-        let x = spot(column).x
-        guard x >= box.minX, x <= box.maxX, case let (a, b) = line(x), a <= b else { continue }
-        under.append(CGPoint(x: x, y: low[column].map { $0 - a < 40 ? $0 : a } ?? a)); over.append(CGPoint(x: x, y: high[column].map { b - $0 < 40 ? $0 : b } ?? b))
-    }
-    guard under.count > 2 else { return (nil, "pale_line") }
-    let page = CGMutablePath(); page.addLines(between: under + over.reversed()); page.closeSubpath()
-    let shape = page.union(page.copy(strokingWithWidth: 2 * cell, lineCap: .round, lineJoin: .round, miterLimit: 1))   // the cell taken off above
-    let desk = CGRect(x: frame.minX, y: seen.flipped ? frame.maxY - CGFloat(deep) * cell : frame.minY, width: frame.width, height: CGFloat(deep) * cell)
-    return (PageOutline(crop: shape.boundingBoxOfPath.integral.intersection(desk), shape: shape, score: 0.6 + 0.3 * Double(min(1, solid)), why: code), code)
-}
-
-/// What Vision takes a part of the picture for, with how sure it is. Nil when it can't say.
-private func labels(_ image: CIImage, in part: CGRect) -> [(name: String, sure: Float)]? {
-    let request = VNClassifyImageRequest()
-    do { try VNImageRequestHandler(ciImage: image.cropped(to: part).transformed(by: CGAffineTransform(translationX: -part.minX, y: -part.minY)), options: [.ciContext: ciContext]).perform([request]) } catch { return nil }
-    return request.results?.map { ($0.identifier.lowercased(), $0.confidence) }
-}
-
-/// tap is in upright pixels. It chooses between verified leaves; it cannot verify one.
-func outline(_ seen: Look, tap: CGPoint?) -> (page: PageOutline?, why: String) {
-    let image = seen.upright, frame = image.extent
-    guard let faces = seen.faces else { return (nil, "face_check_0") }
-    let band = CGRect(x: frame.minX, y: seen.flipped ? frame.midY : frame.minY, width: frame.width, height: frame.height / 2)
-    let middle = CGPoint(x: seen.crop.midX, y: seen.crop.midY)
-    let spots = seen.text.isEmpty ? [middle] : seen.text.map { CGPoint(x: $0.midX, y: $0.midY) }
-    if deskView {
-        let sheet = paleSheet(seen, tap: tap)
-        // Real pages on film were a "document" with 0.74 or more. A mug, a sleeve, a keyboard and a blank white thing were not.
-        if let page = sheet.page, !faces.contains(where: { $0.intersects(page.crop) }),
-           labels(image, in: page.crop)?.contains(where: { ["document", "handwriting"].contains($0.name) && $0.sure > 0.5 }) == true { return sheet }
-    }
-    var choices: [(page: PageOutline, near: Bool)] = [], why = "no_outline_0", peak: Float = 0
-    var clipped: CGRect?   // a verified patch of paper running into the far edge of the desk band
-    // The old close-up test for webcams and phones has no assumptions about where the desk is.
-    func rectangle(_ score: Double, _ why: String) -> PageOutline {
-        PageOutline(crop: seen.crop, shape: CGPath(rect: seen.crop, transform: nil), score: score, why: why)
-    }
-    if !deskView {
-        guard !seen.crop.isEmpty, !faces.contains(where: { $0.intersects(seen.crop) }) else { return (nil, "no_crop_0") }
-        if seen.edgeless { return (rectangle(1, "lines_1"), "lines_1") }
-    }
-    var bitmap: Bitmap?
-    func consider(_ o: VNRectangleObservation, in part: CGRect, document: Bool) {
-        if document { peak = max(peak, o.confidence) }
-        let corners = [o.topLeft, o.topRight, o.bottomRight, o.bottomLeft].map { CGPoint(x: part.minX + $0.x * part.width, y: part.minY + $0.y * part.height) }
-        // A side along our own search cut is not a page edge. A side along the
-        // camera frame may be clipped, provided the page has two edges of its own.
-        func along(_ r: CGRect) -> [Bool] {
-            let inner = r.insetBy(dx: r.width * 0.03, dy: r.height * 0.03)
-            return (0..<4).map { i in
-                let p = corners[i], q = corners[(i + 1) % 4]
-                return max(p.x, q.x) < inner.minX || min(p.x, q.x) > inner.maxX || max(p.y, q.y) < inner.minY || min(p.y, q.y) > inner.maxY
-            }
-        }
-        let outer = along(frame), cut = along(part)
-        let ranPastCut = zip(cut, outer).contains(where: { $0 && !$1 })
-        guard outer.filter({ !$0 }).count >= 2 else { return }
-        let shape = CGMutablePath()
-        shape.addLines(between: corners); shape.closeSubpath()
-        let crop = shape.boundingBoxOfPath.integral.intersection(frame), strong = document && o.confidence > 0.8
-        let centered = 2 * spots.filter { shape.contains($0) }.count > spots.count
-        // OCR boxes are upright, axis-aligned bounds. Check all four corners, not just the center.
-        func holds(_ r: CGRect) -> Bool {
-            [r.minX, r.maxX].allSatisfy { x in [r.minY, r.maxY].allSatisfy { y in shape.contains(CGPoint(x: x, y: y)) } }
-        }
-        if !deskView {
-            if strong && centered && !ranPastCut {
-                let code = String(format: "doc_%.2f", o.confidence)
-                // pageCopy paints six pixels inside the rim white. Leave a little paper beyond that.
-                let rim = shape.copy(strokingWithWidth: 16, lineCap: .round, lineJoin: .round, miterLimit: 1)
-                let mask = shape.union(rim), box = mask.boundingBoxOfPath.integral.intersection(frame)
-                let page = seen.cropText.allSatisfy(holds) && !faces.contains(where: { $0.intersects(box) })
-                    ? PageOutline(crop: box, shape: mask, score: Double(o.confidence), why: code)
-                    : rectangle(Double(o.confidence), code)
-                choices.append((page, false))
-            }
-            return
-        }
-        guard crop.width >= frame.width * 0.10, crop.height >= frame.height * 0.045 else { return }
-        if part != band {   // only finish the SAME sheet that ran into the cut; never start a search in the room
-            guard let seed = clipped, strong, centered, !ranPastCut else { return }
-            let inside = crop.intersection(band), shared = inside.intersection(seed)
-            guard !shared.isEmpty, shared.width * shared.height >= 0.80 * max(seed.width * seed.height, inside.width * inside.height) else { return }
-        }
-        guard !faces.contains(where: { $0.intersects(crop) }) else { why = "face_1"; return }
-        if bitmap == nil { bitmap = Bitmap(image, scale: min(1, 960 / frame.width)) }
-        let s = pageSigns(bitmap!, in: frame, corners: corners)
-        let code = String(format: "%@_%.2f_%d_%d_%d_%d_%d", document ? "doc" : "leaf", o.confidence, s.edges, s.paper, s.ruled, s.ink, s.gutter ? 1 : 0)
-        // A rectangle on a laptop or a shirt is not evidence of a page by itself.
-        // Below 0.80 require corroborated edges AND marks on a mostly pale, neutral surface.
-        let marks = s.gutter || s.ruled >= 2 || s.ink >= 3
-        let usual = s.paper >= 60 && ((strong && (marks || centered && !seen.text.isEmpty) && s.edges >= 1) || (strong && s.paper >= 90 && s.edges >= 2) || (marks && s.edges >= 2))
-        if !usual {
-            // Same-color desks hide edges; tinted stock fails the neutral test. Require a
-            // segmented document with lines on it AND a positive classification of the crop.
-            let words = seen.text.filter(holds)
-            guard strong, (s.rules >= 3 || lineCount(words, words.map(\.height).max() ?? 0) >= 2),
-                  labels(image, in: crop)?.contains(where: { ["document", "handwriting"].contains($0.name) && $0.sure > 0.5 }) == true else { why = code; return }
-        }
-        if ranPastCut {
-            if part == band, seen.crop.height > band.height, crop.height > band.height / 3,
-               crop.width * crop.height > (clipped?.width ?? 0) * (clipped?.height ?? 0) { clipped = crop }
-            return   // the cut itself must never be returned as the page outline
-        }
-        let near = tap.map { shape.contains($0) || shape.copy(strokingWithWidth: frame.height * 0.10, lineCap: .round, lineJoin: .round, miterLimit: 1).contains($0) } ?? false
-        let score = (strong ? 0.80 : 0.52) + Double(s.edges) * 0.025 + Double(s.paper) * 0.0005 + (s.gutter ? 0.035 : 0) + Double(min(8, s.ink + s.ruled)) * 0.001
-        choices.append((PageOutline(crop: crop, shape: shape, score: usual ? score : 0.5, why: code), near))
-    }
-    func search(_ part: CGRect, leaves: Bool) {
-        guard !part.isEmpty else { return }
-        let cut = image.cropped(to: part).transformed(by: CGAffineTransform(translationX: -part.minX, y: -part.minY))
-        let handler = VNImageRequestHandler(ciImage: cut, options: [.ciContext: ciContext]), doc = VNDetectDocumentSegmentationRequest()
-        try? handler.perform([doc])
-        for o in doc.results ?? [] { consider(o, in: part, document: true) }
-        if leaves {   // either leaf can have straighter edges than the whole open book
-            let rects = VNDetectRectanglesRequest()
-            rects.minimumAspectRatio = 0.12; rects.minimumSize = 0.07; rects.maximumObservations = 12; rects.quadratureTolerance = 45
-            try? handler.perform([rects])
-            for o in rects.results ?? [] { consider(o, in: part, document: false) }
-        }
-    }
-    if deskView {
-        search(band, leaves: true)
-        if let seed = clipped {
-            // A close-up sheet can span both halves. Trace it to its far edge in
-            // a narrow strip around the sides already found, with the strong model only.
-            let room = frame.width * 0.07
-            search(CGRect(x: seed.minX - room, y: frame.minY, width: seed.width + 2 * room, height: frame.height).intersection(frame), leaves: false)
-        }
-    } else {
-        search(frame, leaves: false)
-        if choices.isEmpty { search(seen.crop.insetBy(dx: -0.15 * seen.crop.width, dy: -0.15 * seen.crop.height).intersection(frame).integral, leaves: false) }
-    }
-    for choice in choices.sorted(by: { $0.near != $1.near ? $0.near : $0.page.score > $1.page.score }) {
-        let best = choice.page
-        if deskView {
-            // A pale keyboard has straight edges and fine dark marks too. Give the
-            // object recognizer the rim of the object, not the student or the room.
-            let context = best.crop.insetBy(dx: -best.crop.width * 0.06, dy: -best.crop.height * 0.06).intersection(frame)
-            guard let names = labels(image, in: context) else { return (nil, "class_check_0") }
-            let objects = ["laptop", "keyboard", "computer", "monitor", "screen", "shirt", "sweater", "clothing", "wall", "desk", "table"]
-            if let other = names.first(where: { o in o.sure > 0.65 && objects.contains(where: { o.name.contains($0) }) }) { why = String(format: "nonpaper_%.2f", other.sure); continue }
-        }
-        return (best, best.why)
-    }
-    return (nil, why + String(format: "_%.2f", peak))
-}
-
-func onSheet(_ seen: Look) -> Bool { outline(seen, tap: seen.tap).page != nil }
 
 /// Whether a line of writing above the rest is cut through by the top of the picture: thin dark strokes there, with paper between them.
 private func inkAtTop(_ gray: Gray, over text: CGRect) -> Bool {
@@ -682,7 +302,7 @@ struct PagePlace {
 /// In uneven light brightness says little, so where the page was last read counts instead.
 /// facing: the camera faces the user across the page, as Desk View does, so the page is low in the picture and a face or a shirt is high.
 func looksLikePaper(_ pixels: CVPixelBuffer, at p: CGPoint, page: PagePlace?, facing: Bool) -> Bool {
-    if facing, p.y > 0.5 || p.y < (deskView ? 0.004 : 0.03) { return false }   // low Desk View taps on the notebook reached 0.013 on film
+    if facing, p.y > 0.5 || p.y < 0.03 { return false }   // below that is a hand on its way to the laptop; the farthest real tap on film was at 0.036
     if let page, page.shaded, page.area.contains(p) || page.area.contains(CGPoint(x: p.x, y: p.y - penReach)) { return true }
     let image = CIImage(cvPixelBuffer: pixels), size = image.extent.size
     let near = Gray(image.cropped(to: CGRect(x: 0, y: 0, width: size.width, height: facing ? size.height / 2 : size.height)), scale: 0.05).px.sorted(), level = Double(near[near.count * 85 / 100])

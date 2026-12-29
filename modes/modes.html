@@ -178,7 +178,7 @@ const show=v=>typeof v==='boolean'?(v?'T':'F'):(v.n<0?'−':'')+Math.abs(v.n)+(v
 const same=(a,b)=>typeof a==='boolean'||typeof b==='boolean'?a===b:a.n===b.n&&a.d===b.d;
 /* ---------- parser ---------- */
 const SYM={not:'¬',and:'∧',or:'∨',imp:'→',iff:'↔',add:'+',sub:'−',mul:'·',div:'/',neg:'−',pow:'^'};
-function parse(s,values={}){
+function parse(s){
  s=s.replace(/<->|<=>/g,'↔').replace(/->|=>/g,'→').replace(/[~!]/g,'¬').replace(/&+/g,'∧').replace(/\|+/g,'∨').replace(/\*|×/g,'·').replace(/−/g,'-').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4');
  const t=s.match(/\d+(?:\.\d+)?|\S/g)||[];if(!t.length)throw Error('Type an expression to start.');
  const bad=t.find(x=>!/^(\d.*|[a-zTF¬∧∨→↔()+\-·\/^])$/.test(x));if(bad)throw Error(`I don't know the symbol "${bad}".`);
@@ -194,10 +194,8 @@ function parse(s,values={}){
  const pow=()=>{const a=atom();return t[i]==='^'?(i++,{t:'pow',a,b:un()}):a};
  const un=()=>t[i]==='-'?(i++,{t:'neg',a:un()}):pow();
  const term=()=>{let a=un();for(;;){if(t[i]==='·'||t[i]==='/'){const o=t[i++]==='·'?'mul':'div';a={t:o,a,b:un()}}else if(t[i]&&/^[\da-z(]/.test(t[i]))a={t:'mul',im:1,a,b:pow()};else return a}};
- const letters=t.filter(x=>/^[a-z]$/.test(x));
- const logic=lo||(!ar&&letters.length===1&&!values[letters[0]]?.d);
- const top=logic?left({'↔':'iff'},imp):left({'+':'add','-':'sub'},term);
- const e=top();if(i<t.length)throw Error(`"${t[i]}" isn't joined to anything.`);e.logic=logic;return e}
+ const top=lo||!ar?left({'↔':'iff'},imp):left({'+':'add','-':'sub'},term);
+ const e=top();if(i<t.length)throw Error(`"${t[i]}" isn't joined to anything.`);e.logic=lo||!ar;return e}
 const leaf=n=>n.t==='var'||n.t==='con';
 const walk=(n,f)=>{if(n.a)walk(n.a,f);if(n.b)walk(n.b,f);f(n)};
 /* mark: Map(node -> css class). Written parentheses are kept until the piece inside is a single value. */
@@ -239,7 +237,7 @@ const EX=['(p ∧ q) → ¬r','¬(p ∨ q) ↔ (¬p ∧ ¬q)','(p → q) ∧ (q 
 let lines=[],timer=0,tries=0;
 function drawC(){
  let logic=true,err='';lines=[];$('vals').innerHTML='';
- try{const t=parse(st.ex,st.val);logic=t.logic;const V=new Set();walk(t,n=>n.t==='var'&&V.add(n.n));
+ try{const t=parse(st.ex);logic=t.logic;const V=new Set();walk(t,n=>n.t==='var'&&V.add(n.n));
   const vs=[...V].sort();vs.forEach(x=>{const v=st.val[x];if(v===undefined||(typeof v==='boolean')!==logic)st.val[x]=logic?x!=='q':fr(3)});
   $('vals').innerHTML=vs.map(x=>logic?`<button type="button" data-v="${x}">${x} = ${show(st.val[x])}</button>`:`<label>${x} = <input data-n="${x}" id="n-${x}" size="5" inputmode="text" value="${show(st.val[x]).replace('−','-')}"></label>`).join('');
   lines=collapse(t,st.val)}catch(e){err=e.message}
@@ -419,7 +417,7 @@ const MV=[
 function drawY(){const m=MV[st.mv];$('moves').innerHTML=MV.map((x,i)=>`<button type="button" data-y="${i}" aria-pressed="${i===st.mv}">${x.n}</button>`).join('');$('core').textContent=m.core;
  $('same').innerHTML=m.s.map(([w,n,g,t])=>`<li><div class="sg math">${g}</div><div><p><b>${n}</b></p><p>${t}</p><button type="button" data-w="${w}">${W[w].n} on the map</button></div></li>`).join('');$('warn').innerHTML=`<p>${m.w}</p>`;keep()}
 $('moves').onclick=e=>{const b=e.target.closest('[data-y]');if(b){st.mv=+b.dataset.y;drawY()}};
-$('same').onclick=e=>{const w=e.target.dataset.w;if(w){st.w=w;st.c=null;st.m='map';drawM();mode(true);scrollTo(0,0)}};
+$('same').onclick=e=>{const w=e.target.dataset.w;if(w){st.w=w;st.c=null;st.m='map';drawM();mode();scrollTo(0,0)}};
 /* ---------- mini map: [title, [earlier module, how it connects]...]; keys that can be opened are in OPEN ---------- */
 const OPEN={r0:['relate',0],r1:['relate',1],r2:['relate',2],r3:['relate',3],s0:['sub',0],s1:['sub',1],s2:['sub',2],s3:['sub',3],cl:['collapse',0],ca:['collapse',3]};
 const MOD={r0:['Polar area',['r3','Same adding up, but with wedges around a point in place of strips along an axis.'],['Circle geometry','The area of a wedge is a fraction of πr².']],
@@ -436,15 +434,12 @@ const cur=()=>st.m==='relate'?'r'+st.rel:st.m==='sub'?'s'+st.sub:lines[0]&&typeo
 let last='',custom=null,done=new Set();
 function drawN(){if(st.m==='map'||st.m==='sym')return;const k=cur();if(!st.seen.includes(k))st.seen.push(k);if(k===last)return;if(last)custom=null;last=k;const[n,...p]=custom||MOD[k];
  $('mlist').innerHTML=p.map(([a,h])=>`<li>${OPEN[a]?`<button type="button" class="nd" data-g="${a}">${MOD[a][0]}<small>${st.seen.includes(a)?'You have opened this':'Not opened yet'}</small></button>`:`<div class="nd" style="border-style:dashed">${a}<small>${done.has(a.toLowerCase())?'You finished this module':'Earlier idea'}</small></div>`}<div class="how">${h||''}</div></li>`).join('')+`<li><div class="nd here">${n}<small>You are here</small></div></li>`}
-$('mlist').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g)return;const[m,i]=OPEN[g];halt();if(m==='relate'){st.rel=i;st.k=null;drawR()}else if(m==='sub'){st.sub=i;st.si=0;drawS()}else{st.ex=$('ex').value=EX[i];st.i=0;drawC()}st.m=m;mode(true);$('mini').querySelector('summary').focus()};
+$('mlist').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g)return;const[m,i]=OPEN[g];halt();if(m==='relate'){st.rel=i;st.k=null;drawR()}else if(m==='sub'){st.sub=i;st.si=0;drawS()}else{st.ex=$('ex').value=EX[i];st.i=0;drawC()}st.m=m;mode();$('mini').querySelector('summary').focus()};
 if(innerWidth<900)$('mini').open=false;
 let ready=false;
 /* ---------- modes and restore ---------- */
-function mode(navigate=false){
- const tab=st.m==='sym'?'symbols':st.m;
- if(navigate&&location.hash.slice(1).split(/[=&]/)[0]!==tab)history.replaceState(null,'','#'+tab);
- $('shell').hidden=st.m==='map'||st.m==='sym';$('sym').hidden=st.m!=='sym';for(const m of['map','collapse','sub','relate'])$(m).hidden=m!==st.m;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));keep()}
-$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){halt();st.m=b.dataset.m;mode(true);paint()}};
+function mode(){$('shell').hidden=st.m==='map'||st.m==='sym';$('sym').hidden=st.m!=='sym';for(const m of['map','collapse','sub','relate'])$(m).hidden=m!==st.m;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));keep()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b){halt();st.m=b.dataset.m;mode();paint()}};
 function keep(){if(!ready)return;drawN();const now=JSON.stringify(st.seen);if(saved&&now!==saved){saved=now;fetch('/progress/modes',{method:'POST',headers:{'X-MathLeet':'1'},body:JSON.stringify({seen:st.seen})}).catch(()=>{})}}
 /* ---------- links from the coach. Everything after # is data and is escaped before it is shown.
    #collapse=(p∧q)→¬r&p=T&q=F&ask=1        ask=1 hides each value until it is guessed or revealed

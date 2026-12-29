@@ -783,12 +783,7 @@ def _(r, verdict):
     if r.random() < .5:
         return item(before, (B(1, a) - B(2, m)) ** 2, f"Squaring {T(a - m)} leaves a middle term and ends in $+{m * m}$. One factor needs a minus and the other a plus.", good)
     before = square + B(2, m * m, True)
-    factor = math.gcd(k, m) ** 2
-    why = f"The product ends in $-{m * m}$. This sum of squares has no real linear factors."
-    if factor > 1:
-        fixed = factor * (B(1, co(k * k // factor, x ** 2)) + B(2, m * m // factor))
-        return item(before, good, why + f" Both terms have a common factor of {T(factor)}.", fixed)
-    return item(before, good, why, before)
+    return item(before, good, f"This is a sum of squares, not a difference. The product on the second line ends in $-{m * m}$. With real numbers the first line doesn't factor, so it stays as it is.", before)
 
 
 @kind("factor-out", "Factoring", "Taking out a common factor", "To take out a common factor, divide every term by it.", "minus-parens zero-product difference-of-squares both-add multiply-powers")

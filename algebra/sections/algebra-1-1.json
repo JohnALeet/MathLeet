@@ -14,50 +14,21 @@
    ],
    [
     "Physics",
-    "You throw a ball straight up at 20 meters per second. Leaving out air resistance, its upward velocity after $t$ seconds is $v = 20 - 9.8t$. At the top $v = 0$, and isolating $t$ gives $t = \\frac{20}{9.8}$, about 2 seconds."
+    "You throw a ball straight up at 20 meters per second. Leaving out air resistance, its speed after $t$ seconds is $v = 20 - 9.8t$. At the top $v = 0$, and isolating $t$ gives $t = \\frac{20}{9.8}$, about 2 seconds."
    ],
    [
     "Dose problems",
-    "In a nursing exercise a dose is $k$ milligrams per kilogram, with $k>0$. A vial contains $V$ milligrams of the drug. For a patient of $w$ kilograms the dose is $kw$ milligrams, so $w = \\frac{V}{k}$ is the heaviest patient one vial covers."
+    "In a nursing exercise the dose is $D = kw$: a fixed amount $k$ for each kilogram of weight $w$. If a vial holds $V$, solving $kw = V$ gives $w = \\frac{V}{k}$, the heaviest patient one vial covers."
    ],
    [
     "Calculus",
-    "A circle grows, and $\\frac{dA}{dt} = 2\\pi r\\,\\frac{dr}{dt}$. You know how fast the area grows and the radius now, $r>0$. Isolating $\\frac{dr}{dt}$ tells you how fast the radius grows."
+    "A circle grows, and $\\frac{dA}{dt} = 2\\pi r\\,\\frac{dr}{dt}$. You know how fast the area grows and what $r$ is now. Isolating $\\frac{dr}{dt}$ tells you how fast the radius grows."
    ]
   ],
   "without": "You could try numbers until one fits, but you wouldn’t know whether there are others, and you would never get a formula you can use again."
  },
  "idea": "\\p{ax}{\\p{a}{a}\\,\\p{x}{x}} + \\p{b}{b} = \\p{c}{c}",
  "inwords": "Something was done to $x$: first multiplied by $a$, then $b$ was added. Undo the last thing first, as you take off your shoes before your socks.",
- "lean": {
-  "lines": [
-   {
-    "code": "import Mathlib",
-    "paper": "",
-    "means": "Load the math library."
-   },
-   {
-    "code": "example (x : ℝ) (h : x + 3 = 7) :",
-    "paper": "$x\\in\\R,\\quad x+3=7$",
-    "means": "Take a real number and call the given equation $h$."
-   },
-   {
-    "code": "    x = 4 := by",
-    "paper": "$x=4$",
-    "means": "The claim is that the number must be four."
-   },
-   {
-    "code": "  linarith",
-    "paper": "$x+3-3=7-3$",
-    "means": "Use the given equation. Subtracting three leaves four."
-   }
-  ],
-  "blank": {
-   "line": 3,
-   "word": "by",
-   "hint": "Which word starts a proof in steps?"
-  }
- },
  "pieces": [
   {
    "id": "x",
@@ -69,7 +40,7 @@
    "id": "a",
    "tex": "\\p{a}{a}",
    "name": "what multiplies it",
-   "means": "The layer closest to $x$. If it isn't zero, you divide by it last."
+   "means": "The layer closest to $x$, so it comes off last."
   },
   {
    "id": "b",
@@ -105,7 +76,7 @@
     "ax",
     "a"
    ],
-   "how": "Divide both sides by $a$: $x = \\frac{c - b}{a}$. This needs $a \\ne 0$. If $a = 0$, the equation just says $b = c$: when those numbers match, every $x$ works, and when they differ, no $x$ works."
+   "how": "Divide both sides by $a$: $x = \\frac{c - b}{a}$. This needs $a \\ne 0$."
   }
  ],
  "back": [
@@ -365,7 +336,7 @@
      "after": "\\x{(}\\sqrt{x + 1}\\x{)^2} = 5\\x{^2}",
      "legal": "if two things are equal, their squares are equal",
      "op": "(\\ \\ )^2",
-     "then": "Squaring can hide a sign: $-5$ and $5$ have the same square. Here the left side is 0 or more because it is a square root, and the right side is 5. For two numbers that are 0 or more, equal squares mean equal numbers, so nothing false gets in. When you aren’t sure of the signs, the check at the end decides."
+     "then": "Squaring can hide a sign: $-5$ and $5$ have the same square. Here both sides are 0 or more, because a square root is never negative, so nothing false gets in. When you aren’t sure of the signs, the check at the end decides."
     },
     {
      "do": "Work out both sides.",
@@ -599,7 +570,7 @@
     "\\sqrt{x} = 5",
     "x = 25"
    ],
-   "move": "Subtract 4 from both sides to get the root alone before you square. At the end, put your value of $x$ into the first line to check it."
+   "move": "Get the root alone before you square. At the end, check: $\\sqrt{25} + 4 = 9$."
   },
   {
    "problem": "Solve $P = 2l + 2w$ for $w$.",
@@ -813,19 +784,6 @@
    ],
    "right": 3,
    "why": "Opening the parentheses gives $3x - 6 = 3x + 1$. Taking $3x$ from both sides leaves $-6 = 1$. The $x$ is gone, and what is left is false, so no $x$ solves it."
-  },
-  {
-   "kind": "choose",
-   "ask": "Which $x$ solves it?",
-   "problem": "$2(x + 3) = 2x + 6$",
-   "choices": [
-    "Only $x = 0$",
-    "Only $x = 3$",
-    "No $x$ does",
-    "Every $x$ does"
-   ],
-   "right": 4,
-   "why": "Opening the parentheses gives $2x + 6 = 2x + 6$. Taking $2x$ from both sides leaves $6 = 6$, which is true whatever number you choose for $x$."
   }
  ]
 }

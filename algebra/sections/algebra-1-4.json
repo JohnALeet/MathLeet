@@ -3,10 +3,10 @@
  "section": "1.4",
  "topic": "Larger Systems of Linear Equations",
  "skill": "systems of three equations",
- "goal": "turn three equations into a staircase, then work back up to find every triple that fits all three.",
+ "goal": "turn three equations into a staircase, then work back up to find all three unknowns.",
  "useful": {
   "why": "One total can hide several amounts. Comparing totals lets you cancel a shared amount without knowing its value.",
-  "when": "Use this when three linear equations describe the same three unknowns. Look first for a row with just one unknown. If there isn't one, look for a letter you can cancel in two rows. If all the letters in a row cancel, check the numbers: a false row such as $0=1$ means no triple works, and $0=0$ adds nothing, so go on with the other rows.",
+  "when": "Use this when three linear equations describe the same three unknowns. Look first for a row with just one unknown. If there isn't one, look for a letter you can cancel in two rows.",
   "where": [
    [
     "Shopping",
@@ -78,7 +78,7 @@
     "pair"
    ],
    "to": "two",
-   "how": "Put $3$ in place of $z$ in $z-y=-3$ to get $3-y=-3$. Add $y$ to both sides: $3=y-3$. Add $3$ to both sides: $6=y$."
+   "how": "Use $z=3$ in $z-y=-3$. This gives $3-y=-3$, so $y=6$."
   },
   {
    "from": [
@@ -183,11 +183,12 @@
    ],
    "steps": [
     {
-     "do": "The top row has $+x$ and both other rows have $-x$, so adding will cancel $x$. Keep the top row and add it to the middle row.",
+     "do": "Keep the top row. Add it to the middle row.",
      "kind": "rewrite",
      "before": "x+z=8 \\\\ \\x{y-x}=\\x{1} \\\\ z-x=2",
      "after": "x+z=8 \\\\ \\x{y-x+(x+z)}=\\x{1+8} \\\\ z-x=2",
-     "legal": "$x+z$ equals 8 in the kept row, so you add equal amounts to the two sides"
+     "legal": "$x+z$ equals 8 in the kept row, so you add equal amounts to the two sides",
+     "then": "Choose $x$: the top row has $+x$ and both other rows have $-x$. Two additions will do it, with no scaling."
     },
     {
      "do": "Cancel the opposite terms.",
@@ -298,11 +299,12 @@
    ],
    "steps": [
     {
-     "do": "Both lower rows have $2x$, and two copies of the top row have $2x$ too. Keep the top row and subtract twice that row from the middle row.",
+     "do": "Keep the top row. Subtract twice that row from the middle row.",
      "kind": "rewrite",
      "before": "x+y+z=6 \\\\ \\x{2x+3y+3z}=\\x{16} \\\\ 2x+3y+4z=17",
      "after": "x+y+z=6 \\\\ \\x{2x+3y+3z-2(x+y+z)}=\\x{16-2(6)} \\\\ 2x+3y+4z=17",
-     "legal": "the kept row makes $2(x+y+z)$ equal to $2(6)$"
+     "legal": "the kept row makes $2(x+y+z)$ equal to $2(6)$",
+     "then": "Look down the columns. To remove $x$ with the top row, you need the same small multiplier, 2, both times. For $y$ you would need 3, and for $z$ you would need 3 and 4."
     },
     {
      "do": "Let the minus and the 2 reach every term.",
@@ -492,7 +494,7 @@
   },
   {
    "problem": "Solve $2x+y=14$, $x+z=8$ and $2x+y+z=19$.",
-   "move": "The third left side is the first left side plus $z$. In the third row, replace the shared sum $2x+y$ with $14$.",
+   "move": "Compare the first and third rows before scaling anything. Only one of their terms differs.",
    "answers": [
     {
      "x": "3",
@@ -637,7 +639,7 @@
    "level": "exam",
    "hints": [
     "Look down the $x$ column to choose your multipliers.",
-    "Take two copies of the first row from the second and three from the third. On the right, write $16-2(7)$ for the second row and $24-3(7)$ for the third."
+    "Take two copies of the first row from the second and three from the third. Scale each right side too."
    ],
    "answer": "$x=2$, $y=2$, $z=3$",
    "check": "x+y+z=7 \\\\ 2x+3y+2z=16 \\\\ 3x+3y+4z=24",
@@ -670,7 +672,7 @@
  "final": [
   {
    "kind": "method",
-   "problem": "Keep $x+2y+z=12$. The other rows are $x+3y+2z=17$ and $x+4y+3z=22$. Which letter disappears from both other rows if you subtract the kept row just once from each?",
+   "problem": "Keep $x+2y+z=12$. The other rows are $x+3y+2z=17$ and $x+4y+3z=21$. Which letter disappears from both other rows if you subtract the kept row just once from each?",
    "choices": [
     "$y$",
     "$z$",

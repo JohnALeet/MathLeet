@@ -98,7 +98,7 @@
   },
   {
    "to": "2.4",
-   "why": "The range is the set of outputs the rule really gives. If each of them comes from just one input, an inverse function tells you which one."
+   "why": "If each output in the range comes from just one input, an inverse function tells you which input it came from."
   }
  ],
  "examples": [
@@ -194,7 +194,7 @@
    ],
    "steps": [
     {
-     "do": "Replace $f(x)$ with $x-8$. Keep the known output, $11$, on the other side.",
+     "do": "Write the rule on the output side of the calculation, in place of $f(x)$.",
      "kind": "plug in",
      "before": "\\x{f(x)}=11",
      "after": "\\x{x-8}=11",
@@ -267,14 +267,14 @@
      "kind": "rewrite",
      "before": "\\x{x^2=7^2}",
      "after": "\\x{x=7\\text{ or }x=-7}",
-     "legal": "real numbers have equal squares exactly when they are the same distance from zero, and only $7$ and $-7$ are seven units from it",
+     "legal": "real numbers have equal squares exactly when they have the same absolute value",
      "then": "Each input still gives just one output. A function may use the same output more than once."
     }
    ],
    "end": "Both inputs check: $7\\cdot7=49$ and $(-7)(-7)=49$."
   },
   {
-   "title": "Find the value to leave out of the domain",
+   "title": "Find the missing input in the domain",
    "problem": "For $f(x) = \\frac{13}{x+8}$, which real input makes the denominator zero?",
    "functions": {
     "f(x)": "\\frac{13}{x+8}"
@@ -286,7 +286,7 @@
    ],
    "steps": [
     {
-     "do": "You can't divide by zero, so set the denominator equal to zero to find the input to leave out. Now subtract eight from both sides.",
+     "do": "Subtract eight from both sides of the denominator equation.",
      "kind": "both sides",
      "before": "x+8=0",
      "after": "x+8\\x{-8}=0\\x{-8}",
@@ -394,7 +394,7 @@
     "\\sqrt{\\x{0}}",
     "\\x{0}"
    ],
-   "move": "Put $18$ in place of $x$ in $18-x$. Is the result allowed under a real square root? If so, take its square root."
+   "move": "Put the input under the root where $x$ stands. Check the number under the root before taking its square root. Zero is allowed."
   },
   {
    "problem": "A roll holds 72 blank labels. After you use $x$ labels, the number left is $f(x) = 72-x$. You use 17 labels and none are lost. How many are left?",
@@ -483,7 +483,7 @@
     }
    ],
    "hints": [
-    "In $f(x)$, does the known zero stand for the input $x$ or the output $f(x)$?",
+    "Which side of the equals sign can you fill with the known output?",
     "Try adding $9x$ to both sides so the term with the unknown is positive."
    ],
    "answer": "$x=5$"

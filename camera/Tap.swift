@@ -4,15 +4,9 @@ import Vision
 
 enum Gesture: Equatable { case tap(CGPoint), drag(CGPoint, CGPoint), palm }
 
-// Keep the full excursion for gesture recognition, but only ask about paper at a visible pixel.
-private func visibleContact(_ p: CGPoint) -> CGPoint {
-    (-0.08..<0.004).contains(p.y) ? CGPoint(x: p.x, y: 0.004) : p
-}
-
 struct TapDetector {
     private typealias Spot = (t: Double, p: CGPoint)
     private var track: [Spot] = [], trail: [Spot] = []   // trail is longer, for light drags
-    private var knuckles: [Spot] = []
     private var quietUntil = 0.0
     private var spot: CGPoint?, tapped = 0.0, height: CGFloat = 0, sliding = false, certain = false   // a double tap that may still become a drag
     var undecided: Bool { spot != nil }
@@ -21,7 +15,7 @@ struct TapDetector {
     var pointing = true   // the index finger is out in front, as when tapping; a hand that holds a pen or rests never taps
     var onPaper: ((CGPoint) -> Bool)?   // hands move above the page, too; only touches over paper count
     /// Frames were skipped, so what came before says nothing about what comes next.
-    mutating func startOver() { (track, trail, knuckles, spot) = ([], [], [], nil) }
+    mutating func startOver() { (track, trail, spot) = ([], [], nil) }
 
     /// Clear reversals of vertical movement, ignoring anything smaller than step.
     private func turns(_ track: [Spot], step: CGFloat) -> [(t: Double, y: CGFloat)] {
@@ -36,29 +30,8 @@ struct TapDetector {
         return found
     }
 
-    // When the fingertip is clipped, require a descent, a lift, and a second descent of the
-    // visible index knuckle. Both contacts must be at about the same height and x position.
-    private func clippedStrike(_ seen: Tip?, at t: Double) -> CGPoint? {
-        guard let seen, seen.knuckleOnly, inPicture(seen.p), knuckles.count >= 2,
-              abs(knuckles.last!.p.y - knuckles[knuckles.count - 2].p.y) < 0.012 else { return nil }
-        let peaks = turns(knuckles, step: 0.025)
-        guard peaks.count >= 3 else { return nil }
-        let (start, low, high) = (peaks[peaks.count - 3], peaks[peaks.count - 2], peaks[peaks.count - 1])
-        guard start.y - low.y > 0.025, high.y - low.y > 0.025, abs(knuckles.last!.p.y - low.y) < 0.018,
-              low.t - start.t > 0.04, low.t - start.t < 0.5, high.t - low.t > 0.04, high.t - low.t < 0.45,
-              t - high.t > 0.04, t - high.t < 0.45 else { return nil }
-        let taps = knuckles.filter { $0.t >= low.t }, xs = taps.map(\.p.x)
-        guard xs.max()! - xs.min()! < 0.02, taps.indices.dropFirst().allSatisfy({ taps[$0].t - taps[$0 - 1].t < 0.14 }) else { return nil }
-        return seen.p
-    }
-
     /// Feed one fingertip per frame (fractions of the picture), or nil when no hand is seen. Returns a gesture once it is over.
-    mutating func add(_ tip: CGPoint?, at t: Double, seen: Tip? = nil) -> Gesture? {
-        knuckles.removeAll { t - $0.t >= 1.2 }
-        if let joint = seen?.knuckle {
-            if let last = knuckles.last, t - last.t > 0.2 { knuckles = [] }
-            knuckles.append((t, joint))
-        }
+    mutating func add(_ tip: CGPoint?, at t: Double) -> Gesture? {
         if let drag = lightDrag(tip, at: t), pointing, case .drag(let from, _) = drag, onPaper?(from) != false {
             (spot, track, trail, quietUntil) = (nil, [], [], t + 2)
             return drag
@@ -70,11 +43,6 @@ struct TapDetector {
                 return nil
             }
             return follow(tip, from: spot, at: t)
-        }
-        if t > quietUntil, let touch = clippedStrike(seen, at: t), onPaper?(touch) != false {
-            // Without a fingertip there is no observed slide origin. Report only a tap.
-            (track, trail, knuckles, quietUntil) = ([], [], [], t + 2)
-            return .tap(touch)
         }
         if t > quietUntil, tip != nil, pointing, let touch = strikes(at: t) {
             (spot, height, track, tapped, sliding, certain) = (touch, 0.03, [(t, touch)], t, false, true)
@@ -107,10 +75,7 @@ struct TapDetector {
     }
 
     /// At the very edge only part of the hand is seen, and the fingertip is a guess. That's also where the keyboard is.
-    private func inPicture(_ p: CGPoint) -> Bool {
-        let bottom: CGFloat = up == 1 || !knuckles.isEmpty ? -0.08 : 0.03
-        return (0.03...0.97).contains(p.x) && (bottom...0.97).contains(p.y)
-    }
+    private func inPicture(_ p: CGPoint) -> Bool { (0.03...0.97).contains(p.x) && (0.03...0.97).contains(p.y) }
 
     /// Two touches as most people make them: the hand swings in, touches, lifts clear, and touches the same place again.
     /// Unlike the small bobs above, the finger isn't resting there first, and afterwards it may stay down or leave at once.
@@ -130,24 +95,18 @@ struct TapDetector {
             let end = trail.filter { t - $0.t <= rest }
             let rested = end.count >= 3 && t - trail[b].t < max(0.3, rest) && end.allSatisfy { abs($0.p.x - touch.x) < 0.014 && above($0) < min(0.012, close) }
             let rose = !soft && above(trail[trail.count - 1]) > 0.012 && abs(last.x - touch.x) < 0.06 && t - trail[b].t < 0.2
-            guard rested || rose, inPicture(touch), !soft || touch.y >= 0.004 else { continue }
+            guard rested || rose, inPicture(touch) else { continue }
             // Back from the second touch: the lift, then the first touch, then the hand coming in from the side it lifted to.
             var i = b
             while i >= 0, near(trail[i]) { i -= 1 }
             guard i >= 0, trail[b].t - trail[i].t < max(0.3, rest + 0.1) else { continue }   // resting here for a while already
             let landed = trail[i].t
-            let up = i   // the last moment of the lift
             var lift: CGFloat = 0, clean = true
             while i >= 0, !near(trail[i]) {
                 if above(trail[i]) <= 0 || abs(trail[i].p.x - touch.x) > (soft ? 0.025 : 0.08) || landed - trail[i].t > (soft ? 0.5 : 1) { clean = false; break }
                 lift = max(lift, above(trail[i])); i -= 1
             }
             guard clean, i >= 0, lift > least, landed - trail[i].t > 0.03 else { continue }
-            // A pen's strokes look like a lift that crawls, or that drops and jumps up again on its way. Real ones on film were quick and smooth.
-            if !soft {
-                if Double(lift) / (landed - trail[i].t) < 0.09 { continue }
-                if up - i >= 3, (i + 1...up - 2).contains(where: { above(trail[$0]) - above(trail[$0 + 1]) > 0.025 && above(trail[$0 + 2]) - above(trail[$0 + 1]) > 0.025 }) { continue }
-            }
             let left = trail[i].t
             while i >= 0, near(trail[i]) { i -= 1 }
             guard i >= 0, left - trail[i].t < (soft ? 0.6 : 1) else { continue }
@@ -236,14 +195,10 @@ struct TapDetector {
     }
 }
 
-/// One index fingertip, as a fraction of the picture from its bottom left. sure is the confidence of the landmark(s) used.
+/// One index fingertip, as a fraction of the picture from its bottom left. sure is Vision's own confidence.
 /// reach is how much farther from the wrist it is than the other fingertips, in palm lengths: over 1 when pointing, about 0 with a pen.
 /// palm is set when the open hand is held up, fingers to the ceiling.
-struct Tip {
-    var p: CGPoint, sure: Float = 1, reach = 1.0, palm = false
-    var knuckle: CGPoint? = nil, knuckleOnly = false
-    var finger: CGPoint? { knuckleOnly ? nil : p }
-}
+struct Tip { var p: CGPoint, sure: Float = 1, reach = 1.0, palm = false }
 
 /// Both hands at once. One often rests by the page while the other taps, so each has its own detector.
 struct Hands {
@@ -254,15 +209,12 @@ struct Hands {
         mutating func saw(_ tip: Tip, at now: Double) {
             (p, t) = (tip.p, now)
             reach.append((now, tip.reach, tip.palm)); reach.removeAll { now - $0.t > 1.5 }
-            // Only the last moment says how the finger is now. Judged over longer, or with less reach, a hand that is writing taps by accident.
-            let lately = reach.filter { now - $0.t <= 0.8 }.map(\.far).sorted()
-            taps.pointing = lately[lately.count / 2] > 0.95 && Double(reach.filter(\.open).count) < 0.4 * Double(reach.count)
+            taps.pointing = reach.map(\.far).sorted()[reach.count / 2] > 0.5 && Double(reach.filter(\.open).count) < 0.4 * Double(reach.count)
         }
     }
     private var hands: [Hand] = []
     private var quietUntil = 0.0
     private var raised: [(t: Double, p: CGPoint?)] = [], lowered = true
-    var fingerTaps = true
     var up: CGFloat?, palms = true   // palms: whether a raised palm means anything
     var undecided: Bool { hands.contains { $0.taps.undecided } }
     mutating func startOver() { hands = [] }
@@ -283,12 +235,7 @@ struct Hands {
 
     /// Feed the fingertips seen in one frame, two at most. onPaper says whether a place in that frame is paper.
     mutating func add(_ tips: [Tip], at t: Double, onPaper: @escaping (CGPoint) -> Bool = { _ in true }) -> Gesture? {
-        if !fingerTaps {
-            guard palms, held(tips, at: t) else { return nil }
-            quietUntil = t + 2
-            return .palm
-        }
-        for h in hands.indices { hands[h].taps.onPaper = { onPaper(visibleContact($0)) }; hands[h].taps.up = up }
+        for h in hands.indices { (hands[h].taps.onPaper, hands[h].taps.up) = (onPaper, up) }
         defer { for h in hands.indices { hands[h].taps.onPaper = nil } }   // it holds on to the frame
         var left = Array(tips.prefix(2)), found: Gesture?
         // Pair each hand with the nearest fingertip, closest pair first.
@@ -300,20 +247,16 @@ struct Hands {
         }
         for h in hands.indices {
             if let tip = pairs[h] { hands[h].saw(tip, at: t) }
-            let gesture = hands[h].taps.add(pairs[h]?.finger, at: t, seen: pairs[h])
+            let gesture = hands[h].taps.add(pairs[h]?.p, at: t)
             if let gesture, found == nil {
-                switch gesture {
-                case .tap(let p): if onPaper(visibleContact(p)) { found = .tap(visibleContact(p)) }
-                case .drag(let a, let b): if onPaper(visibleContact(a)) { found = .drag(visibleContact(a), visibleContact(b)) }
-                case .palm: break
-                }
+                switch gesture { case .tap(let p), .drag(let p, _): if onPaper(p) { found = gesture }; case .palm: break }
             }
         }
         hands.removeAll { t - $0.t > 0.5 && !$0.taps.undecided }
         for tip in left where hands.count < 2 {
             hands.append(Hand(p: tip.p, t: t))
             hands[hands.count - 1].saw(tip, at: t)
-            _ = hands[hands.count - 1].taps.add(tip.finger, at: t, seen: tip)
+            _ = hands[hands.count - 1].taps.add(tip.p, at: t)
         }
         if palms, held(tips, at: t) { (found, hands) = (.palm, []) }
         guard let found, t > quietUntil else { return nil }
@@ -330,31 +273,8 @@ func fingertips(_ pixels: CVPixelBuffer) -> [Tip] {
     try? VNImageRequestHandler(cvPixelBuffer: pixels).perform([request])
     let wide = Double(CVPixelBufferGetWidth(pixels)) / Double(max(1, CVPixelBufferGetHeight(pixels)))
     return (request.results ?? []).compactMap { hand in
-        guard let joints = try? hand.recognizedPoints(.all), let wrist = joints[.wrist], let palm = joints[.middleMCP] else { return nil }
-        let tip = joints[.indexTip], m = joints[.indexMCP], p = joints[.indexPIP], d = joints[.indexDIP]
-        var point = tip?.location ?? .zero, sure = tip?.confidence ?? 0
-        var knuckle: CGPoint?
-        if let m, let p, m.confidence > 0.35, p.confidence > 0.1,
-           m.location.y - p.location.y > abs(p.location.x - m.location.x) * wide {
-            let near = d.map { $0.confidence > 0.1 && $0.location.y < min(0.08, p.location.y) } ?? false
-            // Check lateral drift at the same joint whose x locates a hidden contact.
-            if near || (sure > 0.1 && point.y < 0.04) { knuckle = CGPoint(x: p.location.x, y: m.location.y) }
-        }
-        // Vision can pin even a confident fingertip to the border. Extend the visible
-        // shaft by one distal segment, only if the estimate is near the lower border.
-        if let m, let d, min(m.confidence, d.confidence) > 0.35, d.location.y < m.location.y, sure <= 0.35 || point.y < 0.04 {
-            let y = d.location.y + (d.location.y - m.location.y) / 3
-            if (-0.08..<0.05).contains(y) {
-                point = CGPoint(x: d.location.x + (d.location.x - m.location.x) / 3, y: y)
-                sure = min(m.confidence, d.confidence)
-            }
-        }
-        if sure <= 0.35, let knuckle, let m, let p {
-            // Only a matching position and a knuckle sample, never a synthetic fingertip stroke.
-            return Tip(p: CGPoint(x: p.location.x, y: 0.004), sure: m.confidence, reach: 0, knuckle: knuckle, knuckleOnly: true)
-        }
-        func distance(_ p: CGPoint) -> Double { hypot((p.x - wrist.location.x) * wide, p.y - wrist.location.y) }
-        func far(_ j: VNRecognizedPoint) -> Double { distance(j.location) }
+        guard let joints = try? hand.recognizedPoints(.all), let tip = joints[.indexTip], let wrist = joints[.wrist], let palm = joints[.middleMCP] else { return nil }
+        func far(_ j: VNRecognizedPoint) -> Double { hypot((j.location.x - wrist.location.x) * wide, j.location.y - wrist.location.y) }
         let others = [VNHumanHandPoseObservation.JointName.middleTip, .ringTip, .littleTip].compactMap { joints[$0] }.filter { $0.confidence > 0.1 }.map(far)
         let size = max(far(palm), 0.03)
         // Fingers straight and pointing up. A hand laid on the page points down the picture instead.
@@ -362,7 +282,6 @@ func fingertips(_ pixels: CVPixelBuffer) -> [Tip] {
             guard let end = joints[end], let middle = joints[middle], end.confidence > 0.6 else { return false }
             return far(end) > 1.12 * far(middle) && end.location.y - wrist.location.y > 1.1 * size
         }
-        let length = distance(point)
-        return Tip(p: point, sure: sure, reach: (length - (others.max() ?? length)) / size, palm: open, knuckle: knuckle)
+        return Tip(p: tip.location, sure: tip.confidence, reach: (far(tip) - (others.max() ?? far(tip))) / size, palm: open)
     }
 }

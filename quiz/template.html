@@ -23,7 +23,6 @@ button { font:inherit; font-size:16px; padding:10px 16px; border-radius:8px; bor
 <main>
 <a id="home" href="/" hidden>← Home</a>
 <h1 id="title"></h1>
-<p class="muted" id="saveStatus" role="status"></p>
 <section id="quiz"><span class="muted" id="count"></span><div id="problem"></div><p class="muted" id="ask"></p><div id="options"></div>
   <div class="row" id="sure" hidden><span>How sure are you?</span><button data-sure="yes">Sure</button><button data-sure="no">Not sure</button></div>
   <div id="answer" hidden><p id="verdict"></p><p id="why"></p><div class="row"><button class="go" id="next">Next</button><a id="graph" target="_blank" hidden>Graph this</a></div></div>
@@ -32,43 +31,23 @@ button { font:inherit; font-size:16px; padding:10px 16px; border-radius:8px; bor
 </main>
 <script type="application/json" id="data">__QUIZ__</script>
 <script type="module" nonce="__NONCE__">
-// Served quizzes use the data folder. A quiz opened as a file uses the browser instead.
+// Saved by the local server when it's running (so Claude can read it), and in the browser either way.
 const web = location.protocol === "http:";
+async function load(name) {
+  let mine = {};
+  try { mine = JSON.parse(localStorage.getItem("mathleet:" + name)) || {}; } catch {}
+  if (web) try { const r = await fetch("/progress/" + name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
+  return mine;
+}
+let saving = Promise.resolve();   // one at a time, so an older save never lands last
+function store(name, value) {
+  const text = JSON.stringify(value);
+  try { localStorage.setItem("mathleet:" + name, text); } catch {}
+  if (web) saving = saving.then(() => fetch("/progress/" + name, { method: "POST", headers: { "X-MathLeet": "1" }, body: text, keepalive: text.length < 60000 })).catch(() => {});
+}
+
 const Q = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
-const pending = [];   // only attempts made in this tab and not yet acknowledged
-let sending = false, retry;
-try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
-function warnOnLeave(e) { e.preventDefault(); e.returnValue = true; }
-async function flush() {
-  if (sending || !pending.length) return;
-  clearTimeout(retry);
-  sending = true;
-  try {
-    while (pending.length) {
-      const answers = pending.slice(), body = JSON.stringify({ answers });
-      const r = await fetch("/progress/" + Q.name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
-      if (!r.ok) throw new Error();
-      pending.splice(0, answers.length);
-    }
-    $("saveStatus").textContent = "";
-    removeEventListener("beforeunload", warnOnLeave);
-  } catch {
-    $("saveStatus").textContent = "Not saved yet. Keep this tab open while it tries again.";
-    retry = setTimeout(flush, 3000);
-  } finally { sending = false; }
-}
-function store(answer) {
-  if (web) {
-    pending.push(answer);
-    addEventListener("beforeunload", warnOnLeave);
-    $("saveStatus").textContent = "Saving. Keep this tab open.";
-    flush();
-  } else try {
-    const key = "mathleet:" + Q.name, saved = JSON.parse(localStorage.getItem(key)) || {};
-    (saved.answers ||= []).push(answer);
-    localStorage.setItem(key, JSON.stringify(saved));
-  } catch { $("saveStatus").textContent = "This answer could not be saved in the browser."; }
-}
+const saved = await load(Q.name); saved.answers ||= [];
 $("home").hidden = !web;
 $("title").textContent = Q.title;
 let order, at, pick, round;
@@ -80,7 +59,7 @@ function start() {
 function show() {
   const q = order[at], find = q.kind === "find"; pick = null;
   $("count").textContent = `${at + 1} of ${order.length}`; $("problem").innerHTML = q.problem;
-  $("ask").innerHTML = find ? "One line is where it first goes wrong. Which one?" : q.ask || "Which method fits best? Choose before you solve it.";
+  $("ask").textContent = find ? "One line is where it first goes wrong. Which one?" : q.ask || "Which method fits best? Choose before you solve it.";
   $("options").replaceChildren(...(find ? q.lines : q.choices).map((h, i) => {
     const b = document.createElement("button"); b.innerHTML = (find ? `${i + 1}. ` : "") + h; b.setAttribute("aria-pressed", false);
     b.onclick = () => { pick = i + 1; [...$("options").children].forEach((o, j) => o.setAttribute("aria-pressed", j === i)); $("sure").hidden = false; };
@@ -91,7 +70,7 @@ function show() {
 $("sure").onclick = e => {
   if (!e.target.dataset.sure) return;
   const q = order[at], find = q.kind === "find", right = find ? q.wrong : q.right, ok = pick === right, sure = e.target.dataset.sure === "yes";
-  const r = { attempt: crypto.randomUUID(), id: q.id, at: Date.now(), ok, sure, pick }; round.push(r); store(r);
+  const r = { id: q.id, at: Date.now(), ok, sure, pick }; round.push(r); saved.answers.push(r); store(Q.name, saved);
   [...$("options").children].forEach((b, i) => { b.disabled = true; if (i + 1 === right) { b.className = "right"; b.dataset.tag = find ? "the mistake" : q.ask ? "right" : "best fit"; } else if (i + 1 === pick) b.className = "miss"; });
   $("verdict").textContent = ok ? (sure ? "Right, and you knew it." : "Right. You know this better than you think.") : (sure ? "Not this time. You felt sure, so this one is worth extra review." : "Not this time. Good call to doubt it.");
   $("why").innerHTML = (find ? `<b>It should be:</b> ${q.fix}<br>` : "") + q.why;

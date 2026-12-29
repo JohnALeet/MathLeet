@@ -42,7 +42,7 @@
    "id": "power",
    "tex": "\\p{power}{a^5}",
    "name": "one power",
-   "means": "In $a^5$, the base $a$ tells you which factor repeats, and the exponent $5$ tells you there are five copies."
+   "means": "The base tells you what repeats. The exponent tells you how many copies you have."
   }
  ],
  "ladder": [
@@ -125,7 +125,6 @@
   {
    "title": "Match the factors above and below",
    "problem": "Simplify $\\frac{t^4}{t^2}$ for $t\\ne0$.",
-   "given": "t\\ne0",
    "answers": [],
    "steps": [
     {
@@ -192,7 +191,7 @@
      "before": "\\x{(b\\cdot b\\cdot b)\\cdot(b\\cdot b\\cdot b)}",
      "after": "\\x{b^6}",
      "legal": "two groups of three give six factors of the same base",
-     "then": "This is the power of a power rule: multiply the exponents. Here both are positive whole numbers, so the inner one counts factors per group and the outer one counts groups."
+     "then": "This is the power of a power rule. Multiply the exponents: the inner one counts factors per group and the outer one counts groups."
     }
    ],
    "end": "At $b=-2$, the first line gives $(-8)^2=64$, which matches $(-2)^6$."
@@ -238,7 +237,6 @@
   {
    "title": "What an exponent of zero has to be",
    "problem": "What is $x^0$, for $x \\ne 0$?",
-   "given": "x \\ne 0",
    "answers": [],
    "steps": [
     {
@@ -264,7 +262,7 @@
      "legal": "a number that isn't zero, divided by itself, is one"
     }
    ],
-   "end": "So $x^0 = 1$ for every $x \\ne 0$. It isn't $0$: the top and the bottom are the same nonzero number, so dividing them gives $1$."
+   "end": "So $x^0 = 1$ for every $x \\ne 0$. It isn't $0$. No factors are left to multiply, and that leaves the $1$ you count from."
   },
   {
    "title": "What a negative exponent has to be",
@@ -283,7 +281,7 @@
      "kind": "rewrite",
      "before": "\\x{x^{1-3}}",
      "after": "\\x{\\frac{x}{x^3}}",
-     "legal": "we want the quotient rule to keep working when the top exponent is smaller, so $x^{-2}$ is defined to be $x^1/x^3$. Here $x^1$ is $x$, and $x$ isn't zero"
+     "legal": "subtracting exponents is what dividing does, $x$ is the same as $x^1$, and $x$ isn't zero"
     },
     {
      "do": "Write out the bottom.",

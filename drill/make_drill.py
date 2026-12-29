@@ -16,24 +16,13 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "quiz"))
-import source_file
-
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
 source = Path(sys.argv[1])
-# Drill names are used directly in the progress folder and in browser storage.
-name = source.stem.lower()
-if name.startswith("quiz-") or name in {"minds", "algebra-rewrites", "givens", "modes", "unsure", "camera", "flip", "duckfly", "music"}:
-    raise SystemExit("Another page uses this name. Choose a different drill name.")
-text = source.read_text(encoding="utf-8")
-drill = json.loads(text)
+drill = json.loads(source.read_text(encoding="utf-8"))
 for key in ("title", "definitions", "chunks", "cards"):
     if not drill.get(key):
         raise SystemExit(f"drill is missing {key}")
-names = [c["name"] for c in drill["chunks"]]
-if len(names) != len(set(names)):
-    raise SystemExit("Give each chunk its own name.")
 ids = [c["id"] for c in drill["cards"]]
 if len(ids) != len(set(ids)):
     raise SystemExit("two cards share an id")
@@ -48,6 +37,5 @@ page = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
 page = page.replace("/*JARGON*/", (Path(__file__).resolve().parent.parent / "facet" / "jargon.js").read_text(encoding="utf-8")).replace("__NONCE__", secrets.token_urlsafe(16)).replace("__DRILL__", json.dumps(drill, ensure_ascii=False).replace("<", "\\u003c"))
 out = Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "drills" / f"{source.stem}.html"
 out.parent.mkdir(parents=True, exist_ok=True)
-source_file.keep(source, text, out)
 out.write_text(page, encoding="utf-8")
 print(out)

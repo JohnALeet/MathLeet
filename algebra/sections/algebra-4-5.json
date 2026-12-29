@@ -5,7 +5,7 @@
  "skill": "test the intervals",
  "goal": "Find every real number that makes a quadratic inequality true and decide whether to include each endpoint.",
  "useful": {
-  "why": "Subtract the target first. The zeros of what you get tell you where to split the number line. Test one number in each open interval, then check the zeros themselves.",
+  "why": "The zeros tell you where to split the number line. One test in each open interval tells you which whole intervals to keep.",
   "when": "Use this when you need to know where a quadratic is above, below or equal to a target.",
   "where": [
    [
@@ -21,7 +21,7 @@
     "Suppose you sell every unit demanded, and daily demand at a price of $p$ dollars is exactly $80-4p$ units. If you use whole dollar prices from 0 to 20, solve $p(80-4p)>300$ and keep the whole dollar prices to find when daily revenue exceeds 300 dollars."
    ]
   ],
-  "without": "Solving only for equality tells you where the expression meets the target. It doesn't tell you where it is above or below it."
+  "without": "Solving only for equality finds the boundary points. It leaves you unsure which side of each boundary meets the target."
  },
  "idea": "\\p{prod}{(x-2)(x-5)}\\p{want}{<0}",
  "inwords": "You want a negative product. Find where each factor is zero, then test the gaps. A linear factor cannot change sign within a gap that contains none of its zeros. If neither factor changes sign, neither does their product.",
@@ -71,7 +71,7 @@
     "cuts",
     "prod"
    ],
-   "how": "Test $1$, $3$ and $6$, one in each gap. The products are $4$, $-2$ and $4$. A quadratic can't change sign without passing through zero, so if it has no real zeros, one test gives its sign on the whole line. For instance, $x^2+1$ has no real zeros and is positive at $0$, so it is always positive."
+   "how": "Test $1$, $3$ and $6$, one in each gap. The products are $4$, $-2$ and $4$."
   },
   {
    "to": "range",
@@ -274,7 +274,7 @@
      "after": "\\x{(-1)(-x^2+36)}>\\x{(-1)(0)}",
      "op": "\\times(-1)",
      "legal": "multiplication by a negative number reverses order",
-     "then": "The opposite of a negative number is positive, and the opposite of zero is still zero. For instance, $-13<0$ becomes $13>0$."
+     "then": "Opposites sit on opposite sides of zero. For instance, $-13<0$ becomes $13>0$."
     },
     {
      "do": "Negate both terms on the left.",
@@ -349,7 +349,7 @@
     "\\x{x-1<0<x+9}",
     "\\x{-9<x<1}"
    ],
-   "move": "The factors are ready. Test $-10$, $0$ and $2$ around the zeros. In which gap do the factors have opposite signs?",
+   "move": "The factors are ready. Test $-10$, $0$ and $2$ around the zeros. The products are $11$, $-9$ and $11$. Which factor is negative in the middle?",
    "answers": [
     {
      "x": "-8"
@@ -371,7 +371,7 @@
     "\\x{(x+9)(x-9)}>0",
     "\\x{x<-9 \\text{ or } x>9}"
    ],
-   "move": "Get zero on the right before looking for cuts. After factoring, mark the zeros and test one number in each gap.",
+   "move": "Get zero on the right before looking for cuts. After factoring, test $-10$, $0$ and $10$. The products are $19$, $-81$ and $19$.",
    "answers": [
     {
      "x": "-11"
@@ -391,7 +391,7 @@
     "\\x{x(x+11)}\\le 0",
     "\\x{-11\\le x\\le 0}"
    ],
-   "move": "Both terms contain $x$. Factor it out rather than dividing by it. Mark the zeros and test one number in each gap. Check the zeros too.",
+   "move": "Both terms contain $x$. Factor it out rather than dividing by it. Test $-12$, $-1$ and $1$: the products are $12$, $-10$ and $12$. Check the zeros too.",
    "answers": [
     {
      "x": "-11"
@@ -413,7 +413,7 @@
     "\\x{(x+7)(x-7)}\\le 0",
     "\\x{-7\\le x\\le 7}"
    ],
-   "move": "The leading sign is negative. If you multiply by $-1$, turn the comparison around. Then test one number in each gap of the new product.",
+   "move": "The leading sign is negative. If you multiply by $-1$, turn the comparison around. In the new product, tests at $-8$, $0$ and $8$ give $15$, $-49$ and $15$.",
    "answers": [
     {
      "x": "-7"
@@ -433,7 +433,7 @@
     "\\x{(x+12)(x+12)}>0",
     "\\x{x<-12 \\text{ or } x>-12}"
    ],
-   "move": "Write the repeated factor twice. There is just one cut. Test one number on each side of it. Decide separately whether the cut belongs.",
+   "move": "Write the repeated factor twice. There is just one cut. At $-13$ and $-11$ the product is $1$. Decide separately whether the cut belongs.",
    "answers": [
     {
      "x": "-14"
@@ -457,7 +457,7 @@
     "\\x{(x-5)(13-x)}>0",
     "\\x{5<x<13}"
    ],
-   "move": "Call the width in meters $x$. The width and length add to $18$, so the length is $18-x$. Write the area comparison, then subtract the target. Factor, then test one width in each gap.",
+   "move": "Call the width in meters $x$. The width and length add to $18$, so the length is $18-x$. Write the area comparison, then subtract the target. Test widths $4$, $9$ and $14$ in the factored line: the products are $-9$, $16$ and $-9$.",
    "answers": [
     {
      "x": "6"
@@ -551,7 +551,7 @@
    "level": "medium",
    "hints": [
     "Can you keep the factor containing $x$ instead of dividing by it?",
-    "Write the product as $2x(7-x)$. In each gap, check the signs of both $2x$ and $7-x$ before deciding the sign of their product."
+    "Take out $2x$. For each gap, write the sign of each remaining factor before deciding the product sign."
    ],
    "answer": "$0\\le x\\le 7$",
    "check": "14x-2x^2\\ge 0",

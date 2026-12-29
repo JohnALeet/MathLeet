@@ -6,7 +6,7 @@
  "goal": "Use a starting amount and a factor to write a rule, find an output, or find an exponent when the bases match.",
  "useful": {
   "why": "Start at $12$ and add $3$ each time. You get $12,15,18$. Start at $12$ and multiply by $3$ each time. You get $12,36,108$. A power keeps count of the multiplications.",
-  "when": "Compare amounts at equal intervals. If each one is the previous one times the same positive factor, use that factor as the base and count the intervals in the exponent. For a changing amount, the factor must differ from $1$.",
+  "when": "Look at equal steps. If each new amount is the previous amount times the same positive factor, you can use an exponential rule. For a changing amount, that factor must differ from $1$.",
   "where": [
    [
     "Savings",
@@ -154,7 +154,7 @@
   },
   {
    "title": "Keep the amount you started with",
-   "problem": "A design starts at $75$ units wide. Each resize adds $8\\%$ of the current width, with no rounding. Write a rule for the width $w$ after $n$ resizes, where $n$ is a nonnegative whole number. A resize keeps the current width and adds eight hundredths of it, so it multiplies the width by $1+8\\cdot\\frac{1}{100}$.",
+   "problem": "A design starts at $75$ units wide. Each resize adds $8\\%$ of the current width, with no rounding. Write a rule for the width $w$ after $n$ resizes, where $n$ is a nonnegative whole number.",
    "given": "n\\ge0",
    "answers": [
     {
@@ -163,7 +163,7 @@
    ],
    "steps": [
     {
-     "do": "Multiply $8$ by $\\frac{1}{100}$ to write the increase as one fraction.",
+     "do": "Write the percent as a fraction of the old width.",
      "kind": "rewrite",
      "before": "w=75\\left(1+\\x{8\\cdot\\frac{1}{100}}\\right)^n",
      "after": "w=75\\left(1+\\x{\\frac{8}{100}}\\right)^n",
@@ -230,7 +230,7 @@
    "end": "Put $3$ back in the first line: $7^3=49\\cdot7=343$."
   },
   {
-   "title": "Two steps back when the amount shrinks",
+   "title": "One step back when the amount shrinks",
    "problem": "A light model gives $f(x)=54(\\frac{1}{3})^x$. Its base $\\frac{1}{3}$ is between $0$ and $1$. Find $f(-2)$.",
    "functions": {
     "f(x)": "54(\\frac{1}{3})^x"
@@ -314,7 +314,7 @@
     "r=96\\cdot\\frac{1}{8}",
     "r=12"
    ],
-   "move": "The $1$ stands for all the ribbon on the roll just before a cut. Subtract the fraction removed from $1$ to find the fraction kept."
+   "move": "Name the remaining length $r$. Start its equation with $96$ and use the fraction kept at each cut. That fraction is positive and less than one."
   },
   {
    "problem": "Solve $11^x=121$. The base is above $1$.",
@@ -340,7 +340,7 @@
     "13\\cdot\\frac{1}{25}",
     "\\frac{13}{25}"
    ],
-   "move": "The minus is in the exponent. Write the power with a positive exponent, then take its reciprocal. Leave the starting amount $13$ in place."
+   "move": "The minus is in the exponent. Take the reciprocal of the power and leave the starting amount in place."
   },
   {
    "problem": "Solve $4^{x+1}=8^2$. Both bases are powers of $2$, a base above $1$.",

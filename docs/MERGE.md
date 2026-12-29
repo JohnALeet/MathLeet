@@ -17,4 +17,3 @@ Add a line whenever something slips through.
 - A worker's task with no word about real desks passed on made-up pictures only: requirements now say "By hand" where that matters.
 - The lead turned the student's camera off by mistake: stop programs only by their own id.
 - A script that made many tasks left out three: count them with `bd ready` afterwards.
-- Two test pictures were .jpg, which git ignores here, so a test passed only in the folder where they were made: run the tests on a clean checkout before closing a task.

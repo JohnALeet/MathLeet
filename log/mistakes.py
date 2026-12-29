@@ -10,7 +10,6 @@
   mistakes.py summary [--days N]
 """
 import argparse
-import fcntl
 import json
 import os
 import sys
@@ -18,7 +17,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-LOG = Path(os.environ.get("MATHLEET_LOG") or Path(os.environ.get("MATHLEET_DATA") or Path(__file__).resolve().parent.parent / "data") / "mistakes.jsonl")
+LOG = Path(os.environ.get("MATHLEET_LOG") or Path(__file__).resolve().parent.parent / "data" / "mistakes.jsonl")
 
 # A fixed list, so the same kind of mistake is always counted together.
 TYPES = {
@@ -38,7 +37,7 @@ TYPES = {
 def load():
     if not LOG.exists():
         return []
-    return [json.loads(line) for line in LOG.read_text(encoding="utf-8").split("\n") if line.strip()]
+    return [json.loads(line) for line in LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def save(entries):
@@ -91,12 +90,9 @@ def fixed(a):
 
 
 def quiz(a):
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "quiz"))
-    import choice_key
     question, entries = json.loads(a.json), load()
-    if question.get("kind") != "choose" or not all(question.get(k) for k in ("ask", "problem", "choices", "right", "why")):
+    if question.get("kind") != "choose" or not all(question.get(k) for k in ("ask", "problem", "choices", "right", "why")) or not 1 <= question["right"] <= len(question["choices"]):
         sys.exit("a question needs kind choose, ask, problem, choices, right (counted from 1) and why")
-    choice_key.check(question["choices"], question["right"])
     for e in entries:
         if e["id"] == a.id:
             e["quiz"] = question
@@ -160,10 +156,4 @@ for name, run in (("list", list_), ("summary", summary)):
     p.add_argument("--days", type=int)
     p.set_defaults(run=run)
 args = parser.parse_args()
-if args.run in (add, fixed, quiz, remove):
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    with LOG.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        args.run(args)
-else:
-    args.run(args)
+args.run(args)

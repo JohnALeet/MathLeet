@@ -10,21 +10,21 @@
   "where": [
    [
     "Electronics",
-    "A capacitor starts at 12 volts. If its voltage decays exponentially with a decay constant of 0.08 per second, you can find its voltage after 6 seconds."
+    "A capacitor starts at 12 volts. If its voltage decays exponentially with a constant rate of 0.08 per second, you can find its voltage after 6 seconds."
    ],
    [
     "Lighting",
-    "A lamp fades from 90 lux to 30 lux. If its light level decays exponentially with a known decay constant and no background light, you can find how long it has been fading."
+    "A lamp fades from 90 lux to 30 lux. If its light level decays exponentially with a known constant rate and no background light, you can find how long it has been fading."
    ],
    [
     "Physics",
-    "A sample has a half-life of 18 hours. If it decays exponentially, you can use that time to find the decay constant per hour."
+    "A sample has a half-life of 18 hours. If it decays exponentially at a constant rate, you can use that time to find the decay constant per hour."
    ]
   ],
   "without": "You could try times until the amount looked close. You would still need a way to write the exact time."
  },
  "idea": "\\p{amount}{A}=\\p{initial}{A_0}\\p{factor}{e^{\\p{exponent}{-kt}}}",
- "inwords": "Start with a positive amount. Multiply it by the fraction left after time $t$. With a decay constant $k>0$ and $t\\ge 0$, that fraction is $e^{-kt}$. Over equal times, the same fraction of what is there is lost, not the same amount. The number $e$ is near 2.718. The natural log, $\\ln$, is the log with base $e$: it tells you which exponent gives a positive number.",
+ "inwords": "Start with a positive amount. Multiply it by the fraction left after time $t$. With a constant decay rate $k>0$ and $t\\ge 0$, that fraction is $e^{-kt}$. The number $e$ is near 2.718. The natural log, $\\ln$, is the log with base $e$: it tells you which exponent gives a positive number.",
  "pieces": [
   {
    "id": "initial",
@@ -132,7 +132,7 @@
      "kind": "rewrite",
      "before": "u=5 \\\\ \\x{\\ln v=\\ln 7}",
      "after": "u=5 \\\\ \\x{v=7}",
-     "legal": "different positive inputs have different natural logs, so equal logs have equal inputs (the one-to-one property)"
+     "legal": "the natural log is one to one on positive inputs"
     }
    ],
    "end": "Check both readings: 5 is the exponent that gives $e^5$, and $\\ln 7$ is the exponent that gives 7."
@@ -181,7 +181,7 @@
   },
   {
    "title": "Find what is left",
-   "problem": "A signal starts at 84 units and decays exponentially with a decay constant of $1/8$ per minute. Find the amount $a$ after 6 minutes. Use $A=A_0e^{-kt}$ with a positive starting amount.",
+   "problem": "A signal starts at 84 units and decays exponentially at a constant rate of $1/8$ per minute. Find the amount $a$ after 6 minutes. Use $A=A_0e^{-kt}$ with a positive starting amount.",
    "given": "a>0",
    "answers": [
     {
@@ -209,7 +209,7 @@
   },
   {
    "title": "Find when the signal reaches a target",
-   "problem": "A signal starts at 84 units and decays exponentially with a decay constant of $1/8$ per minute. When does it reach 28 units? Write $t$ for elapsed minutes, so $t\\ge 0$. Both amounts are positive.",
+   "problem": "A signal starts at 84 units and decays exponentially at a constant rate of $1/8$ per minute. When does it reach 28 units? Write $t$ for elapsed minutes, so $t\\ge 0$. Both amounts are positive.",
    "given": "t \\ge 0",
    "answers": [
     {
@@ -251,7 +251,7 @@
      "kind": "rewrite",
      "before": "-t/8=\\ln(\\x{1/3})",
      "after": "-t/8=\\ln(\\x{3^{-1}})",
-     "legal": "raising a nonzero number to the exponent $-1$ gives its reciprocal"
+     "legal": "a power of negative one gives the reciprocal of a nonzero base"
     },
     {
      "do": "Bring down the exponent.",
@@ -310,14 +310,14 @@
      "before": "e^{-18k}=\\x{\\frac{38}{76}}",
      "after": "e^{-18k}=\\x{\\frac{1}{2}}",
      "legal": "38 is half of 76",
-     "then": "This is where the 2 comes from. After each 18 hours, half of the mass that was there at the start of them remains."
+     "then": "This is where the 2 comes from. Every half-life leaves this same fraction."
     },
     {
      "do": "Write the fraction as a power of 2.",
      "kind": "rewrite",
      "before": "e^{-18k}=\\x{\\frac{1}{2}}",
      "after": "e^{-18k}=\\x{2^{-1}}",
-     "legal": "raising $2$ to the exponent $-1$ gives $1/2$"
+     "legal": "the reciprocal of 2 is its power of negative one"
     },
     {
      "do": "Read the equation in log form.",
@@ -356,6 +356,7 @@
  "starts": [
   {
    "problem": "Evaluate $\\ln(e^{-11})$. The input is positive even though the exponent is negative.",
+   "given": "e^{-11}>0",
    "lines": [
     "\\ln(e^{-11})",
     "\\x{-11\\ln e}",
@@ -408,7 +409,7 @@
    ]
   },
   {
-   "problem": "A light starts at 64 lux and fades exponentially with a decay constant of $1/12$ per second, with no background light. What positive light level remains after 9 seconds?",
+   "problem": "A light starts at 64 lux and fades exponentially at a constant rate of $1/12$ per second, with no background light. What positive light level remains after 9 seconds?",
    "given": "a>0",
    "lines": [
     "a=64e^{-(1/12)\\cdot 9}",
@@ -423,7 +424,7 @@
    ]
   },
   {
-   "problem": "A sample decays exponentially with a decay constant $k>0$ per day. After 14 days one quarter remains. Find $k$.",
+   "problem": "A sample decays exponentially at a constant rate $k>0$ per day. After 14 days one quarter remains. Find $k$.",
    "given": "k>0",
    "lines": [
     "e^{-14k}=\\frac{1}{4}",
@@ -452,6 +453,7 @@
  "paper": [
   {
    "problem": "Evaluate $\\ln(e^{1/6})$. The input is positive.",
+   "given": "e^{1/6}>0",
    "level": "easy",
    "hints": [
     "Which base does the natural log use?",
@@ -492,7 +494,7 @@
    ]
   },
   {
-   "problem": "A capacitor starts at 48 volts. Assume exponential decay with a decay constant of $1/16$ per second. Find its positive voltage $v$ after 12 seconds.",
+   "problem": "A capacitor starts at 48 volts. Assume exponential decay at a constant rate of $1/16$ per second. Find its positive voltage $v$ after 12 seconds.",
    "given": "v>0",
    "level": "medium",
    "hints": [
@@ -508,12 +510,12 @@
    ]
   },
   {
-   "problem": "A light fades from 96 lux to 12 lux. Assume exponential decay with a decay constant of $1/7$ per minute and no background light. Find the elapsed time $t\\ge 0$.",
+   "problem": "A light fades from 96 lux to 12 lux. Assume exponential decay at a constant rate of $1/7$ per minute and no background light. Find the elapsed time $t\\ge 0$.",
    "given": "t \\ge 0",
    "level": "exam",
    "hints": [
     "What fraction of the starting light is left?",
-    "Write the power equation in log form. Which expression with $t$ in it equals the log of the fraction left?"
+    "The log of that fraction is negative. What coefficient of time does it equal when you use log form?"
    ],
    "answer": "$t=7\\ln 8$ minutes",
    "check": "96e^{-t/7}=12",
@@ -584,7 +586,7 @@
   },
   {
    "kind": "choose",
-   "ask": "Which choice gives the exact solution for $x$?",
+   "ask": "Which value is exact?",
    "problem": "Solve $e^{8x}=15$.",
    "choices": [
     "$\\ln(15/8)$",
@@ -598,7 +600,7 @@
   {
    "kind": "choose",
    "ask": "Which decay constant fits?",
-   "problem": "A sample decays exponentially and has a half-life of 22 days. Use $A=A_0e^{-kt}$ with $A_0>0$.",
+   "problem": "A sample decays exponentially at a constant rate and has a half-life of 22 days. Use $A=A_0e^{-kt}$ with $A_0>0$.",
    "choices": [
     "$\\frac{\\ln 2}{22}$ per day",
     "$-\\frac{\\ln 2}{22}$ per day",
