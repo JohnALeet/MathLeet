@@ -35,7 +35,7 @@ DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 WHO = hashlib.sha256(str(DATA.resolve()).encode()).hexdigest()[:20]   # an old address may lead to the server of another copy
 APP = DATA / "app-pid"   # the MathLeet app
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html"}
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html", "/station": "home/station.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -67,7 +67,7 @@ import trace_slips as trace  # noqa: E402
 import deck  # noqa: E402
 import sheet  # noqa: E402
 
-SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/pictures.js", "/follow.js", "/jargon.js")
+SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/pictures.js", "/roadmap.js", "/follow.js", "/jargon.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
 
@@ -657,6 +657,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
         if path == "/subjects.json":
             return self.reply(200, json.dumps({**subjects.page(), **trace.page()}, ensure_ascii=False).encode(), "application/json")
+        if path == "/station.json":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            body = subjects.rounds(query["which"][0]) if "which" in query else subjects.station(query.get("topic", [""])[0])
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
         if path == "/look.json":
             query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             body = subjects.look(query.get("topic", [""])[0], trace=query.get("trace") == ["1"])

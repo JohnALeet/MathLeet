@@ -1,0 +1,637 @@
+{
+ "complex-functions": {
+  "when": "You are given a function of $z$ and a line, circle or region, and asked where it goes. Or you are asked what a formula does to the plane.",
+  "eq": [
+   "$w=f(z)=u+iv$",
+   "$|zw|=|z|\\,|w|,\\quad \\arg(zw)=\\arg z+\\arg w$",
+   "$z=re^{i\\theta}\\ \\Rightarrow\\ z^n=r^ne^{in\\theta}$"
+  ],
+  "say": "Multiplying by a complex number stretches the plane by its length and turns it by its angle.",
+  "reason": "Multiplying by $i$ takes $x+iy$ to $-y+ix$, and that is a quarter turn. So $(a+bi)z$ is $a$ copies of $z$ plus $b$ copies of $z$ turned by $90°$. Together these make a right triangle that has the same shape for every $z$. So every $z$ is turned by the same angle and stretched by the same factor, and taking $z=1$ shows which: the angle and the length of $a+bi$.",
+  "steps": [
+   "Describe the points that go in, by an equation or by a length and an angle. You can't follow a whole region without a name for its points.",
+   "Choose the form that suits the function: length and angle for products and powers, $x+iy$ for sums.",
+   "Put it in and separate the result into $u$ and $v$, or into its length and angle.",
+   "Get rid of the old letters, until you have an equation between $u$ and $v$ only. That is the image.",
+   "Follow two or three points. They show the direction, and whether you get the whole curve or only a part."
+  ],
+  "symbols": [
+   [
+    "$u,v$",
+    "The real and the imaginary part of the output. Here $u$ is no substitution, and $dv$ has nothing to do with it.",
+    "Separating in step 3"
+   ],
+   [
+    "$w$",
+    "A point in the second plane, where the images live. In the rule $|zw|=|z||w|$ it is just a second number.",
+    "The image in step 4"
+   ],
+   [
+    "$\\arg z$",
+    "The angle of $z$, seen from the positive real axis. It is known only up to full turns.",
+    "Lengths and angles in step 2"
+   ],
+   [
+    "$|z|$",
+    "The length of $z$, its distance from 0.",
+    "Lengths and angles in step 2"
+   ]
+  ],
+  "example": {
+   "q": "Where does $f(z)=z^2$ take the upright line $\\operatorname{Re}z=1$?",
+   "lines": [
+    [
+     "$z=1+iy$",
+     "Every point of the line, with one real number $y$."
+    ],
+    [
+     "$w=(1+iy)^2=1+2iy-y^2$",
+     "Multiplied out, and $i^2=-1$."
+    ],
+    [
+     "$u=1-y^2,\\quad v=2y$",
+     "The parts without and with $i$."
+    ],
+    [
+     "$y=\\dfrac v2$",
+     "Solved the simpler one for $y$, to get rid of it."
+    ],
+    [
+     "$u=1-\\dfrac{v^2}4$",
+     "Put it into the other. This is a parabola that opens to the left, and since $y$ takes every real value, we get all of it."
+    ]
+   ],
+   "check": "The point $1+2i$ goes to $-3+4i$, and indeed $1-\\frac{4^2}4=-3$."
+  },
+  "slip": "In step 3, squaring the parts one by one and losing $2ixy$. Check with lengths: $1+i$ has the length $\\sqrt2$, so its square must have the length 2. It is $2i$, not $1+i^2=0$.",
+  "which": {
+   "q": "A quarter of a round disc has its corner at 0 and its straight edges along the positive real and the positive imaginary axis. Its radius is 1. Which region do you get if every point $z$ goes to $z^3$?",
+   "not": [
+    "holomorphic",
+    "complex-exp-log"
+   ],
+   "because": "A rule and a region are given, and you ask only where the points go. No derivative is needed, and you go forward, so you don't have to choose among several answers as with a logarithm."
+  },
+  "paper": [
+   "Describe in words what $f(z)=2iz+1$ does to the plane. Where do 0, 1 and $i$ go?",
+   "Where does $w=z+\\frac4z$ take the circle $|z|=2$?",
+   "Prove that $f(z)=\\frac{z-i}{z+i}$ takes the real axis into the circle $|w|=1$ and every point above the axis into the inside of it."
+  ]
+ },
+ "holomorphic": {
+  "when": "You are asked whether or where a function of $z$ has a derivative. Or its real part is given and its imaginary part is wanted.",
+  "eq": [
+   "$f'(z)=\\lim_{h\\to0}\\dfrac{f(z+h)-f(z)}h$",
+   "$u_x=v_y,\\quad u_y=-v_x$",
+   "$f'=u_x+iv_x$"
+  ],
+  "say": "The slope must come out the same from every direction, and that ties the two parts of the function together.",
+  "reason": "In the limit, $h$ is a complex number and may come to 0 from any side. If $h$ is real, only $x$ changes, and you get $u_x+iv_x$. If $h=ik$ with real $k$, only $y$ changes, and you get $\\frac1i(u_y+iv_y)=v_y-iu_y$. A derivative exists only if both are the same number, so their real parts agree, $u_x=v_y$, and their imaginary parts too, $v_x=-u_y$.",
+  "steps": [
+   "Write $f$ as $u+iv$, with $u$ and $v$ real functions of $x$ and $y$. Then you can use ordinary partial derivatives.",
+   "Work out $u_x$, $u_y$, $v_x$ and $v_y$.",
+   "Set $u_x=v_y$ and $u_y=-v_x$, and find all points where both hold. Only there can a derivative exist.",
+   "Check that the four partial derivatives are continuous near these points. Then the two equations are enough: near the point $f$ really is a turn and a stretch.",
+   "Read off $f'=u_x+iv_x$.",
+   "Call $f$ holomorphic at a point only if a derivative exists in a whole small disc around it, not just at the point or on a line."
+  ],
+  "symbols": [
+   [
+    "$h$",
+    "A complex step, from any direction in the plane. In real calculus it had only left and right.",
+    "The definition"
+   ],
+   [
+    "$u,v$",
+    "Real functions of $x$ and $y$: the two parts of $f$. The little letters in $u_x$ say which variable moves.",
+    "Splitting in step 1"
+   ],
+   [
+    "$f'(z)$",
+    "A complex number: how much $f$ turns and stretches a tiny patch at $z$. It isn't the slope of a graph.",
+    "Reading off in step 5"
+   ]
+  ],
+  "example": {
+   "q": "Where does $f(x+iy)=x^2+iy^2$ have a complex derivative, and where is it holomorphic?",
+   "lines": [
+    [
+     "$u=x^2,\\quad v=y^2$",
+     "The two real parts of $f$."
+    ],
+    [
+     "$u_x=2x,\\ \\ u_y=0,\\ \\ v_x=0,\\ \\ v_y=2y$",
+     "The four partial derivatives."
+    ],
+    [
+     "$2x=2y,\\quad 0=-0$",
+     "The two equations. The second always holds."
+    ],
+    [
+     "$x=y$",
+     "Only points on this line can have a derivative. The partial derivatives are continuous, so all of them do."
+    ],
+    [
+     "$f'=u_x+iv_x=2x$",
+     "The derivative on the line."
+    ],
+    [
+     "Holomorphic nowhere",
+     "Every disc around a point of the line contains points that aren't on it."
+    ]
+   ],
+   "check": "At $z=1$, which isn't on the line, a real step gives the slope 2, and a step along $i$ gives 0. They differ, so there is no derivative there."
+  },
+  "slip": "In step 3, losing the minus sign in $u_y=-v_x$. Test your equations on $z^2$, where $u=x^2-y^2$ and $v=2xy$: $u_y=-2y$ and $v_x=2y$.",
+  "which": {
+   "q": "In a disc the limit of $\\frac{f(z+h)-f(z)}h$ exists at every point, and all values of $f$ are real numbers. Prove that $f$ is constant there.",
+   "not": [
+    "cauchy-theorem",
+    "complex-functions"
+   ],
+   "because": "The derivative from all directions is given and one of the two parts is 0, so the equations between the parts make every slope 0. There is no loop, and no bound on the whole plane. You aren't asked where points go."
+  },
+  "paper": [
+   "Show with $u$ and $v$ that $e^x(\\cos y+i\\sin y)$ has a complex derivative everywhere, and find it.",
+   "$u=x^3-3xy^2+2y$ is the real part of a holomorphic function. Find its imaginary part, and write the function with $z$ alone.",
+   "Let $f(x+iy)=\\sqrt{|xy|}$. Show that the two equations hold at 0, but that $f$ has no complex derivative there. Which condition is missing?"
+  ]
+ },
+ "complex-exp-log": {
+  "when": "The unknown stands in an exponent and may be complex, or there is a logarithm, a root or a power of a complex number. The question “how many answers?” is a sign too.",
+  "eq": [
+   "$e^{x+iy}=e^x(\\cos y+i\\sin y)$",
+   "$\\log z=\\ln|z|+i(\\theta+2\\pi k),\\ k\\in\\mathbb Z$",
+   "$z^a=e^{a\\log z}$"
+  ],
+  "say": "The logarithm gives the size as its real part and the angle as its imaginary part, and an angle is known only up to full turns.",
+  "reason": "Follow $e^{iy}$ as the real number $y$ grows, like a clock. It starts at 1. Its rate of change is $i$ times itself (we assume that the rule for $e^{ax}$ holds for $a=i$ too), so it always moves at a right angle to its own direction. So its length stays 1, and its speed is 1. So it walks around the unit circle, and after the time $y$ it has the angle $y$. After $2\\pi$ it is back, so $e^z$ repeats, and going backward from a point you find the same place on the circle at infinitely many times.",
+  "steps": [
+   "Write the number you take the logarithm of as length and angle, because these two are what $e^z$ controls.",
+   "The real part of the logarithm is the ordinary $\\ln$ of the length.",
+   "The imaginary part is the angle in radians, plus $2\\pi k$ for every whole $k$. Leaving out the others loses solutions.",
+   "If only one value is wanted, take the angle above $-\\pi$ and up to $\\pi$. That is the principal value, and it jumps across the negative real axis.",
+   "For a power $z^a$ multiply the logarithm by $a$, and only then put it into $e$. The $2\\pi k$ goes through this too."
+  ],
+  "symbols": [
+   [
+    "$\\log z$ and $\\ln$",
+    "$\\ln$ takes a positive real number and has one value. $\\log z$ takes any complex number except 0 and has infinitely many.",
+    "The real part in step 2"
+   ],
+   [
+    "$k$",
+    "Any whole number, also negative. It counts full turns.",
+    "The angle in step 3"
+   ],
+   [
+    "$\\theta$",
+    "One angle of $z$ in radians. Any one will do to begin with.",
+    "Length and angle in step 1"
+   ],
+   [
+    "branch, cut",
+    "A branch is one choice of angle for each point. A cut is the line where this choice has to jump.",
+    "One value in step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find all values of $i^i$.",
+   "lines": [
+    [
+     "$|i|=1,\\quad \\theta=\\dfrac\\pi2$",
+     "$i$ lies on the unit circle, straight up."
+    ],
+    [
+     "$\\log i=\\ln1+i\\left(\\dfrac\\pi2+2\\pi k\\right)$",
+     "The length gives the real part, all angles give the imaginary part."
+    ],
+    [
+     "$\\log i=i\\left(\\dfrac\\pi2+2\\pi k\\right)$",
+     "$\\ln1=0$."
+    ],
+    [
+     "$i\\log i=-\\left(\\dfrac\\pi2+2\\pi k\\right)$",
+     "Times the exponent $i$, and $i\\cdot i=-1$."
+    ],
+    [
+     "$i^i=e^{-\\pi/2-2\\pi k},\\quad k\\in\\mathbb Z$",
+     "Put into $e$. For $k=0$ this is the principal value, about $0.208$."
+    ]
+   ],
+   "check": "All values are real, and that fits: the logarithm was purely imaginary, and times $i$ it is real. Backward, $\\ln0.208\\approx-1.57=-\\frac\\pi2$."
+  },
+  "slip": "In step 4, using $\\log(zw)=\\log z+\\log w$ for principal values. For $z=w=-1$ the right side is $2\\pi i$, but the principal value of $\\log1$ is 0. After adding angles, look whether the sum has left the range from $-\\pi$ to $\\pi$.",
+  "which": {
+   "q": "For real $x$, $\\cos x$ is never larger than 1. Which complex numbers $z$ have $\\cos z=3$? Find all.",
+   "not": [
+    "complex-functions",
+    "holomorphic"
+   ],
+   "because": "The value is given and you go back to $z$. Since $\\cos z=\\frac{e^{iz}+e^{-iz}}2$, the unknown is in an exponent, and the full turns give infinitely many answers. You aren't asked where a point goes, nor for a slope."
+  },
+  "paper": [
+   "Find all solutions of $e^z=-5$.",
+   "Find all values of $(1+i)^i$, and the principal value.",
+   "Take the principal value of the logarithm. At which points $z$ is $\\log(z^2+1)$ not defined or not continuous?"
+  ]
+ },
+ "contour-integrals": {
+  "when": "You see $\\int f(z)\\,dz$ together with a path in the plane: a segment, an arc, a circle.",
+  "eq": [
+   "$\\displaystyle\\int_\\gamma f\\,dz=\\int_a^bf(z(t))\\,z'(t)\\,dt$",
+   "$\\displaystyle\\int_\\gamma F'(z)\\,dz=F(\\text{end})-F(\\text{start})$",
+   "$\\left|\\displaystyle\\int_\\gamma f\\,dz\\right|\\le ML$"
+  ],
+  "say": "Walk along the path, multiply the value of the function by each small step, and add everything up.",
+  "reason": "Cut the path into small steps $\\Delta z$, multiply each by the value of $f$ there, and add. If $z(t)$ says where you are at the time $t$, a step in a short time is about $z'(t)\\,\\Delta t$, and that gives the first formula. If $f=F'$, each product is about the change of $F$ over that step, and all changes together are the change from start to end. And if $|f|\\le M$, a path of length $L$ can't collect more than $ML$.",
+  "steps": [
+   "Look for an $F$ with $F'=f$ that is holomorphic along the whole path. Then you need only the two ends, whatever the path does.",
+   "If there is none, write the path as $z(t)$ with a real time $t$, and check that it runs in the right direction.",
+   "Work out $z'(t)$. It is the direction and speed of the walk, and it carries the $i$.",
+   "Replace everything: $z$ by $z(t)$, $\\bar z$ by its conjugate, $dz$ by $z'(t)\\,dt$. No $z$ may be left.",
+   "Integrate over $t$, real and imaginary part each as usual.",
+   "Compare the size with $ML$. A larger result must be wrong."
+  ],
+  "symbols": [
+   [
+    "$dz$",
+    "A small step in the plane, a complex number with a direction. $dx$ goes only to the right or left.",
+    "Replacing in step 4"
+   ],
+   [
+    "$\\gamma$",
+    "The path. With $\\oint$ it is closed. Here it isn't an angle.",
+    "The path in step 2"
+   ],
+   [
+    "$t$",
+    "A real number, the time. Its limits are real, even if the path is complex.",
+    "The path in step 2"
+   ],
+   [
+    "$M,L$",
+    "$M$ is a bound for $|f|$ on the path, $L$ the length of the path. $L$ isn't a limit here.",
+    "The size in step 6"
+   ]
+  ],
+  "example": {
+   "q": "Integrate $\\bar z$ from 0 to $1+i$, once along the straight segment, and once first to 1 and then straight up. Are the results equal?",
+   "lines": [
+    [
+     "$z=(1+i)t,\\ \\ dz=(1+i)\\,dt,\\ \\ 0\\le t\\le1$",
+     "The straight way. $\\bar z$ has no antiderivative, so we need the path."
+    ],
+    [
+     "$\\displaystyle\\int_0^1(1-i)t\\,(1+i)\\,dt=\\int_0^12t\\,dt=1$",
+     "$\\bar z=(1-i)t$, because $t$ is real, and $(1-i)(1+i)=2$."
+    ],
+    [
+     "$\\displaystyle\\int_0^1t\\,dt=\\frac12$",
+     "The other way, first piece: $z=t$, $dz=dt$."
+    ],
+    [
+     "$\\displaystyle\\int_0^1(1-it)\\,i\\,dt=\\int_0^1(i+t)\\,dt=\\frac12+i$",
+     "Second piece: $z=1+it$, so $dz=i\\,dt$ and $\\bar z=1-it$."
+    ],
+    [
+     "$\\dfrac12+\\dfrac12+i=1+i\\ne1$",
+     "Pieces of a path add up. The results differ, so for $\\bar z$ the path matters."
+    ]
+   ],
+   "check": "Both fit under $ML$ with $M=\\sqrt2$: the lengths are $\\sqrt2$ and 2, so the bounds are $2$ and about $2.83$, and the sizes are $1$ and about $1.41$."
+  },
+  "slip": "In step 1, using $F=\\log z$ for $\\oint\\frac{dz}z$ around 0. Start and end are the same point, so you would get 0, but the true value is $2\\pi i$. The logarithm jumps somewhere on every such loop. Ask whether one $F$ works on the whole path, without a jump.",
+  "which": {
+   "q": "Integrate $|z|\\,dz$ from $-1$ to 1 along the upper half of the unit circle.",
+   "not": [
+    "cauchy-theorem",
+    "residues"
+   ],
+   "because": "The path is open, and $|z|$ isn't holomorphic, so you must walk along the path itself. The other two need a closed loop and a function that is holomorphic except at a few holes."
+  },
+  "paper": [
+   "Integrate $z^2$ from 0 to $1+i$. Why don't you have to know the path?",
+   "Integrate $\\operatorname{Re}z$ once around the unit circle, against the clock.",
+   "Let $\\gamma_R$ be the upper half of the circle $|z|=R$. Prove that $\\int_{\\gamma_R}\\frac{e^{iz}}{z^2+1}\\,dz$ goes to 0 as $R$ grows without bound."
+  ]
+ },
+ "cauchy-theorem": {
+  "when": "There is a closed loop and a function that is holomorphic on it and inside, or only fails where a factor such as $z-a$ is 0 below the line. Or you know a function on a loop or on the whole plane and must say something about all its values.",
+  "eq": [
+   "$\\displaystyle\\oint f(z)\\,dz=0$",
+   "$f(a)=\\dfrac1{2\\pi i}\\displaystyle\\oint\\dfrac{f(z)}{z-a}\\,dz$",
+   "$f^{(n)}(a)=\\dfrac{n!}{2\\pi i}\\displaystyle\\oint\\dfrac{f(z)}{(z-a)^{n+1}}\\,dz$"
+  ],
+  "say": "If a function is holomorphic on a loop and everywhere inside it, its loop integral is zero, and its values on the loop fix every value inside.",
+  "reason": "With Green's theorem the loop integral becomes a double integral of $u_x-v_y$ and $u_y+v_x$, and both are 0 for a holomorphic function. (Green asks for continuous partial derivatives. A longer proof shows that you don't have to assume this.) Now $\\frac{f(z)}{z-a}$ fails only at $a$, so the loop may shrink to a tiny circle around $a$ without changing the integral, since nothing goes wrong in between. There $f(z)$ is nearly $f(a)$, and $\\oint\\frac{dz}{z-a}=2\\pi i$, so the integral is $2\\pi i\\,f(a)$. The last formula comes from taking the derivative of the second in $a$, again and again.",
+  "steps": [
+   "Check that the loop is closed, doesn't cross itself and runs once against the clock. The other direction changes the sign.",
+   "Find every point where the function fails, and mark which ones are inside. Those outside don't matter.",
+   "None inside: the integral is 0, and you are done.",
+   "One inside, at $a$: write the function as $\\frac{g(z)}{(z-a)^{n+1}}$. Everything that is fine inside the loop goes into $g$.",
+   "Without a power, so $n=0$, the result is $2\\pi i\\,g(a)$. With $n\\ge1$ take the $n$-th derivative of $g$ at $a$, times $\\frac{2\\pi i}{n!}$.",
+   "Several inside: put a small circle around each, use the steps above for each, and add."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "One fixed point inside the loop. The variable $z$ runs around on the loop.",
+    "The hole in step 4"
+   ],
+   [
+    "$f$ or $g$",
+    "In the second formula only the top part, which is holomorphic inside. It isn't everything under the integral sign.",
+    "Splitting in step 4"
+   ],
+   [
+    "$n$",
+    "The number of derivatives. The power below is one more, $n+1$.",
+    "The power in step 5"
+   ],
+   [
+    "$f^{(n)}$",
+    "The $n$-th derivative, not a power.",
+    "The power in step 5"
+   ]
+  ],
+  "example": {
+   "q": "Work out $\\displaystyle\\oint\\frac{\\cos z}{z(z-4)}\\,dz$ once around the circle $|z|=2$, against the clock.",
+   "lines": [
+    [
+     "$z=0,\\quad z=4$",
+     "The function fails where the bottom is 0."
+    ],
+    [
+     "Only $z=0$ lies inside",
+     "The point 4 is farther from 0 than 2, so it doesn't matter."
+    ],
+    [
+     "$\\dfrac{\\cos z}{z(z-4)}=\\dfrac{g(z)}{z-0},\\quad g(z)=\\dfrac{\\cos z}{z-4}$",
+     "All that is fine inside the loop goes into $g$."
+    ],
+    [
+     "$g(0)=\\dfrac1{-4}=-\\dfrac14$",
+     "The formula needs $g$ only at the hole."
+    ],
+    [
+     "$2\\pi i\\cdot\\left(-\\dfrac14\\right)=-\\dfrac{\\pi i}2$",
+     "$2\\pi i$ times this value."
+    ]
+   ],
+   "check": "Close to 0 the function is nearly $-\\frac1{4z}$, and going around $\\frac1z$ gives $2\\pi i$. That leads to the same number."
+  },
+  "slip": "In step 5, using $g(a)$ although the bottom has a power. $\\oint\\frac{e^{2z}}{z^2}\\,dz$ around 0 needs $g'(0)=2$, not $g(0)=1$. Read the power below, take 1 off, and that is how many derivatives you need.",
+  "which": {
+   "q": "$f$ has a complex derivative everywhere in the plane, and on the circle $|z|=1$ it always has the value 3. What is $f\\left(\\frac12\\right)$?",
+   "not": [
+    "contour-integrals",
+    "residues"
+   ],
+   "because": "You know a holomorphic function on a loop and want a value inside. No integral along a path is asked for, and there is no hole that could leave a residue."
+  },
+  "paper": [
+   "Work out $\\oint\\frac{\\sin z}{z-3}\\,dz$ once around $|z|=1$, and then once around $|z|=4$, both against the clock.",
+   "Work out $\\oint\\frac{e^{3z}}{(z-1)^3}\\,dz$ once around $|z|=2$, against the clock.",
+   "Suppose a polynomial $p$ that isn't constant is never 0. Look at $\\frac1{p(z)}$ and prove that this is impossible."
+  ]
+ },
+ "laurent": {
+  "when": "You are asked for a series around a hole or in a ring, or for the kind of a hole.",
+  "eq": [
+   "$f(z)=\\displaystyle\\sum_{n=-\\infty}^\\infty c_n(z-a)^n$",
+   "$c_n=\\dfrac1{2\\pi i}\\displaystyle\\oint\\dfrac{f(s)}{(s-a)^{n+1}}\\,ds$",
+   "$\\dfrac1{1-q}=1+q+q^2+\\dots,\\ |q|<1$"
+  ],
+  "say": "A function that is holomorphic in a ring is a power series there, and this series may also have negative powers.",
+  "reason": "Cut the ring open, and Cauchy's formula gives $f(z)$ as an integral of $\\frac{f(s)}{s-z}$ over the outer circle minus one over the inner circle. On the outer circle $s$ is farther from $a$ than $z$ is, so $\\frac1{s-z}$ is a geometric series in positive powers of $z-a$. On the inner circle $s$ is nearer, so you factor out $z-a$ instead, and negative powers appear. The series converge uniformly on the circles, so sum and integral may be swapped, and the integrals are the $c_n$.",
+  "steps": [
+   "Mark the center $a$ and all points where $f$ fails. They cut the plane into a disc and rings, and each has its own series.",
+   "Split $f$ into simple fractions, or use a series you know. You need only a few basic ones.",
+   "For each fraction, factor out whichever is larger in your ring, so that the rest is $\\frac1{1-q}$ with $|q|<1$. Otherwise the series diverges.",
+   "Write out the geometric series and collect equal powers.",
+   "To name the hole at $a$, use the ring right next to it. No negative powers: it can be filled. The lowest power is $-m$: a pole of order $m$. Endlessly many negative powers: essential."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The center of the ring. It may be a hole, but it doesn't have to be.",
+    "Marking in step 1"
+   ],
+   [
+    "$n$",
+    "The power, and here it may be negative. In a Taylor series it starts at 0.",
+    "Collecting in step 4"
+   ],
+   [
+    "$c_n$",
+    "The number in front of $(z-a)^n$. In a Taylor series it is $\\frac{f^{(n)}(a)}{n!}$. At a hole that makes no sense, because $f(a)$ is missing.",
+    "Collecting in step 4"
+   ],
+   [
+    "$q$",
+    "Whatever stands in the place of the ratio, such as $\\frac z3$ or $\\frac1z$. Its size decides which form is allowed.",
+    "Factoring in step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find the series of $f(z)=\\dfrac1{(z-1)(z-3)}$ in powers of $z$ for $1<|z|<3$.",
+   "lines": [
+    [
+     "$f(z)=\\dfrac12\\left(\\dfrac1{z-3}-\\dfrac1{z-1}\\right)$",
+     "Simple fractions. Now each part has only one bad point."
+    ],
+    [
+     "$\\dfrac1{z-3}=-\\dfrac13\\cdot\\dfrac1{1-\\frac z3}=-\\dfrac13\\left(1+\\dfrac z3+\\dfrac{z^2}9+\\dots\\right)$",
+     "Here $|z|<3$, so 3 is larger and is factored out."
+    ],
+    [
+     "$\\dfrac1{z-1}=\\dfrac1z\\cdot\\dfrac1{1-\\frac1z}=\\dfrac1z+\\dfrac1{z^2}+\\dfrac1{z^3}+\\dots$",
+     "Here $|z|>1$, so $z$ is larger and is factored out."
+    ],
+    [
+     "$f(z)=\\dots-\\dfrac1{2z^2}-\\dfrac1{2z}-\\dfrac16-\\dfrac z{18}-\\dfrac{z^2}{54}-\\dots$",
+     "Put both in and multiplied by $\\frac12$ and $-\\frac12$."
+    ]
+   ],
+   "check": "At $z=2$ the function is $\\frac1{1\\cdot(-1)}=-1$. The negative powers give $-\\frac12\\left(\\frac12+\\frac14+\\dots\\right)=-\\frac12$, and the others $-\\frac16\\cdot\\frac1{1-\\frac23}=-\\frac12$. Together $-1$."
+  },
+  "slip": "In step 5, naming a hole from the wrong ring. The series in the example has endlessly many negative powers, but $f$ has no hole at 0 at all. Its ring starts at $|z|=1$ and doesn't touch 0. Ask whether your series holds right up to the hole.",
+  "which": {
+   "q": "$f(z)=z^2\\sin\\frac1z$ has no value at 0. Can you choose one so that $f$ becomes holomorphic there?",
+   "not": [
+    "residues",
+    "cauchy-theorem"
+   ],
+   "because": "The question is what kind of hole there is, and the powers of $z$ around 0 tell you. A single residue doesn't settle that, and Cauchy's theorem assumes that there is no hole in the first place."
+  },
+  "paper": [
+   "Write the series of $\\frac{e^z}{z^3}$ around 0. What are its negative powers, and which kind of hole is it?",
+   "Find the series of $\\frac1{z(z-1)}$ in powers of $z$, once for $0<|z|<1$ and once for $|z|>1$.",
+   "$\\frac z{e^z-1}$ gets the value 1 at 0. Find the radius of convergence of its Taylor series around 0 without working out coefficients, and explain."
+  ]
+ },
+ "residues": {
+  "when": "A loop goes around one or several holes. Or a real integral, often over the whole line or over a full turn of an angle, resists the usual ways.",
+  "eq": [
+   "$\\displaystyle\\oint f\\,dz=2\\pi i\\sum\\operatorname{Res}$",
+   "$\\text{simple pole: }\\operatorname{Res}_a f=\\lim_{z\\to a}(z-a)f(z)$",
+   "$\\text{order }m:\\ \\dfrac1{(m-1)!}\\lim_{z\\to a}\\dfrac{d^{m-1}}{dz^{m-1}}\\left[(z-a)^mf(z)\\right]$"
+  ],
+  "say": "A loop integral is two pi i times the sum of the residues at the holes inside.",
+  "reason": "By Cauchy's theorem the loop may shrink to small circles, one around each hole, because between them nothing goes wrong. Near a hole, integrate the Laurent series term by term. Every $(z-a)^n$ with $n\\ne-1$ is the derivative of $\\frac{(z-a)^{n+1}}{n+1}$, so it gives 0 around a closed circle. Only $\\frac c{z-a}$ is left. It gives $2\\pi i\\,c$, and this $c$ is the residue.",
+  "steps": [
+   "For a real integral, choose a complex function and a closed loop that contains the real part you want. For the whole line, add a large half circle.",
+   "Find all holes and keep only those inside the loop. The others contribute nothing.",
+   "Find the order of each pole, because the formula depends on it.",
+   "Work out each residue: multiply by $(z-a)$, cancel it, and put in $a$. For order 2 multiply by $(z-a)^2$ and take one derivative before putting in $a$.",
+   "Add the residues and multiply by $2\\pi i$.",
+   "Show that the part you added goes to 0, with length times largest size. Only then is the result the real integral."
+  ],
+  "symbols": [
+   [
+    "$\\operatorname{Res}$",
+    "One complex number for each hole: the coefficient $c_{-1}$ of the Laurent series there.",
+    "The residues in step 4"
+   ],
+   [
+    "$R$",
+    "The radius of the large half circle. It grows without bound. It isn't a residue.",
+    "The added part in step 6"
+   ],
+   [
+    "$m$",
+    "The order of the pole: how many factors $z-a$ stand below after all cancelling.",
+    "The order in step 3"
+   ],
+   [
+    "$a$",
+    "A hole, a complex point. In a real integral it was an end of the interval.",
+    "The holes in step 2"
+   ]
+  ],
+  "example": {
+   "q": "Work out $\\displaystyle\\int_{-\\infty}^\\infty\\frac{dx}{(x^2+1)(x^2+4)}$.",
+   "lines": [
+    [
+     "$f(z)=\\dfrac1{(z^2+1)(z^2+4)}$",
+     "Closed the segment from $-R$ to $R$ with the upper half circle of radius $R>2$, against the clock."
+    ],
+    [
+     "$z=i,\\quad z=2i$",
+     "The poles are $\\pm i$ and $\\pm2i$. Only these two lie above the axis, and each is simple."
+    ],
+    [
+     "$\\operatorname{Res}_{i}f=\\dfrac1{2i\\cdot(i^2+4)}=\\dfrac1{6i}$",
+     "Cancelled $z-i$ in $z^2+1=(z-i)(z+i)$ and put in $i$."
+    ],
+    [
+     "$\\operatorname{Res}_{2i}f=\\dfrac1{((2i)^2+1)\\cdot4i}=-\\dfrac1{12i}$",
+     "Cancelled $z-2i$ in $z^2+4$ and put in $2i$."
+    ],
+    [
+     "$2\\pi i\\left(\\dfrac1{6i}-\\dfrac1{12i}\\right)=\\dfrac\\pi6$",
+     "The whole loop."
+    ],
+    [
+     "$\\dfrac{\\pi R}{(R^2-1)(R^2-4)}\\to0$",
+     "Length of the half circle times the largest size of $f$ on it. So it adds nothing in the end, and the real integral is $\\dfrac\\pi6$."
+    ]
+   ],
+   "check": "The function is positive and at most $\\frac14\\cdot\\frac1{1+x^2}$, so the integral lies between 0 and $\\frac\\pi4$. And $\\frac\\pi6$ is real and lies there."
+  },
+  "slip": "In step 4, using the formula for a simple pole at a double one. For $\\frac1{(z^2+1)^2}$ at $i$ you multiply by $z-i$, and a factor $z-i$ is still below, so the limit is infinite. That is the sign that the order is higher.",
+  "which": {
+   "q": "Work out $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{2+\\cos\\theta}$.",
+   "not": [
+    "contour-integrals",
+    "complex-exp-log"
+   ],
+   "because": "With $z=e^{i\\theta}$ this is a loop around the unit circle, and the new function has a hole inside. Walking along the path leads you back to the same real integral, and the exponential only gives the change of variable, not the value."
+  },
+  "paper": [
+   "Find the residues of $\\frac{z+1}{z(z-2)}$ at both holes. Then work out its integral around $|z|=1$ and around $|z|=3$, against the clock.",
+   "Work out $\\displaystyle\\int_{-\\infty}^\\infty\\frac{dx}{(x^2+1)^2}$.",
+   "Work out $\\displaystyle\\int_{-\\infty}^\\infty\\frac{\\cos x}{x^2+4}\\,dx$. Use $e^{iz}$ in place of $\\cos z$, and explain why."
+  ]
+ },
+ "conformal": {
+  "when": "You look for a function that turns one region into another, or a problem about heat or flow in an awkward region would be easy in a disc or a half plane. Questions about angles between curves belong here too.",
+  "eq": [
+   "$f'(z_0)\\ne0\\ \\Rightarrow\\ \\text{angles at }z_0\\text{ are kept}$",
+   "$w=\\dfrac{az+b}{cz+d},\\quad ad-bc\\ne0$"
+  ],
+  "say": "Where the derivative isn't zero, the map turns every direction by the same angle, so angles between curves stay as they are.",
+  "reason": "Close to $z_0$, $f(z_0+h)$ is nearly $f(z_0)+f'(z_0)\\,h$. So each tiny step $h$ is multiplied by the same number, and that turns every direction by the same angle, if the number isn't 0. The angle between two directions can't change then. Steady temperatures survive such maps as well: near each point they are the real part of a holomorphic function, and a holomorphic function of a holomorphic function is holomorphic again.",
+  "steps": [
+   "Sketch both regions, with their corners and edges. The shape tells you which map to try.",
+   "Choose a basic map: a power opens or closes a wedge with its corner at 0, $e^z$ turns a strip into a wedge or half plane, and $\\frac{az+b}{cz+d}$ takes circles and lines to circles and lines.",
+   "Go in steps by way of the upper half plane. Several easy maps in a row are one map.",
+   "Check that $f'\\ne0$ inside and that no two points land on the same place. The first alone isn't enough.",
+   "Test points of the edge and one point inside. The edge says where the border goes, the inner point says to which side.",
+   "Solve the problem in the easy region, and carry the answer back by putting $f(z)$ in for $w$."
+  ],
+  "symbols": [
+   [
+    "$f'(z_0)$",
+    "One complex number. Its angle says how far tiny steps are turned, its length how much they are stretched.",
+    "The check in step 4"
+   ],
+   [
+    "$a,b,c,d$",
+    "Four complex numbers. Here $a$ isn't a center or a hole. If $ad-bc=0$, everything lands on one point.",
+    "The basic maps in step 2"
+   ],
+   [
+    "$w$",
+    "The point in the new region. In a chain, the output of one map is the input of the next.",
+    "The chain in step 3"
+   ],
+   [
+    "$z_0$",
+    "The point where you look at the angle. The statement is about its near neighborhood only.",
+    "The check in step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find a map that keeps angles and takes the quarter plane $x>0,\\ y>0$ one to one onto the disc $|w|<1$.",
+   "lines": [
+    [
+     "$s=z^2$",
+     "Squaring doubles the angle at 0. The angles from $0°$ to $90°$ become $0°$ to $180°$, so we get the upper half plane."
+    ],
+    [
+     "$|s-i|<|s+i|$",
+     "True exactly for the points above the real axis, because they are nearer to $i$ than to $-i$."
+    ],
+    [
+     "$w=\\dfrac{s-i}{s+i}$",
+     "So this has a length below 1 exactly there. It can be solved for $s$ if $w\\ne1$, so it is one to one and reaches the whole disc."
+    ],
+    [
+     "$w=\\dfrac{z^2-i}{z^2+i}$",
+     "Both maps in a row."
+    ],
+    [
+     "$\\dfrac{dw}{dz}=\\dfrac{4iz}{(z^2+i)^2}\\ne0$",
+     "It would be 0 only at $z=0$, and that is a corner of the edge, not inside. So angles are kept."
+    ]
+   ],
+   "check": "On the edge, $z=1$ goes to $\\frac{1-i}{1+i}=-i$, with length 1. Inside, $z=\\frac{1+i}{\\sqrt2}$ has $z^2=i$ and goes to 0, the center."
+  },
+  "slip": "In step 4, checking only the derivative. Take a wedge of $270°$ at 0, with the directions from $0°$ to $270°$. $z^2$ has no zero slope inside, but $1+i$ and $-1-i$ are both in it and have the same square. Ask whether the new angle is more than a full turn.",
+  "which": {
+   "q": "A wedge lies between the directions $0°$ and $60°$, with its corner at 0. Find a holomorphic function that takes it one to one onto the inside of the unit circle.",
+   "not": [
+    "complex-functions",
+    "complex-exp-log"
+   ],
+   "because": "Both regions are given and the function is wanted. When you study a function as a map, it is the other way around: the function is given. And the exponential opens strips, not wedges with a corner."
+  },
+  "paper": [
+   "By which angle does $f(z)=z^3$ turn tiny steps at $z=1+i$, and by which factor does it stretch them?",
+   "Find the map $w=\\frac{az+b}{cz+d}$ that takes $1$ to $0$, $i$ to $1$, and $-1$ to infinity.",
+   "The edge of the upper half plane is kept at 0 degrees for $x>0$ and at 100 degrees for $x<0$. Find a bounded steady temperature inside. Then use it to solve the same problem in the quarter plane $x>0,\\ y>0$, with 0 degrees on the edge along the $x$-axis and 100 degrees on the other edge."
+  ]
+ }
+}

@@ -1,0 +1,488 @@
+{
+ "matrices": {
+  "when": "You have several equations with several unknowns, or a table of numbers to multiply. You are asked for all solutions, or whether there are any.",
+  "eq": [
+   "$A\\mathbf x=\\mathbf b$",
+   "$(AB)_{ij}=\\sum_k a_{ik}b_{kj}$"
+  ],
+  "say": "Leave out the letters, make zeros below each pivot, and then solve from the last row upward.",
+  "reason": "Each row is one equation with the letters left out, and adding a multiple of one row to another adds equal amounts to both sides. You can undo each row step, so the solutions stay exactly the same. The product rule comes from equations too: one row of $A$ times the column $\\mathbf x$ is the left side of one equation. And $AB$ is built so that $(AB)\\mathbf x=A(B\\mathbf x)$, which means: first do $B$, then do $A$.",
+  "steps": [
+   "Write only the numbers in a table: one row for each equation, one column for each unknown, and the right sides last. Put 0 for a missing letter, so that the columns keep their meaning.",
+   "Choose a pivot: the first number in a row that isn't 0. If there is a 0 where you need it, swap rows, because the order of the equations doesn't matter.",
+   "Take multiples of the pivot row from the rows below, so that zeros appear under the pivot. That removes one unknown from those equations.",
+   "Go one row down and repeat, until the numbers look like stairs. Now the last row has the fewest unknowns.",
+   "Read the result. A row $(0\\ \\ 0\\ \\ 0\\mid5)$ means no solution. If there is no such row, a column without a pivot means that its unknown is free, so there are endless solutions.",
+   "Solve from the bottom up, because each row then has only one new unknown. A free unknown keeps its letter."
+  ],
+  "symbols": [
+   [
+    "$A$",
+    "A whole table of numbers, not one number. The order counts: $AB$ and $BA$ are usually different",
+    "Step 1"
+   ],
+   [
+    "$a_{ij}$",
+    "The number in row $i$ and column $j$. Here $i$ only counts, and it isn't the root of $-1$. For the number in row $i$, column $j$ of $AB$, go along row $i$ of $A$ and down column $j$ of $B$, multiply the partners and add",
+    "The rule for $AB$"
+   ],
+   [
+    "$\\mid$",
+    "The line that takes the place of the equals signs. The right sides stand after it",
+    "Steps 1 and 5"
+   ],
+   [
+    "$\\mathbf x,\\ \\mathbf b$",
+    "Columns of numbers: all the unknowns in one, and all the right sides in the other",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Solve $x+y+z=6$, $2x+3y+z=11$ and $x+2y+3z=14$.",
+   "lines": [
+    [
+     "$\\begin{pmatrix}1&1&1&\\mid&6\\\\2&3&1&\\mid&11\\\\1&2&3&\\mid&14\\end{pmatrix}$",
+     "Each row is one equation, and the columns are $x$, $y$, $z$ and the right side."
+    ],
+    [
+     "$\\begin{pmatrix}1&1&1&\\mid&6\\\\0&1&-1&\\mid&-1\\\\0&1&2&\\mid&8\\end{pmatrix}$",
+     "Take row 1 twice from row 2 and once from row 3. Now $x$ is only in the first equation."
+    ],
+    [
+     "$\\begin{pmatrix}1&1&1&\\mid&6\\\\0&1&-1&\\mid&-1\\\\0&0&3&\\mid&9\\end{pmatrix}$",
+     "Take row 2 from row 3. Now the last equation has only $z$."
+    ],
+    [
+     "$z=3$",
+     "The last row says $3z=9$."
+    ],
+    [
+     "$y=2$",
+     "The second row says $y-z=-1$, and $z$ is 3."
+    ],
+    [
+     "$x=1$",
+     "The first row says $x+y+z=6$, so $x=6-2-3$."
+    ]
+   ],
+   "check": "Test the equations you started with: $1+2+3=6$, $2+6+3=11$ and $1+4+9=14$."
+  },
+  "slip": "In step 3, the right side is forgotten when a row is changed. The whole row is one equation, so the last number gets the same treatment. Notice it by testing your numbers in all the first equations.",
+  "which": {
+   "q": "Find all numbers $x$, $y$, $z$ with $x+2y-z=3$ and $2x+5y+z=8$.",
+   "not": [
+    "matrix-inverse",
+    "vector-spaces"
+   ],
+   "because": "You want all solutions of a system, and elimination shows which unknown is free. An inverse needs as many equations as unknowns, and here there are 2 and 3. The solutions aren't a vector space, because $(0,0,0)$ doesn't fit."
+  },
+  "paper": [
+   "Find $\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}\\begin{pmatrix}4&-1\\\\2&5\\end{pmatrix}$. Then multiply in the other order and compare.",
+   "Solve $x+2y-z=2$, $2x+3y+z=9$ and $3x+y+2z=11$ by elimination.",
+   "For which numbers $k$ does the system $x+y+z=2$, $x+2y+3z=5$, $2x+3y+4z=k$ have solutions? Describe all of them."
+  ]
+ },
+ "matrix-inverse": {
+  "when": "You have a square matrix and want to go backward from the output to the input. Or you are asked if a matrix can be undone, or for a determinant.",
+  "eq": [
+   "$AA^{-1}=A^{-1}A=I$",
+   "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc$",
+   "$\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$ if $ad-bc\\ne0$"
+  ],
+  "say": "The inverse undoes a matrix, and it exists exactly when the determinant is not zero.",
+  "reason": "Multiply $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ by $\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$: you get $ad-bc$ twice on the diagonal and 0 elsewhere, so dividing by $ad-bc$ gives $I$. That number also says how many times bigger the matrix makes an area, with a minus sign if it flips the plane over. If it is 0, the plane is squashed onto a line or a point. Then different inputs land on the same output, and nobody can tell you the way back.",
+  "steps": [
+   "Check that the matrix is square. Otherwise no single matrix undoes it from both sides.",
+   "Find the determinant. If it is 0, stop, because there is no inverse. For a bigger matrix, make zeros below the diagonal and multiply the numbers on the diagonal. Adding a multiple of one row to another doesn't change the determinant, but each swap of two rows turns its sign.",
+   "For a 2 by 2 matrix use the formula: swap $a$ and $d$, turn the signs of $b$ and $c$, and divide by the determinant.",
+   "For a bigger one, write $(A\\mid I)$ and do row steps until the left half is $I$. Each row step is a multiplication by a matrix. All of them together turn $A$ into $I$, so together they are $A^{-1}$, and the right half collects them.",
+   "To solve $A\\mathbf x=\\mathbf b$, multiply from the left: $\\mathbf x=A^{-1}\\mathbf b$. The side matters, because $A^{-1}$ has to stand next to $A$ to cancel it.",
+   "Multiply $A$ by your inverse. You must get $I$, so you can always check yourself."
+  ],
+  "symbols": [
+   [
+    "$A^{-1}$",
+    "The matrix that undoes $A$. You can't write $\\frac1A$, because dividing by a table has no meaning",
+    "Steps 4 and 5"
+   ],
+   [
+    "$I$",
+    "The identity: 1 on the diagonal and 0 elsewhere. It changes nothing, like the number 1. It isn't the $i$ with $i^2=-1$",
+    "Steps 4 and 6"
+   ],
+   [
+    "$\\det A$",
+    "One number made from the whole matrix: how much areas or volumes grow",
+    "Step 2"
+   ],
+   [
+    "$a,\\ b,\\ c,\\ d$",
+    "The four numbers in the table, read row by row",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find the inverse of $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ with row steps.",
+   "lines": [
+    [
+     "$\\det A=1\\cdot4-2\\cdot3=-2$",
+     "It isn't 0, so there is an inverse, and it makes sense to go on."
+    ],
+    [
+     "$\\begin{pmatrix}1&2&\\mid&1&0\\\\3&4&\\mid&0&1\\end{pmatrix}$",
+     "Put $I$ next to $A$. It will record all the row steps."
+    ],
+    [
+     "$\\begin{pmatrix}1&2&\\mid&1&0\\\\0&-2&\\mid&-3&1\\end{pmatrix}$",
+     "Take row 1 three times from row 2, to get a 0 under the pivot."
+    ],
+    [
+     "$\\begin{pmatrix}1&0&\\mid&-2&1\\\\0&-2&\\mid&-3&1\\end{pmatrix}$",
+     "Add row 2 to row 1, to get a 0 above as well."
+    ],
+    [
+     "$\\begin{pmatrix}1&0&\\mid&-2&1\\\\0&1&\\mid&\\frac32&-\\frac12\\end{pmatrix}$",
+     "Divide row 2 by $-2$. The left half is now $I$."
+    ],
+    [
+     "$A^{-1}=\\begin{pmatrix}-2&1\\\\\\frac32&-\\frac12\\end{pmatrix}$",
+     "The right half holds all the steps together, and that is the inverse."
+    ]
+   ],
+   "check": "Multiply back. The first row of $AA^{-1}$ is $(-2+3,\\ 1-1)=(1,0)$, and the second is $(-6+6,\\ 3-2)=(0,1)$."
+  },
+  "slip": "In step 5, the sides or the order get mixed up: $(AB)^{-1}$ is written as $A^{-1}B^{-1}$. If you put on socks and then shoes, the shoes come off first. So it is $B^{-1}A^{-1}$. Notice it by multiplying with $AB$: neighbors have to cancel.",
+  "which": {
+   "q": "A code turns each pair $(x,y)$ into $(3x+2y,\\ 7x+5y)$. Find one rule that turns any coded pair back into the pair it came from.",
+   "not": [
+    "linear-maps",
+    "eigenvalues"
+   ],
+   "because": "Back, and for any pair, means undoing the table with the rows $(3,2)$ and $(7,5)$. In linear maps you find the table from what a map does, but here you already have it. Eigenvalues look for directions that a table only stretches, and nobody asks for those."
+  },
+  "paper": [
+   "Find the inverse of $\\begin{pmatrix}5&3\\\\3&2\\end{pmatrix}$, and use it to solve $5x+3y=1$, $3x+2y=4$.",
+   "Find $\\det\\begin{pmatrix}2&0&1\\\\1&3&2\\\\0&1&4\\end{pmatrix}$. Does this matrix have an inverse?",
+   "For which numbers $k$ does $\\begin{pmatrix}1&k&0\\\\k&1&k\\\\0&k&1\\end{pmatrix}$ have no inverse?"
+  ]
+ },
+ "vector-spaces": {
+  "when": "You are asked if a set is a subspace, if vectors are independent, what they span, or for a basis or the dimension.",
+  "eq": [
+   "$c_1v_1+c_2v_2+\\dots+c_nv_n$",
+   "Independent: $c_1v_1+\\dots+c_nv_n=0$ only when every $c_i=0$"
+  ],
+  "say": "Vectors are independent when none of them can be built from the others, and the dimension counts how many you really need.",
+  "reason": "Suppose $c_1v_1+c_2v_2+c_3v_3=0$ and $c_3$ isn't 0: then you can solve for $v_3$, so it is made of the others and brings no new direction. If the only way to get 0 is to take 0 of each, no vector can be solved for, so each one counts. To test this, you solve a system with the $c$'s as unknowns, so put the vectors in as columns and eliminate. A pivot in every column means that no $c$ is free, so all of them are 0.",
+  "steps": [
+   "To test a subspace, check that 0 is in it. Then check that sums and multiples of any two elements stay in it. Adding and scaling are all you may do in a vector space, so nothing else can lead you out.",
+   "To show that something is not a subspace, one example that leads out is enough.",
+   "To test if vectors are independent, make them the columns of a matrix and eliminate. Each column belongs to one unknown $c$.",
+   "Count the pivots. Each pivot is a direction that the vectors before it didn't have, so this number is the dimension of the span.",
+   "For a basis of the span, take the first vectors whose columns got a pivot, as they were at the start. Row steps change the columns, so don't take the new ones.",
+   "If a subspace is given by a condition, solve the condition. Each number that stays free gives one basis vector: set it to 1 and the other free ones to 0."
+  ],
+  "symbols": [
+   [
+    "$0$",
+    "Often the zero vector $(0,0,0)$, and not the number. For polynomials it is the polynomial that is 0 everywhere",
+    "Steps 1 and 3"
+   ],
+   [
+    "$v_1,\\ v_2$",
+    "Whole vectors. The small number is a name tag. In $(x_1,x_2)$ it marked the parts of one vector",
+    "Step 3"
+   ],
+   [
+    "$c_1,\\ c_2$",
+    "Ordinary numbers: how much of each vector you take",
+    "Step 3"
+   ],
+   [
+    "$\\text{span}$",
+    "Everything you can build from the vectors by adding and scaling",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Are $v_1=(1,2,0)$, $v_2=(0,1,1)$ and $v_3=(2,3,-1)$ independent? What is the dimension of their span?",
+   "lines": [
+    [
+     "$c_1v_1+c_2v_2+c_3v_3=0$",
+     "This is the question: can you get 0 without taking 0 of each?"
+    ],
+    [
+     "$\\begin{pmatrix}1&0&2\\\\2&1&3\\\\0&1&-1\\end{pmatrix}$",
+     "Put the vectors in as columns. The right sides are all 0 and stay 0, so you may leave them out."
+    ],
+    [
+     "$\\begin{pmatrix}1&0&2\\\\0&1&-1\\\\0&1&-1\\end{pmatrix}$",
+     "Take row 1 twice from row 2."
+    ],
+    [
+     "$\\begin{pmatrix}1&0&2\\\\0&1&-1\\\\0&0&0\\end{pmatrix}$",
+     "Take row 2 from row 3. The third column has no pivot, so $c_3$ is free."
+    ],
+    [
+     "$-2v_1+v_2+v_3=0$",
+     "Choose $c_3=1$. Row 2 gives $c_2=1$, and row 1 gives $c_1=-2$. So they are not independent."
+    ],
+    [
+     "The dimension is 2",
+     "There are two pivots. $v_1$ and $v_2$ are a basis of the span."
+    ]
+   ],
+   "check": "The line before the last says $v_3=2v_1-v_2$. Work it out: $(2,4,0)-(0,1,1)=(2,3,-1)$."
+  },
+  "slip": "In step 1, only one kind of number is tried. The points with $x\\ge0$ and $y\\ge0$ look fine for sums, but $-1$ times $(1,1)$ leaves the set. Always try a negative multiple too, and check that 0 is in the set.",
+  "which": {
+   "q": "Can every triple of numbers be built by adding multiples of $(1,1,0)$, $(0,1,1)$ and $(1,2,1)$?",
+   "not": [
+    "linear-maps",
+    "inner-products"
+   ],
+   "because": "Built by adding multiples asks what the vectors span, and whether one of them brings nothing new. No map is given that sends one vector to another, so it isn't about linear maps. Nothing is said about lengths, right angles or a closest point, so you don't need an inner product."
+  },
+  "paper": [
+   "Is the set of all $(x,y)$ with $x+y=1$ a subspace of the plane? Say why.",
+   "Are $(1,1,2)$, $(2,1,0)$ and $(0,1,3)$ independent?",
+   "Show that the polynomials $p$ of degree at most 3 with $p(1)=0$ are a subspace of all polynomials. Find a basis and the dimension."
+  ]
+ },
+ "linear-maps": {
+  "when": "You have a map between spaces, such as a turn, a mirror or a derivative. You want its matrix, or you ask what it sends to 0 and what it can reach.",
+  "eq": [
+   "$T(u+v)=T(u)+T(v)$ and $T(cv)=c\\,T(v)$",
+   "$A=\\begin{pmatrix}T(e_1)&T(e_2)&\\dots&T(e_n)\\end{pmatrix}$",
+   "$\\dim\\ker T+\\dim\\operatorname{im}T=n$ for $T$ from a space of dimension $n$"
+  ],
+  "say": "If you know where a linear map sends the basis vectors, you know everything. Those images are the columns of its matrix.",
+  "reason": "Every $v$ in the plane is $xe_1+ye_2$, and $T$ respects adding and scaling, so $T(v)=x\\,T(e_1)+y\\,T(e_2)$. That is $x$ times one column plus $y$ times the other, which is exactly how a matrix times a vector works. For the last rule, take a basis of the kernel and add vectors until you have a basis of the whole space: the first ones go to 0, so the images of the added ones span everything that $T$ reaches. Those images are independent, because a mix of added vectors that goes to 0 would lie in the kernel, and then the added vectors wouldn't be independent of its basis.",
+  "steps": [
+   "Check that the map is linear. $T(0)$ has to be 0, which is a quick test, but only the two rules for adding and scaling prove it.",
+   "Find where each basis vector goes. If you only know other vectors, first build the basis vectors from them. Then the images are built in the same way.",
+   "Write these images as the columns, in the order of the basis. The first column answers the question: where does $e_1$ go?",
+   "To do $S$ first and then $T$, multiply $T$ times $S$. The one next to the vector acts first, as in $f(g(x))$.",
+   "For the kernel, solve $A\\mathbf x=0$ by elimination. Each free unknown gives one direction that is sent to 0. The pivots count the dimension of the image."
+  ],
+  "symbols": [
+   [
+    "$T(v)$",
+    "The output of the map $T$ for the vector $v$. It isn't $T$ times $v$, but a matrix can do the same work",
+    "Step 2"
+   ],
+   [
+    "$e_1,\\ e_2$",
+    "The basis vectors $(1,0)$ and $(0,1)$. They have nothing to do with the number $e$",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\ker T$",
+    "The kernel: all vectors that are sent to 0",
+    "Step 5"
+   ],
+   [
+    "$\\operatorname{im}T$",
+    "The image: all outputs that $T$ can reach",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "$T$ is linear with $T(1,1)=(3,1)$ and $T(1,-1)=(1,5)$. Find its matrix.",
+   "lines": [
+    [
+     "$(1,0)=\\frac12(1,1)+\\frac12(1,-1)$",
+     "Build $e_1$ from the vectors you know something about."
+    ],
+    [
+     "$T(1,0)=\\frac12(3,1)+\\frac12(1,5)=(2,3)$",
+     "$T$ respects adding and scaling, so the image is built in the same way."
+    ],
+    [
+     "$(0,1)=\\frac12(1,1)-\\frac12(1,-1)$",
+     "Now build $e_2$."
+    ],
+    [
+     "$T(0,1)=\\frac12(3,1)-\\frac12(1,5)=(1,-2)$",
+     "Again the image follows the same recipe."
+    ],
+    [
+     "$A=\\begin{pmatrix}2&1\\\\3&-2\\end{pmatrix}$",
+     "The two images are the columns, with the image of $(1,0)$ first."
+    ]
+   ],
+   "check": "Use the matrix on what was given. $(1,1)$ goes to $(2+1,\\ 3-2)=(3,1)$, and $(1,-1)$ goes to $(2-1,\\ 3+2)=(1,5)$."
+  },
+  "slip": "In step 3, the images are written as rows. To notice it, multiply your matrix by $(1,0)$. That picks out the first column, and it has to be $T(1,0)$.",
+  "which": {
+   "q": "Each point of the plane is turned a quarter turn to the left around $(0,0)$, and then mirrored in the $x$ axis. Find one table of numbers that does both at once.",
+   "not": [
+    "matrix-inverse",
+    "eigenvalues"
+   ],
+   "because": "You know what happens to every point, so follow $(1,0)$ and $(0,1)$ and write down where they land. Nothing has to be undone, so you need no inverse. You also aren't asked which directions stay the same, and that would be about eigenvalues."
+  },
+  "paper": [
+   "Find the matrix of the linear map $T(x,y)=(2x-y,\\ x+3y,\\ 4y)$.",
+   "Find a basis of the kernel of $\\begin{pmatrix}1&2&1\\\\2&4&3\\end{pmatrix}$, and the dimension of its image.",
+   "Let $D$ send each polynomial of degree at most 2 to its derivative, in the same space. Find its matrix for the basis $1,x,x^2$, its kernel and its image."
+  ]
+ },
+ "eigenvalues": {
+  "when": "You ask which directions a square matrix only stretches or flips. You also need it when a matrix is used again and again, or when something should stay the same from step to step.",
+  "eq": [
+   "$Av=\\lambda v$ with $v\\ne0$",
+   "$\\det(A-\\lambda I)=0$"
+  ],
+  "say": "An eigenvector keeps its direction, and the eigenvalue says how much it is stretched.",
+  "reason": "$Av=\\lambda v$ is the same as $(A-\\lambda I)v=0$, and you want a $v$ that isn't 0. But 0 is sent to 0 as well, so two different vectors land in the same place, and $A-\\lambda I$ can't be undone. A square matrix can't be undone exactly when its determinant is 0. That is where the equation $\\det(A-\\lambda I)=0$ comes from.",
+  "steps": [
+   "Take $\\lambda$ away from each number on the diagonal. The $I$ is there because you can't take a number from a matrix, but you can take away $\\lambda I$.",
+   "Set the determinant to 0. That gives a polynomial in $\\lambda$, and now you look for its roots.",
+   "Find all the roots. These are the eigenvalues, and for an $n$ by $n$ matrix there are at most $n$ different ones.",
+   "For each $\\lambda$, solve $(A-\\lambda I)v=0$. One row has to be a leftover, because the determinant is 0. If you find only $v=0$, there is a mistake earlier.",
+   "Choose one simple $v$ that isn't 0. Every multiple of it works too, except 0, because a direction has no fixed length.",
+   "Multiply $Av$ and see if it is $\\lambda v$. To use $A$ many times, write the start vector as a mix of eigenvectors, if you can. Each use multiplies every part by its own $\\lambda$, so $A^n$ gives $\\lambda^n$."
+  ],
+  "symbols": [
+   [
+    "$\\lambda$",
+    "Said lambda. An unknown number: the stretch. Negative means that the arrow flips",
+    "Steps 1 to 3"
+   ],
+   [
+    "$v$",
+    "A vector that isn't 0. The number $\\lambda$ may be 0, but $v$ may not",
+    "Steps 4 and 5"
+   ],
+   [
+    "$I$",
+    "The identity matrix. It turns the number $\\lambda$ into a matrix that you can take away",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Find the eigenvalues and eigenvectors of $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$.",
+   "lines": [
+    [
+     "$\\det\\begin{pmatrix}4-\\lambda&1\\\\2&3-\\lambda\\end{pmatrix}=0$",
+     "Take $\\lambda$ from the diagonal. The matrix must not have an inverse."
+    ],
+    [
+     "$(4-\\lambda)(3-\\lambda)-2=0$",
+     "The determinant is $ad-bc$."
+    ],
+    [
+     "$\\lambda^2-7\\lambda+10=0$",
+     "Expand and collect: $12-2=10$."
+    ],
+    [
+     "$(\\lambda-2)(\\lambda-5)=0$",
+     "$-2$ and $-5$ multiply to 10 and add to $-7$. So the eigenvalues are 2 and 5."
+    ],
+    [
+     "$\\lambda=5$: $-x+y=0$, so $v=(1,1)$",
+     "The first row of $A-5I$ is $(-1,1)$. The second row, $(2,-2)$, says the same."
+    ],
+    [
+     "$\\lambda=2$: $2x+y=0$, so $v=(1,-2)$",
+     "Both rows of $A-2I$ are $(2,1)$, so one equation is left."
+    ]
+   ],
+   "check": "$A(1,1)=(5,5)$ is 5 times $(1,1)$. $A(1,-2)=(2,-4)$ is 2 times $(1,-2)$."
+  },
+  "slip": "In step 1, $\\lambda$ is taken from every number, not only from the diagonal. To notice it, add up the eigenvalues. Their sum has to be the sum of the diagonal, here $4+3=2+5$.",
+  "which": {
+   "q": "Each year 10 percent of the people in a city move to the country, and 20 percent of the people in the country move to the city. Nobody else comes or goes. Which split between city and country stays the same every year?",
+   "not": [
+    "matrix-inverse",
+    "linear-maps"
+   ],
+   "because": "The table of moves is used again every year, and you want a vector that it leaves as it is: $Av=1\\cdot v$. An inverse would tell you last year's numbers from this year's. The topic of linear maps helps you write the table down, but the table alone doesn't say which split stays."
+  },
+  "paper": [
+   "Find the eigenvalues of $\\begin{pmatrix}3&4\\\\0&-1\\end{pmatrix}$, and one eigenvector for each.",
+   "Find the eigenvalues and eigenvectors of $\\begin{pmatrix}1&2\\\\3&2\\end{pmatrix}$.",
+   "Let $A=\\begin{pmatrix}5&-3\\\\2&0\\end{pmatrix}$. Use its eigenvectors to find $A^{10}\\begin{pmatrix}5\\\\4\\end{pmatrix}$. You may leave powers in the answer."
+  ]
+ },
+ "inner-products": {
+  "when": "You see length, angle, right angle or closest point, in the plane or in any other vector space. Data that doesn't fit exactly and needs the best fit counts too.",
+  "eq": [
+   "$|v|^2=\\langle v,v\\rangle$",
+   "$p=\\frac{\\langle v,u\\rangle}{\\langle u,u\\rangle}\\,u$ if $u\\ne0$",
+   "$p=\\frac{\\langle v,u_1\\rangle}{\\langle u_1,u_1\\rangle}u_1+\\frac{\\langle v,u_2\\rangle}{\\langle u_2,u_2\\rangle}u_2$ if $u_1$ and $u_2$ are at a right angle and not 0"
+  ],
+  "say": "The closest point is where the leftover stands at a right angle to the line or plane.",
+  "reason": "The closest point on the line of $u$ is the multiple $cu$ whose leftover $v-cu$ is at a right angle to $u$, because then the way to any other point is the long side of a right triangle. A right angle means that the inner product is 0: $\\langle v-cu,u\\rangle=0$. Solve for $c$ and you get $c=\\frac{\\langle v,u\\rangle}{\\langle u,u\\rangle}$. This uses only the rules of the dot product, so it works in any space with an inner product.",
+  "steps": [
+   "Say what you project, $v$, and what you project onto. Mixing them up gives a point on the wrong line.",
+   "For a plane or a bigger subspace, find basis vectors that are at right angles to each other. If they are not, take from the second its projection onto the first. Then no direction is counted twice.",
+   "For each basis vector $u$, find $\\langle v,u\\rangle$ and divide by $\\langle u,u\\rangle$. The division takes out the length of $u$, because only its direction should matter.",
+   "Multiply each $u$ by its number and add. You walk to the closest point, one direction at a time.",
+   "Check that $v-p$ has inner product 0 with each $u$. That is the right angle that makes $p$ the closest."
+  ],
+  "symbols": [
+   [
+    "$\\langle u,v\\rangle$",
+    "One number made from two vectors. In real space it is usually the dot product. For functions it can be $\\int_a^b f(x)g(x)\\,dx$",
+    "Step 3"
+   ],
+   [
+    "$|v|$",
+    "The length of a vector. For a number, it was the distance from 0",
+    "The rule $|v|^2=\\langle v,v\\rangle$"
+   ],
+   [
+    "$p$",
+    "The projection: a vector in the subspace, the closest one to $v$",
+    "Steps 4 and 5"
+   ],
+   [
+    "$u$",
+    "A vector that points along the line. Its length doesn't matter, but it can't be 0",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Which point of the plane spanned by $u_1=(1,1,0)$ and $u_2=(1,-1,1)$ is closest to $v=(3,1,4)$?",
+   "lines": [
+    [
+     "$u_1\\cdot u_2=1-1+0=0$",
+     "The two are at a right angle, so you can treat each direction by itself."
+    ],
+    [
+     "$\\frac{v\\cdot u_1}{u_1\\cdot u_1}=\\frac42=2$",
+     "This is how much of $u_1$ is in $v$."
+    ],
+    [
+     "$\\frac{v\\cdot u_2}{u_2\\cdot u_2}=\\frac{3-1+4}{3}=2$",
+     "This is how much of $u_2$ is in $v$."
+    ],
+    [
+     "$p=2(1,1,0)+2(1,-1,1)$",
+     "Walk that far in each direction and add."
+    ],
+    [
+     "$p=(4,0,2)$",
+     "Add the parts: $2+2$, $2-2$ and $0+2$."
+    ]
+   ],
+   "check": "The leftover is $v-p=(-1,1,2)$. With $u_1$ it gives $-1+1=0$, and with $u_2$ it gives $-1-1+2=0$. Both are right angles."
+  },
+  "slip": "In step 2, the formula is used with vectors that are not at a right angle. Then what they share is counted twice. Step 5 catches it, because the leftover won't give 0 with both.",
+  "which": {
+   "q": "A straight road goes through $(0,0)$ and $(3,1)$. A house stands at $(5,5)$. Which point on the road is nearest to the house?",
+   "not": [
+    "vector-spaces",
+    "matrices"
+   ],
+   "because": "Nearest means a distance, and the shortest way meets the road at a right angle. A vector space alone tells you that the road is a subspace, but it has no lengths and no angles. Matrices solve equations that you already have, and here the right angle has to give you the equation first."
+  },
+  "paper": [
+   "Find the projection of $(2,5)$ onto the line through $(0,0)$ and $(3,-1)$.",
+   "Find a vector $u_2$ in the span of $(1,1,1)$ and $(1,2,3)$ that is at a right angle to $(1,1,1)$ and is not 0. Then find the point of this plane that is closest to $(1,0,3)$.",
+   "Use $\\langle f,g\\rangle=\\int_0^1f(x)g(x)\\,dx$. Find the line $a+bx$ that is closest to $x^2$ on $[0,1]$."
+  ]
+ }
+}

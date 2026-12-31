@@ -1,0 +1,1638 @@
+{
+ "numbers": {
+  "when": "There is no unknown letter, only numbers to work out. You see fractions, minus signs, powers and parentheses mixed together.",
+  "eq": [
+   "$\\frac ab+\\frac cd=\\frac{ad+bc}{bd}$ if $b\\ne0$ and $d\\ne0$",
+   "$\\frac ab\\div\\frac cd=\\frac ab\\cdot\\frac dc$ if $b$, $c$ and $d$ are not 0",
+   "$-(a-b)=-a+b$"
+  ],
+  "say": "To add fractions, first cut everything into pieces of the same size. In a long calculation, do parentheses first, then powers, then times and divide, then plus and minus.",
+  "reason": "The bottom of a fraction says how big the pieces are, and the top says how many you have. Cutting each half into three gives $\\frac12=\\frac36$: more pieces, but the same amount. The order comes from what is short for what: $2+3\\cdot4$ is short for $2+4+4+4$, and $2\\cdot3^2$ is short for $2\\cdot3\\cdot3$. So you unpack powers first, then times, and add last.",
+  "steps": [
+   "Work out what is inside parentheses first. They are there to say: this is one number. The top and the bottom of a fraction count as if they had parentheses.",
+   "Then do powers. A power belongs only to what it touches, so $-3^2$ is $-9$, but $(-3)^2$ is $9$.",
+   "Then do times and divide, from left to right. They have the same rank, because dividing by 4 is the same as multiplying by $\\frac14$. In the same way you divide by $\\frac23$ by multiplying by $\\frac32$: since $\\frac23\\cdot\\frac32=1$, that undoes it.",
+   "Then do plus and minus, from left to right. Taking away is the same as adding a negative number, so these two have the same rank too.",
+   "For plus and minus with fractions, make the bottoms equal first. You can only count pieces together when they have the same size."
+  ],
+  "symbols": [
+   [
+    "$-$",
+    "Two jobs: take away, as in $5-2$, or the opposite of a number, as in $-3$",
+    "Step 2, where you ask if the minus sign is inside the power"
+   ],
+   [
+    "$\\frac ab$",
+    "One number, and also a division: $a$ divided by $b$. The bottom $b$ can't be 0",
+    "Step 1, and again in step 5"
+   ],
+   [
+    "$3^2$",
+    "Two 3s multiplied, not 3 times 2",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Work out $\\frac{2+3\\cdot2^2}{4}-\\frac56$.",
+   "lines": [
+    [
+     "$\\frac{2+3\\cdot4}{4}-\\frac56$",
+     "The power comes first, because it touches only the 2."
+    ],
+    [
+     "$\\frac{2+12}{4}-\\frac56$",
+     "Times comes before plus: $3\\cdot4$ means three 4s."
+    ],
+    [
+     "$\\frac{14}{4}-\\frac56$",
+     "The whole top is one number, so finish it before you divide."
+    ],
+    [
+     "$\\frac72-\\frac56$",
+     "Divide top and bottom by 2. The pieces are twice as big and there are half as many, so the amount stays the same."
+    ],
+    [
+     "$\\frac{21}{6}-\\frac56$",
+     "Cut each half into three sixths, so that all pieces have the same size."
+    ],
+    [
+     "$\\frac{16}{6}$",
+     "Now the pieces can be counted: 21 sixths take away 5 sixths."
+    ],
+    [
+     "$\\frac83$",
+     "Divide top and bottom by 2 again."
+    ]
+   ],
+   "check": "Use rough decimals: $\\frac72=3.5$ and $\\frac56\\approx0.83$. That leaves about $2.67$, and $\\frac83\\approx2.67$."
+  },
+  "slip": "In step 4, a minus sign in front of parentheses reaches only the first number: $5-(3-7)$ becomes $5-3-7$. Taking away $3-7$ means taking away all of it, so it is $5-3+7$. To notice it, work out the parentheses first and compare.",
+  "which": {
+   "q": "What number is $5-2(3-7)^2\\div8$?",
+   "not": [
+    "exponents",
+    "linear-equations"
+   ],
+   "because": "There are only numbers and several operations, so the whole question is what comes first. The exponent rules combine several powers, and here there is only one. A linear equation has an unknown and an equals sign, and here there is nothing to find $x$ for."
+  },
+  "paper": [
+   "Work out $\\frac34+\\frac25$.",
+   "Work out $-2^2+(-2)^2\\cdot3-(4-9)$.",
+   "Work out $\\dfrac{\\frac12-\\frac23}{1+\\frac16}\\cdot(-7)^2$."
+  ]
+ },
+ "linear-equations": {
+  "when": "One unknown letter, and it is never squared, never under a root and never in the bottom of a fraction. You are asked which number makes both sides equal.",
+  "eq": [
+   "$ax+b=c\\ \\Rightarrow\\ x=\\frac{c-b}{a}$ if $a\\ne0$"
+  ],
+  "say": "Do the same thing to both sides until the unknown stands alone.",
+  "reason": "An equation says that the left side and the right side are the same number, written in two ways. If you do the same thing to the same number, you get the same result, so the new line is true too. You can also undo adding, and undo multiplying by a number that isn't 0. So you can walk back, and no solution is lost or added on the way.",
+  "steps": [
+   "Clear fractions by multiplying both sides by a number that all the bottoms divide. Every term gets multiplied, because it is the whole side that you multiply.",
+   "Open the parentheses and collect like terms on each side. The unknown can't be moved while it is locked inside parentheses.",
+   "Bring all the $x$ terms to one side by adding or taking away the same thing on both sides. While $x$ is on both sides, it can't stand alone.",
+   "Undo what was done to $x$, last thing first. In $2x+7$ the 7 was added last, so it leaves first. If no $x$ is left, look at the line: a true one such as $3=3$ means every number works, and a false one such as $3=5$ means none does.",
+   "Put your number into the first equation. It must make both sides equal, so you can always be sure by yourself."
+  ],
+  "symbols": [
+   [
+    "$x$",
+    "One fixed number that you don't know yet. In the topic of lines, $x$ may be any number",
+    "Step 4, where it ends up alone"
+   ],
+   [
+    "$=$",
+    "Says that both sides are the same number. It doesn't mean: here comes the answer",
+    "Every step, because it is why both sides get the same treatment"
+   ],
+   [
+    "$a,\\ b,\\ c$",
+    "Known numbers. $a$ is the number in front of $x$",
+    "Step 4, where you divide by $a$, which can't be 0"
+   ]
+  ],
+  "example": {
+   "q": "Solve $\\frac23(x-4)+5=x-1$.",
+   "lines": [
+    [
+     "$2(x-4)+15=3x-3$",
+     "Multiply both sides by 3 to clear the fraction. The 5, the $x$ and the 1 get multiplied too."
+    ],
+    [
+     "$2x-8+15=3x-3$",
+     "Open the parentheses. The 2 multiplies both $x$ and $-4$."
+    ],
+    [
+     "$2x+7=3x-3$",
+     "Collect the plain numbers: $-8+15=7$."
+    ],
+    [
+     "$7=x-3$",
+     "Take $2x$ from both sides, so that $x$ is on one side only."
+    ],
+    [
+     "$10=x$",
+     "Add 3 to both sides, because 3 was taken from $x$."
+    ]
+   ],
+   "check": "Put in 10. The left side is $\\frac23\\cdot6+5=9$, and the right side is $10-1=9$."
+  },
+  "slip": "In step 1 or 2, a number multiplies only the first term: $2(x-4)$ becomes $2x-4$. Two groups of $x-4$ hold two $x$ and two $-4$. Step 5 catches it, because the two sides won't come out equal.",
+  "which": {
+   "q": "A taxi costs 4 dollars to get in and 3 dollars for each mile. The ride cost exactly 25 dollars. How many miles was it?",
+   "not": [
+    "systems",
+    "inequalities"
+   ],
+   "because": "One thing is unknown, and one exact fact is known about it: $4+3m=25$. A system needs two or more unknowns and a fact for each. An inequality would say at most or at least 25 dollars, and would have many answers."
+  },
+  "paper": [
+   "Solve $5x-7=2x+8$.",
+   "Solve $4(2-x)=3-(x+1)$.",
+   "Solve $\\frac{x+1}{2}-\\frac{2x-3}{5}=2$."
+  ]
+ },
+ "lines": {
+  "when": "Something changes by the same amount for each step, or you see two points and are asked for the straight line through them. Words like steady, constant rate and per hour point here.",
+  "eq": [
+   "$m=\\frac{y_2-y_1}{x_2-x_1}$ if $x_1\\ne x_2$",
+   "$y-y_1=m(x-x_1)$",
+   "$y=mx+b$",
+   "$m_1m_2=-1$ for two lines at a right angle, if neither goes straight up"
+  ],
+  "say": "The slope is how far the line climbs, divided by how far it goes to the right.",
+  "reason": "A straight line climbs at a steady rate, so climb divided by steps to the right is the same between any two of its points. Take the fixed point $(x_1,y_1)$ and any other point $(x,y)$ on the line: $\\frac{y-y_1}{x-x_1}=m$. Multiply by $x-x_1$ and you have the equation of the line. For the right angle, turn the whole picture a quarter turn: 1 to the right and $m$ up becomes $m$ to the left and 1 up, so the slope is now $-\\frac1m$.",
+  "steps": [
+   "Find the slope from two points: change in height divided by change to the right. Subtract in the same order on top and below, or the sign comes out wrong.",
+   "If both points have the same $x$, stop: the line goes straight up. It has no slope, because you would divide by 0, and its equation is $x=$ that number.",
+   "Put one point and the slope into $y-y_1=m(x-x_1)$. One point is enough, because the slope tells you how to get to all the others.",
+   "Solve for $y$ if you want $y=mx+b$. Then you can read off the height $b$ at $x=0$.",
+   "Put the other point into your equation. It wasn't used in step 3, so it really tests your work."
+  ],
+  "symbols": [
+   [
+    "$x,\\ y$",
+    "Now they may be any point on the line, not one hidden number",
+    "Step 3, where they stay letters"
+   ],
+   [
+    "$x_1,\\ y_1$",
+    "One fixed point that you know. The small 1 is a name tag, not a power",
+    "Step 3, where you put its numbers in"
+   ],
+   [
+    "$m$",
+    "The slope: how far up for 1 step to the right. Negative means down",
+    "Step 1"
+   ],
+   [
+    "$b$",
+    "The height of the line at $x=0$. In $ax+b=c$ it was just a known number",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the equation of the line through $(2,7)$ and $(6,-1)$.",
+   "lines": [
+    [
+     "$m=\\frac{-1-7}{6-2}$",
+     "Second height minus first height, over second $x$ minus first $x$. The order is the same on top and below."
+    ],
+    [
+     "$m=-2$",
+     "$-8$ divided by $4$. The line falls 2 for each step to the right."
+    ],
+    [
+     "$y-7=-2(x-2)$",
+     "Use the point $(2,7)$ and the slope. Any point on the line has to fit this."
+    ],
+    [
+     "$y-7=-2x+4$",
+     "Open the parentheses: $-2$ times $-2$ is $4$."
+    ],
+    [
+     "$y=-2x+11$",
+     "Add 7 to both sides, so that $y$ stands alone."
+    ]
+   ],
+   "check": "Put in the point that wasn't used. For $x=6$ you get $-12+11=-1$, and that is its height."
+  },
+  "slip": "In step 1, the subtraction changes order: $\\frac{7-(-1)}{6-2}$ gives $2$ in place of $-2$. To notice it, look at the two points. If the right one is lower, the slope has to be negative.",
+  "which": {
+   "q": "A candle burns down steadily. After 3 hours it is 14 cm tall, and after 5 hours it is 10 cm tall. Write a rule for its height after $t$ hours.",
+   "not": [
+    "linear-equations",
+    "logarithms"
+   ],
+   "because": "Steadily means the same loss each hour, and two facts give two points: $(3,14)$ and $(5,10)$. A linear equation asks for one number, but here you need a rule for every time. Exponentials and logarithms fit when each hour takes the same share, such as half, and not the same number of centimeters."
+  },
+  "paper": [
+   "Find the slope of the line through $(-1,4)$ and $(3,-2)$.",
+   "Find the equation of the line through $(4,1)$ with slope $\\frac12$. Where does it meet the $x$ axis?",
+   "Find the equation of the line through $(2,-3)$ that is at a right angle to $3x-4y=8$."
+  ]
+ },
+ "systems": {
+  "when": "Two or more unknowns, and just as many facts that all have to be true at once.",
+  "eq": [
+   "$a_1x+b_1y=c_1$ and $a_2x+b_2y=c_2$"
+  ],
+  "say": "Use one equation to get rid of one unknown, solve for the other, and then go back.",
+  "reason": "At a solution, both sides of each equation are the same number. So you may add one equation to the other: you add the same amount to both sides. If one unknown has opposite numbers in front, it disappears, and an equation with one unknown is something you can already solve. In a picture, each equation is a line, and the solution is the point on both.",
+  "steps": [
+   "Choose the unknown to remove. Pick the one with the easier numbers in front, because the answer is the same either way.",
+   "Multiply each equation so that this unknown has the same number in front in both. Multiply both sides, or the equation is no longer true.",
+   "Take one equation from the other, so that the unknown cancels. If one number is the opposite of the other, add instead.",
+   "Solve the equation that is left. If both unknowns are gone, read what it says: $0=0$ means that both lines are the same, so there are endless solutions. Something false, such as $0=5$, means there are none.",
+   "Put the number you found into one of the first equations to get the other unknown. A solution is a pair.",
+   "Test the pair in the equation you didn't use in step 5, because the pair has to fit both."
+  ],
+  "symbols": [
+   [
+    "$x,\\ y$",
+    "Two fixed numbers that you look for together. On one line alone, they could be any point of it",
+    "Step 5, where you get the second one"
+   ],
+   [
+    "$a_1,\\ a_2$",
+    "The known numbers in front of $x$ in equation 1 and in equation 2",
+    "Step 2, where you make them match"
+   ],
+   [
+    "$(x,y)$",
+    "The solution as one point, where the two lines meet",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "Solve $2x+3y=5$ and $3x+2y=10$.",
+   "lines": [
+    [
+     "$6x+9y=15$",
+     "The first equation times 3. The plan is to have $6x$ in both."
+    ],
+    [
+     "$6x+4y=20$",
+     "The second equation times 2, also on both sides."
+    ],
+    [
+     "$5y=-5$",
+     "Take the second new equation from the first. $6x$ cancels, and $15-20=-5$."
+    ],
+    [
+     "$y=-1$",
+     "Divide both sides by 5."
+    ],
+    [
+     "$2x-3=5$",
+     "Put $y=-1$ into the first equation, because now only $x$ is unknown."
+    ],
+    [
+     "$x=4$",
+     "Add 3 to both sides and divide by 2."
+    ]
+   ],
+   "check": "Test the pair $(4,-1)$ in the second equation: $3\\cdot4+2\\cdot(-1)=10$."
+  },
+  "slip": "In step 3, a minus sign gets lost: $3y-(-2y)$ becomes $y$, but taking away $-2y$ adds $2y$, so it is $5y$. You take away the whole equation, so every sign in it flips. Step 6 catches it.",
+  "which": {
+   "q": "A school sold 40 tickets for 264 dollars. An adult ticket costs 9 dollars and a child ticket costs 5 dollars. How many of each were sold?",
+   "not": [
+    "quadratics",
+    "inequalities"
+   ],
+   "because": "Two numbers are unknown, and there are two exact facts: one about the count and one about the money. Nothing is multiplied by another unknown, so no $x^2$ shows up as in a quadratic. The totals are exact, not at most or at least, so it is not an inequality."
+  },
+  "paper": [
+   "Solve $x+2y=7$ and $x-y=1$.",
+   "Solve $4x-3y=1$ and $6x+5y=11$.",
+   "For which $k$ does the system $2x+ky=3$ and $6x+9y=5$ have no solution? For all other $k$, find $y$ in terms of $k$."
+  ]
+ },
+ "exponents": {
+  "when": "Powers with the same base are multiplied, divided or raised to a power again, and you are asked to simplify.",
+  "eq": [
+   "$a^m\\cdot a^n=a^{m+n}$",
+   "$(a^m)^n=a^{mn}$",
+   "$(ab)^n=a^nb^n$",
+   "$a^{-n}=\\frac1{a^n}$ and $a^0=1$ if $a\\ne0$"
+  ],
+  "say": "When you multiply powers of the same number, the exponents add, because you are counting copies.",
+  "reason": "$a^3\\cdot a^2$ is $(a\\cdot a\\cdot a)(a\\cdot a)$, and that is five copies. So exponents add when you multiply, and they subtract when you divide, because copies cancel. For 0 and below we keep the pattern that each step down divides by $a$: first $a^1=a$, then $a^0=1$, then $a^{-1}=\\frac1a$. That is why $a$ can't be 0 there.",
+  "steps": [
+   "Raise everything inside parentheses to the outside power first. The power belongs to each factor inside, numbers too, because the whole group is copied.",
+   "Put factors with the same base next to each other. Only copies of the same thing can be counted together.",
+   "Add exponents for multiplying, and subtract them for dividing. You are counting how many copies are left. If two powers of 3 are equal, their exponents are equal too, because each extra copy makes the number bigger.",
+   "Turn a negative exponent into a fraction. It counts copies in the bottom.",
+   "Test with a small number such as 2. Don't test with 1, because every power of 1 is 1 and hides mistakes."
+  ],
+  "symbols": [
+   [
+    "$a^{-n}$",
+    "A fraction, one over $a^n$. The minus sign doesn't make the number negative",
+    "Step 4"
+   ],
+   [
+    "$a$",
+    "The base: the number that is copied",
+    "Step 2, where you look for equal bases"
+   ],
+   [
+    "$m,\\ n$",
+    "How many copies. In lines, $m$ was a slope",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Simplify $\\frac{(2x^3)^2\\cdot x^{-4}}{4x^5}$, where $x\\ne0$.",
+   "lines": [
+    [
+     "$\\frac{4x^6\\cdot x^{-4}}{4x^5}$",
+     "The outside 2 makes two copies of $2x^3$: $2\\cdot2=4$ and $x^3\\cdot x^3=x^6$."
+    ],
+    [
+     "$\\frac{4x^2}{4x^5}$",
+     "Same base, multiplied: $6+(-4)=2$."
+    ],
+    [
+     "$\\frac{x^2}{x^5}$",
+     "4 is a factor of the whole top and the whole bottom, so it cancels."
+    ],
+    [
+     "$x^{-3}$",
+     "Same base, divided: $2-5=-3$."
+    ],
+    [
+     "$\\frac1{x^3}$",
+     "Minus 3 means that three copies are left in the bottom."
+    ]
+   ],
+   "check": "Try $x=2$. The top is $16^2\\cdot\\frac1{16}=16$ and the bottom is $4\\cdot32=128$. That gives $\\frac18$, which is $\\frac1{2^3}$."
+  },
+  "slip": "In step 3, exponents get multiplied where they should add: $x^3\\cdot x^2$ becomes $x^6$. If you aren't sure, write out the copies: $(xxx)(xx)$ is five. Exponents multiply only for a power of a power, as in $(x^3)^2$.",
+  "which": {
+   "q": "Without a calculator, write $\\frac{8^5}{4^6}$ as a whole number.",
+   "not": [
+    "logarithms",
+    "radicals"
+   ],
+   "because": "8 and 4 are both powers of 2, so you can count copies of 2 on top and below. A logarithm finds an exponent that you don't know, and here both are given. A radical undoes a power, and here nothing has to be undone."
+  },
+  "paper": [
+   "Simplify $\\frac{x^7\\cdot x^2}{x^4}$, where $x\\ne0$.",
+   "Simplify $\\left(\\frac{3a^{-2}}{b}\\right)^2\\cdot a^5$ and use no negative exponents. Neither $a$ nor $b$ is 0.",
+   "Solve $\\frac{9^{x+1}}{27}=3^{5-x}$ by writing both sides as powers of 3."
+  ]
+ },
+ "factoring": {
+  "when": "You see a sum such as $x^2+7x+12$ and need it as a product, or a product of parentheses and need it as a sum.",
+  "eq": [
+   "$(a+b)(c+d)=ac+ad+bc+bd$",
+   "$x^2+(p+q)x+pq=(x+p)(x+q)$",
+   "$a^2-b^2=(a-b)(a+b)$"
+  ],
+  "say": "If x squared stands alone in front, look for two numbers that add to the middle number and multiply to the last one.",
+  "reason": "Think of $(a+b)(c+d)$ as the area of a rectangle cut into four small ones. The whole area is the sum of the four pieces, so each part of one side meets each part of the other. Do that with $(x+p)(x+q)$: the middle piece is $px+qx$ and the last piece is $pq$. Factoring reads this backward, and that is why you look for a sum and a product at the same time.",
+  "steps": [
+   "Take out what all the terms share. The numbers get smaller, so the search in the next steps is shorter.",
+   "Look at the shape. Two squares with a minus between them split into $(a-b)(a+b)$, because the middle products cancel.",
+   "For $x^2+bx+c$, find two numbers with product $c$ and sum $b$. Start with the product, because only a few pairs give it.",
+   "For $ax^2+bx+c$, find two numbers with product $ac$ and sum $b$, and split the middle term with them. Why $ac$: in $(mx+p)(nx+q)$ the middle numbers are $mq$ and $np$, and $mq\\cdot np=mn\\cdot pq$, which is $ac$.",
+   "After splitting the middle, take out what each half shares. The same parentheses show up twice, so they are a factor of everything.",
+   "Multiply out to check. Expanding always works, so it can judge your guess."
+  ],
+  "symbols": [
+   [
+    "$a,\\ b,\\ c$",
+    "In $ax^2+bx+c$ they are the numbers in front. In $a^2-b^2$ they are any two things that are squared, such as $3x$ and $5$",
+    "Steps 2 to 4"
+   ],
+   [
+    "$p,\\ q$",
+    "In $(x+p)(x+q)$, the two numbers you are looking for. In $(mx+p)(nx+q)$ you look for $mq$ and $np$",
+    "Steps 3 and 4"
+   ],
+   [
+    "$x$",
+    "Any number. The two forms are equal for every $x$, so there is nothing to solve",
+    "Step 6, where you may test with any $x$"
+   ]
+  ],
+  "example": {
+   "q": "Factor $12x^2+2x-4$.",
+   "lines": [
+    [
+     "$2(6x^2+x-2)$",
+     "All three terms share a 2."
+    ],
+    [
+     "$4\\cdot(-3)=-12$ and $4+(-3)=1$",
+     "The product has to be $6\\cdot(-2)=-12$, and the sum has to be 1, the number in front of $x$."
+    ],
+    [
+     "$2(6x^2+4x-3x-2)$",
+     "Split $x$ into $4x-3x$. It is the same amount, written in two parts."
+    ],
+    [
+     "$2(2x(3x+2)-1(3x+2))$",
+     "Take out what each half shares. The second half gets $-1$, so that $3x+2$ appears again."
+    ],
+    [
+     "$2(3x+2)(2x-1)$",
+     "$3x+2$ is in both parts, so it comes out like any shared factor."
+    ]
+   ],
+   "check": "Try $x=1$. The first form gives $12+2-4=10$, and the last one gives $2\\cdot5\\cdot1=10$. To be sure for every $x$, multiply out."
+  },
+  "slip": "When expanding, $(x+5)^2$ becomes $x^2+25$. The rectangle has four pieces, and the two pieces $5x$ are missing. Try $x=1$ to notice it: $36$ is not $26$.",
+  "which": {
+   "q": "Show that $n^2+5n+6$ is a product of two whole numbers that are next to each other, for every whole number $n$.",
+   "not": [
+    "quadratics",
+    "sequences"
+   ],
+   "because": "A sum has to be shown as a product, and it has to work for every $n$. A quadratic equation would ask which $n$ makes it 0. A sequence would ask for a certain term or for the sum of many, and nothing like that is asked here."
+  },
+  "paper": [
+   "Expand $(2x-3)(x+4)$.",
+   "Factor $5x^3-45x$ as far as you can.",
+   "Factor $6x^2-7x-20$, and use it to factor $6(y+1)^2-7(y+1)-20$."
+  ]
+ },
+ "functions": {
+  "when": "You see $f(x)$, a rule that turns one number into another, or two rules used one after the other. You may also be asked to go backward from an output to its input.",
+  "eq": [
+   "$(f\\circ g)(x)=f(g(x))$",
+   "$f^{-1}(y)=x$ means $f(x)=y$"
+  ],
+  "say": "A function takes an input and gives exactly one output, and its inverse goes from the output back to the input.",
+  "reason": "The $x$ in $f(x)=x^2+1$ is only a place for the input: square whatever comes in, then add 1. So $f(g(x))$ means that the output of $g$ comes in. To go backward, set the output $y$ equal to the rule and solve for the input. This gives a function only if each output comes from one input, because otherwise there would be no single way back.",
+  "steps": [
+   "Say the rule in words, such as: double it, then add 3. Then you know what happens to any input, also to a long one.",
+   "Check which inputs are allowed. You can't divide by 0, and a real square root needs a number that is 0 or more.",
+   "For $f(g(x))$, start inside. Put the whole of $g(x)$, in parentheses, wherever the rule of $f$ has its input.",
+   "For the inverse, write $y=f(x)$ and solve for $x$. You are asking which input gave this output.",
+   "Then swap the names, so that the input is called $x$ again. Only the names change, not the rule. The inverse accepts exactly the outputs of $f$, because it goes back from them."
+  ],
+  "symbols": [
+   [
+    "$f(x)$",
+    "The output of the rule $f$ for the input $x$. It is not $f$ times $x$",
+    "Step 3"
+   ],
+   [
+    "$f^{-1}$",
+    "The function that undoes $f$. It is not $\\frac1f$, although $3^{-1}$ is $\\frac13$",
+    "Step 4"
+   ],
+   [
+    "$x$",
+    "A place for any input. In a linear equation it was one hidden number",
+    "Step 1"
+   ],
+   [
+    "$f\\circ g$",
+    "First $g$, then $f$. The one closest to $x$ goes first",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find the inverse of $f(x)=\\frac{2x+1}{x-3}$, where $x\\ne3$.",
+   "lines": [
+    [
+     "$y=\\frac{2x+1}{x-3}$",
+     "Call the output $y$. The question is now which $x$ gives this $y$."
+    ],
+    [
+     "$y(x-3)=2x+1$",
+     "Multiply both sides by $x-3$, which isn't 0."
+    ],
+    [
+     "$xy-3y=2x+1$",
+     "Open the parentheses, so that $x$ is free to move."
+    ],
+    [
+     "$xy-2x=3y+1$",
+     "Bring all terms with $x$ to one side and the others to the other side."
+    ],
+    [
+     "$x(y-2)=3y+1$",
+     "Take out $x$, so that it appears only once."
+    ],
+    [
+     "$x=\\frac{3y+1}{y-2}$",
+     "Divide by $y-2$. It isn't 0: for $y=2$ the line before would say $0=7$, so 2 is never an output."
+    ],
+    [
+     "$f^{-1}(x)=\\frac{3x+1}{x-2}$",
+     "Swap the names, so that the input is called $x$. Here $x\\ne2$."
+    ]
+   ],
+   "check": "Send a number there and back. $f(4)=\\frac91=9$, and $f^{-1}(9)=\\frac{28}{7}=4$."
+  },
+  "slip": "In step 3, only part of the input is put in: for $f(x)=x^2-x$, $f(x+1)$ becomes $x^2+1-x$. Every $x$ in the rule has to become $(x+1)$, with parentheses. To notice it, try $x=2$ and compare with $f(3)$.",
+  "which": {
+   "q": "A shop first takes 10 dollars off a price, and then 20 percent off what is left. Write one rule that turns any price $p$ of at least 10 dollars into the final price.",
+   "not": [
+    "linear-equations",
+    "sequences"
+   ],
+   "because": "One rule feeds its output into the next, and it has to work for every price. A linear equation would ask for one certain price. A sequence repeats the same step again and again, but here there are two different steps, once each."
+  },
+  "paper": [
+   "For $f(x)=3x-2$ and $g(x)=x^2$, find $f(g(2))$ and $g(f(2))$.",
+   "For $f(x)=x^2-3x$, find $f(x+2)-f(x)$ and simplify.",
+   "Let $f(x)=\\sqrt{2x-6}$ for $x\\ge3$. Find $f^{-1}$, and say which inputs it accepts and why."
+  ]
+ },
+ "quadratics": {
+  "when": "The highest power of the unknown is $x^2$. You are asked where it is 0, or for the highest or lowest point.",
+  "eq": [
+   "$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$ if $a\\ne0$",
+   "$x=-\\frac b{2a}$ at the turning point",
+   "$x^2+2hx+h^2=(x+h)^2$"
+  ],
+  "say": "Make one side zero. Then factor, or complete the square, which is what the quadratic formula does for you.",
+  "reason": "You can't get $x$ alone while it is in $x^2$ and in $x$ at the same time, so we build a square, where $x$ appears once. $(x+h)^2=x^2+2hx+h^2$ shows that the missing piece is half the number in front of $x$, squared. Do this to $x^2+\\frac bax=-\\frac ca$ and you get $\\left(x+\\frac b{2a}\\right)^2=\\frac{b^2-4ac}{4a^2}$. A root and one subtraction give the formula, and the $\\pm$ is there because a number and its opposite have the same square.",
+  "steps": [
+   "Bring everything to one side, so that the other side is 0. A product tells you something about its factors only when it is 0.",
+   "Try to factor. If a product is 0, one of the factors has to be 0, and each one gives a solution.",
+   "If it doesn't factor quickly, look at $b^2-4ac$. Its root is needed, so positive means two real solutions, 0 means one, and negative means none.",
+   "Complete the square, or use the formula. Both do the same work.",
+   "For the highest or lowest point, take the middle between the two solutions: $x=-\\frac b{2a}$. The parabola is a mirror image of itself there. The formula still holds when it has no real zeros."
+  ],
+  "symbols": [
+   [
+    "$a,\\ b,\\ c$",
+    "The numbers in front of $x^2$, in front of $x$, and alone. Here $b$ is not the starting height of a line",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\pm$",
+    "Two answers in one line: once with plus, once with minus",
+    "Step 4"
+   ],
+   [
+    "$x$",
+    "It can stand for two different numbers now, so write: $x=2$ or $x=3$",
+    "Step 2"
+   ],
+   [
+    "$h$",
+    "Half the number in front of $x$, after you have divided by $a$",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Solve $2x^2-4x-5=0$.",
+   "lines": [
+    [
+     "$2x^2-4x=5$",
+     "Move the plain number away to make room for the missing piece of the square."
+    ],
+    [
+     "$x^2-2x=\\frac52$",
+     "Divide both sides by 2, so that $x^2$ stands alone in front."
+    ],
+    [
+     "$x^2-2x+1=\\frac72$",
+     "Half of $-2$ is $-1$, and its square is 1. Add 1 to both sides."
+    ],
+    [
+     "$(x-1)^2=\\frac72$",
+     "The left side is now a square, and $x$ appears only once."
+    ],
+    [
+     "$x-1=\\pm\\sqrt{\\frac72}$",
+     "Two numbers have this square, one positive and one negative."
+    ],
+    [
+     "$x=1\\pm\\sqrt{\\frac72}$",
+     "Add 1 to both sides. The two solutions are about $2.87$ and $-0.87$."
+    ]
+   ],
+   "check": "The formula agrees: $\\frac{4\\pm\\sqrt{56}}{4}$ is also about $2.87$ and $-0.87$. The middle is 1, which is $-\\frac b{2a}$."
+  },
+  "slip": "In step 1, both sides of $x^2=5x$ are divided by $x$, and the solution $x=0$ is lost. You can't divide by something that may be 0. Bring it to one side and factor, and both solutions show up.",
+  "which": {
+   "q": "A ball is thrown up from a roof. After $t$ seconds its height in meters is $25+20t-5t^2$. When does it hit the ground?",
+   "not": [
+    "lines",
+    "conics"
+   ],
+   "because": "The ground means height 0, and the unknown $t$ is squared. A line would need the same change every second, but the ball slows down, turns and falls. Conics are about a curve in the plane, with a center, reaches or a focus, and here you look for one moment."
+  },
+  "paper": [
+   "Solve $x^2+3x=10$.",
+   "Find the lowest point of the graph of $y=2x^2-12x+7$.",
+   "For which $k$ does $x^2+kx+(k+3)=0$ have exactly one real solution? Find that solution for each such $k$."
+  ]
+ },
+ "radicals": {
+  "when": "You see a root sign or an exponent that is a fraction. Either you should write it in a simpler form, or the unknown is under the root.",
+  "eq": [
+   "$\\sqrt{ab}=\\sqrt a\\cdot\\sqrt b$ if $a\\ge0$ and $b\\ge0$",
+   "$a^{m/n}=\\sqrt[n]{a^m}$ if $a>0$ and $n$ is a positive whole number",
+   "$\\sqrt{x^2}=|x|$"
+  ],
+  "say": "A root undoes a power, and when you square an equation to remove a root, you must test every answer.",
+  "reason": "If exponents should still add, then $a^{1/2}\\cdot a^{1/2}=a^1$, so $a^{1/2}$ has to be the number whose square is $a$, and that is $\\sqrt a$. The rule $(ab)^n=a^nb^n$ then says that a root splits over times. It doesn't split over plus, just as $(a+b)^2$ isn't $a^2+b^2$. When you square an equation, $3$ and $-3$ give the same result, and that is how a false answer can slip in.",
+  "steps": [
+   "To simplify a root, look for the biggest square that divides the number, such as $72=36\\cdot2$. Its root is a whole number, so it can come out.",
+   "Add roots only if the same root is left in them. $3\\sqrt2+5\\sqrt2$ is 3 of a thing and 5 of the same thing.",
+   "In an equation, get the root alone on one side first. If something is added to it, squaring makes new terms that still have the root.",
+   "Square both sides, each side as a whole. That removes the root you had alone. If another root is left, get it alone and square again. Then solve.",
+   "Put every answer into the first equation. Squaring hides a difference in sign, so some answers may belong only to the squared equation."
+  ],
+  "symbols": [
+   [
+    "$\\sqrt x$",
+    "Only the number that is 0 or more. The equation $x^2=9$ has two solutions, but $\\sqrt9$ is only $3$",
+    "Step 5, where a false answer shows up"
+   ],
+   [
+    "$a^{m/n}$",
+    "The bottom $n$ says which root, and the top $m$ says which power",
+    "Step 1, if you see a fraction as an exponent"
+   ],
+   [
+    "$\\sqrt[3]{x}$",
+    "The number whose third power is $x$. It may be negative: $\\sqrt[3]{-8}=-2$",
+    "Step 1, where you then look for third powers"
+   ]
+  ],
+  "example": {
+   "q": "Solve $\\sqrt{x+7}+5=x$.",
+   "lines": [
+    [
+     "$\\sqrt{x+7}=x-5$",
+     "Take 5 from both sides, so that the root is alone."
+    ],
+    [
+     "$x+7=(x-5)^2$",
+     "Square both sides. This removes the root, but it can add false answers."
+    ],
+    [
+     "$x+7=x^2-10x+25$",
+     "Expand the square, with its middle term $-10x$."
+    ],
+    [
+     "$0=x^2-11x+18$",
+     "Bring everything to one side, because a product tells you most when it is 0."
+    ],
+    [
+     "$0=(x-2)(x-9)$",
+     "$-2$ and $-9$ multiply to 18 and add to $-11$."
+    ],
+    [
+     "$x=2$ or $x=9$",
+     "One factor has to be 0. These two are only candidates."
+    ],
+    [
+     "$x=9$",
+     "Test both. For 9: $\\sqrt{16}+5=9$ is true. For 2: $\\sqrt9+5=8$, not 2, so 2 is out."
+    ]
+   ],
+   "check": "In the line $\\sqrt{x+7}=x-5$ the right side can't be negative, so $x$ has to be 5 or more. That also rules out 2 and leaves 9."
+  },
+  "slip": "In step 1, a root is split over plus: $\\sqrt{x^2+9}$ becomes $x+3$. Try $x=4$ to notice it: $\\sqrt{25}=5$, but $4+3=7$.",
+  "which": {
+   "q": "Two square gardens lie side by side along a straight wall. Their areas are 50 and 18 square meters. How long is the wall they take up? Give the exact length as one term.",
+   "not": [
+    "numbers",
+    "exponents"
+   ],
+   "because": "You go from an area back to a side, so a square has to be undone, and two different roots have to become one kind. Working with decimals would only give a rounded length, not the exact one. The exponent rules join powers that are multiplied or divided, but here two lengths are added."
+  },
+  "paper": [
+   "Simplify $\\sqrt{72}-\\sqrt8$.",
+   "Solve $\\sqrt{3x+4}=x$.",
+   "Solve $\\sqrt{2x+1}-\\sqrt x=1$, and test your answers."
+  ]
+ },
+ "rational-expressions": {
+  "when": "You see a fraction with an unknown in the bottom, and it should be simplified, added, multiplied or divided.",
+  "eq": [
+   "$\\frac{ac}{bc}=\\frac ab$ if $b\\ne0$ and $c\\ne0$",
+   "$\\frac ab+\\frac cd=\\frac{ad+bc}{bd}$ if $b\\ne0$ and $d\\ne0$",
+   "$\\frac ab\\div\\frac cd=\\frac ab\\cdot\\frac dc$ if $b$, $c$ and $d$ are not 0"
+  ],
+  "say": "Factor first. Then cancel only what multiplies the whole top and the whole bottom.",
+  "reason": "For any allowed $x$, the top and the bottom are just numbers, so the rules for fractions of numbers still hold. Canceling works because $\\frac{ac}{bc}=\\frac ab\\cdot\\frac cc$, and $\\frac cc$ is 1. That needs $c$ to be a factor of everything on top and below. A term that is only added isn't a factor, so it can't cancel.",
+  "steps": [
+   "Factor every top and every bottom. Only factors can cancel, and the factors also show you the smallest common bottom.",
+   "Write down which $x$ make a bottom 0, or make 0 of something you divide by. They stay forbidden, even if that factor cancels later, because the first expression has no value there.",
+   "For times, multiply straight across. For divide, flip the second fraction first, because dividing by $\\frac cd$ is the same as multiplying by $\\frac dc$.",
+   "For plus and minus, give all fractions the same bottom. Multiply the top and bottom by the missing factor, which is multiplying by 1.",
+   "Join the tops over the one bottom, factor the new top, and cancel again if you can."
+  ],
+  "symbols": [
+   [
+    "$a,\\ b,\\ c,\\ d$",
+    "Whole expressions now, such as $x+2$, and not only numbers. Think of parentheses around each",
+    "Steps 3 and 4"
+   ],
+   [
+    "$x$",
+    "Any number that makes no bottom 0. There is nothing to solve",
+    "Step 2, where you list the forbidden ones"
+   ],
+   [
+    "$\\ne$",
+    "Is not equal to. It marks the numbers you may not put in",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Write $\\frac{x}{x-2}-\\frac{8}{x^2-4}$ as one fraction and simplify it.",
+   "lines": [
+    [
+     "$\\frac{x}{x-2}-\\frac{8}{(x-2)(x+2)}$",
+     "Factor the second bottom. Now you see that $x$ can't be 2 or $-2$."
+    ],
+    [
+     "$\\frac{x(x+2)}{(x-2)(x+2)}-\\frac{8}{(x-2)(x+2)}$",
+     "The first fraction was missing $x+2$ in its bottom. Top and bottom both get it."
+    ],
+    [
+     "$\\frac{x(x+2)-8}{(x-2)(x+2)}$",
+     "The pieces have the same size now, so subtract the tops."
+    ],
+    [
+     "$\\frac{x^2+2x-8}{(x-2)(x+2)}$",
+     "Expand the top, so that you can factor it as a whole."
+    ],
+    [
+     "$\\frac{(x-2)(x+4)}{(x-2)(x+2)}$",
+     "$-2$ and $4$ multiply to $-8$ and add to $2$."
+    ],
+    [
+     "$\\frac{x+4}{x+2}$, where $x\\ne2$ and $x\\ne-2$",
+     "$x-2$ is a factor of the whole top and the whole bottom, so it cancels."
+    ]
+   ],
+   "check": "Try $x=3$. The question gives $3-\\frac85=\\frac75$, and the answer gives $\\frac{3+4}{3+2}=\\frac75$."
+  },
+  "slip": "In step 5, something that is only added gets canceled: in $\\frac{x+4}{x+2}$ the $x$ is crossed out and $2$ is left. Try $x=2$ to notice it: $\\frac64$ is not 2.",
+  "which": {
+   "q": "One pipe fills a tank in $x$ hours, and another needs $x+3$ hours. What part of the tank do they fill together in one hour? Give one fraction.",
+   "not": [
+    "linear-equations",
+    "harder-series"
+   ],
+   "because": "The parts are $\\frac1x$ and $\\frac1{x+3}$, and they have to become one fraction. Nothing says how much of the tank is full, so there is no equation to solve for $x$. In telescoping you go the other way: you split one fraction into two, so that a long sum cancels."
+  },
+  "paper": [
+   "Simplify $\\frac{x^2-9}{x^2+5x+6}$, and say which $x$ are not allowed.",
+   "Write $\\frac{2}{x}+\\frac{3}{x+1}$ as one fraction.",
+   "Simplify $\\dfrac{\\frac1{x+h}-\\frac1x}{h}$, where $h\\ne0$ and no bottom is 0."
+  ]
+ },
+ "polynomials": {
+  "when": "You see powers of $x$ higher than 2, and you are asked for roots, for factors, or for what is left after a division.",
+  "eq": [
+   "$P(x)=(x-r)\\,Q(x)+P(r)$",
+   "$P(r)=0$ means that $x-r$ is a factor"
+  ],
+  "say": "If a number makes a polynomial zero, then x minus that number is a factor, and you can divide it out.",
+  "reason": "Divide $P(x)$ by $x-r$ with long division: you get an answer $Q(x)$ and a remainder $R$ that is just a number, so $P(x)=(x-r)Q(x)+R$. This holds for every $x$, so put in $x=r$. The first part becomes 0 and only $R$ is left, so $R=P(r)$. If $P(r)=0$, nothing is left over, and $x-r$ is a factor.",
+  "steps": [
+   "Take out what all terms share, and make sure the powers go from high to low. Put a 0 for a missing power, so that the columns line up when you divide.",
+   "List the candidates. If all the numbers in front are whole, a whole number root has to divide the last number. Every other term has a factor $r$, so the last one must have it too, or they can't add to 0.",
+   "Put candidates in until one gives 0. If there may be a fraction $\\frac st$ in lowest terms, $s$ divides the last number and $t$ divides the first.",
+   "Divide by $x-r$. You get a polynomial with one power less, so the rest of the problem is easier.",
+   "Go on until a quadratic is left, and solve that. You already have a method for it that always works."
+  ],
+  "symbols": [
+   [
+    "$P(x)$",
+    "The value of the polynomial at $x$, as in $f(x)$. It is not $P$ times $x$",
+    "Step 3"
+   ],
+   [
+    "$r$",
+    "A root: a number that makes $P$ equal to 0. In sequences, $r$ is what you multiply by",
+    "Steps 3 and 4"
+   ],
+   [
+    "$x-r$",
+    "The factor for the root $r$. The sign turns: the root $-3$ gives $x+3$",
+    "Step 4"
+   ],
+   [
+    "$Q(x)$",
+    "What is left of the polynomial after you divide $x-r$ out",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find all roots of $P(x)=x^3-4x^2+x+6$.",
+   "lines": [
+    [
+     "$\\pm1,\\ \\pm2,\\ \\pm3,\\ \\pm6$",
+     "A whole number root has to divide the last number, 6. These are all the candidates."
+    ],
+    [
+     "$P(2)=8-16+2+6=0$",
+     "1 gives 4, so it is out. 2 gives 0, so 2 is a root."
+    ],
+    [
+     "$P(x)=(x-2)(x^2-2x-3)$",
+     "The root 2 gives the factor $x-2$. Long division gives the other factor."
+    ],
+    [
+     "$P(x)=(x-2)(x-3)(x+1)$",
+     "$-3$ and $1$ multiply to $-3$ and add to $-2$."
+    ],
+    [
+     "$x=2,\\ x=3,\\ x=-1$",
+     "A product is 0 only when one of its factors is 0."
+    ]
+   ],
+   "check": "Put them in. $P(3)=27-36+3+6=0$ and $P(-1)=-1-4-1+6=0$. There can't be more, because three factors with $x$ already give $x^3$."
+  },
+  "slip": "In step 4, the sign of the factor is wrong: the root $-1$ gives $x-1$ in place of $x+1$. To notice it, put the root into the factor. It has to give 0.",
+  "which": {
+   "q": "A box is 2 cm longer than it is wide, and 1 cm lower than it is wide. It holds 72 cubic centimeters. How wide is it?",
+   "not": [
+    "quadratics",
+    "polynomial-relations"
+   ],
+   "because": "With width $x$ you get $x(x+2)(x-1)=72$, and that has an $x^3$ in it, so the quadratic formula can't start yet. You need a root itself. The topic of roots and coefficients gives you only sums and products of the roots, not one of them alone."
+  },
+  "paper": [
+   "What is the remainder when $x^3+2x^2-5$ is divided by $x+2$?",
+   "Find all roots of $x^3-7x-6$.",
+   "The polynomial $2x^3+ax^2-11x+b$ has the factors $x-2$ and $x+3$. Find $a$ and $b$, and then the third root."
+  ]
+ },
+ "complex-numbers": {
+  "when": "You see $i$, or a square root of a negative number, or a quadratic whose graph never meets the $x$ axis but you are still asked for all solutions.",
+  "eq": [
+   "$i^2=-1$",
+   "$(a+bi)(a-bi)=a^2+b^2$",
+   "$\\sqrt{-a}=i\\sqrt a$ if $a>0$"
+  ],
+  "say": "Calculate with i like with any letter, and each time you see i squared, write minus one.",
+  "reason": "No real number has the square $-1$, because plus times plus and minus times minus are both plus. So we add a new number $i$ with $i^2=-1$ and keep all the old rules of algebra. It is the same kind of step as adding negative numbers so that $3-5$ has an answer. Then $(3i)^2=9\\cdot(-1)=-9$, so every negative number has a root too, and the quadratic formula never gets stuck.",
+  "steps": [
+   "Turn every root of a negative number into $i$ times a real root, before anything else. The rule $\\sqrt a\\sqrt b=\\sqrt{ab}$ fails when both numbers are negative.",
+   "Add and multiply as if $i$ were a letter. All the rules for opening parentheses still hold.",
+   "Replace $i^2$ by $-1$. This is the only thing that makes $i$ different from a letter.",
+   "To divide, multiply top and bottom by the conjugate of the bottom. That is the same number with the other sign on $i$, and it makes the bottom real, because the middle products cancel.",
+   "Collect the part without $i$ and the part with $i$, and write $a+bi$. Two complex numbers are equal only if both parts agree."
+  ],
+  "symbols": [
+   [
+    "$i$",
+    "The number whose square is $-1$. In a sum such as $\\sum a_i$ it only counts the terms",
+    "Step 3"
+   ],
+   [
+    "$a,\\ b$",
+    "Two real numbers: the real part $a$ and the imaginary part $b$. In a quadratic they are the numbers in front",
+    "Step 5"
+   ],
+   [
+    "$a-bi$",
+    "The conjugate of $a+bi$: a mirror image, with the sign of the $i$ part turned",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Write $\\frac{3+2i}{1-i}$ in the form $a+bi$.",
+   "lines": [
+    [
+     "$\\frac{(3+2i)(1+i)}{(1-i)(1+i)}$",
+     "Multiply top and bottom by $1+i$, the conjugate of the bottom. That is multiplying by 1."
+    ],
+    [
+     "$\\frac{3+3i+2i+2i^2}{1-i^2}$",
+     "Open the parentheses. In the bottom, $i$ and $-i$ cancel."
+    ],
+    [
+     "$\\frac{3+3i+2i-2}{1+1}$",
+     "Write $-1$ for each $i^2$."
+    ],
+    [
+     "$\\frac{1+5i}{2}$",
+     "Collect: the real parts give 1 and the $i$ parts give $5i$."
+    ],
+    [
+     "$\\frac12+\\frac52i$",
+     "Divide both parts by 2, because the 2 divides the whole top."
+    ]
+   ],
+   "check": "Multiply back: $\\left(\\frac12+\\frac52i\\right)(1-i)=\\frac12-\\frac12i+\\frac52i+\\frac52=3+2i$."
+  },
+  "slip": "In step 3, $i^2$ is dropped or read as 1: $(2+3i)(2-3i)$ becomes $4-9$. The last piece is $-9i^2$, and that is $+9$. To notice it, remember that a number times its conjugate is $a^2+b^2$, so it is never negative.",
+  "which": {
+   "q": "What single number is $\\sqrt{-8}\\cdot\\sqrt{-2}$?",
+   "not": [
+    "radicals",
+    "quadratics"
+   ],
+   "because": "There are negative numbers under square roots. The rule from radicals that joins two roots needs numbers that are 0 or more. If you use it here, you get $\\sqrt{16}=4$, and that has the wrong sign. There is no equation, so there is nothing to solve as in a quadratic."
+  },
+  "paper": [
+   "Write $(4-i)(2+3i)$ in the form $a+bi$.",
+   "Find all solutions of $x^2-6x+25=0$.",
+   "Find real numbers $a$ and $b$ with $(a+bi)^2=5+12i$. There are two pairs."
+  ]
+ },
+ "logarithms": {
+  "when": "The unknown is up in the exponent, or something grows or shrinks by the same factor in each step. You may also see $\\log$ or $\\ln$.",
+  "eq": [
+   "$\\log_b y=x$ means $b^x=y$, for $b>0$, $b\\ne1$, $y>0$",
+   "$\\log(uv)=\\log u+\\log v$ if $u,v>0$",
+   "$\\log(u^k)=k\\log u$ if $u>0$",
+   "$\\log_b y=\\frac{\\ln y}{\\ln b}$"
+  ],
+  "say": "A logarithm is the exponent you are looking for, so it can bring an unknown down from the exponent.",
+  "reason": "A logarithm is an exponent, so its rules are the exponent rules. Write $u=b^m$ and $v=b^n$: then $uv=b^{m+n}$, so the log of $uv$ is $m+n$, the two logs added. In the same way $u^k=(b^m)^k=b^{mk}$, so its log is $k$ times $m$. That is what brings an exponent down, to a place where you can solve for it.",
+  "steps": [
+   "Get the power alone on one side. A log splits products and powers, but it can't split a sum.",
+   "Take the log of both sides. Equal positive numbers have equal logs. Any base is allowed, and $\\ln$ is on every calculator.",
+   "Bring the exponent down with $\\log(u^k)=k\\log u$. Now the unknown is an ordinary factor.",
+   "Solve for the unknown. Things like $\\ln2$ are only numbers, so you may divide by them if they aren't 0. Do these steps with $b^x=y$ and you get $x=\\frac{\\ln y}{\\ln b}$, the last formula.",
+   "If the unknown is inside logs from the start, join them into one log, and write $\\log_b y=x$ as $b^x=y$. Then test your answers. A log takes only positive numbers, and joining two logs can hide that."
+  ],
+  "symbols": [
+   [
+    "$\\log_b y$",
+    "An exponent: the power of $b$ that gives $y$. It is one number, not $\\log$ times something",
+    "Step 2"
+   ],
+   [
+    "$e$",
+    "A fixed number, about $2.718$. It isn't an unknown",
+    "Step 2, when the base is $e$"
+   ],
+   [
+    "$\\ln$",
+    "The log with base $e$. Plain $\\log$ often means base 10, and in later courses base $e$",
+    "Step 2"
+   ],
+   [
+    "$x$ in $2^x$",
+    "It counts how often you double. In $x^2$ it was the number being multiplied",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "There are 500 bacteria, and they double every 3 hours. After how many hours are there 6000?",
+   "lines": [
+    [
+     "$500\\cdot2^{t/3}=6000$",
+     "In $t$ hours there are $\\frac t3$ doublings, so that is the exponent of 2."
+    ],
+    [
+     "$2^{t/3}=12$",
+     "Divide by 500, so that the power stands alone."
+    ],
+    [
+     "$\\ln(2^{t/3})=\\ln12$",
+     "Take the log of both sides. Equal numbers have equal logs."
+    ],
+    [
+     "$\\frac t3\\ln2=\\ln12$",
+     "The exponent comes down as a factor."
+    ],
+    [
+     "$t=\\frac{3\\ln12}{\\ln2}$",
+     "Multiply both sides by 3 and divide by $\\ln2$, which is just a number."
+    ],
+    [
+     "$t\\approx10.8$",
+     "Use a calculator for the last step only, so that nothing is rounded early."
+    ]
+   ],
+   "check": "Count doublings: 500, 1000, 2000, 4000 after 9 hours, and 8000 after 12 hours. 6000 is in between, so $10.8$ hours fits."
+  },
+  "slip": "In step 2, a log is split over plus: $\\ln(x+2)$ becomes $\\ln x+\\ln2$. That sum is $\\ln(2x)$, a different number. Try $x=1$ to notice it: $\\ln3$ is not $\\ln2$.",
+  "which": {
+   "q": "A car loses 15 percent of its value each year. After how many years is it worth half as much as at the start?",
+   "not": [
+    "lines",
+    "exponents"
+   ],
+   "because": "Each year the value is multiplied by the same factor, $0.85$, and the number of years is the unknown. That puts the unknown in the exponent. On a line the car would lose the same number of dollars each year. The exponent rules simplify powers, but $0.85$ and $0.5$ are not handy powers of one number."
+  },
+  "paper": [
+   "Find $\\log_3 81$ and $\\log_2\\frac18$ without a calculator.",
+   "Solve $3\\cdot5^{2x}=21$. Give the exact answer.",
+   "Solve $\\log_2(x)+\\log_2(x-6)=4$, and say why one candidate is out."
+  ]
+ },
+ "inequalities": {
+  "when": "You see $<$, $>$, $\\le$ or $\\ge$, or words such as at least, at most and within. An absolute value often means a distance.",
+  "eq": [
+   "$|x-a|<d$ means $a-d<x<a+d$, if $d>0$",
+   "$|x-a|>d$ means $x<a-d$ or $x>a+d$, if $d>0$",
+   "If $u<v$ and $c<0$, then $cu>cv$"
+  ],
+  "say": "Find the places where both sides are equal, and then test each stretch in between.",
+  "reason": "On the number line, smaller means further left, and adding the same number moves both sides together, so their order stays. Multiplying by $-1$ mirrors the line at 0: $2<5$, but $-2>-5$, and that is why the sign turns. The graph of a polynomial has no gaps, so it can change from plus to minus only by going through 0. Between two zeros, one test number is therefore enough.",
+  "steps": [
+   "If only $x$ appears, solve as in an equation. Turn the sign when you multiply or divide by a negative number, because that mirrors the line.",
+   "With $x^2$ or higher, bring everything to one side first. Comparing with 0 only asks: plus or minus?",
+   "Find the zeros. They cut the number line into stretches, and inside a stretch the sign can't change. For a fraction, the zeros of the bottom are cuts too, because the sign can also change there.",
+   "Test one easy number from each stretch. Keep the stretches with the sign you want.",
+   "With an absolute value, think of distance: $|x-3|$ is how far $x$ is from 3. Less than $d$ is one stretch around 3, and more than $d$ is two stretches outside.",
+   "Decide about the ends. With $\\le$ or $\\ge$ the zeros belong to the answer, and with $<$ or $>$ they don't. A zero of the bottom never belongs, because the fraction has no value there."
+  ],
+  "symbols": [
+   [
+    "$|x|$",
+    "The distance of $x$ from 0, so never negative. In $|x-3|$ it is the distance from 3",
+    "Step 5"
+   ],
+   [
+    "$x$",
+    "A whole stretch of numbers now, not one or two",
+    "Step 4"
+   ],
+   [
+    "$\\le$",
+    "Less than, or equal to. The line under the sign means that the end counts too",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "Solve $x^2\\ge2x+15$.",
+   "lines": [
+    [
+     "$x^2-2x-15\\ge0$",
+     "Take $2x+15$ from both sides. The question is now where the left side isn't negative."
+    ],
+    [
+     "$(x-5)(x+3)\\ge0$",
+     "$-5$ and $3$ multiply to $-15$ and add to $-2$."
+    ],
+    [
+     "$x=-3$ and $x=5$",
+     "These are the zeros. They cut the number line into three stretches."
+    ],
+    [
+     "$x=-4$ gives $9$, $x=0$ gives $-15$, $x=6$ gives $9$",
+     "One test number for each stretch: plus, minus, plus."
+    ],
+    [
+     "$x\\le-3$ or $x\\ge5$",
+     "Keep the two plus stretches. The ends count, because 0 is allowed."
+    ]
+   ],
+   "check": "Try 10: $100\\ge35$ is true. Try 0: $0\\ge15$ is false, and 0 isn't in the answer."
+  },
+  "slip": "In step 3, a root is taken on both sides: $x^2>9$ becomes $x>3$, and $x<-3$ is lost. To notice it, test a negative number such as $-5$: $25>9$ is true.",
+  "which": {
+   "q": "A metal part should be 8 cm long. It is still good if the error is not more than $0.05$ cm in either direction. Which lengths are good?",
+   "not": [
+    "linear-equations",
+    "classic-inequalities"
+   ],
+   "because": "Not more than, in either direction, is a distance from 8: $|x-8|\\le0.05$. The answer is a stretch of lengths, and an equation would give single numbers. AM-GM and Cauchy-Schwarz find the smallest or largest value of a whole expression, and here you only ask which $x$ are allowed."
+  },
+  "paper": [
+   "Solve $7-3x\\le19$.",
+   "Solve $|2x-5|>3$.",
+   "Solve $\\frac{x-4}{x+1}\\le0$. Don't multiply by $x+1$: say why that would be risky."
+  ]
+ },
+ "conics": {
+  "when": "You see both $x^2$ and $y^2$ in one equation, or a curve with a center, a radius or a focus. A sideways or moved parabola counts too.",
+  "eq": [
+   "$(x-h)^2+(y-k)^2=r^2$ with $r>0$",
+   "$\\frac{(x-h)^2}{a^2}+\\frac{(y-k)^2}{b^2}=1$ with $a,b>0$",
+   "$\\frac{(x-h)^2}{a^2}-\\frac{(y-k)^2}{b^2}=1$ with $a,b>0$",
+   "$(x-h)^2=4p(y-k)$ with $p\\ne0$"
+  ],
+  "say": "Complete the square for x and for y. Then you can read off the center and the size.",
+  "reason": "A circle is all points at the distance $r$ from its center, and by Pythagoras the squared distance is $(x-h)^2+(y-k)^2$. An ellipse is a circle of radius 1, stretched $a$ times sideways and $b$ times up. With a minus sign, both squares can grow forever and still differ by 1, so a hyperbola never closes. A parabola is all points that are as far from a point, the focus, as from a line: with the focus $(0,p)$ and the line $y=-p$ you get $x^2+(y-p)^2=(y+p)^2$, and that simplifies to $x^2=4py$.",
+  "steps": [
+   "Look at the squares to see which curve it is. Only one square, and the other letter without a square: parabola. Both squares with the same sign: ellipse, or a circle if the numbers in front are equal. Opposite signs: usually a hyperbola.",
+   "Put the $x$ terms together and the $y$ terms together, and the plain number on the other side. Each letter gets its own square.",
+   "Take the number in front of each square out of its group. Completing the square works only when $x^2$ and $y^2$ stand alone in the parentheses.",
+   "Complete each square, and add the same amount on the other side. Remember that a number in front multiplies what you add inside.",
+   "For an ellipse or hyperbola, divide so that the right side is 1, and read off the center and the reaches. A hyperbola turns only in the direction of the square with the plus sign, because the other square can be 0 but that one can't. For a parabola, get the form $(x-h)^2=4p(y-k)$: the focus is $p$ above the turning point. If the right side was 0 or negative, it may be only a point, two lines, or nothing."
+  ],
+  "symbols": [
+   [
+    "$a,\\ b$",
+    "For an ellipse, how far it reaches from its center. For a hyperbola, the one under the plus square is how far the turning points are from the center. In a quadratic they were the numbers in front",
+    "Step 5"
+   ],
+   [
+    "$(h,k)$",
+    "The center, or the turning point of a parabola. The sign turns: $x+2$ means $h=-2$",
+    "Step 5"
+   ],
+   [
+    "$p$",
+    "How far the focus is from the turning point of a parabola. Negative means that it opens the other way",
+    "The parabola form $(x-h)^2=4p(y-k)$"
+   ],
+   [
+    "$r$",
+    "The radius. The equation shows $r^2$, so take the root",
+    "Step 5, for a circle"
+   ]
+  ],
+  "example": {
+   "q": "What curve is $4x^2+9y^2-16x+18y-11=0$? Find its center and how far it reaches.",
+   "lines": [
+    [
+     "$4x^2-16x+9y^2+18y=11$",
+     "Sort by letter. Both squares are positive with different numbers in front, so expect an ellipse."
+    ],
+    [
+     "$4(x^2-4x)+9(y^2+2y)=11$",
+     "Take out 4 and 9, so that each square stands alone."
+    ],
+    [
+     "$4(x^2-4x+4)+9(y^2+2y+1)=36$",
+     "The 4 inside counts 4 times and the 1 counts 9 times. So the right side gets $16+9$ more."
+    ],
+    [
+     "$4(x-2)^2+9(y+1)^2=36$",
+     "Each group is now a complete square."
+    ],
+    [
+     "$\\frac{(x-2)^2}{9}+\\frac{(y+1)^2}{4}=1$",
+     "Divide everything by 36, so that the right side is 1."
+    ],
+    [
+     "Center $(2,-1)$, reaches $3$ and $2$",
+     "$9=3^2$ is under $x$, so it reaches 3 left and right. $4=2^2$ is under $y$, so it reaches 2 up and down."
+    ]
+   ],
+   "check": "The point 3 to the right of the center is $(5,-1)$. Put it in: $100+9-80-18-11=0$."
+  },
+  "slip": "In step 4, only the number inside is added on the right: $4(x^2-4x+4)$ adds 4 in place of 16. To notice it, open the parentheses again. You must get back the line before.",
+  "which": {
+   "q": "All points with $x^2+y^2+8x-2y+8=0$ are drawn. How wide is the picture?",
+   "not": [
+    "quadratics",
+    "functions"
+   ],
+   "because": "Both $x$ and $y$ are squared, so the equation describes a curve in the plane, and its width comes from its center and radius. A quadratic has one unknown and asks for numbers. It isn't one function of $x$ either, because most $x$ on the curve have two heights $y$."
+  },
+  "paper": [
+   "Find the center and the radius of $x^2+y^2-10x+4y+13=0$.",
+   "Find the turning point and the focus of the parabola $x^2-4x-8y+28=0$.",
+   "What curve is $9x^2-4y^2-36x-8y-4=0$? Find its center and the two points where it turns."
+  ]
+ },
+ "sequences": {
+  "when": "You see a list of numbers with a pattern, dots such as $3+6+12+\\dots$, or a $\\sum$ sign. Each term comes from the one before by the same step.",
+  "eq": [
+   "$a_n=a_1+(n-1)d$ and $S_n=\\frac{n(a_1+a_n)}2$",
+   "$a_n=a_1r^{n-1}$ and $S_n=a_1\\frac{1-r^n}{1-r}$ if $r\\ne1$",
+   "$a_1+a_1r+a_1r^2+\\dots=\\frac{a_1}{1-r}$ if $|r|<1$"
+  ],
+  "say": "Find out if each step adds the same number or multiplies by the same number. That tells you which formulas to use.",
+  "reason": "To reach term $n$ from term 1 you take $n-1$ steps, so you add $d$, or multiply by $r$, that many times. To add a list with equal steps, write it forward and backward under each other: each of the $n$ pairs has the same sum $a_1+a_n$, and you have counted everything twice. If each step multiplies by $r$, then in $S_n-rS_n$ everything in the middle cancels, and $a_1-a_1r^n$ is left. If $|r|<1$, then $r^n$ shrinks toward 0, and that gives the sum that never stops.",
+  "steps": [
+   "Compare neighbors. If the difference is always the same, it is arithmetic. If the quotient is always the same, it is geometric. This decides everything after it.",
+   "Write down $a_1$ and $d$ or $r$. These two numbers fix the whole list.",
+   "Ask if you need one term or a sum. A term is a place in the list, and a sum adds everything up to that place.",
+   "If you know the last term but not $n$, solve the formula for $a_n$ first. The sum formula needs to know how many terms there are.",
+   "Put the numbers into the right sum formula. For a sum that never stops, check that $|r|<1$. Otherwise the terms don't shrink toward 0, and there is no total."
+  ],
+  "symbols": [
+   [
+    "$a_n$",
+    "The number at place $n$ in the list. The small $n$ is a place, not a power",
+    "Step 3"
+   ],
+   [
+    "$r$",
+    "What you multiply by in each step. For a polynomial, $r$ was a root",
+    "Steps 1 and 2"
+   ],
+   [
+    "$n$",
+    "How many terms, or the place in the list. The number of steps is $n-1$",
+    "Step 4"
+   ],
+   [
+    "$\\sum_{k=1}^{n}$",
+    "Add up. $k$ counts from 1 to $n$ and is gone when you are done",
+    "Step 3, where you see that it is a sum"
+   ]
+  ],
+  "example": {
+   "q": "What is $3+6+12+\\dots+768$?",
+   "lines": [
+    [
+     "$r=\\frac63=2$",
+     "$\\frac{12}6$ is 2 as well, so each term is twice the one before."
+    ],
+    [
+     "$768=3\\cdot2^{n-1}$",
+     "To know how many terms there are, ask which place 768 has."
+    ],
+    [
+     "$256=2^{n-1}$",
+     "Divide by 3, so that the power is alone."
+    ],
+    [
+     "$n=9$",
+     "$256=2^8$, so $n-1=8$. There are 8 steps, and so 9 terms."
+    ],
+    [
+     "$S_9=3\\cdot\\frac{1-2^9}{1-2}$",
+     "The sum formula with $a_1=3$, $r=2$ and $n=9$."
+    ],
+    [
+     "$S_9=1533$",
+     "$\\frac{1-512}{-1}=511$, and $3\\cdot511=1533$."
+    ]
+   ],
+   "check": "Double the sum and take it away once. Only the next term minus the first is left: $1536-3=1533$."
+  },
+  "slip": "In step 4, steps and terms get mixed up: $n-1=8$, and then the sum uses 8 terms. To notice it, count a short list: 3, 6, 12 has two steps but three terms.",
+  "which": {
+   "q": "The first row of a theater has 18 seats. Each row behind it has 2 seats more than the one in front. There are 25 rows. How many seats are there in all?",
+   "not": [
+    "lines",
+    "harder-series"
+   ],
+   "because": "The same number is added for each row, and you need the total of all rows. A line would give you the seats in one row only. Telescoping is for terms that don't follow an equal step or factor, but can be written as differences that cancel."
+  },
+  "paper": [
+   "Find the 20th term of $4, 11, 18, 25, \\dots$",
+   "Find the sum $8+4+2+1+\\dots$ that never stops.",
+   "In a geometric sequence of real numbers, $a_2=6$ and $a_5=162$. Find $a_1$, $r$ and the sum of the first 6 terms."
+  ]
+ },
+ "polynomial-relations": {
+  "when": "You are asked for a sum, a product or another mix of the roots, in which all roots play the same part. The roots themselves are ugly, or nobody asks for them.",
+  "eq": [
+   "$ax^2+bx+c=0$: $r+s=-\\frac ba$ and $rs=\\frac ca$",
+   "$ax^3+bx^2+cx+d=0$: $r+s+t=-\\frac ba$, $rs+rt+st=\\frac ca$, $rst=-\\frac da$"
+  ],
+  "say": "The numbers in front of a polynomial already tell you the sum and the product of its roots.",
+  "reason": "Each root gives a factor, so $x^2+\\frac bax+\\frac ca=(x-r)(x-s)$, and the right side expands to $x^2-(r+s)x+rs$. Both sides are the same polynomial, so the numbers in front have to match. That gives $r+s=-\\frac ba$ and $rs=\\frac ca$. For a cubic you multiply three factors, and the minus signs in them are why the signs go minus, plus, minus.",
+  "steps": [
+   "Bring everything to one side and order the powers. If a power is missing, its number is 0, and that is useful information.",
+   "Read off the sum and the products of the roots. Divide by the first number, because $(x-r)(x-s)$ starts with exactly one $x^2$.",
+   "Rewrite what is asked with only these sums and products. For example, $r^2+s^2=(r+s)^2-2rs$, because $(r+s)^2$ has $2rs$ too much. For third powers, use that each root solves the equation: for $x^3-5x^2+x+2=0$ that says $r^3=5r^2-r-2$. Write this for every root and add.",
+   "Put the numbers in. You never needed the roots one by one, since swapping them changes nothing in the question."
+  ],
+  "symbols": [
+   [
+    "$r,\\ s,\\ t$",
+    "The roots. They may be complex, and a double root counts twice. In sequences, $r$ was a factor",
+    "Step 2"
+   ],
+   [
+    "$a,\\ b,\\ c,\\ d$",
+    "The numbers in front. In a cubic, $c$ belongs to $x$ and $d$ stands alone, so $c$ isn't the last one now",
+    "Step 2"
+   ],
+   [
+    "$rs+rt+st$",
+    "Each pair of roots multiplied once, and then added",
+    "Steps 2 and 3"
+   ]
+  ],
+  "example": {
+   "q": "The roots of $2x^3-6x^2+3x-4=0$ are $r$, $s$ and $t$. Find $\\frac1r+\\frac1s+\\frac1t$.",
+   "lines": [
+    [
+     "$\\frac1r+\\frac1s+\\frac1t=\\frac{st+rt+rs}{rst}$",
+     "Give all three the bottom $rst$. No root is 0, because $x=0$ leaves $-4$."
+    ],
+    [
+     "$rs+rt+st=\\frac32$",
+     "This is $\\frac ca$, with $c=3$ in front of $x$ and $a=2$."
+    ],
+    [
+     "$rst=2$",
+     "This is $-\\frac da=-\\frac{-4}{2}$. Three minus signs in the factors give the minus."
+    ],
+    [
+     "$\\frac{3/2}{2}$",
+     "Put both numbers into the fraction."
+    ],
+    [
+     "$\\frac34$",
+     "Half of $\\frac32$."
+    ]
+   ],
+   "check": "Put $x=\\frac1y$ into the equation and multiply by $-y^3$: $4y^3-3y^2+6y-2=0$. Its roots are $\\frac1r,\\frac1s,\\frac1t$, and their sum is $-\\frac{-3}{4}=\\frac34$."
+  },
+  "slip": "In step 2, the minus sign of the sum is lost: for $x^2-7x+10$ the sum is written as $-7$. To notice it, use one you can factor: the roots are 2 and 5, and their sum is $7$.",
+  "which": {
+   "q": "The length, width and height of a box are the three solutions of $x^3-9x^2+24x-17=0$. What is the surface area of the box?",
+   "not": [
+    "polynomials",
+    "factoring"
+   ],
+   "because": "The surface is $2(lw+lh+wh)$, and in it the three sides play the same part. The search for a root gets stuck, because $\\pm1$ and $\\pm17$ don't work, so you can't factor it with whole numbers either. But the number in front of $x$ already is $lw+lh+wh$."
+  },
+  "paper": [
+   "The roots of $x^2+8x+3=0$ are $r$ and $s$. Find $r+s$, $rs$ and $\\frac1r+\\frac1s$.",
+   "The roots of $3x^2-5x+1=0$ are $r$ and $s$. Find $r^2+s^2$ and $(r-s)^2$.",
+   "The roots of $x^3-4x^2+2x+5=0$ are $r$, $s$ and $t$. Find $r^2+s^2+t^2$ and $r^3+s^3+t^3$."
+  ]
+ },
+ "harder-series": {
+  "when": "You see a long sum whose terms don't grow by an equal step or an equal factor. Often there are fractions whose bottom is a product, such as $\\frac1{n(n+1)}$.",
+  "eq": [
+   "$\\sum_{n=1}^{N}(b_n-b_{n+1})=b_1-b_{N+1}$",
+   "$\\frac{1}{n(n+k)}=\\frac1k\\left(\\frac1n-\\frac1{n+k}\\right)$ if $k\\ne0$ and no bottom is 0"
+  ],
+  "say": "Write each term as a difference, so that what one term adds, the next one takes away.",
+  "reason": "Look at $(b_1-b_2)+(b_2-b_3)+(b_3-b_4)$: each number in the middle is taken away once and added once, so only $b_1-b_4$ is left. It is like money: if you know what you had at the start and at the end, you don't need each day in between. For the fractions, put $\\frac1n-\\frac1{n+k}$ over one bottom, and the top is $(n+k)-n=k$. So dividing by $k$ gives exactly $\\frac1{n(n+k)}$.",
+  "steps": [
+   "Check that the terms don't have an equal step or an equal factor. For those you already have short formulas.",
+   "Look for a difference hiding in the term. Factor the bottom and split the fraction, or make the bottom free of roots.",
+   "Check the split with one number. One wrong factor in front would spoil the whole sum.",
+   "Write out the first three terms and the last two. Cross out what cancels, so that you see what stays and don't have to guess.",
+   "Add what stays at the start and at the end. If the next partner is two places away, two terms stay at each end.",
+   "For a sum that never stops, see what the last part does as $N$ grows. If it goes to 0, only the start is left."
+  ],
+  "symbols": [
+   [
+    "$n$",
+    "The counter that runs through the sum. In sequences, $n$ was how many terms there are",
+    "Step 2"
+   ],
+   [
+    "$N$",
+    "Where the sum stops. It stays fixed while $n$ runs",
+    "Steps 4 and 6"
+   ],
+   [
+    "$b_n$",
+    "The piece you build, so that the term is $b_n-b_{n+1}$. It isn't the term itself",
+    "Step 2"
+   ],
+   [
+    "$k$",
+    "How far apart the two factors in the bottom are",
+    "Step 2, where you divide by it"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\sum_{n=1}^{50}\\frac{1}{(2n-1)(2n+1)}$.",
+   "lines": [
+    [
+     "$\\frac1{2n-1}-\\frac1{2n+1}=\\frac{2}{(2n-1)(2n+1)}$",
+     "Try the difference of the two parts. The top is $(2n+1)-(2n-1)=2$."
+    ],
+    [
+     "$\\frac{1}{(2n-1)(2n+1)}=\\frac12\\left(\\frac1{2n-1}-\\frac1{2n+1}\\right)$",
+     "The difference is twice the term, so take half of it."
+    ],
+    [
+     "$\\frac12\\left(1-\\frac13+\\frac13-\\frac15+\\dots+\\frac1{99}-\\frac1{101}\\right)$",
+     "Put in $n=1,2,\\dots,50$. The $\\frac12$ is in every term, so it goes in front."
+    ],
+    [
+     "$\\frac12\\left(1-\\frac1{101}\\right)$",
+     "Each fraction in the middle is taken away and then added again."
+    ],
+    [
+     "$\\frac{50}{101}$",
+     "$1-\\frac1{101}=\\frac{100}{101}$, and half of that is $\\frac{50}{101}$."
+    ]
+   ],
+   "check": "Test the pattern on a short sum. Two terms give $\\frac13+\\frac1{15}=\\frac25$, and the short way gives $\\frac12\\left(1-\\frac15\\right)=\\frac25$."
+  },
+  "slip": "In step 3, the number in front is forgotten, and the answer is twice too big. To notice it, put $n=1$ into the split: $1-\\frac13$ is $\\frac23$, but the first term is $\\frac13$.",
+  "which": {
+   "q": "What is $\\frac1{1\\cdot3}+\\frac1{2\\cdot4}+\\frac1{3\\cdot5}+\\dots+\\frac1{20\\cdot22}$?",
+   "not": [
+    "sequences",
+    "rational-expressions"
+   ],
+   "because": "In each bottom the factors are 2 apart, so each term is a difference in hiding. From term to term there is no equal step and no equal factor, so the usual formulas for sequences don't fit. Adding with one common bottom is for two or three fractions, and with twenty it gets far too big."
+  },
+  "paper": [
+   "Find $\\frac1{1\\cdot2}+\\frac1{2\\cdot3}+\\dots+\\frac1{99\\cdot100}$.",
+   "Find $\\sum_{n=1}^{80}\\frac{1}{\\sqrt n+\\sqrt{n+1}}$.",
+   "Find $\\sum_{n=1}^{N}\\frac{1}{n(n+1)(n+2)}$, starting from $\\frac1{n(n+1)}-\\frac1{(n+1)(n+2)}$. What does it get close to as $N$ grows?"
+  ]
+ },
+ "classic-inequalities": {
+  "when": "You are asked for the smallest or largest value of an expression. AM-GM likes positive numbers with a fixed product or a fixed sum, and Cauchy-Schwarz likes a sum of squares next to a sum of products.",
+  "eq": [
+   "$\\frac{a+b}2\\ge\\sqrt{ab}$ if $a,b\\ge0$, equal only when $a=b$",
+   "$(a_1b_1+a_2b_2)^2\\le(a_1^2+a_2^2)(b_1^2+b_2^2)$ for all real numbers",
+   "$(a_1b_1+a_2b_2+a_3b_3)^2\\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)$ for all real numbers"
+  ],
+  "say": "The ordinary average of two positive numbers is never less than the root of their product, and they agree only when the numbers are equal.",
+  "reason": "Both come from one fact: a square is never negative. $(\\sqrt a-\\sqrt b)^2\\ge0$ expands to $a-2\\sqrt{ab}+b\\ge0$, and that is $a+b\\ge2\\sqrt{ab}$. For the second one, take the left side away from the right side and expand: what is left is $(a_1b_2-a_2b_1)^2$, a square again, and for longer lists it is a sum of such squares. Both sides are equal exactly when these squares are 0, so you also learn when that happens.",
+  "steps": [
+   "Check what you know. AM-GM needs numbers that are 0 or more, because of the roots. Cauchy-Schwarz takes any real numbers.",
+   "Choose the two parts, so that their product or their sum is a plain number. For Cauchy-Schwarz, one list holds the letters and the other their numbers in front: for $2x+3y+6z$ the lists are $(x,y,z)$ and $(2,3,6)$. You need a plain number on one side, or the bound says nothing fixed.",
+   "Write the inequality down and work out the bound.",
+   "Find when both sides are equal. For AM-GM the parts have to be the same. For Cauchy-Schwarz one list has to be a multiple of the other.",
+   "Check that this case is allowed in your problem. Only a value that is really reached is the smallest or the largest."
+  ],
+  "symbols": [
+   [
+    "$a,\\ b$",
+    "The two parts you choose, and they may be whole expressions such as $3x$. They aren't the numbers in front of a quadratic",
+    "Step 2"
+   ],
+   [
+    "$\\ge$",
+    "Here it is a promise for all allowed numbers. It isn't something to solve for $x$",
+    "Step 3"
+   ],
+   [
+    "$a_1,\\ a_2$",
+    "The first and second number of one list. $b_1$ and $b_2$ are their partners in the other list",
+    "Step 2, for Cauchy-Schwarz"
+   ]
+  ],
+  "example": {
+   "q": "$x$ is positive. What is the smallest value of $3x+\\frac{12}x$?",
+   "lines": [
+    [
+     "$3x+\\frac{12}x\\ge2\\sqrt{3x\\cdot\\frac{12}x}$",
+     "Both parts are positive, so AM-GM is allowed, with $a=3x$ and $b=\\frac{12}x$."
+    ],
+    [
+     "$3x+\\frac{12}x\\ge2\\sqrt{36}$",
+     "The $x$ cancels in the product. That is why these two parts were a good choice."
+    ],
+    [
+     "$3x+\\frac{12}x\\ge12$",
+     "$\\sqrt{36}=6$, and twice that is 12. So no value is below 12."
+    ],
+    [
+     "$3x=\\frac{12}x$",
+     "12 is reached only when the two parts are equal."
+    ],
+    [
+     "$x=2$",
+     "Multiply by $x$ and divide by 3: $x^2=4$. Only the positive solution is allowed."
+    ]
+   ],
+   "check": "At $x=2$ you get $6+6=12$. Nearby, $x=1$ and $x=4$ both give 15. So the smallest value is 12."
+  },
+  "slip": "In step 5, the bound is given without checking that it is reached. For $x\\ge5$, the bound 12 above is still true, but no $x\\ge5$ gives 12. To notice it, always write down the $x$ that gives your value.",
+  "which": {
+   "q": "The numbers $x$ and $y$ satisfy $x^2+y^2=4$. How large can $3x+4y$ get?",
+   "not": [
+    "inequalities",
+    "conics"
+   ],
+   "because": "You know a sum of squares, and you want the largest value of a sum of products. The topic of inequalities finds which $x$ make a statement true, and here no statement is given to solve. The topic of conics tells you that the first equation is a circle, but its center and radius don't say how large $3x+4y$ gets."
+  },
+  "paper": [
+   "$x$ is positive. Find the smallest value of $x+\\frac{25}{x}$, and say where it is reached.",
+   "The numbers $a$ and $b$ are positive and $a+3b=12$. How large can $ab$ get?",
+   "The numbers $x$, $y$ and $z$ satisfy $x+2y+2z=9$. Find the smallest value of $x^2+y^2+z^2$, using Cauchy-Schwarz for three pairs, and say where it is reached."
+  ]
+ },
+ "functional-equations": {
+  "when": "You are told something that a function does for every input, such as $f(x+y)=f(x)+f(y)$, but not its rule. The unknown is $f$ itself.",
+  "eq": [
+   "$f(x+y)=f(x)+f(y)$ for all $x,y$ gives $f(0)=0$ and $f(-x)=-f(x)$"
+  ],
+  "say": "The equation is true for every input, so choose inputs that make things vanish or repeat.",
+  "reason": "An equation for all $x$ is really a whole list of equations, one for each input, and you may pick the ones that help. In $f(x+y)=f(x)+f(y)$, take $x=y=0$: then $f(0)=2f(0)$, so $f(0)=0$. Now take $y=-x$: the left side is $f(0)=0$, so $f(-x)=-f(x)$. Each choice tells you something that must be true of $f$.",
+  "steps": [
+   "Write down which inputs are allowed. You may choose only from those.",
+   "Put in easy numbers such as 0 and 1. They make terms disappear, and give you first values of $f$.",
+   "If you see two inputs such as $x$ and $-x$, or $x$ and $\\frac1x$, put the second one in for $x$. You get a new equation with the same two unknown values.",
+   "Treat $f(x)$ and its partner as two unknowns, and solve the system. For one fixed $x$ they are only two numbers. If you know that $f$ is a polynomial, see which highest power fits, write $f$ with letters for the numbers in front, and compare both sides.",
+   "Put your rule back into the first equation. So far you have shown: if there is such an $f$, it must be this one. The test shows that it really works."
+  ],
+  "symbols": [
+   [
+    "$f$",
+    "The unknown is the whole rule. Until now, $f$ was given",
+    "Step 4"
+   ],
+   [
+    "$x,\\ y$",
+    "Free places for any allowed input. You choose them, and you don't solve for them",
+    "Steps 2 and 3"
+   ],
+   [
+    "$f(\\frac1x)$",
+    "The output for the input $\\frac1x$. It isn't $\\frac1{f(x)}$",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find $f$ if $2f(x)+f(\\frac1x)=3x$ for every $x\\ne0$.",
+   "lines": [
+    [
+     "$2f(\\frac1x)+f(x)=\\frac3x$",
+     "Put $\\frac1x$ in for $x$. It is allowed, because it isn't 0, and $\\frac1x$ turns back into $x$."
+    ],
+    [
+     "$4f(x)+2f(\\frac1x)=6x$",
+     "Double the first equation, so that $2f(\\frac1x)$ is in both."
+    ],
+    [
+     "$3f(x)=6x-\\frac3x$",
+     "Take the new equation from the doubled one. $f(\\frac1x)$ cancels."
+    ],
+    [
+     "$f(x)=2x-\\frac1x$",
+     "Divide both sides by 3."
+    ]
+   ],
+   "check": "Put it back: $2\\left(2x-\\frac1x\\right)+\\left(\\frac2x-x\\right)=4x-x=3x$. It works for every $x\\ne0$."
+  },
+  "slip": "Step 5 is left out. In $f(x+y)=f(x)+y^2$, putting in $x=0$ gives $f(y)=f(0)+y^2$, and that looks finished. But put it back, and $(x+y)^2$ would have to be $x^2+y^2$ for all $x$ and $y$, so no such $f$ exists. Notice it by asking: did I test my rule with every $x$ and $y$, or only with the inputs I chose?",
+  "which": {
+   "q": "For every real number $x$, $3f(x)-f(2-x)=4x$. What is $f(5)$?",
+   "not": [
+    "functions",
+    "linear-equations"
+   ],
+   "because": "The rule of $f$ isn't given, only something that is true for every input, so you choose the inputs 5 and $-3$. In the topic of functions you would know the rule and put 5 in. Solving it as one linear equation gets stuck, because $f(2-x)$ is a second unknown."
+  },
+  "paper": [
+   "For every real $x$, $f(x)+3f(-x)=8x+4$. Find $f(2)$.",
+   "$f(x+y)=f(x)+f(y)$ for all real $x$ and $y$, and $f(1)=5$. Find $f(4)$, $f(-2)$ and $f(\\frac12)$.",
+   "Find every polynomial $f$ with $f(x+1)-f(x)=2x+3$ for all $x$ and $f(0)=1$. First say which degree it must have, and why."
+  ]
+ },
+ "contest-algebra": {
+  "when": "The direct way looks long or ugly, but what is asked is one neat number. Often you aren't asked for $x$ itself, only for something built from it.",
+  "eq": [
+   "$x^2+\\frac1{x^2}=\\left(x+\\frac1x\\right)^2-2$ if $x\\ne0$",
+   "$P(1)$ is the sum of the coefficients of $P$",
+   "$xy+ax+by+ab=(x+b)(y+a)$"
+  ],
+  "say": "Look at what is really asked, and find the shortest way from what you know to that.",
+  "reason": "A coefficient is the number in front of a power, and at $x=1$ all powers are 1, so $P(1)$ just adds the coefficients. When you square $x+\\frac1x$, the middle product is $2\\cdot x\\cdot\\frac1x=2$, a plain number, so you can go from $x+\\frac1x$ to $x^2+\\frac1{x^2}$ without knowing $x$. These short ways all have the same reason: something is true for every $x$, or stays the same when you swap letters, and you use that and not a long calculation.",
+  "steps": [
+   "Say in one sentence what is asked. If it isn't $x$, you may not need $x$ at all.",
+   "Try a small or easy case. With $n=1,2,3$ a pattern often shows, and you learn how the problem works.",
+   "Look for symmetry, which means that swapping letters changes nothing. Then give the sum and the product new names, because fewer letters are easier to see through.",
+   "Look for a form you know: a square to complete, a difference that telescopes, an identity where you may choose $x$, or a sum that factors if you add a number to it.",
+   "Work backward from what is asked. Ask what would give it at once, and whether you can get that.",
+   "Test the result with a real number or a small case. A pattern from three cases is a guess until you know why it holds."
+  ],
+  "symbols": [
+   [
+    "$t$",
+    "A new name for a whole piece, such as $x+\\frac1x$. You choose it, and it means nothing before that",
+    "Step 3"
+   ],
+   [
+    "$P(1)$",
+    "The value of a polynomial at 1. It isn't $P$ times 1",
+    "Step 4"
+   ],
+   [
+    "$x$",
+    "Sometimes one fixed number, sometimes any number. Ask which, since you may choose $x$ only if the line holds for every $x$",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "$x+\\frac1x=4$. What is $x^3+\\frac1{x^3}$?",
+   "lines": [
+    [
+     "$\\left(x+\\frac1x\\right)^3=4^3$",
+     "You want third powers, so raise what you know to the third power. There is no need for $x$."
+    ],
+    [
+     "$x^3+3x+\\frac3x+\\frac1{x^3}=64$",
+     "Expand: $(a+b)^3=a^3+3a^2b+3ab^2+b^3$, with $b=\\frac1x$. In the middle, $x$ and $\\frac1x$ cancel once."
+    ],
+    [
+     "$x^3+\\frac1{x^3}+3\\left(x+\\frac1x\\right)=64$",
+     "Group the terms. The piece you know is there again."
+    ],
+    [
+     "$x^3+\\frac1{x^3}+12=64$",
+     "Put in 4 for that piece."
+    ],
+    [
+     "$x^3+\\frac1{x^3}=52$",
+     "Take 12 from both sides."
+    ]
+   ],
+   "check": "One such $x$ is $2+\\sqrt3\\approx3.732$. Its third power is about $51.98$, and one over that is about $0.02$. Together they make 52."
+  },
+  "slip": "In step 1, you start to solve for everything because that is what you usually do. The numbers get ugly, and that is the sign to notice. Stop and read again what is asked.",
+  "which": {
+   "q": "$x$ and $y$ are positive whole numbers with $x+y+xy=34$. What is $x+y$?",
+   "not": [
+    "systems",
+    "polynomial-relations"
+   ],
+   "because": "There is one equation for two unknowns, so the facts that $x$ and $y$ are whole and positive have to do the rest. Adding 1 makes the left side $(x+1)(y+1)$. A system needs a second equation. The topic of roots and coefficients needs the sum and the product one by one, and here you only know both added together."
+  },
+  "paper": [
+   "All parentheses in $(2x-1)^6(x+2)$ are multiplied out. What is the sum of the coefficients?",
+   "$a+b=6$ and $ab=4$. Find $a^3+b^3$ without finding $a$ or $b$.",
+   "Find all pairs of whole numbers $x$ and $y$ with $xy-3x-2y=1$. Negative numbers and 0 are allowed."
+  ]
+ }
+}

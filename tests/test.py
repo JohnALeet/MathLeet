@@ -4441,9 +4441,45 @@ class Subjects(Case):
         (self.data / "plans/chain.html").write_text("x")
         self.assertEqual({t["id"]: t["lesson"] for s in self.s.page(self.now)["subjects"] for t in s["topics"] if t["lesson"]}, {"chain-rule": "/data/plans/chain.html"})
 
+    def test_stations(self):
+        """Every station has a whole lesson whose formulas can be read, and its problems have three stations to choose from (REQ-436)."""
+        self.s.HERE = ROOT / "subjects"
+        self.assertEqual(self.s.faults(), [])
+        all_ = self.s.topics()
+        for i in ("by-parts", "groups", "numbers", "residues"):
+            x = self.s.station(i)
+            self.assertIn("katex", json.dumps(x["lesson"]))
+            self.assertIn(i, {w["id"] for w in x["lesson"]["which"]})
+            for w in x["lesson"]["which"]:
+                self.assertIn(i, {c["id"] for c in w["choices"]})
+                self.assertEqual(len({c["id"] for c in w["choices"]} & {w["id"]}), 1)
+            self.assertEqual({n["id"] for n in x["needs"] if not n.get("again")}, set(all_[i]["needs"]))
+            self.assertTrue(all(n["why"] for n in x["needs"] + x["opens"]))
+        self.assertIsNone(self.s.station("nowhere"))
+        self.assertIsNone(self.s.rounds("nowhere"))
+        for s in self.s.subjects():
+            first = [w["choices"][0]["id"] == w["id"] for w in self.s.choosing(s["id"], all_)]
+            self.assertEqual(len(first), len(s["topics"]))
+            self.assertLess(sum(first), len(first), "the right one isn't always first")
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_roads(self):
+        """On every map no two stations share a place, a line runs to the right, and no transfer's number covers a station or another number (REQ-436)."""
+        self.s.HERE = ROOT / "subjects"
+        rows = [{k: s[k] for k in ("id", "topics", "lines", "crossings")} for s in self.s.page(self.now)["subjects"]]
+        file = self.data / "roads.json"
+        file.write_text(json.dumps(rows))
+        Pages.page_js(self, """const R = require('./home/roadmap.js'), assert = require('assert/strict'), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+        for (const s of JSON.parse(require('fs').readFileSync(%s))) { const m = R.layout(s), spots = Object.values(m.spot); assert.equal(spots.length, s.topics.length, s.id); assert.equal(new Set(spots.map(String)).size, spots.length, s.id);
+          for (const l of s.lines) l.stations.forEach((x, i) => { if (i) assert.ok(m.spot[x][0] > m.spot[l.stations[i - 1]][0], x); });
+          for (const c of s.crossings) assert.ok(m.spot[c.to][0] >= m.spot[c.from][0] || !s.topics.find(t => t.id === c.to).needs.some(n => n.id === c.from), c.to + ' stands before what it needs');
+          m.transfers.forEach((t, i) => { assert.ok(t.why, s.id); assert.doesNotMatch(t.d, /NaN/); for (const p of spots) assert.ok(far(p, t.badge) > 22, s.id + ' ' + t.n); for (const u of m.transfers.slice(i + 1)) assert.ok(far(u.badge, t.badge) > 19, s.id + ' ' + t.n + ' ' + u.n); }); }""" % json.dumps(str(file)))
+
     def test_server(self):
         get = self.start_server(20)
         self.assertEqual(get("/subjects")[0], 200)
+        self.assertEqual(get("/station")[0], 200)
+        self.assertEqual(json.loads(get("/station.json?topic=chain-rule")[1])["title"], "The chain rule")
         self.assertEqual(len(json.loads(get("/subjects.json")[1])["subjects"]), 21)
         x = json.loads(get("/look.json?topic=implicit")[1])
         self.assertEqual(x["about"]["id"], "chain-rule")
@@ -4767,7 +4803,7 @@ class Look(Server):
         self.assertEqual(light - dark, {"--serif", "--sans"})
         self.assertLessEqual(dark, light)
         get = self.start_server(20)   # a lesson is built when it is first opened
-        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/cards", "/subjects", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/cards", "/subjects", "/station", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
             code, page = get(path)
             self.assertEqual(code, 200, path)
             self.assertIn(b"--pen:", page, path)

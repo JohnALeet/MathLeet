@@ -1,0 +1,864 @@
+{
+ "vectors": {
+  "when": "You see arrows or points in space, and the question is about an angle, a line, a plane, or the words perpendicular or parallel. Nothing in the problem moves or changes.",
+  "eq": [
+   "$a\\cdot b=a_1b_1+a_2b_2+a_3b_3=|a||b|\\cos\\theta$",
+   "$a\\times b=(a_2b_3-a_3b_2,\\ a_3b_1-a_1b_3,\\ a_1b_2-a_2b_1)$",
+   "$|a\\times b|=|a||b|\\sin\\theta$"
+  ],
+  "say": "The dot product is a number that says how much two arrows point the same way. The cross product is a new arrow at a right angle to both.",
+  "reason": "The arrows $a$, $b$ and $a-b$ are the sides of a triangle, so the law of cosines says $|a-b|^2=|a|^2+|b|^2-2|a||b|\\cos\\theta$. Multiply out the left side in coordinates and you get $|a|^2+|b|^2-2(a_1b_1+a_2b_2+a_3b_3)$, so the sum of products must be $|a||b|\\cos\\theta$. The cross product is built so that its dot product with $a$ and with $b$ is 0: write either one out and every term cancels with another. That is why it stands at a right angle to both.",
+  "steps": [
+   "Turn points into arrows: from $P$ to $Q$ is $Q-P$. Angles and planes are about directions, and a point alone has none.",
+   "Ask what is wanted. For an angle or a right-angle test use the dot product, because it holds the cosine. For an arrow perpendicular to two others, or an area, use the cross product. The length $|a\\times b|$ is the area of the parallelogram between them, and half of it is the triangle. It equals $|a||b|\\sin\\theta$, because multiplying out shows $|a\\times b|^2+(a\\cdot b)^2=|a|^2|b|^2$.",
+   "Work it out one coordinate at a time. In space every coordinate counts, also the ones that are 0.",
+   "For a plane, use the perpendicular arrow $n$ and one point $P$ of the plane: $n\\cdot(X-P)=0$. This works because every arrow inside the plane is at a right angle to $n$.",
+   "Test a cross product by its dot product with both arrows. It must be 0 each time, or there is a slip.",
+   "For the distance between two lines that aren't parallel, take $n=d_1\\times d_2$ from their directions and any arrow $w$ from one line to the other. The distance is $\\frac{|w\\cdot n|}{|n|}$, because only the part of $w$ along $n$ leads straight across."
+  ],
+  "symbols": [
+   [
+    "$(1,2,3)$",
+    "It can be a point (a place) or a vector (an arrow, a move). An arrow from $P$ to $Q$ is always a difference of two points.",
+    "Step 1, when you turn points into arrows"
+   ],
+   [
+    "$\\cdot$",
+    "Between two vectors it is the dot product, and the result is a number. Between two numbers it is ordinary multiplication.",
+    "Step 2, for angles"
+   ],
+   [
+    "$\\times$",
+    "The cross product. The result is an arrow, and turning the order around flips it: $b\\times a=-(a\\times b)$.",
+    "Step 2, for a perpendicular arrow"
+   ],
+   [
+    "$|a|$",
+    "The length of the arrow, $\\sqrt{a_1^2+a_2^2+a_3^2}$. Around a number the same bars mean its size without the sign.",
+    "Step 2, when you solve for the cosine"
+   ]
+  ],
+  "example": {
+   "q": "Find the plane through $P=(1,0,0)$, $Q=(0,2,0)$ and $R=(0,0,3)$.",
+   "lines": [
+    [
+     "$a=Q-P=(-1,2,0)$ and $b=R-P=(-1,0,3)$",
+     "Two arrows from the same corner lie in the plane and show how it is tilted."
+    ],
+    [
+     "$n=a\\times b=(6,3,2)$",
+     "The cross product is at a right angle to both arrows, so it is at a right angle to the whole plane."
+    ],
+    [
+     "$6(x-1)+3(y-0)+2(z-0)=0$",
+     "The arrow from $P$ to any point $(x,y,z)$ of the plane has dot product 0 with $n$."
+    ],
+    [
+     "$6x+3y+2z=6$",
+     "Multiplied out, and the 6 moved to the right side."
+    ]
+   ],
+   "check": "Put in the three points: $6\\cdot1=6$, $3\\cdot2=6$ and $2\\cdot3=6$. All of them lie on the plane, and three points that are not on one line fix it."
+  },
+  "slip": "The sign of the middle coordinate of $a\\times b$ gets turned around while you compute it in step 3. Notice it by the dot product of your answer with $a$ and with $b$: if one of them is not 0, look at the middle first.",
+  "which": {
+   "q": "Two ropes start at the same hook. One runs along $(2,1,2)$, the other along $(3,0,4)$. How wide is the opening between them, in degrees?",
+   "not": [
+    "gradient",
+    "curves-in-space"
+   ],
+   "because": "There are two fixed arrows, and the opening between them is wanted, so the dot product gives the cosine. The gradient needs a function whose slope you ask for, and there is none. A curve in space needs a point that moves with time, and these ropes are straight and at rest."
+  },
+  "paper": [
+   "Find the angle between $(1,2,2)$ and $(2,-1,2)$. Write it as a cosine first.",
+   "Find the area of the triangle with the corners $(1,0,1)$, $(2,2,1)$ and $(1,1,3)$.",
+   "Do the lines $(1,2,0)+t(1,-1,2)$ and $(2,0,3)+s(1,1,1)$ meet? If not, find the distance between them."
+  ]
+ },
+ "curves-in-space": {
+  "when": "A position is given with one letter, usually $t$, in every coordinate. You are asked for velocity, speed, acceleration, a tangent line, or the length of the path.",
+  "eq": [
+   "$r'(t)=(x'(t),y'(t),z'(t))$",
+   "$\\text{speed}=|r'(t)|$",
+   "$L=\\int_a^b|r'(t)|\\,dt$"
+  ],
+  "say": "The derivative of the position is an arrow along the path, and its length is the speed. Add up the speed over time and you get the length of the path.",
+  "reason": "Between the times $t$ and $t+h$ the point moves by the arrow $r(t+h)-r(t)$, which joins two points of the path. Divide by $h$ and let $h$ shrink: the two points close in on each other, and the arrow turns until it lies along the path. Its length is distance divided by time, so it is the speed. In a very short time $dt$ the point covers $|r'(t)|\\,dt$, and all these small distances together are the length of the path.",
+  "steps": [
+   "Write the position as $r(t)$ with one letter for time. Each coordinate is then an ordinary function of $t$.",
+   "Differentiate each coordinate on its own. This is allowed because a small step of the arrow is made of a small step in each coordinate.",
+   "Decide whether you need the arrow or its length. A tangent line needs the arrow $r'$, speed and distance need the number $|r'|$. The tangent line at $t=a$ is $r(a)+s\\,r'(a)$, with a new letter $s$ that runs.",
+   "Simplify what is under the root before you do anything else. Often it becomes a square or a plain number, and then the integral is easy.",
+   "For a length, integrate the speed over the time. Speed times a short time is a short distance."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "Here it is the whole position arrow $r(t)$. In polar coordinates the same letter is only a distance.",
+    "Step 1"
+   ],
+   [
+    "$r'(t)$",
+    "The velocity, an arrow along the path. Its direction is the tangent.",
+    "Step 2"
+   ],
+   [
+    "$|r'(t)|$",
+    "The speed, a number that is never negative.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$t$",
+    "Time, or just a counter that says how far along you are. The same path can be walked at another pace.",
+    "Every step"
+   ]
+  ],
+  "example": {
+   "q": "A point moves with $r(t)=(3\\cos t,3\\sin t,4t)$. How long is its path from $t=0$ to $t=2\\pi$?",
+   "lines": [
+    [
+     "$r'(t)=(-3\\sin t,3\\cos t,4)$",
+     "Each coordinate was differentiated on its own."
+    ],
+    [
+     "$|r'(t)|=\\sqrt{9\\sin^2t+9\\cos^2t+16}$",
+     "The length of an arrow is the root of the sum of the squares."
+    ],
+    [
+     "$|r'(t)|=\\sqrt{9+16}=5$",
+     "$\\sin^2t+\\cos^2t=1$, so the speed is always the same."
+    ],
+    [
+     "$L=\\int_0^{2\\pi}5\\,dt=10\\pi$",
+     "Speed added up over the time is the distance."
+    ]
+   ],
+   "check": "The path winds once around a cylinder. Unroll the cylinder and the path becomes a straight line: across $2\\pi\\cdot3=6\\pi$, up $4\\cdot2\\pi=8\\pi$. Pythagoras gives $\\sqrt{36\\pi^2+64\\pi^2}=10\\pi$."
+  },
+  "slip": "In step 5 people integrate $r'$ itself and take the length at the end. That gives the straight distance from start to end, not the way along the path. Notice it on a closed loop: this wrong way gives 0 for a full circle.",
+  "which": {
+   "q": "A drone is at $(t^2,2t,t^3)$ after $t$ seconds. At $t=1$ its motors stop steering, and from then on it keeps the velocity it has. Where is it at $t=3$?",
+   "not": [
+    "partial-derivatives",
+    "line-integrals"
+   ],
+   "because": "One letter $t$ drives all three coordinates, and the velocity at one moment is wanted. Partial derivatives are for one output that depends on several letters, and here it is the other way round. A line integral adds something up along the path, and here nothing is added up."
+  },
+  "paper": [
+   "Find the velocity and the speed of $r(t)=(t^2,3t,1-t^2)$ at $t=1$.",
+   "Find the tangent line to $r(t)=(e^t,\\sin t,t^2+1)$ at the point where $t=0$.",
+   "Find the length of $r(t)=\\left(t^2,2t,\\ln t\\right)$ from $t=1$ to $t=e$. Look for a square under the root."
+  ]
+ },
+ "partial-derivatives": {
+  "when": "A function has two or more letters, and the question is how it changes when only one of them moves. The curly $\\partial$, a small letter such as $f_x$, or the words tangent plane are clear signs.",
+  "eq": [
+   "$f_x=\\frac{\\partial f}{\\partial x}=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}h$",
+   "$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$",
+   "$\\frac{d}{dt}f(x(t),y(t))=f_x\\,x'(t)+f_y\\,y'(t)$"
+  ],
+  "say": "Hold every letter still except one, and take the ordinary slope in that one direction.",
+  "reason": "Think of $z=f(x,y)$ as a landscape and cut it straight along the line $y=b$. The cut is an ordinary curve with only $x$ in it, and $f_x$ is its slope, so all your derivative rules still work: on the cut $y$ really is a number. A smooth landscape looks flat from very close, so a small step in $x$ and one in $y$ simply add their climbs, $f_x\\,dx+f_y\\,dy$. The tangent plane and the chain rule are both this one sentence.",
+  "steps": [
+   "Say which letter moves. All the other letters are now plain numbers, because on this cut they don't change.",
+   "Differentiate with the usual rules. A still letter that multiplies stays as a factor, and a still letter that stands alone has slope 0.",
+   "Only after that put in the point. If you put it in first, there is nothing left to differentiate.",
+   "For a tangent plane, start from the height $f(a,b)$ and add slope times step for each direction. Each letter brings its own climb.",
+   "If $x$ and $y$ both depend on $t$, multiply each slope by the speed of its letter and add. Both changes happen at the same time, so both count."
+  ],
+  "symbols": [
+   [
+    "$\\partial$",
+    "A derivative while the other letters hold still. A straight $d$ says that everything that depends on the letter may move.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$y$",
+    "In $f_x$ it is a number that holds still. In $f_y$ it is the letter that moves.",
+    "Step 1"
+   ],
+   [
+    "$f_{xy}$",
+    "First the slope in $x$, then how that slope changes in $y$. When both mixed derivatives are continuous, $f_{xy}=f_{yx}$.",
+    "When step 2 is done twice"
+   ],
+   [
+    "$(a,b)$",
+    "The fixed point where the plane touches. The letters $x$ and $y$ in the plane are free.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Let $f(x,y)=x^2y+y^3$. Find the tangent plane at $(1,2)$, and use it to estimate $f(1.1,1.9)$.",
+   "lines": [
+    [
+     "$f(1,2)=2+8=10$",
+     "This is the height where the plane touches."
+    ],
+    [
+     "$f_x=2xy$, so $f_x(1,2)=4$",
+     "$y$ holds still: it stays as a factor in $x^2y$, and $y^3$ has slope 0."
+    ],
+    [
+     "$f_y=x^2+3y^2$, so $f_y(1,2)=13$",
+     "Now $x$ holds still, so $x^2$ is the number in front of $y$."
+    ],
+    [
+     "$z=10+4(x-1)+13(y-2)$",
+     "Height at the point, plus slope times step in each direction."
+    ],
+    [
+     "$z=10+4(0.1)+13(-0.1)=9.1$",
+     "The steps are $0.1$ in $x$ and $-0.1$ in $y$."
+    ]
+   ],
+   "check": "Work out the true value: $1.21\\cdot1.9+1.9^3=2.299+6.859=9.158$. The plane is off by about $0.06$, which is small, as it should be so close to the point."
+  },
+  "slip": "In step 2 a letter that holds still gets lost or gets differentiated too: $x^2y$ becomes $2x$, or $2x\\cdot1$. Notice it by putting a number in for $y$, for example 5. The slope of $5x^2$ is $10x$, so the $y$ has to stay.",
+  "which": {
+   "q": "A can has the volume $V=\\pi r^2h$. Its radius stays at 5 cm while its height grows. How many cubic centimetres does each extra centimetre of height bring?",
+   "not": [
+    "gradient",
+    "multivariable-optimization"
+   ],
+   "because": "Two letters are there, but only the height moves, so one slope with $r$ held still is all you need. The gradient is for a walk where both letters change, or for the steepest direction. Optimization looks for a largest or smallest value, and nobody asks for one."
+  },
+  "paper": [
+   "Find $f_x$ and $f_y$ for $f(x,y)=3x^2y-\\sin(xy)$.",
+   "Find the tangent plane of $z=\\sqrt{x^2+2y^2}$ at $(1,2)$.",
+   "$z=x^2e^y$, with $x=\\cos t$ and $y=t^2$. Find $\\frac{dz}{dt}$ in two ways: with the chain rule for two letters, and by putting everything in terms of $t$ first."
+  ]
+ },
+ "gradient": {
+  "when": "You are asked how steep a function is in a slanted direction, which way it climbs fastest, or for an arrow at a right angle to a level curve.",
+  "eq": [
+   "$\\nabla f=(f_x,f_y)$",
+   "$D_uf=\\nabla f\\cdot u=|\\nabla f|\\cos\\theta,\\quad |u|=1$"
+  ],
+  "say": "The gradient is the arrow made of the partial slopes. Its dot product with a direction of length one is the slope in that direction.",
+  "reason": "Close to a point, a smooth function changes by $f_x\\,dx+f_y\\,dy$. Walk a short way $h$ in the direction $u=(a,b)$ of length 1: then $dx=ah$ and $dy=bh$, so the climb per unit of way is $a\\,f_x+b\\,f_y$, a dot product. It equals $|\\nabla f|\\cos\\theta$, which is largest for $\\theta=0$, so the steepest way up is along the gradient itself. Along a level curve $f$ doesn't change and the slope is 0, so the gradient is at a right angle to it.",
+  "steps": [
+   "Find $f_x$ and $f_y$ and write them as one arrow. They are the two slopes from which every other slope is made.",
+   "Put in the point. The gradient is a different arrow at each place, just as a hill is steeper in some places.",
+   "Divide the direction by its length. Slope means climb per one unit of way, so the direction must be one unit long.",
+   "Take the dot product. It adds the share of each slope that your direction uses.",
+   "If the steepest slope is wanted, you need no direction: it is the length $|\\nabla f|$, because the cosine is then 1.",
+   "With three letters it works the same way: $\\nabla F=(F_x,F_y,F_z)$ is at a right angle to the surface $F(x,y,z)=c$. So where it isn't zero, it is the perpendicular arrow $n$ of the tangent plane."
+  ],
+  "symbols": [
+   [
+    "$\\nabla f$",
+    "An arrow in the flat plane of $x$ and $y$, like a direction on a map. It does not point up along the hill.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$u$",
+    "A direction of length 1. In surface integrals and substitutions $u$ is something else.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$D_uf$",
+    "The slope of $f$ in the direction $u$, a number. If it is negative, you walk downhill.",
+    "Step 4"
+   ],
+   [
+    "$\\theta$",
+    "The angle between your direction and the gradient, not the angle of a point in polar coordinates.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "$f(x,y)=x^2y$. You stand at $(3,2)$ and walk straight toward $(6,6)$. How steep is it at the start?",
+   "lines": [
+    [
+     "$\\nabla f=(2xy,x^2)$",
+     "The two partial derivatives, written as one arrow."
+    ],
+    [
+     "$\\nabla f(3,2)=(12,9)$",
+     "Put in the place where you stand."
+    ],
+    [
+     "$(6,6)-(3,2)=(3,4)$, and its length is 5",
+     "The way you walk is the end minus the start."
+    ],
+    [
+     "$u=\\left(\\frac35,\\frac45\\right)$",
+     "Divided by 5, so that the direction is one unit long."
+    ],
+    [
+     "$D_uf=12\\cdot\\frac35+9\\cdot\\frac45=\\frac{72}5=14.4$",
+     "The dot product adds the two shares."
+    ]
+   ],
+   "check": "No direction can be steeper than $|\\nabla f|=\\sqrt{144+81}=15$. Our $14.4$ is just below it, which fits, because $(3,4)$ and $(12,9)$ point nearly the same way."
+  },
+  "slip": "In step 3 people forget to divide by the length and use $(3,4)$ as it is. That gives 72 here. Notice it by comparing with $|\\nabla f|$: a slope can never be larger than that.",
+  "which": {
+   "q": "The height of a hill is $h(x,y)=100-x^2-2y^2$. You stand at $(3,2)$ in thick fog. Which way do you set out to gain height as fast as possible?",
+   "not": [
+    "multivariable-optimization",
+    "partial-derivatives"
+   ],
+   "because": "A place is given and a direction is wanted, the one that climbs fastest from there. Optimization would find the top itself, and the way there in a straight line need not be the steepest start. One partial derivative alone only knows the slope along $x$ or along $y$, and the best way is usually slanted."
+  },
+  "paper": [
+   "Find $\\nabla f$ at $(1,-1)$ for $f(x,y)=x^3+xy^2$.",
+   "Find the slope of $f(x,y)=\\ln(x^2+y^2)$ at $(1,2)$ in the direction of $(4,-3)$.",
+   "Find the tangent plane of the surface $x^2+2y^2+3z^2=6$ at $(1,1,1)$. Then find a point of the surface where the tangent plane is parallel to $x+2y-3z=0$."
+  ]
+ },
+ "multivariable-optimization": {
+  "when": "The question says largest, smallest, cheapest or closest, and there are two or more letters. If the letters must also obey an equation, it is the Lagrange kind.",
+  "eq": [
+   "$\\nabla f=0$",
+   "$D=f_{xx}f_{yy}-f_{xy}^2$",
+   "$\\nabla f=\\lambda\\nabla g,\\quad g=c$"
+  ],
+  "say": "At a best point, no step that you are allowed to take makes the value better.",
+  "reason": "If $\\nabla f$ is not zero inside the region, you can take a step along it and climb, or a step against it and go down, so you are not at a top or a bottom yet. With a condition $g=c$ you may only walk along that curve, so at a best point no part of $\\nabla f$ may point along the curve. $\\nabla g$ is at a right angle to the curve too, because the curve is a level curve of $g$. Two arrows in the plane at a right angle to the same curve lie on one line: $\\nabla f=\\lambda\\nabla g$, as long as $\\nabla g$ isn't zero there.",
+  "steps": [
+   "Say what should be best, $f$, and what must hold, $g=c$. Mixing them up answers another question.",
+   "Without a condition, solve $\\nabla f=0$: at a top or bottom every slope is 0. With a condition, write $\\nabla f=\\lambda\\nabla g$ and also $g=c$, because without the condition there are too few equations.",
+   "Solve the equations together. Before you divide by a letter, look at the case that it is 0, because dividing loses that point.",
+   "Without a condition, test each point with $D$. If $D\\gt0$ it is a bottom for $f_{xx}\\gt0$ and a top for $f_{xx}\\lt0$. If $D\\lt0$ it is a saddle, and if $D=0$ the test says nothing. This is needed because flat doesn't mean best. The test works because near a flat point $f$ changes by about $\\frac12(f_{xx}\\,dx^2+2f_{xy}\\,dx\\,dy+f_{yy}\\,dy^2)$, and completing the square shows that this keeps one sign exactly when $D\\gt0$.",
+   "With a condition on a closed, bounded curve, put all the points you found into $f$ and compare. A largest and a smallest value exist there, so they are among them. If $\\nabla g=0$ somewhere on the curve, add that point to the list too."
+  ],
+  "symbols": [
+   [
+    "$\\lambda$",
+    "The number by which $\\nabla g$ is stretched to give $\\nabla f$. In linear algebra the same letter is an eigenvalue.",
+    "Steps 2 and 3. You often don't need its value at the end"
+   ],
+   [
+    "$g=c$",
+    "The condition, a curve that you must stay on. It is not the thing that gets large or small.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$D$",
+    "The number that tells tops and bottoms from saddles. In integrals $D$ is a region.",
+    "Step 4"
+   ],
+   [
+    "$f_{xx}$",
+    "How the slope in $x$ changes as $x$ moves: the bend in that direction.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the largest and the smallest value of $f=3x+4y$ on the circle $x^2+y^2=25$.",
+   "lines": [
+    [
+     "$(3,4)=\\lambda(2x,2y)$",
+     "At a best point the gradients of $f$ and of $g=x^2+y^2$ lie on one line."
+    ],
+    [
+     "$x=\\frac3{2\\lambda}$ and $y=\\frac2\\lambda$",
+     "Solved for $x$ and $y$. $\\lambda$ can't be 0, because $(3,4)$ isn't zero."
+    ],
+    [
+     "$\\frac9{4\\lambda^2}+\\frac4{\\lambda^2}=25$",
+     "The point must also lie on the circle."
+    ],
+    [
+     "$\\frac{25}{4\\lambda^2}=25$, so $\\lambda=\\pm\\frac12$",
+     "Added the fractions, then solved. Both signs count."
+    ],
+    [
+     "$(3,4)$ and $(-3,-4)$",
+     "Each $\\lambda$ gives one point."
+    ],
+    [
+     "$f(3,4)=25$ is the largest, $f(-3,-4)=-25$ the smallest",
+     "The circle is closed and bounded, so both exist, and these are the only candidates."
+    ]
+   ],
+   "check": "$3x+4y$ is the dot product of $(3,4)$ and $(x,y)$. Both arrows have length 5, so it can never be more than $5\\cdot5=25$ or less than $-25$."
+  },
+  "slip": "In step 3 people divide both sides by $x$ and lose the points with $x=0$. Notice it by going back to each equation you divided and putting in 0: if that solves it, you have one more candidate.",
+  "which": {
+   "q": "A box without a lid should hold 32 cubic metres. Which length, width and height need the least board?",
+   "not": [
+    "gradient",
+    "double-integrals"
+   ],
+   "because": "Something should be least, and the letters are tied together by the volume. The gradient alone tells you the steepest way from a place, and no place is given. A double or triple integral would find a volume, but the volume is already known."
+  },
+  "paper": [
+   "Find all points where $f(x,y)=x^2+y^2-4x+6y$ is flat, and say what each one is.",
+   "Find and sort all flat points of $f(x,y)=x^3+y^3-3xy$.",
+   "Find the largest and the smallest value of $f(x,y)=x^2y$ on $x^2+2y^2=6$."
+  ]
+ },
+ "double-integrals": {
+  "when": "You must add something up over a whole flat region or a whole solid: a volume, an area, a mass from a density, an average. Two or three integral signs stand in a row.",
+  "eq": [
+   "$\\iint_Df\\,dA=\\int_a^b\\int_{g_1(x)}^{g_2(x)}f(x,y)\\,dy\\,dx$",
+   "$\\iiint_Ef\\,dV=\\iint_D\\left(\\int_{h_1(x,y)}^{h_2(x,y)}f\\,dz\\right)dA$"
+  ],
+  "say": "Cut the region into slices, add up along each slice, then add up the slices.",
+  "reason": "Take a loaf of height $f(x,y)$ over the region $D$. Hold $x$ still and cut there: the face of the cut has the area $\\int f\\,dy$, an ordinary integral. A slice of thickness $dx$ has that area times $dx$ as its volume, and all slices together are the loaf, just like the volume by slices you know. You could also slice the other way, and for a continuous $f$ it is the same loaf, so the total is the same.",
+  "steps": [
+   "Draw the region and mark its corners. The limits describe this picture, and almost every slip is a slip in the picture.",
+   "Choose the inner letter. Draw one line in its direction through the region: where it enters and where it leaves are the inner limits. They may contain the outer letter, because the line is at another place each time.",
+   "The outer limits are the lowest and highest value that the outer letter takes in the picture. They must be plain numbers, because nothing is left for a letter to depend on.",
+   "Do the inner integral first. The outer letter holds still like a number, because you are inside one slice.",
+   "Put in the inner limits, then do the outer integral. If you can't find an inner antiderivative, go back to the picture and slice the other way. For an average value, divide the total by the size of the region: its area, or its volume for a solid."
+  ],
+  "symbols": [
+   [
+    "$dA$",
+    "A small piece of area, $dx\\,dy$ or $dy\\,dx$. The order tells you which integral is the inner one.",
+    "Step 2"
+   ],
+   [
+    "$D$",
+    "The region you add over. In optimization $D$ is a test number.",
+    "Step 1"
+   ],
+   [
+    "$g_1,g_2$",
+    "The lower and upper edge of the region, as functions of the outer letter.",
+    "Step 2"
+   ],
+   [
+    "$x$",
+    "In the inner integral over $y$ it is a number that holds still. In the outer integral it is the letter that runs.",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "$D$ is the region between $y=x^2$ and $y=x$. Find $\\iint_Dxy\\,dA$.",
+   "lines": [
+    [
+     "$\\int_0^1\\int_{x^2}^{x}xy\\,dy\\,dx$",
+     "The curves meet at $x=0$ and $x=1$. Between them an upright line enters at $x^2$ and leaves at $x$."
+    ],
+    [
+     "$\\int_0^1\\left[\\frac{xy^2}2\\right]_{y=x^2}^{y=x}dx$",
+     "$x$ holds still, so only $y$ was integrated."
+    ],
+    [
+     "$\\int_0^1\\frac{x^3-x^5}2\\,dx$",
+     "Put in $y=x$ and $y=x^2$. The letter $y$ is gone, as it must be."
+    ],
+    [
+     "$\\frac12\\left(\\frac14-\\frac16\\right)=\\frac1{24}$",
+     "An ordinary integral from 0 to 1."
+    ]
+   ],
+   "check": "Slice the other way: for a fixed $y$, $x$ runs from $y$ to $\\sqrt y$. That gives $\\int_0^1\\frac{y(y-y^2)}2\\,dy=\\frac12\\left(\\frac13-\\frac14\\right)=\\frac1{24}$, the same."
+  },
+  "slip": "When people turn the order around in step 2, they swap the two pairs of limits and don't look at the picture. Notice it when a letter is left in the final answer, or when an outer limit isn't a plain number.",
+  "which": {
+   "q": "A thin plate covers the triangle with the corners $(0,0)$, $(2,0)$ and $(0,4)$, in centimetres. At the point $(x,y)$ it weighs $1+x$ grams per square centimetre. How heavy is the plate?",
+   "not": [
+    "polar-integrals",
+    "line-integrals"
+   ],
+   "because": "A weight per area is added up over a whole flat region with straight edges. Polar coordinates help when the edge is round or $x^2+y^2$ appears, and neither is so here. A line integral adds along one path only, like the weight of a wire, not of a plate."
+  },
+  "paper": [
+   "Find $\\int_0^2\\int_0^{3}(x+2y)\\,dy\\,dx$. Do it in both orders.",
+   "Draw the region of $\\int_0^4\\int_{\\sqrt x}^{2}\\frac1{1+y^3}\\,dy\\,dx$, turn the order around, and work it out.",
+   "Find the volume of the solid in the corner $x,y,z\\ge0$ under the plane $2x+y+z=4$. Then find its average value of $z$."
+  ]
+ },
+ "polar-integrals": {
+  "when": "The region or solid is round, a part of a disk, a cylinder, a cone or a ball, or $x^2+y^2$ keeps appearing. In $x$ and $y$ the limits would be full of square roots.",
+  "eq": [
+   "$dA=r\\,dr\\,d\\theta$",
+   "$dV=r\\,dz\\,dr\\,d\\theta$",
+   "$dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$"
+  ],
+  "say": "Describe round things by a distance and an angle, and count each small piece with its true size.",
+  "reason": "If $r$ grows by $dr$, you move outward by $dr$, and if the angle grows by $d\\theta$, you move along an arc of length $r\\,d\\theta$, because arc is radius times angle in radians. The two moves are at a right angle, so the small piece is nearly a rectangle of size $r\\,dr\\,d\\theta$. On a sphere there are three such moves: $d\\rho$ outward, $\\rho\\,d\\phi$ down from the pole, and $\\rho\\sin\\phi\\,d\\theta$ around the axis, because the distance to the axis is $\\rho\\sin\\phi$. Their product is $dV$.",
+  "steps": [
+   "Draw the shape and choose: polar for flat and round, cylindrical for round about an axis, spherical for balls and cones from the middle. The right choice makes the limits plain numbers.",
+   "Translate everything: $x=r\\cos\\theta$, $y=r\\sin\\theta$ and $x^2+y^2=r^2$. In spherical coordinates $r=\\rho\\sin\\phi$ and $z=\\rho\\cos\\phi$. A mix of old and new letters can't be integrated.",
+   "Replace $dA$ or $dV$ with the true size of the piece. The same angle opens wider farther out, and the extra factor counts that.",
+   "Read the limits from the picture: from where to where does the distance run, and how far around do you go?",
+   "Integrate from the inside out. If limits and function split into one part for each letter, you may multiply the separate integrals."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "In polar and cylindrical coordinates the distance from the axis. In curves $r(t)$ was the whole position.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\rho$",
+    "The distance from the origin in space. In mass problems the same letter is often a density.",
+    "Step 2, for balls and cones"
+   ],
+   [
+    "$\\phi$",
+    "The angle down from the positive $z$ axis, from 0 to $\\pi$. Some books swap $\\phi$ and $\\theta$, so look first.",
+    "Steps 2 and 4"
+   ],
+   [
+    "$\\theta$",
+    "The angle around the $z$ axis, measured from the positive $x$ axis. A full round is $2\\pi$.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the volume under $z=4-x^2-y^2$ and above the plane $z=0$.",
+   "lines": [
+    [
+     "$4-x^2-y^2=0$ gives $x^2+y^2=4$",
+     "The surface meets the plane in a circle of radius 2, so the region below it is a disk."
+    ],
+    [
+     "$4-x^2-y^2=4-r^2$",
+     "$x^2+y^2$ is the square of the distance from the middle."
+    ],
+    [
+     "$V=\\int_0^{2\\pi}\\int_0^2(4-r^2)\\,r\\,dr\\,d\\theta$",
+     "Height times the small piece $r\\,dr\\,d\\theta$, over the whole disk."
+    ],
+    [
+     "$\\int_0^2(4r-r^3)\\,dr=\\left[2r^2-\\frac{r^4}4\\right]_0^2=4$",
+     "Multiplied out, then integrated over $r$."
+    ],
+    [
+     "$V=\\int_0^{2\\pi}4\\,d\\theta=8\\pi$",
+     "The inner result is the same for every angle."
+    ]
+   ],
+   "check": "The dome fits in a cylinder of radius 2 and height 4, with the volume $16\\pi$. A bowl shaped like $r^2$ always fills half of its cylinder, and $8\\pi$ is half."
+  },
+  "slip": "In step 3 the factor $r$ gets forgotten, and $dA$ becomes $dr\\,d\\theta$. Notice it by adding up the function 1 over the disk of radius 1: that must give its area $\\pi$, and without the $r$ you get $2\\pi$.",
+  "which": {
+   "q": "A scoop of ice cream is the part of a ball of radius 3 around the origin that lies above the cone $z=\\sqrt{x^2+y^2}$. How much ice cream is it?",
+   "not": [
+    "surface-integrals",
+    "stokes"
+   ],
+   "because": "A volume inside round walls is wanted, and a ball and a cone become plain limits: $\\rho\\le3$ and $\\phi\\le\\frac\\pi4$. A surface integral would measure the skin, not the inside. The big theorems trade the flow of a field for something at the boundary, and there is no field here."
+  },
+  "paper": [
+   "Find $\\iint_D(x^2+y^2)\\,dA$ over the disk $x^2+y^2\\le9$.",
+   "Find the volume that lies inside the cylinder $x^2+y^2=4$, above $z=0$ and below $z=y+3$.",
+   "A ball of radius $a$ has the density $k\\rho$ at the distance $\\rho$ from its middle, with a constant $k$. Find its mass, and compare it with a ball that has the density $ka$ everywhere."
+  ]
+ },
+ "line-integrals": {
+  "when": "Something is added up along a path: the work of a force on a moving thing, or the mass of a wire. You see $\\int_C$, $F\\cdot dr$ or $P\\,dx+Q\\,dy$.",
+  "eq": [
+   "$\\int_CF\\cdot dr=\\int_a^bF(r(t))\\cdot r'(t)\\,dt$",
+   "$\\int_C\\nabla f\\cdot dr=f(B)-f(A)$",
+   "$\\int_Cf\\,ds=\\int_a^bf(r(t))\\,|r'(t)|\\,dt$"
+  ],
+  "say": "Walk along the path, and at each small step add the part of the field that points along your step.",
+  "reason": "In a short time $dt$ you move by the small arrow $r'(t)\\,dt$, and the dot product picks out the part of the force along it, the only part that does work. Adding all steps gives an ordinary integral over $t$. If the field is a gradient, $F=\\nabla f$, then $\\nabla f\\cdot r'(t)$ is by the chain rule the derivative of $f(r(t))$. So the fundamental theorem leaves only $f$ at the end minus $f$ at the start, and the way between them doesn't matter.",
+  "steps": [
+   "Look first whether $F$ is a gradient. On a region without holes the test is $P_y=Q_x$. If it holds, find $f$ and subtract its values at the ends, because that saves all the rest. To find $f$, integrate $P$ over $x$ and add $g(y)$, then choose $g$ so that the $y$ slope is $Q$.",
+   "If it isn't, write the path as $r(t)$ and say from which $t$ to which $t$, in the right direction. Walking back changes the sign.",
+   "Put $x(t)$ and $y(t)$ into $F$. You need the force at the place where you are, not everywhere.",
+   "Find $r'(t)$ and take the dot product. This keeps only the part of the force along the way. For the mass of a wire multiply by the length $|r'(t)|$ instead. The height of its center of mass is $\\int_Cy\\,dm$ divided by the mass, where $dm$ is density times $ds$.",
+   "Integrate over $t$. Only one letter is left, so it is an ordinary integral."
+  ],
+  "symbols": [
+   [
+    "$F$",
+    "A field: one arrow at each point. Its parts are $P$ and $Q$, and $P$ is not a point here.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$dr$",
+    "A small arrow along the path, $r'(t)\\,dt$. In polar coordinates $dr$ is only a small change of distance.",
+    "Step 4"
+   ],
+   [
+    "$ds$",
+    "A small length along the path, $|r'(t)|\\,dt$. It has no direction, so $\\int_Cf\\,ds$ doesn't change when you walk back.",
+    "Step 4, for the mass of a wire"
+   ],
+   [
+    "$C$",
+    "The path with its direction. In an antiderivative $C$ is a constant.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "$F(x,y)=(2y,x)$. Find the work of $F$ along $y=x^2$ from $(0,0)$ to $(1,1)$.",
+   "lines": [
+    [
+     "$P_y=2$ and $Q_x=1$",
+     "They differ, so $F$ is no gradient and you have to walk the path."
+    ],
+    [
+     "$r(t)=(t,t^2)$ for $0\\le t\\le1$",
+     "Let $x=t$. Then $y=t^2$, and $t$ from 0 to 1 goes from start to end."
+    ],
+    [
+     "$F(r(t))=(2t^2,t)$",
+     "The force at the place where you are at time $t$."
+    ],
+    [
+     "$F\\cdot r'(t)=(2t^2,t)\\cdot(1,2t)=4t^2$",
+     "The part of the force along the step."
+    ],
+    [
+     "$\\int_0^14t^2\\,dt=\\frac43$",
+     "All steps added up."
+    ]
+   ],
+   "check": "Walk the same path at another pace, with $r(t)=(t^2,t^4)$. Then $F\\cdot r'(t)=2t^4\\cdot2t+t^2\\cdot4t^3=8t^5$, and $\\int_0^18t^5\\,dt=\\frac43$ again. The pace must not matter."
+  },
+  "slip": "People use $f(B)-f(A)$ for a field that is no gradient, because they skip the test in step 1. Notice it when you look for $f$: no single $f$ has both $P$ and $Q$ as its slopes.",
+  "which": {
+   "q": "A cart rolls along the track $y=x^2$ from $(0,0)$ to $(2,4)$, while the wind pushes it with the force $F=(x+y,y)$. How much energy does the wind give the cart?",
+   "not": [
+    "greens",
+    "curves-in-space"
+   ],
+   "because": "A force is added up along a path from one place to another. Green's theorem needs a closed loop, and this path doesn't come back. The rules for curves alone would give the length or the speed of the track, but they don't know the wind."
+  },
+  "paper": [
+   "Find $\\int_CF\\cdot dr$ for $F=(y,-x)$ along the straight line from $(1,0)$ to $(0,1)$.",
+   "Show that $F=(2xy+1,x^2+3y^2)$ is a gradient. Then find its work along any path from $(0,0)$ to $(2,1)$.",
+   "A wire has the shape of the half circle $x^2+y^2=4$, $y\\ge0$, in centimetres, and weighs $y$ grams per centimetre at the height $y$. Find its mass, and the height of its center of mass."
+  ]
+ },
+ "greens": {
+  "when": "A line integral goes once around a closed curve in the plane, and the curve has several pieces or the field looks messy. The sign $\\oint$ and the word counterclockwise are typical.",
+  "eq": [
+   "$\\oint_CP\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA$",
+   "$\\text{area of }D=\\frac12\\oint_C-y\\,dx+x\\,dy$"
+  ],
+  "say": "Going once around the edge gives the same as adding up the small turning at every point inside.",
+  "reason": "Go counterclockwise around a tiny rectangle with the sides $dx$ and $dy$. You walk right on the bottom and left on the top, a little higher, which together gives $-P_y\\,dx\\,dy$, and going up on the right and down on the left gives $Q_x\\,dx\\,dy$. Now fill the region with such tiny loops: each inner edge is walked twice, once in each direction, and cancels. Only the outer edge $C$ is left.",
+  "steps": [
+   "Check that the curve is closed, doesn't cross itself, and that $P$, $Q$ and their slopes are continuous everywhere inside. At a point where the field blows up, the tiny loops there make no sense.",
+   "Check the direction. The region must be on your left, which is counterclockwise around the outside. If you go the other way, the answer changes its sign.",
+   "Read off $P$ (it stands with $dx$) and $Q$ (it stands with $dy$), and work out $Q_x-P_y$. This is the turning of one tiny loop.",
+   "Describe the inside $D$ with limits, from a picture. You no longer need the edge, because the theorem has traded it for the inside.",
+   "Work out the double integral. If $Q_x-P_y$ is a number, just multiply it by the area."
+  ],
+  "symbols": [
+   [
+    "$P,Q$",
+    "The two parts of the field, $F=(P,Q)$. $P$ goes with $dx$, $Q$ with $dy$.",
+    "Step 3"
+   ],
+   [
+    "$Q_x-P_y$",
+    "How strongly the field turns at a point. Notice the cross: $Q$ gets the $x$ slope and $P$ the $y$ slope.",
+    "Step 3"
+   ],
+   [
+    "$\\oint$",
+    "A line integral around a closed curve. The circle doesn't tell you the direction, so look for it in the text.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$D$",
+    "The inside of the curve $C$. $C$ is only the edge.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "$C$ goes counterclockwise around the triangle with the corners $(0,0)$, $(1,0)$ and $(0,1)$. Find $\\oint_Cy^2\\,dx+3xy\\,dy$.",
+   "lines": [
+    [
+     "$P=y^2$ and $Q=3xy$",
+     "$P$ stands with $dx$, $Q$ with $dy$. The curve is closed, counterclockwise, and the field is smooth."
+    ],
+    [
+     "$Q_x-P_y=3y-2y=y$",
+     "The turning at each point inside."
+    ],
+    [
+     "$\\int_0^1\\int_0^{1-x}y\\,dy\\,dx$",
+     "The slanted side is $y=1-x$, and it is the upper edge of the triangle."
+    ],
+    [
+     "$\\int_0^1\\frac{(1-x)^2}2\\,dx=\\frac16$",
+     "The inner integral, then the outer one."
+    ]
+   ],
+   "check": "Walk the edge. On the bottom $y=0$ and on the left side $x=0$, and both give 0. On the slanted side $x=1-t$, $y=t$ gives $\\int_0^1(-t^2+3(1-t)t)\\,dt=\\frac32-\\frac43=\\frac16$."
+  },
+  "slip": "In step 3 the order gets turned around, $P_y-Q_x$, or $P$ and $Q$ change places. Notice it with the field $(-y,x)$, which turns counterclockwise and must give plus 2.",
+  "which": {
+   "q": "You walk once around the square with the corners $(0,0)$, $(2,0)$, $(2,2)$ and $(0,2)$, counterclockwise. The wind pushes you with $F=(y^2,3x^2)$. Find its total work with one single integral.",
+   "not": [
+    "curves-in-space",
+    "surface-integrals"
+   ],
+   "because": "The path is a closed loop in the plane, so the four sides can be traded for the inside. The rules for curves give the length of the walk, 8, but not the work. A surface integral asks how much flows through a surface, and here the field acts along a path."
+  },
+  "paper": [
+   "Find $\\oint_C3y\\,dx+5x\\,dy$ counterclockwise around the circle $x^2+y^2=4$.",
+   "Find $\\oint_C(e^{x^2}-y)\\,dx+(x^2+\\sin y)\\,dy$ counterclockwise around the rectangle $0\\le x\\le3$, $0\\le y\\le1$.",
+   "Show that $F=\\left(\\frac{-y}{x^2+y^2},\\frac{x}{x^2+y^2}\\right)$ has $Q_x-P_y=0$. Then find its line integral once around the unit circle, counterclockwise, and explain why this doesn't break Green's theorem."
+  ]
+ },
+ "surface-integrals": {
+  "when": "Something is spread over a curved surface or flows through it: the area of a roof, the mass of a shell, the flow through a net. You see $dS$ or $F\\cdot n$.",
+  "eq": [
+   "$dS=|r_u\\times r_v|\\,du\\,dv$",
+   "$\\iint_Sf\\,dS=\\iint_Df(r(u,v))\\,|r_u\\times r_v|\\,du\\,dv$",
+   "$\\iint_SF\\cdot n\\,dS=\\iint_DF(r(u,v))\\cdot(r_u\\times r_v)\\,du\\,dv$"
+  ],
+  "say": "Cut the surface into tiny slanted patches, count each with its true area, and for a flow take only the part that goes straight through.",
+  "reason": "A small step $du$ moves you on the surface by the arrow $r_u\\,du$, and a small step $dv$ by $r_v\\,dv$. These two arrows span a tiny parallelogram, and its area is the length of their cross product, so $|r_u\\times r_v|$ tells how much the flat piece $du\\,dv$ is stretched. For a flow only the part of $F$ along the normal $n$ goes through. The normal is $r_u\\times r_v$ divided by its own length, and that length cancels with the one in $dS$, so no root is left.",
+  "steps": [
+   "Describe the surface by two numbers, $r(u,v)$. If it is $z=g(x,y)$, take $x$ and $y$ themselves. A surface needs exactly two, because you can move on it in two ways. For a sphere of radius $a$ take the two angles: $r(\\phi,\\theta)=(a\\sin\\phi\\cos\\theta,\\ a\\sin\\phi\\sin\\theta,\\ a\\cos\\phi)$.",
+   "Find $r_u$ and $r_v$ and their cross product. It holds both things you need: the area and the direction straight through.",
+   "For an area or a mass, take the length of the cross product. For a flow, keep it as an arrow and check that it points to the side the question calls positive. If not, flip its sign.",
+   "Put $r(u,v)$ into $f$ or $F$. Values count only on the surface.",
+   "Do the double integral over the flat region of $u$ and $v$. If you used $x$ and $y$ and that region is round, change to polar coordinates, with $dx\\,dy=r\\,dr\\,d\\theta$."
+  ],
+  "symbols": [
+   [
+    "$u,v$",
+    "Two numbers that name a place on the surface, like the lines on a map. In a substitution $u$ is one helper letter, in the gradient a direction.",
+    "Step 1"
+   ],
+   [
+    "$r_u$",
+    "The velocity on the surface when only $u$ moves. It is an arrow, not a slope.",
+    "Step 2"
+   ],
+   [
+    "$n$",
+    "The arrow of length 1 straight out of the surface. There are two of them, and the question must say which one counts.",
+    "Step 3"
+   ],
+   [
+    "$S$ and $D$",
+    "$S$ is the curved surface in space, $D$ the flat region of the numbers $u$ and $v$.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "The surface $z=1-x^2$ lies over the square $0\\le x\\le1$, $0\\le y\\le1$. How much of $F=(x,0,z)$ flows through it upward?",
+   "lines": [
+    [
+     "$r(u,v)=(u,v,1-u^2)$",
+     "$x$ and $y$ name each place, so they serve as $u$ and $v$."
+    ],
+    [
+     "$r_u=(1,0,-2u)$ and $r_v=(0,1,0)$",
+     "The two ways to move on the surface."
+    ],
+    [
+     "$r_u\\times r_v=(2u,0,1)$",
+     "An arrow straight through the patch. Its last coordinate is positive, so it points upward, as asked."
+    ],
+    [
+     "$F=(u,0,1-u^2)$",
+     "The field at the points of the surface."
+    ],
+    [
+     "$F\\cdot(r_u\\times r_v)=2u^2+1-u^2=1+u^2$",
+     "Only the part of the field straight through counts."
+    ],
+    [
+     "$\\int_0^1\\int_0^1(1+u^2)\\,du\\,dv=\\frac43$",
+     "Added up over the flat square."
+    ]
+   ],
+   "check": "Take the two parts of $F$ one at a time. $(0,0,z)$ gives $\\int_0^1(1-u^2)\\,du=\\frac23$. For $(x,0,0)$ look from the side: the shadow is a unit square, and at height $z$ the surface has $x=\\sqrt{1-z}$, so the flow is $\\int_0^1\\sqrt{1-z}\\,dz=\\frac23$. Together $\\frac43$."
+  },
+  "slip": "In step 2 people write $dS=du\\,dv$ and forget the stretching. Notice it with an area: a slanted surface must have more area than its shadow on the floor, never the same.",
+  "which": {
+   "q": "The roof of a tent has the shape $z=4-x^2$ over the floor $0\\le x\\le2$, $0\\le y\\le3$, in metres. How much cloth does the roof need?",
+   "not": [
+    "double-integrals",
+    "stokes"
+   ],
+   "because": "The area of a bent surface is wanted, so each floor piece must be stretched to its true size. A plain double integral of $4-x^2$ would give the air in the tent. Stokes' theorem and the divergence theorem need a field, and there is none."
+  },
+  "paper": [
+   "Find the area of the part of the plane $2x+2y+z=4$ with $x,y,z\\ge0$.",
+   "Find the area of the part of $z=x^2+y^2$ that lies below $z=2$.",
+   "Find the flow of $F=(x,y,2z)$ outward through the upper half of the sphere $x^2+y^2+z^2=9$, without the disk below it."
+  ]
+ },
+ "stokes": {
+  "when": "You need the flow out of a whole closed skin, or a line integral around a closed loop in space, or the flow of a curl through a surface. One side of the trade looks hard and the other easy.",
+  "eq": [
+   "$\\iint_S\\operatorname{curl}F\\cdot n\\,dS=\\oint_CF\\cdot dr$",
+   "$\\iiint_E\\operatorname{div}F\\,dV=\\iint_SF\\cdot n\\,dS$",
+   "$\\operatorname{div}F=P_x+Q_y+R_z$",
+   "$\\operatorname{curl}F=(R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y)$"
+  ],
+  "say": "What happens at the boundary equals the sum of what happens inside.",
+  "reason": "Both theorems come from cancelling, as in Green's theorem. For Stokes, cut the surface into tiny patches that are almost flat: going around each one gives $\\operatorname{curl}F\\cdot n\\,dS$, shared edges cancel, and only the rim is left. For the divergence theorem, cut the solid into tiny boxes: through the two walls across $x$, more flows out than in by $P_x\\,dV$, and the other two pairs give $Q_y\\,dV$ and $R_z\\,dV$. What leaves one box through a shared wall enters the next, so only the outer skin is left.",
+  "steps": [
+   "Ask what is closed. A closed skin around a solid points to the divergence theorem. A closed loop, or a surface with a rim, points to Stokes.",
+   "Check the direction. For the divergence theorem $n$ points outward. For Stokes, walk along the rim with your head toward $n$, and the surface must be on your left. The other way round changes the sign.",
+   "Check that the field and its slopes are continuous in the whole solid, or on the whole surface. The small pieces can only cancel if none of them is broken.",
+   "Work out the divergence (a number at each point) or the curl (an arrow at each point), and see if it is simpler than $F$.",
+   "Do the easier side. For Stokes you may choose any surface with the same rim on which the field is smooth, so take a flat one if you can. In a ball use spherical coordinates, with $dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$."
+  ],
+  "symbols": [
+   [
+    "$S$",
+    "In the divergence theorem the closed skin of a solid. In Stokes' theorem a surface that has a rim.",
+    "Step 1"
+   ],
+   [
+    "$\\operatorname{div}F$",
+    "How much more flows out of a tiny box than in, per volume. It is a number.",
+    "Step 4"
+   ],
+   [
+    "$\\operatorname{curl}F$",
+    "The turning of the field. It is an arrow, and its last coordinate is the $Q_x-P_y$ of Green's theorem.",
+    "Step 4"
+   ],
+   [
+    "$n$",
+    "The normal of length 1. It points out of the solid, or it fits the direction of the rim.",
+    "Step 2"
+   ],
+   [
+    "$P,Q,R$",
+    "The three parts of the field $F$. $R$ is not a region or a radius here.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "How much of $F=(x^2,yz,z)$ flows out through the skin of the cube $0\\le x,y,z\\le1$?",
+   "lines": [
+    [
+     "The skin is closed, and $n$ points outward",
+     "So the divergence theorem fits, and one integral replaces six."
+    ],
+    [
+     "$\\operatorname{div}F=2x+z+1$",
+     "The $x$ slope of $x^2$, the $y$ slope of $yz$ and the $z$ slope of $z$, added."
+    ],
+    [
+     "$\\int_0^1\\int_0^1\\int_0^1(2x+z+1)\\,dx\\,dy\\,dz$",
+     "What each small box sends out, added over the cube."
+    ],
+    [
+     "$1+\\frac12+1=\\frac52$",
+     "Over a cube of side 1 the average of $2x$ is 1, of $z$ it is $\\frac12$, and of 1 it is 1."
+    ]
+   ],
+   "check": "Go through the six sides. $x=1$ gives 1, $y=1$ gives $\\int_0^1z\\,dz=\\frac12$, and $z=1$ gives 1. The three sides at 0 give 0, because the part of $F$ through them is 0 there. Together $\\frac52$."
+  },
+  "slip": "In step 1 people use the divergence theorem on a surface that isn't closed, such as a dome without its floor. Notice it by asking whether water could get out without crossing the surface. If so, close it with a lid and subtract the flow through the lid.",
+  "which": {
+   "q": "$F=(x+yz,2y,z)$ is the velocity of a gas in space. How much gas leaves the ball of radius 2 around the origin per second, through its whole skin?",
+   "not": [
+    "greens",
+    "gradient"
+   ],
+   "because": "The skin is closed and the slopes of the field add up to a plain 4, so trade the skin for the inside. Green's theorem lives in the plane and goes around a flat region. The gradient uses the same slopes, but it starts from one function and gives its steepest direction, while here a field is given and a flow is wanted."
+  },
+  "paper": [
+   "Find $\\operatorname{div}F$ and $\\operatorname{curl}F$ for $F=(xy,yz,zx)$.",
+   "Find the flow of $F=(x^3,y^3,z^3)$ out of the sphere of radius 2 around the origin.",
+   "$F=(-y+z,x,xy)$, and $S$ is the dome $z=4-x^2-y^2$, $z\\ge0$, with $n$ pointing upward. Find the flow of $\\operatorname{curl}F$ through $S$ in two ways: along the rim, and through the flat disk with the same rim."
+  ]
+ }
+}

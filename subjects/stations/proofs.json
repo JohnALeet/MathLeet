@@ -1,0 +1,840 @@
+{
+ "logic": {
+  "when": "A sentence is built from smaller ones with and, or, not, if. You are asked when it is true, or whether two such sentences say the same.",
+  "eq": [
+   "$P\\to Q\\ \\equiv\\ \\neg P\\lor Q$",
+   "$\\neg(P\\land Q)\\ \\equiv\\ \\neg P\\lor\\neg Q$",
+   "$\\neg(P\\lor Q)\\ \\equiv\\ \\neg P\\land\\neg Q$",
+   "$\\neg(P\\to Q)\\ \\equiv\\ P\\land\\neg Q$"
+  ],
+  "say": "An if sentence is false in one case only: the first part is true and the second part is false.",
+  "reason": "Read “if $P$ then $Q$” as a promise. The promise is broken only when $P$ happens and $Q$ doesn't, so in every other case we call the sentence true. “(not $P$) or $Q$” is false in that same case only: both of its parts must fail, which means $P$ true and $Q$ false. Two sentences that are false in exactly the same cases are true in the same cases too, so either may replace the other.",
+  "steps": [
+   "Give each smallest sentence a letter. Now you see the shape and the topic can't distract you.",
+   "Write one row for every way the letters can be true or false. Two letters give 4 rows and three give 8, and together the rows cover everything that can happen.",
+   "Fill in the inner brackets first, because the outer word needs their results.",
+   "Compare the two final columns. If they agree in every row, the sentences mean the same, because no case is left that could tell them apart.",
+   "When a table gets long, swap a piece for an equivalent one instead. That is allowed because the swap changes no row."
+  ],
+  "symbols": [
+   [
+    "$\\equiv$",
+    "Here: true in the same cases. In modular arithmetic the same sign means “same remainder”.",
+    "Step 4, when the two columns agree"
+   ],
+   [
+    "$P\\to Q$",
+    "“If $P$ then $Q$”. The arrow makes no claim that $P$ causes $Q$, and none that $P$ is true.",
+    "Step 3, for each if"
+   ],
+   [
+    "$\\lor$",
+    "“Or”, with both allowed. Everyday “or” often means only one of the two.",
+    "Step 3"
+   ],
+   [
+    "$\\land$",
+    "“And”: both parts are true.",
+    "Step 3"
+   ],
+   [
+    "$\\neg P$",
+    "“Not $P$”: true exactly when $P$ is false.",
+    "Step 3, before the joining words"
+   ]
+  ],
+  "example": {
+   "q": "Show that “if $P$ and $Q$, then $R$” means the same as “if $P$, then (if $Q$ then $R$)”.",
+   "lines": [
+    [
+     "$(P\\land Q)\\to R\\ \\equiv\\ \\neg(P\\land Q)\\lor R$",
+     "Rewrote the arrow. “If this then that” is “not this, or that”."
+    ],
+    [
+     "$\\equiv(\\neg P\\lor\\neg Q)\\lor R$",
+     "Moved the “not” inside. “Both” fails as soon as one fails, so “and” became “or”."
+    ],
+    [
+     "$\\equiv\\neg P\\lor(\\neg Q\\lor R)$",
+     "Moved the brackets. With only “or”, one true part is enough, wherever the brackets are."
+    ],
+    [
+     "$\\equiv\\neg P\\lor(Q\\to R)$",
+     "Turned the inner “or” back into an arrow, the first rule read backward."
+    ],
+    [
+     "$\\equiv P\\to(Q\\to R)$",
+     "Used the same rule again on the outer “or”."
+    ]
+   ],
+   "check": "Find when each side is false. The left side needs $P$ and $Q$ true and $R$ false. The right side needs $P$ true and “if $Q$ then $R$” false, which is the same single case."
+  },
+  "slip": "Reading “if $P$ then $Q$” as if it also said “if $Q$ then $P$”. It happens in step 3, in the row where $P$ is false and $Q$ is true. Ask there: was the promise broken? It wasn't, so the row is true.",
+  "which": {
+   "q": "One coach says: “If it rains, the game is off.” Another says: “It doesn't rain, or the game is off.” Do they promise the same thing?",
+   "not": [
+    "contrapositive",
+    "quantifiers"
+   ],
+   "because": "Two whole sentences are compared, and each part is just true or false, so four cases settle it. The contrapositive swaps the two parts and denies both, and here nothing was swapped. Quantifiers are for “every” and “some”, and neither appears."
+  },
+  "paper": [
+   "Make the truth tables of $\\neg(P\\lor Q)$ and $\\neg P\\land\\neg Q$ side by side. What do you see?",
+   "Show that “($P\\to Q$) and ($P\\to R$)” means the same as “$P\\to(Q\\land R)$”.",
+   "On an island, each person either always tells the truth or always lies. Ana says: “Ben is a liar.” Ben says: “Ana and I are the same kind.” What is each of them? Show that no other case is possible."
+  ]
+ },
+ "quantifiers": {
+  "when": "The sentence says every, all, some, at least one or there is. Or you must write the exact opposite of such a sentence.",
+  "eq": [
+   "$\\neg\\,\\forall x\\,P(x)\\ \\equiv\\ \\exists x\\,\\neg P(x)$",
+   "$\\neg\\,\\exists x\\,P(x)\\ \\equiv\\ \\forall x\\,\\neg P(x)$"
+  ],
+  "say": "The opposite of every is at least one that doesn't, and the opposite of there is one is that all of them don't.",
+  "reason": "“For all $x$, $P(x)$” is one long “and”: $P$ holds for this one, and this one, and so on. “There is an $x$” is one long “or”. You know that “not” turns an “and” into an “or” and denies each part, so “not all” becomes “there is one that is not”. It also tells you what a proof needs: one example settles “there is”, but “for all” needs an argument that works for any $x$.",
+  "steps": [
+   "Read from left to right and mark every “for all” and every “there is”. The order matters, since a later choice may depend on the earlier ones.",
+   "For “for all $x$”, start with “let $x$ be any one” and use nothing special about it. Then the argument fits every $x$ at once.",
+   "For “there is a $y$”, name one and check it. It may use the letters that came before it, because they are already known at that point.",
+   "To deny the sentence, go from left to right, swap each $\\forall$ with $\\exists$, and put the “not” on the last part. Each swap is one use of the rule above.",
+   "To show that a “for all” is false, give one example that breaks it. The denial says that one is enough."
+  ],
+  "symbols": [
+   [
+    "$P(x)$",
+    "A sentence about $x$, true or false once you know $x$. It is not $P$ times $x$, and not a probability.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$\\forall x$",
+    "“For every $x$”: an upside-down A, for All.",
+    "Step 2"
+   ],
+   [
+    "$\\exists x$",
+    "“There is at least one $x$”: a turned E, for Exists. More than one is fine.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "True or false? For every real number $x$ there is a real number $y$ with $x+y=xy$.",
+   "lines": [
+    [
+     "$\\exists x\\,\\forall y\\ \\ x+y\\ne xy$",
+     "Wrote the opposite: swapped both quantifiers and denied the end. If this is true, the claim is false."
+    ],
+    [
+     "$x=1$",
+     "Picked one $x$ to try. “There is an $x$” lets us choose. Solving for $y$ gives $y=\\frac x{x-1}$, and that breaks down at 1."
+    ],
+    [
+     "$1+y=1\\cdot y$",
+     "Put $x=1$ into the equation and left $y$ open, because we need this for every $y$."
+    ],
+    [
+     "$1=0$",
+     "Subtracted $y$ from both sides. This is false for every $y$, so no $y$ works with $x=1$, and the claim is false."
+    ]
+   ],
+   "check": "The claim holds for other numbers: $x=3$ has $y=\\frac32$, since $3+\\frac32=\\frac92=3\\cdot\\frac32$. That doesn't save it. “For every” fails with a single exception."
+  },
+  "slip": "Swapping the order of “for every” and “there is”. It happens in step 1. “Everyone has a mother” is true, but “there is a mother that everyone has” is not. Ask: may the second choice change when the first one changes?",
+  "which": {
+   "q": "Somebody claims: “In every town there is a street where all houses have a garden.” What would you have to find to show that this is wrong?",
+   "not": [
+    "logic",
+    "contrapositive"
+   ],
+   "because": "“Every”, “there is” and “all” are stacked, and you need the exact opposite: a town where each street has a house without a garden. The rules of logic alone treat each part as one block and can't look inside “every”. A contrapositive says the same as the sentence it came from, and here you want the opposite."
+  },
+  "paper": [
+   "Write the exact opposite of: “Some student in this class has read every book on the list.”",
+   "All numbers are real. Which are true, and why? (a) For every $x$ there is a $y$ with $y^2=x$. (b) There is an $x$ such that for every $y$, $xy=x$.",
+   "“$a_n$ goes to $L$” means: for every $\\varepsilon>0$ there is an $N$ such that $|a_n-L|<\\varepsilon$ for every $n>N$. Write the exact opposite, and use it to prove that $a_n=(-1)^n$ doesn't go to 1."
+  ]
+ },
+ "direct-proof": {
+  "when": "The claim is “if this, then that”, and the “if” part can be written as an equation or a definition you can calculate with. Words like even, odd, divisible and positive are good signs.",
+  "eq": [
+   "$n\\text{ is even}:\\ n=2k$",
+   "$n\\text{ is odd}:\\ n=2k+1$",
+   "$a\\mid b:\\ b=ak$"
+  ],
+  "say": "Assume what is given, write down what it means, and go forward in small true steps until you reach the claim.",
+  "reason": "“If $P$ then $Q$” is false in one case only: $P$ true and $Q$ false. So you may assume $P$, because when $P$ is false there is nothing to check. If every step keeps true things true, then $Q$ comes out true, and the one bad case can't happen. You used nothing about $n$ except $P$, so the proof covers all such $n$ at once.",
+  "steps": [
+   "Write down what is given and what you want. This keeps you from using the claim before you have proved it.",
+   "Turn the given words into equations with their definitions. You can't calculate with the word “odd”, but you can with $2k+1$.",
+   "Give each new object its own letter. The same letter would say that two numbers are equal, and nobody told you that.",
+   "Write the goal as an equation too, so you know the shape you are aiming for, such as $2\\cdot(\\text{integer})$.",
+   "Calculate forward until you see that shape. Factoring helps, because it shows what divides the number.",
+   "Say why what is left is an integer. The definition asks for one, so without this the proof isn't finished."
+  ],
+  "symbols": [
+   [
+    "$k$",
+    "Some integer that you don't know. Each new use needs a new letter, unless it really is the same number.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$a\\mid b$",
+    "$a$ divides $b$: $b=ak$ for some integer $k$. It is a sentence, true or false, and not the fraction $a/b$.",
+    "Step 2"
+   ],
+   [
+    "$n$",
+    "Any number that fits the “if” part. You don't get to pick it.",
+    "From the first line to the last"
+   ]
+  ],
+  "example": {
+   "q": "Prove: if $n$ is an odd integer, then $n^2-1$ is divisible by 8.",
+   "lines": [
+    [
+     "$n=2k+1$",
+     "Wrote what odd means, for some integer $k$. This is all we are given."
+    ],
+    [
+     "$n^2-1=4k^2+4k$",
+     "Squared $2k+1$ and took 1 away. We calculate what the claim talks about."
+    ],
+    [
+     "$=4\\,k(k+1)$",
+     "Took out $4k$. We want an 8, so one more factor 2 is missing."
+    ],
+    [
+     "$k(k+1)=2m$",
+     "Of two neighbors $k$ and $k+1$, one is even. So their product is even, with some integer $m$."
+    ],
+    [
+     "$n^2-1=8m$",
+     "Put that in. This is what “divisible by 8” means, so the claim is proved."
+    ]
+   ],
+   "check": "Try $n=7$: $49-1=48=8\\cdot6$. Here $k=3$ and $3\\cdot4=12=2\\cdot6$, as the proof says. An example doesn't prove the claim, but it can catch a mistake."
+  },
+  "slip": "Starting from the claim and working back to something true. It happens in step 5. From the false $1=-1$ you get the true $1=1$ by squaring, so ending at something true proves nothing. Look at your first line: it should be what is given.",
+  "which": {
+   "q": "Two whole numbers each leave remainder 1 when you divide them by 3. Prove that their product does too.",
+   "not": [
+    "contrapositive",
+    "induction"
+   ],
+   "because": "What is given turns into equations at once: $3k+1$ and $3m+1$. Multiply them and you are there. Starting from the opposite gives you only “the remainder is 0 or 2”, which is less to hold on to. Induction needs a chain where one case leads to the next, and these are just any two numbers."
+  },
+  "paper": [
+   "Prove that the sum of two odd integers is even.",
+   "Let $a$, $b$ and $c$ be integers. Prove: if $a\\mid b$ and $b\\mid c$, then $a\\mid c$.",
+   "Let $x$ and $y$ be positive real numbers. Prove that $\\frac{x+y}2\\ge\\sqrt{xy}$. Take care that your first line is a true fact and not the claim."
+  ]
+ },
+ "contrapositive": {
+  "when": "The conclusion says more when you deny it: “is not a fraction”, “there is no”, “at least one”. Or the “if” part gives you nothing to calculate with.",
+  "eq": [
+   "$(P\\to Q)\\ \\equiv\\ (\\neg Q\\to\\neg P)$",
+   "$\\neg(P\\to Q)\\ \\equiv\\ P\\land\\neg Q$"
+  ],
+  "say": "If the end fails then the start fails, and that says the same as if the start holds then the end holds.",
+  "reason": "“If $P$ then $Q$” is false only when $P$ is true and $Q$ is false. “If not $Q$ then not $P$” is false only when not $Q$ is true and not $P$ is false, and that is the same case. So the two always agree, and proving one proves the other. Contradiction rests on this: correct steps never lead from true things to a false one, so if “the claim is false” leads to something impossible, the claim must be true.",
+  "steps": [
+   "Write the “if” part $P$ and the “then” part $Q$ separately. You have to deny each one correctly.",
+   "Write what not $Q$ says, in words you can calculate with. If it gives you more than $P$ does, this is the right method.",
+   "Contrapositive: assume not $Q$ only, and reason forward to not $P$. That is a direct proof of a sentence with the same meaning.",
+   "Contradiction: assume $P$ and not $Q$ together, or, if the claim has no “if”, that the claim is false. Now you have more to work with, but you don't know yet where it will break.",
+   "Go forward until two lines can't both be true. Name the two lines, because that clash is the proof.",
+   "Close with a sentence: the assumption was wrong, so the claim is true. This tells the reader which of your lines was only an assumption."
+  ],
+  "symbols": [
+   [
+    "$\\neg Q\\to\\neg P$",
+    "The contrapositive: denied and swapped. Always means the same as $P\\to Q$.",
+    "Step 3"
+   ],
+   [
+    "$Q\\to P$",
+    "The converse: only swapped. A different claim, which can be false when $P\\to Q$ is true.",
+    "Step 1, to be sure that you don't prove this one"
+   ],
+   [
+    "$P\\land\\neg Q$",
+    "What you assume in a contradiction: the one case in which the claim would fail.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Prove that $\\sqrt2$ is not a fraction.",
+   "lines": [
+    [
+     "$\\sqrt2=\\frac ab$",
+     "Assumed the opposite: whole numbers $a$ and $b$ exist, with the fraction fully reduced. Every fraction can be reduced, so we may ask for that."
+    ],
+    [
+     "$a^2=2b^2$",
+     "Squared both sides and multiplied by $b^2$, to get rid of the root and the fraction."
+    ],
+    [
+     "$a=2c$",
+     "$a^2$ is even, so $a$ is even. That is a contrapositive: if $a$ were odd, $a^2$ would be odd."
+    ],
+    [
+     "$b^2=2c^2$",
+     "Put $a=2c$ in: $4c^2=2b^2$. Then divided by 2."
+    ],
+    [
+     "$b=2d$",
+     "$b^2$ is even, so $b$ is even for the same reason. Now 2 divides both $a$ and $b$, but the fraction was fully reduced. Both can't be true, so $\\sqrt2$ is no fraction."
+    ]
+   ],
+   "check": "Try the same proof on $\\sqrt4$, which is a fraction. $a^2=4b^2$ gives $a=2c$ and then $b^2=c^2$. That doesn't make $b$ even, so no clash appears. Good: the proof doesn't prove too much."
+  },
+  "slip": "Taking “if $P$ then not $Q$” as the opposite of “if $P$ then $Q$”. It happens in step 4. The opposite is “$P$ and not $Q$”, with no “if” left. If your assumption for a contradiction still has an “if” from the claim, look again.",
+  "which": {
+   "q": "Let $x$ be a number that can't be written as a fraction. Prove that $5-x$ can't be written as a fraction either.",
+   "not": [
+    "direct-proof",
+    "induction"
+   ],
+   "because": "“Can't be written as a fraction” gives you no equation. Its opposite does: $5-x=\\frac ab$ gives $x=5-\\frac ab$, a fraction. A direct proof would have to start from “$x$ is not a fraction”, with nothing to calculate. Induction goes through whole numbers one by one, and $x$ isn't one."
+  },
+  "paper": [
+   "Let $n$ be an integer. Prove: if $n^2$ is not divisible by 3, then $n$ is not divisible by 3.",
+   "Two real numbers add up to more than 10. Prove that at least one of them is more than 5.",
+   "Prove that $\\log_2 3$ is not a fraction."
+  ]
+ },
+ "sets": {
+  "when": "You are given collections and must show that one lies inside another, or that two descriptions give the same collection. Look for $\\subseteq$, $\\cup$, $\\cap$ and $\\setminus$.",
+  "eq": [
+   "$A\\subseteq B:\\ \\ x\\in A\\to x\\in B$",
+   "$A=B:\\ \\ A\\subseteq B\\ \\text{and}\\ B\\subseteq A$",
+   "$A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)$"
+  ],
+  "say": "To show that one set is inside another, take any member of the first and show that it is in the second.",
+  "reason": "A set is fixed completely by its members, so every question about sets is a question about one $x$: is it in or not? “In $A\\cup B$” means in $A$ or in $B$, and “in $A\\cap B$” means in $A$ and in $B$. So the rules for “and”, “or” and “not” become rules for sets. If each set lies inside the other, they have the same members, and then they are the same set.",
+  "steps": [
+   "Say what you want: one inclusion, or two for an equality. “The same” is a claim in both directions.",
+   "Write “let $x$ be in the left set”. One $x$ that could be any member stands for all of them.",
+   "Translate every sign into words about $x$: $\\cup$ is “or”, $\\cap$ is “and”, $\\setminus$ is “and not”. Now it is logic, which you know.",
+   "Reason with the words until they say that $x$ is in the right set, then translate back.",
+   "For an equality, go back the other way. You can do both at once if every step really works in both directions."
+  ],
+  "symbols": [
+   [
+    "$\\in$",
+    "“Is a member of”. It goes between one thing and a set: $3\\in\\{1,3\\}$.",
+    "Step 2"
+   ],
+   [
+    "$\\subseteq$",
+    "“Lies inside”. It goes between two sets: $\\{3\\}\\subseteq\\{1,3\\}$. The two sets may be equal.",
+    "Step 1"
+   ],
+   [
+    "$A\\setminus B$",
+    "What is in $A$ and not in $B$. It isn't a subtraction of numbers.",
+    "Step 3"
+   ],
+   [
+    "$\\varnothing$",
+    "The set with no members. It lies inside every set, because it has no member that could break the rule.",
+    "Step 2, as a case that is easy to forget"
+   ]
+  ],
+  "example": {
+   "q": "Prove: $A\\setminus(B\\setminus C)=(A\\setminus B)\\cup(A\\cap C)$.",
+   "lines": [
+    [
+     "$x\\in A\\ \\text{and}\\ x\\notin B\\setminus C$",
+     "Let $x$ be in the left set. This is what the first $\\setminus$ says."
+    ],
+    [
+     "$x\\in A\\ \\text{and not}\\ (x\\in B\\ \\text{and}\\ x\\notin C)$",
+     "Wrote out the inner $\\setminus$ too."
+    ],
+    [
+     "$x\\in A\\ \\text{and}\\ (x\\notin B\\ \\text{or}\\ x\\in C)$",
+     "Moved the “not” inside. “And” became “or”, and “not outside $C$” is “in $C$”."
+    ],
+    [
+     "$(x\\in A\\ \\text{and}\\ x\\notin B)\\ \\text{or}\\ (x\\in A\\ \\text{and}\\ x\\in C)$",
+     "Gave “$x\\in A$” to both cases. If it holds along with one of two things, it holds in whichever case you are."
+    ],
+    [
+     "$x\\in(A\\setminus B)\\cup(A\\cap C)$",
+     "Translated back. Each line means exactly the same as the one before, so this reads backward too, and both inclusions are proved."
+    ]
+   ],
+   "check": "Try $A=\\{1,2,3,4\\}$, $B=\\{3,4\\}$, $C=\\{4\\}$. Left: $B\\setminus C=\\{3\\}$, so $\\{1,2,4\\}$. Right: $\\{1,2\\}\\cup\\{4\\}$, the same."
+  },
+  "slip": "Proving only one direction and writing $=$. It happens in step 5, which is easy to skip. Count your “let $x$ be in ...” lines: an equality needs two, or steps that you have checked both ways.",
+  "which": {
+   "q": "Take everything in $A$ that isn't in $B$, and put it together with everything that is in both. Show that you get exactly $A$ back.",
+   "not": [
+    "relations",
+    "function-proofs"
+   ],
+   "because": "Two collections are claimed to be the same, so you follow one $x$ in each direction. An equivalence relation also cuts a set into parts, but it starts from a rule about which things count as the same, and there is none here. A bijection would show that two sets match in size, which is less than being the same set."
+  },
+  "paper": [
+   "Let $A=\\{1,2,3,4\\}$ and $B=\\{3,4,5\\}$. Write down $A\\cup B$, $A\\cap B$, $A\\setminus B$ and $B\\setminus A$.",
+   "Prove: if $A\\subseteq B$, then $A\\cup B=B$.",
+   "One of $(A\\setminus B)\\setminus C$ and $A\\setminus(B\\setminus C)$ always lies inside the other. Which one? Prove it, and give an example where they are not equal."
+  ]
+ },
+ "induction": {
+  "when": "The claim is about every whole number $n$ from some point on, and the case $n+1$ is built from the case $n$. Sums with dots, powers and factorials are typical.",
+  "eq": [
+   "$P(1)\\ \\text{ and }\\ \\big(P(k)\\to P(k+1)\\text{ for every }k\\ge1\\big)$",
+   "$\\Rightarrow\\ P(n)\\text{ for every }n\\ge1$"
+  ],
+  "say": "Show that the first case is true and that each true case makes the next one true, and then all of them are true.",
+  "reason": "The first case is checked. The step with $k=1$ turns it into case 2, the step with $k=2$ turns that into case 3, and any $n$ is reached this way after finitely many steps. You don't assume what you want to prove: you prove only the link “if case $k$ holds, then case $k+1$ holds”. Without a true first case the links have nothing to pass on, so you need both parts.",
+  "steps": [
+   "Write the claim $P(n)$ as a full sentence or equation. You will put $k$ and $k+1$ into it, so it must be exact.",
+   "Check the first case by itself. This is where the chain starts.",
+   "Assume $P(k)$ for one $k$ that you don't choose. You may, because you are proving an “if ... then”.",
+   "Write down what $P(k+1)$ says, marked as the goal. Now you see what is missing.",
+   "Find the case $k$ inside the case $k+1$: split off the last term or the last factor. Only then can you use what you assumed.",
+   "Work until you have the goal, and say where you used $P(k)$. If you never used it, either a step is wrong or you didn't need induction."
+  ],
+  "symbols": [
+   [
+    "$P(n)$",
+    "The claim for the number $n$: a sentence, true or false. It is not the value of the sum.",
+    "Step 1"
+   ],
+   [
+    "$k$",
+    "One number, any one from the first case on. In a direct proof $k$ was a hidden factor, here it is a place in the chain.",
+    "Steps 3 to 6"
+   ],
+   [
+    "$P(k)\\to P(k+1)$",
+    "The link. Proving it says nothing yet about whether $P(k)$ is true.",
+    "Steps 3 to 6"
+   ]
+  ],
+  "example": {
+   "q": "Prove: $1+3+5+\\dots+(2n-1)=n^2$ for every $n\\ge1$.",
+   "lines": [
+    [
+     "$1=1^2$",
+     "Checked $n=1$: the sum has one term."
+    ],
+    [
+     "$1+3+\\dots+(2k-1)=k^2$",
+     "Assumed the claim for one $k\\ge1$."
+    ],
+    [
+     "$1+3+\\dots+(2k-1)+(2k+1)=k^2+(2k+1)$",
+     "Added the next odd number to both sides. It is $2(k+1)-1=2k+1$, and the left side is now the sum for $k+1$."
+    ],
+    [
+     "$=(k+1)^2$",
+     "Factored $k^2+2k+1$. This is the claim for $k+1$, so every case gives the next, and the claim holds for all $n\\ge1$."
+    ]
+   ],
+   "check": "Add four terms by hand: $1+3+5+7=16=4^2$. You can also see it: a square of side $k$ becomes one of side $k+1$ when you add $k$ dots at the right, $k$ at the bottom and 1 in the corner."
+  },
+  "slip": "Writing the goal for $k+1$ as if you already had it and simplifying both sides. It happens in step 5. Notice whether your work begins with the case $k$, or with one side of the case $k+1$. If it begins with the whole equation you want, turn it around.",
+  "which": {
+   "q": "Show that $2^n$ is larger than $n^2$ for every whole number $n$ from 5 on.",
+   "not": [
+    "direct-proof",
+    "quantifiers"
+   ],
+   "because": "The claim runs through all whole numbers from 5 on, and $2^{k+1}=2\\cdot2^k$ builds each case from the one before. For a direct proof you would unpack what $n$ is, but “a whole number from 5 on” gives you no equation. Quantifiers explain what “for every” asks for, not how to go through all of them."
+  },
+  "paper": [
+   "Prove: $1+2+4+\\dots+2^{n-1}=2^n-1$ for every $n\\ge1$.",
+   "Prove that $n^3+2n$ is divisible by 3 for every whole number $n\\ge1$.",
+   "Find the first whole number $n\\ge1$ for which $n!>3^n$, and prove that it stays true for every larger $n$."
+  ]
+ },
+ "strong-induction": {
+  "when": "A claim for all whole numbers where case $n$ rests on a case further back, or on several, or you can't say on which. Splitting something in two and rules that use two earlier terms are typical.",
+  "eq": [
+   "$P(1)\\ \\text{ and, for every }k\\ge1,\\ \\ \\big(P(1)\\land\\dots\\land P(k)\\big)\\to P(k+1)$",
+   "$\\Rightarrow\\ P(n)\\text{ for every }n\\ge1$"
+  ],
+  "say": "Show that the first case is true, and that each case is true whenever all the cases before it are true, and then every case is true.",
+  "reason": "Suppose some case failed, and look at the smallest one that fails. It isn't the first, because you checked that one, and all cases before it hold. But that is exactly the situation in which your step proves the case, so it can't fail. Seen from below: everything beneath you is already proved, so you may use all of it and not just the last case.",
+  "steps": [
+   "Write the claim $P(n)$, and see what case $n$ is made of. That tells you how far back you must reach.",
+   "Take any $n$ and assume the claim for every allowed number below it. You haven't proved these yet, but the chain will have reached them before $n$.",
+   "Break case $n$ into smaller cases. Check that each one is smaller than $n$ and not below the start, because only those are assumed.",
+   "Use the claim for the smaller cases and put them together again.",
+   "Look for the numbers $n$ where the step reaches below the start, and check those by hand. Doing this last tells you exactly how many you need."
+  ],
+  "symbols": [
+   [
+    "$k$",
+    "The last case that is already reached. You may use $k$ and everything before it.",
+    "Step 2, where $n=k+1$"
+   ],
+   [
+    "$P(n)$",
+    "The claim for $n$, a sentence. The same as in ordinary induction.",
+    "Step 1"
+   ],
+   [
+    "$a_{n-2}$",
+    "The term two places before $a_n$. The little number is a place, not a factor or a power.",
+    "Step 3, when a rule reaches two terms back"
+   ]
+  ],
+  "example": {
+   "q": "Prove that every whole number $n\\ge1$ is a sum of different powers of 2, such as $13=8+4+1$. One power alone counts as a sum.",
+   "lines": [
+    [
+     "$2^m\\le n<2^{m+1}$",
+     "Assumed the claim for all numbers from 1 to $n-1$. Then took the largest power of 2 that fits into $n$."
+    ],
+    [
+     "$r=n-2^m$",
+     "Took that power away. If $r=0$, then $n=2^m$ and we are done. This also covers $n=1$."
+    ],
+    [
+     "$1\\le r<n$",
+     "Otherwise $r$ is one of the smaller numbers. So by our assumption $r$ is a sum of different powers of 2. We can't say which number $r$ is, so we needed all of them."
+    ],
+    [
+     "$r<2^m$",
+     "Because $n<2^{m+1}=2\\cdot2^m$. So every power in the sum for $r$ is smaller than $2^m$."
+    ],
+    [
+     "$n=2^m+r$",
+     "Put the power back. It isn't among the powers in $r$, so all of them are different, and the claim holds for $n$."
+    ]
+   ],
+   "check": "Follow the proof for 45: $45=32+13$, then $13=8+5$ and $5=4+1$. So $45=32+8+4+1$. This is how a number is written in binary."
+  },
+  "slip": "Checking too few starting cases. It happens in step 5. Put your smallest $n$ into the step and look which cases it calls. If one of them is below the start, you must check that $n$ by hand.",
+  "which": {
+   "q": "A list starts with $a_1=1$ and $a_2=5$, and then $a_n=a_{n-1}+2a_{n-2}$. Prove that $a_n=2^n+(-1)^n$ for every $n\\ge1$.",
+   "not": [
+    "induction",
+    "direct-proof"
+   ],
+   "because": "The rule needs the exact values of two earlier terms, so you must know the claim for $n-1$ and for $n-2$. Ordinary induction gives you only the case just before. A direct proof has nothing to unpack: the rule doesn't say what $a_n$ is, only how it comes from earlier terms."
+  },
+  "paper": [
+   "Prove that every amount from 12 cents up can be paid with 4-cent and 5-cent stamps.",
+   "Let $a_1=5$, $a_2=13$ and $a_n=5a_{n-1}-6a_{n-2}$ for $n\\ge3$. Prove that $a_n=2^n+3^n$ for every $n\\ge1$.",
+   "You split a pile of $n$ coins into two piles, and go on splitting until every pile has one coin. At each split you write down the product of the two new pile sizes. Prove that these products always add up to $\\frac{n(n-1)}2$, however you split."
+  ]
+ },
+ "relations": {
+  "when": "Things “count as the same” by some rule, or you are asked for reflexive, symmetric and transitive, or for classes.",
+  "eq": [
+   "$a\\sim a$",
+   "$a\\sim b\\ \\to\\ b\\sim a$",
+   "$(a\\sim b\\ \\text{and}\\ b\\sim c)\\ \\to\\ a\\sim c$",
+   "$[a]=\\{x:\\ x\\sim a\\}$"
+  ],
+  "say": "Everything is like itself, likeness goes both ways and it passes along, and then the whole set falls into separate groups.",
+  "reason": "Put into the group $[a]$ everything that is related to $a$. By the first rule $a$ is in its own group, so nobody is left out. Now suppose one $z$ is in both $[a]$ and $[b]$. Then $a\\sim z$ and $z\\sim b$, so $a\\sim b$, and by passing along, everything related to $a$ is related to $b$ and the other way around. So two groups that share one member are the same group, and different groups never overlap.",
+  "steps": [
+   "Write down exactly what $a\\sim b$ means. You will put other letters into it, so it must be clear.",
+   "Reflexive: put $a$ in both places and check that it is true for every $a$. This puts everybody in a group.",
+   "Symmetric: assume $a\\sim b$, write what it says, and reach $b\\sim a$. This is a direct proof.",
+   "Transitive: assume $a\\sim b$ and $b\\sim c$, and get rid of $b$. This is usually the hardest one, so look here for a counterexample first.",
+   "Find the classes: pick an element, collect everything related to it, and repeat with something left over. The classes show what the relation really looks at."
+  ],
+  "symbols": [
+   [
+    "$a\\sim b$",
+    "“$a$ is related to $b$”. The sign has no fixed meaning: each problem says what it stands for.",
+    "Step 1"
+   ],
+   [
+    "$[a]$",
+    "The class of $a$: all things related to $a$. Here the brackets don't mean “calculate this first”.",
+    "Step 5"
+   ],
+   [
+    "$c$",
+    "A third element, any one. It may be equal to $a$ or $b$.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Take pairs of positive whole numbers. Say $(a,b)\\sim(c,d)$ when $ad=bc$. Prove that this is an equivalence relation.",
+   "lines": [
+    [
+     "$ab=ba$",
+     "Reflexive: compared $(a,b)$ with itself. The rule asks for $ab=ba$, which always holds."
+    ],
+    [
+     "$ad=bc\\ \\to\\ cb=da$",
+     "Symmetric: $(c,d)\\sim(a,b)$ asks for $cb=da$. It is the same equation, with the sides and factors swapped."
+    ],
+    [
+     "$ad=bc,\\quad cf=de$",
+     "Transitive: assumed $(a,b)\\sim(c,d)$ and $(c,d)\\sim(e,f)$. We want $af=be$."
+    ],
+    [
+     "$adf=bcf$",
+     "Multiplied the first equation by $f$, so that $cf$ appears and the second one can be used."
+    ],
+    [
+     "$adf=bde$",
+     "Put $de$ in place of $cf$. Now $c$ is gone."
+    ],
+    [
+     "$af=be$",
+     "Divided by $d$. That is allowed because $d$ is positive, so it isn't 0."
+    ]
+   ],
+   "check": "Look at a class: $(1,2)$, $(2,4)$ and $(3,6)$ are all related. These are the fractions $\\frac12$, $\\frac24$ and $\\frac36$. The rule says “the same fraction” without ever dividing."
+  },
+  "slip": "Checking transitivity only with examples that work, or skipping it. It happens in step 4. Try a chain: $a$ close to $b$ and $b$ close to $c$ doesn't put $a$ close to $c$. Words like near, about and shares are warnings.",
+  "which": {
+   "q": "You decide not to tell two real numbers apart when their difference is a whole number, so 0.3 and 5.3 count as the same. Show that this sorts all real numbers into groups that never overlap.",
+   "not": [
+    "sets",
+    "function-proofs"
+   ],
+   "because": "There is a rule for “counts as the same” and it should give groups without overlap, so you check the three properties. A set proof would compare two sets that are already described. One-to-one and onto are about pairing things up, and here each number belongs together with infinitely many others."
+  },
+  "paper": [
+   "On the integers, let $a\\sim b$ mean that $a-b$ is divisible by 5. Prove that this is an equivalence relation and describe its classes.",
+   "On all integers, let $a\\sim b$ mean $ab\\ge0$. Which of the three properties hold? Give a counterexample for each one that fails.",
+   "Let $f$ be any function from $A$ to $B$, and let $x\\sim y$ mean $f(x)=f(y)$. Prove that this is an equivalence relation on $A$. What are the classes when $f(x)=x^2$ on the real numbers?"
+  ]
+ },
+ "function-proofs": {
+  "when": "You are asked whether an output can come up twice, whether every value is reached, or whether a function can be undone.",
+  "eq": [
+   "$\\text{one-to-one}:\\ f(a)=f(b)\\to a=b$",
+   "$\\text{onto}:\\ \\forall y\\in B\\ \\exists x\\in A:\\ f(x)=y$"
+  ],
+  "say": "One-to-one means that no output comes up twice, and onto means that every output is reached.",
+  "reason": "To undo $f$ you start from an output $y$ and ask which input it came from. Onto promises that there is at least one such input, and one-to-one promises at most one. Together there is exactly one, so going back is a function too. In the one-to-one proof you assume $f(a)=f(b)$ because two different inputs with the same output are the only thing that could go wrong.",
+  "steps": [
+   "Write down the two sets, $f:A\\to B$. The same formula can be onto one target and not onto another, so the sets are part of the question.",
+   "One-to-one: assume $f(a)=f(b)$ for any $a$ and $b$ in $A$, and simplify until $a=b$. Give a reason for each step that undoes something.",
+   "Onto: let $y$ be any element of $B$ and solve $f(x)=y$ for $x$. This is only a search and it may be messy.",
+   "Check that the $x$ you found is in $A$. This is where a proof of onto usually breaks.",
+   "Put $x$ into $f$ and see that $y$ comes out. The search went backward from the goal, and this check goes forward, so this is the real proof.",
+   "If a step fails, use it: it often shows you two equal outputs or a $y$ that nobody reaches. One such example is enough."
+  ],
+  "symbols": [
+   [
+    "$B$",
+    "The target: the values $f$ is allowed to take. The values it really takes may be fewer.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$a,\\ b$",
+    "Two inputs that might be equal. You find out that they are.",
+    "Step 2"
+   ],
+   [
+    "$y$",
+    "Any element of $B$, given to you. In a graph $y$ is the output of $x$; here $y$ comes first and you look for its $x$.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$f^{-1}$",
+    "The function that undoes $f$, if $f$ is both one-to-one and onto. It doesn't mean $\\frac1f$.",
+    "After step 5: it is the rule for $x$ that you found"
+   ]
+  ],
+  "example": {
+   "q": "Let $f(x)=\\frac{2x+1}{x-1}$ go from all real numbers except 1 to all real numbers except 2. (It never gives 2, since $2x+1=2x-2$ is impossible.) Prove that $f$ is one-to-one and onto.",
+   "lines": [
+    [
+     "$\\frac{2a+1}{a-1}=\\frac{2b+1}{b-1}$",
+     "One-to-one: assumed that two inputs give the same output."
+    ],
+    [
+     "$2ab-2a+b-1=2ab+a-2b-1$",
+     "Multiplied by $(a-1)(b-1)$, which isn't 0 because 1 is not an input. Then multiplied out."
+    ],
+    [
+     "$a=b$",
+     "Canceled $2ab$ and $-1$, moved the rest to get $3b=3a$, and divided by 3. So $f$ is one-to-one."
+    ],
+    [
+     "$y(x-1)=2x+1$",
+     "Onto: took any $y\\ne2$ and looked for an $x$ with $f(x)=y$."
+    ],
+    [
+     "$x=\\frac{y+1}{y-2}$",
+     "Collected the $x$ terms, $x(y-2)=y+1$, and divided. That is allowed since $y\\ne2$. Also $x\\ne1$, since $y+1$ is never $y-2$, so $x$ is an allowed input."
+    ],
+    [
+     "$f(x)=\\frac{2(y+1)+(y-2)}{(y+1)-(y-2)}=\\frac{3y}{3}=y$",
+     "Put $x$ in, with top and bottom multiplied by $y-2$. Out comes $y$, so $f$ is onto."
+    ]
+   ],
+   "check": "Try a number: $f(4)=\\frac93=3$. Going back, $y=3$ gives $x=\\frac{4}{1}=4$."
+  },
+  "slip": "Finding $x$ from $f(x)=y$ and stopping there. It happens in step 4. For $f(n)=2n$ on the integers you get $n=\\frac y2$, which often isn't an integer. After solving, always ask: is this $x$ really in $A$?",
+  "which": {
+   "q": "A code turns every whole number $n$, negative ones included, into $3n+1$. Can two different numbers get the same code? Does every whole number come up as a code?",
+   "not": [
+    "relations",
+    "infinite-sets"
+   ],
+   "because": "These are the two questions about one given function: does an output repeat, and is every output reached? A relation would sort the numbers into groups, but here each number is sent to one code. Sizes of infinity asks whether any perfect matching exists at all, and here you test this one formula."
+  },
+  "paper": [
+   "Let $f(x)=5x-2$ go from the real numbers to the real numbers. Prove that it is one-to-one and onto.",
+   "Let $f(n)=n+(-1)^n$ go from the integers to the integers. Calculate $f(0),f(1),f(2),f(3)$. Then prove that $f$ is one-to-one and onto.",
+   "Let $f:A\\to B$ and $g:B\\to C$. Prove: if $g(f(x))$ is one-to-one as a function of $x$, then $f$ is one-to-one. Give an example where $g$ is not."
+  ]
+ },
+ "epsilon-delta": {
+  "when": "You must prove a limit from the definition, or show that a result gets within any tolerance when the input is close enough.",
+  "eq": [
+   "$\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ \\ 0<|x-a|<\\delta\\ \\to\\ |f(x)-L|<\\varepsilon$"
+  ],
+  "say": "Whatever tolerance you name for the output, I can name a distance for the input that guarantees it.",
+  "reason": "“$f(x)$ gets as close to $L$ as you like” can't be checked by trying numbers, because there is always a closer one. So we turn it into a challenge: you name any tolerance $\\varepsilon$, and I must answer with a distance $\\delta$ that keeps the error below it. If I have an answer that works for every $\\varepsilon$, no closeness is out of reach, and that is what we meant by a limit.",
+  "steps": [
+   "Scratch work: write $|f(x)-L|$ and factor out $|x-a|$. That is the only part you control.",
+   "Find a number $M$ that the other factor stays below. If it depends on $x$, first promise $|x-a|<1$ or some other fixed distance. Then $x$ can't run far away.",
+   "Choose $\\delta=\\min\\left(1,\\frac{\\varepsilon}{M}\\right)$. The 1 keeps your promise, and $\\frac\\varepsilon M$ makes the error small enough.",
+   "Now write the real proof forward: “Let $\\varepsilon>0$. Choose $\\delta=\\dots$. Let $0<|x-a|<\\delta$.” The scratch work went backward from the goal, so it doesn't count as a proof.",
+   "Calculate $|f(x)-L|$ and end at $<\\varepsilon$. Say where you use each part of $\\delta$."
+  ],
+  "symbols": [
+   [
+    "$\\varepsilon$",
+    "The tolerance for the output. It is given to you, and you must handle every positive one.",
+    "Step 4, the first words of the proof"
+   ],
+   [
+    "$\\delta$",
+    "The distance for the input. You choose it, and it may depend on $\\varepsilon$ but not on $x$.",
+    "Step 3"
+   ],
+   [
+    "$|x-a|$",
+    "The distance from $x$ to $a$. Read these bars as “how far apart”.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$L$",
+    "The number the outputs get close to. $f(a)$ may be something else or may not exist.",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Prove that $\\lim_{x\\to3}x^2=9$.",
+   "lines": [
+    [
+     "$|x^2-9|=|x-3|\\,|x+3|$",
+     "Scratch work: factored, to bring out the part we control."
+    ],
+    [
+     "$|x-3|<1\\ \\to\\ |x+3|<7$",
+     "Stayed within 1 of 3, so $x$ is between 2 and 4 and $x+3$ is between 5 and 7."
+    ],
+    [
+     "$\\delta=\\min\\left(1,\\frac\\varepsilon7\\right)$",
+     "Now the proof: let $\\varepsilon>0$ and choose this $\\delta$. It is positive, and it doesn't depend on $x$."
+    ],
+    [
+     "$|x^2-9|<7\\,|x-3|$",
+     "Let $0<|x-3|<\\delta$. Since $\\delta\\le1$, the second line gives $|x+3|<7$, and $|x-3|$ isn't 0, so the sign stays $<$."
+    ],
+    [
+     "$<7\\cdot\\frac\\varepsilon7=\\varepsilon$",
+     "Used $|x-3|<\\frac\\varepsilon7$. So the error is below $\\varepsilon$, for every $\\varepsilon>0$."
+    ]
+   ],
+   "check": "Try $\\varepsilon=0.07$. Then $\\delta=0.01$. The far point $x=3.009$ gives $x^2\\approx9.054$, an error of about $0.054$, and that is below $0.07$."
+  },
+  "slip": "Letting $\\delta$ depend on $x$, as in $\\delta=\\frac{\\varepsilon}{|x+3|}$. It happens in step 3. You must choose $\\delta$ before anybody picks $x$. If there is an $x$ in your $\\delta$, go back to step 2 and bound that factor by a number.",
+  "which": {
+   "q": "A machine cuts square sheets that should have sides of 10 cm. A customer names how far the area may be from 100, as strict as they like. Show that you can always name a limit for the error of the side that is good enough.",
+   "not": [
+    "quantifiers",
+    "function-proofs"
+   ],
+   "because": "Any tolerance for the result must be answered by a tolerance for the input, and that is a limit at 10. Quantifiers give the frame “for every ... there is”, but the work is to calculate the distance. An onto proof has the same frame, but there you look for one input that hits a value exactly, and here a whole range of inputs must stay close."
+  },
+  "paper": [
+   "Prove from the definition: $\\lim_{x\\to1}(5x-2)=3$.",
+   "Prove from the definition: $\\lim_{x\\to2}(x^2+x)=6$.",
+   "Prove from the definition: $\\lim_{x\\to2}\\frac1x=\\frac12$. Take care that $x$ stays away from 0."
+  ]
+ },
+ "infinite-sets": {
+  "when": "You are asked whether two infinite sets have the same size, or whether everything in a set can be put in one numbered list.",
+  "eq": [
+   "$|A|=|B|\\ \\text{ when there is a bijection }A\\to B$",
+   "$|\\mathbb N|=|\\mathbb Z|=|\\mathbb Q|$",
+   "$|\\mathbb N|<|\\mathbb R|$"
+  ],
+  "say": "Two sets have the same size when you can pair their members perfectly, with nobody left over on either side.",
+  "reason": "You can see that there are as many cups as saucers without counting: put one on each. Infinite sets have no last number to reach, so we take this pairing as the meaning of “same size”, and a pairing with $1,2,3,\\dots$ is simply a numbered list. For the real numbers every list fails. Change digit 1 of number 1, digit 2 of number 2 and so on, and you get a number that differs from every number on the list.",
+  "steps": [
+   "Guess first: can you describe an order that reaches every member after finitely many steps? If so, aim for a list. If each member holds endlessly many free choices, expect that no list works.",
+   "For a list: cut the set into finite groups and write one group after the other. Finite groups matter, because after an infinite one you would never get to the next.",
+   "Show that every member has a place and none comes twice. That is onto and one-to-one, so you have a bijection.",
+   "For “no list”: let somebody give you any list. You don't choose it, so your argument beats all lists.",
+   "Build a member that differs from the first one in place 1, from the second one in place 2, and so on. It can't be at place $n$ for any $n$, so the list is missing it. With decimals, build the new number from the digits 4 and 5 only, since some numbers have two spellings, such as $0.4999\\dots=0.5$."
+  ],
+  "symbols": [
+   [
+    "$|A|$",
+    "The size of the set $A$. For a number, the same bars mean the distance from 0.",
+    "Step 1"
+   ],
+   [
+    "$\\mathbb N$",
+    "The numbers $1,2,3,\\dots$. Some books start at 0, and the size is the same.",
+    "Steps 2 and 3, as the places in the list"
+   ],
+   [
+    "$\\infty$",
+    "Not a size here. “Infinite” only says “not finite”, and there are different infinite sizes.",
+    "Step 1, where you may not write $\\infty=\\infty$ and stop"
+   ]
+  ],
+  "example": {
+   "q": "Show that all pairs $(a,b)$ of positive whole numbers fit in one list.",
+   "lines": [
+    [
+     "$s=a+b$",
+     "Gave each pair a number: its sum. It starts at $s=2$."
+    ],
+    [
+     "$(1,s-1),\\ (2,s-2),\\ \\dots,\\ (s-1,1)$",
+     "Wrote down all pairs with sum $s$. There are $s-1$ of them, so each group is finite."
+    ],
+    [
+     "$(1,1);\\ (1,2),(2,1);\\ (1,3),(2,2),(3,1);\\ \\dots$",
+     "Put the groups one after the other. Each pair has just one sum, so it is in one group and comes up once."
+    ],
+    [
+     "$1+2+\\dots+(s-2)=\\frac{(s-2)(s-1)}2$",
+     "Counted the pairs in the groups before $s$. It is a finite number, so every pair is really reached."
+    ],
+    [
+     "$\\text{place of }(a,b)=\\frac{(s-2)(s-1)}2+a$",
+     "Within its group, $(a,b)$ is number $a$. So every pair has its own place, and the pairs are matched with $1,2,3,\\dots$"
+    ]
+   ],
+   "check": "Take $(2,3)$: $s=5$, so its place is $\\frac{3\\cdot4}2+2=8$. Count in the list: $(1,1)$; $(1,2),(2,1)$; $(1,3),(2,2),(3,1)$; $(1,4),(2,3)$. It is the eighth."
+  },
+  "slip": "Starting with an infinite group, such as “first all pairs $(1,b)$, then all pairs $(2,b)$”. It happens in step 2. Ask at which place $(2,1)$ comes. If there is no number for it, this isn't a list.",
+  "which": {
+   "q": "Think of all endless strings of 0s and 1s, such as 010101... Could some numbered list, first, second, third and so on, contain every one of them?",
+   "not": [
+    "function-proofs",
+    "induction"
+   ],
+   "because": "The question is whether any list at all can hold them, so you beat every list with a string that isn't on it. In a one-to-one or onto proof you test one given function, and here none is given. Induction would prove something for each finite length, but these strings never end."
+  },
+  "paper": [
+   "Show that there are as many even positive whole numbers as positive whole numbers. Give the formula of the bijection.",
+   "You have two endless lists $a_1,a_2,a_3,\\dots$ and $b_1,b_2,b_3,\\dots$. Make one list that contains everything from both, and say at which places $a_n$ and $b_n$ are.",
+   "Prove that no list can contain all sets of positive whole numbers. Finite and infinite sets both count."
+  ]
+ }
+}

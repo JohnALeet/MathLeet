@@ -1,0 +1,864 @@
+{
+ "by-parts": {
+  "when": "Two different kinds of function are multiplied, such as $x$ and $\\sin(3x)$, and neither is the slope of something inside the other. Or $\\ln x$ or $\\arctan x$ stands alone.",
+  "eq": [
+   "$\\int u\\,dv=uv-\\int v\\,du$",
+   "$\\int_a^bu\\,dv=u(b)v(b)-u(a)v(a)-\\int_a^bv\\,du$"
+  ],
+  "say": "Multiply the two parts, then subtract a new integral in which one part has been integrated and the other has been differentiated.",
+  "reason": "The product rule says $(uv)'=u'v+uv'$. Integrate both sides, and the left side becomes $uv$ again, because an integral undoes a derivative. So $uv=\\int v\\,du+\\int u\\,dv$. Move one of the two integrals to the other side, and there is the formula.",
+  "steps": [
+   "Look for a substitution first. If the slope of an inside is there, substitution is shorter.",
+   "Choose $u$ to be the part that gets simpler when you take its derivative, like $x$ or $\\ln x$. All the rest, with $dx$, is $dv$, and you must be able to integrate it.",
+   "Write down $du$, the derivative of $u$ times $dx$, and $v$, an integral of $dv$. You need no $+C$ for $v$, because any function with the right slope works.",
+   "Put the four pieces into the formula, with brackets around the new integral, because the minus belongs to all of it.",
+   "Do the new integral. If you need parts again, keep the same kind of function as $u$, or you undo your first step. If the integral you started with comes back, call it $I$ and solve for it."
+  ],
+  "symbols": [
+   [
+    "$u$",
+    "Here $u$ is one factor of the product. In a substitution it was the inside of a function.",
+    "Step 2"
+   ],
+   [
+    "$dv$",
+    "The other factor together with $dx$. It is a slope times a width, so you integrate it to get $v$.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$v$",
+    "A function whose slope is the factor in $dv$. Here $v$ is no speed.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$du$",
+    "The derivative of $u$ times $dx$. Don't forget the $dx$: it is the width in the new integral.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\int x^2\\ln x\\,dx$ for $x>0$.",
+   "lines": [
+    [
+     "$u=\\ln x,\\quad dv=x^2\\,dx$",
+     "$\\ln x$ turns into the simple $\\frac1x$, and $x^2$ is easy to integrate."
+    ],
+    [
+     "$du=\\frac1x\\,dx,\\quad v=\\frac{x^3}{3}$",
+     "The derivative of $u$, and a function with the slope $x^2$."
+    ],
+    [
+     "$\\frac{x^3}{3}\\ln x-\\int\\frac{x^3}{3}\\cdot\\frac1x\\,dx$",
+     "$uv$ minus the integral of $v\\,du$."
+    ],
+    [
+     "$\\frac{x^3}{3}\\ln x-\\frac13\\int x^2\\,dx$",
+     "One $x$ cancels, and the logarithm is gone from the integral."
+    ],
+    [
+     "$\\frac{x^3}{3}\\ln x-\\frac{x^3}{9}+C$",
+     "The last integral is $\\frac{x^3}{3}$, times $\\frac13$. $C$ is any fixed number."
+    ]
+   ],
+   "check": "Take the derivative: $x^2\\ln x+\\frac{x^3}{3}\\cdot\\frac1x-\\frac{3x^2}{9}=x^2\\ln x$. The two terms with $\\frac{x^2}{3}$ cancel."
+  },
+  "slip": "Losing the minus when you do parts a second time, in step 5. The minus in front of the new integral belongs to every term that comes out of it. Keep the brackets until the last integral is done.",
+  "which": {
+   "q": "Work out $\\int_1^e\\frac{\\ln x}{x^2}\\,dx$.",
+   "not": [
+    "partial-fractions",
+    "improper"
+   ],
+   "because": "It is a product of $\\ln x$ and $x^{-2}$, and the logarithm gets simpler when you take its derivative. Partial fractions need a polynomial at the top and at the bottom, and $\\ln x$ isn't one. Nothing shoots off to infinity from 1 to $e$, so no limit is needed."
+  },
+  "paper": [
+   "Find $\\int x\\sin(3x)\\,dx$.",
+   "Find $\\int\\arctan x\\,dx$. Take $dv=dx$. You may use that $\\arctan x$ has the slope $\\frac{1}{1+x^2}$.",
+   "Find $\\int e^{2x}\\cos x\\,dx$."
+  ]
+ },
+ "trig-integrals": {
+  "when": "You see powers of sine and cosine, or of tangent and secant. Or a square and a fixed number stand together under a root, such as $\\sqrt{a^2-x^2}$, and substitution doesn't work.",
+  "eq": [
+   "$\\sin^2x=\\frac{1-\\cos(2x)}{2},\\quad\\cos^2x=\\frac{1+\\cos(2x)}{2}$",
+   "$x=a\\sin\\theta:\\ \\sqrt{a^2-x^2}=a\\cos\\theta$",
+   "$x=a\\tan\\theta:\\ \\sqrt{a^2+x^2}=a\\sec\\theta$",
+   "$x=a\\sec\\theta,\\ x\\ge a:\\ \\sqrt{x^2-a^2}=a\\tan\\theta$"
+  ],
+  "say": "Use sine squared plus cosine squared equals one, either to save one factor for a substitution or to turn a root into something without a root.",
+  "reason": "In $\\sin^3x$, one sine can be saved to become $du$, and the other two turn into cosines, because $\\sin^2x=1-\\cos^2x$. If both powers are even, no sine or cosine can be spared, and the first line lowers the powers: it is $\\cos(2x)=\\cos^2x-\\sin^2x$, rearranged with $\\sin^2x+\\cos^2x=1$. For a root, $a^2-a^2\\sin^2\\theta=a^2\\cos^2\\theta$ is a perfect square, so the root disappears. It is $a\\cos\\theta$ and not minus that, because you take $\\theta$ from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$, where cosine is never negative. The other two roots work the same way with $1+\\tan^2\\theta=\\sec^2\\theta$.",
+  "steps": [
+   "Look at the powers of sine and cosine. If one of them is odd, save one factor of it for $du$.",
+   "Turn the rest of that function into the other one with $\\sin^2x+\\cos^2x=1$. Then let $u$ be the other function.",
+   "If both powers are even, use the first line. It lowers the powers until you can integrate. For tangent and secant, use $1+\\tan^2x=\\sec^2x$ and save $\\sec^2x$, the slope of $\\tan x$, or $\\sec x\\tan x$, the slope of $\\sec x$.",
+   "For a root, choose $x$ so that the identity leaves one square: sine for $a^2-x^2$, tangent for $a^2+x^2$, secant for $x^2-a^2$. Swap $dx$ too, because the width changes with the letter.",
+   "Integrate, and then go back to $x$. Draw a right triangle with the angle $\\theta$, for example with $\\sin\\theta=\\frac xa$, and read the other functions off it."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "Here $a$ is the positive number whose square stands under the root. In $\\sqrt{9-x^2}$ it is 3. It isn't an end of the integral.",
+    "Step 4"
+   ],
+   [
+    "$x$",
+    "In $\\sin^2x$ it is an angle. Under a root like $\\sqrt{a^2-x^2}$ it is a length, and $\\theta$ is the angle.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$\\theta$",
+    "The new letter in a root problem. It must be gone from your answer, unless you changed the ends.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$dx$",
+    "If $x=a\\sin\\theta$, then $dx=a\\cos\\theta\\,d\\theta$. For $x=a\\tan\\theta$ it is $a\\sec^2\\theta\\,d\\theta$, and for $x=a\\sec\\theta$ it is $a\\sec\\theta\\tan\\theta\\,d\\theta$.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\int\\sin^3x\\cos^2x\\,dx$.",
+   "lines": [
+    [
+     "$\\int\\sin^2x\\cos^2x\\cdot\\sin x\\,dx$",
+     "The power of sine is odd, so one sine is saved."
+    ],
+    [
+     "$\\int(1-\\cos^2x)\\cos^2x\\cdot\\sin x\\,dx$",
+     "The other two sines are turned into cosines."
+    ],
+    [
+     "$-\\int(1-u^2)u^2\\,du$",
+     "With $u=\\cos x$ you have $du=-\\sin x\\,dx$. That is where the minus comes from."
+    ],
+    [
+     "$-\\frac{u^3}{3}+\\frac{u^5}{5}+C$",
+     "Multiplied out it is $-u^2+u^4$, and each power is integrated."
+    ],
+    [
+     "$-\\frac{\\cos^3x}{3}+\\frac{\\cos^5x}{5}+C$",
+     "$\\cos x$ is put back for $u$."
+    ]
+   ],
+   "check": "The derivative is $\\cos^2x\\sin x-\\cos^4x\\sin x=\\sin x\\cos^2x(1-\\cos^2x)=\\sin^3x\\cos^2x$."
+  },
+  "slip": "Changing $x$ to $a\\sin\\theta$ but leaving $dx$ as it was, in step 4. Before you integrate, check that every sign of the old letter is gone, also in $dx$ and in the ends.",
+  "which": {
+   "q": "Find $\\int\\frac{dx}{(x^2+4)^{3/2}}$.",
+   "not": [
+    "partial-fractions",
+    "by-parts"
+   ],
+   "because": "The power $\\frac32$ hides a root of $x^2+2^2$, and $x=2\\tan\\theta$ makes $x^2+4$ a perfect square. Partial fractions need a polynomial at the bottom, and a power of $\\frac32$ isn't one. By parts wants a product in which one part gets simpler, and here there is only one piece, which gets worse."
+  },
+  "paper": [
+   "Find $\\int\\cos^3x\\,dx$.",
+   "Work out $\\int_0^{\\pi}\\sin^2(3x)\\,dx$.",
+   "Find $\\int\\frac{\\sqrt{x^2-9}}{x}\\,dx$ for $x\\ge3$."
+  ]
+ },
+ "partial-fractions": {
+  "when": "One polynomial is divided by another, the bottom can be factored, and the top isn't just a number times the slope of the bottom.",
+  "eq": [
+   "$\\frac{px+q}{(x-a)(x-b)}=\\frac{A}{x-a}+\\frac{B}{x-b}\\quad(a\\ne b)$",
+   "$\\int\\frac{A}{x-a}\\,dx=A\\ln|x-a|+C$"
+  ],
+  "say": "Split the fraction into one simple fraction for each factor of the bottom, and integrate them one at a time.",
+  "reason": "Go backward from adding fractions. Over one common bottom, $\\frac{A}{x-a}+\\frac{B}{x-b}$ has the top $A(x-b)+B(x-a)$. Say it has to equal $px+q$. At $x=a$ only $A(a-b)$ is left, at $x=b$ only $B(b-a)$, so if $a$ and $b$ are different you can find both numbers. Two straight lines that agree at two places agree everywhere, so the split is right for every $x$. It is the same function as before, only written so that you can integrate each piece.",
+  "steps": [
+   "Compare the degrees, the highest powers. If the top's isn't smaller than the bottom's, divide first. The simple pieces all go to 0 for large $x$, so they can't make up a polynomial part.",
+   "Factor the bottom as far as you can, because each factor gives a piece.",
+   "Write the pieces with unknown tops. A repeated factor needs a piece for each of its powers. A quadratic that can't be factored gets a top like $Bx+D$, because a single number wouldn't be enough.",
+   "Multiply both sides by the whole bottom. Then put in the $x$ values that make a factor 0. All terms but one vanish, and you read off a number. If some are still missing, compare the coefficients.",
+   "Integrate each piece. $\\frac{1}{x-a}$ gives $\\ln|x-a|$, with bars, because $x-a$ may be negative. For $x^2+c^2$ at the bottom with $c>0$, $\\frac{x}{x^2+c^2}$ is a substitution, and $\\frac{1}{x^2+c^2}$ gives $\\frac1c\\arctan\\frac xc$. That last one comes from the slope of $\\arctan x$, which is $\\frac{1}{1+x^2}$ and is assumed here."
+  ],
+  "symbols": [
+   [
+    "$A,\\ B$",
+    "Fixed numbers you have to find. They aren't areas here.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$a,\\ b$",
+    "The places where the bottom is 0. They aren't the ends of the integral.",
+    "Steps 2 and 4"
+   ],
+   [
+    "$C$",
+    "The constant at the end of the integral. If you need a third top, call it $D$, so that you don't have two different $C$.",
+    "Step 5"
+   ],
+   [
+    "$p,\\ q$",
+    "The numbers in the top you were given.",
+    "Step 4, when you compare"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\int\\frac{x+7}{x^2-x-6}\\,dx$.",
+   "lines": [
+    [
+     "$\\frac{x+7}{(x-3)(x+2)}=\\frac{A}{x-3}+\\frac{B}{x+2}$",
+     "The top has the smaller degree, and the bottom has two different factors."
+    ],
+    [
+     "$x+7=A(x+2)+B(x-3)$",
+     "Both sides times the whole bottom."
+    ],
+    [
+     "$A=2$",
+     "With $x=3$ the term with $B$ vanishes, and $10=5A$ is left."
+    ],
+    [
+     "$B=-1$",
+     "With $x=-2$ the term with $A$ vanishes, and $5=-5B$ is left."
+    ],
+    [
+     "$2\\ln|x-3|-\\ln|x+2|+C$",
+     "Each piece gives a logarithm."
+    ]
+   ],
+   "check": "Test the split with an easy number. At $x=0$ the left side is $-\\frac76$, and $\\frac{2}{-3}-\\frac12=-\\frac76$ too."
+  },
+  "slip": "Splitting a fraction like $\\frac{x^2}{x^2-1}$ without dividing first, in step 1. For large $x$ it goes to 1, but your pieces go to 0, so they can't be the same. Always compare the two degrees before you split.",
+  "which": {
+   "q": "Find $\\int\\frac{x+4}{x^3+x^2-2x}\\,dx$.",
+   "not": [
+    "trig-integrals",
+    "by-parts"
+   ],
+   "because": "A polynomial is divided by a polynomial, and the bottom factors into $x(x+2)(x-1)$, so three simple pieces will do. The swap to an angle is for roots or powers of $a^2\\pm x^2$ or $x^2-a^2$, and this bottom isn't of that kind. By parts would need a part that gets simpler, and integrating the fraction is just what you can't do yet."
+  },
+  "paper": [
+   "Find $\\int\\frac{5}{x^2+x-6}\\,dx$.",
+   "Find $\\int\\frac{x^3}{x^2-4}\\,dx$.",
+   "Find $\\int\\frac{x^2+x+4}{x(x^2+4)}\\,dx$."
+  ]
+ },
+ "improper": {
+  "when": "An end of the integral is $\\infty$ or $-\\infty$. Or the function shoots off to infinity at an end, or somewhere in between, where a bottom becomes 0.",
+  "eq": [
+   "$\\int_a^\\infty f(x)\\,dx=\\lim_{b\\to\\infty}\\int_a^bf(x)\\,dx$",
+   "$f\\text{ unbounded at }a:\\ \\int_a^bf(x)\\,dx=\\lim_{c\\to a^+}\\int_c^bf(x)\\,dx$",
+   "$\\int_1^\\infty\\frac{1}{x^p}\\,dx\\text{ is finite}\\iff p>1$"
+  ],
+  "say": "Stop just before the trouble, work out an ordinary integral, and then see where it heads as you move toward the trouble.",
+  "reason": "An integral was made from finitely many strips of finite size, and that needs a finite stretch and a function that stays bounded. Infinity isn't a number you can put in. So you stop at an ordinary place $b$, where all you know still works, and take a limit. For $\\frac{1}{x^p}$ with $p\\ne1$ you get $\\frac{b^{1-p}-1}{1-p}$, and $b^{1-p}$ dies out exactly when $p$ is more than 1. For $p=1$ you get $\\ln b$, which grows without end.",
+  "steps": [
+   "Find every trouble: infinite ends, and each place where the function shoots off to infinity. Look inside the stretch too, not only at its ends.",
+   "Split the integral so that each piece has only one trouble, at one of its ends. A limit can handle only one thing at a time.",
+   "Put a letter in place of the trouble and write the limit in front. Come from inside the stretch: from the right at a left end, from the left at a right end. Now it is an ordinary integral.",
+   "Work it out with the methods you know, with the letter still in it.",
+   "Take the limit. If every piece gives a number, add them, and the integral converges, which means that it is finite. If one piece doesn't, the whole integral diverges: it has no value. Two infinite pieces must not be canceled against each other."
+  ],
+  "symbols": [
+   [
+    "$b$",
+    "In an integral to $\\infty$ it is the place where you stop for now. It stands still while you integrate, and then it grows.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$c$",
+    "The place where you stop just next to the trouble at $a$. The small plus in $a^+$ says that you come from the right.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$p$",
+    "The fixed exponent in $\\frac{1}{x^p}$. The case $p>1$ is finite toward infinity. Near 0 it is the other way: there $p < 1$ is finite.",
+    "Step 5, to compare"
+   ],
+   [
+    "$\\infty$",
+    "Not a number, only the sign that a limit is needed.",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Work out $\\int_0^4\\frac{1}{\\sqrt x}\\,dx$, if it is finite.",
+   "lines": [
+    [
+     "$\\lim_{c\\to0^+}\\int_c^4x^{-1/2}\\,dx$",
+     "The function shoots up at 0, so you stop at a small positive place first."
+    ],
+    [
+     "$\\lim_{c\\to0^+}\\left(2\\sqrt4-2\\sqrt c\\right)$",
+     "$2\\sqrt x$ has the slope $\\frac{1}{\\sqrt x}$, and between $c$ and 4 nothing goes wrong."
+    ],
+    [
+     "$4-0=4$",
+     "$\\sqrt c$ goes to 0. The limit is a number, so the integral converges, and it is 4."
+    ]
+   ],
+   "check": "Stop at $c=0.0001$: the area is $4-2\\cdot0.01=3.98$. Moving closer to 0 adds less and less, though the curve gets higher and higher."
+  },
+  "slip": "Not seeing a trouble inside the stretch, in step 1. $\\int_0^3\\frac{1}{(x-1)^2}\\,dx$ looks harmless, and the usual way gives $-\\frac32$. But this function is never negative, so a negative area can't be right. Always ask where the bottom is 0.",
+  "which": {
+   "q": "The curve $y=e^{-2x}$ starts at $x=0$ and runs to the right without end. Is the area between it and the $x$ axis finite, and if so, how large is it?",
+   "not": [
+    "convergence-tests",
+    "series"
+   ],
+   "because": "$x$ runs through all numbers from 0 on, so it is an integral with an infinite end. A series adds terms for 1, 2, 3 and so on, with nothing in between, and here there are no separate terms. The tests for series also say only whether there is a sum, and here you are asked for the number."
+  },
+  "paper": [
+   "Work out $\\int_1^\\infty\\frac{1}{x^3}\\,dx$.",
+   "Work out $\\int_0^\\infty x\\,e^{-3x}\\,dx$. You may use that $-\\frac{(3x+1)e^{-3x}}{9}$ has the slope $x\\,e^{-3x}$.",
+   "Decide whether $\\int_0^3\\frac{1}{(x-1)^{2/3}}\\,dx$ is finite, and if so, find it."
+  ]
+ },
+ "volumes": {
+  "when": "You want the area between two graphs, the volume of something with known slices or made by turning a region around a line, or the length of a graph $y=f(x)$.",
+  "eq": [
+   "$A=\\int_a^b(\\text{top}-\\text{bottom})\\,dx$",
+   "$\\text{around the }x\\text{ axis: }V=\\pi\\int_a^b(R^2-r^2)\\,dx$",
+   "$\\text{around the }y\\text{ axis, }a\\ge0:\\ V=2\\pi\\int_a^bx\\,h(x)\\,dx$",
+   "$L=\\int_a^b\\sqrt{1+f'(x)^2}\\,dx$"
+  ],
+  "say": "Cut the shape into thin slices, find the size of one slice, and let the integral add them all up.",
+  "reason": "A thin slice hardly changes across its thickness $dx$, so its volume is nearly the area of its face times $dx$. If you turn a region around the $x$ axis, the face is a ring, a disk with a hole: $\\pi R^2-\\pi r^2$. If you turn an upright strip around the $y$ axis, it makes a thin pipe, and cut open it is a sheet $2\\pi x$ long, $h(x)$ high and $dx$ thick. A tiny piece of a curve goes $dx$ across and $f'(x)\\,dx$ up, and Pythagoras gives its length.",
+  "steps": [
+   "Draw the region and find where the curves meet, because these places are often the ends of the integral.",
+   "Draw one thin slice and see what becomes of it: a strip, a disk, a ring, a pipe or a small piece of the curve. This decides the formula.",
+   "Write down its sizes. Measure every radius from the line you turn around. The curve that is further away from it gives $R$.",
+   "Put it into the integral, with ends that belong to the same letter as the thickness.",
+   "Integrate, and compare with a simple body around it. A volume larger than the cylinder it fits into must be wrong."
+  ],
+  "symbols": [
+   [
+    "$R,\\ r$",
+    "The outer and the inner radius of a ring, measured from the line you turn around. In polar coordinates $r$ is the distance from the center instead.",
+    "Step 3"
+   ],
+   [
+    "$h(x)$",
+    "The height of the strip at $x$, top minus bottom. It isn't the small step $h$ from the derivative.",
+    "Step 3, for a pipe"
+   ],
+   [
+    "$dx$",
+    "The thickness of the slice. It says in which direction you cut.",
+    "Steps 2 and 4"
+   ],
+   [
+    "$A,\\ V,\\ L$",
+    "Area, volume and length. All three are totals of thin pieces.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "The region between $y=\\sqrt x$ and $y=x$ is turned around the $x$ axis. Find the volume.",
+   "lines": [
+    [
+     "$\\sqrt x=x\\ \\text{ at }\\ x=0\\ \\text{ and }\\ x=1$",
+     "There the curves meet, so these are the ends. In between the root is on top."
+    ],
+    [
+     "$R=\\sqrt x,\\quad r=x$",
+     "An upright slice becomes a ring around the $x$ axis. The root is further away from the axis."
+    ],
+    [
+     "$V=\\pi\\int_0^1\\left((\\sqrt x)^2-x^2\\right)dx$",
+     "The big disk minus the hole, added up from 0 to 1."
+    ],
+    [
+     "$V=\\pi\\left(\\frac12-\\frac13\\right)$",
+     "The integral of $x-x^2$ from 0 to 1."
+    ],
+    [
+     "$V=\\frac{\\pi}{6}$",
+     "$\\frac36-\\frac26=\\frac16$."
+    ]
+   ],
+   "check": "The body fits into a cylinder with radius 1 and length 1, which has the volume $\\pi$. And $\\frac{\\pi}{6}\\approx0.52$ is well below $\\pi\\approx3.14$."
+  },
+  "slip": "Writing $(R-r)^2$ in place of $R^2-r^2$, in step 3. You take a disk out of a disk, so you subtract two areas. With $R=5$ and $r=4$ the ring has the area $9\\pi$, and $(5-4)^2\\pi$ would be only $\\pi$.",
+  "which": {
+   "q": "A vase is 20 cm tall. At $h$ cm above its bottom, its inside is a circle with radius $3+\\frac{h}{10}$ cm. How much water fits in?",
+   "not": [
+    "polar-calculus",
+    "diff-equations"
+   ],
+   "because": "You know the face of every flat slice, so you add up slices of area times thickness from 0 to 20. There are circles here, but nothing is traced around a center by $r$ and $\\theta$. And no rate is given: you are asked how much fits in, not how the water level changes while someone pours."
+  },
+  "paper": [
+   "Find the area between $y=x^2$ and $y=2x+3$.",
+   "The region under $y=\\sqrt x$ from 0 to 4 is turned around the $y$ axis. Find the volume.",
+   "Find the length of $y=\\frac23x^{3/2}$ from $x=0$ to $x=3$."
+  ]
+ },
+ "diff-equations": {
+  "when": "An equation has a function and its own rate in it, like $y'$ together with $y$. In a story: the speed of growing or shrinking depends on how much is there. You want the function.",
+  "eq": [
+   "$\\frac{dy}{dx}=g(x)\\,h(y)\\ \\Rightarrow\\ \\int\\frac{dy}{h(y)}=\\int g(x)\\,dx\\quad(h(y)\\ne0)$",
+   "$y'=ky\\ \\Rightarrow\\ y=C\\,e^{kx}$"
+  ],
+  "say": "Bring everything with y to one side and everything with x to the other, integrate both sides, and use the start value to fix the constant.",
+  "reason": "Divide by $h(y)$, and the equation says $\\frac{1}{h(y)}\\cdot y'(x)=g(x)$. Integrate both sides by $x$. On the left $y$ is a function of $x$, so $y'(x)\\,dx$ is just the $dy$ of a substitution, and nothing magic has happened. For $y'=ky$ you get $\\ln|y|=kx+c$, so $y=\\pm e^c\\cdot e^{kx}$, and the number $\\pm e^c$ gets the short name $C$. $C=0$ is fine too, because $y=0$ also solves it.",
+  "steps": [
+   "Write the sentence as an equation. The words rate or how fast are the derivative, and proportional to means a fixed number $k$ times that thing.",
+   "Bring every $y$ to the side of $dy$ and every $x$ to the side of $dx$, by multiplying or dividing. Then each side has only one letter to integrate. Where you divide by $h(y)$, look at $h(y)=0$ on its own: it gives solutions that stay constant.",
+   "Integrate both sides and write one $+C$, right now. Both sides have a constant, but two of them can be put together into one.",
+   "Put the start value in to find $C$. It is easiest to do this before you solve for $y$.",
+   "Solve for $y$, and then put it into the equation you started with. This is one of the few problems you can always check yourself."
+  ],
+  "symbols": [
+   [
+    "$y$",
+    "An unknown function, not an unknown number. You look for a whole curve.",
+    "Everywhere"
+   ],
+   [
+    "$C$",
+    "A fixed number that the start value decides. In $y=C\\,e^{kx}$ it is a factor in front, not something added at the end.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$k$",
+    "The fixed number in a rate, such as 0.1 for growing by a tenth of what is there per unit of time. If the thing shrinks, $k$ is negative, or you write $-k$.",
+    "Step 1"
+   ],
+   [
+    "$h(y)$",
+    "The part of the rate that depends on $y$. It is no height and no small step.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Solve $\\frac{dy}{dx}=-2xy^2$ with $y(0)=1$.",
+   "lines": [
+    [
+     "$\\frac{dy}{y^2}=-2x\\,dx$",
+     "Both sides divided by $y^2$. That is allowed near the start, because $y$ is 1 there and not 0."
+    ],
+    [
+     "$-\\frac1y=-x^2+C$",
+     "Both sides are integrated, with one constant."
+    ],
+    [
+     "$C=-1$",
+     "At the start $x=0$ and $y=1$, so $-1=0+C$."
+    ],
+    [
+     "$\\frac1y=x^2+1$",
+     "$C$ is put in, and both sides are multiplied by $-1$."
+    ],
+    [
+     "$y=\\frac{1}{x^2+1}$",
+     "Both sides are turned over."
+    ]
+   ],
+   "check": "$y(0)=1$ is right. The derivative is $-\\frac{2x}{(x^2+1)^2}$, and $-2xy^2$ is the same thing."
+  },
+  "slip": "Adding $+C$ only at the very end, after solving for $y$, in step 3. Then $\\frac{1}{x^2}+C$ would come out here, and that doesn't solve the equation. Write $+C$ in the same line in which the integral signs disappear.",
+  "which": {
+   "q": "A tank empties through a hole. The water level falls at a speed that is proportional to the square root of the level. It was 4 m at the start and 1 m after 3 hours. When is the tank empty?",
+   "not": [
+    "volumes",
+    "polar-calculus"
+   ],
+   "because": "The speed of the change depends on the level itself, so you have an equation with $y$ and $y'$ and look for the function. A volume adds up slices of a body whose shape you know, and here no shape is given. In parametric curves things also depend on time, but there the functions of $t$ are given and don't have to be found."
+  },
+  "paper": [
+   "Bacteria grow at a rate proportional to their number. There are 200 at the start and 500 after 2 hours. Find a formula, and find when there are 2000.",
+   "Solve $\\frac{dy}{dx}=x\\,e^{-y}$ with $y(0)=0$.",
+   "Fish in a lake follow $\\frac{dP}{dt}=0.1P\\left(1-\\frac{P}{1000}\\right)$ with $P(0)=100$. Find $P(t)$ and what it does in the long run. You may use that $\\frac{1}{P\\left(1-\\frac{P}{1000}\\right)}=\\frac1P+\\frac{1}{1000-P}$."
+  ]
+ },
+ "series": {
+  "when": "Endlessly many terms are added and you want the sum itself. Each term may be the last one times the same number, as in a bouncing ball or a repeating decimal, or neighboring terms cancel.",
+  "eq": [
+   "$\\sum_{n=1}^{\\infty}a_n=\\lim_{N\\to\\infty}s_N,\\quad s_N=a_1+\\cdots+a_N$",
+   "$a+ar+ar^2+\\cdots=\\frac{a}{1-r}\\quad(|r| < 1)$"
+  ],
+  "say": "If every term is the one before it times the same number, and that number is between minus one and one, the sum is the first term divided by one minus that number.",
+  "reason": "Take the first $N$ terms: $s_N=a+ar+\\cdots+ar^{N-1}$. Times $r$, it is the same list moved over by one place. Subtract, and everything in the middle cancels: $s_N-r\\,s_N=a-ar^N$, so for $r\\ne1$ it is $s_N=\\frac{a(1-r^N)}{1-r}$. If $r$ is between $-1$ and 1, $r^N$ goes to 0 and $\\frac{a}{1-r}$ is left.",
+  "steps": [
+   "Write out the first three or four terms. The $\\sum$ hides what is really added.",
+   "Look where the terms go. Each term is the jump from one total to the next. So if the terms don't go to 0, the totals can't settle, and there is no sum. If they do go to 0, nothing is decided yet.",
+   "Divide each term by the one before it. If you always get the same number $r$, the series is geometric.",
+   "Check that $r$ is between $-1$ and 1. Then the sum is the first term that is really added, divided by $1-r$. For any other $r$ there is no sum, unless all terms are 0.",
+   "If it isn't geometric, write down the running total $s_N$. In a difference such as $\\frac1n-\\frac{1}{n+1}$ the middle cancels. Take the limit of what is left."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The first term of a geometric series. $a_n$ with an index is the term number $n$ of any series.",
+    "Step 4"
+   ],
+   [
+    "$r$",
+    "The number that each term is multiplied by. It isn't a radius here.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$s_N$",
+    "The total of the first $N$ terms. The terms $a_n$ go to 0, but the totals go to the sum.",
+    "Steps 2 and 5"
+   ],
+   [
+    "$n,\\ N$",
+    "$n$ counts the terms. $N$ is where you stop, before you let it grow without end.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\sum_{n=1}^{\\infty}5\\cdot\\frac{2^n}{3^n}$.",
+   "lines": [
+    [
+     "$\\frac{10}{3}+\\frac{20}{9}+\\frac{40}{27}+\\cdots$",
+     "The terms for $n=1$, 2 and 3 are written out."
+    ],
+    [
+     "$r=\\frac{20}{9}\\cdot\\frac{3}{10}=\\frac23$",
+     "The second term divided by the first. It is the same between all neighbors, and it is less than 1."
+    ],
+    [
+     "$\\frac{10/3}{1-2/3}$",
+     "The first term is $\\frac{10}{3}$, because the counting starts at $n=1$."
+    ],
+    [
+     "$\\frac{10/3}{1/3}=10$",
+     "Dividing by $\\frac13$ is multiplying by 3."
+    ]
+   ],
+   "check": "The totals are about 3.33, 5.56 and 7.04. What is missing to 10 is 6.67, 4.44 and 2.96, and it gets multiplied by $\\frac23$ each time."
+  },
+  "slip": "Taking the number in front as the first term, in step 4. In the example that would give $\\frac{5}{1/3}=15$. The 5 would be the term for $n=0$, and that one isn't added. Write the first term down before you use the formula.",
+  "which": {
+   "q": "A ball falls from 2 m. After each bounce it rises to $\\frac34$ of the height it fell from. How far does it travel up and down in all, if it never stops bouncing?",
+   "not": [
+    "convergence-tests",
+    "improper"
+   ],
+   "because": "Each height is $\\frac34$ of the one before, endlessly many of them are added, and you want the total itself. A convergence test would say only that there is a total, not how large it is. An improper integral adds over a line without gaps, and here you have separate bounces to count."
+  },
+  "paper": [
+   "Write $0.272727\\ldots$ as a fraction.",
+   "Find $\\sum_{n=2}^{\\infty}\\frac{3^n}{4^{n+1}}$.",
+   "Find $\\sum_{n=1}^{\\infty}\\frac{1}{n(n+2)}$. First check that each term is $\\frac12\\left(\\frac1n-\\frac{1}{n+2}\\right)$."
+  ]
+ },
+ "convergence-tests": {
+  "when": "The question is only whether an endless sum has a value: does it converge, which means that its totals settle, or does it diverge, which means that they don't? The sum itself isn't asked, and mostly nobody can write it down.",
+  "eq": [
+   "$\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|=L:\\ L < 1\\text{ converges},\\ L>1\\text{ diverges}$",
+   "$\\sum\\frac{1}{n^p}\\text{ converges}\\iff p>1$",
+   "$0\\le a_n\\le b_n,\\ \\sum b_n\\text{ converges}\\ \\Rightarrow\\ \\sum a_n\\text{ converges}$"
+  ],
+  "say": "Compare the series with one you already know, and ask whether its totals stay below a ceiling.",
+  "reason": "If no term is negative, the totals can only rise. If they also stay below a ceiling, they must settle, and that is why comparing with a larger series that has a sum works. The ratio test is such a comparison: far out, each term is about $L$ times the one before it, so the series behaves like a geometric one. For $\\frac{1}{n^p}$ you compare the terms with the area under $\\frac{1}{x^p}$, which is finite exactly for $p>1$.",
+  "steps": [
+   "Look where the terms go. If they don't go to 0, the series diverges, and you are done. If they do, go on, because that alone proves nothing.",
+   "If you see $n!$ or something like $3^n$, use the ratio test. When you divide neighbors, almost everything cancels.",
+   "If there are only powers of $n$, keep the strongest power at the top and at the bottom, and compare with $\\frac{1}{n^p}$. If your terms aren't neatly below or above, divide them by $\\frac{1}{n^p}$: if that heads for a positive number, both series do the same. The ratio test would give 1 there, and that tells you nothing.",
+   "If the signs alternate, check that the sizes shrink steadily to 0. Then the series converges, because the totals jump back and forth with jumps that shrink to 0. Test the sizes without signs too: if they also converge it is absolute, if not it is conditional.",
+   "Write down which test you used, that its conditions hold, and what follows. A test whose conditions fail says nothing at all."
+  ],
+  "symbols": [
+   [
+    "$a_n$",
+    "One term, the number $n$ in the list. That it goes to 0 doesn't mean that the total settles.",
+    "Step 1"
+   ],
+   [
+    "$L$",
+    "What the ratio of neighboring terms heads for. It isn't the sum of the series. For $L=1$ the test is silent.",
+    "Step 2"
+   ],
+   [
+    "$p$",
+    "The fixed exponent in $\\frac{1}{n^p}$. The variable $n$ is in the base. In $\\frac{1}{3^n}$ it is in the exponent, and that is a geometric series.",
+    "Step 3"
+   ],
+   [
+    "$b_n$",
+    "The terms of a series you already know, and with which you compare.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Does $\\sum_{n=1}^{\\infty}\\frac{n^2}{3^n}$ converge?",
+   "lines": [
+    [
+     "$\\left|\\frac{a_{n+1}}{a_n}\\right|=\\frac{(n+1)^2}{3^{n+1}}\\cdot\\frac{3^n}{n^2}$",
+     "$3^n$ calls for the ratio test. Dividing by a fraction is multiplying by it turned over."
+    ],
+    [
+     "$\\frac13\\left(\\frac{n+1}{n}\\right)^2$",
+     "All the threes but one cancel."
+    ],
+    [
+     "$L=\\frac13\\cdot1^2=\\frac13$",
+     "$\\frac{n+1}{n}=1+\\frac1n$ goes to 1."
+    ],
+    [
+     "$L < 1:\\ \\text{it converges}$",
+     "Far out, each term is about a third of the one before it, as in a geometric series that has a sum."
+    ]
+   ],
+   "check": "The totals are about 0.33, 0.78, 1.11, 1.31, 1.41, and after 10 terms 1.499. They are settling. The test doesn't tell you the number, only that there is one."
+  },
+  "slip": "Comparing in the direction that proves nothing, in step 3. Being smaller than a series that diverges doesn't help, and neither does being larger than one that converges. Say it as a sentence about a ceiling: mine stays below something finite, so it is finite.",
+  "which": {
+   "q": "Do the totals of $\\sum_{n=1}^{\\infty}\\frac{\\sqrt n}{n^2+1}$ settle on a number, or do they grow without end?",
+   "not": [
+    "series",
+    "power-series"
+   ],
+   "because": "You are asked only whether, not how much, and for large $n$ the terms are like $\\frac{1}{n^{3/2}}$, which you know. To find the sum itself you would need a fixed ratio or neighbors that cancel, and there is neither. A power series has an $x$ in it and asks for which $x$, and here are only numbers."
+  },
+  "paper": [
+   "Does $\\sum_{n=1}^{\\infty}\\frac{n}{2n+5}$ converge?",
+   "Does $\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{\\sqrt n}$ converge absolutely, conditionally or not at all?",
+   "Does $\\sum_{n=1}^{\\infty}\\frac{n!}{n^n}$ converge?"
+  ]
+ },
+ "power-series": {
+  "when": "The series has powers of $x$ or of $x-a$ in it, and you are asked for which $x$ it has a value: radius or interval of convergence. Or a new series has to be made from $\\frac{1}{1-x}$.",
+  "eq": [
+   "$\\sum_{n=0}^{\\infty}c_n(x-a)^n$",
+   "$|x-a|\\cdot\\lim_{n\\to\\infty}\\left|\\frac{c_{n+1}}{c_n}\\right| < 1$",
+   "$\\frac{1}{1-x}=1+x+x^2+\\cdots\\quad(|x| < 1)$"
+  ],
+  "say": "A power series works for every x that is closer to the center than a certain distance, and that distance is the radius of convergence.",
+  "reason": "For each fixed $x$ this is an ordinary series of numbers, so you can use the ratio test. Neighboring terms differ by one more factor $x-a$, so their ratio is $|x-a|$ times the ratio of the coefficients, if that ratio settles. It is below 1 when $x$ is close enough to $a$, and above 1 when $x$ is too far away. So the good $x$ lie evenly around the center $a$. Only the two ends may differ.",
+  "steps": [
+   "Write down the ratio $\\left|\\frac{a_{n+1}}{a_n}\\right|$ of the whole terms, with $x$ in it, and cancel.",
+   "Let $n$ grow and keep $x$ fixed. The factor $|x-a|$ just waits in front, because it doesn't depend on $n$.",
+   "Ask that the result be less than 1 and solve for $|x-a|$. What it has to stay below is the radius $R$. If the limit is 0 for every $x$, all $x$ work. If it is infinite for all $x$ but $a$, only $a$ works.",
+   "Put in each end, $a-R$ and $a+R$, on its own, and test the series of numbers you get. There the ratio heads for exactly 1, so the ratio test is silent.",
+   "Write the interval, with each end in or out. Between the ends you may take derivatives and integrals term by term, as with a polynomial. That is a theorem, assumed here. That is how you make new series from old ones."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The center. Here it is a place on the $x$ line, not the first term of a series and not a whole term $a_n$.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$x$",
+    "A number you may choose, but it stands still while $n$ runs.",
+    "Step 2"
+   ],
+   [
+    "$c_n$",
+    "The coefficient, the number in front of the power. The whole term is $c_n(x-a)^n$.",
+    "Step 1"
+   ],
+   [
+    "$R$",
+    "The radius of convergence, how far from the center you may go. On the number line it is half the length of the interval.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "For which $x$ does $\\sum_{n=1}^{\\infty}\\frac{(x-2)^n}{n\\,3^n}$ converge?",
+   "lines": [
+    [
+     "$\\left|\\frac{(x-2)^{n+1}}{(n+1)3^{n+1}}\\cdot\\frac{n\\,3^n}{(x-2)^n}\\right|=\\frac{|x-2|}{3}\\cdot\\frac{n}{n+1}$",
+     "The ratio of neighboring terms. All but one power cancels."
+    ],
+    [
+     "$\\frac{|x-2|}{3} < 1$",
+     "$\\frac{n}{n+1}$ goes to 1, and the rest doesn't depend on $n$."
+    ],
+    [
+     "$-1 < x < 5$",
+     "$|x-2| < 3$: up to 3 away from the center 2. So $R=3$."
+    ],
+    [
+     "$x=5:\\ \\sum\\frac1n\\text{ diverges}$",
+     "Here $3^n$ cancels, and what is left is the case $p=1$ of $\\sum\\frac{1}{n^p}$."
+    ],
+    [
+     "$x=-1:\\ \\sum\\frac{(-1)^n}{n}\\text{ converges}$",
+     "The signs alternate, and the sizes shrink steadily to 0."
+    ],
+    [
+     "$-1\\le x < 5$",
+     "The left end belongs to it, the right end doesn't."
+    ]
+   ],
+   "check": "The middle of $-1$ and 5 is 2, the center, as it has to be. And for $x=8$ the terms are $\\frac{2^n}{n}$, which don't go to 0, so 8 is rightly out."
+  },
+  "slip": "Stopping at $-1 < x < 5$ without testing the ends, in step 4. The ratio test says nothing about them. If no plain series of numbers shows up in your work, you still have two tests to do.",
+  "which": {
+   "q": "For which $x$ do the running totals of $\\sum_{n=1}^{\\infty}\\frac{n\\,x^n}{5^n}$ settle?",
+   "not": [
+    "series",
+    "taylor"
+   ],
+   "because": "There are powers of $x$, and the question is for which $x$. The formula for a geometric sum doesn't fit, because the $n$ in front makes the ratio of neighbors change from term to term. For a Taylor series a function is given and you look for the coefficients, and here you already have them."
+  },
+  "paper": [
+   "For which $x$ does $\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}$ converge?",
+   "Find the interval of convergence of $\\sum_{n=1}^{\\infty}\\frac{(x+1)^n}{\\sqrt n\\,2^n}$, and test both ends.",
+   "Start from $\\frac{1}{1-x}=\\sum_{n=0}^{\\infty}x^n$ and find a power series for $\\ln(1+x)$. For which $x$ does your way prove it?"
+  ]
+ },
+ "taylor": {
+  "when": "A function has to be replaced by a polynomial: approximate, estimate without a calculator, how large is the error, find the series of. Or an integral like $\\int e^{-x^2}dx$ can't be done in any other way.",
+  "eq": [
+   "$\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n$",
+   "$|R_N(x)|\\le\\frac{M\\,|x-a|^{N+1}}{(N+1)!}$",
+   "$e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots$",
+   "$\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots,\\quad\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots$"
+  ],
+  "say": "Build a polynomial that has the same value, the same slope, the same bend and so on as the function at one point.",
+  "reason": "Suppose $f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\\cdots$ near $a$. Put in $x=a$: everything but $c_0$ vanishes, so $c_0=f(a)$. Take the derivative first and then put in $a$, and you get $c_1=f'(a)$. Do it twice, and you get $f''(a)=2c_2$, and after $n$ times $f^{(n)}(a)=n!\\,c_n$. That is where the $n!$ comes from. The bound for the error is a theorem that we assume: the series gives back $f(x)$ exactly where that error goes to 0.",
+  "steps": [
+   "Look whether it can be made from a series you know. For $e^{-x^2}$ just put $-x^2$ into the series of $e^x$. That saves all the derivatives.",
+   "If not, choose the center $a$: near the $x$ you care about, and where you know the values exactly.",
+   "Take the derivatives one by one, and then put $a$ into each. What you need are numbers.",
+   "Divide the $n$th number by $n!$ and put $(x-a)^n$ next to it. The $n!$ makes up for the factors that taking derivatives brings out.",
+   "If an estimate is asked, stop at some power $N$ and put your $x$ in.",
+   "For the error, find a number $M$ that the size of the next derivative doesn't pass between $a$ and $x$, and use the second line. It looks like the next term, with $M$ in place of the derivative. If the signs alternate and the sizes shrink steadily to 0, there is a shorter way: the error is at most the size of the first term you leave out."
+  ],
+  "symbols": [
+   [
+    "$f^{(n)}$",
+    "The $n$th derivative. The brackets say that it is no power.",
+    "Step 3"
+   ],
+   [
+    "$a$",
+    "The center, the point at which the polynomial copies the function.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$n!$",
+    "$1\\cdot2\\cdot3\\cdots n$, and $0!$ is 1.",
+    "Step 4"
+   ],
+   [
+    "$N,\\ R_N$",
+    "$N$ is the highest power you keep. $R_N(x)$ is the error, $f(x)$ minus the polynomial.",
+    "Steps 5 and 6"
+   ],
+   [
+    "$M$",
+    "A ceiling for $|f^{(N+1)}|$ between $a$ and $x$. It may be too large, but never too small.",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "Estimate $\\sqrt{4.1}$ with a polynomial of degree 2.",
+   "lines": [
+    [
+     "$f(x)=\\sqrt x,\\quad a=4$",
+     "4 is close to 4.1, and its root is known."
+    ],
+    [
+     "$f'(x)=\\frac{1}{2\\sqrt x},\\quad f''(x)=-\\frac{1}{4x^{3/2}}$",
+     "Two derivatives, because the degree is 2."
+    ],
+    [
+     "$f(4)=2,\\quad f'(4)=\\frac14,\\quad f''(4)=-\\frac{1}{32}$",
+     "Now 4 is put in, and only numbers are left."
+    ],
+    [
+     "$2+\\frac14(x-4)-\\frac{1}{64}(x-4)^2$",
+     "The last number is divided by $2!=2$."
+    ],
+    [
+     "$2+0.025-0.00015625\\approx2.02484$",
+     "With $x=4.1$ the bracket is 0.1."
+    ]
+   ],
+   "check": "Square it: $2.02484^2\\approx4.09998$, very close to 4.1. The calculator gives $\\sqrt{4.1}\\approx2.024846$."
+  },
+  "slip": "Leaving $x$ in the derivatives and never putting $a$ in, in step 3. Then $\\frac{1}{2\\sqrt x}(x-4)$ stands there, and that is no polynomial. Every coefficient must be a plain number.",
+  "which": {
+   "q": "No formula made of the usual functions has the slope $e^{-x^2}$. Find $\\int_0^{0.5}e^{-x^2}\\,dx$ anyway, with an error of less than 0.001.",
+   "not": [
+    "by-parts",
+    "improper"
+   ],
+   "because": "An answer with an allowed error calls for a polynomial in place of the function, and polynomials are easy to integrate. By parts only trades one integral for another, and no trade gets rid of $e^{-x^2}$. The ends are finite and the function is bounded, so the integral isn't improper."
+  },
+  "paper": [
+   "Write the first three terms that aren't 0 of the series of $\\cos(2x)$ around 0.",
+   "Use a series to find $\\lim_{x\\to0}\\frac{\\sin x-x}{x^3}$.",
+   "Find the Taylor polynomial of degree 3 for $\\ln x$ around 1. Use it to estimate $\\ln1.2$, and show how large the error can be at most."
+  ]
+ },
+ "polar-calculus": {
+  "when": "$x$ and $y$ are both given by a third letter such as $t$, or a curve is given as $r=f(\\theta)$, and you want its slope, its length or the area it goes around.",
+  "eq": [
+   "$\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\quad\\left(\\frac{dx}{dt}\\ne0\\right)$",
+   "$A=\\frac12\\int_\\alpha^\\beta r^2\\,d\\theta$",
+   "$L=\\int_a^b\\sqrt{\\left(\\frac{dx}{dt}\\right)^2+\\left(\\frac{dy}{dt}\\right)^2}\\,dt$"
+  ],
+  "say": "The slope is how fast y changes divided by how fast x changes, and an area around a center is made of thin slices, each half of r squared times a small angle.",
+  "reason": "The chain rule says $\\frac{dy}{dt}=\\frac{dy}{dx}\\cdot\\frac{dx}{dt}$, so divide and you have the slope. A thin slice from the center is nearly a triangle with height $r$ and a base of $r\\,d\\theta$, the arc, so its area is $\\frac12r\\cdot r\\,d\\theta$. In a tiny time $dt$ the point goes $\\frac{dx}{dt}dt$ across and $\\frac{dy}{dt}dt$ up, and Pythagoras gives the length of that step. The integrals only add up the pieces.",
+  "steps": [
+   "See which letter draws the curve, $t$ or $\\theta$. For the slope of a polar curve, write $x=f(\\theta)\\cos\\theta$ and $y=f(\\theta)\\sin\\theta$. Then $\\theta$ plays the part of $t$.",
+   "Decide what is asked: a slope, an area or a length. Each comes from its own small piece.",
+   "Take the derivatives you need, all by the same letter. In $f(\\theta)\\cos\\theta$ use the product rule, because $r$ changes too.",
+   "Find the ends. They are values of $t$ or $\\theta$, not of $x$. A loop of a polar curve starts and ends where $r=0$, and between two curves the ends are where they meet. For the area between them, take the outer $r^2$ minus the inner $r^2$.",
+   "Make sure the piece is drawn exactly once between your ends. Then integrate."
+  ],
+  "symbols": [
+   [
+    "$t$",
+    "The letter that drives the point, often time. It is neither across nor up, and you can't see it in the picture.",
+    "Steps 1 to 4"
+   ],
+   [
+    "$r$",
+    "The distance from the center. It changes with $\\theta$, so you can't pull it out of the integral.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$\\alpha,\\ \\beta$",
+    "The first and the last angle of the area.",
+    "Step 4"
+   ],
+   [
+    "$\\frac{dy}{dt}$",
+    "How fast the point climbs. The slope of the path is $\\frac{dy}{dx}$, which is something else.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find the area of the loop that $r=\\sin(2\\theta)$ draws between $\\theta=0$ and $\\theta=\\frac{\\pi}{2}$.",
+   "lines": [
+    [
+     "$r=0\\ \\text{ at }\\ \\theta=0\\ \\text{ and }\\ \\theta=\\frac{\\pi}{2}$",
+     "The loop leaves the center and comes back to it, so these are the ends."
+    ],
+    [
+     "$A=\\frac12\\int_0^{\\pi/2}\\sin^2(2\\theta)\\,d\\theta$",
+     "Thin slices of area $\\frac12r^2\\,d\\theta$ are added."
+    ],
+    [
+     "$A=\\frac14\\int_0^{\\pi/2}(1-\\cos(4\\theta))\\,d\\theta$",
+     "$\\sin^2(2\\theta)=\\frac{1-\\cos(4\\theta)}{2}$, because a square of sine can't be integrated directly."
+    ],
+    [
+     "$A=\\frac14\\left(\\frac{\\pi}{2}-0\\right)$",
+     "$\\cos(4\\theta)$ makes one full wave from 0 to $\\frac{\\pi}{2}$, so its part adds up to 0."
+    ],
+    [
+     "$A=\\frac{\\pi}{8}$",
+     "One quarter of a half is an eighth."
+    ]
+   ],
+   "check": "The loop lies inside a quarter of a disk with radius 1, which has the area $\\frac{\\pi}{4}$. The loop fills exactly half of that, and that fits the picture."
+  },
+  "slip": "Going from 0 to $2\\pi$ without looking, in step 5. $r=2\\cos\\theta$ draws its circle once from 0 to $\\pi$ and then a second time, so the area would come out twice as large. The circle has radius 1, and its area must be $\\pi$, not $2\\pi$.",
+  "which": {
+   "q": "A bug moves so that after $t$ seconds it is at $x=t-\\sin t$, $y=1-\\cos t$. How long is its path from $t=0$ to $t=2\\pi$?",
+   "not": [
+    "volumes",
+    "diff-equations"
+   ],
+   "because": "Both coordinates are given by $t$, so you add up tiny steps made of two speeds. The length formula for a graph needs $y$ as a formula of $x$, and here you can't solve for $t$ in a simple way. A differential equation would leave the functions unknown, and here you are given both."
+  },
+  "paper": [
+   "Find the slope of the curve $x=t^2+1$, $y=t^3-t$ at $t=2$.",
+   "Find the area inside $r=2+\\sin\\theta$.",
+   "Find the area that lies inside $r=3\\cos\\theta$ and outside $r=1+\\cos\\theta$."
+  ]
+ }
+}

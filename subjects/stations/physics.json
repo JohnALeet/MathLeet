@@ -1,0 +1,985 @@
+{
+ "units": {
+  "when": "You must change a unit, or you doubt a formula, or you want to guess how something depends on other things before you calculate.",
+  "eq": [
+   "$1=\\frac{1000\\text{ m}}{1\\text{ km}}=\\frac{1\\text{ h}}{3600\\text{ s}}$",
+   "$[\\text{left side}]=[\\text{right side}]$",
+   "$1\\text{ N}=1\\ \\text{kg}\\,\\text{m}/\\text{s}^2$"
+  ],
+  "say": "A unit is a factor like any other. It multiplies, it cancels, and both sides of a true formula have the same one.",
+  "reason": "5 km means 5 times one kilometre, so a unit really is a factor, and $\\frac{1000\\text{ m}}{1\\text{ km}}$ is 1, because both lengths are the same. Multiplying by 1 changes the name but not the amount. Now think of a formula with metres on the left and seconds on the right: measure time in minutes, and only the right number changes, so the two sides can't stay equal. A law of nature doesn't care which units you choose, so both sides must have the same kind of unit.",
+  "steps": [
+   "Write the unit beside every number, also in the middle of the work. Without units you can't see what cancels.",
+   "To change a unit, multiply by a fraction that equals 1. Put the old unit where it cancels, because that decides which way up the fraction goes.",
+   "If a unit has a power, use the fraction that many times. A square metre is 100 cm times 100 cm.",
+   "To test a formula, write each letter as its units, in kg, m and s. Only equal units may be added or stand on both sides.",
+   "Remember what the test can't see. Plain numbers such as $\\frac12$ or $\\pi$ have no unit, so a formula can pass and still be wrong by a number.",
+   "To guess a formula, write a plain number times powers of the things that could matter, with unknown exponents. Then the powers of kg, m and s must agree on both sides, and this gives equations for the exponents."
+  ],
+  "symbols": [
+   [
+    "$\\text{m}$ and $m$",
+    "Upright m is the unit metre. Slanted $m$ is a mass, measured in kg.",
+    "Step 4"
+   ],
+   [
+    "$\\text{s}$ and $s$",
+    "Upright s is the unit second. Slanted $s$ is often a distance.",
+    "Step 4"
+   ],
+   [
+    "$[v]$",
+    "Brackets mean the unit of $v$, not its value.",
+    "Step 4"
+   ],
+   [
+    "$\\text{N}$, $\\text{J}$",
+    "Short names: $1\\text{ N}=1\\ \\text{kg}\\,\\text{m}/\\text{s}^2$ and $1\\text{ J}=1\\text{ N}\\,\\text{m}$. Take them apart before you compare.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "The time $T$ for one small swing of a pendulum could depend on its length $\\ell$, on $g$ (in $\\text{m}/\\text{s}^2$) and on its mass. What can the formula look like?",
+   "lines": [
+    [
+     "$T=C\\,\\ell^a\\,g^b$",
+     "The mass is left out: only it has kg, so nothing could cancel the kg. $C$ is a number without a unit."
+    ],
+    [
+     "$\\text{s}^1=\\text{m}^a\\left(\\frac{\\text{m}}{\\text{s}^2}\\right)^b=\\text{m}^{a+b}\\,\\text{s}^{-2b}$",
+     "Each letter replaced by its unit, then the powers collected."
+    ],
+    [
+     "$-2b=1$ and $a+b=0$",
+     "The left side has one second and no metre, so the powers must agree."
+    ],
+    [
+     "$b=-\\frac12$ and $a=\\frac12$",
+     "Two small equations, solved."
+    ],
+    [
+     "$T=C\\sqrt{\\frac{\\ell}g}$",
+     "The powers put back. The units can't tell you $C$."
+    ]
+   ],
+   "check": "$\\sqrt{\\text{m}\\div\\frac{\\text{m}}{\\text{s}^2}}=\\sqrt{\\text{s}^2}=\\text{s}$, a time. It also makes sense: a longer pendulum swings more slowly."
+  },
+  "slip": "In step 3 people use the fraction once for a square or a cube, and write $1\\text{ m}^2=100\\text{ cm}^2$. Notice it by looking at what cancels: one cm is left over.",
+  "which": {
+   "q": "Someone remembers that the push of the air on a car is $F=c\\rho Av$ or $F=c\\rho Av^2$, where $c$ is a plain number, $\\rho$ is kg per cubic metre, $A$ an area and $v$ the speed. Which one can be true?",
+   "not": [
+    "newton",
+    "energy"
+   ],
+   "because": "Nothing has to be calculated, only one of two formulas must go, and the units on the two sides decide that. Newton's laws tell what a known force does to the motion, not how large the push of the air is. Work and energy need a distance, and none is given."
+  },
+  "paper": [
+   "A car uses 6 litres for 100 km. A litre is $1000\\text{ cm}^3$. Write this as an area in square millimetres.",
+   "Which unit must $G$ have in $F=\\frac{Gm_1m_2}{r^2}$? Write it in kg, m and s only.",
+   "The speed $v$ of waves on a rope depends only on the pull $F$ in the rope and on $\\mu$, the mass per metre. Find the formula up to a number. What happens to the speed when the pull is four times as large?"
+  ]
+ },
+ "motion": {
+  "when": "One thing moves along one line, and the problem is about where, how fast and when. No force and no mass is needed to answer it.",
+  "eq": [
+   "$v=x'(t),\\quad a=v'(t)$",
+   "$v=v_0+at$",
+   "$x=x_0+v_0t+\\frac12at^2$",
+   "$v^2=v_0^2+2a(x-x_0)$"
+  ],
+  "say": "Velocity is how fast the position changes, and acceleration is how fast the velocity changes. To go back, you add up.",
+  "reason": "With a constant acceleration $a$ the velocity gains the same amount each second, so its graph is a straight line, $v=v_0+at$. The change of position is the area under that line: a rectangle of height $v_0$ and width $t$, plus a triangle of width $t$ and height $at$. That is $v_0t+\\frac12at^2$, and the $\\frac12$ is the half in the area of a triangle. The last formula says nothing new: it is the first two with $t$ taken out.",
+  "steps": [
+   "Draw the line, and choose a zero and a positive direction. The signs of $x$, $v$ and $a$ mean nothing before that.",
+   "Ask whether $a$ is constant. If it isn't, go back to the meaning: differentiate to go from $x$ to $v$ to $a$, and integrate to come back.",
+   "If it is constant, or constant in parts, cut the trip so that each part has one $a$. The three formulas hold only while $a$ stays the same.",
+   "Write what you know and what you want, and take the formula that has only one unknown. If no time is given or asked, that is the one without $t$.",
+   "Read the sign and the unit of the answer. A negative $v$ means backward, not slow."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The acceleration, in $\\text{m}/\\text{s}^2$. It can be negative while the thing still moves forward: then it slows down.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$v$ and $v_0$",
+    "$v$ is the velocity at the time $t$, $v_0$ the one at the start of this part. The speed is $|v|$.",
+    "Step 4"
+   ],
+   [
+    "$x-x_0$",
+    "The change of position. It is not the whole way if the thing turned around.",
+    "Step 4"
+   ],
+   [
+    "$g$",
+    "The size of the acceleration of free fall near the ground, about $10\\text{ m}/\\text{s}^2$. It is positive, and you add the sign for its direction yourself.",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "A car goes $20\\text{ m}/\\text{s}$. The driver needs $0.5\\text{ s}$ to react, and then brakes with $4\\text{ m}/\\text{s}^2$. How far does the car go before it stands?",
+   "lines": [
+    [
+     "Forward is positive, and there are two parts: reacting with $a=0$, braking with $a=-4\\text{ m}/\\text{s}^2$",
+     "The acceleration changes when the braking begins, so no single formula covers both."
+    ],
+    [
+     "$20\\cdot0.5=10\\text{ m}$",
+     "While the driver reacts, the speed stays the same."
+    ],
+    [
+     "$0^2=20^2+2(-4)d$",
+     "No time is known for the braking, so use the formula without $t$. At the end $v=0$."
+    ],
+    [
+     "$d=\\frac{400}8=50\\text{ m}$",
+     "Solved for the braking distance."
+    ],
+    [
+     "$10+50=60\\text{ m}$",
+     "Both parts together."
+    ]
+   ],
+   "check": "Braking takes $\\frac{20}4=5\\text{ s}$. The speed falls evenly from 20 to 0, so the average is $10\\text{ m}/\\text{s}$, and $10\\cdot5=50\\text{ m}$. It fits."
+  },
+  "slip": "In step 3 one formula is used for a whole trip on which $a$ changes. Notice it by drawing $v$ over $t$: if the graph has a corner, you need a new start for each straight piece.",
+  "which": {
+   "q": "A train leaves a station with the speed $v(t)=6t-t^2$, in metres per second, and stops again after 6 seconds. How far has it gone?",
+   "not": [
+    "energy",
+    "motion-plane"
+   ],
+   "because": "Speed over time is given, and the distance is the area under it. The formulas for a constant $a$ don't fit, but the meaning of $v$ does. Energy would need a mass or a force, and neither is known. The rules for the plane split a motion into two directions, and a train on a track has one."
+  },
+  "paper": [
+   "A plane starts from rest and takes off at $80\\text{ m}/\\text{s}$ after $1600\\text{ m}$, with constant acceleration. Find the acceleration and the time.",
+   "A ball is thrown straight up at $15\\text{ m}/\\text{s}$ from a balcony $20\\text{ m}$ above the ground. Take $g=10\\text{ m}/\\text{s}^2$. When does it hit the ground, and how fast is it then?",
+   "A point moves on a line with $a(t)=6-6t$ in $\\text{m}/\\text{s}^2$, and at $t=0$ it has $v=9\\text{ m}/\\text{s}$ and $x=0$. Find its position at $t=4\\text{ s}$ and the whole way it has gone by then."
+  ]
+ },
+ "motion-plane": {
+  "when": "Something is thrown and flies, or it goes around a circle or a bend. The motion needs two directions, and you are asked where, how fast or how strongly it turns.",
+  "eq": [
+   "$x=v_0\\cos\\alpha\\cdot t$",
+   "$y=v_0\\sin\\alpha\\cdot t-\\frac12gt^2$",
+   "$v=r\\omega$",
+   "$a=\\frac{v^2}r=r\\omega^2$"
+  ],
+  "say": "Take the motion apart into two directions that share only the time. On a circle, turning alone already needs an acceleration toward the middle.",
+  "reason": "Without air only gravity acts on a flying ball, and it pulls straight down, so sideways the ball moves evenly, and up and down it falls like any other ball. For a circle at a steady pace write the position as $(r\\cos\\omega t,r\\sin\\omega t)$ and differentiate twice. The first time you get an arrow of length $r\\omega$ along the circle, which is $v$. The second time you get $-\\omega^2$ times the position, an arrow back to the middle with the length $r\\omega^2=\\frac{v^2}r$, because $\\omega=\\frac vr$.",
+  "steps": [
+   "Choose the axes: for a throw one sideways and one up, for a circle one toward the middle. Then gravity, or the turning, stands in only one of them.",
+   "Split the starting velocity with cosine and sine. The slanted arrow is the longest side of a right triangle.",
+   "Write one equation for each direction. Sideways has no acceleration, up and down has $-g$.",
+   "Find the time from the direction that you know enough about, and carry it into the other. The time is the only thing they share.",
+   "On a circle use $a=\\frac{v^2}r$ toward the middle, and this holds at every moment. If the speed changes too, there is an extra part along the circle."
+  ],
+  "symbols": [
+   [
+    "$\\omega$",
+    "How fast the angle grows, in radians per second. It is a rate of turning, and $v$ is the speed along the circle.",
+    "Step 5"
+   ],
+   [
+    "$\\alpha$",
+    "The angle of the throw, measured from level ground. In rotation the same letter is an acceleration.",
+    "Step 2"
+   ],
+   [
+    "$r$",
+    "The radius of the circle, one fixed number. The position itself is an arrow with that length.",
+    "Step 5"
+   ],
+   [
+    "$v_0$",
+    "The size of the whole starting velocity. Only a part of it goes up.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A ball is thrown level at $15\\text{ m}/\\text{s}$ from a cliff $20\\text{ m}$ high. Take $g=10\\text{ m}/\\text{s}^2$ and no air. Where does it land, and how fast is it then?",
+   "lines": [
+    [
+     "Sideways $x=15t$, down $20=\\frac12\\cdot10\\,t^2$",
+     "A level throw has no starting speed downward."
+    ],
+    [
+     "$t=2\\text{ s}$",
+     "The falling tells the time: $t^2=4$."
+    ],
+    [
+     "$x=15\\cdot2=30\\text{ m}$",
+     "The same 2 seconds, used sideways."
+    ],
+    [
+     "$v_x=15\\text{ m}/\\text{s}$ and $v_y=10\\cdot2=20\\text{ m}/\\text{s}$",
+     "Sideways nothing has changed, down it gained 10 each second."
+    ],
+    [
+     "$v=\\sqrt{15^2+20^2}=25\\text{ m}/\\text{s}$",
+     "The two parts are at a right angle, so Pythagoras puts them together."
+    ]
+   ],
+   "check": "Compare the energy for each kilogram. At the top it is $\\frac12\\cdot15^2+10\\cdot20=112.5+200=312.5\\text{ J}$, and at the bottom $\\frac12\\cdot25^2=312.5\\text{ J}$."
+  },
+  "slip": "In step 2 the whole $v_0$ is put into the falling equation too. Notice it with a level throw: then the ball would begin by moving down or up, and a level throw does neither.",
+  "which": {
+   "q": "A stone leaves the hand at ground level at $20\\text{ m}/\\text{s}$, at $30^\\circ$ above the ground, and lands on the same level. How far away does it come down? Air doesn't matter.",
+   "not": [
+    "motion",
+    "energy"
+   ],
+   "because": "The stone moves sideways and up at once, so you need two equations with one time. The rules for one line can't hold both directions. Energy tells you how fast the stone is at each height, but not where it lands."
+  },
+  "paper": [
+   "A ball rolls off a table $0.8\\text{ m}$ high at $3\\text{ m}/\\text{s}$. Take $g=10\\text{ m}/\\text{s}^2$. How far from the table does it land?",
+   "A car takes a bend of radius $50\\text{ m}$ at $72\\text{ km}/\\text{h}$. Find its acceleration and its direction. At which speed would it be half as large?",
+   "A ball is kicked at $25\\text{ m}/\\text{s}$ from the ground, so that $\\sin\\alpha=0.6$ and $\\cos\\alpha=0.8$. A wall stands $40\\text{ m}$ away and is $8\\text{ m}$ high. Take $g=10\\text{ m}/\\text{s}^2$. Does the ball clear the wall, and is it going up or down there?"
+  ]
+ },
+ "newton": {
+  "when": "There are pushes, pulls, ropes, friction or slopes, and you want an acceleration or an unknown force at one moment.",
+  "eq": [
+   "$\\sum\\mathbf F=m\\mathbf a$",
+   "$f=\\mu N\\ \\text{(sliding)}$",
+   "$\\mathbf F_{A\\text{ on }B}=-\\mathbf F_{B\\text{ on }A}$"
+  ],
+  "say": "Add up all the forces on one body. The sum is its mass times its acceleration.",
+  "reason": "This law can't be proved from mathematics: it is what we find when we look. A puck on smooth ice keeps its velocity without any push, so forces are not needed for moving, only for changing the motion. Push twice as hard and the change per second doubles, push twice the mass and it halves, and pushes add like arrows, so only their sum counts: $\\sum\\mathbf F=m\\mathbf a$. That two bodies always push each other equally hard in opposite directions is found by measuring too. It holds as seen from the ground or from anything that moves steadily, not from a braking bus.",
+  "steps": [
+   "Choose one body and draw it alone. The law speaks of one body at a time.",
+   "Draw every force on it: gravity, and one for each thing that touches it. If you can't say what makes a force, it isn't there. $m\\mathbf a$ is the result and not a force. Sliding friction points against the sliding.",
+   "Choose the axes, one of them along the acceleration. Then the sum in the other direction is 0.",
+   "Write $\\sum F=ma$ for each axis, with signs. Arrows add part by part, so each direction has its own equation.",
+   "For two bodies on a light rope that doesn't stretch, use the same $a$ for both. The pull of the rope is the same at both ends if the pulley is light and turns freely.",
+   "Solve, and test an easy case, such as no friction or a very heavy body. This shows sign slips quickly."
+  ],
+  "symbols": [
+   [
+    "$N$",
+    "The push of a surface at a right angle to it. Upright N is the unit newton. $N$ is only as large as needed, and it is often not $mg$.",
+    "Steps 2 and 4"
+   ],
+   [
+    "$\\mu$",
+    "The friction number, without a unit. In differential equations it was an integrating factor.",
+    "Step 4"
+   ],
+   [
+    "$T$",
+    "The pull in a rope. In motion on a circle or a spring $T$ is the time of one round.",
+    "Step 5"
+   ],
+   [
+    "$m$ and $mg$",
+    "$m$ is the mass, the same everywhere. $mg$ is the weight, a force.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A block of $2\\text{ kg}$ lies on a table without friction. A light rope runs from it over a light pulley to a weight of $3\\text{ kg}$ that hangs down. Take $g=10\\text{ m}/\\text{s}^2$. Find the acceleration and the pull in the rope.",
+   "lines": [
+    [
+     "Block: $T=2a$",
+     "Along the table only the rope pulls. Its weight and the push of the table cancel."
+    ],
+    [
+     "Weight: $30-T=3a$",
+     "Down is positive for it. Gravity pulls with $3\\cdot10=30\\text{ N}$, the rope pulls back."
+    ],
+    [
+     "$30=5a$, so $a=6\\text{ m}/\\text{s}^2$",
+     "Both equations added. $T$ cancels, because the rope pulls both with the same force."
+    ],
+    [
+     "$T=2\\cdot6=12\\text{ N}$",
+     "Put back into the first equation."
+    ]
+   ],
+   "check": "The second equation gives $30-12=18=3\\cdot6$. And $a$ is less than $g$, as it must be, because the hanging weight has to pull the block along."
+  },
+  "slip": "In step 5 people take the pull of the rope to be $mg$, the weight that hangs on it. Notice it by adding the forces on the hanging weight: they would cancel, and it would not speed up at all.",
+  "which": {
+   "q": "You pull a $10\\text{ kg}$ crate over the floor with $50\\text{ N}$, along a rope that goes up at $30^\\circ$. It slides with the friction number $0.2$. How quickly does it gain speed?",
+   "not": [
+    "energy",
+    "momentum"
+   ],
+   "because": "All forces are known and the acceleration at one moment is wanted, so add the forces in each direction. Energy compares two places and needs a distance. Momentum helps in collisions, or when forces act for a known time, and here there is neither."
+  },
+  "paper": [
+   "A lift with a mass of $800\\text{ kg}$ starts upward with $1.5\\text{ m}/\\text{s}^2$. Take $g=10\\text{ m}/\\text{s}^2$. How hard does the cable pull?",
+   "A block slides down a slope with $\\sin\\alpha=0.6$ and $\\cos\\alpha=0.8$. The friction number is $0.25$. Take $g=10\\text{ m}/\\text{s}^2$. Find its acceleration. Why doesn't the mass matter?",
+   "A $4\\text{ kg}$ block on a table with the friction number $0.25$ is tied by a light rope over a light pulley to a hanging $6\\text{ kg}$ weight. It is already sliding toward the pulley. Take $g=10\\text{ m}/\\text{s}^2$. Find the acceleration and the pull in the rope. How large would the friction number have to be for a steady speed?"
+  ]
+ },
+ "energy": {
+  "when": "You compare two moments, a before and an after, with speeds, heights, springs or distances. Nobody asks for the time.",
+  "eq": [
+   "$W=\\int F\\,dx$",
+   "$W_{\\text{total}}=\\Delta\\left(\\tfrac12mv^2\\right)$",
+   "$\\tfrac12mv^2+U=\\text{constant}\\ \\text{(no friction, no outside work)}$",
+   "$U=mgh,\\quad U=\\tfrac12kx^2$"
+  ],
+  "say": "Work is force added up along the way, and it becomes energy of motion. What one form of energy loses, another one gains.",
+  "reason": "Start from $F=ma$ and add it up along the way: a small step is $dx=v\\,dt$, so $F\\,dx=m\\frac{dv}{dt}v\\,dt=mv\\,dv$. Added up, that is the change of $\\frac12mv^2$, so the strange $\\frac12$ and the square come only from integrating $v$. For gravity and springs the work depends only on where you start and end, so you can treat it as stored, $U$, and get it back later: lifting against the steady pull $mg$ costs $mgh$, and pulling a spring, which is measured to pull back with $kx$, costs $\\int kx\\,dx=\\frac12kx^2$. Friction doesn't give its work back: it turns into heat.",
+  "steps": [
+   "Choose the two moments, before and after. Take them where you know a lot, such as at rest or at height 0.",
+   "List the energy at each: motion, height, spring. Choose one zero for the heights and keep it, because only differences count.",
+   "Ask whether anything takes energy out or brings some in: friction, brakes, a motor. A force at a right angle to the way does no work, so the push of a smooth track doesn't count. A steady friction $f$ over a way of length $d$ turns the energy $fd$ into heat.",
+   "Write before, plus work from outside, minus heat, equals after. Nothing is lost, so the two sides must balance.",
+   "Solve. If the mass is in every term it cancels, and that is worth noticing."
+  ],
+  "symbols": [
+   [
+    "$W$",
+    "Work, in joules. It is energy on the move, not a weight.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$k$",
+    "The stiffness of a spring, in $\\text{N}/\\text{m}$. In the electric force $k$ is another constant.",
+    "Step 2"
+   ],
+   [
+    "$h$",
+    "The height above your zero, straight up. The length of the slope doesn't count.",
+    "Step 2"
+   ],
+   [
+    "$x$",
+    "For a spring, how far it is pressed or pulled from its natural length, not its whole length.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A spring with $k=200\\text{ N}/\\text{m}$ is pressed in by $0.1\\text{ m}$. It shoots a $0.5\\text{ kg}$ block over a floor and up a ramp, both without friction. Take $g=10\\text{ m}/\\text{s}^2$. How high does the block get?",
+   "lines": [
+    [
+     "Before: $\\frac12\\cdot200\\cdot0.1^2=1\\text{ J}$",
+     "All the energy is in the spring, and the block is at rest."
+    ],
+    [
+     "After: $mgh=0.5\\cdot10\\cdot h=5h$",
+     "At the highest point the block is at rest again, so only height is left."
+    ],
+    [
+     "$1=5h$",
+     "There is no friction, so nothing went into heat."
+    ],
+    [
+     "$h=0.2\\text{ m}$",
+     "Solved. The angle of the ramp wasn't needed."
+    ]
+   ],
+   "check": "Go in two parts. On the floor $\\frac12\\cdot0.5\\,v^2=1$ gives $v=2\\text{ m}/\\text{s}$. A thing that starts upward with $2\\text{ m}/\\text{s}$ rises $\\frac{v^2}{2g}=\\frac4{20}=0.2\\text{ m}$. The same."
+  },
+  "slip": "In step 2 the length along the ramp is used in $mgh$. Notice it by picturing a longer, flatter ramp to the same height: your energy would get larger, although the block ends up no higher.",
+  "which": {
+   "q": "A roller coaster car rolls over a hill $12\\text{ m}$ high at $1\\text{ m}/\\text{s}$, and then down a winding track without friction. How fast is it where the track is $7\\text{ m}$ high?",
+   "not": [
+    "newton",
+    "momentum"
+   ],
+   "because": "Two moments are compared, no time is asked, and only height turns into speed. With Newton's law you would have to follow a slope that changes at every point, and its shape isn't even given. Momentum of the car doesn't stay the same, because gravity and the track push it from outside."
+  },
+  "paper": [
+   "A $60\\text{ kg}$ runner speeds up from $2\\text{ m}/\\text{s}$ to $8\\text{ m}/\\text{s}$. How much work is that?",
+   "A $2\\text{ kg}$ block starts from rest and slides $5\\text{ m}$ down a slope, losing $3\\text{ m}$ of height. The friction is $6\\text{ N}$. Take $g=10\\text{ m}/\\text{s}^2$. How fast is it at the bottom?",
+   "A small block slides from rest down a smooth track and into a loop of radius $R$. From which height above the bottom of the loop must it start, so that it just stays on the track at the top? You also need $a=\\frac{v^2}r$ from motion in a plane, and Newton's law at the top of the loop."
+  ]
+ },
+ "momentum": {
+  "when": "Things hit each other, stick together, push apart or explode, and the forces between them are unknown and short. Or a force acts for a known time.",
+  "eq": [
+   "$p=mv$",
+   "$F\\,\\Delta t=\\Delta p$",
+   "$m_1v_1+m_2v_2=m_1v_1'+m_2v_2'$",
+   "$v_2'-v_1'=v_1-v_2\\ \\text{(elastic, one line)}$"
+  ],
+  "say": "What one body gains in momentum, the other loses, so the sum stays the same if nothing outside pushes.",
+  "reason": "While two bodies touch, each pushes the other with the same force in opposite directions, and for the same time. This is Newton's third law, a fact from measuring. Force times time is the change of $mv$, because $F=ma$ means $F\\,\\Delta t=m\\,\\Delta v$ (with the average force, if it changes). So the two changes are equal and opposite, their sum is 0, and you never need to know how the force went during the hit. Forces from outside would spoil this, but in a very short hit they have almost no time to matter.",
+  "steps": [
+   "Choose the group of bodies so that the hard hits are inside it. Forces inside the group cancel in pairs, so they drop out.",
+   "Check that no outside force acts in the direction you use, or that the hit is too short for it to matter. Only then does the sum stay.",
+   "Choose a positive direction and give each velocity its sign. Momentum is an arrow, so two things that meet head-on count against each other.",
+   "Write the sum before equal to the sum after. If they stick, there is one velocity after. In a plane, do this for each of the two directions on its own, and put the two parts together at the end.",
+   "If two velocities are unknown, you need a second equation. Only for an elastic hit may you use that the kinetic energy stays the same too.",
+   "If the force of a hit is asked, look at one body alone and use $F\\,\\Delta t=\\Delta p$. Keep the signs, because a body that bounces back changes its momentum by more than one that stops."
+  ],
+  "symbols": [
+   [
+    "$p$",
+    "Momentum, mass times velocity, with a direction. It is not pressure and not a function from an equation.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$v'$",
+    "The velocity after the hit. The mark doesn't mean a derivative here.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$\\Delta t$",
+    "How long the force acts. A longer time means a smaller force for the same change, and that is what an airbag does.",
+    "When the force of the hit is asked"
+   ]
+  ],
+  "example": {
+   "q": "A $2\\text{ kg}$ cart at $3\\text{ m}/\\text{s}$ hits a $1\\text{ kg}$ cart at rest. The hit is elastic, on a track without friction. How fast are both carts after it?",
+   "lines": [
+    [
+     "$2\\cdot3=2v_1'+v_2'$",
+     "The momentum before equals the momentum after. Nothing outside pushes along the track."
+    ],
+    [
+     "$2(3-v_1')=v_2'$",
+     "Sorted: what the first cart loses, the second gains."
+    ],
+    [
+     "$2(9-v_1'^2)=v_2'^2$",
+     "The same for the kinetic energy, multiplied by 2, because the hit is elastic."
+    ],
+    [
+     "$3+v_1'=v_2'$",
+     "The second line divided by the first, with $9-v_1'^2=(3-v_1')(3+v_1')$. The carts do hit, so nothing is 0."
+    ],
+    [
+     "$6=2v_1'+3+v_1'$, so $v_1'=1\\text{ m}/\\text{s}$",
+     "Put into the first line."
+    ],
+    [
+     "$v_2'=4\\text{ m}/\\text{s}$",
+     "From $3+v_1'=v_2'$."
+    ]
+   ],
+   "check": "Momentum: $2\\cdot1+1\\cdot4=6$, as before. Energy: before $\\frac12\\cdot2\\cdot9=9\\text{ J}$, after $1+8=9\\text{ J}$."
+  },
+  "slip": "In step 3 a cart that comes from the other side gets a positive velocity. Notice it by thinking of two equal carts that meet head-on at the same speed and stick: they must stop, so their sum must be 0.",
+  "which": {
+   "q": "A person of $60\\text{ kg}$ stands on very smooth ice and throws a $3\\text{ kg}$ ball forward, so that the ball moves at $10\\text{ m}/\\text{s}$ over the ice. How fast does the person slide backward?",
+   "not": [
+    "energy",
+    "newton"
+   ],
+   "because": "Two bodies push each other apart, nothing outside pushes along the ice, and the two masses are known. Energy doesn't help alone, because the muscles add an unknown amount. Newton's second law alone would need the force and how long the throw lasts, and neither is given."
+  },
+  "paper": [
+   "A $0.4\\text{ kg}$ ball hits a wall at $10\\text{ m}/\\text{s}$ and comes straight back at $8\\text{ m}/\\text{s}$. The wall touches it for $0.02\\text{ s}$. Find the average force.",
+   "A $1200\\text{ kg}$ car going east at $15\\text{ m}/\\text{s}$ hits an $800\\text{ kg}$ car going north at $30\\text{ m}/\\text{s}$, and they stick. Find their velocity right after the hit, as size and direction.",
+   "A bullet of $10\\text{ g}$ hits a hanging wooden block of $1.99\\text{ kg}$ and stays in it. The block then swings up by $5\\text{ cm}$. Take $g=10\\text{ m}/\\text{s}^2$. How fast was the bullet? Say for each part which quantity stays the same, and why the other doesn't."
+  ]
+ },
+ "rotation": {
+  "when": "Something turns, rolls, tips or must stay balanced, and it matters how far from the axis a force pushes or where the mass sits.",
+  "eq": [
+   "$\\tau=rF\\sin\\theta$",
+   "$I=\\int r^2\\,dm$",
+   "$\\sum\\tau=I\\alpha$",
+   "$L=I\\omega$"
+  ],
+  "say": "For turning, a force counts more the farther out it pushes, and a mass resists more the farther out it sits.",
+  "reason": "Take one small piece of mass $m$ at the distance $r$ from a fixed axis: the part of the force along its circle gives $F=ma$, and on a circle $a=r\\alpha$. Multiply by $r$ and you get $rF=mr^2\\alpha$, with the torque on the left. The distance counts squared for two reasons: an outer piece must gain speed faster, and the force that does it works on a longer arm. All pieces of a stiff body share one $\\alpha$ and their torques on each other cancel, because we assume that they push each other equally hard along the line between them. So adding them up gives $\\sum\\tau=I\\alpha$.",
+  "steps": [
+   "Choose the axis. For balance any axis is allowed, so take it where an unknown force acts: its arm is 0, and it drops out.",
+   "For each force find the torque: distance times the part of the force at a right angle to the arm. The part along the arm only pulls at the axis and turns nothing.",
+   "Give each torque a sign, for example plus for counterclockwise. Two torques can cancel only if you keep track of the direction.",
+   "If it balances, set the sum of torques to 0, and the sum of forces as well. If its turning changes, write $\\sum\\tau=I\\alpha$ about a fixed axis or about the center of mass, and $\\sum F=ma$ for the parts that move along a line.",
+   "Tie turning and moving together with $v=r\\omega$ and $a=r\\alpha$, if a rope or a wheel doesn't slip. Without this there is one unknown too many. The energy of turning is $\\frac12I\\omega^2$, because each piece has $\\frac12m(r\\omega)^2$, and a rolling body has $\\frac12mv^2$ as well. The friction that keeps it from slipping makes no heat.",
+   "If no outside torque acts, use that $I\\omega$ stays the same, because the torque is the rate at which $I\\omega$ changes."
+  ],
+  "symbols": [
+   [
+    "$\\alpha$",
+    "The angular acceleration, in radians per second squared. In a throw the same letter was an angle.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$I$",
+    "The moment of inertia, the mass counted with its distance squared. In circuits $I$ is a current.",
+    "Step 4"
+   ],
+   [
+    "$\\tau$",
+    "Torque, in $\\text{N}\\,\\text{m}$. The unit looks like a joule, but it is no energy.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$L$",
+    "The angular momentum. It is not a length.",
+    "Step 6"
+   ],
+   [
+    "$\\theta$",
+    "In the torque it is the angle between arm and force, not how far the body has turned.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A rope is wound around a solid disk of $4\\text{ kg}$ with the radius $0.5\\text{ m}$ and $I=\\frac12MR^2$. The disk turns freely, and a $2\\text{ kg}$ weight hangs on the rope. Take $g=10\\text{ m}/\\text{s}^2$. How fast does the weight speed up?",
+   "lines": [
+    [
+     "Weight: $20-T=2a$",
+     "Newton's law for the weight, down positive. The rope pulls up with $T$."
+    ],
+    [
+     "Disk: $T\\cdot0.5=I\\alpha$",
+     "The rope leaves the edge at a right angle to the radius, so the arm is the whole radius."
+    ],
+    [
+     "$I=\\frac12\\cdot4\\cdot0.5^2=0.5\\ \\text{kg}\\,\\text{m}^2$",
+     "The given rule for a solid disk."
+    ],
+    [
+     "$\\alpha=\\frac a{0.5}=2a$",
+     "The rope doesn't slip, so the edge moves as fast as the weight."
+    ],
+    [
+     "$0.5T=0.5\\cdot2a$, so $T=2a$",
+     "Put into the equation of the disk."
+    ],
+    [
+     "$20=4a$, so $a=5\\text{ m}/\\text{s}^2$",
+     "Put into the equation of the weight. Then $T=10\\text{ N}$."
+    ]
+   ],
+   "check": "Let it fall $1\\text{ m}$. Gravity gives $20\\text{ J}$, and $v^2=2\\cdot5\\cdot1=10$. The weight has $\\frac12\\cdot2\\cdot10=10\\text{ J}$. The disk has $\\omega=\\frac v{0.5}=2v$, so $\\frac12\\cdot0.5\\cdot4\\cdot10=10\\text{ J}$. Together 20."
+  },
+  "slip": "In step 4 people write $T=I\\alpha$ and forget the arm. Notice it by the units: the left side would be in N and the right side in $\\text{N}\\,\\text{m}$.",
+  "which": {
+   "q": "A child of $30\\text{ kg}$ sits $2\\text{ m}$ from the middle of an even seesaw that turns about its middle. Where must a child of $40\\text{ kg}$ sit so that it stays level?",
+   "not": [
+    "newton",
+    "momentum"
+   ],
+   "because": "A place is wanted, and how far from the axis each weight pulls decides it, so compare the torques. The sum of forces is 0 wherever the second child sits, because the support pushes back, so it says nothing about the place. Momentum is about things that move and hit, and here all is at rest."
+  },
+  "paper": [
+   "You pull with $80\\text{ N}$ at the end of a wrench $0.25\\text{ m}$ long, at $30^\\circ$ to the handle. Find the torque. At which angle would it be largest?",
+   "An even plank of $6\\text{ m}$ and $20\\text{ kg}$ lies on supports at its two ends. A person of $60\\text{ kg}$ stands $2\\text{ m}$ from the left end. Take $g=10\\text{ m}/\\text{s}^2$. How hard does each support push?",
+   "A solid ball with $I=\\frac25mR^2$ and a thin ring with $I=mR^2$ start from rest and roll down the same slope without slipping. Find the speed of each after a loss of height $h$. Which one arrives first, and does the size matter?"
+  ]
+ },
+ "gravity": {
+  "when": "Planets, moons and satellites, or a height that isn't small compared with the size of the Earth. There $g$ is not the same everywhere, so $mgh$ doesn't fit.",
+  "eq": [
+   "$F=\\frac{GMm}{r^2}$",
+   "$v=\\sqrt{\\frac{GM}r}\\ \\text{(round orbit)}$",
+   "$U=-\\frac{GMm}r$",
+   "$v_{\\text{escape}}=\\sqrt{\\frac{2GM}R}$"
+  ],
+  "say": "Every two masses pull each other, and at twice the distance the pull is a quarter. In a round orbit this pull is just what bends the path.",
+  "reason": "The law came from comparing the Moon with an apple: the Moon is 60 Earth radii from the middle of the Earth, and its acceleration is about $\\frac1{3600}$ of the apple's, which is $\\frac1{60^2}$. In a round orbit gravity is the only force, and a circle needs the force $\\frac{mv^2}r$ toward the middle, so $\\frac{GMm}{r^2}=\\frac{mv^2}r$, and $m$ and one $r$ cancel. To leave for ever you must pay the work $\\int_R^\\infty\\frac{GMm}{r^2}\\,dr=\\frac{GMm}R$. Setting $\\frac12mv^2$ equal to it gives the escape speed.",
+  "steps": [
+   "Find $r$, measured from the middle of the planet. A round body pulls from outside as if all its mass sat in its middle. Newton proved this from the law for small pieces, and we use it here without the proof.",
+   "For a round orbit set gravity equal to $\\frac{mv^2}r$. Don't add a second force, because $\\frac{mv^2}r$ is only what gravity must do here.",
+   "Cancel $m$. This shows that every satellite in the same orbit has the same speed.",
+   "If $G$ and $M$ aren't given, use $GM=gR^2$. It comes from the pull on a stone at the surface, $mg=\\frac{GMm}{R^2}$.",
+   "For the time of one round use $v=\\frac{2\\pi r}T$. For launching or falling from far, use energy with $U=-\\frac{GMm}r$, because the force changes on the way."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "The distance from the middle of the planet, not the height above the ground.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$R$",
+    "The radius of the planet itself. $r=R+\\text{height}$.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$G$ and $g$",
+    "$G$ is one constant for the whole universe. $g$ is the acceleration at one place, and it gets smaller higher up.",
+    "Step 4"
+   ],
+   [
+    "$U$",
+    "The stored energy. It is 0 infinitely far away, so it is negative everywhere else: you would have to pay to get out.",
+    "Step 5"
+   ],
+   [
+    "$M$ and $m$",
+    "$M$ is the heavy body in the middle, $m$ the light one that goes around.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A satellite flies in a circle at 4 Earth radii from the middle of the Earth. Take $R=6.4\\cdot10^6\\text{ m}$ and $g=10\\text{ m}/\\text{s}^2$ at the surface. Find its speed and the time for one round.",
+   "lines": [
+    [
+     "$\\frac{GMm}{r^2}=\\frac{mv^2}r$, so $v^2=\\frac{GM}r$",
+     "Gravity is the only force, and it bends the path into a circle."
+    ],
+    [
+     "$GM=gR^2$",
+     "From the pull on a stone at the surface."
+    ],
+    [
+     "$v^2=\\frac{gR^2}{4R}=\\frac{gR}4=1.6\\cdot10^7\\ \\text{m}^2/\\text{s}^2$",
+     "Put in $r=4R$. One $R$ cancels."
+    ],
+    [
+     "$v=4000\\text{ m}/\\text{s}$",
+     "The root of $1.6\\cdot10^7$, which is $16\\cdot10^6$."
+    ],
+    [
+     "$T=\\frac{2\\pi\\cdot2.56\\cdot10^7}{4000}\\approx40\\,200\\text{ s}$",
+     "One round is $2\\pi r$ long, with $r=4R=2.56\\cdot10^7\\text{ m}$. That is about 11 hours."
+    ]
+   ],
+   "check": "At $4R$ gravity must be $\\frac1{16}$ of $g$, which is $0.625\\text{ m}/\\text{s}^2$. And $\\frac{v^2}r=\\frac{1.6\\cdot10^7}{2.56\\cdot10^7}=0.625\\text{ m}/\\text{s}^2$. They fit."
+  },
+  "slip": "In step 1 the height above the ground is used for $r$. Notice it by asking for height 0: the force would be endless, but on the ground it is just $mg$.",
+  "which": {
+   "q": "A television satellite should always stand above the same place on the equator. How far from the middle of the Earth must it fly? The mass of the Earth is known.",
+   "not": [
+    "motion-plane",
+    "energy"
+   ],
+   "because": "The time of one round is one turn of the Earth, and the distance is wanted, so you need to know how the pull depends on distance. The rules for a circle alone tell which acceleration is needed at each distance, but any distance would do. Energy alone doesn't tie the distance to the time of a round."
+  },
+  "paper": [
+   "A planet has twice the mass of the Earth and twice its radius. How strong is $g$ on its surface, compared with ours?",
+   "The Moon needs 27.3 days for one round at 60 Earth radii from the middle of the Earth. How long does a satellite need at 15 Earth radii? You need no mass.",
+   "A rocket is shot straight up from the surface of the Earth at half the escape speed. Air and the turning of the Earth don't matter. How far from the middle does it get, in Earth radii?"
+  ]
+ },
+ "oscillations": {
+  "when": "Something swings to and fro around a resting place, on a spring, on a string or in water. You are asked for the period, the greatest speed or the position at a time.",
+  "eq": [
+   "$mx''=-kx$",
+   "$x=A\\cos(\\omega t+\\varphi)$",
+   "$\\omega=\\sqrt{\\frac km},\\quad T=\\frac{2\\pi}\\omega$",
+   "$\\omega=\\sqrt{\\frac g\\ell}\\ \\text{(pendulum, small swings)}$"
+  ],
+  "say": "A pull back that grows evenly with the distance always gives a sine or cosine wave, and its rhythm doesn't depend on how far it swings.",
+  "reason": "$F=-kx$ and $F=ma$ together say $x''=-\\frac kmx$, so you need a function that becomes a negative multiple of itself when you differentiate twice. Sine and cosine do that: $(\\cos\\omega t)''=-\\omega^2\\cos\\omega t$, and comparing gives $\\omega^2=\\frac km$. The size $A$ is on both sides and cancels: a bigger swing has a longer way, but it is pulled back harder too. For a pendulum the pull back along the arc is $-mg\\sin\\theta$, and for small angles $\\sin\\theta\\approx\\theta$, so it has the same form.",
+  "steps": [
+   "Find the resting place, where the forces cancel, and measure $x$ from there. Only from there is the pull back simply $-kx$.",
+   "Write $\\sum F=ma$ for a small distance $x$ and bring it to $x''=-(\\text{number})\\,x$. If it doesn't get this form, the motion isn't a plain sine wave.",
+   "That number is $\\omega^2$. Take the root, and find the period $T=\\frac{2\\pi}\\omega$, because one full round of cosine is $2\\pi$.",
+   "Use the start to find $A$ and $\\varphi$. If it is let go from rest at $A$, then $\\varphi=0$, because cosine starts at its top.",
+   "For the greatest speed differentiate: $v_{\\max}=A\\omega$. Or use energy, $\\frac12kA^2=\\frac12mv_{\\max}^2$, which doesn't need the time."
+  ],
+  "symbols": [
+   [
+    "$\\omega$",
+    "How fast the angle inside the cosine grows, in radians per second. Nothing has to turn here. It isn't the number of swings per second, which is $\\frac\\omega{2\\pi}$.",
+    "Step 3"
+   ],
+   [
+    "$T$",
+    "The period, the time of one full swing there and back. For a rope $T$ was a pull.",
+    "Step 3"
+   ],
+   [
+    "$k$",
+    "The stiffness of the spring in $\\text{N}/\\text{m}$, not the constant of the electric force.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\varphi$",
+    "Where in its round the wave starts at $t=0$. In spherical coordinates it was the angle down from the $z$ axis.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "A mass of $0.5\\text{ kg}$ on a table without friction is tied to a spring with $k=50\\text{ N}/\\text{m}$. It is pulled out by $0.2\\text{ m}$ and let go from rest. Find $x(t)$, the period and the greatest speed.",
+   "lines": [
+    [
+     "$0.5x''=-50x$, so $x''=-100x$",
+     "Only the spring acts along the table, and it pulls back."
+    ],
+    [
+     "$\\omega=\\sqrt{100}=10\\ \\text{rad}/\\text{s}$",
+     "The number in front of $-x$ is $\\omega^2$."
+    ],
+    [
+     "$x=0.2\\cos10t$, in metres",
+     "It starts at its farthest point and at rest, so $A=0.2$ and $\\varphi=0$."
+    ],
+    [
+     "$T=\\frac{2\\pi}{10}\\approx0.63\\text{ s}$",
+     "One full round of the cosine."
+    ],
+    [
+     "$v=-2\\sin10t$, so $v_{\\max}=2\\text{ m}/\\text{s}$",
+     "Differentiated with the chain rule. Sine is never larger than 1."
+    ]
+   ],
+   "check": "Energy: at the end the spring holds $\\frac12\\cdot50\\cdot0.2^2=1\\text{ J}$. In the middle the mass has $\\frac12\\cdot0.5\\cdot2^2=1\\text{ J}$."
+  },
+  "slip": "When people put a time into $\\cos10t$, the calculator is set to degrees. The 10 is in radians per second, from step 3. Notice it after half a period: the mass must be on the other side, at $-0.2$, and in degrees it still seems to be near $+0.2$.",
+  "which": {
+   "q": "A child's swing hangs on ropes $2.5\\text{ m}$ long. You let it go from a small angle. How long does it take to come back to you?",
+   "not": [
+    "energy",
+    "motion-plane"
+   ],
+   "because": "It goes to and fro through a resting place, and a time is wanted, so you need the rhythm. Energy gives the speed at the lowest point, but no time. It does move on part of a circle, but its speed changes all the time, so the rule for one even round doesn't fit."
+  },
+  "paper": [
+   "A spring gets longer by $4\\text{ cm}$ when a mass of $1\\text{ kg}$ is hung on it. Take $g=10\\text{ m}/\\text{s}^2$. Find $k$ and the period of small swings up and down.",
+   "A mass moves with $x=0.05\\cos(4\\pi t)$, in metres and seconds. When does it pass the middle for the first time, and what are its speed and its acceleration there?",
+   "A round wooden post with the cross-section $S$ and the mass $m$ floats upright in water of density $\\rho$. The water pushes it up with the weight of the water it displaces (Archimedes' law). You push it down a little and let go. Without friction, show that it swings like a mass on a spring, and find the period."
+  ]
+ },
+ "electric-fields": {
+  "when": "Charges push or pull other charges, or you want the field near a charged ball, wire or plate. The word flux, or a very even shape, points to Gauss's law.",
+  "eq": [
+   "$F=\\frac{kq_1q_2}{r^2},\\quad k=\\frac1{4\\pi\\varepsilon_0}$",
+   "$\\mathbf E=\\frac{\\mathbf F}q$",
+   "$\\oint\\mathbf E\\cdot\\mathbf n\\,dS=\\frac{Q_{\\text{inside}}}{\\varepsilon_0}$",
+   "$V=\\frac{kQ}r\\ \\text{(one point charge)}$"
+  ],
+  "say": "A charge fills the space around it with a field. The field that comes out of a closed surface tells how much charge is inside.",
+  "reason": "That the force fades like $\\frac1{r^2}$ and that fields add up are facts from measuring. Put a sphere of radius $r$ around a point charge: its field there is $\\frac{kQ}{r^2}$ and the area is $4\\pi r^2$, so field times area is $4\\pi kQ=\\frac Q{\\varepsilon_0}$, and $r$ has gone. The field gets weaker exactly as fast as the sphere gets larger, so the same flux goes through each sphere, and through any other closed surface around the charge: a slanted patch is larger, but only the part of the field straight through it counts, and the two effects cancel. What a charge outside sends in on one side leaves on the other, so it adds 0. So the total flux of several charges counts the charge inside.",
+  "steps": [
+   "Ask how the charge is spread. For a few point charges, find the field of each and add them as arrows. For an even ball, a long wire or a wide plate use Gauss's law.",
+   "Use the evenness to say where the field points and where it is equally strong. Gauss's law is always true, but only this lets you take $E$ out of the integral.",
+   "Choose a closed surface that fits: a sphere, a cylinder or a box. On each part the field should be steady and go straight through, or run along it and add nothing.",
+   "Count only the charge inside your surface, not all there is. The charge outside changes the field at single points, but not the total flux.",
+   "Set field times area equal to $\\frac{Q_{\\text{inside}}}{\\varepsilon_0}$ and solve for $E$. The force on a charge $q$ is then $qE$."
+  ],
+  "symbols": [
+   [
+    "$E$",
+    "The field: force per charge, in $\\text{N}/\\text{C}$. It is no energy here.",
+    "Steps 2 and 5"
+   ],
+   [
+    "$V$",
+    "The potential, energy per charge, in volts, with 0 taken infinitely far away in $\\frac{kQ}r$. It is a number and not an arrow, and also not a volume.",
+    "When energy is asked, not force"
+   ],
+   [
+    "$Q$ and $q$",
+    "$Q$ makes the field, $q$ is the small charge that feels it.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$r$",
+    "The distance to the point where you want the field. $R$ is the size of the charged body.",
+    "Step 3"
+   ],
+   [
+    "$\\lambda$",
+    "Charge per metre of a wire. In other chapters it is an eigenvalue or a wavelength.",
+    "Step 4, for a wire"
+   ]
+  ],
+  "example": {
+   "q": "A very long straight wire carries the charge $\\lambda$ on each metre, evenly spread. Find the field at the distance $r$ from the wire.",
+   "lines": [
+    [
+     "$\\mathbf E$ points straight away from the wire and is equally strong at the same distance",
+     "The wire looks the same from every side and at every place along it. For negative charge it points inward."
+    ],
+    [
+     "Surface: a cylinder of radius $r$ and length $\\ell$ around the wire",
+     "The field goes straight through its curved side and runs along its two flat ends."
+    ],
+    [
+     "$\\oint\\mathbf E\\cdot\\mathbf n\\,dS=E\\cdot2\\pi r\\ell$",
+     "The ends give 0. The curved side unrolls to a rectangle with the sides $2\\pi r$ and $\\ell$."
+    ],
+    [
+     "$E\\cdot2\\pi r\\ell=\\frac{\\lambda\\ell}{\\varepsilon_0}$",
+     "Gauss's law. The charge inside is the length $\\ell$ times the charge per metre."
+    ],
+    [
+     "$E=\\frac\\lambda{2\\pi\\varepsilon_0r}$",
+     "The length we chose cancels, as it must."
+    ]
+   ],
+   "check": "The unit of $\\frac\\lambda{\\varepsilon_0r}$ is $\\frac{\\text{C}}{\\text{m}}\\cdot\\frac{\\text{N}\\,\\text{m}^2}{\\text{C}^2}\\cdot\\frac1{\\text{m}}=\\frac{\\text{N}}{\\text{C}}$, a field. It fades like $\\frac1r$, more slowly than for a point, because the wire goes on and on."
+  },
+  "slip": "In step 4 the whole charge is used, although only a part of it lies inside the surface. Notice it at the middle of an even ball: there the field must be 0, but with the whole charge it would be endless.",
+  "which": {
+   "q": "The charge $Q$ is spread evenly through a solid ball of radius $R$ that doesn't conduct. How strong is the electric force on a small charge $q$ in a thin tunnel, halfway between the middle and the skin?",
+   "not": [
+    "gravity",
+    "magnetism"
+   ],
+   "because": "The charge is spread evenly in a ball, so a sphere through the point holds a known part of $Q$, and that gives the field and the force $qE$. Gravity has the same form, but it comes from mass and only pulls, and here charges are given. Magnetism needs charges that move, and here all are at rest."
+  },
+  "paper": [
+   "Charges of $+2\\ \\mu\\text{C}$ and $+8\\ \\mu\\text{C}$ are $30\\text{ cm}$ apart. At which point between them is the field 0?",
+   "The charge $Q$ is spread evenly through a ball of radius $R$. Find the field inside and outside, and draw it as a graph over $r$.",
+   "Two very wide parallel plates carry the charges $+\\sigma$ and $-\\sigma$ on each square metre. Use Gauss's law to find the field between them and outside. An electron starts from rest at the negative plate. How fast is it at the other one, if the distance is $d$? Call its charge $-e$ and its mass $m$."
+  ]
+ },
+ "circuits": {
+  "when": "There are batteries, resistors, capacitors and switches, and you want currents, voltages, or how long something takes to charge or to empty.",
+  "eq": [
+   "$V=RI$",
+   "$\\text{around a loop: }\\sum V=0$",
+   "$\\text{at a junction: }\\sum I_{\\text{in}}=\\sum I_{\\text{out}}$",
+   "$RQ'+\\frac QC=V_0$"
+  ],
+  "say": "Current that flows into a point also flows out, and once around a loop the voltage comes back to where it began.",
+  "reason": "Charge doesn't pile up at a point of a wire, so what flows in each second must flow out. Voltage is energy per charge, like height for a ball: walk around a loop and you are back at the height where you started, so all ups and downs add to 0, as long as no changing magnetic field goes through the loop. $V=RI$ is different: it is no law for everything, but what we measure for many materials, such as metals at a steady temperature. In series the current is shared, so the voltages and the $R$ add, and in parallel the voltage is shared, so the currents and the $\\frac1R$ add.",
+  "steps": [
+   "Redraw the circuit and mark the points that are joined by plain wire. They have the same voltage, and then you see what is in series and what is in parallel.",
+   "Put simple groups together into one resistor, from the inside out. Same current means series, same voltage means parallel.",
+   "If that isn't enough, name a current in each branch, with an arrow. You may guess the direction, because a wrong guess only comes out negative.",
+   "Write one equation for each junction (one fewer than there are) and one for each small loop. Through a resistor along the arrow the voltage falls by $RI$, and through a battery from minus to plus it rises by its voltage.",
+   "With a capacitor write $I=Q'$ and get a first-order equation. A capacitor's charge can't jump, so its charge just before the switch gives you the start. The voltage across it is $\\frac QC$.",
+   "For power, multiply voltage and current: energy per charge times charge per second is energy per second. In a resistor this is $P=VI=RI^2$."
+  ],
+  "symbols": [
+   [
+    "$I$",
+    "The current, charge per second. In rotation $I$ was the moment of inertia.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$V$",
+    "A voltage between two points. A single point has one only after you have chosen a zero.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$C$",
+    "The capacity of a capacitor, charge per volt. Upright C is the unit coulomb, and in an integral $C$ is a constant.",
+    "Step 5"
+   ],
+   [
+    "$Q$",
+    "The charge on the capacitor. It changes with time, and $Q'$ is the current.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "A $12\\text{ V}$ battery feeds a $2\\ \\Omega$ resistor, and after it a $6\\ \\Omega$ and a $3\\ \\Omega$ resistor side by side. Find the current in each.",
+   "lines": [
+    [
+     "$\\frac1R=\\frac16+\\frac13=\\frac12$",
+     "The 6 and the 3 share the same two ends, so they are in parallel."
+    ],
+    [
+     "$R=2\\ \\Omega$",
+     "Turned over. It must be smaller than the smaller one, 3, and it is."
+    ],
+    [
+     "$2+2=4\\ \\Omega$",
+     "The first resistor and the pair carry the same whole current, so they are in series."
+    ],
+    [
+     "$I=\\frac{12}4=3\\text{ A}$",
+     "The whole current. It flows through the $2\\ \\Omega$ resistor."
+    ],
+    [
+     "$V_{\\text{pair}}=3\\cdot2=6\\text{ V}$",
+     "The pair acts like $2\\ \\Omega$ with $3\\text{ A}$."
+    ],
+    [
+     "$\\frac66=1\\text{ A}$ and $\\frac63=2\\text{ A}$",
+     "Both have the same $6\\text{ V}$, so the smaller resistor gets more."
+    ]
+   ],
+   "check": "At the junction $1+2=3\\text{ A}$. Around the loop $12-2\\cdot3-6=0\\text{ V}$. Both laws hold."
+  },
+  "slip": "In step 2 people work out $\\frac1{R}$ and forget to turn it over. Notice it by the unit, which is $\\frac1\\Omega$, and by the size. Test it with two of $4\\ \\Omega$ side by side: the answer must be half of 4.",
+  "which": {
+   "q": "An empty capacitor of $100\\ \\mu\\text{F}$ is joined to a $9\\text{ V}$ battery through a $10\\text{ k}\\Omega$ resistor. After what time does it have $6\\text{ V}$?",
+   "not": [
+    "oscillations",
+    "electric-fields"
+   ],
+   "because": "The current has to pass a resistor, and it gets weaker as the capacitor fills, so the loop gives an equation for $Q$ and $Q'$. For swinging you would need a second derivative, so a coil in the loop, and there is none. The field between the plates tells how a capacitor stores charge, but not how fast it fills."
+  },
+  "paper": [
+   "Three resistors of $4\\ \\Omega$, $6\\ \\Omega$ and $12\\ \\Omega$ are in parallel on $12\\text{ V}$. Find the resistance of the group and the whole current.",
+   "A battery with $9\\text{ V}$ and an inner resistance of $1\\ \\Omega$ feeds a lamp of $R$ ohms. Find the power in the lamp for $R=0.5$, $R=1$ and $R=2$. What do you guess, and can you prove it?",
+   "Two batteries of $10\\text{ V}$ and $5\\text{ V}$, each with a $2\\ \\Omega$ resistor in its branch, are both joined to the same $4\\ \\Omega$ resistor, plus to the same end. Find the three currents, and say what the weaker battery does."
+  ]
+ },
+ "magnetism": {
+  "when": "Charges or currents are in a magnetic field, or a field, a loop or its area changes and you want the voltage or current that this makes.",
+  "eq": [
+   "$\\mathbf F=q\\mathbf v\\times\\mathbf B,\\quad F=qvB\\sin\\theta$",
+   "$F=BI\\ell\\ \\text{(wire at a right angle to }\\mathbf B)$",
+   "$\\oint\\mathbf B\\cdot d\\mathbf r=\\mu_0I\\ \\text{(steady currents)}$",
+   "$\\mathcal E=-\\frac{d\\Phi}{dt},\\quad\\Phi=BS\\cos\\theta$"
+  ],
+  "say": "A magnetic field pushes moving charges sideways, and a change of the magnetic flux through a loop drives a current around it.",
+  "reason": "The sideways force and Ampère's law $\\oint\\mathbf B\\cdot d\\mathbf r=\\mu_0I$ are facts from experiments. The force explains the moving rod: each charge in a rod of length $\\ell$ that slides at speed $v$ across $B$ feels $qvB$ along the rod, so the work per charge from end to end is $vB\\ell$. Each second the loop grows by the area $\\ell v$, so its flux grows by $B\\ell v$, the same number. Faraday found that the rule also holds when the field itself changes and nothing moves. The minus sign says that the current works against the change, because otherwise it would grow by itself and give energy from nothing.",
+  "steps": [
+   "Ask which way round it is. A force on a charge or a wire that is known to move or to carry current needs $q\\mathbf v\\times\\mathbf B$. A voltage that comes from a change needs the flux.",
+   "For a force, take only the part of $\\mathbf v$ at a right angle to $\\mathbf B$. Find the direction with the right hand, and turn it around for a negative charge. For a wire, the moving charges in the length $\\ell$ add up to $BI\\ell$, and only the part of the wire at a right angle to $\\mathbf B$ counts.",
+   "For induction, write the flux as $\\Phi=BS\\cos\\theta$, with $\\theta$ between the field and the normal of the loop. Only the part of the field that goes through the loop counts.",
+   "Look which of $B$, $S$ and $\\theta$ changes with time, and differentiate. A large flux that stays the same gives nothing.",
+   "Find the direction last: the current makes a field that works against the change. Then $I=\\frac{\\mathcal E}R$ gives its size.",
+   "For the field that a long straight wire makes, take a circle around the wire. By evenness $B$ is equally strong everywhere on it and runs along it, so Ampère's law gives $B\\cdot2\\pi r=\\mu_0I$. With the right thumb along the current, the fingers show the direction of $\\mathbf B$."
+  ],
+  "symbols": [
+   [
+    "$\\Phi$",
+    "The magnetic flux, how much of the field goes through the loop. It is an amount, and only its rate gives a voltage. In a coil each turn gives this voltage, and they add.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\mathcal E$",
+    "The voltage that drives the current around the loop. It is not the electric field $E$ and not an energy.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$S$",
+    "The area of the loop. We don't call it $A$ here, because upright A is also the unit ampere.",
+    "Step 3"
+   ],
+   [
+    "$\\theta$",
+    "For a force, the angle between $\\mathbf v$ and $\\mathbf B$. For the flux, the angle between $\\mathbf B$ and the normal, not the surface.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\mu_0$",
+    "A constant of nature for magnetic fields. It is not a friction number.",
+    "When a current makes the field"
+   ]
+  ],
+  "example": {
+   "q": "A rod $0.5\\text{ m}$ long slides without friction at $4\\text{ m}/\\text{s}$ on two rails that are joined at one end. The field is $0.3\\text{ T}$, straight through the loop, and only the rod has resistance, $2\\ \\Omega$. Which current flows, and how hard must you pull to keep the speed?",
+   "lines": [
+    [
+     "$\\Phi=B\\ell x$",
+     "The field goes straight through, and the area is $\\ell$ times the distance $x$ of the rod from the closed end."
+    ],
+    [
+     "$|\\mathcal E|=B\\ell\\frac{dx}{dt}=B\\ell v$",
+     "Only $x$ changes, and its rate is the speed."
+    ],
+    [
+     "$|\\mathcal E|=0.3\\cdot0.5\\cdot4=0.6\\text{ V}$",
+     "The numbers put in."
+    ],
+    [
+     "$I=\\frac{0.6}2=0.3\\text{ A}$",
+     "The voltage drives the current through the resistance of the loop."
+    ],
+    [
+     "$F=BI\\ell=0.3\\cdot0.3\\cdot0.5=0.045\\text{ N}$",
+     "The field pushes the current in the rod back, so for a steady speed you pull forward just as hard."
+    ]
+   ],
+   "check": "Your pull gives $Fv=0.045\\cdot4=0.18\\text{ W}$. The rod turns $RI^2=2\\cdot0.09=0.18\\text{ W}$ into heat. All the energy is accounted for."
+  },
+  "slip": "In step 3 the angle is measured from the surface of the loop and not from its normal. Notice it with a loop that faces the field fully: it must have the largest flux, and your formula would give 0.",
+  "which": {
+   "q": "A proton flies at a known speed into a wide, even field, at a right angle to it. Its path bends into a circle, and its speed never changes. How large is the circle?",
+   "not": [
+    "electric-fields",
+    "gravity"
+   ],
+   "because": "A force that only bends the path and never changes the speed is always sideways to the motion, and that is $q\\mathbf v\\times\\mathbf B$. An even electric field pushes always in one direction, so the path would be like a thrown ball's and the speed would change. Gravity can also hold a body in a circle, but it needs a heavy body in the middle, and here the middle is empty."
+  },
+  "paper": [
+   "A wire of $0.2\\text{ m}$ carries $5\\text{ A}$ at a right angle to a field of $0.4\\text{ T}$. Find the force. How large is it if the wire makes an angle of $30^\\circ$ with the field?",
+   "A long straight wire carries the current $I$. Use a circle around the wire to find the field at the distance $r$. Then find the force on each metre of a second wire at the distance $d$ that carries the same current in the same direction. Do they pull or push?",
+   "A flat coil of 200 turns with an area of $0.01\\text{ m}^2$ turns 50 times a second in an even field of $0.1\\text{ T}$, about an axis at a right angle to the field. Find its voltage as a function of time, and its largest value. In which position is the voltage largest, and how large is the flux just then?"
+  ]
+ }
+}

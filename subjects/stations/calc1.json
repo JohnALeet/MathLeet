@@ -1,0 +1,913 @@
+{
+ "limits": {
+  "when": "You are asked what the outputs head for near a place where the formula breaks, or as $x$ grows without end. Signs: $\\lim$, a hole, $\\frac00$, from the left, from the right.",
+  "eq": [
+   "$\\lim_{x\\to a}f(x)=L$",
+   "$\\lim_{x\\to a}f(x)=L\\iff\\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L$"
+  ],
+  "say": "The limit is the number that the outputs close in on as the input closes in on its place from both sides.",
+  "reason": "A limit looks only at inputs near $a$ and never at $a$ itself. So two formulas that agree everywhere near $a$, except perhaps at $a$, have the same limit. That is why canceling helps: $\\frac{x-3}{x-3}$ is 1 for every $x$ except 3, and 3 is the one place the limit doesn't look at.",
+  "steps": [
+   "Put $a$ into the formula. If it is one formula made of powers, roots, sine and the like, and an ordinary number comes out, you are done, because such formulas don't jump.",
+   "If you get $\\frac00$, you know nothing yet. Top and bottom both shrink, and the answer depends on how fast each one does.",
+   "Rewrite until the part that goes to 0 cancels: factor, use one common bottom, or multiply by the partner of a root, such as $\\sqrt x+2$ for $\\sqrt x-2$. You may cancel, because $x$ isn't $a$ yet. If there is an absolute value, first write it without bars, once for each side: $|x-1|$ is $x-1$ to the right of 1 and $1-x$ to the left.",
+   "Put $a$ in again. If the top now goes to a number other than 0 and the bottom goes to 0, the outputs grow without end. Look at their sign on each side.",
+   "For a fraction of polynomials and $x\\to\\infty$, divide top and bottom by the highest power of $x$ in the bottom. Then you can see which parts die out."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The place that $x$ moves toward. The value there plays no part in the limit.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$L$",
+    "The number that the outputs close in on. If there is no such number, there is no limit.",
+    "When you write the answer"
+   ],
+   [
+    "$a^-,\\ a^+$",
+    "Coming to $a$ from the left, and from the right. The small sign is no minus or plus of the number.",
+    "Step 4, or when the two sides have different formulas"
+   ],
+   [
+    "$\\infty$",
+    "Not a number. It says that something grows past every number.",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\lim_{x\\to4}\\frac{\\sqrt x-2}{x-4}$.",
+   "lines": [
+    [
+     "$\\frac{\\sqrt4-2}{4-4}=\\frac00$",
+     "Putting 4 in decides nothing, so the fraction has to be rewritten."
+    ],
+    [
+     "$\\frac{(\\sqrt x-2)(\\sqrt x+2)}{(x-4)(\\sqrt x+2)}$",
+     "Top and bottom times the same thing, which isn't 0. The value stays the same."
+    ],
+    [
+     "$\\frac{x-4}{(x-4)(\\sqrt x+2)}$",
+     "A difference of squares: the root is gone from the top."
+    ],
+    [
+     "$\\frac{1}{\\sqrt x+2}$",
+     "$x-4$ cancels, because $x$ is only close to 4 and not equal to it."
+    ],
+    [
+     "$\\frac{1}{\\sqrt4+2}=\\frac14$",
+     "Nothing breaks at 4 any more, so you can put it in."
+    ]
+   ],
+   "check": "Try a number close by: at $x=4.01$ the first fraction is about 0.2498, very near $\\frac14$."
+  },
+  "slip": "Reading $\\frac00$ as 0, as 1, or as no limit, in step 2. It is a sign that says rewrite me. If you wrote an answer right after $\\frac00$ without changing the fraction, go back.",
+  "which": {
+   "q": "For $x$ below 2, $g(x)=x^2+1$. For $x$ above 2, $g(x)=3x-1$. At 2 itself, $g(2)=0$. Which number do the outputs close in on as $x$ gets close to 2?",
+   "not": [
+    "continuity",
+    "derivative"
+   ],
+   "because": "Only the outputs near 2 are asked for, so you look from the left and from the right. Continuity would go on and compare that number with $g(2)$, and nobody asks for that here. The derivative would be about how steep the graph is, not about its height."
+  },
+  "paper": [
+   "Find $\\lim_{x\\to-2}\\frac{x^2+5x+6}{x+2}$.",
+   "Find $\\lim_{x\\to0}\\frac{\\sqrt{x+9}-3}{x}$.",
+   "Find $\\lim_{x\\to1^-}\\frac{x^2+x-2}{|x-1|}$ and $\\lim_{x\\to1^+}\\frac{x^2+x-2}{|x-1|}$. Is there a limit as $x\\to1$?"
+  ]
+ },
+ "continuity": {
+  "when": "A function has different formulas on different stretches, or a hole, and you are asked if it fits together or which constant makes it fit. Or you must show that an equation has a solution.",
+  "eq": [
+   "$\\lim_{x\\to a}f(x)=f(a)$",
+   "$f\\text{ continuous on }[a,b],\\ f(a) < N < f(b)\\ \\Rightarrow\\ f(c)=N\\text{ for some }c\\text{ in }(a,b)$"
+  ],
+  "say": "A function is continuous at a place if the number its outputs head for there is the value it really has there.",
+  "reason": "The limit says where the graph is heading as you come close to $a$, and $f(a)$ says where it really is. If the two are the same number, there is no hole and no jump. The second line says that a graph without jumps can't get from below a height to above it without touching it, and the same is true on the way down. The picture makes this believable, but the proof is long, so here we assume it. It is why a change of sign means that there is a solution in between.",
+  "steps": [
+   "Find the places where something could go wrong: where the formula changes, and where a bottom is 0. Elsewhere the usual functions are continuous wherever they have a value.",
+   "Work out $f(a)$. If there is no value, $f$ isn't continuous at $a$, and you are done.",
+   "Work out the limit from the left and from the right, each with the formula that holds on its side. If they differ, there is a jump.",
+   "Compare the limit with $f(a)$. All three numbers have to be the same.",
+   "If a constant is unknown, set the numbers equal and solve for it. If a solution has to exist, bring everything to one side, so that you look for a 0. Then check that the function is continuous on the whole stretch and has different signs at its ends."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "In the first line, the one place you test. In $[a,b]$ it is the left end of a stretch.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$k$",
+    "A constant you may choose. It is one fixed number, the same in every piece, and doesn't change with $x$.",
+    "Step 5"
+   ],
+   [
+    "$N$",
+    "A height between the heights at the two ends. For the solution of an equation it is mostly 0.",
+    "Step 5"
+   ],
+   [
+    "$c$",
+    "A place where that height is reached. You know that it exists, but not where it is.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "$f(x)=kx+1$ for $x\\le3$ and $f(x)=x^2-k$ for $x>3$. Which $k$ makes $f$ continuous?",
+   "lines": [
+    [
+     "$f(3)=3k+1$",
+     "The only place to test is 3, and 3 itself belongs to the first formula."
+    ],
+    [
+     "$\\lim_{x\\to3^-}f(x)=3k+1$",
+     "From the left the first formula holds, and it has no jump."
+    ],
+    [
+     "$\\lim_{x\\to3^+}f(x)=9-k$",
+     "From the right the second formula holds."
+    ],
+    [
+     "$3k+1=9-k$",
+     "Both sides must head for the same number, and that number is $f(3)$."
+    ],
+    [
+     "$k=2$",
+     "Add $k$ and take away 1: $4k=8$."
+    ]
+   ],
+   "check": "With $k=2$ the left piece ends at $3\\cdot2+1=7$, and the right piece starts from $9-2=7$. They meet."
+  },
+  "slip": "Finding that the limit exists and stopping there, in step 4. A graph with a hole also has a limit. Always write $f(a)$ next to the limit and compare.",
+  "which": {
+   "q": "Without solving it, show that $x^3+x=1$ has a solution between 0 and 1.",
+   "not": [
+    "limits",
+    "curve-shape"
+   ],
+   "because": "$x^3+x-1$ is $-1$ at 0 and 1 at 1, and its graph has no jump, so it must pass 0. No output near a broken place is asked for, so it isn't a question about a limit. The shape of the graph would tell you that it only climbs, so there is at most one solution, but not that there is one."
+  },
+  "paper": [
+   "$f(x)=\\frac{x^2-9}{x-3}$ for $x\\ne3$, and $f(3)=5$. Is $f$ continuous at 3? Give the reason.",
+   "$f(x)=2$ for $x\\le-1$, $f(x)=ax+b$ for $-1 < x < 3$, and $f(x)=-2$ for $x\\ge3$. Find $a$ and $b$ so that $f$ is continuous.",
+   "Show that $\\cos x=x$ has a solution, and name a stretch of length 1 or less in which it lies."
+  ]
+ },
+ "derivative": {
+  "when": "The problem says from the definition, or asks for the speed or the slope at one single moment, when you only know how to work with two.",
+  "eq": [
+   "$f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}$",
+   "$y=f(a)+f'(a)(x-a)$"
+  ],
+  "say": "The derivative is what the slope between two points of the graph heads for as the second point slides into the first.",
+  "reason": "A slope needs two points, and at one place there is only one. So take a second point a small step $h$ away and find the ordinary slope between them, climb divided by step. As $h$ shrinks, the second point slides into the first and the line through both settles onto the tangent, if the graph is smooth there. At $h=0$ itself you would have $\\frac00$, and that is why you need a limit.",
+  "steps": [
+   "Write $f(x+h)$ by putting $(x+h)$, with brackets, in place of every $x$. The function has to work on the whole new input.",
+   "Subtract $f(x)$ and simplify. The top must go to 0 together with $h$. In a polynomial this means that every term without an $h$ cancels.",
+   "Bring out a factor $h$ at the top and cancel it with the $h$ below. That is allowed, because $h$ is small but not 0 yet.",
+   "Now let $h$ go to 0. The limit is the slope at $x$. If there is no limit, there is no derivative there.",
+   "For the tangent at $a$, use the slope $f'(a)$ and the point $(a,f(a))$, because a point and a slope fix a line."
+  ],
+  "symbols": [
+   [
+    "$h$",
+    "The step from the first point to the second. It may be negative, and it goes to 0 only at the end. In geometry $h$ is often a height.",
+    "Steps 1 to 4"
+   ],
+   [
+    "$f'(x)$",
+    "The slope of the graph at $x$. $f(x)$ is its height there, a different thing.",
+    "Step 4"
+   ],
+   [
+    "$a$",
+    "One fixed place where you want the slope, while $x$ in the tangent line runs along the line.",
+    "Step 5"
+   ],
+   [
+    "$\\frac{dy}{dx}$",
+    "Another name for $f'(x)$. It is the limit of the fractions $\\frac{\\Delta y}{\\Delta x}$, where $\\Delta$ means change in.",
+    "When $y$ is used in place of $f(x)$"
+   ]
+  ],
+  "example": {
+   "q": "Find the derivative of $f(x)=\\frac1x$ from the definition, for $x\\ne0$.",
+   "lines": [
+    [
+     "$\\frac{\\frac{1}{x+h}-\\frac1x}{h}$",
+     "The slope between the two points. The second output is one over the whole new input."
+    ],
+    [
+     "$\\frac{1}{h}\\cdot\\frac{x-(x+h)}{x(x+h)}$",
+     "The two fractions at the top are put over one common bottom."
+    ],
+    [
+     "$\\frac{1}{h}\\cdot\\frac{-h}{x(x+h)}$",
+     "$x$ cancels, and what is left has a factor $h$."
+    ],
+    [
+     "$\\frac{-1}{x(x+h)}$",
+     "$h$ cancels, because it isn't 0 yet."
+    ],
+    [
+     "$f'(x)=-\\frac{1}{x^2}$",
+     "Now $h$ goes to 0, and $x+h$ becomes $x$."
+    ]
+   ],
+   "check": "At $x=2$ the slope should be $-\\frac14$. Between 2 and 2.01 it is $\\frac{1/2.01-1/2}{0.01}\\approx-0.2488$, close to it."
+  },
+  "slip": "Writing $f(x+h)$ as $f(x)+h$, in step 1. Then every function would have the slope 1. If all your $x$ vanish at once, look at the first line again.",
+  "which": {
+   "q": "A stone has fallen $5t^2$ meters after $t$ seconds. Use only average speeds over shorter and shorter times to find its speed at exactly $t=2$.",
+   "not": [
+    "derivative-rules",
+    "integral"
+   ],
+   "because": "Average speeds over shorter and shorter times are the slopes between two points that move together. The rules would be quicker, but the problem allows only averages. An integral goes the other way: it adds up speeds to get a distance, and here the distance is given."
+  },
+  "paper": [
+   "Find the derivative of $f(x)=x^2+3x$ from the definition.",
+   "Find the derivative of $f(x)=\\sqrt x$ from the definition, for $x>0$, and the tangent at $x=4$.",
+   "Show from the definition that $f(x)=|x|$ has no derivative at 0."
+  ]
+ },
+ "derivative-rules": {
+  "when": "You need the derivative of a formula made of powers of $x$ that are added, multiplied or divided, with nothing more than $x$ inside each power.",
+  "eq": [
+   "$\\frac{d}{dx}x^n=n\\,x^{n-1}$",
+   "$(fg)'=f'g+fg'$",
+   "$\\left(\\frac fg\\right)'=\\frac{f'g-fg'}{g^2}\\quad(g\\ne0)$"
+  ],
+  "say": "For a product, take the slope of the first times the second, plus the first times the slope of the second.",
+  "reason": "Think of $fg$ as the area of a rectangle with sides $f$ and $g$. When both sides grow a little, you gain one strip $\\Delta f\\cdot g$, one strip $f\\cdot\\Delta g$ and a tiny corner $\\Delta f\\cdot\\Delta g$. Divide by the step, and the corner dies out: that is the product rule. Use it on $x\\cdot x$, then on $x\\cdot x^2$ and so on, and the power rule appears for whole numbers $n$. For a fraction $q=\\frac fg$, use it on $f=qg$ and solve for $q'$. That $q$ has a slope at all is assumed here.",
+  "steps": [
+   "Rewrite roots and fractions as powers, for example $\\sqrt x=x^{1/2}$ and $\\frac5x=5x^{-1}$. The power rule can only read powers.",
+   "Ask which operation is done last. If it is adding, take each term alone. If it is a product or a fraction, that rule comes first.",
+   "Write down $f$, $g$, $f'$ and $g'$ separately. Most mistakes happen when you do this in your head.",
+   "Put them into the rule. In the fraction rule the order matters, because of the minus: the slope of the top comes first.",
+   "Tidy up. A number in front stays in front, and a number that stands alone has the slope 0, because it doesn't change."
+  ],
+  "symbols": [
+   [
+    "$n$",
+    "The exponent, a fixed number. It may be negative or a fraction, and the proof for those comes later, with logarithms. In $2^x$ the exponent changes, and this rule doesn't fit.",
+    "Step 1"
+   ],
+   [
+    "$f,\\ g$",
+    "Names for the two parts of a product or fraction. You choose them.",
+    "Step 3"
+   ],
+   [
+    "$f'$",
+    "The derivative of the part $f$ alone.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\frac{d}{dx}$",
+    "An instruction: take the derivative of what comes next, with $x$ as the input.",
+    "Everywhere"
+   ]
+  ],
+  "example": {
+   "q": "Find the derivative of $y=\\frac{x^2}{x+1}$.",
+   "lines": [
+    [
+     "$f=x^2,\\quad g=x+1$",
+     "The last operation is dividing, so top and bottom get names."
+    ],
+    [
+     "$f'=2x,\\quad g'=1$",
+     "The power rule for each. The 1 in $g$ stands alone and has the slope 0."
+    ],
+    [
+     "$y'=\\frac{2x(x+1)-x^2\\cdot1}{(x+1)^2}$",
+     "The fraction rule, slope of the top first."
+    ],
+    [
+     "$y'=\\frac{x^2+2x}{(x+1)^2}$",
+     "Multiplied out at the top: $2x^2+2x-x^2$."
+    ]
+   ],
+   "check": "At $x=1$ this gives $\\frac34$. Between 1 and 1.01 the slope is $\\frac{1.0201/2.01-0.5}{0.01}\\approx0.751$, close to it."
+  },
+  "slip": "Multiplying the two slopes, $(fg)'=f'g'$, in step 4. Test it with $x\\cdot x$: it would give $1\\cdot1=1$, but the slope of $x^2$ is $2x$.",
+  "which": {
+   "q": "How steep is the graph of $y=(3x-1)\\sqrt x$ at $x=4$?",
+   "not": [
+    "chain-rule",
+    "implicit"
+   ],
+   "because": "Two parts are multiplied, and each is made of plain powers of $x$. The chain rule is for something other than $x$ inside a function, but under the root there is only $x$. The implicit way is for equations where $y$ isn't alone, and here it is."
+  },
+  "paper": [
+   "Find the derivative of $y=4x^3-\\frac5x+7$.",
+   "Find the slope of $y=(x^2+1)(x^3-2x)$ at $x=1$, once with the product rule and once by multiplying out first.",
+   "Find every point at which the tangent of $y=\\frac{x}{x^2+4}$ is horizontal."
+  ]
+ },
+ "chain-rule": {
+  "when": "Something more than a plain $x$ sits inside a function: a bracket with a power, a root of an expression, a function of a function.",
+  "eq": [
+   "$\\frac{d}{dx}f(g(x))=f'(g(x))\\cdot g'(x)$",
+   "$\\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}$"
+  ],
+  "say": "Take the slope of the outside, leave the inside alone, and multiply by the slope of the inside.",
+  "reason": "Rates multiply. If $u$ grows 3 times as fast as $x$, and $y$ grows 2 times as fast as $u$, then $y$ grows 6 times as fast as $x$. Close up, a smooth graph is nearly a straight line, so a small step in $x$ is first stretched by $g'(x)$ and then by the slope of $f$. That second slope counts at $g(x)$, because that is the number $f$ receives.",
+  "steps": [
+   "Ask what you would do last if you worked it out with a number. That is the outside, and what it acts on is the inside.",
+   "Give the inside a name, $u$. Now the outside is a function you know.",
+   "Take the derivative of the outside and leave $u$ in it unchanged. The slope belongs to the number that goes in.",
+   "Multiply by the derivative of the inside, $\\frac{du}{dx}$, because $u$ itself moves faster or slower than $x$.",
+   "If the inside has an inside of its own, do the same there. Then put the expression back for $u$."
+  ],
+  "symbols": [
+   [
+    "$u$",
+    "A name for the inside. It changes when $x$ does. In integration by parts the same letter will be a factor instead.",
+    "Steps 2 to 5"
+   ],
+   [
+    "$f'(g(x))$",
+    "The slope of $f$ at the number $g(x)$. It is not yet the derivative of the whole thing.",
+    "Step 3"
+   ],
+   [
+    "$\\frac{dy}{du}$",
+    "How fast $y$ changes for each step of $u$, while $\\frac{du}{dx}$ is how fast $u$ changes for each step of $x$.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the derivative of $y=\\sqrt{x^2+9}$.",
+   "lines": [
+    [
+     "$u=x^2+9,\\quad y=u^{1/2}$",
+     "The root is done last, so it is the outside."
+    ],
+    [
+     "$\\frac{dy}{du}=\\frac{1}{2\\sqrt u}$",
+     "The power rule for the outside: $\\frac12u^{-1/2}$."
+    ],
+    [
+     "$\\frac{du}{dx}=2x$",
+     "The slope of the inside. The 9 doesn't change."
+    ],
+    [
+     "$\\frac{dy}{dx}=\\frac{1}{2\\sqrt{x^2+9}}\\cdot2x$",
+     "The two rates are multiplied, and $u$ is written out again."
+    ],
+    [
+     "$\\frac{dy}{dx}=\\frac{x}{\\sqrt{x^2+9}}$",
+     "The 2 cancels."
+    ]
+   ],
+   "check": "At $x=4$ this is $\\frac45=0.8$. Between 4 and 4.01 the slope is $\\frac{\\sqrt{25.0801}-5}{0.01}\\approx0.8002$."
+  },
+  "slip": "Forgetting to multiply by the slope of the inside, in step 4. After each derivative ask: was the inside more than a plain $x$? If so, there must be one more factor.",
+  "which": {
+   "q": "How steep is the graph of $y=(x^2-3x+1)^{20}$ at $x=3$?",
+   "not": [
+    "derivative-rules",
+    "substitution"
+   ],
+   "because": "A whole expression sits inside a power, so its own slope has to be a factor. The power rule alone is for a plain $x$, and multiplying out 20 brackets would take all day. Substitution also names the inside, but it is for finding an integral, and here a slope is asked."
+  },
+  "paper": [
+   "Find the derivative of $y=(5x-2)^7$.",
+   "Find the derivative of $y=\\frac{1}{\\sqrt{x^2+1}}$.",
+   "Find all $x < \\frac14$ at which the graph of $y=x^2\\sqrt{1-4x}$ is flat."
+  ]
+ },
+ "trig-exp-derivatives": {
+  "when": "The formula has $\\sin$, $\\cos$, $\\tan$, $e^x$ or $\\ln x$ in it, or $x$ stands in an exponent.",
+  "eq": [
+   "$(\\sin x)'=\\cos x,\\quad(\\cos x)'=-\\sin x$",
+   "$(e^x)'=e^x$",
+   "$(\\ln x)'=\\frac1x\\quad(x>0)$",
+   "$(b^x)'=b^x\\ln b\\quad(b>0)$"
+  ],
+  "say": "The slope of sine is cosine, the slope of cosine is minus sine, and e to the x is its own slope.",
+  "reason": "On the unit circle, a tiny angle $h$ in radians has $\\sin h$ nearly equal to $h$, and $\\cos h$ misses 1 by far less than $h$. We assume this from the picture. So $\\sin(x+h)=\\sin x\\cos h+\\cos x\\sin h$ is nearly $\\sin x+h\\cos x$, and the change divided by $h$ goes to $\\cos x$. Cosine works the same way. For $e^x$, the climb is $e^{x+h}-e^x=e^x(e^h-1)$, and $e$ is exactly the number for which $\\frac{e^h-1}{h}$ goes to 1. For the logarithm, take the derivative of both sides of $e^{\\ln x}=x$ with the chain rule: $x\\cdot(\\ln x)'=1$.",
+  "steps": [
+   "Rewrite first. $2^x$ becomes $e^{x\\ln2}$, and for positive $x$ and $k$ a logarithm like $\\ln(kx)$ splits into $\\ln k+\\ln x$. A sum is easier than something nested.",
+   "Find the operation that is done last. If it is a product or a fraction, start with that rule. For $\\tan x=\\frac{\\sin x}{\\cos x}$ the fraction rule gives $\\frac{1}{\\cos^2x}$.",
+   "Take the derivative of the basic function and leave its inside as it is.",
+   "Multiply by the slope of the inside, as the chain rule says. That is where the 3 in $(e^{3x})'=3e^{3x}$ comes from.",
+   "If $x$ is both in the base and in the exponent, as in $x^x$ with $x>0$, no basic rule fits. Write it as $e^{x\\ln x}$ and go on from there."
+  ],
+  "symbols": [
+   [
+    "$e$",
+    "A fixed number, about 2.718. It is no variable, so $e^2$ alone has the slope 0.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$x$",
+    "An angle in radians in $\\sin x$. With degrees the slope would get an extra factor $\\frac{\\pi}{180}$.",
+    "Step 3"
+   ],
+   [
+    "$\\ln b$",
+    "The logarithm of $b$ to the base $e$. It is just a number, and it is the slope of $b^x$ at 0.",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Find the derivative of $y=x^2e^{-3x}$.",
+   "lines": [
+    [
+     "$y'=2x\\cdot e^{-3x}+x^2\\cdot(e^{-3x})'$",
+     "Two parts are multiplied, so the product rule comes first."
+    ],
+    [
+     "$(e^{-3x})'=-3e^{-3x}$",
+     "$e$ to something is its own slope, times the slope $-3$ of the inside."
+    ],
+    [
+     "$y'=2x\\,e^{-3x}-3x^2e^{-3x}$",
+     "It is put into the first line."
+    ],
+    [
+     "$y'=x\\,e^{-3x}(2-3x)$",
+     "Both terms share $x\\,e^{-3x}$, and factored you can see where the slope is 0."
+    ]
+   ],
+   "check": "At $x=1$ this gives $-e^{-3}\\approx-0.0498$. Between 0.99 and 1.01 the slope of $y$ is also about $-0.0498$."
+  },
+  "slip": "Using the power rule on $e^x$ and writing $x\\,e^{x-1}$, in step 3. Look at where the $x$ is. In the base, as in $x^3$, the power rule fits. In the exponent it never does.",
+  "which": {
+   "q": "After $t$ hours there are $500\\cdot2^{t/3}$ bacteria. How fast is their number growing after 6 hours?",
+   "not": [
+    "derivative-rules",
+    "integral"
+   ],
+   "because": "You want a rate, and the variable is in the exponent. The power rule looks tempting, but it needs a fixed exponent. An integral would add up a rate to get an amount, and here the amount is given and the rate is asked."
+  },
+  "paper": [
+   "Find the derivative of $y=3\\sin x-5\\ln x$ for $x>0$.",
+   "Find the point at which the graph of $y=\\frac{\\ln x}{x^2}$, $x>0$, is flat.",
+   "Find the tangent to $y=x^{\\sin x}$, $x>0$, at $x=\\frac{\\pi}{2}$."
+  ]
+ },
+ "implicit": {
+  "when": "$x$ and $y$ are mixed in one equation and $y$ isn't alone. Or two sizes change with time, one speed is known and the other is asked: a ladder, a balloon, a tank.",
+  "eq": [
+   "$\\frac{d}{dx}\\,y^n=n\\,y^{n-1}\\frac{dy}{dx}$",
+   "$\\frac{d}{dt}\\left(x^2+y^2\\right)=2x\\frac{dx}{dt}+2y\\frac{dy}{dt}$"
+  ],
+  "say": "Take the derivative of both sides, and every time you go through a y, multiply by the slope of y.",
+  "reason": "On a small piece of the curve that isn't upright, $y$ is a smooth function of $x$, even if you can't write its formula. We assume that here. The two sides of the equation are equal all along that piece, so they also change at the same rate. $y$ is the inside of $y^n$, and the chain rule brings out the factor $\\frac{dy}{dx}$. When time runs, $x$ and $y$ both depend on $t$, so each brings out a rate of its own.",
+  "steps": [
+   "Write the equation that ties the sizes together. For a story, draw it and name everything that changes. If a third size comes in, use a fixed ratio, such as similar triangles, to get rid of it. Don't put in numbers that hold only at one moment, because a number has the rate 0.",
+   "Take the derivative of both sides, by $x$ for a slope or by $t$ for a story. That is allowed, because the sides are equal all the time and not just once.",
+   "Each time you meet a $y$, multiply by $\\frac{dy}{dx}$ or $\\frac{dy}{dt}$. For $xy$ use the product rule, because both parts change.",
+   "Now put in the values of the point or the moment. Nothing will be differentiated any more, so they do no harm.",
+   "Bring the terms with the unknown rate to one side, factor it out and divide. If you would divide by 0, this way gives no slope at that point. The tangent may be upright there."
+  ],
+  "symbols": [
+   [
+    "$\\frac{dy}{dx}$",
+    "The slope you are looking for. Treat it as one unknown, like a letter.",
+    "Steps 3 and 5"
+   ],
+   [
+    "$\\frac{d}{dx}$",
+    "An instruction to take the derivative by $x$. It has no $y$ in it, and it is no size.",
+    "Step 2"
+   ],
+   [
+    "$x$",
+    "For a slope, $x$ is the input and its own rate is 1. In a story with time, $x$ depends on $t$ and brings a factor $\\frac{dx}{dt}$.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$t$",
+    "Time. It often doesn't stand in the equation at all, but everything depends on it.",
+    "Step 2, in stories"
+   ]
+  ],
+  "example": {
+   "q": "Find the slope of the curve $x^2+xy+y^2=7$ at the point $(1,2)$.",
+   "lines": [
+    [
+     "$2x+\\left(y+x\\frac{dy}{dx}\\right)+2y\\frac{dy}{dx}=0$",
+     "The derivative of both sides. $xy$ is a product, $y^2$ has $y$ inside, and 7 doesn't change."
+    ],
+    [
+     "$2+\\left(2+\\frac{dy}{dx}\\right)+4\\frac{dy}{dx}=0$",
+     "$x=1$ and $y=2$ are put in, now that the derivative is done."
+    ],
+    [
+     "$5\\frac{dy}{dx}=-4$",
+     "The two terms with the slope are put together, and $2+2$ goes to the other side."
+    ],
+    [
+     "$\\frac{dy}{dx}=-\\frac45$",
+     "Both sides divided by 5."
+    ]
+   ],
+   "check": "$(1,2)$ is on the curve: $1+2+4=7$. If $x$ grows to 1.01, $y$ should be about $2-0.008=1.992$, and then $x^2+xy+y^2\\approx7.0001$, still nearly 7."
+  },
+  "slip": "Putting the numbers of the moment in too early, in step 1. Then a size that moves is treated as if it stood still, and its rate vanishes. If a rate you were given never shows up in your work, this is probably what happened.",
+  "which": {
+   "q": "A ladder 5 m long leans on a wall. Its foot is pulled away from the wall at 1 m each second. How fast is its top sliding down when the foot is 3 m from the wall?",
+   "not": [
+    "curve-shape",
+    "derivative-rules"
+   ],
+   "because": "Two lengths change together, tied by $x^2+y^2=25$, one speed is known and the other is asked. Optimization would look for a largest or smallest size, and here it is one given moment. The plain rules need a formula of $t$ for the height, and you have only an equation with both lengths in it."
+  },
+  "paper": [
+   "Find the slope of $x^3+y^3=9$ at $(1,2)$.",
+   "Find the tangent to the curve $x^2y+y^2=6$ at $(1,2)$.",
+   "Water runs into a cone that stands on its tip, 6 m high and with radius 3 m at the top, at $2\\,\\text{m}^3$ per minute. How fast does the water level rise when the water is 4 m deep?"
+  ]
+ },
+ "curve-shape": {
+  "when": "The words largest, smallest, cheapest or best. Or you are asked where a graph rises, falls or bends, or have to sketch it.",
+  "eq": [
+   "$f'(x)>0\\text{ on a stretch}\\ \\Rightarrow\\ f\\text{ rises there}$",
+   "$f''(x)>0\\text{ on a stretch}\\ \\Rightarrow\\ \\text{the graph bends up there}$",
+   "$f\\text{ has a top or bottom at }c\\text{ inside}\\ \\Rightarrow\\ f'(c)=0\\text{ or }f'(c)\\text{ doesn't exist}$"
+  ],
+  "say": "Where the slope is positive the graph climbs, and at the top of a smooth hill the slope is zero.",
+  "reason": "Stand on the graph, away from its ends. If the slope is positive you can get higher by going right, and if it is negative by going left. So at a top, if there is a slope at all, it can only be 0, and for a bottom it is the same upside down. $f''$ is the slope of the slope: if it is positive, the slopes keep growing and the graph bends up, so a flat place there is a bottom.",
+  "steps": [
+   "For a story, write the size you want to make best as a function of one letter. Use the other facts to get rid of any second letter, and write down which values are allowed.",
+   "Find $f'$ and the places inside where it is 0 or doesn't exist. Only these can be tops or bottoms inside the stretch.",
+   "Find the sign of $f'$ between those places. Plus means that the graph climbs, minus that it falls.",
+   "Read off what happens at each place where the graph has a point and no jump. From climbing to falling is a local top, from falling to climbing a local bottom, and with no change it is neither.",
+   "For the largest or smallest value on a closed stretch without jumps, also work out the values at both ends. An end can win without having the slope 0. Then compare all the values.",
+   "For the bending, look at the sign of $f''$. Where it changes and the graph has a point, that point is an inflection point."
+  ],
+  "symbols": [
+   [
+    "$c$",
+    "A place, an $x$ value where the slope is 0 or missing. The height there is $f(c)$.",
+    "Steps 2 to 5"
+   ],
+   [
+    "$f'$",
+    "The slope of the graph. Its sign says up or down.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$f''$",
+    "The derivative of $f'$. Its sign says how the graph bends, not whether it is high or low.",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "You have 40 m of fence for a rectangular garden along a long wall. The side at the wall needs no fence. How large can the garden be?",
+   "lines": [
+    [
+     "$2x+y=40$",
+     "$x$ is each of the two sides that leave the wall, and $y$ is the side along it. All the fence is used."
+    ],
+    [
+     "$A(x)=x(40-2x),\\quad 0 < x < 20$",
+     "The area is $xy$, and $y=40-2x$ leaves only one letter. Both sides must be longer than 0."
+    ],
+    [
+     "$A'(x)=40-4x$",
+     "The derivative of $40x-2x^2$."
+    ],
+    [
+     "$x=10$",
+     "There the slope is 0. Before it the area grows, after it the area shrinks, so this is the largest one."
+    ],
+    [
+     "$A(10)=10\\cdot20=200$",
+     "The question asks how large, so you go back to the area: 200 square meters."
+    ]
+   ],
+   "check": "Go one meter to either side: $9\\cdot22=198$ and $11\\cdot18=198$. Both are smaller than 200."
+  },
+  "slip": "Forgetting the ends of the stretch, in step 5. If the problem gives you a closed stretch such as $1\\le x\\le5$, your list of values must contain $f(1)$ and $f(5)$.",
+  "which": {
+   "q": "From a square sheet of cardboard, 12 cm on each side, you cut equal squares out of the corners and fold up the rest to make an open box. Which cut gives the box that holds the most?",
+   "not": [
+    "implicit",
+    "integral"
+   ],
+   "because": "The words the most ask for a best value, so you write the volume as a function of the cut and look for the slope 0. Related rates also come as stories with sizes, but there something moves in time. An integral could add up thin slices of a curved solid, and a box needs no more than length times width times height."
+  },
+  "paper": [
+   "Where does $f(x)=x^3-3x^2-9x+5$ rise, where does it fall, and what are its local tops and bottoms?",
+   "Find the largest and the smallest value of $f(x)=x+\\frac4x$ for $1\\le x\\le5$.",
+   "A closed can must hold $500\\,\\text{cm}^3$. Which radius and which height need the least metal?"
+  ]
+ },
+ "lhopital": {
+  "when": "You put the number into a fraction and get $\\frac00$ or $\\frac{\\infty}{\\infty}$, and factoring doesn't help. Forms like $0\\cdot\\infty$ or $1^\\infty$ can be rewritten into one of these.",
+  "eq": [
+   "$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$",
+   "$\\text{only if }f,g\\to0\\text{ or }f,g\\to\\pm\\infty,\\text{ and the new limit exists or is }\\pm\\infty$"
+  ],
+  "say": "If top and bottom both go to zero, or both grow without end, compare their slopes instead, as long as that new limit exists or is infinite.",
+  "reason": "Suppose $f(a)=0$ and $g(a)=0$. Very near $a$ both graphs are almost straight lines, so $f(x)$ is about $f'(a)(x-a)$ and $g(x)$ is about $g'(a)(x-a)$. In the fraction $x-a$ cancels, and the two slopes are left. That picture needs $g'(a)\\ne0$; the general rule and the case $\\frac{\\infty}{\\infty}$ take a longer proof, but they say the same: what counts is how fast each part moves.",
+  "steps": [
+   "Find the limits of the top and of the bottom, each alone. The rule needs $\\frac00$ or $\\frac{\\infty}{\\infty}$. For any other form it gives wrong answers.",
+   "If you have a product or a power instead, make it a fraction: $f\\cdot g=\\frac{f}{1/g}$, and for a power find the limit $L$ of its logarithm first. The answer is then $e^L$.",
+   "Take the derivative of the top and of the bottom separately. You compare two slopes, so this is not the derivative of the fraction.",
+   "Look at the new limit. If it is a number, or infinite, it is also the old limit. If it doesn't exist in any other way, the rule tells you nothing: $\\frac{x+\\sin x}{x}$ goes to 1 as $x\\to\\infty$, but the slopes give $1+\\cos x$, which never settles.",
+   "If the new fraction is again $\\frac00$ or $\\frac{\\infty}{\\infty}$, do it once more. If not, put the number in and stop."
+  ],
+  "symbols": [
+   [
+    "$\\frac00$",
+    "A warning sign and not a number. It says that top and bottom both go to 0.",
+    "Step 1"
+   ],
+   [
+    "$\\frac{f'(x)}{g'(x)}$",
+    "One slope divided by the other. It is not $\\left(\\frac fg\\right)'$.",
+    "Step 3"
+   ],
+   [
+    "$a$",
+    "The place that $x$ moves toward. It may also be $\\infty$, and the functions need derivatives near it, with $g'$ not 0 there.",
+    "Everywhere"
+   ],
+   [
+    "$\\pm\\infty$",
+    "Growing past every number, up or down. If the slopes do that, the first fraction does too.",
+    "Steps 1 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}$.",
+   "lines": [
+    [
+     "$\\frac{1-\\cos0}{0^2}=\\frac00$",
+     "Top and bottom both go to 0, so the rule may be tried."
+    ],
+    [
+     "$\\lim_{x\\to0}\\frac{\\sin x}{2x}$",
+     "Each part got its own derivative."
+    ],
+    [
+     "$\\frac{\\sin0}{2\\cdot0}=\\frac00$",
+     "It is the same form again, so the rule may be tried once more."
+    ],
+    [
+     "$\\lim_{x\\to0}\\frac{\\cos x}{2}=\\frac12$",
+     "Now nothing goes wrong at 0. This limit exists, so all three limits are the same."
+    ]
+   ],
+   "check": "At $x=0.1$ the first fraction is about 0.4996, close to $\\frac12$."
+  },
+  "slip": "Using the fraction rule for derivatives, in step 3. If a $g^2$ appears at the bottom of your work, you took the derivative of the whole fraction. Go back and do top and bottom each alone.",
+  "which": {
+   "q": "Both $\\ln x$ and $\\sqrt x$ grow without end. What does $\\frac{\\ln x}{\\sqrt x}$ do as $x$ gets larger and larger?",
+   "not": [
+    "derivative-rules",
+    "curve-shape"
+   ],
+   "because": "You want to know where a fraction of the form $\\frac{\\infty}{\\infty}$ goes, so you compare how fast top and bottom grow. The rule for the derivative of a fraction would tell you how steep this graph is, which is another question. The shape of the graph tells you where it rises or falls, but falling alone doesn't say which number it heads for."
+  },
+  "paper": [
+   "Find $\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$.",
+   "Find $\\lim_{x\\to0^+}x\\ln x$.",
+   "Find $\\lim_{x\\to\\infty}\\left(1+\\frac2x\\right)^x$."
+  ]
+ },
+ "integral": {
+  "when": "A total is asked for something that keeps changing: a distance from a changing speed, an area under a curve. Or you see a sum with $\\sum$ and a limit, or only a table of values.",
+  "eq": [
+   "$\\int_a^bf(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}f(x_i)\\,\\Delta x$",
+   "$\\Delta x=\\frac{b-a}{n},\\quad x_i=a+i\\,\\Delta x$"
+  ],
+  "say": "Cut the stretch into thin strips, add up height times width, and see what the total heads for as the strips get thinner.",
+  "reason": "If the height were always the same, the area would be height times width. A curve without jumps changes its height, but across a very thin strip it changes very little, so a rectangle nearly fits. For a rising curve, the rectangles from the left ends are too small and those from the right ends too large. The two totals differ by $(f(b)-f(a))\\,\\Delta x$, and that goes to 0, so both close in on one number: the area. For any other curve without jumps the totals settle too, and we assume that here.",
+  "steps": [
+   "Cut the stretch from $a$ to $b$ into $n$ equal parts, each $\\Delta x=\\frac{b-a}{n}$ wide.",
+   "Write down where each strip ends: $x_i=a+i\\,\\Delta x$. You start at $a$ and take $i$ steps.",
+   "Multiply each height $f(x_i)$ by the width and add. Where $f$ is negative, the strip counts as minus.",
+   "Bring everything without an $i$ in front of the $\\sum$. During the adding, $n$ stands still and only $i$ runs. Then use a sum you know, such as $\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}$.",
+   "Let $n$ grow without end. The strips become endlessly thin, and what the total heads for is the integral. With only a table of values you stop at step 3, and you have an estimate."
+  ],
+  "symbols": [
+   [
+    "$i$",
+    "Counts the strips: 1, 2, 3 up to $n$. It isn't the $i$ with $i^2=-1$.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$n$",
+    "How many strips there are. It stands still while you add, and only then it grows.",
+    "Steps 1, 4 and 5"
+   ],
+   [
+    "$a,\\ b$",
+    "The left and the right end of the stretch.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$dx$",
+    "The trace of the width $\\Delta x$ after the limit. It also says which letter runs from $a$ to $b$.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\int_0^3 2x\\,dx$ with sums only.",
+   "lines": [
+    [
+     "$\\Delta x=\\frac3n,\\quad x_i=\\frac{3i}{n}$",
+     "The stretch from 0 to 3 in $n$ equal parts, and the right end of each part."
+    ],
+    [
+     "$\\sum_{i=1}^{n}2\\cdot\\frac{3i}{n}\\cdot\\frac3n$",
+     "Height times width for each strip, all added."
+    ],
+    [
+     "$\\frac{18}{n^2}\\sum_{i=1}^{n}i$",
+     "Everything without $i$ is the same in every strip, so it goes in front."
+    ],
+    [
+     "$\\frac{18}{n^2}\\cdot\\frac{n(n+1)}{2}$",
+     "The sum of the numbers from 1 to $n$."
+    ],
+    [
+     "$9\\left(1+\\frac1n\\right)$",
+     "The $n$ is canceled: $\\frac{n+1}{n}=1+\\frac1n$."
+    ],
+    [
+     "$9$",
+     "As $n$ grows, $\\frac1n$ goes to 0."
+    ]
+   ],
+   "check": "The area under $y=2x$ from 0 to 3 is a triangle with base 3 and height 6, and $\\frac12\\cdot3\\cdot6=9$."
+  },
+  "slip": "Forgetting the start $a$ and writing $x_i=i\\,\\Delta x$, in step 2. Test it with $i=n$: the last right end must come out as $b$.",
+  "which": {
+   "q": "A bike's speed was read once each second: 0, 4, 7, 9 and 10 meters per second, from $t=0$ to $t=4$. About how far did it go in these 4 seconds?",
+   "not": [
+    "derivative",
+    "ftc"
+   ],
+   "because": "A distance is a total of speed times time, and with a table you can add strips of one second each. The derivative of the speed would tell how quickly the bike sped up. The fundamental theorem needs a function whose slope is the speed, and there is no formula here to find it from."
+  },
+  "paper": [
+   "Estimate $\\int_1^3x^2\\,dx$ with four rectangles of the same width, each as high as the curve at its right end. Is your number too large or too small?",
+   "Write $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\frac1n\\sqrt{\\frac in}$ as an integral. You don't have to work it out.",
+   "Find $\\int_1^3x^2\\,dx$ exactly as a limit of sums. You may use $\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}$ and $\\sum_{i=1}^{n}i^2=\\frac{n(n+1)(2n+1)}{6}$."
+  ]
+ },
+ "ftc": {
+  "when": "You want the number behind an integral from $a$ to $b$ and know a function with that slope. Or a rate is given and the total change is asked. Or you need the derivative of an integral whose end moves.",
+  "eq": [
+   "$\\frac{d}{dx}\\int_a^xf(t)\\,dt=f(x)$",
+   "$\\int_a^bf(x)\\,dx=F(b)-F(a),\\quad F'=f$",
+   "$f\\text{ continuous on the whole stretch}$"
+  ],
+  "say": "The area under a rate is the total change, so you only have to compare the end with the start.",
+  "reason": "Let $A(x)$ be the area from $a$ up to a moving edge $x$. If the edge moves by $h$, a strip of width $h$ and height about $f(x)$ is added, so the area grows at the rate $f(x)$: $A'=f$. If $F$ also has the slope $f$, then $F-A$ has the slope 0 everywhere, so it stays the same number. $A(a)=0$, so that number is $F(a)$, and the area up to $b$ is $F(b)-F(a)$.",
+  "steps": [
+   "See which half you need. A moving end and a derivative in front is the first line. Two fixed ends is the second.",
+   "Check that $f$ is continuous from one end to the other. If it shoots up to infinity in between, the thin strip in the reason has no height, and the theorem doesn't hold.",
+   "For two fixed ends, find $F$ with the slope $f$ by reading the derivative rules backward. For $n\\ne-1$, $x^n$ comes from $\\frac{x^{n+1}}{n+1}$. Take the derivative of $F$ to be sure.",
+   "Work out $F$ at the upper end minus $F$ at the lower end. You need no $+C$, because it would cancel.",
+   "For a moving end such as $x^2$, put it into $f$ and multiply by its own slope. The chain rule says so, because the edge now moves at that speed. If the lower end is the one that moves, the sign turns, because moving it to the right takes area away."
+  ],
+  "symbols": [
+   [
+    "$t$",
+    "A placeholder that runs from $a$ to $x$. Any letter would do, and it is gone from the answer. It needn't be time.",
+    "Steps 1 and 5"
+   ],
+   [
+    "$x$",
+    "In the first line it is the moving edge. In the second line it is only the letter that runs from $a$ to $b$.",
+    "Step 1"
+   ],
+   [
+    "$F$",
+    "An antiderivative, a function whose slope is $f$. Capital and small letter are two different functions.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$C$",
+    "Any fixed number. $F+C$ has the same slope as $F$, so without ends you write $+C$. Here it cancels.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "$G(x)=\\int_1^{x^2}\\sqrt{1+t^3}\\,dt$. Find $G'(x)$.",
+   "lines": [
+    [
+     "$u=x^2,\\quad G=\\int_1^u\\sqrt{1+t^3}\\,dt$",
+     "The end isn't a plain $x$, so it gets a name. $\\sqrt{1+t^3}$ is continuous here, because $x^2$ is never negative."
+    ],
+    [
+     "$\\frac{dG}{du}=\\sqrt{1+u^3}$",
+     "The area grows at the rate of the height at its edge $u$. You never have to find the area."
+    ],
+    [
+     "$\\frac{du}{dx}=2x$",
+     "The edge itself moves $2x$ times as fast as $x$."
+    ],
+    [
+     "$G'(x)=2x\\sqrt{1+x^6}$",
+     "The chain rule multiplies the two rates, and $u^3=(x^2)^3=x^6$."
+    ]
+   ],
+   "check": "At $x=1$ this gives $2\\sqrt2\\approx2.83$. From $x=1$ to 1.01 the edge moves by 0.0201 at a height of about 1.42 or 1.43, and that adds about 0.0286, so roughly 2.86 for each unit of $x$."
+  },
+  "slip": "Leaving out the lower end because it is 0, in step 4. $\\int_0^1e^x\\,dx$ is not $e$: $F(0)=e^0$ is 1, so it is $e-1$. Always write down both values before you subtract.",
+  "which": {
+   "q": "Water flows into a tank at $6t+2$ liters per minute, where $t$ is in minutes. How much water comes in between $t=1$ and $t=4$?",
+   "not": [
+    "derivative-rules",
+    "substitution"
+   ],
+   "because": "A rate is given and the total change is asked, so you need a function with the slope $6t+2$ and its values at 4 and at 1. The derivative of $6t+2$ would only tell how fast the flow itself changes. Substitution is for an integral with one function inside another, and here nothing is nested."
+  },
+  "paper": [
+   "Work out $\\int_1^4\\left(3\\sqrt x-2\\right)dx$.",
+   "Find $\\frac{d}{dx}\\int_x^3e^{t^2}\\,dt$. Look closely at which end moves.",
+   "$A(x)=\\int_0^x(t^2-4t+3)\\,dt$ for $x\\ge0$. Look at the sign of each new strip: where does $A$ rise, where does it fall, and what is its value at its local top?"
+  ]
+ },
+ "substitution": {
+  "when": "Inside the integral one function sits in another, and the slope of the inside stands there as a factor, perhaps with a wrong number in front.",
+  "eq": [
+   "$\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$",
+   "$\\int_a^bf(g(x))\\,g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du$"
+  ],
+  "say": "Give the inside a name, swap its slope times d x for d u, and the integral becomes a simpler one.",
+  "reason": "If $F'=f$, the chain rule says that $F(g(x))$ has the slope $f(g(x))\\cdot g'(x)$. Read it backward: whenever you see something of that form, $F(g(x))$ is what it came from. Writing $u$ for $g(x)$ and $du$ for $g'(x)\\,dx$ is a short way to do this without holding it all in your head.",
+  "steps": [
+   "Choose an inside whose slope also stands in the integral. Without that slope there is nothing that can become $du$.",
+   "Write $u=g(x)$ and $du=g'(x)\\,dx$. The width $dx$ has to be swapped too, because $u$ moves faster or slower than $x$.",
+   "Swap everything. If only a number is missing, bring it in front, as $\\frac14$ for $4x$. Do that only with numbers. If an $x$ is left over, write it with $u$ or choose another inside.",
+   "If there are ends, change them as well: $g(a)$ and $g(b)$. They are places on the $u$ line now.",
+   "Integrate in $u$. With ends, put in the new ends. Without ends, put $g(x)$ back for $u$ and add $+C$."
+  ],
+  "symbols": [
+   [
+    "$u$",
+    "The name of the inside. In integration by parts, the same letter means one factor of a product.",
+    "Steps 2 to 5"
+   ],
+   [
+    "$du$",
+    "The small change of $u$. It is $g'(x)$ times $dx$, not just another way to write $dx$.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$a,\\ b$",
+    "The ends for $x$. The ends for $u$ are $g(a)$ and $g(b)$.",
+    "Step 4"
+   ],
+   [
+    "$C$",
+    "Any fixed number, because adding one doesn't change a slope. You need it only when there are no ends.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Work out $\\int_0^2x\\sqrt{2x^2+1}\\,dx$.",
+   "lines": [
+    [
+     "$u=2x^2+1,\\quad du=4x\\,dx$",
+     "The inside of the root has the slope $4x$, and an $x$ is there. Only the 4 is missing."
+    ],
+    [
+     "$\\frac14\\int_0^24x\\sqrt{2x^2+1}\\,dx$",
+     "Times 4 inside and times $\\frac14$ in front, so nothing has changed."
+    ],
+    [
+     "$\\frac14\\int_1^9\\sqrt u\\,du$",
+     "$4x\\,dx$ is $du$. For $x=0$ the inside is 1, for $x=2$ it is 9."
+    ],
+    [
+     "$\\frac14\\cdot\\frac23\\left(9^{3/2}-1^{3/2}\\right)$",
+     "$\\frac23u^{3/2}$ has the slope $\\sqrt u$, and the ends are already the ones for $u$."
+    ],
+    [
+     "$\\frac16(27-1)=\\frac{13}{3}$",
+     "$9^{3/2}$ is $3^3=27$."
+    ]
+   ],
+   "check": "Take the derivative of $\\frac16(2x^2+1)^{3/2}$: it is $\\frac16\\cdot\\frac32\\cdot4x\\sqrt{2x^2+1}=x\\sqrt{2x^2+1}$, what you started with."
+  },
+  "slip": "Keeping the old ends after changing to $u$, in step 4. Write the letter next to them, $x=0$ and $x=2$. Then you see that they don't belong to an integral with $du$.",
+  "which": {
+   "q": "Find all functions whose slope is $\\frac{(\\ln x)^3}{x}$, for $x>0$.",
+   "not": [
+    "chain-rule",
+    "trig-exp-derivatives"
+   ],
+   "because": "You have the slope and want the function, and $\\frac1x$ is just the slope of the inside $\\ln x$. The chain rule and the derivatives of logarithms are used here too, but they go the other way, from a function to its slope. If you took a derivative of this expression, you would get further away from the answer."
+  },
+  "paper": [
+   "Find $\\int x^2(x^3+5)^4\\,dx$.",
+   "Work out $\\int_0^{\\pi/2}\\frac{\\cos x}{1+\\sin x}\\,dx$.",
+   "Find $\\int x\\sqrt{x+1}\\,dx$. After you name the inside, an $x$ is left over, and you have to write it with $u$ too."
+  ]
+ }
+}

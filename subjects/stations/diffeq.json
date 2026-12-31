@@ -1,0 +1,807 @@
+{
+ "slope-fields": {
+  "when": "You are asked to sketch solutions, to estimate a value without a formula, or to check whether a given function solves an equation such as $y'=f(x,y)$.",
+  "eq": [
+   "$y'=f(x,y)$",
+   "$y_{n+1}=y_n+h\\,f(x_n,y_n)$"
+  ],
+  "say": "The equation tells you the slope at every point, and a solution is a curve that has the right slope everywhere it goes.",
+  "reason": "The equation $y'=f(x,y)$ doesn't tell you $y$. It tells you which slope a solution must have if it passes through a point. Seen from very close, a smooth curve looks like a short straight line with that slope, so each little line in the field is a tiny piece of a solution. If $f$ and its slope in $y$ are continuous, exactly one solution goes through each point, so two solutions can't cross. That is a theorem which we use here without proof.",
+  "steps": [
+   "Get $y'$ alone on one side. Then the other side is a machine that gives a slope for each point.",
+   "To draw, put in points and draw a short line with that slope at each. Begin where the slope is 0, because those points show you the shape quickly.",
+   "To follow one solution, start at the given point and go along the little lines. The start picks one curve out of the whole family.",
+   "To estimate a value, take small steps: new height is old height plus step times slope. This is a tangent line used again and again, so smaller steps are more exact.",
+   "To check a formula, put it into both sides on its own. The left side needs its derivative, the right side needs the formula itself, and they must agree for every $x$."
+  ],
+  "symbols": [
+   [
+    "$y$",
+    "In $f(x,y)$ it is a coordinate, any height. In a solution $y(x)$ it is a function, one height for each $x$.",
+    "Steps 2 and 5"
+   ],
+   [
+    "$f(x,y)$",
+    "The slope at the point $(x,y)$. It is not the height of the curve.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$h$",
+    "The width of one step to the right.",
+    "Step 4"
+   ],
+   [
+    "$C$",
+    "The number that names one curve in the family. The starting point decides it.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Show that $y=x+1+Ce^x$ solves $y'=y-x$ for each $C$. Then find the solution through $(0,2)$.",
+   "lines": [
+    [
+     "$y'=1+Ce^x$",
+     "The left side: the derivative of the given formula."
+    ],
+    [
+     "$y-x=(x+1+Ce^x)-x=1+Ce^x$",
+     "The right side: the formula put in for $y$. It is the same for every $x$, so the formula is a solution."
+    ],
+    [
+     "$2=0+1+Ce^0=1+C$",
+     "The curve must go through $(0,2)$, so put in $x=0$ and $y=2$."
+    ],
+    [
+     "$C=1$, so $y=x+1+e^x$",
+     "One curve out of the family."
+    ]
+   ],
+   "check": "The field has the slope $2-0=2$ at $(0,2)$. Our solution has $y'(0)=1+e^0=2$. They fit."
+  },
+  "slip": "In step 5 people put the formula into only one side, or leave the letter $y$ standing on the right. Notice it when your last line still has a $y$ in it: both sides should be written in $x$ alone.",
+  "which": {
+   "q": "For $y'=x^2+y^2$ nobody can write the solution with the usual functions. One solution goes through $(0,1)$. About how high is it at $x=0.2$?",
+   "not": [
+    "first-order-linear",
+    "equilibria"
+   ],
+   "because": "No formula is wanted, only a value, and the equation tells the slope at every point, so you can follow the slopes in small steps. It isn't linear, because $y$ is squared. And there is no height where it could rest for all $x$, because the right side also has $x$ in it."
+  },
+  "paper": [
+   "Draw the slope field of $y'=x$ at the points with $x=-2,-1,0,1,2$ and $y=-1,0,1$. Sketch the solution through $(0,-1)$.",
+   "Which $r$ make $y=x^r$ a solution of $x^2y''-4xy'+6y=0$ for $x\\gt0$?",
+   "$y'=x+y$ and $y(0)=1$. Estimate $y(0.4)$ with the step $0.2$ and then with the step $0.1$. Compare with $y=2e^x-x-1$, and explain why both estimates are too low."
+  ]
+ },
+ "first-order-linear": {
+  "when": "There is $y'$ and $y$, both only to the first power, and they are not multiplied by each other, while $x$ may appear in any form. Tanks with salt water often give one.",
+  "eq": [
+   "$y'+p(x)y=q(x)$",
+   "$\\mu=e^{\\int p(x)\\,dx}$",
+   "$(\\mu y)'=\\mu q$"
+  ],
+  "say": "Multiply by a well chosen function, so that the left side becomes the derivative of one product. Then integrate.",
+  "reason": "The product rule says $(\\mu y)'=\\mu y'+\\mu'y$, and your left side multiplied by $\\mu$ is $\\mu y'+\\mu p\\,y$. The two are the same if $\\mu'=p\\mu$, so $\\mu$ must be a function whose derivative is $p$ times itself, and by the chain rule $e^{\\int p\\,dx}$ is exactly that. So $\\mu$ is the one thing that makes your left side a finished product rule. It is never 0, so multiplying by it changes no solution.",
+  "steps": [
+   "Divide until $y'$ stands alone, with a 1 in front. The product rule only fits when the first term is plain $\\mu y'$. Work where you don't divide by 0.",
+   "Read off $p(x)$ with its sign and work out $\\mu=e^{\\int p\\,dx}$. You need no constant here, because it would only multiply the whole equation by a number.",
+   "Multiply every term by $\\mu$ and write the left side as $(\\mu y)'$. This was the aim of choosing $\\mu$, so check it with the product rule.",
+   "Integrate both sides and write $+C$ now. The integral undoes the derivative on the left.",
+   "Divide by $\\mu$, also the $C$. Then use the starting value to find $C$."
+  ],
+  "symbols": [
+   [
+    "$\\mu$",
+    "Here a helper function that you multiply by. In physics $\\mu$ is a friction number, in statistics a mean.",
+    "Steps 2 to 5"
+   ],
+   [
+    "$p(x)$",
+    "What stands in front of $y$, with its sign, after $y'$ is alone. It may be a plain number.",
+    "Step 2"
+   ],
+   [
+    "$q(x)$",
+    "Everything without $y$, on the other side. It must get the factor $\\mu$ too.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$C$",
+    "The constant from step 4. After you divide by $\\mu$ it is no longer a plain number added at the end.",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "Solve $y'+\\frac2xy=4x$ for $x\\gt0$, with $y(1)=3$.",
+   "lines": [
+    [
+     "$\\mu=e^{\\int\\frac2x\\,dx}=e^{2\\ln x}=x^2$",
+     "$p=\\frac2x$, and $e^{2\\ln x}=(e^{\\ln x})^2$."
+    ],
+    [
+     "$x^2y'+2xy=4x^3$",
+     "Every term multiplied by $x^2$. It is never 0 for $x\\gt0$."
+    ],
+    [
+     "$(x^2y)'=4x^3$",
+     "The left side is the product rule for $x^2$ times $y$."
+    ],
+    [
+     "$x^2y=x^4+C$",
+     "Both sides integrated, with the constant right away."
+    ],
+    [
+     "$1\\cdot3=1+C$, so $C=2$",
+     "Put in $x=1$ and $y=3$."
+    ],
+    [
+     "$y=x^2+\\frac2{x^2}$",
+     "Divided by $x^2$, and the constant was divided too."
+    ]
+   ],
+   "check": "$y'=2x-\\frac4{x^3}$ and $\\frac2xy=2x+\\frac4{x^3}$. Together they give $4x$, and $y(1)=1+2=3$."
+  },
+  "slip": "In step 5 people add $C$ only at the very end, after dividing by $\\mu$. Notice it by putting the answer back. In the example you would get $y=x^2+C$, and then $\\frac2xC$ is left over on the left side.",
+  "which": {
+   "q": "A tank holds 100 litres of clean water. Salt water with 0.2 kg per litre flows in at 5 litres a minute, and the well stirred mix flows out at 3 litres a minute. How much salt is in the tank after $t$ minutes?",
+   "not": [
+    "equilibria",
+    "exact-equations"
+   ],
+   "because": "With $S$ for the salt you get $S'=1-\\frac{3S}{100+2t}$: $S'$ and $S$ to the first power, with $t$ in front of $S$. Equilibria need a right side without $t$, and here the amount of water keeps growing. As it stands the equation isn't exact either: the slopes in $S$ and $t$ don't match until you have multiplied."
+  },
+  "paper": [
+   "Solve $y'-4y=8$ with $y(0)=1$.",
+   "Solve $xy'+3y=x^2$ for $x\\gt0$, with $y(1)=1$.",
+   "Solve $y'\\cos x+y\\sin x=\\cos^3x$ for $-\\frac\\pi2\\lt x\\lt\\frac\\pi2$, with $y(0)=2$."
+  ]
+ },
+ "equilibria": {
+  "when": "The right side has only $y$ in it, no $x$ or $t$, and the question is about the long run: does it settle, grow, die out, come back after a push?",
+  "eq": [
+   "$y'=f(y)$",
+   "$f(y^*)=0$",
+   "$f'(y^*)\\lt0\\ \\Rightarrow\\ \\text{stable}$",
+   "$f'(y^*)\\gt0\\ \\Rightarrow\\ \\text{unstable}$"
+  ],
+  "say": "Find the heights where nothing changes, then look whether the sides next to them push you back or away.",
+  "reason": "If $f(y^*)=0$, then staying at $y^*$ for ever has the slope 0, just as the equation asks, so standing still is a solution. Now move a little away: if $f$ is negative just above, $y$ falls back, and if $f$ is positive just below, $y$ rises back. So $y^*$ is stable when $f$ goes from plus to minus as $y$ grows, and $f'(y^*)\\lt0$ makes sure of that. If $f'$ is continuous, no other solution can cross the line $y=y^*$, because only one solution goes through each point.",
+  "steps": [
+   "Check that the right side has no $t$ in it. Only then is the push at a height always the same, and a drawing of one line tells everything.",
+   "Solve $f(y)=0$, best by factoring. These are the heights where $y'$ is 0 and nothing moves.",
+   "Mark them on an upright line and test the sign of $f$ at one number in each gap. In a gap a continuous $f$ can't change its sign, so one test is enough.",
+   "Draw an arrow up where $f\\gt0$ and down where $f\\lt0$, because $f$ is the speed of $y$.",
+   "Read it: arrows from both sides toward it mean stable, both away mean unstable, one of each means half stable. Then find the gap where your start lies and follow its arrow."
+  ],
+  "symbols": [
+   [
+    "$y^*$",
+    "A height where $y$ can stand still. It is one number, and also a constant solution.",
+    "Step 2"
+   ],
+   [
+    "$y'$ and $f'$",
+    "$y'$ is how fast $y$ changes in time. $f'(y)$ is how $f$ changes when the height $y$ changes. They are two different derivatives.",
+    "Steps 2 and 5"
+   ],
+   [
+    "$f(y)$",
+    "The speed of $y$ at that height. Its sign is the direction of the arrow.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "A lake has $P$ tonnes of fish. They grow and are caught by the rule $P'=P(6-P)-5$. Which amounts stay the same, and which of them last?",
+   "lines": [
+    [
+     "$-P^2+6P-5=0$",
+     "The amount stands still when $P'=0$."
+    ],
+    [
+     "$-(P-1)(P-5)=0$, so $P=1$ or $P=5$",
+     "Factored, because a product is 0 only if a factor is."
+    ],
+    [
+     "$P=\\frac12$: $-\\frac94$, $\\quad P=3$: $4$, $\\quad P=6$: $-5$",
+     "One test number in each gap gives the sign of $P'$ there."
+    ],
+    [
+     "Falls below 1, rises between 1 and 5, falls above 5",
+     "Minus means down, plus means up."
+    ],
+    [
+     "5 is stable, 1 is unstable",
+     "The arrows point toward 5 from both sides and away from 1."
+    ]
+   ],
+   "check": "Use the slope of $f(P)=-P^2+6P-5$, which is $6-2P$. At 1 it is $4$, so unstable. At 5 it is $-4$, so stable. Both ways agree."
+  },
+  "slip": "In step 2 people put $y=0$ in place of $y'=0$ and find the value of $f(0)$. Notice it by asking your answer to stand still: put your height into $f$, and it must give 0.",
+  "which": {
+   "q": "$y'=(y-2)(5-y)e^y$ and $y(0)=3$. Which number does $y$ get close to after a very long time?",
+   "not": [
+    "first-order-linear",
+    "linear-systems"
+   ],
+   "because": "Only $y$ stands on the right, and only the long run is wanted, so signs are enough. It isn't linear, because $y$ is multiplied by itself and stands in the exponent. A system needs two or more quantities that change each other, and here there is one."
+  },
+  "paper": [
+   "Find the equilibria of $y'=y^2-3y$ and say which ones are stable.",
+   "Do the same for $y'=y^2(4-y)$. One of them is half stable. Sketch solutions that start at $-1$, $1$ and $6$.",
+   "In a lake $P'=P(8-P)-H$, where $H\\ge0$ is the catch. Find the equilibria for each $H$. What is the largest catch at which fish can last, and what happens above it?"
+  ]
+ },
+ "exact-equations": {
+  "when": "The equation can be written as $M\\,dx+N\\,dy=0$ with $x$ and $y$ mixed in both parts, and it doesn't separate. The answer may stay an equation in $x$ and $y$.",
+  "eq": [
+   "$M(x,y)\\,dx+N(x,y)\\,dy=0$",
+   "$M_y=N_x$",
+   "$F_x=M,\\quad F_y=N,\\quad F(x,y)=c$"
+  ],
+  "say": "The equation says that one hidden function doesn't change as you walk along a solution, so solutions are its level curves.",
+  "reason": "Take any smooth $F(x,y)$ and walk a small step along a curve where $F$ stays constant: the change $F_x\\,dx+F_y\\,dy$ must be 0. So if $M$ is $F_x$ and $N$ is $F_y$, your equation only says that $F$ doesn't change, and the answer is $F(x,y)=c$. For the test, remember that mixed derivatives agree: $M_y=F_{xy}$ and $N_x=F_{yx}$, so they must be equal. On a region without holes this is also enough for $F$ to exist.",
+  "steps": [
+   "Write it as $M\\,dx+N\\,dy=0$ with everything on one side. Signs belong to $M$ and $N$, so moving a term later would spoil the test.",
+   "Test $M_y=N_x$. If they differ, there is no such $F$, and looking for it is wasted time.",
+   "Integrate $M$ over $x$ with $y$ held still. Write $+g(y)$ and not $+C$, because anything with only $y$ in it has $x$ slope 0 and would be lost.",
+   "Take the $y$ slope of what you have and set it equal to $N$. All $x$ must cancel, and $g'(y)$ is left.",
+   "Integrate $g'$ to find $g$, and write $F(x,y)=c$. A starting point gives $c$."
+  ],
+  "symbols": [
+   [
+    "$F$",
+    "The hidden function of two letters that stays constant. In a line integral $F$ is a field, and here that field would be $(M,N)$.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$g(y)$",
+    "The part of $F$ that the $x$ integral can't see. It does the job of the constant of integration.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$M_y$",
+    "The slope of $M$ in $y$. Notice the cross: $M$ stands with $dx$ and is differentiated by $y$.",
+    "Step 2"
+   ],
+   [
+    "$c$",
+    "The height of the level curve. Each solution has its own.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Solve $(2xy+3)\\,dx+(x^2-2y)\\,dy=0$ with $y(1)=2$.",
+   "lines": [
+    [
+     "$M_y=2x$ and $N_x=2x$",
+     "They agree, so a function $F$ exists."
+    ],
+    [
+     "$F=x^2y+3x+g(y)$",
+     "$M=2xy+3$ integrated over $x$, with $y$ held still."
+    ],
+    [
+     "$x^2+g'(y)=x^2-2y$",
+     "The $y$ slope of $F$ must be $N$."
+    ],
+    [
+     "$g'(y)=-2y$, so $g(y)=-y^2$",
+     "$x^2$ cancels, as it must. No constant is needed, because $c$ will hold it."
+    ],
+    [
+     "$x^2y+3x-y^2=c$",
+     "Along a solution $F$ stays constant."
+    ],
+    [
+     "$2+3-4=1$, so $x^2y+3x-y^2=1$",
+     "Put in $x=1$ and $y=2$ to find $c$."
+    ]
+   ],
+   "check": "Differentiate the answer along a curve $y(x)$: $2xy+x^2y'+3-2yy'=0$. That is the equation you began with, divided by $dx$."
+  },
+  "slip": "In step 4 people integrate $M$ and $N$ separately and add the results, so a shared term such as $x^2y$ gets counted twice. Notice it by taking the $y$ slope of your $F$: it must be $N$ exactly.",
+  "which": {
+   "q": "Find the curves $y(x)$ with $(y\\cos x+2xe^y)+(\\sin x+x^2e^y-1)\\,y'=0$.",
+   "not": [
+    "first-order-linear",
+    "equilibria"
+   ],
+   "because": "$x$ and $y$ are mixed in both parts, and the test holds: $\\cos x+2xe^y$ comes out both times. It isn't linear, because $y$ stands in an exponent. Equilibria need a right side with $y$ alone, and here $x$ is everywhere."
+  },
+  "paper": [
+   "Test and solve $(3x^2+y)\\,dx+(x+4y)\\,dy=0$.",
+   "Solve $(e^x\\sin y+2x)\\,dx+(e^x\\cos y-3y^2)\\,dy=0$ with $y(0)=\\pi$.",
+   "Show that $(3xy+y^2)\\,dx+(x^2+xy)\\,dy=0$ is not exact. Multiply it by $x$, test again, and solve it for $x\\gt0$."
+  ]
+ },
+ "second-order": {
+  "when": "There is a $y''$, the numbers in front of $y''$, $y'$ and $y$ are constant, and the right side is 0. Springs and circuits that are left alone look like this.",
+  "eq": [
+   "$ay''+by'+cy=0$",
+   "$ar^2+br+c=0$",
+   "$y=C_1e^{r_1x}+C_2e^{r_2x}$",
+   "$r=p\\pm qi:\\ y=e^{px}(C_1\\cos qx+C_2\\sin qx)$"
+  ],
+  "say": "Try an exponential. The equation becomes a quadratic, and its roots tell you the two basic solutions.",
+  "reason": "You need a function whose derivatives are just multiples of itself, so that three terms can cancel for every $x$, and $e^{rx}$ does this: each derivative only brings down another $r$. Put it in and you get $(ar^2+br+c)e^{rx}=0$, and since $e^{rx}$ is never 0, the bracket must be 0. Derivatives respect sums and number factors, so any mix of two solutions is again a solution. You need two free numbers because a start has two facts: where it is and how fast it moves.",
+  "steps": [
+   "Check that the coefficients are constant and that the right side is 0. Only then do all terms keep the same factor $e^{rx}$.",
+   "Write $ar^2+br+c=0$ and solve it. Each derivative has become one power of $r$.",
+   "Two different real roots: use $e^{r_1x}$ and $e^{r_2x}$. Complex roots $p\\pm qi$: use $e^{px}\\cos qx$ and $e^{px}\\sin qx$, which are the real waves inside $e^{(p\\pm qi)x}$.",
+   "One double root $r$: use $e^{rx}$ and $xe^{rx}$. If you put in $xe^{rx}$, a leftover $(2ar+b)e^{rx}$ appears, and at a double root $2ar+b$ is 0.",
+   "Write the mix with $C_1$ and $C_2$, differentiate it, and only then put in the start. Two facts give two equations for the two numbers."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "The number in the exponent, a rate of growth. It is not a radius.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$a,b,c$",
+    "The numbers in front of $y''$, $y'$ and $y$. A missing term has the number 0.",
+    "Steps 1 and 2"
+   ],
+   [
+    "$p$ and $q$",
+    "$p$ is the real part and says how fast the wave grows or fades. $q$ says how fast it swings. In first-order equations $p(x)$ and $q(x)$ were something else.",
+    "Step 3"
+   ],
+   [
+    "$C_1,C_2$",
+    "Two free numbers. The start decides them.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Solve $y''+2y'+5y=0$ with $y(0)=0$ and $y'(0)=6$.",
+   "lines": [
+    [
+     "$r^2+2r+5=0$",
+     "Put in $e^{rx}$ and divided by it."
+    ],
+    [
+     "$r=\\frac{-2\\pm\\sqrt{4-20}}2=-1\\pm2i$",
+     "The quadratic formula, with $\\sqrt{-16}=4i$."
+    ],
+    [
+     "$y=e^{-x}(C_1\\cos2x+C_2\\sin2x)$",
+     "Complex roots give waves. $p=-1$ makes them fade, $q=2$ makes them swing."
+    ],
+    [
+     "$0=C_1$, so $y=C_2e^{-x}\\sin2x$",
+     "$y(0)=0$, where $\\cos0=1$ and $\\sin0=0$."
+    ],
+    [
+     "$y'=C_2e^{-x}(2\\cos2x-\\sin2x)$",
+     "The product rule, needed for the second fact."
+    ],
+    [
+     "$6=2C_2$, so $y=3e^{-x}\\sin2x$",
+     "Put in $x=0$."
+    ]
+   ],
+   "check": "$y'=e^{-x}(6\\cos2x-3\\sin2x)$ and $y''=e^{-x}(-12\\cos2x-9\\sin2x)$. In $y''+2y'+5y$ the cosines give $-12+12=0$ and the sines $-9-6+15=0$."
+  },
+  "slip": "In step 4 a double root is used only once, $y=Ce^{rx}$, or written twice. Notice it by counting: you need two free numbers, and $C_1e^{rx}+C_2e^{rx}$ is really only one.",
+  "which": {
+   "q": "A door with a damper closes by the rule $\\theta''+5\\theta'+4\\theta=0$. It is let go from rest at $\\theta=1$. Does it swing through the closed position $\\theta=0$?",
+   "not": [
+    "forced",
+    "equilibria"
+   ],
+   "because": "There is a second derivative and the right side is 0, so the roots of the quadratic give the two basic solutions, and the start gives their mix. Together they tell whether $\\theta$ ever reaches 0. Forcing needs a push from outside on the right side. Equilibria say where the door ends up, but not if it passes through on the way."
+  },
+  "paper": [
+   "Solve $y''-y'-12y=0$ with $y(0)=1$ and $y'(0)=4$.",
+   "Solve $y''+6y'+9y=0$ with $y(0)=2$ and $y'(0)=-1$.",
+   "For $x''+cx'+25x=0$ and $c\\ge0$, find for which $c$ the solutions swing and for which they don't. Then solve it for $c=6$, $x(0)=1$, $x'(0)=0$."
+  ]
+ },
+ "forced": {
+  "when": "A second-order equation has something on the right side: a push, a voltage, a shaking floor. The words steady state, resonance or driven are clear signs.",
+  "eq": [
+   "$ay''+by'+cy=f(t)$",
+   "$y=y_h+y_p$",
+   "$y''+\\omega^2y=F_0\\cos\\omega t\\ \\Rightarrow\\ y_p=\\frac{F_0}{2\\omega}\\,t\\sin\\omega t$"
+  ],
+  "say": "The answer is one solution that follows the push, plus everything the system can do on its own.",
+  "reason": "The left side respects sums, so if $y_p$ gives the push and $y_h$ gives 0, then $y_h+y_p$ gives the push as well. Nothing is missing, because the difference of any two solutions gives 0, so it is one of the $y_h$. You may guess the form of $y_p$ because derivatives of exponentials, sines and polynomials stay in the same family. But a guess that the system already does on its own gives 0 and can never make the push, and then a factor $t$ helps, because the product rule leaves an extra term.",
+  "steps": [
+   "First solve the equation with 0 on the right. You need this $y_h$ at the end, and it shows which guesses can't work.",
+   "Guess $y_p$ in the same family as the push, with unknown numbers. For a sine or cosine take both, because one derivative turns each into the other.",
+   "Compare the guess with $y_h$. If a piece is already there, multiply the guess by $t$, because otherwise the left side makes 0 of it. For a double root this can be needed twice.",
+   "Put the guess in and compare the numbers in front of each function. Both sides must agree for every $t$, so each function gives its own equation.",
+   "Write $y=y_h+y_p$, and only now use the start to find $C_1$ and $C_2$. The start belongs to the whole motion, not to one part of it. If there is damping, $y_h$ fades and only $y_p$ is left in the long run. A wave $A\\cos\\omega t+B\\sin\\omega t$ swings as far as $\\sqrt{A^2+B^2}$."
+  ],
+  "symbols": [
+   [
+    "$y_h$",
+    "The solutions without the push. They hold the free numbers $C_1$ and $C_2$.",
+    "Steps 1, 3 and 5"
+   ],
+   [
+    "$y_p$",
+    "One solution with the push. It has no free numbers.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$\\omega$",
+    "In the resonance formula, the rhythm in which the system swings alone, and the push has the same one. In other problems the same letter is often only the rhythm of the push, so look where it stands.",
+    "Step 3"
+   ],
+   [
+    "$A,B$",
+    "Unknown numbers in your guess. The equation decides them, not the start.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Solve $y''+9y=5\\cos2t$ with $y(0)=0$ and $y'(0)=0$.",
+   "lines": [
+    [
+     "$y_h=C_1\\cos3t+C_2\\sin3t$",
+     "$r^2+9=0$ gives $r=\\pm3i$. Its rhythm is 3, not 2, so there is no resonance."
+    ],
+    [
+     "$y_p=A\\cos2t$",
+     "There is no $y'$, so cosine stays cosine and no sine is needed."
+    ],
+    [
+     "$-4A\\cos2t+9A\\cos2t=5\\cos2t$",
+     "The guess put into the equation."
+    ],
+    [
+     "$5A=5$, so $A=1$",
+     "The numbers in front of $\\cos2t$ must agree."
+    ],
+    [
+     "$y=\\cos2t+C_1\\cos3t+C_2\\sin3t$",
+     "The whole solution, before the start is used."
+    ],
+    [
+     "$0=1+C_1$ and $0=3C_2$, so $y=\\cos2t-\\cos3t$",
+     "$y(0)=0$ and $y'(0)=0$."
+    ]
+   ],
+   "check": "$y''=-4\\cos2t+9\\cos3t$ and $9y=9\\cos2t-9\\cos3t$. Together they give $5\\cos2t$. At $t=0$ both $y=1-1$ and $y'$ are 0."
+  },
+  "slip": "People find $C_1$ and $C_2$ from $y_h$ alone, before step 5, and add $y_p$ afterward. Notice it by putting $t=0$ into the final answer: it no longer gives the start.",
+  "which": {
+   "q": "A footbridge moves by $x''+16x=3\\cos4t$ while people walk over it in step. It is at rest at first. What happens to the size of its swings as time goes on?",
+   "not": [
+    "second-order",
+    "fourier-heat"
+   ],
+   "because": "There is a push on the right, and its rhythm 4 is the bridge's own rhythm, so the swings grow without end. The plain second-order case has 0 on the right, and then the swings would keep their size. Fourier series split a complicated shape into many waves, but this push is already one single wave."
+  },
+  "paper": [
+   "Find the general solution of $y''-y'-2y=6e^{t}$.",
+   "Solve $y''+4y=8\\sin2t$ with $y(0)=1$ and $y'(0)=0$.",
+   "For $x''+2x'+10x=20\\cos\\omega t$, find how far the swings go in the long run, as a formula in $\\omega$. For which $\\omega$ do they go farthest?"
+  ]
+ },
+ "laplace": {
+  "when": "A linear equation comes with its start at $t=0$, and the push switches on, jumps, or is a sudden hit. Or the problem has $e^{-st}$, a capital $Y(s)$, or a table of transforms.",
+  "eq": [
+   "$F(s)=\\int_0^\\infty e^{-st}f(t)\\,dt$",
+   "$\\mathcal L\\{y'\\}=sY-y(0)$",
+   "$\\mathcal L\\{y''\\}=s^2Y-s\\,y(0)-y'(0)$",
+   "$\\mathcal L\\{u(t-a)f(t-a)\\}=e^{-as}F(s)$"
+  ],
+  "say": "Translate the equation into algebra, solve it there, and translate the answer back.",
+  "reason": "The transform adds up all values of $f$, each weakened by $e^{-st}$. Integrate $\\int_0^\\infty e^{-st}y'\\,dt$ by parts: the derivative moves over to $e^{-st}$, where it only brings down a factor $s$, and the edge at $t=0$ leaves $-y(0)$. So a derivative becomes a multiplication by $s$, and a differential equation becomes plain algebra, for functions that grow no faster than some exponential and for $s$ large enough. You may translate back because two different continuous functions never have the same transform, a theorem that we use without proof.",
+  "steps": [
+   "Transform every term, and put in $y(0)$ and $y'(0)$ at once. The start is part of the rule for derivatives, so you need no $C_1$ and $C_2$ later.",
+   "Solve for $Y$. This is plain algebra, because no derivative is left.",
+   "Split $Y$ into partial fractions. The table only knows simple pieces.",
+   "Read each piece backward in the table. $\\frac1{s-a}$ comes from $e^{at}$, $\\frac s{s^2+b^2}$ from $\\cos bt$, $\\frac b{s^2+b^2}$ from $\\sin bt$, and a factor $e^{-as}$ says that this piece only starts at the time $a$.",
+   "Test the answer at $t=0$. It must give the start you put in, and that costs only a few seconds."
+  ],
+  "symbols": [
+   [
+    "$s$",
+    "The new letter after the transform. It is not a time and not a distance. While you integrate over $t$ it holds still.",
+    "Steps 1 to 3"
+   ],
+   [
+    "$Y$",
+    "The transform $Y(s)$ of the unknown $y(t)$. It is the same information in another language.",
+    "Step 2"
+   ],
+   [
+    "$F(s)$",
+    "The transform of $f(t)$. Capital letters are not antiderivatives here.",
+    "Step 1"
+   ],
+   [
+    "$u(t-a)$",
+    "A switch: 0 before the time $a$, and 1 after it. It is not a substitution letter.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Solve $y''+3y'+2y=4$ with $y(0)=0$ and $y'(0)=0$.",
+   "lines": [
+    [
+     "$s^2Y+3sY+2Y=\\frac4s$",
+     "Every term transformed. The starting values are 0, and 4 becomes $\\frac4s$."
+    ],
+    [
+     "$Y=\\frac4{s(s+1)(s+2)}$",
+     "$Y$ taken out as a factor, then divided by $s^2+3s+2=(s+1)(s+2)$."
+    ],
+    [
+     "$Y=\\frac2s-\\frac4{s+1}+\\frac2{s+2}$",
+     "Partial fractions. For the first number cover $s$ and put in $s=0$: $\\frac4{1\\cdot2}=2$. The others work the same way."
+    ],
+    [
+     "$y=2-4e^{-t}+2e^{-2t}$",
+     "Each piece read backward."
+    ]
+   ],
+   "check": "$y(0)=2-4+2=0$ and $y'(0)=4-4=0$, as given. After a long time $y$ is 2, and then $2y=4$ holds the equation by itself."
+  },
+  "slip": "In step 1 the starting values get lost or get a plus sign. The rule is $sY-y(0)$. Notice it in step 5: the finished $y$ doesn't begin at the given start.",
+  "which": {
+   "q": "A weight moves by $x''+4x'+3x=f(t)$ and is at rest at first. The push $f$ is 0 until $t=5$, and then it jumps to 2 and stays there. Find one formula for $x$ that holds for all $t\\ge0$.",
+   "not": [
+    "second-order",
+    "fourier-heat"
+   ],
+   "because": "The push is switched on in the middle, and a factor $e^{-5s}$ holds that switch in one formula. The plain second-order case has no push at all. A Fourier series splits a shape on a piece of line, or a push that repeats, and this one jumps only once."
+  },
+  "paper": [
+   "Use Laplace transforms to solve $y'+4y=e^{-t}$ with $y(0)=2$.",
+   "Solve $y''+4y=0$ with $y(0)=3$ and $y'(0)=-2$ by Laplace transforms. Compare with the way that uses roots.",
+   "Solve $y''+y=g(t)$ with $y(0)=y'(0)=0$, where $g(t)=1$ for $0\\le t\\lt\\pi$ and $g(t)=0$ after that. Write the answer without switches, once for each time span."
+  ]
+ },
+ "linear-systems": {
+  "when": "Two or more quantities change, and the rate of each one depends on the others too: two tanks with pipes between them, or a second-order equation written with $v=y'$.",
+  "eq": [
+   "$\\mathbf x'=A\\mathbf x$",
+   "$A\\mathbf v=\\lambda\\mathbf v$",
+   "$\\mathbf x=C_1e^{\\lambda_1t}\\mathbf v_1+C_2e^{\\lambda_2t}\\mathbf v_2$"
+  ],
+  "say": "Find the directions that the matrix only stretches. Along each of them the motion is a simple exponential, and every other motion is a mix.",
+  "reason": "On most directions the matrix turns things, so the quantities get mixed, but along an eigenvector $\\mathbf v$ it only stretches: $A\\mathbf v=\\lambda\\mathbf v$. Try $\\mathbf x=e^{\\lambda t}\\mathbf v$: the left side is $\\lambda e^{\\lambda t}\\mathbf v$, and the right side is $e^{\\lambda t}A\\mathbf v$, which is the same. If two quantities have two eigenvectors that aren't on one line, every start is a mix of them, and each part goes its own way without disturbing the other. That turns one tangled problem into two easy ones.",
+  "steps": [
+   "Write the system as $\\mathbf x'=A\\mathbf x$, with each equation as one row. The order of the unknowns must be the same everywhere.",
+   "Solve $\\det(A-\\lambda I)=0$. Only for these $\\lambda$ does $(A-\\lambda I)\\mathbf v=0$ have an arrow $\\mathbf v$ that isn't zero.",
+   "For each $\\lambda$ find its own $\\mathbf v$ from $(A-\\lambda I)\\mathbf v=0$. Keep the pairs together, because each arrow has its own growth.",
+   "Write the mix with $C_1$ and $C_2$. Sums of solutions are solutions, since the system is linear. If $\\lambda=p\\pm qi$ is complex, multiply out $e^{(p+qi)t}\\mathbf v$ with $e^{iqt}=\\cos qt+i\\sin qt$. Its real part and its imaginary part are the two real solutions to mix.",
+   "Put in $t=0$ and solve for $C_1$ and $C_2$. All exponentials are 1 there, so you only split the start into the two arrows."
+  ],
+  "symbols": [
+   [
+    "$\\mathbf x$",
+    "The whole list of unknowns, such as $(x,y)$, at the time $t$. The plain $x$ is only its first entry.",
+    "Step 1"
+   ],
+   [
+    "$\\lambda$",
+    "A growth rate that belongs to one direction. In Lagrange problems the same letter does another job.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\mathbf v$",
+    "A direction that $A$ doesn't turn. It is not a velocity, although $v=y'$ is often one in the same chapter.",
+    "Step 3"
+   ],
+   [
+    "$I$",
+    "The matrix that changes nothing, with 1 on the diagonal. It is not a current.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Solve $x'=x+2y$, $y'=2x+y$ with $x(0)=3$ and $y(0)=1$.",
+   "lines": [
+    [
+     "$A=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$",
+     "The first row holds the numbers of $x'$, the second those of $y'$."
+    ],
+    [
+     "$(1-\\lambda)^2-4=0$, so $\\lambda=3$ or $\\lambda=-1$",
+     "The determinant of $A-\\lambda I$ must be 0. So $1-\\lambda=\\pm2$."
+    ],
+    [
+     "$\\lambda=3$: $\\begin{pmatrix}1\\\\1\\end{pmatrix}$, $\\quad\\lambda=-1$: $\\begin{pmatrix}1\\\\-1\\end{pmatrix}$",
+     "For 3 the rows say $-2x+2y=0$, for $-1$ they say $2x+2y=0$."
+    ],
+    [
+     "$\\begin{pmatrix}x\\\\y\\end{pmatrix}=C_1e^{3t}\\begin{pmatrix}1\\\\1\\end{pmatrix}+C_2e^{-t}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$",
+     "Each arrow keeps its own exponential."
+    ],
+    [
+     "$C_1+C_2=3$ and $C_1-C_2=1$, so $C_1=2$ and $C_2=1$",
+     "Put in $t=0$, where both exponentials are 1."
+    ],
+    [
+     "$x=2e^{3t}+e^{-t}$ and $y=2e^{3t}-e^{-t}$",
+     "Read off the two rows."
+    ]
+   ],
+   "check": "$x'=6e^{3t}-e^{-t}$. And $x+2y=2e^{3t}+e^{-t}+4e^{3t}-2e^{-t}=6e^{3t}-e^{-t}$, the same. At $t=0$ you get 3 and 1."
+  },
+  "slip": "In step 3 the arrows and the $\\lambda$ get swapped, so $e^{3t}$ stands with the arrow of $-1$. Notice it by multiplying: $A\\mathbf v$ must be $\\lambda$ times $\\mathbf v$ for the pair you wrote.",
+  "which": {
+   "q": "Two tanks hold $x$ and $y$ kilograms of salt and are joined by pipes, with $x'=-2x+y$ and $y'=2x-3y$. Some of it drains out of the second tank. At first $x=3$ and $y=0$. How much salt is in each tank after $t$ minutes?",
+   "not": [
+    "first-order-linear",
+    "equilibria"
+   ],
+   "because": "The rate of each amount contains the other, so they must be solved together. A single first-order linear equation has only one unknown. Looking for the equilibrium tells you where the amounts settle, but not how much there is after $t$ minutes."
+  },
+  "paper": [
+   "Find the general solution of $x'=4x+y$, $y'=2x+3y$.",
+   "Write $y''+4y'+3y=0$ as a system with $v=y'$. Find the eigenvalues, and compare them with the roots of $r^2+4r+3=0$.",
+   "Solve $x'=-x-2y$, $y'=2x-y$ with $x(0)=1$, $y(0)=0$ in real form. Sketch the path in the plane, and say which way it turns."
+  ]
+ },
+ "series-solutions": {
+  "when": "A linear equation has $x$ in front of $y$, $y'$ or $y''$, so $e^{rx}$ doesn't work. You need the solution near one point, or its first few terms.",
+  "eq": [
+   "$y=\\sum_{n=0}^\\infty a_nx^n$",
+   "$y''=\\sum_{n=0}^\\infty(n+2)(n+1)a_{n+2}x^n$",
+   "$\\sum c_nx^n=0\\ \\Rightarrow\\ \\text{every }c_n=0$"
+  ],
+  "say": "Write the unknown solution as an endless polynomial, and let the equation decide its coefficients one after another.",
+  "reason": "Inside its radius a power series behaves like a very long polynomial: you may differentiate it term by term. If such a series is 0 on a whole stretch around 0, every coefficient is 0: put in $x=0$ and only $c_0$ is left, then differentiate and do it again. So one equation between functions splits into one equation for each power of $x$. When the number in front of $y''$ is not 0 at your point, each of these gives the next coefficient from the ones before it.",
+  "steps": [
+   "Look at what stands in front of $y''$. It must not be 0 at the point where you start, because you will divide by it.",
+   "Write $y=\\sum a_nx^n$ and differentiate term by term. The $a_n$ are now the unknowns, and they are plain numbers.",
+   "Put everything into the equation and shift the counters until each sum has the same power $x^n$. You can only compare terms of the same power.",
+   "Set the total coefficient of each power to 0. Do the lowest powers by themselves, because some sums start later and don't have them.",
+   "Solve for the highest coefficient to get the recurrence, and run it from $a_0=y(0)$ and $a_1=y'(0)$. These two are free, like $C_1$ and $C_2$."
+  ],
+  "symbols": [
+   [
+    "$n$",
+    "A counter, not an unknown. You may rename it or shift it, just as you may rename the letter in an integral.",
+    "Step 3"
+   ],
+   [
+    "$a_n$",
+    "The number in front of $x^n$. $a_0$ is the starting height and $a_1$ the starting slope.",
+    "Steps 2 and 5"
+   ],
+   [
+    "$a_{n+2}$",
+    "One coefficient, two places further on. It is not $a_n+2$.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$c_n$",
+    "All that ends up in front of $x^n$ when everything is on one side.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "$y''=xy$ with $y(0)=1$ and $y'(0)=0$. Find the solution up to $x^6$.",
+   "lines": [
+    [
+     "$\\sum_{n=0}^\\infty(n+2)(n+1)a_{n+2}x^n=\\sum_{n=1}^\\infty a_{n-1}x^n$",
+     "In $xy$ every power moves up by one, so $x^n$ gets its number from $a_{n-1}$."
+    ],
+    [
+     "$2a_2=0$, so $a_2=0$",
+     "The power $x^0$ appears only on the left."
+    ],
+    [
+     "$a_{n+2}=\\frac{a_{n-1}}{(n+2)(n+1)}$ for $n\\ge1$",
+     "The numbers in front of $x^n$ must agree."
+    ],
+    [
+     "$a_3=\\frac{a_0}{3\\cdot2}=\\frac16$ and $a_6=\\frac{a_3}{6\\cdot5}=\\frac1{180}$",
+     "Take $n=1$ and $n=4$, with $a_0=y(0)=1$."
+    ],
+    [
+     "$a_4=0$ and $a_5=0$",
+     "They come from $a_1=y'(0)=0$ and from $a_2=0$."
+    ],
+    [
+     "$y=1+\\frac{x^3}6+\\frac{x^6}{180}+\\dots$",
+     "The coefficients put back."
+    ]
+   ],
+   "check": "Differentiate twice: $y''=x+\\frac{x^4}6+\\dots$. Multiply by $x$: $xy=x+\\frac{x^4}6+\\dots$. They agree as far as we went."
+  },
+  "slip": "In step 3 people add coefficients of different powers, because the sums were not shifted. Notice it by writing out the first two terms of each sum in full: the powers must stand under each other.",
+  "which": {
+   "q": "$(1+x^2)y''+xy=0$ with $y(0)=1$ and $y'(0)=0$. You need $y(0.1)$ to six decimal places.",
+   "not": [
+    "second-order",
+    "laplace"
+   ],
+   "because": "The numbers in front of $y''$ and $y$ change with $x$, and only values near 0 are needed, where a few powers of $x$ are very exact. The way with $e^{rx}$ needs constant coefficients. So does the Laplace way in its usual form, because $x^2y''$ would not become plain algebra."
+  },
+  "paper": [
+   "Use a power series to solve $y'=2y$ with $y(0)=3$. Which function is it?",
+   "Find the recurrence for $y''-xy'-y=0$, and the first four terms that aren't 0 of the solution with $y(0)=1$ and $y'(0)=0$.",
+   "For $(1-x^2)y''-2xy'+6y=0$ find the recurrence. Show that one solution is a polynomial, and find the one with $y(0)=1$."
+  ]
+ },
+ "fourier-heat": {
+  "when": "A temperature or another quantity depends on place and time, with $u_t=k\\,u_{xx}$, fixed ends and a starting shape. Or a function on an interval should be written as a sum of sines and cosines.",
+  "eq": [
+   "$u_t=k\\,u_{xx},\\quad u(0,t)=u(L,t)=0$",
+   "$b_n=\\frac2L\\int_0^Lf(x)\\sin\\frac{n\\pi x}L\\,dx$",
+   "$u(x,t)=\\sum_{n=1}^\\infty b_n\\,e^{-k(n\\pi/L)^2t}\\sin\\frac{n\\pi x}L$"
+  ],
+  "say": "Split the starting shape into waves, let every wave fade at its own speed, and add them up again.",
+  "reason": "Bend a sine wave twice, and you get the same wave with the factor $-\\left(\\frac{n\\pi}L\\right)^2$, so the heat equation tells it only to shrink, at a rate that is a fixed part of its height. That is $e^{-k(n\\pi/L)^2t}$, and since the equation is linear, waves can be added without disturbing each other. To find how much of one wave is in $f$, multiply $f$ by that wave and integrate over the rod: all other waves give 0, as the product formula for two sines shows. The wave with itself gives $\\frac L2$, which is where the factor $\\frac2L$ comes from.",
+  "steps": [
+   "Look at the ends. If the temperature is 0 there, only the waves $\\sin\\frac{n\\pi x}L$ fit, because they are 0 at both ends. Other ends need other waves.",
+   "Find the amount $b_n$ of each wave in the starting shape. If the shape is already a sum of such sines, just read the amounts off. That every ordinary shape can be split like this is Fourier's theorem, which we use without proof.",
+   "Give each wave its own fading factor $e^{-k(n\\pi/L)^2t}$. Two derivatives bring down $\\frac{n\\pi}L$ twice, so $n$ is squared, and a wave with more bends fades much faster.",
+   "Add all waves. This is allowed because the equation and the ends at 0 both respect sums.",
+   "Look at the long run: the wave with the smallest $n$ that is really there fades slowest, so after some time its shape is nearly all you see.",
+   "For other ends try $u=X(x)T(t)$. Then $\\frac{T'}{kT}=\\frac{X''}X$, and a function of $t$ alone can equal one of $x$ alone only if both are the same constant. Ends with $u_x=0$ keep the waves $\\cos\\frac{n\\pi x}L$ with $n=0,1,2,\\dots$. The amount for $n=0$ is the average of $f$, and for the others it is $\\frac2L\\int_0^Lf(x)\\cos\\frac{n\\pi x}L\\,dx$."
+  ],
+  "symbols": [
+   [
+    "$n$",
+    "The number of half waves on the rod. It is a counter, and it sits inside the sine and in the fading.",
+    "Steps 1 to 3"
+   ],
+   [
+    "$b_n$",
+    "How much of wave number $n$ is in the starting shape. It doesn't change with time, only its factor does.",
+    "Step 2"
+   ],
+   [
+    "$u_{xx}$",
+    "The bend of the temperature along the rod at one moment, with $t$ held still.",
+    "Step 3"
+   ],
+   [
+    "$k$",
+    "How well the rod carries heat. For a spring the same letter is its stiffness.",
+    "Step 3"
+   ],
+   [
+    "$L$",
+    "The length of the rod. In other chapters it is a transform or an arc length.",
+    "Steps 1 to 3"
+   ]
+  ],
+  "example": {
+   "q": "A rod of length $\\pi$ with $k=1$ has the temperature 100 everywhere. At $t=0$ both ends are put on ice and stay at 0. Find $u(x,t)$.",
+   "lines": [
+    [
+     "$b_n=\\frac2\\pi\\int_0^\\pi100\\sin nx\\,dx$",
+     "$L=\\pi$, so the waves are $\\sin nx$, and they are 0 at both ends."
+    ],
+    [
+     "$b_n=\\frac{200}{n\\pi}(1-\\cos n\\pi)$",
+     "The antiderivative of $\\sin nx$ is $-\\frac{\\cos nx}n$, taken from 0 to $\\pi$."
+    ],
+    [
+     "$b_n=\\frac{400}{n\\pi}$ for odd $n$, and $0$ for even $n$",
+     "$\\cos n\\pi$ is $-1$ for odd $n$ and 1 for even $n$."
+    ],
+    [
+     "$u(x,t)=\\frac{400}\\pi\\left(e^{-t}\\sin x+\\frac{e^{-9t}\\sin3x}3+\\frac{e^{-25t}\\sin5x}5+\\dots\\right)$",
+     "Each wave got its own fading factor $e^{-n^2t}$, and then they were added."
+    ]
+   ],
+   "check": "Take the middle, $x=\\frac\\pi2$, at $t=0$. The sum is $\\frac{400}\\pi\\left(1-\\frac13+\\frac15-\\dots\\right)$, and the bracket is known to be $\\frac\\pi4$. That gives 100, as it should."
+  },
+  "slip": "In step 3 people forget to square and write $e^{-nt}$, or give all waves the same factor. Notice it by putting one term back into the equation: two derivatives of $\\sin3x$ bring down a 9, not a 3.",
+  "which": {
+   "q": "A metal bar of 1 m has 50 degrees everywhere, and then both ends are held at 0 degrees. Heat spreads in it with $k=0.0001$ square metres per second. How warm is its middle after 10 minutes?",
+   "not": [
+    "first-order-linear",
+    "forced"
+   ],
+   "because": "The temperature depends on the place and on the time, and the ends are held fixed, so you need waves along the bar. A first-order equation in $t$ alone would treat the whole bar as one spot with one temperature. Forcing is about a push that goes on over time, and nothing pushes here."
+  },
+  "paper": [
+   "A rod of length $\\pi$ has $u_t=2u_{xx}$, ends at 0, and $u(x,0)=5\\sin x-3\\sin4x$. Write down $u(x,t)$.",
+   "Find the sine series of $f(x)=x$ on $0\\lt x\\lt\\pi$.",
+   "Use separation of variables, $u=X(x)T(t)$, to solve $u_t=u_{xx}$ on $0\\le x\\le\\pi$ with ends where no heat passes, $u_x=0$, and $u(x,0)=x$. What temperature does the rod have in the end, and why does that make sense?"
+  ]
+ }
+}

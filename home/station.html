@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road map · MathLeet</title>
+<style>/*KATEX*/</style>
+<style>/*THEME*/
+* { box-sizing:border-box; } [hidden] { display:none !important; } body { margin:0; min-height:100vh; padding:26px 32px 90px; color:var(--ink); font:16px/1.6 var(--sans); } main { max-width:1080px; margin:auto; } h1,h2,h3,p,ul,ol,figure { margin:0; padding:0; } a { color:inherit; } .muted { color:var(--soft); } .small { font-size:14px; }
+:focus-visible { outline:2px solid var(--pen); outline-offset:3px; border-radius:4px; }
+header { padding:56px 0 34px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:12px 48px; align-items:center; } #text { display:grid; gap:12px; } h1 { font:400 clamp(32px,4.2vw,44px)/1.15 var(--serif); letter-spacing:-.01em; } h1:focus { outline:none; } #place { display:flex; align-items:center; gap:10px; color:var(--soft); font-size:15px; } #place::before { content:""; width:26px; height:5px; border-radius:3px; background:var(--line); } #lead { font:400 20px/1.5 var(--serif); max-width:34em; } #hero { display:grid; gap:10px; } #hero .drawn { max-width:290px; opacity:.95; stroke-width:.7; } #hero .thin { stroke-width:.42; } #hero figcaption { font:400 15px/1.5 var(--serif); color:var(--soft); text-align:center; text-wrap:balance; }
+.part { border-top:1px solid var(--hair); padding:24px 0 34px; display:grid; grid-template-columns:210px minmax(0,1fr); gap:10px 44px; } .part > h2 { font:600 15px/1.6 var(--sans); } .part > div { max-width:700px; display:grid; gap:14px; justify-items:start; min-width:0; } .part > div > * { max-width:100%; } .words { font:400 19px/1.55 var(--serif); overflow-wrap:anywhere; }
+.eq { font-size:19px; width:100%; overflow-x:auto; overflow-y:hidden; padding:10px 0 10px 18px; border-left:3px solid var(--line); } .eq + .eq { margin-top:-8px; }
+.btn { font:500 15px var(--sans); min-height:42px; padding:8px 16px; border-radius:9px; border:1px solid var(--edge); background:none; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; } .btn:hover:enabled, a.btn:hover { border-color:var(--pen); color:var(--pen); } .btn:disabled { opacity:.5; cursor:default; } .go { background:var(--ink); border-color:var(--ink); color:var(--bg); } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.shown, .paper { counter-reset:n; } .shown li, .paper li { counter-increment:n; } .shown { width:100%; list-style:none; display:grid; } .shown li { display:grid; grid-template-columns:30px minmax(0,1fr); gap:2px 10px; padding:11px 0; border-bottom:1px solid var(--hair); overflow-wrap:anywhere; animation:come .35s ease both; } @keyframes come { from { opacity:0; transform:translateY(5px); } } .shown li::before { content:counter(n); font:500 14px/1.7 var(--sans); color:var(--soft); } .shown .line { font-size:18px; overflow-x:auto; overflow-y:hidden; padding:2px 0; } .shown .why { grid-column:2; color:var(--soft); font-size:15px; }
+.sym { width:100%; border-collapse:collapse; } .sym th { font:500 13px/1.5 var(--sans); color:var(--soft); text-align:left; } .sym :is(th,td) { padding:9px 18px 9px 0; border-bottom:1px solid var(--hair); vertical-align:top; } .sym td:first-child { white-space:nowrap; font-size:18px; } .watch { border-left:2px solid var(--look); padding:2px 0 2px 16px; }
+#choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; } #choices button { display:grid; gap:10px; align-content:start; font:400 17px/1.35 var(--serif); text-align:left; padding:14px; color:var(--ink); background:none; border:1px solid var(--edge); border-radius:11px; cursor:pointer; } #choices button:hover:enabled { border-color:var(--pen); } #choices button:disabled { cursor:default; opacity:.6; } #choices .right:disabled { border-color:var(--good); opacity:1; } #choices .mine:disabled { opacity:1; } #choices small { font:400 13px var(--sans); color:var(--soft); } .after { display:grid; gap:14px; justify-items:start; } .q:focus { outline:none; } .q { font:400 21px/1.5 var(--serif); overflow-x:auto; overflow-y:hidden; width:100%; }
+.paper { list-style:none; display:grid; width:100%; } .paper li { display:grid; grid-template-columns:30px minmax(0,1fr); padding:12px 0; border-bottom:1px solid var(--hair); font:400 18px/1.55 var(--serif); overflow-wrap:anywhere; } .paper li::before { content:counter(n); font:500 14px/2 var(--sans); color:var(--soft); }
+.kin { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:12px; width:100%; } .kin a { display:grid; grid-template-columns:92px minmax(0,1fr); gap:2px 16px; align-items:center; align-content:center; height:100%; text-decoration:none; border:1px solid var(--edge); border-radius:11px; padding:13px 15px; transition:border-color .2s; } .kin a:hover { border-color:var(--pen); } .kin a:hover b { color:var(--pen); } .kin .drawn { grid-row:1 / span 3; } .kin b { font:400 17px/1.3 var(--serif); } .kin small { font-size:13px; line-height:1.4; color:var(--soft); } .kin .why { font-size:14.5px; line-height:1.5; overflow-wrap:anywhere; } #kin > div { max-width:none; } #kin h3 { font:500 14px/1.5 var(--sans); color:var(--soft); }
+#mapPart { border-top:1px solid var(--hair); padding:24px 0 10px; } #mapPart h2 { font:600 15px/1.6 var(--sans); } #ends { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; padding:20px 0 0; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+@media (max-width:760px) { body { padding:20px 20px 60px; } header { grid-template-columns:minmax(0,1fr); padding:34px 0 24px; } .part { grid-template-columns:minmax(0,1fr); } #choices { grid-template-columns:minmax(0,1fr); } #choices button { grid-template-columns:84px minmax(0,1fr); align-items:center; } #choices small { grid-column:2; } .sym thead { display:none; } .sym tr { display:grid; padding:9px 0; border-bottom:1px solid var(--hair); } .sym td { border:0; padding:1px 0; } }
+@media print { .btn, #mapPart, #ends { display:none; } }
+</style>
+</head>
+<body><main>
+<nav class="mast"><a class="logo" href="/"><!--MARK--></a><!--NAV--></nav>
+<header><div id="text"><p id="back"><a href="/subjects">← All subjects</a></p><h1 id="title" tabindex="-1"></h1><p id="place" hidden></p><p id="lead"></p></div><figure id="hero" data-moves></figure></header>
+<p id="note" role="status" class="muted"></p><div id="lesson"></div>
+<section id="mapPart" aria-labelledby="mapTitle" hidden><h2 id="mapTitle">Where you are</h2><div id="road"></div></section><nav id="ends" aria-label="Along this line"></nav>
+</main>
+<script nonce="__NONCE__" src="/plates.js"></script><script nonce="__NONCE__" src="/pictures.js"></script><script nonce="__NONCE__" src="/roadmap.js"></script>
+<script nonce="__NONCE__">
+"use strict";
+const $ = id => document.getElementById(id), life = lively(), GONE = "I couldn’t reach MathLeet. Is it still running?"; let S = null, done = false;
+const el = (tag, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== "") e.textContent = text; return e; }, rich = (tag, cls, html) => { const e = el(tag, cls); e.innerHTML = html; return e; };   // rich: our own words, typeset by the server
+const button = (text, cls, does) => { const b = el("button", cls, text); b.type = "button"; b.onclick = does; return b; }, link = (text, url, cls = "") => { const a = el("a", cls, text); a.href = url; return a; };
+const part = (title, ...kids) => { const s = el("section", "part"), d = el("div"), h = el("h2", "", title); s.append(h, d); d.append(...kids); return s; };
+// Try to recall the next one first. Then look.
+function oneByOne(ask, rows, word, after) {
+  const list = el("ol", "shown"), row = el("div", "row"), say = el("p", "muted", ask), next = button(`Show the first ${word}`, "btn go", () => { add(); if (list.children.length < rows.length) next.focus(); }), all = button("Show all", "btn", () => { while (list.children.length < rows.length) add(); });
+  const add = () => { const x = rows[list.children.length], li = el("li"); if (Array.isArray(x)) li.append(rich("div", "line", x[0]), rich("div", "why", x[1])); else li.append(rich("div", "", x)); list.append(li); next.textContent = `Show the next ${word}`; if (list.children.length === rows.length) { row.remove(); say.remove(); if (after) list.after(after); } };
+  list.setAttribute("aria-live", "polite"); row.append(next, all); return [say, list, row];
+}
+function kin(rows) { const ul = el("ul", "kin"); ul.append(...rows.map(n => { const li = el("li"), a = link("", "#" + n.id); a.dataset.moves = ""; a.append(drawing(n.id), el("b", "", n.title)); if (n.subject !== S.id) a.append(el("small", "", n.in)); if (n.why) a.append(rich("span", "why", n.why)); li.append(a); return li; })); return ul; }
+// One problem after the other, in a new order each time. Nothing here is graded or kept.
+function which(rows, name) {
+  const left = [...rows]; for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
+  const count = el("p", "muted"), q = el("p", "q"), box = el("div"), says = el("div"); let n = 0; box.id = "choices"; q.tabIndex = -1; says.setAttribute("role", "status"); says.className = "after";
+  function ask() {
+    const w = left[n++]; q.innerHTML = w.q; says.replaceChildren(); count.textContent = "Don’t solve it. Where would you go with it, and what gives it away?" + (left.length > 1 ? ` (${n} of ${left.length})` : "");
+    box.replaceChildren(...w.choices.map(c => { const b = button("", "", () => { const all = [...box.children]; all.forEach(x => { x.disabled = true; }); const right = all.find(x => x.dataset.id === w.id); right.classList.add("right"); right.append(el("small", "", "This one")); b.classList.add("mine"); if (b !== right) b.append(el("small", "", "Your choice")); says.append(rich("p", "words", w.because)); const row = el("div", "row"); if (n < left.length) row.append(button("Another one", "btn go", () => { ask(); q.focus(); })); if (decodeURIComponent(location.hash.slice(1)) !== w.id) row.append(link("Open this station", "#" + w.id, "btn")); says.append(row); row.firstChild?.focus({ preventScroll:true }); }); b.dataset.id = c.id; b.dataset.moves = ""; b.append(drawing(c.id), el("span", "", c.title)); return b; }));
+  }
+  ask(); return part(name, count, q, box, says);
+}
+function more(t, full) {
+  const row = el("div", "row"), say = el("p", "small muted"); say.setAttribute("role", "status"); if (full.sections.length) row.append(...full.sections.map(x => link(`${x.n} ${x.title}`, "/algebra/" + x.n, "btn")));
+  if (full.lesson) row.append(link("Your coach’s lesson", full.lesson, "btn")); else row.append(button("Ask your coach for more", "btn", async e => { const b = e.currentTarget; b.disabled = true; try { if (!(await fetch("/study", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ topic:full.ask }) })).ok) throw 0; } catch { b.disabled = false; say.textContent = "That couldn’t be sent. Is MathLeet still running?"; return; }
+    let on = false; try { on = (await (await fetch("/study")).json()).listening; } catch {} say.replaceChildren(on ? "Your coach is writing a longer lesson. It shows up " : "Saved. Your coach writes it once a session is open. It shows up ", link("on the menu", "/"), "."); }));
+  if (full.look) row.append(link("Take a quick look", "/subjects#look/" + t.id, "btn")); return [row, say];
+}
+function paint(t) {
+  const full = S.topics.find(x => x.id === t.id), c = t.lesson, box = $("lesson"); document.title = `${t.title} · ${S.name} road map`; document.body.style.setProperty("--line", `var(--p${t.color + 1})`);
+  $("back").firstChild.textContent = `← ${S.name} road map`; $("back").firstChild.href = "/subjects#" + S.id; $("title").textContent = t.title; $("place").hidden = false; $("place").textContent = `${t.line}, station ${t.n} of ${t.of}`; $("lead").innerHTML = t.says; $("hero").replaceChildren(drawing(t.id), el("figcaption", "", PICTURES[t.id]?.[1] || ""));
+  box.replaceChildren(); if (c) {
+    const table = el("table", "sym"), head = el("thead"), hr = el("tr"), body = el("tbody"); hr.append(...["Symbol", "What it is here", "When you use it"].map(x => { const th = el("th", "", x); th.scope = "col"; return th; })); head.append(hr); body.append(...c.symbols.map(r => { const tr = el("tr"); tr.append(...r.map(x => rich("td", "", x))); return tr; })); table.append(head, body);
+    const papers = el("ol", "paper"); papers.append(...c.paper.map(p => { const li = el("li"); li.append(rich("div", "", p)); return li; })); const check = el("div"); check.append(el("p", "muted small", "How you can tell that it’s right"), rich("p", "", c.example.check));
+    box.append(part("When you’re here", rich("p", "words", c.when)), part("The idea", ...c.eq.map(x => rich("div", "eq", x)), rich("p", "words", c.say)), part("Why it is true", rich("p", "words", c.reason)), part("Steps", ...oneByOne("What would you do first? Say it, then look.", c.steps, "step")), part("What the symbols mean here", table),
+      part("Watch one", rich("p", "q", c.example.q), ...oneByOne("Try the next line yourself before you show it.", c.example.lines, "line", check)), part("Where people slip", rich("p", "watch", c.slip)), which(c.which, "Which station?"), part("On paper", papers, el("p", "muted small", "No answers here on purpose. Work them on paper and double tap when you want a check.")));
+  } else $("note").textContent = "This station has no lesson yet. Your coach can write one.";
+  const near = []; if (t.needs.length) near.push(el("h3", "", "Built on"), kin(t.needs)); if (t.opens.length) near.push(el("h3", "", "Leads to"), kin(t.opens)); const k = part("How it belongs", ...near); k.id = "kin"; if (near.length) box.append(k); box.append(part("Go further", ...more(t, full)));
+  $("mapPart").hidden = false; ROADMAP.put($("road"), S, { at:t.id }); $("ends").replaceChildren(t.before ? link("← " + t.before.title, "#" + t.before.id, "btn") : el("span"), t.after ? link(t.after.title + " →", "#" + t.after.id, "btn") : link("The whole road map", "/subjects#" + S.id, "btn")); life.show($("hero"));
+}
+async function show() {
+  const id = decodeURIComponent(location.hash.slice(1)); if (!id) return location.replace("/subjects"); $("note").textContent = "";
+  if (id.startsWith("which/")) try { const r = await fetch("/station.json?which=" + encodeURIComponent(id.slice(6))); if (r.status === 400) { $("note").textContent = "There is no such subject."; return; } if (!r.ok) throw 0; const x = await r.json(); $("back").firstChild.textContent = `← ${x.name} road map`; $("back").firstChild.href = "/subjects#" + x.id; $("title").textContent = "Which station?"; document.title = `Which station? · ${x.name}`; $("lead").textContent = `Problems from all of ${x.name}, mixed. Choosing the way is half of solving them.`; $("place").hidden = true; $("hero").replaceChildren(drawing("@" + x.id)); $("mapPart").hidden = true; $("ends").replaceChildren(); $("lesson").replaceChildren(which(x.which, x.name)); $("title").focus({ preventScroll:true }); scrollTo(0, 0); done = true; return; } catch { $("note").textContent = GONE; return; }
+  try { const [a, b] = await Promise.all([fetch("/station.json?topic=" + encodeURIComponent(id)), fetch("/subjects.json")]); if (a.status === 400) { $("note").textContent = "There is no such station."; return; } if (!a.ok || !b.ok) throw 0; const t = await a.json(); if (decodeURIComponent(location.hash.slice(1)) !== id) return; S = (await b.json()).subjects.find(s => s.id === t.subject); paint(t); } catch { $("note").textContent = GONE; return; }
+  if (done) $("title").focus({ preventScroll:true }); scrollTo(0, 0); done = true;
+}
+addEventListener("hashchange", show); show();
+</script></body></html>

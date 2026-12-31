@@ -1,0 +1,767 @@
+{
+ "angles": {
+  "when": "Lines cross, or one line cuts two parallel lines. Some angles are known and you want another one. Questions about the angles inside a shape with straight sides belong here too.",
+  "eq": [
+   "$\\alpha+\\beta+\\gamma=180°$",
+   "$\\text{angle sum with }n\\text{ corners}=(n-2)\\cdot180°$"
+  ],
+  "say": "The three angles of a flat triangle together make half a turn, one hundred eighty degrees.",
+  "reason": "An angle measures a turn, and turning from one end of a straight line to the other is half a turn, $180°$. If you slide one of two parallel lines along a line that crosses both, it lands on the other without turning, so the angles at the two crossings are equal. Now draw through one corner of a triangle the line parallel to the opposite side. The other two angles of the triangle appear again beside the third one, and the three together fill a straight line.",
+  "steps": [
+   "Mark the angles you know, and look for parallel lines. The marks show what is connected to what.",
+   "At one crossing, use that opposite angles are equal and neighbors add up to $180°$. That gives all four angles from a single one.",
+   "Carry the angle along the crossing line to the other parallel. This is allowed only because the lines are parallel, so say that you use it.",
+   "In a triangle, use the sum of $180°$. With $n$ corners, cut the shape into $n-2$ triangles first. If it has no dents, the lines from one corner to all the others do this.",
+   "Write the relation as an equation and solve it. Then put the number back and see if the angles fit."
+  ],
+  "symbols": [
+   [
+    "$\\alpha,\\beta,\\gamma$",
+    "The sizes of the three angles inside one triangle. They are numbers of degrees, not points.",
+    "The angle sum in step 4"
+   ],
+   [
+    "$n$",
+    "The number of corners of the shape. It is also the number of its sides.",
+    "Cutting the shape into triangles in step 4"
+   ],
+   [
+    "$x$",
+    "An unknown number that the angles are made from. An angle can be $(3x+10)°$, so $x$ itself is often not the angle.",
+    "The equation in step 5"
+   ]
+  ],
+  "example": {
+   "q": "A line crosses two parallel lines. Between the parallels, on opposite sides of the crossing line, it makes the angles $(3x+10)°$ and $(5x-30)°$, one at each parallel. How large are they?",
+   "lines": [
+    [
+     "$3x+10=5x-30$",
+     "The two angles are equal: slide one parallel onto the other, and the one angle lands opposite the other angle at the same crossing."
+    ],
+    [
+     "$40=2x$",
+     "Subtracted $3x$ and added 30 on both sides, to bring the unknown to one side."
+    ],
+    [
+     "$x=20$",
+     "Divided both sides by 2."
+    ],
+    [
+     "$3\\cdot20+10=70$",
+     "Put $x$ back, because the question asks for the angle and not for $x$. Each angle is $70°$."
+    ]
+   ],
+   "check": "The other one must give the same: $5\\cdot20-30=70$. It does."
+  },
+  "slip": "In step 3, setting two angles equal that really add up to $180°$. Two angles between the parallels on the same side of the crossing line are such a pair. Look at the picture: if one is clearly sharp and the other clearly wide, they can't be equal.",
+  "which": {
+   "q": "In a triangle one angle is twice as large as the second, and the third is $20°$ larger than the second. How large are they?",
+   "not": [
+    "similarity",
+    "congruence"
+   ],
+   "because": "There is one triangle, and only its angles are in the question, so their sum decides. Similar and congruent triangles need two triangles to compare."
+  },
+  "paper": [
+   "A line crosses two parallel lines. One of the eight angles is $48°$. Find the other seven, and give the reason for each.",
+   "The angles of a four-sided shape are $x$, $x+20$, $2x$ and $2x+10$ degrees. Find all four.",
+   "In a triangle $ABC$, the lines that cut the angles at $B$ and at $C$ in half meet at $I$. Prove that the angle $BIC$ is $90°$ plus half the angle at $A$."
+  ]
+ },
+ "congruence": {
+  "when": "You must show that two lengths or two angles are equal, and each of them belongs to a triangle. Or you ask whether some measurements leave only one possible triangle.",
+  "eq": [
+   "$\\triangle ABC\\cong\\triangle DEF$",
+   "$AB=DE,\\ \\ \\angle A=\\angle D,\\ \\ AC=DF\\ \\Rightarrow\\ BC=EF$"
+  ],
+  "say": "If two sides and the angle between them agree in two triangles, everything else agrees as well.",
+  "reason": "Lay one triangle on the other so that the two equal angles cover each other, turning it over if needed. The equal angle makes both pairs of sides point the same way, and the equal lengths make their far ends land on the same points. The third side joins those two ends, so it is the same too. With three equal sides it also works: once one side is laid down, the third corner is where two circles cross, and their two crossing points are mirror images.",
+  "steps": [
+   "Mark the two lengths or angles you want to show equal. They tell you which triangles to look at.",
+   "Choose one triangle around each of them, and write their corners in matching order. The order says which piece belongs to which.",
+   "Collect three equal pieces, each with its reason: given, shared by both, opposite at a crossing, or from parallel lines.",
+   "Check the kind: three sides, two sides with the angle between them, or two angles and a side in matching places. These are the ones that leave no freedom.",
+   "Say that the triangles are congruent, and only then read off the piece you wanted. It is equal because it lies in matching places."
+  ],
+  "symbols": [
+   [
+    "$\\cong$",
+    "Congruent: the same size and the same shape. The sign $=$ is for numbers, such as lengths.",
+    "The conclusion in step 5"
+   ],
+   [
+    "$\\triangle ABC$",
+    "The triangle, with its corners in an order that counts. In $\\triangle ABC\\cong\\triangle DEF$ the corner $A$ belongs to $D$, $B$ to $E$ and $C$ to $F$.",
+    "Matching the corners in step 2"
+   ],
+   [
+    "$AB$",
+    "Here the length from $A$ to $B$, not $A$ times $B$.",
+    "Collecting equal pieces in step 3"
+   ],
+   [
+    "SAS, SSS, ASA",
+    "Short names in books. S is a side and A an angle here, not a corner. In SAS the angle lies between the two sides.",
+    "Naming the kind in step 4"
+   ]
+  ],
+  "example": {
+   "q": "Two line segments $AB$ and $CD$ cross at $M$, and $M$ is the middle of both. Show that $AC=BD$ and that $AC$ is parallel to $BD$.",
+   "lines": [
+    [
+     "$AM=BM$ and $CM=DM$",
+     "$M$ is the middle of $AB$ and of $CD$. That was given."
+    ],
+    [
+     "$\\angle AMC=\\angle BMD$",
+     "They lie opposite each other where the two segments cross."
+    ],
+    [
+     "$\\triangle AMC\\cong\\triangle BMD$",
+     "Two sides and the angle between them agree."
+    ],
+    [
+     "$AC=BD$",
+     "These sides lie in matching places of congruent triangles. This is the first claim."
+    ],
+    [
+     "$\\angle MAC=\\angle MBD$",
+     "These angles lie in matching places too."
+    ],
+    [
+     "$AC\\parallel BD$",
+     "The line $AB$ meets $AC$ and $BD$ under equal angles on opposite sides, and that happens only with parallel lines."
+    ]
+   ],
+   "check": "Try numbers: $A=(0,0)$, $B=(4,0)$, $C=(3,2)$, $D=(1,-2)$ have the middle $M=(2,0)$. From $A$ to $C$ you go 3 right and 2 up, from $D$ to $B$ also."
+  },
+  "slip": "In step 4, using two sides and an angle that isn't between them. With $AB=5$, an angle of $30°$ at $A$ and $BC=3$, the side $BC$ can swing to two places, so there are two different triangles. To notice it, ask whether the angle is the corner where your two sides meet.",
+  "which": {
+   "q": "In a triangle $ABC$ the sides $AB$ and $AC$ are equal. $D$ lies on $AB$ and $E$ on $AC$, with $AD=AE$. Show that $BE=CD$.",
+   "not": [
+    "similarity",
+    "pythagoras"
+   ],
+   "because": "You must show that two lengths are equal, and each is a side of a triangle with corner $A$: $ABE$ and $ACD$. Similar triangles are for a ratio between different sizes, and Pythagoras needs a right angle, which nobody promised."
+  },
+  "paper": [
+   "In a four-sided shape $ABCD$ without dents, $AB=AD$ and $CB=CD$. Show that the line $AC$ cuts the angle at $A$ in half.",
+   "In a parallelogram the opposite sides are parallel. Prove that they are also equally long.",
+   "$ABC$ is a triangle with only sharp angles. On the outside of it stand the squares $ABDE$ and $ACFG$. Prove that $BG=CE$."
+  ]
+ },
+ "similarity": {
+  "when": "Two shapes look like a small and a large copy of each other, often because of parallel lines or equal angles. Some lengths are known in both and one is missing.",
+  "eq": [
+   "$\\dfrac{a'}{a}=\\dfrac{b'}{b}=\\dfrac{c'}{c}=k$",
+   "$\\text{new area}=k^2\\cdot\\text{old area}$"
+  ],
+  "say": "If two triangles have the same angles, then one is the other with every length multiplied by the same number.",
+  "reason": "Put the smaller triangle into the matching corner of the larger one. The equal angles make its third side parallel to the third side of the large one. Now draw more such parallels at equal steps along one side: they cut the other side into equal steps too, because the small triangles between them are congruent. So a cut at two fifths of one side is a cut at two fifths of the other, and every ratio can be caught between such fractions as closely as you like. Do the same at another corner, and the third side has this ratio too.",
+  "steps": [
+   "Find two pairs of equal angles, from a shared corner, parallel lines or right angles. Two are enough, because the angle sum then makes the third pair equal.",
+   "Write the triangles with their corners in matching order. This prevents mixing up the sides.",
+   "Write one ratio with the lengths you know and one with the length you want. Keep the same triangle on top both times, so that both are the same number.",
+   "Solve for the unknown by multiplying both sides by what stands under it.",
+   "For an area multiply by $k^2$, for a volume by $k^3$, since the stretch happens in two or three directions.",
+   "Look at the size: a side of the large triangle must be longer than its partner."
+  ],
+  "symbols": [
+   [
+    "$k$",
+    "The scale factor: what every length is multiplied by. In $y=kx$ it plays the same part.",
+    "The ratios in step 3"
+   ],
+   [
+    "$a'$",
+    "The side that matches $a$ in the other triangle. The little mark is only a name here, not a derivative.",
+    "Pairing sides in step 2"
+   ],
+   [
+    "$\\sim$",
+    "Same shape, any size. With $\\cong$ the size is the same as well.",
+    "Stating that the triangles match in step 2"
+   ]
+  ],
+  "example": {
+   "q": "In a triangle $ABC$, the point $D$ lies on $AB$ and $E$ on $AC$, and $DE$ is parallel to $BC$. $AD=4$, $DB=6$ and $BC=15$. How long is $DE$?",
+   "lines": [
+    [
+     "$\\angle ADE=\\angle ABC$",
+     "$DE$ and $BC$ are parallel, and the line $AB$ crosses both in the same direction."
+    ],
+    [
+     "$\\triangle ADE\\sim\\triangle ABC$",
+     "They also share the angle at $A$, so two angles agree."
+    ],
+    [
+     "$AB=4+6=10$",
+     "The side of the large triangle is all of $AB$, and $D$ cuts it into 4 and 6."
+    ],
+    [
+     "$\\dfrac{DE}{15}=\\dfrac{4}{10}$",
+     "Small over large, for both pairs of matching sides."
+    ],
+    [
+     "$DE=6$",
+     "Multiplied both sides by 15."
+    ]
+   ],
+   "check": "The scale factor from large to small is $\\frac{4}{10}=0.4$, and $\\frac{6}{15}=0.4$ too."
+  },
+  "slip": "In step 3, taking the piece $DB$ in place of the whole side $AB$. $DB$ isn't a side of either triangle. To notice it, point at each number and name the triangle it is a side of.",
+  "which": {
+   "q": "Two ladders lean against a wall and make the same angle with the level floor. The short one is 4 m long and its foot is 1 m from the wall. The long one is 10 m long. How far from the wall is its foot?",
+   "not": [
+    "pythagoras",
+    "congruence"
+   ],
+   "because": "Equal angles and different sizes give it away: the triangles are a small and a large copy. Pythagoras alone needs a second side of the large triangle, and congruent triangles would have equal lengths."
+  },
+  "paper": [
+   "Two triangles have the same angles. The shortest sides are 4 and 10. The other sides of the small one are 6 and 7. Find the other sides of the large one.",
+   "On a map, 1 cm stands for 25 000 cm. A forest covers 8 cm² on the map. How many square kilometers is it?",
+   "In a four-sided shape $ABCD$, the side $AB=12$ is parallel to $CD=8$. The diagonals $AC$ and $BD$ cross at $P$. Prove that $ABP$ and $CDP$ are similar, find the ratio of their areas, and find which part of $AC$ is $AP$."
+  ]
+ },
+ "pythagoras": {
+  "when": "There is a right angle, or you can draw one in, and two lengths are known and a third is wanted. Or all three sides are known and you ask whether an angle is right.",
+  "eq": [
+   "$a^2+b^2=c^2$",
+   "$c=\\sqrt{a^2+b^2}$",
+   "$a=\\sqrt{c^2-b^2}$"
+  ],
+  "say": "In a right triangle, the squares of the two short sides add up to the square of the longest side.",
+  "reason": "Draw the height onto the longest side $c$. It cuts $c$ into a piece $p$ next to $a$ and a piece $q$ next to $b$. Each small triangle has a right angle and shares an angle with the whole one, so all three are similar. Equal ratios give $\\frac pa=\\frac ac$ and $\\frac qb=\\frac bc$, so $a^2=pc$ and $b^2=qc$. Add them: $a^2+b^2=(p+q)c=c^2$. The other direction holds too: if $a^2+b^2=c^2$ in some triangle, a right triangle with the short sides $a$ and $b$ has the same third side $c$. Three sides fix a triangle, so the angle opposite $c$ is right.",
+  "steps": [
+   "Find the right angle, or draw a height to make one. Without it the rule is false.",
+   "Name the side opposite the right angle $c$. This comes before any numbers, because $c$ stands alone in the equation.",
+   "Put in the two known lengths and square them.",
+   "Get the unknown square alone. If a short side is missing, that means subtracting.",
+   "Take the root. Only the positive one counts, because it is a length.",
+   "Check that $c$ is the longest side, but shorter than $a+b$. The straight way is always shorter than the way around."
+  ],
+  "symbols": [
+   [
+    "$c$",
+    "Here only the side opposite the right angle. In other triangles $c$ is just the side opposite the corner $C$, and this equation fails.",
+    "Naming the sides in step 2"
+   ],
+   [
+    "$a,b$",
+    "The two sides that form the right angle. They may be swapped.",
+    "The equation in step 3"
+   ],
+   [
+    "$p,q$",
+    "The two pieces of $c$ on both sides of the height, so $p+q=c$. They are used only in the proof.",
+    "The reason above, not the calculation"
+   ]
+  ],
+  "example": {
+   "q": "A box is 3 dm by 4 dm on the floor and 12 dm high, measured inside. How long is the longest thin straight rod that fits in it?",
+   "lines": [
+    [
+     "$d^2=3^2+4^2=25$",
+     "The floor has right angles, so its diagonal $d$ is the longest side of a right triangle."
+    ],
+    [
+     "$d=5$",
+     "The positive root, because it is a length."
+    ],
+    [
+     "$D^2=5^2+12^2$",
+     "The upright edge makes a right angle with every line in the floor, also with the diagonal. So the rod $D$ is the longest side of a second right triangle."
+    ],
+    [
+     "$D^2=169$",
+     "25 and 144 added."
+    ],
+    [
+     "$D=13$",
+     "The positive root again. The rod is 13 dm long."
+    ]
+   ],
+   "check": "13 is more than 12, the longest edge, and less than $5+12$, the way along the floor and up. Both must be so."
+  },
+  "slip": "In step 5, turning $\\sqrt{a^2+b^2}$ into $a+b$. A root can't be taken piece by piece. For 3 and 4 that gives 7, as long as the way around the corner, but the straight way must be shorter: it is 5.",
+  "which": {
+   "q": "A ladder 25 dm long leans against an upright wall. Its foot stands 7 dm from the wall on level ground. How high up does it reach?",
+   "not": [
+    "similarity",
+    "congruence"
+   ],
+   "because": "One triangle with a right angle, two known sides, one missing. Similar triangles need a second triangle to compare with, and congruence only says that lengths are equal, it doesn't find one."
+  },
+  "paper": [
+   "The two short sides of a right triangle are 8 and 15. How long is the longest?",
+   "A triangle has the sides 20, 21 and 29. Has it a right angle, and where? Say which direction of the theorem you use.",
+   "In a right triangle the short sides are 15 and 20. Find the height onto the longest side, and the two pieces into which it cuts that side."
+  ]
+ },
+ "circles": {
+  "when": "Points lie on a circle and you are asked for an angle, or lines touch or cut a circle. Words such as center, chord, arc and tangent are the sign.",
+  "eq": [
+   "$\\angle APB=\\tfrac12\\,\\angle AOB$",
+   "$PA\\cdot PB=PC\\cdot PD$",
+   "$OT\\perp\\text{tangent at }T$"
+  ],
+  "say": "The angle at the edge of a circle is half the angle at the center, when both look at the same arc.",
+  "reason": "Let $O$ be the center and $P$ on the circle. $OP=OA$, so the triangle $OPA$ has two equal angles $\\alpha$, and the outside angle at $O$ is $\\alpha+\\alpha=2\\alpha$. In the same way the triangle $OPB$ gives $2\\beta$. Together the angle at the center is $2\\alpha+2\\beta$, twice the angle $\\alpha+\\beta$ at $P$, or you subtract one from the other, above and below, if $O$ lies outside the angle at $P$. The angle at the center doesn't care where $P$ is, so the one at $P$ can't change as $P$ moves along its arc.",
+  "steps": [
+   "Mark the center and draw the lines from it to the points on the circle. They are all equally long, and that gives triangles with two equal angles.",
+   "For each angle, find the arc it looks at. Two angles can be compared only if they look at the same arc.",
+   "See where the corner of the angle is, at the center or on the circle. That tells you whether to halve or to double.",
+   "If a line touches the circle, draw the radius to that point. It is the shortest way from the center to the line, so it meets it at a right angle.",
+   "Finish with angle sums, or with similar triangles if lengths are asked."
+  ],
+  "symbols": [
+   [
+    "$P$",
+    "In the angle rule a point on the circle. In $PA\\cdot PB=PC\\cdot PD$ it is the point where the lines through two chords cross.",
+    "The arcs in step 2, the lengths in step 5"
+   ],
+   [
+    "$O$",
+    "The center of the circle, a point and not the number zero.",
+    "Drawing radii in step 1"
+   ],
+   [
+    "$AB$",
+    "Either the straight chord or its length. The arc is the curved way, and there are two of them, so say which one.",
+    "Finding the arc in step 2"
+   ],
+   [
+    "$\\alpha$",
+    "One of the two equal angles in a triangle with corner $O$. It is only a part of the angle at $P$.",
+    "The reason above"
+   ]
+  ],
+  "example": {
+   "q": "$A$, $B$ and $C$ lie on a circle with center $O$. The angle $OAB$ is $25°$, and $C$ lies on the longer arc from $A$ to $B$. How large is the angle $ACB$?",
+   "lines": [
+    [
+     "$\\angle OBA=25°$",
+     "$OA=OB$, so the triangle $OAB$ has two equal angles."
+    ],
+    [
+     "$\\angle AOB=180°-50°=130°$",
+     "The angle sum in the triangle $OAB$."
+    ],
+    [
+     "$\\angle ACB=\\tfrac12\\cdot130°$",
+     "$C$ is on the longer arc, so it looks at the short arc $AB$, the same one that the $130°$ belong to."
+    ],
+    [
+     "$\\angle ACB=65°$",
+     "Half of 130."
+    ]
+   ],
+   "check": "Move $C$ until $AC$ goes through $O$. Then the angle at $B$ is $90°$ and the one at $A$ is $25°$, so $65°$ are left at $C$."
+  },
+  "slip": "In step 2, taking the wrong arc. If $C$ were on the short arc, it would look at the long arc, and its angle would be half of $230°$, which is $115°$. To notice it, sketch the picture: from the short arc the angle must be wider than $90°$.",
+  "which": {
+   "q": "The points $A$, $B$, $C$ and $D$ lie on a circle in this order. In the shape $ABCD$ the angle at $A$ is $70°$. How large is the angle at $C$?",
+   "not": [
+    "angles",
+    "similarity"
+   ],
+   "because": "The corners lie on a circle, and the angles at $A$ and $C$ look at two arcs that make up the whole circle. The angle sum alone leaves three angles open, and there are no lengths to scale."
+  },
+  "paper": [
+   "From a point on a circle an arc is seen under $35°$. Under which angle is it seen from the center?",
+   "The point $P$ is 13 cm from the center of a circle with radius 5 cm. A line through $P$ touches the circle at $T$. How long is $PT$?",
+   "Two chords $AB$ and $CD$ cross inside a circle at $P$. Prove that $APC$ and $DPB$ are similar triangles, and conclude that $PA\\cdot PB=PC\\cdot PD$."
+  ]
+ },
+ "area-volume": {
+  "when": "The question is how much: paint, cloth, water, land. The answer has square or cubic units.",
+  "eq": [
+   "$A_{\\text{triangle}}=\\tfrac12\\,b\\,h$",
+   "$A_{\\text{circle}}=\\pi r^2$",
+   "$V_{\\text{cone}}=\\tfrac13\\,B\\,h$",
+   "$V_{\\text{ball}}=\\tfrac43\\pi r^3$"
+  ],
+  "say": "A triangle is half of the parallelogram on the same base, and a cone or pyramid is a third of the straight block on the same base.",
+  "reason": "Two copies of a triangle make a parallelogram, and that becomes a rectangle when you cut off one end and move it to the other. A circle cut into many thin slices, laid tip up and tip down, comes as near as you like to a rectangle of height $r$ and width $\\pi r$, half the way around. A cube splits into three equal pyramids that share one corner, so each is a third. Any cone or pyramid with the same base area and height has equally large layers at every height, because its layers shrink by the same factor, so stretching this one pyramid to size gives a third for all. (We assume that equal layers at every height mean equal volumes.) At the height $x$ a half ball has the layer $\\pi(r^2-x^2)$, as large as that of a cylinder of radius and height $r$ with a cone taken out, so its volume is $\\pi r^3-\\frac13\\pi r^3=\\frac23\\pi r^3$.",
+  "steps": [
+   "Sketch the shape and cut it into pieces you know. Areas of pieces may be added, because nothing is lost by cutting.",
+   "Find the height of each piece, at a right angle to its base. Often it is hidden, and a right triangle gives it.",
+   "Find the base: a length for a flat shape, an area for a solid one.",
+   "Put both into the formula. The $\\frac12$ or $\\frac13$ belongs to shapes that shrink to a point.",
+   "If one shape is a smaller copy of another, multiply by $k^2$ or $k^3$ in place of starting again.",
+   "Check the units: area in squares, volume in cubes. A wrong unit shows a missing length."
+  ],
+  "symbols": [
+   [
+    "$h$",
+    "The height, at a right angle to the base. It isn't the sloping side.",
+    "Finding the height in step 2"
+   ],
+   [
+    "$b$ and $B$",
+    "Small $b$ is the length of a base line. Large $B$ is the area of a base, for a cone $\\pi r^2$.",
+    "Finding the base in step 3"
+   ],
+   [
+    "$A$",
+    "Here an area. In a triangle $ABC$ it is a corner.",
+    "The formula in step 4"
+   ],
+   [
+    "$r$",
+    "The radius, from the center to the edge. If the full width is given, halve it first.",
+    "The base of a cone in step 3"
+   ]
+  ],
+  "example": {
+   "q": "A paper cone stands on its tip. Its rim has the radius 5 cm, and the sloping side is 13 cm long. You fill it with water to half of its height. How much water is in it?",
+   "lines": [
+    [
+     "$h=\\sqrt{13^2-5^2}=12$",
+     "The sloping side is the longest side of a right triangle with the radius and the height."
+    ],
+    [
+     "$B=\\pi\\cdot5^2=25\\pi$",
+     "The base is the circle at the rim."
+    ],
+    [
+     "$V=\\tfrac13\\cdot25\\pi\\cdot12=100\\pi$",
+     "A cone is a third of its cylinder. This is the full cone."
+    ],
+    [
+     "$k=\\tfrac12$",
+     "The water is a cone of the same shape, half as high."
+    ],
+    [
+     "$V_{\\text{water}}=\\left(\\tfrac12\\right)^3\\cdot100\\pi=12.5\\pi$",
+     "A volume shrinks in three directions, so by $k^3$. That is about $39.3$ cm³."
+    ]
+   ],
+   "check": "Directly: at half the height the radius is 2.5 and the height 6, and $\\frac13\\pi\\cdot2.5^2\\cdot6=12.5\\pi$."
+  },
+  "slip": "In step 2, taking the sloping side as the height. To notice it, ask whether the line makes a right angle with the base. The height is always shorter than the sloping side.",
+  "which": {
+   "q": "Sand falls into a round heap with a pointed top, 2 m high and 6 m across at the ground. How many cubic meters of sand is it?",
+   "not": [
+    "similarity",
+    "circles"
+   ],
+   "because": "Cubic meters ask for a volume, and the heap is a cone. Similarity needs a second heap of the same shape, and the station about circles is about angles and chords, not about how much fits."
+  },
+  "paper": [
+   "A triangle has the sides 13, 13 and 10. Find its area.",
+   "A ball with radius 3 cm is put into a tall round glass with radius 6 cm and sinks completely. The glass has straight walls and no water spills. By how much does the water rise?",
+   "A cone is 12 cm high and stands on its base. You cut it parallel to the base into two pieces of the same volume. How far below the tip is the cut?"
+  ]
+ },
+ "constructions": {
+  "when": "You may use only a compass and a straight edge without marks. Or a point is described by being equally far from other things.",
+  "eq": [
+   "$CA=CB\\ \\text{and}\\ DA=DB\\ \\Rightarrow\\ CD\\perp AB,\\ AM=BM$"
+  ],
+  "say": "Two circles cross where two distances are right at the same time, and two such points give you a line.",
+  "reason": "A compass gives points at a chosen distance. Let two equal circles around $A$ and $B$ cross at $C$ and $D$. The triangles $ACD$ and $BCD$ have three equal sides, so $CD$ cuts the angle at $C$ in half. Let $M$ be where $CD$ meets $AB$. Then $ACM$ and $BCM$ agree in two sides and the angle between them, so $AM=BM$, and the two equal angles at $M$ fill a straight line, so each is $90°$.",
+  "steps": [
+   "Suppose the drawing is finished, and describe the point you need by its distances. Distances are the only thing a compass knows.",
+   "For each distance draw a circle. The point must lie on all of them, so it is where they cross.",
+   "Draw the straight line through the points you found. Two points fix it.",
+   "Mark which lengths are equal because they came from the same opening of the compass. These are the facts for the proof.",
+   "Prove it with congruent triangles. A drawing that looks right isn't a reason yet."
+  ],
+  "symbols": [
+   [
+    "$A,B$",
+    "The points you start with. They are given.",
+    "Placing the compass in step 2"
+   ],
+   [
+    "$C,D$",
+    "The points where your two circles cross. You make them, so you know their distances.",
+    "Drawing the line in step 3"
+   ],
+   [
+    "$M$",
+    "The point where the line $CD$ meets $AB$. That it is the middle has to be proved.",
+    "The proof in step 5"
+   ]
+  ],
+  "example": {
+   "q": "An angle of less than $180°$ has the corner $O$. Cut it in half with straightedge and compass, and prove that it works.",
+   "lines": [
+    [
+     "$OA=OB$",
+     "Draw a circle around $O$. It meets the two arms of the angle at $A$ and $B$."
+    ],
+    [
+     "$AC=BC$",
+     "Draw circles around $A$ and $B$ with the same radius, more than half of $AB$, so that they cross. Call $C$ the crossing point farther from $O$."
+    ],
+    [
+     "$OC=OC$",
+     "Draw the line $OC$. It is a side of both triangles $OAC$ and $OBC$."
+    ],
+    [
+     "$\\triangle OAC\\cong\\triangle OBC$",
+     "Three equal sides."
+    ],
+    [
+     "$\\angle AOC=\\angle BOC$",
+     "These angles lie in matching places, so the line cuts the angle in half."
+    ]
+   ],
+   "check": "Fold the paper along $OC$. The two arms of the angle fall on each other."
+  },
+  "slip": "In step 2, letting the compass slip between two circles that need the same radius. Then the line is crooked, and the proof loses its equal sides. To notice it, put the compass back on the first circle and see if it still fits.",
+  "which": {
+   "q": "Three houses on a map don't lie on one line. With only a compass and the edge of a card, find the place for a well that is equally far from all three.",
+   "not": [
+    "circles",
+    "coordinate-geometry"
+   ],
+   "because": "You must find a point from equal distances, with tools that only draw circles and lines. The circle station is about angles and chords of a circle you already have, and for coordinates there are no numbers on the map."
+  },
+  "paper": [
+   "Draw a segment $AB$. Construct a triangle on it with three equal sides, and prove that they are equal.",
+   "Given are a line and a point $P$ that isn't on it. Construct the line through $P$ that meets the given line at a right angle, and prove it.",
+   "Given are a circle with its center $O$ and a point $P$ outside it. Construct both lines through $P$ that touch the circle, and prove that they touch it."
+  ]
+ },
+ "coordinate-geometry": {
+  "when": "Points come as pairs of numbers, or a line or circle as an equation. Or a proof has middles and right angles in it, and you may lay the shape on axes.",
+  "eq": [
+   "$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$",
+   "$M=\\left(\\dfrac{x_1+x_2}2,\\dfrac{y_1+y_2}2\\right)$",
+   "$(x-a)^2+(y-b)^2=r^2$",
+   "$m_1m_2=-1$"
+  ],
+  "say": "Distance is Pythagoras with the step across and the step up, and a circle is all points at one distance.",
+  "reason": "From one point to another you go a step across and a step up, at a right angle, so Pythagoras gives the distance. A circle is the same sentence with the distance held fixed at $r$. For right angles, turn a step of $p$ across and $q$ up by $90°$: it becomes $-q$ across and $p$ up. The slopes are $\\frac qp$ and $-\\frac pq$, and their product is $-1$, as long as neither line is upright.",
+  "steps": [
+   "Write down the points, or place the shape so that many coordinates are 0. Moving and turning a shape changes no distance, so you may choose.",
+   "Say what the claim means in numbers: a length is a distance, parallel means equal slopes, a right angle means slopes with product $-1$.",
+   "Work it out. Subtract in the same order above and below in a slope.",
+   "Translate the number back into a sentence about the shape. That sentence is the answer.",
+   "Put a point into your equation to test it."
+  ],
+  "symbols": [
+   [
+    "$(x,y)$",
+    "In an equation of a circle or line it is any point on it, and it moves. $(x_1,y_1)$ is one fixed point.",
+    "The equation in step 3"
+   ],
+   [
+    "$m$ and $M$",
+    "Small $m$ is a slope, a number. Large $M$ is the middle of a segment, a point.",
+    "Slopes and middles in step 2"
+   ],
+   [
+    "$a,b$",
+    "Here the center of a circle. In the theorem of Pythagoras they are sides.",
+    "Reading a circle in step 2"
+   ],
+   [
+    "$r$",
+    "The radius. The equation shows $r^2$, so take the root to get it.",
+    "Reading a circle in step 2"
+   ]
+  ],
+  "example": {
+   "q": "Find the circle through $A=(1,2)$, $B=(5,4)$ and $C=(3,8)$.",
+   "lines": [
+    [
+     "$m_{AB}=\\dfrac{4-2}{5-1}=\\dfrac12,\\quad m_{BC}=\\dfrac{8-4}{3-5}=-2$",
+     "Looked at the slopes first, because a right angle would make it short."
+    ],
+    [
+     "$\\dfrac12\\cdot(-2)=-1$",
+     "So there is a right angle at $B$."
+    ],
+    [
+     "$M=\\left(\\dfrac{1+3}2,\\dfrac{2+8}2\\right)=(2,5)$",
+     "The triangle is half of a rectangle, and its diagonals halve each other. So the middle of $AC$ is equally far from $A$, $B$ and $C$, and it is the center."
+    ],
+    [
+     "$r^2=(1-2)^2+(2-5)^2=10$",
+     "The distance from the center to $A$, squared."
+    ],
+    [
+     "$(x-2)^2+(y-5)^2=10$",
+     "All points at that distance from the center."
+    ]
+   ],
+   "check": "$B$ gives $3^2+(-1)^2=10$ and $C$ gives $1^2+3^2=10$. Both lie on it."
+  },
+  "slip": "In step 3, subtracting in one order above and in the other below, such as $\\frac{y_2-y_1}{x_1-x_2}$. The slope then gets the wrong sign. To notice it, look whether the line rises or falls to the right.",
+  "which": {
+   "q": "Four trees stand at $(1,1)$, $(4,2)$, $(3,5)$ and $(0,4)$ on a plan. Are they the corners of a square?",
+   "not": [
+    "congruence",
+    "transformations"
+   ],
+   "because": "The points are given as numbers, so lengths and slopes can be worked out and compared. Congruence needs equal pieces that you are told about, and no move is being looked for."
+  },
+  "paper": [
+   "Find the distance between $(-2,1)$ and $(4,9)$, and the point halfway between them.",
+   "Find the center and the radius of the circle $x^2+y^2-6x+4y-12=0$.",
+   "Prove that the middles of the four sides of any four-sided shape without dents are the corners of a parallelogram. Give the corners letters as coordinates, not numbers."
+  ]
+ },
+ "transformations": {
+  "when": "A shape is shifted, turned or flipped, and you ask which move did it, or what two moves in a row do. Questions about the symmetry of a pattern belong here too.",
+  "eq": [
+   "$|P'Q'|=|PQ|$",
+   "$\\text{turn by }90°:\\ (x,y)\\mapsto(-y,x)$",
+   "$\\text{flip in }y=x:\\ (x,y)\\mapsto(y,x)$"
+  ],
+  "say": "A rigid move keeps every distance, and so it keeps every angle and every shape.",
+  "reason": "If a move keeps all distances, it takes a triangle to one with the same three sides, so that is congruent and the angles are kept too. Where three corners of a triangle go decides everything: any other point is known by its three distances to them, since circles around three points that aren't on one line meet in at most one point. That is why comparing a few points is enough to name the move. A symmetry of a shape is such a move that puts the shape back onto itself.",
+  "steps": [
+   "Go around the shape in the order of its letters, before and after. If the direction changed from against the clock to with the clock, it was flipped, and this splits all moves into two kinds.",
+   "Not flipped: compare how two points moved. If both went the same way and equally far, it is a shift. If not, it is a turn.",
+   "For a turn, find the center. It is equally far from each point and its image, so it lies where two perpendicular bisectors cross. If both are the same line, take a third point.",
+   "Flipped: join points to their images and mark the middles. They all lie on the mirror line. If the joining lines don't cross it at a right angle, there is also a shift along it.",
+   "Test the move on a point you haven't used. Three corners of a triangle are enough to be sure."
+  ],
+  "symbols": [
+   [
+    "$P'$",
+    "The image: where the move takes $P$. The mark has nothing to do with a derivative.",
+    "Comparing points in step 2"
+   ],
+   [
+    "$S\\circ T$",
+    "First $T$, then $S$, read from right to left, as with functions. The order can change the result.",
+    "Doing two moves in a row"
+   ],
+   [
+    "$\\mapsto$",
+    "Goes to. On the left is any point, on the right the place where it lands.",
+    "Testing a point in step 5"
+   ],
+   [
+    "$|PQ|$",
+    "The distance from $P$ to $Q$. The bars mean length here.",
+    "The rule that every move here must obey"
+   ]
+  ],
+  "example": {
+   "q": "A move that keeps distances takes $A=(0,0)$, $B=(2,0)$, $C=(0,1)$ to $A'=(4,0)$, $B'=(4,2)$, $C'=(3,0)$. Which move is it?",
+   "lines": [
+    [
+     "Both triangles run against the clock",
+     "Go from $A$ to $B$ to $C$, then from $A'$ to $B'$ to $C'$. The direction is the same, so nothing was flipped."
+    ],
+    [
+     "$A$ moves by $(4,0)$, $B$ by $(2,2)$",
+     "These differ, so it isn't a shift. It must be a turn."
+    ],
+    [
+     "$x=2$",
+     "All points equally far from $A=(0,0)$ and $A'=(4,0)$. The center is one of them."
+    ],
+    [
+     "$x+y=4$",
+     "All points equally far from $B=(2,0)$ and $B'=(4,2)$: through the middle $(3,1)$, with slope $-1$."
+    ],
+    [
+     "$(2,2)$",
+     "The center lies on both lines."
+    ],
+    [
+     "$(-2,-2)\\mapsto(2,-2)$",
+     "The way from the center to $A$, and to $A'$. That is a turn by $90°$ against the clock."
+    ]
+   ],
+   "check": "Test $C$, which wasn't used for the center. From $(2,2)$ it lies $(-2,-1)$ away. Turned by $90°$ that is $(1,-2)$, and this leads to $(3,0)=C'$."
+  },
+  "slip": "When two moves are done in a row, doing them in the wrong order. Turning and then flipping is usually not the same as flipping and then turning. To notice it, send one point, such as $(1,0)$, through both orders.",
+  "which": {
+   "q": "Somebody walks straight through fresh snow with even steps. Which single move takes each footprint to the next one, left to right and right to left?",
+   "not": [
+    "congruence",
+    "similarity"
+   ],
+   "because": "The question asks for the move itself. Congruence tells you only that the prints have the same shape and size, and similarity is about changing the size, which doesn't happen here."
+  },
+  "paper": [
+   "The point $(3,1)$ is turned by $90°$ against the clock around $(0,0)$ and then flipped in the $y$-axis. Where does it land? Where does it land in the other order?",
+   "Find all symmetries of a rectangle that isn't a square, counting the one that does nothing. Make a table of what two of them in a row give.",
+   "Two parallel lines are the distance $d$ apart. Prove that flipping in the first and then in the second is a shift by $2d$, and say in which direction."
+  ]
+ },
+ "curved-geometry": {
+  "when": "The paths run on a globe or another curved surface. Or a familiar rule of flat geometry seems to fail, such as the angle sum.",
+  "eq": [
+   "$\\alpha+\\beta+\\gamma=\\pi+\\dfrac{A}{R^2}$",
+   "$A=(\\alpha+\\beta+\\gamma-\\pi)\\,R^2$"
+  ],
+  "say": "On a sphere the angles of a triangle add up to more than half a turn, and what is over tells you the area.",
+  "reason": "Two great circles that cross at the angle $\\alpha$ cut out two opposite slices, like slices of an orange. Each is $\\frac{\\alpha}{2\\pi}$ of the whole sphere, so $2\\alpha R^2$. Here we take the area $4\\pi R^2$ of the sphere as known. The three pairs of slices from the corners of a triangle cover the sphere once, but the triangle and its copy on the far side three times. So the slices, $4(\\alpha+\\beta+\\gamma)R^2$, are the sphere plus four extra triangles, $4\\pi R^2+4A$. Divide by $4R^2$.",
+  "steps": [
+   "Replace every straight line by a great circle, a circle around the center of the sphere. These are the paths that turn neither left nor right.",
+   "Write the angles in radians. The formula compares an angle with an area, and that works only when an angle is measured as arc length over radius.",
+   "Add the three angles and subtract $\\pi$, half a turn. What is over exists only because the surface is curved.",
+   "Multiply by $R^2$ to get the area. The same angles on a sphere twice as large enclose four times the area.",
+   "Compare with a part of the sphere that you know. A very small triangle must have an angle sum close to $\\pi$, since a small patch is almost flat."
+  ],
+  "symbols": [
+   [
+    "$A$",
+    "Here the area of the triangle, not a corner.",
+    "The area in step 4"
+   ],
+   [
+    "$\\pi$",
+    "As an angle it is half a turn, $180°$. In $4\\pi R^2$ it is the usual number. It is the same number both times.",
+    "Subtracting in step 3"
+   ],
+   [
+    "$R$",
+    "The radius of the sphere, from its center to the surface. It isn't the radius of a circle drawn on the sphere.",
+    "The area in step 4"
+   ],
+   [
+    "$\\alpha,\\beta,\\gamma$",
+    "The angles of the triangle, in radians, each measured where two paths meet on the surface.",
+    "The sum in step 3"
+   ]
+  ],
+  "example": {
+   "q": "On a globe with radius 10 cm, a triangle of great circles has the angles $90°$, $90°$ and $60°$. How large is its area?",
+   "lines": [
+    [
+     "$\\dfrac\\pi2,\\ \\dfrac\\pi2,\\ \\dfrac\\pi3$",
+     "In radians, because the formula needs them. $180°$ is $\\pi$."
+    ],
+    [
+     "$\\dfrac\\pi2+\\dfrac\\pi2+\\dfrac\\pi3=\\dfrac{4\\pi}3$",
+     "The angle sum."
+    ],
+    [
+     "$\\dfrac{4\\pi}3-\\pi=\\dfrac\\pi3$",
+     "What is over compared with a flat triangle."
+    ],
+    [
+     "$A=\\dfrac\\pi3\\cdot10^2\\approx104.7$",
+     "Times $R^2$. The area is about 105 cm²."
+    ]
+   ],
+   "check": "Put the $60°$ at the north pole. The triangle is then one sixth of the northern half, which has the area $2\\pi\\cdot10^2$. A sixth of it is $\\frac{100\\pi}3$, the same."
+  },
+  "slip": "In step 2, leaving the angles in degrees. Here that gives $60\\cdot100=6000$ cm², but the whole globe has only about 1257 cm². Compare with $4\\pi R^2$ to notice it.",
+  "which": {
+   "q": "Two ships start on the equator, 1000 km apart. Both sail exactly north and never turn. Suppose there is no land or ice in the way. What happens to the distance between them?",
+   "not": [
+    "angles",
+    "circles"
+   ],
+   "because": "The surface is a globe. On flat paper two lines that leave a third at right angles are parallel and keep their distance, but that rule fails here. The circle station is about angles in a flat circle."
+  },
+  "paper": [
+   "A triangle on a sphere has the angles $80°$, $70°$ and $60°$. Which part of the whole sphere does it cover?",
+   "On a globe with radius $R$ the equator is a circle around the north pole. Measure its radius along the surface. Compare the length of the equator with $2\\pi$ times this radius, and explain the difference.",
+   "Prove that on a sphere no four-sided shape without dents, with sides along great circles, can have four right angles."
+  ]
+ }
+}

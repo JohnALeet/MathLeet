@@ -1,0 +1,588 @@
+{
+ "models-loss": {
+  "when": "Somebody has data and one or more formulas with adjustable numbers, and wants to know how well a formula fits. “Error”, “fit” and “mean squared error” point here.",
+  "eq": [
+   "$\\hat y=wx+b$",
+   "$L=\\frac1n\\sum_{i=1}^n(\\hat y_i-y_i)^2$"
+  ],
+  "say": "The model makes a prediction for each example, and the loss is the average of the squared misses.",
+  "reason": "Plain misses can cancel: one of $+3$ and one of $-3$ add up to 0 although both are wrong. A square is never negative, so the loss is 0 only if every prediction is right. Squaring also makes one large miss count more than several small ones. This choice has a reason: if the noise in the data is independent and normal with mean 0 and the same spread everywhere, the knobs with the smallest squared loss are the maximum likelihood ones.",
+  "steps": [
+   "Fix the knobs, here $w$ and $b$. Without fixed knobs there is no prediction to judge.",
+   "Put each input $x_i$ into the model and write down the prediction $\\hat y_i$.",
+   "Subtract the true answer $y_i$ from each prediction. The sign says whether the model was too high or too low.",
+   "Square the misses, so that they can't cancel, and take the mean. The mean makes data sets of different sizes comparable.",
+   "Compare settings on the same data with the same loss. The smaller number fits these data better."
+  ],
+  "symbols": [
+   [
+    "$w,b$",
+    "The knobs, also called parameters or weights. While you train they are the variables, and the data stand still",
+    "Step 1"
+   ],
+   [
+    "$x_i,y_i$",
+    "The data: input and true answer of example $i$. In school $x$ is the unknown, here it is known",
+    "Steps 2 and 3"
+   ],
+   [
+    "$\\hat y$",
+    "The answer of the model, read “y hat”",
+    "Step 2"
+   ],
+   [
+    "$L$",
+    "The loss, which you want small. In statistics $L$ often is the likelihood, which you want large",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "The data are $(1,2)$, $(2,5)$ and $(3,7)$. Which setting of $\\hat y=wx+b$ fits better: $w=2,b=1$ or $w=2,b=0$?",
+   "lines": [
+    [
+     "$3,\\ 5,\\ 7$",
+     "Predictions of the first setting, $2x+1$."
+    ],
+    [
+     "$1,\\ 0,\\ 0$",
+     "Its misses, prediction minus truth."
+    ],
+    [
+     "$L=\\frac{1+0+0}3=\\frac13$",
+     "The mean of the squared misses."
+    ],
+    [
+     "$2,\\ 4,\\ 6$",
+     "Predictions of the second setting, $2x$, for the same data."
+    ],
+    [
+     "$0,\\ -1,\\ -1$",
+     "Its misses. Two are too low."
+    ],
+    [
+     "$L=\\frac{0+1+1}3=\\frac23$",
+     "The first setting has the smaller loss, so it fits these three points better."
+    ]
+   ],
+   "check": "Plot the points and both lines. The first line passes through two of the three points, the second through only one."
+  },
+  "slip": "People average the misses without squaring, in step 4. Then a line that is far too high for one half and far too low for the other looks perfect. If your loss is 0 but some prediction is wrong, or if it is negative, this is what happened.",
+  "which": {
+   "q": "Two rules of thumb for the time of a delivery over $d$ kilometres are $10+2d$ and $5+3d$ minutes. Four trips were timed: 1 km took 11 minutes, 2 km took 14, 4 km took 18 and 5 km took 21. Which rule fits these trips better, and by how much?",
+   "not": [
+    "gradient-descent",
+    "overfitting"
+   ],
+   "because": "Both rules are finished, and you only measure how wrong each one is. Gradient descent would change the numbers in a rule to lower the loss. Overfitting is about trips the rule hasn't seen, and the question is only about these four."
+  },
+  "paper": [
+   "Find the mean squared error of $\\hat y=3x$ on $(1,2)$, $(2,6)$ and $(3,11)$.",
+   "The data are $(1,4)$ and $(3,8)$, and the model is $\\hat y=wx+b$. Find $w$ and $b$ with loss 0. Can you always reach 0 with a third point? Why?",
+   "The model is $\\hat y=wx$ and the data are $(1,2)$, $(2,3)$ and $(3,7)$. Write the mean squared error as a formula in $w$, and find the best $w$ with a derivative."
+  ]
+ },
+ "gradient-descent": {
+  "when": "You want to make a loss small, you can calculate its slope for each knob, and solving for the lowest point directly is impossible or too much work. “Learning rate”, “step” and “train” point here.",
+  "eq": [
+   "$w_{\\text{new}}=w-\\eta\\,\\nabla L(w)$",
+   "$L(w+v)\\approx L(w)+\\nabla L(w)\\cdot v$"
+  ],
+  "say": "Find the direction in which the loss rises fastest, and take a small step the opposite way, again and again.",
+  "reason": "Close to where you stand, the loss is almost flat like a tilted plane, so a small step $v$ changes it by about $\\nabla L\\cdot v$. Among steps of the same length, this inner product is most negative when $v$ points exactly against $\\nabla L$. So that is the steepest way down. The word “small” matters: far away the plane is no longer a good picture, and a step that is too long can land higher up.",
+  "steps": [
+   "Pick starting values for all knobs. You need some place to stand before you can ask for a slope.",
+   "Calculate the slope of the loss for each knob at this place. Together they are the gradient.",
+   "Multiply the gradient by the learning rate $\\eta$ and subtract it. You subtract because the gradient points uphill.",
+   "Work out the loss again. If it went up, $\\eta$ is probably too large.",
+   "Repeat with the new slope, because the slope is different at the new place. Stop when the loss hardly falls. The place is then nearly flat, which may be a lowest point nearby and need not be the lowest of all."
+  ],
+  "symbols": [
+   [
+    "$\\eta$",
+    "The learning rate, read “eta”: how far you go for a given slope. You choose it, and it isn't learned from the slope",
+    "Step 3"
+   ],
+   [
+    "$\\nabla L$",
+    "The list of slopes of $L$, one for each knob. It points uphill",
+    "Step 2"
+   ],
+   [
+    "$w$",
+    "Here the place where you stand, all knobs together. In a plain line model it is a single slope",
+    "Steps 1 and 3"
+   ],
+   [
+    "$v$",
+    "A small step away from $w$",
+    "In the reason, where it is compared in every direction"
+   ]
+  ],
+  "example": {
+   "q": "Take $L(w,b)=w^2+2b^2$. Start at $w=4$, $b=1$ with learning rate $0.1$ and do two steps.",
+   "lines": [
+    [
+     "$\\nabla L=(2w,\\,4b)$",
+     "The slope for each knob, with the other one held fixed."
+    ],
+    [
+     "$\\nabla L(4,1)=(8,4)$",
+     "The slope at the starting place."
+    ],
+    [
+     "$(4,1)-0.1\\,(8,4)=(3.2,\\,0.6)$",
+     "One step against the gradient."
+    ],
+    [
+     "$L:\\ 18\\to10.96$",
+     "The loss before and after. It fell, so the step wasn't too long."
+    ],
+    [
+     "$\\nabla L(3.2,\\,0.6)=(6.4,\\,2.4)$",
+     "A new place has a new slope, so calculate it again."
+    ],
+    [
+     "$(3.2,\\,0.6)-0.1\\,(6.4,\\,2.4)=(2.56,\\,0.36)$",
+     "The second step is shorter, because the ground is less steep here."
+    ]
+   ],
+   "check": "The loss is now $2.56^2+2\\cdot0.36^2\\approx6.81$. It fell again, and both knobs move toward 0, where this loss is smallest."
+  },
+  "slip": "People add the gradient in step 3, or keep using the old gradient for the second step. If the loss rises at every step, look at the sign first and at the learning rate next.",
+  "which": {
+   "q": "A model has two thousand knobs. You can calculate how the loss tilts for each of them, but setting all slopes to 0 gives equations that nobody can solve. How do you find good values for the knobs?",
+   "not": [
+    "backpropagation",
+    "models-loss"
+   ],
+   "because": "You already have the slopes and need a way to use them. Backpropagation is a way to get slopes, not to move with them. The loss is given too, so there is nothing left to define, only something to lower."
+  },
+  "paper": [
+   "Take $L(w)=(w-5)^2$, start at $w=1$ with learning rate $0.25$, and do two steps.",
+   "Take $L(w)=2w^2$. For which learning rates does each step bring you nearer to 0? Hint: write the new $w$ as a number times the old one.",
+   "Take $L(w,b)=\\frac12\\big((w+b-3)^2+(2w+b-5)^2\\big)$. Do one step from $w=0$, $b=0$ with learning rate $0.1$. Find the loss before and after, and find the exact lowest point by hand."
+  ]
+ },
+ "logistic-regression": {
+  "when": "The answer is one of two kinds, such as yes or no, and you want a chance for “yes” from some measured numbers. You have examples with known answers.",
+  "eq": [
+   "$p=\\sigma(s)=\\frac1{1+e^{-s}},\\qquad s=w\\cdot x+b$",
+   "$\\ln\\frac p{1-p}=s$",
+   "$L=-y\\ln p-(1-y)\\ln(1-p)$",
+   "$\\frac{\\partial L}{\\partial w}=(p-y)\\,x$"
+  ],
+  "say": "Add up the evidence into one score, squeeze the score into a chance between 0 and 1, and learn the weights that make the known answers most likely.",
+  "reason": "A score can be any number, but a chance can't. The odds $\\frac p{1-p}$ can be any positive number, so their logarithm can be any number at all. Set $\\ln\\frac p{1-p}=s$ and solve for $p$: out comes $\\frac1{1+e^{-s}}$. The loss is minus the logarithm of the chance that the model gave to the true answer, so making it small is maximum likelihood. In the derivative $\\sigma'=p(1-p)$ cancels, and only the miss $p-y$ times the input is left.",
+  "steps": [
+   "Write the known answer as $y=1$ for yes and $y=0$ for no, so that it can be compared with a chance.",
+   "Work out the score $s=w\\cdot x+b$. Each input pushes toward yes or no, as strongly as its weight says.",
+   "Turn the score into $p=\\sigma(s)$. A score of 0 becomes one half, and large scores come close to 1.",
+   "Find the loss: $-\\ln p$ if the answer was yes, and $-\\ln(1-p)$ if it was no.",
+   "Find the slopes, $(p-y)x$ for the weights and $p-y$ for $b$. Averaged over all examples, they tell you how to step downhill.",
+   "Step and repeat. The loss has no false valleys. But if a line separates the two kinds perfectly, the weights keep growing, and you need a penalty or an early stop."
+  ],
+  "symbols": [
+   [
+    "$\\sigma(s)$",
+    "The sigmoid function. In statistics $\\sigma$ is a standard deviation, which has nothing to do with it",
+    "Step 3"
+   ],
+   [
+    "$p$",
+    "The model's chance for “yes”, different for each example",
+    "Steps 3 to 5"
+   ],
+   [
+    "$y$",
+    "The true answer, 0 or 1. It isn't a height on a graph",
+    "Steps 1, 4 and 5"
+   ],
+   [
+    "$s$",
+    "The score, equal to the log of the odds. It can be negative",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "A model for passing a test from $x$ hours of study has $w=2$ and $b=-6$. One student studied 4 hours and passed. Do one step of gradient descent on this example with learning rate $0.1$.",
+   "lines": [
+    [
+     "$s=2\\cdot4-6=2$",
+     "The score. It is positive, so the model leans toward “pass”."
+    ],
+    [
+     "$p=\\frac1{1+e^{-2}}\\approx0.881$",
+     "The score as a chance."
+    ],
+    [
+     "$L=-\\ln0.881\\approx0.127$",
+     "The student passed, so the chance given to “yes” counts."
+    ],
+    [
+     "$p-y=0.881-1=-0.119$",
+     "The miss: the model wasn't sure enough."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial w}=-0.119\\cdot4\\approx-0.477$",
+     "The miss times the input. For $b$ the slope is the miss itself, $-0.119$."
+    ],
+    [
+     "$w=2+0.0477\\approx2.048$",
+     "A step against the slope, so the weight goes up."
+    ],
+    [
+     "$b=-6+0.0119\\approx-5.988$",
+     "The same for $b$, with the slope from before the step."
+    ]
+   ],
+   "check": "With the new knobs $s=2.048\\cdot4-5.988\\approx2.20$ and $p\\approx0.90$. The chance for the true answer rose from $0.88$, as it should."
+  },
+  "slip": "People take the score itself for the chance, in step 3. A “chance” of 2 or of $-1$ gives it away. In step 4 they use $-\\ln p$ for a “no” as well, which would reward the model for being wrong.",
+  "which": {
+   "q": "A clinic has the age, the blood pressure and the outcome of 5000 patients: came back within a month, or didn't. For a new patient it wants a number between 0 and 1 that says how likely they are to come back.",
+   "not": [
+    "pca",
+    "attention"
+   ],
+   "because": "There are two outcomes with known answers, and a chance is wanted. Principal components never look at the outcome, only at how the inputs vary. Attention also makes numbers between 0 and 1, but they share out weight among many items and aren't the chance of one outcome."
+  },
+  "paper": [
+   "Find $\\sigma(\\ln3)$ and $\\sigma(-\\ln3)$ exactly. What do the two add up to, and why?",
+   "A model has $w=(1,-2)$ and $b=1$. For which inputs $(x_1,x_2)$ is the chance of “yes” exactly one half? Draw them, and mark the side where “yes” is more likely.",
+   "Show that $\\sigma'(s)=\\sigma(s)\\,(1-\\sigma(s))$. Then use the chain rule on $L=-\\ln\\sigma(wx+b)$ to show that for an example with answer “yes” the slope for $w$ is $(p-1)\\,x$."
+  ]
+ },
+ "overfitting": {
+  "when": "A model does very well on the data it was trained on and badly on new data, or you must choose how flexible a model should be. “Kept aside”, “test data” and “generalize” point here.",
+  "eq": [
+   "$E\\big((\\hat y-y)^2\\big)=\\text{bias}^2+\\text{variance}+\\text{noise}$",
+   "$L_{\\text{total}}=L_{\\text{train}}+\\lambda\\sum w_i^2$"
+  ],
+  "say": "Judge a model by data it has never seen, because a flexible model can learn the accidents of its training data by heart.",
+  "reason": "Every measurement is a pattern plus some noise. A model with as many knobs as data points can often hit every point, as a polynomial does, so it also copies the noise. New data have the same pattern but new noise, so what was copied only does harm. A penalty on large weights helps because sharp bends usually need large weights that nearly cancel each other. The model then bends only where the data gain more than the bend costs. The first formula is $E(X^2)=\\mu^2+\\operatorname{Var}(X)$ used on the miss: its mean is the bias, and its variance is that of the model plus that of the new, independent noise.",
+  "steps": [
+   "Split the data before you do anything else: one part to train on, one part to keep aside. Data the model has seen can't tell you how it does on new data.",
+   "Fit the model on the training part only.",
+   "Measure the loss on both parts. Both high means the model is too simple. Low on training and much higher on the other means it learned noise.",
+   "If it learned noise, hold it back: fewer knobs, more data, or a penalty $\\lambda\\sum w_i^2$.",
+   "Choose $\\lambda$ by the loss on the data kept aside, not on the training data. On training data no penalty always wins.",
+   "Keep one last part for a single final test. If you choose by a set again and again, you slowly fit that set too."
+  ],
+  "symbols": [
+   [
+    "$\\lambda$",
+    "How much large weights cost. You choose it. In linear algebra $\\lambda$ is an eigenvalue, which is something else",
+    "Steps 4 and 5"
+   ],
+   [
+    "bias",
+    "How far off the model is on average over many training sets. Large for models that are too simple",
+    "The first part of the error"
+   ],
+   [
+    "variance",
+    "How much the predictions change from one training set to another. Large for models that are too flexible",
+    "The second part of the error"
+   ],
+   [
+    "noise",
+    "What no model can predict, not even the best one",
+    "The last part of the error"
+   ]
+  ],
+  "example": {
+   "q": "The training points are $(0,1)$, $(1,1)$ and $(2,4)$. Kept aside are $(3,5)$ and $(4,7)$. Compare the least-squares line $\\hat y=0.5+1.5x$ with the parabola $\\hat y=1-1.5x+1.5x^2$.",
+   "lines": [
+    [
+     "$1,\\ 1,\\ 4$",
+     "The parabola on the training points. It hits all three, so its training loss is 0."
+    ],
+    [
+     "$0.5,\\ 2,\\ 3.5$",
+     "The line on the training points. It misses by $-0.5$, $1$ and $-0.5$."
+    ],
+    [
+     "$\\frac{0.25+1+0.25}3=0.5$",
+     "The training loss of the line. So far the parabola looks better."
+    ],
+    [
+     "$\\frac{(10-5)^2+(19-7)^2}2=84.5$",
+     "The parabola on the points kept aside. It is far off."
+    ],
+    [
+     "$\\frac{(5-5)^2+(6.5-7)^2}2=0.125$",
+     "The line on the same points. It does far better, so you choose the line."
+    ]
+   ],
+   "check": "Plot all five points. They rise fairly steadily, and the parabola shoots up because it bent to catch the small wobble among the first three."
+  },
+  "slip": "People measure in step 3 on data that were used for training or for choosing, and are proud of a loss near 0. Ask of each loss: has the model, or have I, seen these data before?",
+  "which": {
+   "q": "A polynomial of degree 12 goes exactly through 13 measured points. On five new measurements it is wildly off, while a straight line is off only a little. What went wrong, and what could you change?",
+   "not": [
+    "gradient-descent",
+    "models-loss"
+   ],
+   "because": "It is perfect on old data and bad on new data, so it learned noise. The descent didn't fail, because the loss on the old points is already 0. The loss isn't measured wrongly either, it is only measured on the wrong data."
+  },
+  "paper": [
+   "Model A has training loss 0.1 and loss 5.0 on data kept aside. Model B has 1.1 and 1.3. Model C has 6.0 and 6.2. Say for each what is going on, and choose one.",
+   "One data point is $(1,4)$, the model is $\\hat y=wx$ and the loss is $(w-4)^2+\\lambda w^2$. Find the best $w$ for $\\lambda=0$, $\\lambda=1$ and $\\lambda=3$. What happens for very large $\\lambda$?",
+   "A true value is 10. Method A guesses 8 or 10, each with chance one half. Method B guesses 6 or 14, each with chance one half. Find the bias, the variance and the mean squared distance from 10 for both. Check that the third is the square of the first plus the second."
+  ]
+ },
+ "pca": {
+  "when": "There are many measurements for each thing, many of them move together, and you want fewer numbers that keep most of the differences. There are no right answers to predict.",
+  "eq": [
+   "$C=\\frac1n\\sum_{i=1}^n x_i\\,x_i^T\\quad\\text{(after subtracting the mean)}$",
+   "$\\operatorname{Var}(u\\cdot x)=u^TCu,\\quad|u|=1$",
+   "$Cu=\\lambda u$"
+  ],
+  "say": "Turn the axes so that the first one points along the longest stretch of the cloud of data, the second along the longest stretch that is left, and so on.",
+  "reason": "The variance of the data along a direction $u$ of length 1 is the mean of $(u\\cdot x_i)^2=u^Tx_i\\,x_i^Tu$, and that is $u^TCu$. The matrix $C$ is symmetric, and we use the known theorem that such a matrix has a full set of eigenvectors at right angles. Write $u$ with parts $c_1,c_2,\\dots$ along them. Then $c_1^2+c_2^2+\\dots=1$ and the variance is $\\lambda_1c_1^2+\\lambda_2c_2^2+\\dots$, a weighted average of the eigenvalues. An average is largest when all the weight sits on the largest one, so the best direction is that eigenvector.",
+  "steps": [
+   "Subtract the mean from every measurement, because spread is measured from the middle of the cloud.",
+   "Decide about units. If one measurement is in millimetres and another in kilometres, divide each by its standard deviation, or the one with large numbers wins just because of its unit.",
+   "Build the covariance matrix $C$: variances on the diagonal, and beside it how pairs move together.",
+   "Find eigenvalues and eigenvectors. Each eigenvalue is the variance along its eigenvector.",
+   "Sort by eigenvalue and keep the first few directions. The share you keep is their sum divided by the sum of all eigenvalues.",
+   "Take the inner product of each centred data point with the directions you kept. Those are its new, fewer coordinates."
+  ],
+  "symbols": [
+   [
+    "$\\lambda$",
+    "Here an eigenvalue, equal to a variance, so never negative. In regularization $\\lambda$ is the price of large weights",
+    "Steps 4 and 5"
+   ],
+   [
+    "$u$",
+    "A direction: a vector of length 1. The sign doesn't matter, $u$ and $-u$ are the same axis",
+    "Steps 4 and 6"
+   ],
+   [
+    "$C$",
+    "The covariance matrix. It is symmetric",
+    "Step 3"
+   ],
+   [
+    "$x_i$",
+    "One whole data point, a column of several numbers",
+    "Steps 1 and 3"
+   ]
+  ],
+  "example": {
+   "q": "The data are $(7,6)$, $(6,7)$, $(4,3)$ and $(3,4)$. Find the main direction and the share of the variance it holds. Divide by $n$.",
+   "lines": [
+    [
+     "$(2,1),\\ (1,2),\\ (-1,-2),\\ (-2,-1)$",
+     "The mean $(5,5)$ is subtracted from every point."
+    ],
+    [
+     "$\\frac{4+1+1+4}4=2.5$",
+     "The variance of the first coordinate. The second has the same."
+    ],
+    [
+     "$\\frac{2+2+2+2}4=2$",
+     "How the two coordinates move together: the mean of their products."
+    ],
+    [
+     "$C=\\begin{pmatrix}2.5&2\\\\2&2.5\\end{pmatrix}$",
+     "The covariance matrix."
+    ],
+    [
+     "$(2.5-\\lambda)^2-4=0,\\ \\text{so}\\ \\lambda=4.5\\ \\text{or}\\ 0.5$",
+     "The eigenvalues, from the determinant of $C-\\lambda I$."
+    ],
+    [
+     "$u=\\frac1{\\sqrt2}(1,1)$",
+     "The eigenvector for 4.5: both rows of $C$ give $2.5+2=4.5$."
+    ],
+    [
+     "$\\frac{4.5}{4.5+0.5}=90\\,\\%$",
+     "The share of the first direction in the whole variance."
+    ]
+   ],
+   "check": "The inner products of the centred points with $u$ are $\\frac3{\\sqrt2}$, $\\frac3{\\sqrt2}$, $-\\frac3{\\sqrt2}$ and $-\\frac3{\\sqrt2}$. Their variance is $\\frac92=4.5$, just the eigenvalue."
+  },
+  "slip": "People skip step 1. Then the first direction mostly points from the origin to the middle of the cloud. To notice it, add up the new coordinates of all points: without centring the sum isn't 0. Another slip is to think that a direction with small variance is useless. It may be exactly the one that tells two groups apart.",
+  "which": {
+   "q": "For each of 800 fish you have 60 measurements, and many of them rise and fall together. No fish belongs to a named group. You want to describe each fish with three numbers and lose as little as possible of the differences between them.",
+   "not": [
+    "logistic-regression",
+    "overfitting"
+   ],
+   "because": "There are many inputs that move together, no answers to learn from, and variance to keep. Logistic regression needs a yes or no for each fish. Overfitting is about a model that predicts badly on new data, and nothing is predicted here."
+  },
+  "paper": [
+   "A covariance matrix has the eigenvalues 6, 3, 0.5 and 0.5. How many directions do you need to keep at least 85 % of the variance?",
+   "Find the main direction and its share of the variance for $C=\\begin{pmatrix}5&2\\\\2&2\\end{pmatrix}$.",
+   "The data are $(1,2)$, $(2,4)$, $(3,6)$ and $(4,8)$. Without a long calculation, find the main direction and say how large the second eigenvalue is, and why. Then check it with the covariance matrix."
+  ]
+ },
+ "backpropagation": {
+  "when": "A model is made of layers, functions inside functions, and you need the slope of the loss for every weight. “Forward pass”, “backward pass” and “hidden layer” point here.",
+  "eq": [
+   "$h=W_1x+b_1,\\quad a=f(h),\\quad\\hat y=W_2a+b_2$",
+   "$\\frac{\\partial L}{\\partial w}=\\frac{\\partial L}{\\partial\\hat y}\\cdot\\frac{\\partial\\hat y}{\\partial a}\\cdot\\frac{\\partial a}{\\partial h}\\cdot\\frac{\\partial h}{\\partial w}$"
+  ],
+  "say": "Run the network forward and keep every value, then walk backward from the loss and multiply by the slope of each step on the way.",
+  "reason": "If you turn a knob a little, it moves the next value, that moves the one after, and so on up to the loss. By the chain rule, the slopes along the way multiply. The knobs of early layers share the last part of the way with all the others. So you start at the loss, calculate each shared piece once, and hand it back. If a value reaches the loss by several ways, their slopes add. One walk back gives all slopes, for about as much work as a few forward runs.",
+  "steps": [
+   "Run forward and write down every value in between. You need them, because the slopes on the way back depend on them.",
+   "Start at the end with the slope of the loss for the output, $\\frac{\\partial L}{\\partial\\hat y}$. Everything else is built from it.",
+   "At each weight, multiply the slope that arrives by the value the weight was multiplied by on the way forward. That is the slope for this weight. For an added number $b$ the factor is 1.",
+   "To go one layer farther back, multiply the arriving slope by the weight itself, because the weight is how strongly the earlier value moves the later one.",
+   "At a bend, multiply by the slope of the bend at the value you stored. A place where the bend is flat passes nothing back.",
+   "When you have all slopes, change all weights together with one step of gradient descent."
+  ],
+  "symbols": [
+   [
+    "$a$",
+    "The value after the bend, also called activation. It is the input of the next layer",
+    "Steps 1 and 3"
+   ],
+   [
+    "$h$",
+    "The value before the bend. Here it isn't a small step as in a derivative",
+    "Steps 1 and 5"
+   ],
+   [
+    "$f$",
+    "The bend between the layers. A common one is $\\max(0,h)$: it keeps positive numbers and turns negative ones into 0",
+    "Step 5"
+   ],
+   [
+    "$w$",
+    "One weight, one entry of a matrix $W$. For the slope of $w$, all other weights stand still",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "A tiny network has $h=w_1x$, $a=\\max(0,h)$ and $\\hat y=w_2a$, with loss $L=(\\hat y-y)^2$. Take $x=2$, $y=5$, $w_1=1$ and $w_2=3$. Find the slopes for both weights.",
+   "lines": [
+    [
+     "$h=2,\\quad a=2$",
+     "Forward, first layer. 2 is positive, so the bend lets it through."
+    ],
+    [
+     "$\\hat y=6,\\quad L=(6-5)^2=1$",
+     "Forward to the end. Keep all the values."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial\\hat y}=2(6-5)=2$",
+     "The first slope on the way back."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial w_2}=2\\cdot a=4$",
+     "The weight $w_2$ was multiplied by $a$, so $a$ is its slope factor."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial a}=2\\cdot w_2=6$",
+     "The other branch: how strongly $a$ moves the loss."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial h}=6\\cdot1=6$",
+     "The bend has slope 1 for positive $h$."
+    ],
+    [
+     "$\\frac{\\partial L}{\\partial w_1}=6\\cdot x=12$",
+     "The weight $w_1$ was multiplied by $x$."
+    ]
+   ],
+   "check": "Turn $w_1$ from 1 to 1.01. Then $\\hat y=6.06$ and $L=1.06^2=1.1236$. The loss grew by about $0.124$ for a turn of $0.01$, which is a slope near 12."
+  },
+  "slip": "In steps 3 and 4 people mix up the two factors: the slope for the weight uses the value, and the slope for the value uses the weight. Turning one weight a little, as in the check, shows the slip at once. Another slip is to use the new $w_2$ while working out the slope for $w_1$. All slopes belong to the same old weights.",
+  "which": {
+   "q": "A model has three layers with bends between them and 10 000 weights. To find how the loss tilts for each one, you could turn every weight a little and run the model again, 10 000 times. How do you get exactly the same information for the work of a few runs?",
+   "not": [
+    "gradient-descent",
+    "models-loss"
+   ],
+   "because": "All the slopes of a layered function are wanted, cheaply. Gradient descent uses the slopes afterward, but doesn't say how to find them. The loss is already defined, and it is only the starting point of the walk back."
+  },
+  "paper": [
+   "Take $L=(wx+b-y)^2$ with $x=3$, $y=2$, $w=1$ and $b=1$. Find the slopes for $w$ and for $b$ by walking back from the loss.",
+   "In the example network, take $w_1=-1$ and leave the rest as it is. Find both slopes again. What does the bend do to the learning of $w_1$ on this example?",
+   "Take $h=w_1x$, $a=\\sigma(h)$, $\\hat y=w_2a$ and $L=(\\hat y-y)^2$, with $\\sigma'=\\sigma(1-\\sigma)$. For $x=1$, $w_1=0$, $w_2=4$ and $y=1$ find both slopes. Then do one step with learning rate $0.1$."
+  ]
+ },
+ "attention": {
+  "when": "Each item, for example a word, must gather information from the other items, and how much each one counts depends on both items. “Query, key, value”, “softmax” and “context” point here.",
+  "eq": [
+   "$\\operatorname{softmax}(s)_i=\\frac{e^{s_i}}{e^{s_1}+\\dots+e^{s_n}}$",
+   "$s_i=\\frac{q\\cdot k_i}{\\sqrt d}$",
+   "$\\text{output}=\\sum_i\\operatorname{softmax}(s)_i\\,v_i$"
+  ],
+  "say": "Each word asks a question, every word offers a label, and the answer is a mix of what the words carry, with more from those whose label fits the question.",
+  "reason": "An inner product is large when two vectors point the same way, so $q\\cdot k_i$ measures how well label $i$ fits the question. To mix, you need shares: positive and adding up to 1. The power $e^{s}$ makes every score positive and keeps the order, and dividing by the sum makes the total 1. For two items this is exactly the sigmoid of the difference of their scores. The $\\sqrt d$ is there because a sum of $d$ independent products with mean 0 and variance 1 has standard deviation $\\sqrt d$. Without it, long vectors give huge scores and one item takes nearly everything.",
+  "steps": [
+   "Make three vectors from each word with learned matrices: a query $q$, a key $k$ and a value $v$. They are separate because what a word looks for, what it is found by and what it hands over are different things.",
+   "Take the inner product of the query with every key. That gives one score for each word.",
+   "Divide the scores by $\\sqrt d$, so that their size doesn't grow with the length of the vectors.",
+   "Apply softmax, which turns the scores into shares that add up to 1.",
+   "Multiply each value by its share and add. The result is a new vector for the word that asked, now with context."
+  ],
+  "symbols": [
+   [
+    "$q,k_i$",
+    "Query and key: what this word looks for, and the label of word $i$",
+    "Step 2"
+   ],
+   [
+    "$v_i$",
+    "The value: what word $i$ hands over. It plays no part in the scores",
+    "Step 5"
+   ],
+   [
+    "$d$",
+    "How many numbers a query or a key has. It isn't a derivative sign",
+    "Step 3"
+   ],
+   [
+    "$s_i$",
+    "The score of word $i$. A single score says little, only the differences between scores matter",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "The query is $q=(1,1,1,1)$, the keys are $k_1=(1,1,1,1)$, $k_2=(1,1,0,0)$ and $k_3=(1,-1,0,0)$, and the values are the single numbers $10$, $20$ and $0$. Find the output.",
+   "lines": [
+    [
+     "$q\\cdot k_i:\\ 4,\\ 2,\\ 0$",
+     "One inner product for each key. The first key fits best."
+    ],
+    [
+     "$s_i:\\ 2,\\ 1,\\ 0$",
+     "Divided by $\\sqrt4=2$, because the vectors have 4 numbers."
+    ],
+    [
+     "$e^{s_i}:\\ 7.389,\\ 2.718,\\ 1$",
+     "All positive now, and in the same order. The sum is $11.107$."
+    ],
+    [
+     "$0.665,\\ 0.245,\\ 0.090$",
+     "Each divided by the sum: the shares."
+    ],
+    [
+     "$0.665\\cdot10+0.245\\cdot20+0.090\\cdot0\\approx11.55$",
+     "The mix of the values."
+    ]
+   ],
+   "check": "The shares add up to 1, and the output lies between the smallest value, 0, and the largest, 20. A mix with positive shares can never leave that range."
+  },
+  "slip": "In step 5 people multiply the shares by the keys and forget the values. In step 4 they divide the scores by their sum without the power of $e$. With negative scores this gives negative “shares”, which is how you notice it.",
+  "which": {
+   "q": "“The trophy didn't fit in the suitcase because it was too big.” To work out what “it” means, a program should take in something from every other word, a lot from some and little from others, and the amounts should depend on the sentence. How can it get those amounts?",
+   "not": [
+    "logistic-regression",
+    "pca"
+   ],
+   "because": "One word must share out weight among many others, and the shares depend on how words fit together. Logistic regression gives one chance for one yes or no. Principal components give the same fixed directions for all data, whatever the sentence."
+  },
+  "paper": [
+   "Find the softmax of the scores $0$ and $\\ln3$. Then add 5 to both scores and do it again. What do you notice, and why is it so?",
+   "The query is $(2,0)$, the keys are $(1,3)$, $(1,-5)$ and $(0,1)$. Leave out the $\\sqrt d$. Which keys get the same share, and why? Write the three shares with $e$.",
+   "Show that for two scores $s_1$ and $s_2$ the first share is $\\sigma(s_1-s_2)$, with $\\sigma(s)=\\frac1{1+e^{-s}}$. Then let the scores be $c\\cdot2$ and $c\\cdot1$. What happens to the shares for $c=0$, and what for very large $c$? Say what this has to do with dividing by $\\sqrt d$."
+  ]
+ }
+}

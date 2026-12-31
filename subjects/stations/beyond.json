@@ -1,0 +1,578 @@
+{
+ "modules": {
+  "when": "You can add things and scale them, but the scalars are whole numbers or come from some other ring, so you can't always divide by them. A commutative group given by generators and relations is the classic case.",
+  "eq": [
+   "$r(x+y)=rx+ry,\\quad (r+s)x=rx+sx,\\quad (rs)x=r(sx),\\quad 1x=x$",
+   "$M\\cong\\mathbb{Z}^n\\oplus\\mathbb{Z}/d_1\\oplus\\dots\\oplus\\mathbb{Z}/d_k$ with $d_1\\mid d_2\\mid\\dots\\mid d_k$, for a finitely generated $\\mathbb{Z}$-module $M$"
+  ],
+  "say": "A module is like a vector space whose scalars come from a ring, so an element can become zero when you scale it by something that isn't zero.",
+  "reason": "In a vector space over the rational numbers, $2u=0$ gives $u=0$, because you multiply by $\\frac12$. Over the whole numbers there is no $\\frac12$, so $u$ can stay, and that is where the pieces $\\mathbb{Z}/d$ come from. The second formula works because of division with remainder: by adding multiples of one relation to another, and changing generators in the same way, the numbers in the relations shrink until each relation speaks of one generator only. (That finitely many relations are always enough is a fact we use without proof.)",
+  "steps": [
+   "Name the ring of scalars, because everything depends on what you can divide by.",
+   "Write the generators and the relations between them. Two modules are the same when you can change one description into the other.",
+   "Simplify only with steps you can undo: swap two relations, change a sign, or add a multiple of one to another. The same steps are allowed for generators.",
+   "Stop when each relation has the form $d\\,u=0$. Such a generator gives a piece $\\mathbb{Z}/d$, and one without a relation gives a piece $\\mathbb{Z}$.",
+   "Write $M$ as the direct sum of the pieces. If you want each $d$ to divide the next, regroup them with $\\mathbb{Z}/mn\\cong\\mathbb{Z}/m\\oplus\\mathbb{Z}/n$, which holds when $m$ and $n$ share no factor."
+  ],
+  "symbols": [
+   [
+    "$r,s$",
+    "Scalars from the ring. In $rx$ the $r$ and the $x$ usually live in different places",
+    "Step 1"
+   ],
+   [
+    "$\\mathbb{Z}/d$",
+    "The remainders mod $d$, a module where $d$ times anything is 0. It isn't a fraction",
+    "Step 4"
+   ],
+   [
+    "$\\oplus$",
+    "Direct sum: pairs, added and scaled in each place separately",
+    "Step 5"
+   ],
+   [
+    "$0$",
+    "The zero element of the module. In $0x=0$ the first 0 is a scalar and the second is an element",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "A commutative group is made by $x$ and $y$ with the relations $2x+4y=0$ and $6x+8y=0$. Which group is it?",
+   "lines": [
+    [
+     "$(6x+8y)-3(2x+4y)=-4y=0$",
+     "Take 3 times the first relation away from the second. We can undo this, so nothing is lost."
+    ],
+    [
+     "$2x+4y=0$ and $4y=0$",
+     "These are the relations now. Changing the sign can be undone too."
+    ],
+    [
+     "$u=x+2y$",
+     "A new generator in place of $x$. It is allowed because $x=u-2y$ brings $x$ back."
+    ],
+    [
+     "$2u=0$ and $4y=0$",
+     "$2x+4y$ is exactly $2u$. Now each relation speaks of one generator."
+    ],
+    [
+     "$M\\cong\\mathbb{Z}/2\\oplus\\mathbb{Z}/4$",
+     "$u$ gives the piece mod 2, and $y$ gives the piece mod 4."
+    ]
+   ],
+   "check": "The group has $2\\cdot4=8$ elements. The determinant of the relations, $2\\cdot8-4\\cdot6=-8$, has the same size, and it must, because our steps change at most its sign."
+  },
+  "slip": "In step 3, people see $2(x+2y)=0$ and cancel the 2. Over the whole numbers that isn't allowed: it would throw the piece $\\mathbb{Z}/2$ away. Ask at every division: is there really a scalar that undoes this one?",
+  "which": {
+   "q": "A commutative group is made by $a$ and $b$. The only rule is that $a$ added 4 times equals $b$ added 6 times. Describe the group as a list of simple pieces.",
+   "not": [
+    "representations",
+    "homological"
+   ],
+   "because": "Generators and one relation with whole number scalars describe a module over $\\mathbb{Z}$. Representations also split into pieces, but there a group acts on a vector space by matrices. Homological algebra measures gaps in a chain of maps, and here you only simplify one relation."
+  },
+  "paper": [
+   "In $\\mathbb{Z}/6\\oplus\\mathbb{Z}$, find all elements $x$ with $rx=0$ for some whole number $r\\ne0$.",
+   "A commutative group is made by $x$ and $y$ with $2x+6y=0$ and $4x+4y=0$. Write it as a direct sum of simple pieces.",
+   "Prove that the rational numbers under addition can't be made from finitely many generators as a $\\mathbb{Z}$-module."
+  ]
+ },
+ "commutative": {
+  "when": "The ring is commutative, and the question is about its ideals: which are prime, how one breaks into simpler ones, or if finitely many generators are enough.",
+  "eq": [
+   "$P\\ne R$ is prime: $ab\\in P\\Rightarrow a\\in P$ or $b\\in P$",
+   "$I=Q_1\\cap\\dots\\cap Q_n$ with each $Q_i$ primary, if $R$ is Noetherian",
+   "$\\sqrt I=\\{f: f^n\\in I\\text{ for some }n\\ge1\\}$"
+  ],
+  "say": "In a commutative ring where every ideal has finitely many generators, each ideal is an overlap of finitely many simple ones, much as a whole number is a product of prime powers.",
+  "reason": "In the whole numbers, $(12)=(4)\\cap(3)$, one piece for each prime power. In general, “Noetherian” means that every ideal has finitely many generators, and then ideals can't keep growing forever, so if some ideals couldn't be broken up like this, there would be one among them that isn't inside a larger one. It would be the overlap of two larger ideals, or it would already be a simple piece. (That an ideal which isn't such an overlap is primary also needs “Noetherian”, and we use it here without proof.) But those two larger ones can be broken up, so it can be too, and that is a contradiction.",
+  "steps": [
+   "Factor the generators and find what they share, because a common factor often gives the first piece.",
+   "Guess the pieces: ask what must be 0 when all generators are 0, and to which power. Check that each piece is primary.",
+   "Show that $I$ is inside each piece. It is enough to check the generators.",
+   "Show that anything in all the pieces is in $I$. This is the harder direction, and it is where a wrong guess shows.",
+   "Take $\\sqrt{Q_i}$ of each piece. These are the primes that belong to $I$."
+  ],
+  "symbols": [
+   [
+    "$(x,y)$",
+    "The ideal of all $fx+gy$. It isn't the point with coordinates $x$ and $y$",
+    "Steps 2 and 3"
+   ],
+   [
+    "$Q$",
+    "A primary ideal: if $ab\\in Q$ and $a\\notin Q$, then some power of $b$ is in $Q$. It isn't $\\mathbb{Q}$, the rational numbers, and it isn't the whole ring",
+    "Step 4"
+   ],
+   [
+    "$\\sqrt I$",
+    "All elements with some power in $I$. It isn't the square root of a number",
+    "Step 5"
+   ],
+   [
+    "$\\cap$",
+    "The overlap of ideals. It plays the part of the product of prime powers",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "In $k[x,y]$, where $k$ is a field, break the ideal $I=(x^2,xy)$ into primary pieces.",
+   "lines": [
+    [
+     "$x^2=x\\cdot x$ and $xy=x\\cdot y$",
+     "Both generators have the factor $x$, so $I\\subseteq(x)$. But $x$ itself isn't in $I$, so $(x)$ alone isn't enough."
+    ],
+    [
+     "$I\\subseteq(x)\\cap(x^2,y)$",
+     "The second piece has $x^2$, and it has $xy$ as a multiple of $y$. It is meant to stop $x$ from getting in."
+    ],
+    [
+     "$f=x\\,(c+xa+yb)$",
+     "Take any $f$ in both pieces. It has a factor $x$. In the other factor, $c$ is the constant term and $a,b$ are polynomials."
+    ],
+    [
+     "$cx=f-x^2a-xyb\\in(x^2,y)$",
+     "Everything on the right is in $(x^2,y)$, so $cx$ is too."
+    ],
+    [
+     "$c=0$, so $f=x^2a+xyb\\in I$",
+     "Put $y=0$: then $cx$ would be a multiple of $x^2$, and that works only for $c=0$."
+    ],
+    [
+     "$(x)$ and $(x^2,y)$ are primary",
+     "$(x)$ is even prime. Mod $(x^2,y)$ only $c+dx$ with $x^2=0$ is left. If $c\\ne0$ it has an inverse, and if $c=0$ its square is 0. So if $uv=0$ and $u\\ne0$, then $v^2=0$."
+    ],
+    [
+     "$I=(x)\\cap(x^2,y)$",
+     "Both directions are done. The primes of the pieces are $(x)$ and $\\sqrt{(x^2,y)}=(x,y)$."
+    ]
+   ],
+   "check": "Both pieces are needed. $x$ is in $(x)$ but not in $(x^2,y)$, and $y$ is in $(x^2,y)$ but not in $(x)$, so neither piece alone is $I$."
+  },
+  "slip": "In step 2, people stop at the solution set. $x^2=0$ and $xy=0$ hold exactly where $x=0$, so it is tempting to say $I=(x)$. That gives $\\sqrt I$, not $I$. Test it: is $x$ really in $I$?",
+  "which": {
+   "q": "Among the numbers $a+b\\sqrt{-5}$ with whole $a$ and $b$, we have $6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$, and none of these factors can be broken further. What can you factor in place of numbers, so that there is only one way again?",
+   "not": [
+    "modules",
+    "algebraic-geometry"
+   ],
+   "because": "Numbers fail to factor in one way, but the ideals of this commutative ring still break into prime ideals in only one way. Modules are about scaling elements, and nothing is being scaled here. Algebraic geometry needs equations with a shape as their solution set, and there is no shape in this question."
+  },
+  "paper": [
+   "Write the ideal $(12)$ of $\\mathbb{Z}$ as an intersection of primary ideals, and give the prime that belongs to each one.",
+   "In $k[x,y]$, with $k$ a field, write $(x^2y)$ as an intersection of two primary ideals and find $\\sqrt{(x^2y)}$.",
+   "Let $I$ be an ideal of a commutative Noetherian ring. Prove that there is one number $n$ such that every product of $n$ elements of $\\sqrt I$ is in $I$."
+  ]
+ },
+ "representations": {
+  "when": "A group acts on a vector space by matrices, and you want to break the space into the smallest parts that the group keeps. Traces and character tables are signs.",
+  "eq": [
+   "$\\rho(gh)=\\rho(g)\\rho(h)$",
+   "$\\chi(g)=\\operatorname{tr}\\rho(g)$",
+   "$\\langle\\chi,\\psi\\rangle=\\dfrac{1}{|G|}\\sum_{g\\in G}\\chi(g)\\overline{\\psi(g)}$"
+  ],
+  "say": "A representation turns group elements into matrices, and for a finite group and complex matrices the traces alone tell you which smallest pieces it is made of.",
+  "reason": "Average all the matrices $\\rho(g)$. The average leaves fixed vectors alone and turns every vector into a fixed one, so it is a projection, and its trace $\\frac1{|G|}\\sum\\chi(g)$ is the number of fixed directions. Now use this on the space of linear maps from one representation to another: a fixed “vector” there is a map that respects the group. The trace there is $\\chi(g)\\overline{\\psi(g)}$ (a fact we use without proof), so $\\langle\\chi,\\psi\\rangle$ counts those maps. Between smallest pieces there is one such map, up to scaling, if they are the same and none if they aren't, because what the map sends to 0 is a part that the group keeps, and a smallest piece has only 0 and itself. “Up to scaling” holds because a complex matrix $f$ has an eigenvalue $\\lambda$, so $f-\\lambda$ sends something other than 0 to 0, and then it must be 0.",
+  "steps": [
+   "Find the trace for one element of each class (elements $g$ and $hgh^{-1}$ have the same trace). So a short list is enough.",
+   "Write down how many elements each class has, because the sum runs over elements, not over classes.",
+   "Compute $\\langle\\chi,\\chi\\rangle$. If it is 1, the representation is already a smallest piece, because two different smallest pieces count 0 with each other and each counts 1 with itself. If it isn't 1, it is the sum of the squares of how often each piece occurs.",
+   "Compute $\\langle\\chi,\\psi\\rangle$ with a piece $\\psi$ you know. The result is how often it occurs in $\\chi$.",
+   "Take the known pieces away from $\\chi$ and test the rest with step 3."
+  ],
+  "symbols": [
+   [
+    "$\\chi$",
+    "The character: one number for each group element, the trace of its matrix. It isn't the Euler characteristic",
+    "Steps 1 and 3"
+   ],
+   [
+    "$\\rho$",
+    "The map that gives each group element its matrix. It isn't a density",
+    "Step 1"
+   ],
+   [
+    "$\\langle\\chi,\\psi\\rangle$",
+    "An average over the group that counts common pieces. For groups, $\\langle a\\rangle$ meant “generated by $a$”",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\overline{\\psi(g)}$",
+    "The complex conjugate, not a mean or a coset",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "The group $S_3$ of all permutations of 3 things moves the coordinates of $\\mathbb{C}^3$ around. Break this representation into its smallest pieces.",
+   "lines": [
+    [
+     "$\\chi=3,\\ 1,\\ 0$",
+     "Values for $e$, for the swaps and for the turns of all three. A coordinate that stays in its place puts a 1 on the diagonal, so the trace counts what stays."
+    ],
+    [
+     "$1,\\ 3,\\ 2$",
+     "The sizes of these classes: one identity, three swaps, two turns. Together they are 6."
+    ],
+    [
+     "$\\langle\\chi,\\chi\\rangle=\\frac{1\\cdot9+3\\cdot1+2\\cdot0}{6}=2$",
+     "It isn't 1, so there is more than one piece. $2=1+1$ means two different pieces, once each."
+    ],
+    [
+     "$\\langle\\chi,1\\rangle=\\frac{1\\cdot3+3\\cdot1+2\\cdot0}{6}=1$",
+     "The representation where nothing moves occurs once. It is the line of all $(a,a,a)$."
+    ],
+    [
+     "$\\chi-1=2,\\ 0,\\ -1$",
+     "What is left has dimension 2. It is the plane $a+b+c=0$."
+    ],
+    [
+     "$\\frac{1\\cdot4+3\\cdot0+2\\cdot1}{6}=1$",
+     "The same test for the rest gives 1, so the plane can't be broken further."
+    ]
+   ],
+   "check": "The dimensions fit: $1+2=3$. And permuting coordinates really keeps both $a=b=c$ and $a+b+c=0$ true."
+  },
+  "slip": "In step 3, people add one term for each class and forget the class sizes. Here that would give $\\frac{9+1+0}{6}$, which isn't a whole number. A result that isn't a whole number is always a sign of a slip, and this is the usual one.",
+  "which": {
+   "q": "The four corners of a square each carry a complex number. Turning the square moves these numbers around. Find the smallest parts of $\\mathbb{C}^4$ that every turn keeps.",
+   "not": [
+    "commutative",
+    "homological"
+   ],
+   "because": "A group, the four turns, acts on a vector space by matrices, and you look for the smallest parts it keeps. Commutative algebra also breaks things into pieces, but those things are ideals in a ring. Homological algebra has no part here, because there is no chain of maps."
+  },
+  "paper": [
+   "A group with 2 elements acts on $\\mathbb{C}^2$ by swapping the two coordinates. Find two lines that are each kept, and write the character.",
+   "$G$ is a finite commutative group. Prove that each of its smallest complex representations has dimension 1.",
+   "$S_4$, all permutations of 4 things, moves the coordinates of $\\mathbb{C}^4$ around. Write down its classes with their sizes and the character. Then show that the part $a+b+c+d=0$ can't be broken further."
+  ]
+ },
+ "categories": {
+  "when": "The same construction shows up for sets, groups, spaces and numbers, or something is described only by the maps into it and out of it. “Universal property” and “functor” are signs.",
+  "eq": [
+   "$h\\circ(g\\circ f)=(h\\circ g)\\circ f,\\quad f\\circ\\mathrm{id}=f=\\mathrm{id}\\circ f$",
+   "$F(g\\circ f)=F(g)\\circ F(f),\\quad F(\\mathrm{id}_X)=\\mathrm{id}_{F(X)}$",
+   "$\\operatorname{Hom}(X,A\\times B)\\cong\\operatorname{Hom}(X,A)\\times\\operatorname{Hom}(X,B)$"
+  ],
+  "say": "In a category you only see objects and the arrows between them, and an object is pinned down, up to a perfect match, by how arrows go into it or out of it.",
+  "reason": "Suppose $P$ and $P'$ both do the job of a product of $A$ and $B$: whenever some $X$ has an arrow to $A$ and one to $B$, exactly one arrow from $X$ to the product fits with them. Use this for $X=P'$ and then for $X=P$, and you get arrows $P'\\to P$ and $P\\to P'$. Going there and back is an arrow $P\\to P$ that fits, but the identity fits too, and only one can. So going there and back changes nothing, and $P$ and $P'$ are the same for all purposes.",
+  "steps": [
+   "Say what the objects are, what the arrows are, and how arrows compose. An arrow doesn't have to be a function.",
+   "Write the property with arrows only: which arrows are given, and which one arrow must exist.",
+   "Watch the direction. Arrows into the object make a product, and arrows out of it make a sum.",
+   "Find a candidate and check that the arrow exists.",
+   "Check that there is only one such arrow. This is what makes the object unique."
+  ],
+  "symbols": [
+   [
+    "$A\\to B$",
+    "An arrow from $A$ to $B$. It may be a function, but also just a fact such as “$A$ divides $B$”",
+    "Step 1"
+   ],
+   [
+    "$F$",
+    "A functor: it carries objects to objects and arrows to arrows. It isn't a field or a function of numbers",
+    "Step 1"
+   ],
+   [
+    "$A\\times B$",
+    "Whatever has the property of a product in this category. For numbers it need not be $A$ times $B$",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\operatorname{Hom}(X,A)$",
+    "All arrows from $X$ to $A$",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "The objects are the positive whole numbers, and there is one arrow $a\\to b$ exactly when $a$ divides $b$. What is the product of 12 and 18 in this category?",
+   "lines": [
+    [
+     "$a\\to b\\to c$ gives $a\\to c$",
+     "If $a\\mid b$ and $b\\mid c$, then $a\\mid c$, so arrows compose. And $a\\mid a$ is the identity arrow. It is a category."
+    ],
+    [
+     "$X\\to12$ and $X\\to18$",
+     "The property asks about all $X$ that have both arrows. That means $X$ divides 12 and 18."
+    ],
+    [
+     "$X\\in\\{1,2,3,6\\}$",
+     "These are the common divisors."
+    ],
+    [
+     "$P\\to12$, $P\\to18$, and $X\\to P$ for each such $X$",
+     "So the product $P$ is a common divisor that every common divisor divides."
+    ],
+    [
+     "$P=6$",
+     "1, 2, 3 and 6 all divide 6. There is never more than one arrow between two objects, so “exactly one” holds for free."
+    ]
+   ],
+   "check": "6 is $\\gcd(12,18)$. Turn all arrows around and you get the sum: 12 and 18 both divide it, and it divides every common multiple. That is the least common multiple, 36."
+  },
+  "slip": "In step 1, people read the sign $\\times$ and answer $12\\cdot18=216$. But 216 doesn't divide 12, so there isn't even an arrow $216\\to12$. Forget what the sign usually means and use only the arrows.",
+  "which": {
+   "q": "The intersection of two parts of a set, the direct product of two groups, and the smaller of two numbers all do the same job. Say what this job is in one sentence that never mentions elements.",
+   "not": [
+    "modules",
+    "higher-algebra"
+   ],
+   "because": "One pattern covers sets, groups and numbers, and it can only be said with arrows: the product. Modules are one kind of object, but the smaller of two numbers isn't about modules. Higher algebra keeps track of paths between maps, and nothing here is only equal up to a path."
+  },
+  "paper": [
+   "The objects are the real numbers, with one arrow $a\\to b$ exactly when $a\\le b$. Show that this is a category, and find the product and the sum of 3 and 5 in it.",
+   "An arrow $f:X\\to Y$ is an isomorphism when some $g:Y\\to X$ has $g\\circ f=\\mathrm{id}_X$ and $f\\circ g=\\mathrm{id}_Y$. Prove that every functor sends isomorphisms to isomorphisms.",
+   "Show that for commutative groups, $A\\oplus B$ with the maps $a\\mapsto(a,0)$ and $b\\mapsto(0,b)$ is the sum of $A$ and $B$. Then find two homomorphisms from $\\mathbb{Z}/2$ to $S_3$ which show that this fails among all groups."
+  ]
+ },
+ "homological": {
+  "when": "There is a chain of maps where two in a row give 0, or an exact sequence. You are asked what is lost, what doesn't lift, or how many holes there are.",
+  "eq": [
+   "$\\cdots\\to C_{n+1}\\xrightarrow{d_{n+1}}C_n\\xrightarrow{d_n}C_{n-1}\\to\\cdots$",
+   "$d_n\\circ d_{n+1}=0$",
+   "$H_n=\\ker d_n/\\operatorname{im}d_{n+1}$"
+  ],
+  "say": "Homology is what a map sends to zero, once you count as zero everything that already came out of the map before.",
+  "reason": "Think of $C_1$ as routes and $C_0$ as points, with $d_1$ taking a route to its end minus its start, so a loop has $d_1=0$. The edge of a filled patch is a loop too, but one that can be filled in, and these edges are the image of $d_2$. A loop that isn't such an edge goes around a real hole. So we take all loops and count the edges of patches as 0, and that is exactly the quotient, which makes sense because $d_1d_2=0$ puts the image inside the kernel.",
+  "steps": [
+   "Check $d_n\\circ d_{n+1}=0$. Without it the image isn't inside the kernel and there is no quotient.",
+   "At the place $C_n$, find the kernel of the map that goes out, $d_n$.",
+   "Find the image of the map that comes in, $d_{n+1}$.",
+   "Write the generators of the image using the generators of the kernel, because the quotient depends on how one sits in the other.",
+   "Take the quotient. If it is 0, the chain is called exact at this place."
+  ],
+  "symbols": [
+   [
+    "$d$",
+    "A map between the links of the chain, not a derivative or a distance. All of them are called $d$, so look at the index",
+    "Step 1"
+   ],
+   [
+    "$H_n$",
+    "The homology at place $n$. In group theory, $H$ was a subgroup",
+    "Step 5"
+   ],
+   [
+    "$/$",
+    "A quotient of modules: everything in the image counts as 0",
+    "Step 5"
+   ],
+   [
+    "$C_n$",
+    "The module at place $n$, a link of the chain. It isn't a cyclic group or a constant",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Take the chain $0\\to\\mathbb{Z}\\xrightarrow{d_2}\\mathbb{Z}^2\\xrightarrow{d_1}\\mathbb{Z}\\to0$ with $d_2(n)=(2n,-2n)$ and $d_1(a,b)=a+b$. Find its homology.",
+   "lines": [
+    [
+     "$d_1(d_2(n))=2n-2n=0$",
+     "Two maps in a row give 0, so homology makes sense."
+    ],
+    [
+     "$\\ker d_1=\\{(a,-a)\\}$",
+     "$a+b=0$ means $b=-a$. So the kernel is all multiples of $(1,-1)$."
+    ],
+    [
+     "$\\operatorname{im}d_2=\\{(2n,-2n)\\}$",
+     "These are only the even multiples of $(1,-1)$."
+    ],
+    [
+     "$H_1=\\ker d_1/\\operatorname{im}d_2\\cong\\mathbb{Z}/2$",
+     "All multiples of $(1,-1)$, with the even ones counted as 0, leave two classes."
+    ],
+    [
+     "$H_2=\\ker d_2=0$",
+     "Nothing comes in from the left, and $d_2$ is one-to-one."
+    ],
+    [
+     "$H_0=\\mathbb{Z}/\\operatorname{im}d_1=0$",
+     "The map out goes to 0, so the kernel is all of $\\mathbb{Z}$. And $d_1(a,0)=a$ reaches everything."
+    ]
+   ],
+   "check": "$(1,-1)$ goes to 0 but isn't $d_2$ of anything, because $2n=1$ has no whole solution. Twice it, $(2,-2)$, is $d_2(1)$. So the class isn't 0, but twice the class is."
+  },
+  "slip": "In step 4, people only count dimensions: the kernel has one generator, the image has one generator, so the answer must be 0. Over a field that works. Over $\\mathbb{Z}$ it loses the $\\mathbb{Z}/2$. Always write the image as multiples of the generators of the kernel.",
+  "which": {
+   "q": "$A$ is a subgroup of a commutative group $B$, and $c$ is in $B/A$ with $2c=0$. You want some $b$ in $B$ that lies over $c$ and also has $2b=0$. What decides if there is one?",
+   "not": [
+    "categories",
+    "commutative"
+   ],
+   "because": "$A\\to B\\to B/A$ is an exact chain, and lifting $c$ meets an obstacle: for any $b$ over $c$, $2b$ is in $A$, and what matters is its class in $A/2A$. Homological algebra measures such obstacles. Category theory gives the language but doesn't compute it, and no ideal is broken into pieces, as in commutative algebra."
+  },
+  "paper": [
+   "Find the homology at both places of $0\\to\\mathbb{Z}\\xrightarrow{\\ 3\\ }\\mathbb{Z}\\to0$, where the map multiplies by 3.",
+   "A triangle has 3 corners and 3 edges, and it isn't filled. Let $d_1$ take each edge to its end minus its start. Write $d_1$ as a matrix over $\\mathbb{Z}$ and find $H_1$ and $H_0$. What changes if you fill the triangle?",
+   "$0\\to C_n\\to\\dots\\to C_0\\to0$ is a chain of finite dimensional vector spaces where two maps in a row give 0. Prove that $\\sum(-1)^i\\dim C_i=\\sum(-1)^i\\dim H_i$."
+  ]
+ },
+ "algebraic-geometry": {
+  "when": "A shape is given by polynomial equations, and you move between the shape and the equations: where curves meet, how often, or where a curve has a sharp point.",
+  "eq": [
+   "$V(J)=\\{a\\in k^n:f(a)=0\\text{ for all }f\\in J\\}$",
+   "$I(V(J))=\\sqrt J$ if $k$ is algebraically closed, like $\\mathbb{C}$",
+   "$k[V]=k[x_1,\\dots,x_n]/I(V)$"
+  ],
+  "say": "Over the complex numbers, a shape made by polynomial equations and the ring of polynomial functions on it carry the same information.",
+  "reason": "Two polynomials give the same function on $V$ exactly when their difference is 0 on $V$, so the functions on $V$ are polynomials with $I(V)$ set to 0. The hard part is the second formula: if $g$ is 0 wherever all $f$ in $J$ are 0, then a power of $g$ is in $J$. Add a new variable $t$ and the equation $1-tg=0$: now there are no common solutions at all, and over an algebraically closed field this happens only when the equations combine to $1=0$. (That is a theorem of its own, and we use it here without proof.) Put $t=\\frac1g$ into that combination, clear the denominators, and $g^n\\in J$ appears.",
+  "steps": [
+   "Say which field the solutions come from. Over $\\mathbb{R}$ solutions can be missing that the equations know about.",
+   "Use the simplest equation to replace one variable in the others. This gives the same quotient ring with fewer variables.",
+   "Factor what is left. The different factors tell you the points, or the parts of the shape.",
+   "Look at the powers of the factors, because a power says how often a point counts.",
+   "Go back to the shape and check that the algebra and the picture tell the same story."
+  ],
+  "symbols": [
+   [
+    "$V(J)$",
+    "The set of solutions, a shape. In linear algebra $V$ was a vector space",
+    "Step 3"
+   ],
+   [
+    "$I(V)$",
+    "All polynomials that are 0 on the whole shape $V$. It isn't an interval or an identity matrix",
+    "Step 2"
+   ],
+   [
+    "$k[V]$",
+    "The polynomial functions on $V$. The letter in the brackets is a shape here, not a variable",
+    "Step 2"
+   ],
+   [
+    "$k$",
+    "The field of coefficients, not a whole number",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Where does the line $y=2x-1$ meet the parabola $y=x^2$ over $\\mathbb{C}$, and how often does the meeting point count?",
+   "lines": [
+    [
+     "$J=(y-x^2,\\ y-2x+1)$",
+     "The points on both curves are the solutions of both equations."
+    ],
+    [
+     "$x^2-2x+1=0$",
+     "Replace $y$ by $x^2$ in the second equation."
+    ],
+    [
+     "$(x-1)^2=0$",
+     "Only one solution, $x=1$, so $V(J)$ is the single point $(1,1)$."
+    ],
+    [
+     "$\\mathbb{C}[x,y]/J\\cong\\mathbb{C}[x]/((x-1)^2)$",
+     "Setting $y=x^2$ removes $y$. This ring has the basis $1,\\,x-1$, so its dimension is 2."
+    ],
+    [
+     "The point counts twice",
+     "The ring remembers the square. With one point counted once, the dimension would be 1."
+    ],
+    [
+     "$\\sqrt J=(x-1,\\,y-1)$",
+     "This is the ideal of the point alone. Going to the set of points forgot the 2."
+    ]
+   ],
+   "check": "Move the line up a little, to $y=2x-1+h^2$. Then $(x-1)^2=h^2$, so $x=1+h$ and $x=1-h$: two points. As $h\\to0$ they run together into the one that counts twice."
+  },
+  "slip": "In step 1, people use $I(V(J))=\\sqrt J$ over the real numbers. But $x^2+1=0$ has no real solution, so $V(x^2+1)$ is empty, though the ideal $(x^2+1)$ isn't the whole ring. Check that the field is algebraically closed before you go from a shape back to its equations.",
+  "which": {
+   "q": "A point moves so that at time $t$, a complex number, it is at $(t^2,t^3)$. Find one equation whose solutions are exactly the points it visits, and find the place where this curve isn't smooth.",
+   "not": [
+    "commutative",
+    "homological"
+   ],
+   "because": "You go from a shape to its equation and then read something about the shape from the equation. Commutative algebra would start from an ideal and break it up, without a picture. Homological algebra finds holes and gaps with chains of maps, and here you ask for an equation and a sharp point."
+  },
+  "paper": [
+   "Draw the real solutions of $xy-x=0$. Which two simple shapes is it made of?",
+   "A curve $f(x,y)=0$ isn't smooth at a point of the curve where both partial derivatives of $f$ are 0. Find all such points of $y^2=x^3+x^2$ over $\\mathbb{C}$, and describe the curve near them.",
+   "Show that the ring of polynomial functions on the parabola $y=x^2$ over $\\mathbb{C}$ is isomorphic to $\\mathbb{C}[t]$, and that the ring for $xy=1$ isn't."
+  ]
+ },
+ "higher-algebra": {
+  "when": "A rule like $(ab)c=a(bc)$ holds only up to a path or a homotopy, and you must keep the paths. Loops, products of spaces of maps, and words like “coherent” or “up to homotopy” are signs.",
+  "eq": [
+   "$(ab)c\\simeq a(bc)$",
+   "$((ab)c)d\\to(ab)(cd)\\to a(b(cd))$",
+   "$((ab)c)d\\to(a(bc))d\\to a((bc)d)\\to a(b(cd))$"
+  ],
+  "say": "In higher algebra two things that should be equal are joined by a path, the path is part of the structure, and different paths between the same ends must be joined as well.",
+  "reason": "Exact equality is too fragile: if you replace a space by another one of the same shape and carry a product over, $(ab)c$ and $a(bc)$ usually become different points with a path between them. If you only write “there is some path”, you lose something. With four factors there are two routes from $((ab)c)d$ to $a(b(cd))$, and together they make a loop, which could go around a hole. So you also choose a surface that fills it, and for longer products you choose higher fillings in the same way.",
+  "steps": [
+   "Say what the points are, and what a path between two of them is, because “equal” now means “joined by a path”.",
+   "Write both sides of the rule exactly, with their parameters. You must know where the path starts and ends.",
+   "Write the path as a formula with a new parameter $s$ that gives one side at $s=0$ and the other at $s=1$.",
+   "Check that every stage in between is allowed, for example that it is still a loop at the same point.",
+   "For longer products, find the different routes between two ways of bracketing and ask what fills the space between them."
+  ],
+  "symbols": [
+   [
+    "$ab$",
+    "Here, run loop $a$ first and then loop $b$. With composed functions the right one goes first",
+    "Step 2"
+   ],
+   [
+    "$\\simeq$",
+    "Joined by a path, or homotopic. It is weaker than $=$ and you should say which path you mean",
+    "Step 1"
+   ],
+   [
+    "$\\to$",
+    "In the formulas on this page, a path from one bracketing to the next, not a limit",
+    "Step 5"
+   ],
+   [
+    "$t$ and $s$",
+    "$t$ is the time along one loop. $s$ says how far you have slid from the first loop to the second",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "$a,b,c$ are loops at the same point, each running for $t$ from 0 to 1. Write the path from $(ab)c$ to $a(bc)$ as a formula.",
+   "lines": [
+    [
+     "$(ab)c$ changes at $t=\\frac14$ and $t=\\frac12$",
+     "$c$ gets the second half. In the first half, $a$ and $b$ get a quarter each."
+    ],
+    [
+     "$a(bc)$ changes at $t=\\frac12$ and $t=\\frac34$",
+     "Now $a$ gets the first half, and $b$ and $c$ get a quarter each."
+    ],
+    [
+     "$t_1=\\frac{1+s}{4}$ and $t_2=\\frac{2+s}{4}$",
+     "Slide both changing times evenly. At $s=0$ this is the first loop and at $s=1$ the second."
+    ],
+    [
+     "$a\\!\\left(\\frac{4t}{1+s}\\right)$ for $0\\le t\\le t_1$",
+     "$a$ must run through once in a time of length $t_1$, so divide $t$ by $t_1$."
+    ],
+    [
+     "$b(4t-1-s)$ for $t_1\\le t\\le t_2$",
+     "This part has length $\\frac14$. Take away the start $t_1$ and multiply by 4."
+    ],
+    [
+     "$c\\!\\left(\\frac{4t-2-s}{2-s}\\right)$ for $t_2\\le t\\le1$",
+     "This part has length $1-t_2=\\frac{2-s}{4}$. Take away the start $t_2$ and divide by that length."
+    ]
+   ],
+   "check": "At $t=t_1$, $a$ is at its end and $b$ at its start, and both are the common point. The same holds for $b$ and $c$ at $t_2$. So there is no jump, and every stage is a loop at that point."
+  },
+  "slip": "In step 5, people think that once $(ab)c\\simeq a(bc)$ is known, all longer products take care of themselves. For four factors the two routes have the same ends but can be different paths. If you only wrote that a path exists, you have no way to compare them.",
+  "which": {
+   "q": "You carry a product from one chain of maps to a smaller chain that is the same up to homotopy. Now $(xy)z$ and $x(yz)$ differ a little. What must you write down besides the product so that nothing about the old product is lost?",
+   "not": [
+    "homological",
+    "categories"
+   ],
+   "because": "The rule for brackets now holds only up to a homotopy, so you must record that homotopy and the higher ones after it. Homology alone would make the product associative again, but it forgets this extra data. An ordinary category asks that composing is exactly associative, so it has no place to store the difference."
+  },
+  "paper": [
+   "Write down all five ways to put brackets into $abcd$. Draw a line between two of them when one use of $(xy)z\\to x(yz)$ takes you from one to the other. Which shape do you get?",
+   "$a$ is a loop, and $e$ is the loop that stays at the start point. Write a formula for a path from $ae$ to $a$, and check every stage.",
+   "A set has two operations $\\circ$ and $*$ with the same identity $e$, and $(a\\circ b)*(c\\circ d)=(a*c)\\circ(b*d)$ always holds. Prove that the two operations are equal and commutative. This is why the second homotopy group is commutative."
+  ]
+ }
+}

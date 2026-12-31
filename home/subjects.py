@@ -2,6 +2,7 @@
 """Choose a subject (REQ-418 to REQ-422): the topics of subjects/map.json, what each is built on, and how ready the student is for it.
 
   subjects.py check        what is missing or wrong in subjects/words, one line each
+  subjects.py stations [SUBJECT ...]   the same for subjects/stations, the lessons of the road maps
   subjects.py ready ID     how ready the student is for a topic, and why
 
 Nothing here is typed in or graded: it is all worked out from saved work, each time. The rule is in docs/03-design.md.
@@ -332,7 +333,7 @@ def page(now=None):
                          "ask": request(i, all_, stand), "look": any(all_[n]["check"] and stand[n]["state"] != "shown" for n in t["needs"])})
         out.append({"id": s["id"], "name": s["name"], "says": s["says"], "from": s["from"], "opens": [x["id"] for x in subjects() if s["id"] in x["from"]],
                     "also": [u for u in uses if u not in under(s["id"])], "uses": [{"id": u, "topics": [[title, for_] for title, for_ in x.items()]} for u, x in uses.items()], "levels": LEVELS.get(s["id"], ("First steps", "Further on", "Hardest")),
-                    "shown": sum(r["own"]["state"] == "shown" for r in rows), "topics": rows})
+                    "shown": sum(r["own"]["state"] == "shown" for r in rows), "topics": rows, "lines": roads().get(s["id"], {}).get("lines", []), "crossings": crossings(s["id"], all_)})
     return typeset({"subjects": out})
 
 
@@ -349,6 +350,7 @@ def entries():
     out = [{"kind": "Tool", "title": "Choose a subject", "more": "What builds on what, and where to begin", "url": "/subjects"}]
     for s in subjects():
         out.append({"kind": "Subject", "title": s["name"], "more": s["says"], "url": f"/subjects#{s['id']}"})
+        out.append({"kind": "Road map", "title": f"{s['name']} road map", "more": f"{len(s['topics'])} lessons, and how they belong together", "url": f"/subjects#{s['id']}"})
         out += [{"kind": "Topic", "title": t["title"], "more": s["name"], "url": f"/subjects#{s['id']}/{t['id']}"} for t in s["topics"]]
     return out
 
@@ -512,7 +514,106 @@ def problems():
     return out
 
 
+# ---------- the road maps (REQ-436) ----------
+def roads():
+    return read(HERE / "lines.json", {}).get("maps", {})
+
+
+def crossings(subject, all_):
+    """What one line hands to another: {from, to, why}. What the next station on the same line needs is the line itself."""
+    lines = roads().get(subject, {}).get("lines", [])
+    line = {i: n for n, x in enumerate(lines) for i in x["stations"]}
+    out = [{"from": n, "to": i, "why": all_[i]["why"].get(n, "")} for i in line for n in all_[i]["needs"] if n in line and line[n] != line[i]]
+    return out + roads().get(subject, {}).get("again", [])
+
+
+def choosing(subject, all_, topic=None):
+    """Problems that don't say where they belong, each with three stations to choose from. For one station: its own, and those of the stations it is mixed up with, so that the answer isn't always the page you are on."""
+    out = []
+    for i, c in (read(HERE / "stations" / f"{subject}.json", None) or {}).items():
+        w = c["which"]
+        if i in all_ and topic in (None, i, *w["not"]):
+            others = sorted([i, *w["not"]], key=lambda x: hashlib.sha256(f"{i} {x}".encode()).digest())   # always in the same order, and not the right one first
+            out.append({"id": i, "q": w["q"], "because": w["because"], "choices": [{"id": x, "title": all_[x]["title"]} for x in others]})
+    return out
+
+
+def rounds(subject):
+    """Every problem of a subject, for a mixed round."""
+    all_ = topics()
+    s = next((s for s in subjects() if s["id"] == subject), None)
+    return typeset({"id": s["id"], "name": s["name"], "which": choosing(subject, all_)}) if s else None
+
+
+def station(topic):
+    """The lesson behind one station."""
+    all_ = topics()
+    t = all_.get(topic)
+    if not t:
+        return None
+    lines = roads().get(t["subject"], {}).get("lines", [])
+    here = next((x for x in lines if topic in x["stations"]), {"name": "", "stations": [topic]})
+    at, name = here["stations"].index(topic), lambda i: {"id": i, "title": all_[i]["title"], "in": all_[i]["in"], "subject": all_[i]["subject"]}
+    cross = crossings(t["subject"], all_)
+    lesson = dict(read(HERE / "stations" / f"{t['subject']}.json", {}).get(topic) or {})
+    if lesson:
+        lesson["which"] = choosing(t["subject"], all_, topic)
+    links = lambda ids, why, again, end: [{**name(i), "why": why(i)} for i in ids] + [{**name(x[end]), "why": x["why"], "again": True} for x in again]
+    again = [x for x in cross if x in roads().get(t["subject"], {}).get("again", [])]
+    return typeset({**name(topic), "says": t["says"], "line": here["name"], "color": lines.index(here) if here in lines else 0, "n": at + 1, "of": len(here["stations"]),
+                    "before": name(here["stations"][at - 1]) if at else None, "after": name(here["stations"][at + 1]) if at + 1 < len(here["stations"]) else None, "lesson": lesson or None,
+                    "needs": links(t["needs"], lambda n: t["why"].get(n, ""), [x for x in again if x["to"] == topic], "from"),
+                    "opens": links(t["opens"], lambda o: all_[o]["why"].get(topic, ""), [x for x in again if x["from"] == topic], "to")})
+
+
+SIZES = {"eq": (1, 4), "steps": (3, 6), "symbols": (2, 5), "paper": (3, 3)}
+
+
+def faults(only=()):
+    """What is missing or wrong in subjects/stations, one line each (REQ-436)."""
+    out, all_ = [], topics()
+    for s in subjects():   # every topic stands on one line, and never before what it needs there
+        lines = [x["stations"] for x in roads().get(s["id"], {}).get("lines", [])]
+        if sorted(i for x in lines for i in x) != sorted(t["id"] for t in s["topics"]):
+            out.append(f"{s['id']}: its lines in lines.json don't have every topic exactly once")
+        out += [f"{s['id']}: {i} stands before {n}, which it needs" for x in lines for k, i in enumerate(x) for n in all_[i]["needs"] if n in x[k:]]
+        out += [f"{s['id']}: {x['from']} to {x['to']} is not a new link between two of its topics, with a reason" for x in roads().get(s["id"], {}).get("again", []) if not x.get("why") or {x["from"], x["to"]} - {t["id"] for t in s["topics"]} or x["from"] in all_[x["to"]]["needs"]]
+    for s in subjects():
+        if only and s["id"] not in only:
+            continue
+        cards, ids = read(HERE / "stations" / f"{s['id']}.json", None), [t["id"] for t in s["topics"]]
+        if not isinstance(cards, dict):
+            out.append(f"{s['id']}: no file that can be read")
+            continue
+        out += [f"{s['id']}: {i} is not one of its topics" for i in cards if i not in ids]
+        for i in ids:
+            c, at, bad = cards.get(i), f"{s['id']}/{i}", []
+            if not isinstance(c, dict):
+                out.append(f"{at}: missing")
+                continue
+            bad += [f"needs {k}" for k in ("when", "say", "reason", "slip") if not (isinstance(c.get(k), str) and c[k].strip())]
+            bad += [f"{k}: {low} to {high}" for k, (low, high) in SIZES.items() if not (isinstance(c.get(k), list) and low <= len(c[k]) <= high)]
+            bad += ["each symbol is [symbol, what it is, when you use it]"] * any(len(x) != 3 for x in c.get("symbols") or [])
+            e, w = c.get("example") or {}, c.get("which") or {}
+            bad += ["the example needs q, check and 3 to 7 lines of [what is written, why]"] * (not (e.get("q") and e.get("check") and 3 <= len(e.get("lines") or []) <= 7 and all(len(x) == 2 and all(x) for x in e["lines"])))
+            others = w.get("not") or []
+            bad += ["which needs q, because, and not: two other topics of this subject"] * (not (w.get("q") and w.get("because") and len(set(others)) == len(others) == 2 and set(others) <= set(ids) - {i}))
+            whole = json.dumps(c, ensure_ascii=False)
+            bad += ["no HTML"] * bool(re.search(r"</?(b|i|em|p|br|span|strong)\b", whole)) + ["no $$"] * ("$$" in whole)
+            bad += ["a control character: a backslash of LaTeX that JSON has read"] * bool(re.search(r"\\[tnrbf]|\\u00", whole.replace("\\\\", "")))
+            try:
+                tex.fill(c)
+            except (SystemExit, OSError) as x:
+                bad.append(" ".join(str(x).split()))
+            out += [f"{at}: {b}" for b in bad]
+    return out
+
+
 def main(a):
+    if a[:1] == ["stations"]:
+        found = faults(a[1:])
+        print("\n".join(found) or "Every station has its lesson, and every formula can be read.")
+        raise SystemExit(bool(found))
     if a == ["check"]:
         found = problems()
         print("\n".join(found) or "All topics have their words, and nothing is wrong with them.")
