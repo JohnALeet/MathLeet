@@ -1,0 +1,452 @@
+{
+ "describing-data": {
+  "says": "A few numbers that say where data lie and how far they spread.",
+  "why": {
+   "numbers": "A mean is a sum divided by a count, and it balances the distances on both sides.",
+   "radicals": "The standard deviation is the square root of the mean squared distance, which brings it back to the units of the data."
+  },
+  "match": [
+   "mean and median",
+   "standard deviation",
+   "quartile",
+   "histogram"
+  ],
+  "check": [
+   {
+    "q": "In the list 2, 3, 4, 5, 6 the 6 is replaced by 60. What happens?",
+    "choices": [
+     "The mean and the median both rise a lot",
+     "The median rises and the mean stays",
+     "The mean rises and the median stays",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The middle value is still 4, but the sum grows by 54.",
+    "wrong": {
+     "0": "The median only looks at the middle value.",
+     "1": "Mixed up the two."
+    }
+   },
+   {
+    "q": "Every number in a list is raised by 10. What happens to the standard deviation?",
+    "choices": [
+     "It stays the same",
+     "It rises by 10",
+     "It rises by $\\sqrt{10}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The mean moves along, so every distance from it is unchanged.",
+    "wrong": {
+     "1": "That is what the mean does.",
+     "2": "The square root is taken of squared distances, and those haven't changed."
+    }
+   }
+  ]
+ },
+ "conditional-probability": {
+  "says": "How a chance changes once you know something, and how to turn the question around.",
+  "why": {
+   "probability": "Knowing that $B$ happened, you count only inside $B$: $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$."
+  },
+  "match": [
+   "probability given that",
+   "bayes' rule",
+   "bayes' theorem",
+   "independent events"
+  ],
+  "check": [
+   {
+    "q": "1 person in 100 is ill. A test finds every ill person, but also says “ill” for 5 of 100 healthy people. Your test says “ill”. How likely is it that you are?",
+    "choices": [
+     "About 95 %",
+     "About 17 %",
+     "About 1 %",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Of 10 000 people, 100 are ill and 495 are healthy with that result: $\\frac{100}{595}\\approx0.17$.",
+    "wrong": {
+     "0": "That is how often the test is right about healthy people, which is another question.",
+     "2": "That is the chance before the test."
+    }
+   },
+   {
+    "q": "$P(A)=0.5$, $P(B)=0.4$ and $P(A\\cap B)=0.1$. What is $P(A\\mid B)$?",
+    "choices": [
+     "$0.2$",
+     "$0.5$",
+     "$0.25$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac{0.1}{0.4}=0.25$.",
+    "wrong": {
+     "0": "Divided by $P(A)$. That is $P(B\\mid A)$.",
+     "1": "That would be so if $A$ and $B$ were independent, but $0.5\\cdot0.4\\ne0.1$."
+    }
+   }
+  ]
+ },
+ "random-variables": {
+  "says": "Numbers that depend on chance, their long-run average and their spread.",
+  "why": {
+   "probability": "Each value has a probability, and the mean weighs every value with it.",
+   "describing-data": "Mean and standard deviation keep their meaning, with probabilities in the place of how often a value appears."
+  },
+  "match": [
+   "random variable",
+   "expected value",
+   "variance of a sum",
+   "probability density"
+  ],
+  "check": [
+   {
+    "q": "You win 10 with probability 0.2 and lose 1 otherwise. What is the mean win per game?",
+    "choices": [
+     "$1.2$",
+     "$2$",
+     "$4.5$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$10\\cdot0.2-1\\cdot0.8=1.2$.",
+    "wrong": {
+     "1": "Left out the games that are lost.",
+     "2": "Took the middle of 10 and $-1$, as if both were equally likely."
+    }
+   },
+   {
+    "q": "$X$ and $Y$ are independent, with standard deviations 3 and 4. What is the standard deviation of $X+Y$?",
+    "choices": [
+     "$7$",
+     "$5$",
+     "$25$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Variances add: $9+16=25$, and the square root is 5.",
+    "wrong": {
+     "0": "Added the standard deviations. Only the variances add.",
+     "2": "That is the variance."
+    }
+   }
+  ]
+ },
+ "binomial-distribution": {
+  "says": "How many successes to expect in a fixed number of independent tries, and how likely each number is.",
+  "why": {
+   "random-variables": "The number of successes is a sum of $n$ variables that are 0 or 1, so its mean is $np$ and its variance $np(1-p)$.",
+   "binomial": "$\\binom nk$ counts the orders in which $k$ successes can come, and all the chances add up to $(p+(1-p))^n=1$."
+  },
+  "match": [
+   "binomial distribution",
+   "bernoulli trial",
+   "poisson distribution",
+   "geometric distribution"
+  ],
+  "check": [
+   {
+    "q": "A fair coin is thrown 4 times. How likely are exactly 2 heads?",
+    "choices": [
+     "$\\frac12$",
+     "$\\frac38$",
+     "$\\frac1{16}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$\\binom42=6$ of the 16 equally likely orders have two heads.",
+    "wrong": {
+     "0": "Two heads are the most likely number, but not half of all cases.",
+     "2": "That is the chance of one certain order, such as HHTT."
+    }
+   },
+   {
+    "q": "What are mean and variance of the number of successes in 100 tries with $p=0.2$?",
+    "choices": [
+     "20 and 16",
+     "20 and 4",
+     "20 and 20",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$np=20$ and $np(1-p)=16$.",
+    "wrong": {
+     "1": "4 is the standard deviation.",
+     "2": "Left out the factor $1-p$."
+    }
+   }
+  ]
+ },
+ "normal-distribution": {
+  "says": "The bell curve, and how to measure any value in steps of standard deviations.",
+  "why": {
+   "random-variables": "Its mean and standard deviation are all you need to know to place it.",
+   "improper": "The area under the whole curve is 1, although it never touches the axis, and a probability is a part of that area."
+  },
+  "match": [
+   "normal distribution",
+   "z-score",
+   "bell curve",
+   "empirical rule"
+  ],
+  "check": [
+   {
+    "q": "Heights are normal with mean 170 and standard deviation 8. About how many people are between 162 and 178?",
+    "choices": [
+     "95 %",
+     "50 %",
+     "68 %",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Those are one standard deviation below and above the mean.",
+    "wrong": {
+     "0": "That is for two standard deviations.",
+     "1": "That is the part above the mean."
+    }
+   },
+   {
+    "q": "What is the $z$-score of 64 when the mean is 70 and the variance is 9?",
+    "choices": [
+     "$-2$",
+     "$-\\frac23$",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The standard deviation is 3, and $\\frac{64-70}3=-2$.",
+    "wrong": {
+     "1": "Divided by the variance.",
+     "2": "Lost the sign. 64 lies below the mean."
+    }
+   }
+  ]
+ },
+ "sampling": {
+  "says": "Why the mean of a sample can be trusted, how much, and why bell curves appear everywhere.",
+  "why": {
+   "normal-distribution": "The mean of a large sample is close to normal, whatever the shape of the data, as long as their variance is finite.",
+   "random-variables": "Variances of independent values add, so the mean of $n$ of them has standard deviation $\\frac\\sigma{\\sqrt n}$."
+  },
+  "match": [
+   "central limit theorem",
+   "standard error",
+   "sampling distribution",
+   "law of large numbers"
+  ],
+  "check": [
+   {
+    "q": "You want the standard error of a mean to be half as large. How many times as much data do you need?",
+    "choices": [
+     "2 times",
+     "4 times",
+     "$\\sqrt2$ times",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The error is $\\frac\\sigma{\\sqrt n}$, and $\\sqrt{4n}=2\\sqrt n$.",
+    "wrong": {
+     "0": "Twice the data only divides the error by $\\sqrt2$.",
+     "2": "Took the root in place of the square."
+    }
+   },
+   {
+    "q": "Incomes are very skewed. What is close to normal for a random sample of 1000 people?",
+    "choices": [
+     "The incomes in the sample",
+     "The incomes of everybody",
+     "The mean of such a sample, over many samples",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The theorem is about means, not about single values.",
+    "wrong": {
+     "0": "The sample looks like the population: skewed.",
+     "1": "Nothing we measure changes the population."
+    }
+   }
+  ]
+ },
+ "confidence-intervals": {
+  "says": "A range for the true value, made by a method that catches it as often as it promises.",
+  "why": {
+   "sampling": "The sample mean is within about two standard errors of the true mean in 95 % of samples, so the true mean is that close to the sample mean.",
+   "inequalities": "You solve $-1.96\\le\\frac{\\bar x-\\mu}{SE}\\le1.96$ for $\\mu$."
+  },
+  "match": [
+   "confidence interval",
+   "margin of error",
+   "t-distribution"
+  ],
+  "check": [
+   {
+    "q": "A sample has mean 50 and standard error 2. What is the 95 % interval, about?",
+    "choices": [
+     "48 to 52",
+     "40 to 60",
+     "46 to 54",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "It goes about two standard errors to each side.",
+    "wrong": {
+     "0": "One standard error to each side gives about 68 %.",
+     "1": "Five standard errors is far more than 95 % asks for."
+    }
+   },
+   {
+    "q": "What does “95 % confidence” promise?",
+    "choices": [
+     "The method catches the true mean in 95 % of samples",
+     "95 % of the data lie in the interval",
+     "95 % of all sample means lie in this interval",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The interval changes from sample to sample. The true mean doesn't.",
+    "wrong": {
+     "1": "The interval is about the mean, and single values spread much more.",
+     "2": "Sample means gather around the true mean, not around this one interval."
+    }
+   }
+  ]
+ },
+ "hypothesis-tests": {
+  "says": "Asks whether chance alone could easily have produced what you saw.",
+  "why": {
+   "sampling": "If nothing is going on, the standard error says how far a sample mean strays by chance.",
+   "binomial-distribution": "The simplest test counts successes and asks how likely a count at least this extreme would be."
+  },
+  "match": [
+   "hypothesis test",
+   "p-value",
+   "null hypothesis",
+   "chi-squared test"
+  ],
+  "check": [
+   {
+    "q": "A test gives $p=0.03$. What does that mean?",
+    "choices": [
+     "The null hypothesis is true with probability 0.03",
+     "If the null hypothesis is true, a result at least this extreme has probability 0.03",
+     "The effect is 3 % large",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The $p$-value is worked out by taking the null hypothesis as true.",
+    "wrong": {
+     "0": "Turned the condition around. The test never gives the chance of a hypothesis.",
+     "2": "A tiny effect can have a small $p$ when there are many data."
+    }
+   },
+   {
+    "q": "20 useless medicines are each tested at the 5 % level. How many will look useful, on average?",
+    "choices": [
+     "None",
+     "5",
+     "1",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each has a 5 % chance of a false alarm, and $20\\cdot0.05=1$.",
+    "wrong": {
+     "0": "A test at the 5 % level gives false alarms by design.",
+     "1": "Read 5 % as a count."
+    }
+   }
+  ]
+ },
+ "regression": {
+  "says": "The line that fits a cloud of points best, and how closely the points follow it.",
+  "why": {
+   "describing-data": "Correlation is measured in standard deviations, so it has no units, and the line goes through the point of both means.",
+   "lines": "The answer is a line $y=a+bx$, and $b$ says how much $y$ changes on average for one step of $x$.",
+   "curve-shape": "The best $b$ makes the sum of squared errors as small as possible, and there its derivative is 0."
+  },
+  "match": [
+   "linear regression",
+   "correlation coefficient",
+   "scatter plot",
+   "residual"
+  ],
+  "check": [
+   {
+    "q": "The points $(1,3)$, $(2,1)$, $(3,-1)$ and $(4,-3)$ have which correlation?",
+    "choices": [
+     "$-1$",
+     "$-2$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "They lie exactly on a line that falls.",
+    "wrong": {
+     "1": "That is the slope. A correlation is never below $-1$.",
+     "2": "Missed that the line falls."
+    }
+   },
+   {
+    "q": "Towns with more ice cream sold have more people drowning. What does the correlation show?",
+    "choices": [
+     "Ice cream causes drowning",
+     "The two go together, and the cause may be a third thing",
+     "The two have nothing to do with each other",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Hot days can raise both.",
+    "wrong": {
+     "0": "Correlation alone never shows which causes which, or whether either does.",
+     "2": "They do go together. Only the reason is open."
+    }
+   }
+  ]
+ },
+ "likelihood": {
+  "says": "Chooses the value of an unknown that makes the data you saw least surprising.",
+  "why": {
+   "binomial-distribution": "The chance of the data is written as a formula in the unknown $p$, with the data held fixed.",
+   "logarithms": "The chances of independent data multiply, and a logarithm turns the product into a sum with the same highest point.",
+   "curve-shape": "The best value is where the derivative of that sum is 0 and the curve is at its top.",
+   "trig-exp-derivatives": "To find the top you differentiate logarithms: $(\\ln p)'=\\frac1p$ and $(\\ln(1-p))'=-\\frac1{1-p}$."
+  },
+  "match": [
+   "maximum likelihood",
+   "likelihood function",
+   "log-likelihood"
+  ],
+  "check": [
+   {
+    "q": "7 successes in 10 tries. Which $p$ makes this most likely?",
+    "choices": [
+     "$0.5$",
+     "$0.7$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$7\\ln p+3\\ln(1-p)$ has derivative 0 where $7(1-p)=3p$.",
+    "wrong": {
+     "0": "That is a guess before seeing any data.",
+     "2": "With $p=1$ the 3 failures would be impossible."
+    }
+   },
+   {
+    "q": "Why may you maximize $\\ln L$ in place of $L$?",
+    "choices": [
+     "Because $\\ln L=L$ near the top",
+     "Because $\\ln L$ is always positive",
+     "Because $\\ln$ is increasing",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "A larger $L$ always has a larger $\\ln L$, so both are highest at the same place.",
+    "wrong": {
+     "0": "The two values differ. Only the place of the top agrees.",
+     "1": "$L$ is often below 1, and then $\\ln L$ is negative."
+    }
+   }
+  ]
+ }
+}

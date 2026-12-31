@@ -4414,7 +4414,8 @@ class Subjects(Case):
         self.assertEqual(len(set(asked)), 6)
         self.assertNotIn(x["end"]["begin"]["id"], ("stokes", "greens"))
         self.paper(("the chain rule", 2, 1, True))
-        self.assertIn("end", self.s.look("implicit"))
+        x, asked = go("implicit", "right")
+        self.assertEqual((asked, "end" in x), (["area-volume"], True), "the chain rule is shown, so only the other one is asked")
         self.assertIsNone(self.s.look("nothing"))
 
     def test_page(self):
@@ -4440,7 +4441,7 @@ class Subjects(Case):
     def test_server(self):
         get = self.start_server(20)
         self.assertEqual(get("/subjects")[0], 200)
-        self.assertEqual(len(json.loads(get("/subjects.json")[1])["subjects"]), 11)
+        self.assertEqual(len(json.loads(get("/subjects.json")[1])["subjects"]), 21)
         x = json.loads(get("/look.json?topic=implicit")[1])
         self.assertEqual(x["about"]["id"], "chain-rule")
         self.assertNotIn("answer", x)
@@ -4475,9 +4476,9 @@ class Subjects(Case):
         calc["ftc"]["check"][1]["q"] = "$\\frac{1$"
         self.write()
         found = "\n".join(self.s.problems())
-        for part in ("nothing about continuity", "extra is no topic", "calc1/implicit: no why for chain-rule", "calc1/implicit: a why for limits", "'limits' is also in limits", "calc1/integral: question 1 has a bad answer index: 2", "calc1/ftc: LaTeX I can't typeset"):
+        for part in ("nothing about continuity", "extra is no topic", "calc1/implicit: no why for chain-rule", "calc1/implicit: no why for area-volume", "calc1/implicit: a why for limits", "'limits' is also in limits", "calc1/integral: question 1 has a bad answer index: 2", "calc1/ftc: LaTeX I can't typeset"):
             self.assertIn(part, found)
-        self.assertEqual(len(found.split("\n")), 7, found)
+        self.assertEqual(len(found.split("\n")), 8, found)
         self.assertIn("nothing about continuity", self.run_("home/subjects.py", "check", ok=False))
 
     def test_every_name_has_a_topic(self):
@@ -4490,7 +4491,7 @@ class Subjects(Case):
         self.assertEqual(about("elimination"), [("systems", True)])
         self.assertEqual((find("Euler's theorem"), find("Subset")), ({"fermat-euler"}, {"sets"}))
         cards = {x["id"]: x["also"] for x in self.s.page()["subjects"]}
-        self.assertEqual({k: sorted(v) for k, v in cards.items() if v}, {"linear": ["calc3", "proofs"], "proofs": ["calc1"]})
+        self.assertEqual({k: sorted(v) for k, v in cards.items() if v}, {"diffeq": ["calc3", "discrete"], "linear": ["calc3", "proofs"], "numtheory": ["calc2", "crypto"], "proofs": ["calc1"]})
         shutil.copytree(ROOT / "subjects/words", self.folder / "words", dirs_exist_ok=True)
         (self.folder / "names.json").write_text(json.dumps({"sections": {}, "formulas": {"nowhere": "sets"}}))
         self.s.HERE = self.folder
@@ -4814,7 +4815,7 @@ class Look(Server):
         assert.deepEqual(Object.fromEntries(Object.entries(P.FROM).map(([k, v]) => [k, [...v].sort()])), Object.fromEntries(Object.entries(map).map(([k, v]) => [k, [...v].sort()])));
         assert.deepEqual(Object.keys(P.draw).sort(), [...Object.keys(map), 'map'].sort()); assert.deepEqual(Object.keys(P.SAY).sort(), Object.keys(P.draw).sort());
         for (const [k, draw] of Object.entries(P.draw)) for (let i = 0; i <= 60; i++) { const s = draw(i / 60); assert.doesNotMatch(s, /NaN|undefined|Infinity/, k);
-          for (const m of s.matchAll(/(?:[ML]|cx=")(-?[\d.]+)(?: |" cy=")(-?[\d.]+)/g)) assert.ok(+m[1] >= 0 && +m[1] <= 120 && +m[2] >= 0 && +m[2] <= 72, `${k} leaves its frame at ${m[1]}, ${m[2]}`); }
+          for (const m of s.matchAll(/(?:[ML]|cx=")(-?[\d.]+)(?: |" cy=")(-?[\d.]+)/g)) assert.ok(+m[1] >= 0 && +m[1] <= (k === 'map' ? 560 : 120) && +m[2] >= 0 && +m[2] <= (k === 'map' ? 100 : 72), `${k} leaves its frame at ${m[1]}, ${m[2]}`); }
         for (let i = 0; i <= 10; i++) { const { c, x } = P.roots(i / 10); for (const v of x) near(v * v - v - 1, c); }
         near(P.roots(0).x[1], (1 + Math.sqrt(5)) / 2); near(P.roots(1).x[0], P.roots(1).x[1]);
         near(P.slope(1e-5), P.slope(0), 1e-4);
@@ -4825,7 +4826,19 @@ class Look(Server):
         for (let x = .5; x < P.A; x++) for (let y = P.B + .5; y < P.A + P.B; y++) assert.ok(!P.triangles(1).some(q => inside([x, y], q)), 'a² is free');
         for (let x = P.A + .5; x < P.A + P.B; x++) for (let y = .5; y < P.B; y++) assert.ok(!P.triangles(1).some(q => inside([x, y], q)), 'b² is free');
         const edges = P.TOUR.slice(1).map((e, i) => [P.TOUR[i], e].sort().join('')); assert.equal(new Set(edges).size, 10); assert.equal(P.TOUR[0], P.TOUR.at(-1));
-        for (const p of Object.values(P.sum)) near(p[1] ** 2, P.cubic(p[0]));""")
+        for (const p of Object.values(P.sum)) near(p[1] ** 2, P.cubic(p[0]));
+        assert.deepEqual(Object.keys(P.SPOT).sort(), Object.keys(map).sort()); for (const [k, from] of Object.entries(map)) for (const f of from) assert.ok(P.SPOT[f][0] < P.SPOT[k][0], `${f} stands left of ${k}`);
+        const seen = t => { const { a, b, p } = P.corner(t), u = [a[0] - p[0], a[1] - p[1]], v = [b[0] - p[0], b[1] - p[1]]; return Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)); };
+        for (let i = 0; i <= 10; i++) near(seen(i / 10), (5.72 - 3.7) / 2);   // half the angle at the middle
+        for (const y0 of [P.start(0), P.start(1)]) { for (let x = 0; x < 6; x += .5) { const y = P.logistic(y0, x), h = 1e-5; near((P.logistic(y0, x + h) - P.logistic(y0, x - h)) / 2 / h, y * (1 - y), 1e-6); } near(P.logistic(y0, 0), y0); near(P.logistic(y0, 40), 1); }
+        for (const k of [1, 2.5, 4]) { let sum = 0; for (let x = -8; x < 8; x += .01) sum += .01 * P.bell(x, k); near(sum, 1, 1e-6); } near(P.bell(0, 4), 2 * P.bell(0, 1));
+        const prime = k => { for (let d = 2; d * d <= k; d++) if (k % d === 0) return false; return k > 1; }; for (const { k, gone } of P.sieve(1)) assert.equal(!gone, prime(k), String(k));
+        assert.deepEqual([...new Set(P.sieve(1).filter(x => !x.gone && x.k > 3).map(x => x.k % 12))].sort((a, b) => a - b), [1, 5, 7, 11]);
+        for (let i = 0; i <= 10; i++) { const { e, a, from } = P.band(i / 10); assert.ok(from < 16 && a.slice(from).every(v => Math.abs(v) < e) && (!from || Math.abs(a[from - 1]) >= e)); }
+        near(P.newton[3], Math.SQRT2, .005);
+        for (let i = 0; i <= 10; i++) { const f = P.fall(i / 10); assert.equal(f.drop[1], f.thrown[1]); }
+        const loss = ([x, y]) => x * x / 2 + 3 * y * y; P.descent.slice(1).forEach((p, i) => assert.ok(loss(p) < loss(P.descent[i])));
+        for (let i = 0; i <= 20; i++) { const [o, h] = [26, 11].map((r, k) => P.ring(i / 20, r, k * 2.4 * i / 20)); for (const [x, y] of h) assert.ok(o.every(q => Math.hypot(q[0] - x, q[1] - y) > 2), 'the hole stays inside'); }""")
 
     def test_finder(self):
         get = self.start_server(20)

@@ -1,0 +1,362 @@
+{
+ "complex-functions": {
+  "says": "A function that takes a point of the plane to another point, so you see it as moving the whole plane.",
+  "why": {
+   "complex-polar": "Multiplying by a number turns and stretches, and $z^2$ doubles angles and squares lengths.",
+   "functions": "It is a function as before, but input and output each need a plane, so there is no ordinary graph."
+  },
+  "match": [
+   "complex function",
+   "mapping of the complex plane",
+   "complex mapping"
+  ],
+  "check": [
+   {
+    "q": "What does $f(z)=iz$ do to the plane?",
+    "choices": [
+     "Mirrors it in the real axis",
+     "Turns it by 90°",
+     "Shifts it up by 1",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$i$ has length 1 and angle 90°.",
+    "wrong": {
+     "0": "That is $\\bar z$.",
+     "2": "That is $z+i$."
+    }
+   },
+   {
+    "q": "$z$ has length 3 and angle 40°. What about $z^2$?",
+    "choices": [
+     "Length 9, angle 80°",
+     "Length 9, angle 1600°",
+     "Length 6, angle 80°",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Lengths multiply and angles add.",
+    "wrong": {
+     "1": "Squared the angle too.",
+     "2": "Doubled the length."
+    }
+   }
+  ]
+ },
+ "holomorphic": {
+  "says": "A derivative that must be the same from every direction, and how much that one demand forces.",
+  "why": {
+   "complex-functions": "Near a point such a function is a turn and a stretch, and its derivative is the number that does it.",
+   "partial-derivatives": "With $f=u+iv$ the demand becomes $u_x=v_y$ and $u_y=-v_x$."
+  },
+  "match": [
+   "cauchy-riemann",
+   "holomorphic",
+   "analytic function",
+   "complex derivative"
+  ],
+  "check": [
+   {
+    "q": "Which function has a complex derivative everywhere?",
+    "choices": [
+     "$\\bar z$",
+     "$|z|^2$",
+     "$z^3$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Its derivative is $3z^2$, by the same rule as before.",
+    "wrong": {
+     "0": "Along the real axis its slope is 1, along the imaginary axis $-1$.",
+     "1": "It has one only at 0."
+    }
+   },
+   {
+    "q": "$f=u+iv$ is holomorphic and $u=x^2-y^2$. Which $v$ fits?",
+    "choices": [
+     "$2xy$",
+     "$x^2+y^2$",
+     "$-2xy$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$v_y=u_x=2x$ and $v_x=-u_y=2y$. Then $f=z^2$.",
+    "wrong": {
+     "1": "Its $v_y$ is $2y$, but it must be $u_x=2x$.",
+     "2": "Lost a sign: $v_y$ would be $-2x$."
+    }
+   }
+  ]
+ },
+ "complex-exp-log": {
+  "says": "Why $e^z$ repeats, and why its reverse has many answers.",
+  "why": {
+   "complex-functions": "$e^{x+iy}$ has length $e^x$ and angle $y$, so it rolls strips of the plane around 0.",
+   "logarithms": "$\\log z$ asks which exponent gives $z$, and now infinitely many do."
+  },
+  "match": [
+   "complex logarithm",
+   "branch cut",
+   "principal value",
+   "complex exponential"
+  ],
+  "check": [
+   {
+    "q": "Which are all solutions of $e^z=1$?",
+    "choices": [
+     "$z=0$",
+     "$z=2\\pi i k$ for whole $k$",
+     "$z=\\pi ik$ for whole $k$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "A full turn brings you back to 1.",
+    "wrong": {
+     "0": "One of them. Turns by $2\\pi$ give more.",
+     "2": "$e^{\\pi i}=-1$."
+    }
+   },
+   {
+    "q": "What is the principal value of $\\log(-1)$?",
+    "choices": [
+     "It doesn't exist",
+     "$-1$",
+     "$\\pi i$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$e^{\\pi i}=-1$. The principal value takes the angle that is more than $-\\pi$ and at most $\\pi$, and that is $\\pi$.",
+    "wrong": {
+     "0": "Among real numbers there is none, but here there is.",
+     "1": "$e^{-1}$ is about 0.37."
+    }
+   }
+  ]
+ },
+ "contour-integrals": {
+  "says": "Adds up a complex function along a path in the plane.",
+  "why": {
+   "holomorphic": "If $f=F'$, the integral is $F$ at the end minus $F$ at the start, whatever the path.",
+   "line-integrals": "$\\int f\\,dz$ is a pair of ordinary line integrals, and you compute it by writing the path as $z(t)$.",
+   "complex-exp-log": "A circle around 0 is the path $z=e^{it}$, with $dz=ie^{it}\\,dt$."
+  },
+  "match": [
+   "contour integral",
+   "path integral in the complex plane",
+   "ml inequality"
+  ],
+  "check": [
+   {
+    "q": "What is $\\oint\\frac{dz}z$ once around the unit circle, against the clock?",
+    "choices": [
+     "$2\\pi i$",
+     "$0$",
+     "$2\\pi$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$z=e^{it}$ gives $\\int_0^{2\\pi}\\frac{ie^{it}}{e^{it}}\\,dt$.",
+    "wrong": {
+     "1": "That holds for $z^n$ with every other whole $n$.",
+     "2": "Lost the $i$ that comes from $dz=ie^{it}\\,dt$."
+    }
+   },
+   {
+    "q": "What is $\\oint z^2\\,dz$ around the same circle?",
+    "choices": [
+     "$\\frac{2\\pi i}3$",
+     "$2\\pi i$",
+     "$0$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac{z^3}3$ has the same value at the start and at the end.",
+    "wrong": {
+     "0": "The $\\frac13$ belongs to $\\frac{z^3}3$, whose end values cancel.",
+     "1": "Only $\\frac1z$ gives that."
+    }
+   }
+  ]
+ },
+ "cauchy-theorem": {
+  "says": "If a function has a complex derivative everywhere on and inside a loop, its values on the loop decide every value inside.",
+  "why": {
+   "contour-integrals": "The theorem says when a closed integral is 0, and so when a path may be moved.",
+   "greens": "Green's theorem turns the loop into a double integral of $u_x-v_y$ and $u_y+v_x$, and both are 0."
+  },
+  "match": [
+   "cauchy's theorem",
+   "cauchy integral formula",
+   "liouville",
+   "maximum modulus"
+  ],
+  "check": [
+   {
+    "q": "What is $\\oint\\frac{e^z}{z}\\,dz$ once around 0, against the clock?",
+    "choices": [
+     "$0$",
+     "$2\\pi i$",
+     "$2\\pi i\\,e$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The formula gives $2\\pi i$ times $e^z$ at $z=0$.",
+    "wrong": {
+     "0": "The function has a hole at 0, inside the loop.",
+     "2": "Used $e^1$. The value is taken at the hole, $z=0$."
+    }
+   },
+   {
+    "q": "$f$ is holomorphic on the whole plane and never larger than 5 in size. What follows?",
+    "choices": [
+     "$f$ is a polynomial of degree 5",
+     "$f$ is 0",
+     "$f$ is constant",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The formula on larger and larger circles makes $f'$ as small as you like.",
+    "wrong": {
+     "0": "Polynomials that aren't constant grow without bound.",
+     "1": "Any constant up to 5 in size will do."
+    }
+   }
+  ]
+ },
+ "laurent": {
+  "says": "Power series that may have negative powers too, to describe a function around a hole.",
+  "why": {
+   "cauchy-theorem": "The coefficients are contour integrals, and that proves that every holomorphic function has such a series.",
+   "power-series": "The radius of convergence is the distance to the nearest point where the function really breaks down, even one that isn't on the real axis.",
+   "uniform-convergence": "Series and integral may be swapped because the series converges uniformly on the loop.",
+   "taylor": "Where there is no hole the Laurent series is the Taylor series, and known ones such as that of $\\sin z$ give new ones."
+  },
+  "match": [
+   "laurent series",
+   "isolated singularity",
+   "pole of order",
+   "essential singularity"
+  ],
+  "check": [
+   {
+    "q": "Why does the Taylor series of $\\frac1{1+x^2}$ around 0 converge only for $|x|<1$?",
+    "choices": [
+     "Because of the holes at $\\pm i$",
+     "Because the function jumps at $x=1$",
+     "Because it is 0 at $x=1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$1+z^2=0$ at $z=\\pm i$, at distance 1 from 0.",
+    "wrong": {
+     "1": "On the real line nothing happens at 1.",
+     "2": "Its value there is $\\frac12$."
+    }
+   },
+   {
+    "q": "What kind of hole does $\\frac{\\sin z}z$ have at 0?",
+    "choices": [
+     "A pole of order 1",
+     "One that can be filled",
+     "An essential one",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$\\frac{\\sin z}z=1-\\frac{z^2}6+\\dots$ has no negative powers.",
+    "wrong": {
+     "0": "The zero of $\\sin z$ cancels it.",
+     "2": "That needs infinitely many negative powers."
+    }
+   }
+  ]
+ },
+ "residues": {
+  "says": "One coefficient at each hole gives the whole integral, even for real integrals that are hard to do any other way.",
+  "why": {
+   "laurent": "Going around a hole, only the term $\\frac{c}{z-a}$ survives, and $c$ is the residue.",
+   "improper": "An integral over the whole real line is closed with a large half circle, whose part goes to 0."
+  },
+  "match": [
+   "residue theorem",
+   "residue at a pole",
+   "real integral by residues"
+  ],
+  "check": [
+   {
+    "q": "What is the residue of $\\frac1{z^2+1}$ at $z=i$?",
+    "choices": [
+     "$\\frac12$",
+     "$1$",
+     "$\\frac1{2i}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac1{(z-i)(z+i)}$, and $z+i=2i$ there.",
+    "wrong": {
+     "0": "Lost the $i$.",
+     "1": "Forgot the other factor $z+i$."
+    }
+   },
+   {
+    "q": "What does that give for $\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}$?",
+    "choices": [
+     "$\\pi$",
+     "$2\\pi$",
+     "$\\frac\\pi2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2\\pi i\\cdot\\frac1{2i}=\\pi$. Only the hole above the axis counts.",
+    "wrong": {
+     "1": "Counted both holes with a plus. The half circle holds only one.",
+     "2": "That is the integral from 0."
+    }
+   }
+  ]
+ },
+ "conformal": {
+  "says": "Maps that keep every angle, used to turn a hard region into an easy one.",
+  "why": {
+   "holomorphic": "Where $f'\\ne0$ the map is a turn and a stretch in the small, so angles stay.",
+   "complex-exp-log": "$e^z$ takes strips to wedges, and $\\log z$ takes them back."
+  },
+  "match": [
+   "conformal map",
+   "möbius transformation",
+   "riemann mapping",
+   "joukowski"
+  ],
+  "check": [
+   {
+    "q": "Where does $f(z)=z^2$ not keep angles?",
+    "choices": [
+     "Nowhere",
+     "At $z=0$",
+     "On the real axis",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$f'(0)=0$, and there angles are doubled.",
+    "wrong": {
+     "0": "Check where the derivative is 0.",
+     "2": "Its derivative is 0 only at one point of it."
+    }
+   },
+   {
+    "q": "What does $f(z)=\\frac1z$ turn the line $\\operatorname{Re}z=1$ into?",
+    "choices": [
+     "Another line",
+     "A parabola",
+     "A circle through 0",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The far ends of the line go to 0, and $1$ goes to 1: a circle with these two at opposite ends.",
+    "wrong": {
+     "0": "That happens only to lines through 0.",
+     "1": "Such maps take lines and circles to lines and circles."
+    }
+   }
+  ]
+ }
+}

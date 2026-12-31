@@ -262,11 +262,110 @@
    ]
   },
   {
+   "id": "geometry",
+   "name": "Geometry",
+   "says": "Shapes, and why they must be as they are.",
+   "from": [
+    "algebra"
+   ],
+   "topics": [
+    {
+     "id": "angles",
+     "title": "Angles and parallel lines",
+     "level": 1,
+     "needs": [
+      "linear-equations"
+     ]
+    },
+    {
+     "id": "congruence",
+     "title": "Congruent triangles",
+     "level": 1,
+     "needs": [
+      "angles"
+     ]
+    },
+    {
+     "id": "similarity",
+     "title": "Similar triangles and scale",
+     "level": 1,
+     "needs": [
+      "angles",
+      "rational-expressions"
+     ]
+    },
+    {
+     "id": "pythagoras",
+     "title": "The Pythagorean theorem",
+     "level": 1,
+     "needs": [
+      "similarity",
+      "radicals"
+     ]
+    },
+    {
+     "id": "circles",
+     "title": "Circles and their angles",
+     "level": 2,
+     "needs": [
+      "congruence",
+      "similarity"
+     ]
+    },
+    {
+     "id": "area-volume",
+     "title": "Area and volume",
+     "level": 2,
+     "needs": [
+      "pythagoras",
+      "similarity"
+     ]
+    },
+    {
+     "id": "constructions",
+     "title": "Straightedge and compass",
+     "level": 2,
+     "needs": [
+      "congruence",
+      "circles"
+     ]
+    },
+    {
+     "id": "coordinate-geometry",
+     "title": "Geometry with coordinates",
+     "level": 2,
+     "needs": [
+      "pythagoras",
+      "lines"
+     ]
+    },
+    {
+     "id": "transformations",
+     "title": "Symmetry and transformations",
+     "level": 3,
+     "needs": [
+      "congruence",
+      "functions"
+     ]
+    },
+    {
+     "id": "curved-geometry",
+     "title": "Geometry on curved surfaces",
+     "level": 3,
+     "needs": [
+      "angles",
+      "circles"
+     ]
+    }
+   ]
+  },
+  {
    "id": "trig",
    "name": "Trigonometry",
    "says": "Angles, circles and waves.",
    "from": [
-    "algebra"
+    "algebra",
+    "geometry"
    ],
    "topics": [
     {
@@ -275,7 +374,9 @@
      "level": 1,
      "needs": [
       "radicals",
-      "lines"
+      "lines",
+      "similarity",
+      "pythagoras"
      ]
     },
     {
@@ -336,7 +437,8 @@
      "title": "Laws of sines and cosines",
      "level": 2,
      "needs": [
-      "unit-circle"
+      "unit-circle",
+      "congruence"
      ]
     },
     {
@@ -428,7 +530,8 @@
      "title": "Implicit differentiation and related rates",
      "level": 2,
      "needs": [
-      "chain-rule"
+      "chain-rule",
+      "area-volume"
      ]
     },
     {
@@ -531,7 +634,8 @@
      "title": "Areas, volumes and arc length",
      "level": 2,
      "needs": [
-      "substitution"
+      "substitution",
+      "area-volume"
      ]
     },
     {
@@ -699,6 +803,115 @@
      "needs": [
       "greens",
       "surface-integrals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diffeq",
+   "name": "Differential equations",
+   "says": "How things change, solved for what happens.",
+   "from": [
+    "calc2",
+    "linear"
+   ],
+   "topics": [
+    {
+     "id": "slope-fields",
+     "title": "Slope fields and solutions",
+     "level": 1,
+     "needs": [
+      "diff-equations"
+     ]
+    },
+    {
+     "id": "first-order-linear",
+     "title": "First-order linear equations",
+     "level": 1,
+     "needs": [
+      "slope-fields",
+      "derivative-rules",
+      "by-parts"
+     ]
+    },
+    {
+     "id": "equilibria",
+     "title": "Equilibria and stability",
+     "level": 1,
+     "needs": [
+      "slope-fields",
+      "inequalities",
+      "partial-fractions"
+     ]
+    },
+    {
+     "id": "exact-equations",
+     "title": "Exact equations",
+     "level": 2,
+     "needs": [
+      "diff-equations",
+      "partial-derivatives",
+      "implicit"
+     ]
+    },
+    {
+     "id": "second-order",
+     "title": "Second-order linear equations",
+     "level": 2,
+     "needs": [
+      "first-order-linear",
+      "quadratics",
+      "complex-polar"
+     ]
+    },
+    {
+     "id": "forced",
+     "title": "Forcing and resonance",
+     "level": 2,
+     "needs": [
+      "second-order",
+      "systems"
+     ]
+    },
+    {
+     "id": "laplace",
+     "title": "Laplace transforms",
+     "level": 3,
+     "needs": [
+      "second-order",
+      "improper",
+      "partial-fractions"
+     ]
+    },
+    {
+     "id": "linear-systems",
+     "title": "Systems of differential equations",
+     "level": 3,
+     "needs": [
+      "second-order",
+      "eigenvalues"
+     ]
+    },
+    {
+     "id": "series-solutions",
+     "title": "Series solutions",
+     "level": 3,
+     "needs": [
+      "second-order",
+      "power-series",
+      "recurrences"
+     ]
+    },
+    {
+     "id": "fourier-heat",
+     "title": "Fourier series and the heat equation",
+     "level": 3,
+     "needs": [
+      "second-order",
+      "partial-derivatives",
+      "trig-integrals",
+      "inner-products",
+      "series"
      ]
     }
    ]
@@ -989,6 +1202,387 @@
    ]
   },
   {
+   "id": "stats",
+   "name": "Statistics",
+   "says": "What data can tell you, and how sure you can be.",
+   "from": [
+    "discrete",
+    "calc2"
+   ],
+   "topics": [
+    {
+     "id": "describing-data",
+     "title": "Describing data",
+     "level": 1,
+     "needs": [
+      "numbers",
+      "radicals"
+     ]
+    },
+    {
+     "id": "conditional-probability",
+     "title": "Conditional probability and Bayes' rule",
+     "level": 1,
+     "needs": [
+      "probability"
+     ]
+    },
+    {
+     "id": "random-variables",
+     "title": "Random variables, mean and variance",
+     "level": 1,
+     "needs": [
+      "probability",
+      "describing-data"
+     ]
+    },
+    {
+     "id": "binomial-distribution",
+     "title": "The binomial distribution",
+     "level": 2,
+     "needs": [
+      "random-variables",
+      "binomial"
+     ]
+    },
+    {
+     "id": "normal-distribution",
+     "title": "The normal distribution",
+     "level": 2,
+     "needs": [
+      "random-variables",
+      "improper"
+     ]
+    },
+    {
+     "id": "sampling",
+     "title": "Sampling and the central limit theorem",
+     "level": 2,
+     "needs": [
+      "normal-distribution",
+      "random-variables"
+     ]
+    },
+    {
+     "id": "confidence-intervals",
+     "title": "Confidence intervals",
+     "level": 2,
+     "needs": [
+      "sampling",
+      "inequalities"
+     ]
+    },
+    {
+     "id": "hypothesis-tests",
+     "title": "Hypothesis tests",
+     "level": 3,
+     "needs": [
+      "sampling",
+      "binomial-distribution"
+     ]
+    },
+    {
+     "id": "regression",
+     "title": "Correlation and regression",
+     "level": 3,
+     "needs": [
+      "describing-data",
+      "lines",
+      "curve-shape"
+     ]
+    },
+    {
+     "id": "likelihood",
+     "title": "Maximum likelihood",
+     "level": 3,
+     "needs": [
+      "binomial-distribution",
+      "logarithms",
+      "curve-shape",
+      "trig-exp-derivatives"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numtheory",
+   "name": "Number theory",
+   "says": "Whole numbers, and the patterns among the primes.",
+   "from": [
+    "discrete"
+   ],
+   "topics": [
+    {
+     "id": "crt",
+     "title": "The Chinese remainder theorem",
+     "level": 1,
+     "needs": [
+      "modular",
+      "euclid"
+     ]
+    },
+    {
+     "id": "arithmetic-functions",
+     "title": "Divisor counts and Euler's phi",
+     "level": 1,
+     "needs": [
+      "divisibility",
+      "counting",
+      "crt"
+     ]
+    },
+    {
+     "id": "diophantine",
+     "title": "Whole-number solutions",
+     "level": 2,
+     "needs": [
+      "euclid",
+      "modular"
+     ]
+    },
+    {
+     "id": "primitive-roots",
+     "title": "Orders and primitive roots",
+     "level": 2,
+     "needs": [
+      "modular",
+      "arithmetic-functions",
+      "fermat-euler"
+     ]
+    },
+    {
+     "id": "quadratic-residues",
+     "title": "Squares mod p",
+     "level": 3,
+     "needs": [
+      "primitive-roots",
+      "quadratics"
+     ]
+    },
+    {
+     "id": "prime-distribution",
+     "title": "How the primes are spread",
+     "level": 2,
+     "needs": [
+      "divisibility",
+      "logarithms",
+      "series"
+     ]
+    },
+    {
+     "id": "continued-fractions",
+     "title": "Continued fractions",
+     "level": 2,
+     "needs": [
+      "euclid",
+      "radicals"
+     ]
+    },
+    {
+     "id": "gaussian-integers",
+     "title": "Gaussian integers and sums of two squares",
+     "level": 3,
+     "needs": [
+      "complex-numbers",
+      "diophantine",
+      "quadratic-residues"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analysis",
+   "name": "Real analysis",
+   "says": "Why calculus works.",
+   "from": [
+    "calc2",
+    "proofs"
+   ],
+   "topics": [
+    {
+     "id": "real-numbers",
+     "title": "Upper bounds and completeness",
+     "level": 1,
+     "needs": [
+      "quantifiers",
+      "inequalities",
+      "contrapositive"
+     ]
+    },
+    {
+     "id": "sequence-limits",
+     "title": "Limits of sequences, proved",
+     "level": 1,
+     "needs": [
+      "real-numbers",
+      "epsilon-delta",
+      "sequences"
+     ]
+    },
+    {
+     "id": "cauchy-sequences",
+     "title": "Monotone and Cauchy sequences",
+     "level": 2,
+     "needs": [
+      "sequence-limits",
+      "real-numbers"
+     ]
+    },
+    {
+     "id": "series-proofs",
+     "title": "Series, proved",
+     "level": 2,
+     "needs": [
+      "cauchy-sequences",
+      "convergence-tests"
+     ]
+    },
+    {
+     "id": "open-closed",
+     "title": "Open, closed and compact sets",
+     "level": 2,
+     "needs": [
+      "sequence-limits",
+      "sets",
+      "cauchy-sequences"
+     ]
+    },
+    {
+     "id": "continuity-proofs",
+     "title": "Continuous functions on an interval",
+     "level": 2,
+     "needs": [
+      "continuity",
+      "open-closed",
+      "real-numbers"
+     ]
+    },
+    {
+     "id": "mean-value",
+     "title": "The mean value theorem, proved",
+     "level": 2,
+     "needs": [
+      "continuity-proofs",
+      "derivative"
+     ]
+    },
+    {
+     "id": "riemann-integral",
+     "title": "The Riemann integral",
+     "level": 3,
+     "needs": [
+      "real-numbers",
+      "continuity-proofs",
+      "ftc"
+     ]
+    },
+    {
+     "id": "uniform-convergence",
+     "title": "Uniform convergence",
+     "level": 3,
+     "needs": [
+      "continuity-proofs",
+      "series-proofs"
+     ]
+    },
+    {
+     "id": "metric-spaces",
+     "title": "Metric spaces",
+     "level": 3,
+     "needs": [
+      "open-closed",
+      "cauchy-sequences"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complex",
+   "name": "Complex analysis",
+   "says": "Calculus with complex numbers, where one demand decides everything.",
+   "from": [
+    "calc3",
+    "analysis"
+   ],
+   "topics": [
+    {
+     "id": "complex-functions",
+     "title": "Complex functions as maps",
+     "level": 1,
+     "needs": [
+      "complex-polar",
+      "functions"
+     ]
+    },
+    {
+     "id": "holomorphic",
+     "title": "Complex derivatives",
+     "level": 1,
+     "needs": [
+      "complex-functions",
+      "partial-derivatives"
+     ]
+    },
+    {
+     "id": "complex-exp-log",
+     "title": "Exponential, logarithm and branches",
+     "level": 2,
+     "needs": [
+      "complex-functions",
+      "logarithms"
+     ]
+    },
+    {
+     "id": "contour-integrals",
+     "title": "Contour integrals",
+     "level": 2,
+     "needs": [
+      "holomorphic",
+      "line-integrals",
+      "complex-exp-log"
+     ]
+    },
+    {
+     "id": "cauchy-theorem",
+     "title": "Cauchy's theorem and formula",
+     "level": 2,
+     "needs": [
+      "contour-integrals",
+      "greens"
+     ]
+    },
+    {
+     "id": "laurent",
+     "title": "Taylor and Laurent series",
+     "level": 3,
+     "needs": [
+      "cauchy-theorem",
+      "power-series",
+      "uniform-convergence",
+      "taylor"
+     ]
+    },
+    {
+     "id": "residues",
+     "title": "Residues",
+     "level": 3,
+     "needs": [
+      "laurent",
+      "improper"
+     ]
+    },
+    {
+     "id": "conformal",
+     "title": "Conformal maps",
+     "level": 3,
+     "needs": [
+      "holomorphic",
+      "complex-exp-log"
+     ]
+    }
+   ]
+  },
+  {
    "id": "abstract",
    "name": "Abstract algebra",
    "says": "The rules of arithmetic, studied for themselves.",
@@ -1164,6 +1758,90 @@
    ]
   },
   {
+   "id": "topology",
+   "name": "Topology",
+   "says": "What stays when you bend and stretch.",
+   "from": [
+    "analysis",
+    "abstract"
+   ],
+   "topics": [
+    {
+     "id": "topological-spaces",
+     "title": "Topological spaces",
+     "level": 1,
+     "needs": [
+      "open-closed",
+      "metric-spaces"
+     ]
+    },
+    {
+     "id": "homeomorphisms",
+     "title": "Continuous maps and homeomorphisms",
+     "level": 1,
+     "needs": [
+      "topological-spaces",
+      "function-proofs"
+     ]
+    },
+    {
+     "id": "connected",
+     "title": "Connectedness",
+     "level": 2,
+     "needs": [
+      "homeomorphisms",
+      "continuity-proofs"
+     ]
+    },
+    {
+     "id": "compact-spaces",
+     "title": "Compact spaces",
+     "level": 2,
+     "needs": [
+      "topological-spaces",
+      "open-closed"
+     ]
+    },
+    {
+     "id": "quotients",
+     "title": "Gluing: quotient spaces",
+     "level": 2,
+     "needs": [
+      "homeomorphisms",
+      "relations"
+     ]
+    },
+    {
+     "id": "euler-characteristic",
+     "title": "Surfaces and the Euler characteristic",
+     "level": 2,
+     "needs": [
+      "quotients",
+      "graphs"
+     ]
+    },
+    {
+     "id": "fundamental-group",
+     "title": "The fundamental group",
+     "level": 3,
+     "needs": [
+      "homeomorphisms",
+      "groups",
+      "connected"
+     ]
+    },
+    {
+     "id": "covering-spaces",
+     "title": "Covering spaces",
+     "level": 3,
+     "needs": [
+      "fundamental-group",
+      "group-actions"
+     ]
+    }
+   ]
+  },
+  {
    "id": "crypto",
    "name": "Cryptography",
    "says": "Easy one way, hard to undo.",
@@ -1263,6 +1941,294 @@
       "vector-spaces",
       "modular",
       "inner-products"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numerical",
+   "name": "Numerical methods",
+   "says": "How computers find answers, and how far off they are.",
+   "from": [
+    "calc1",
+    "linear",
+    "diffeq"
+   ],
+   "topics": [
+    {
+     "id": "floating-point",
+     "title": "Rounding and error",
+     "level": 1,
+     "needs": [
+      "numbers",
+      "logarithms"
+     ]
+    },
+    {
+     "id": "root-finding",
+     "title": "Bisection and Newton's method",
+     "level": 1,
+     "needs": [
+      "continuity",
+      "derivative",
+      "floating-point"
+     ]
+    },
+    {
+     "id": "interpolation",
+     "title": "Interpolation",
+     "level": 2,
+     "needs": [
+      "polynomials",
+      "systems"
+     ]
+    },
+    {
+     "id": "numerical-integration",
+     "title": "Numerical integration",
+     "level": 2,
+     "needs": [
+      "integral",
+      "interpolation"
+     ]
+    },
+    {
+     "id": "numerical-linear",
+     "title": "Solving large linear systems",
+     "level": 2,
+     "needs": [
+      "matrices",
+      "floating-point"
+     ]
+    },
+    {
+     "id": "conditioning",
+     "title": "Conditioning and stability",
+     "level": 3,
+     "needs": [
+      "numerical-linear",
+      "inner-products"
+     ]
+    },
+    {
+     "id": "iterative-methods",
+     "title": "Iterative methods",
+     "level": 3,
+     "needs": [
+      "numerical-linear",
+      "eigenvalues"
+     ]
+    },
+    {
+     "id": "ode-solvers",
+     "title": "Stepping through differential equations",
+     "level": 3,
+     "needs": [
+      "slope-fields",
+      "numerical-integration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "name": "Physics",
+   "says": "How the world moves, written as equations.",
+   "from": [
+    "calc3",
+    "diffeq"
+   ],
+   "topics": [
+    {
+     "id": "units",
+     "title": "Units and dimensions",
+     "level": 1,
+     "needs": [
+      "exponents"
+     ]
+    },
+    {
+     "id": "motion",
+     "title": "Motion in a straight line",
+     "level": 1,
+     "needs": [
+      "units",
+      "derivative",
+      "ftc"
+     ]
+    },
+    {
+     "id": "motion-plane",
+     "title": "Projectiles and circular motion",
+     "level": 1,
+     "needs": [
+      "motion",
+      "vectors",
+      "radians"
+     ]
+    },
+    {
+     "id": "newton",
+     "title": "Forces and Newton's laws",
+     "level": 1,
+     "needs": [
+      "motion-plane",
+      "systems"
+     ]
+    },
+    {
+     "id": "energy",
+     "title": "Work and energy",
+     "level": 2,
+     "needs": [
+      "newton",
+      "ftc"
+     ]
+    },
+    {
+     "id": "momentum",
+     "title": "Momentum and collisions",
+     "level": 2,
+     "needs": [
+      "newton",
+      "energy"
+     ]
+    },
+    {
+     "id": "rotation",
+     "title": "Rotation and torque",
+     "level": 2,
+     "needs": [
+      "energy",
+      "motion-plane",
+      "vectors"
+     ]
+    },
+    {
+     "id": "gravity",
+     "title": "Gravity and orbits",
+     "level": 2,
+     "needs": [
+      "motion-plane",
+      "energy"
+     ]
+    },
+    {
+     "id": "oscillations",
+     "title": "Oscillations",
+     "level": 2,
+     "needs": [
+      "newton",
+      "second-order",
+      "trig-graphs"
+     ]
+    },
+    {
+     "id": "electric-fields",
+     "title": "Electric fields and Gauss's law",
+     "level": 3,
+     "needs": [
+      "gravity",
+      "surface-integrals"
+     ]
+    },
+    {
+     "id": "circuits",
+     "title": "Circuits",
+     "level": 2,
+     "needs": [
+      "energy",
+      "systems",
+      "first-order-linear"
+     ]
+    },
+    {
+     "id": "magnetism",
+     "title": "Magnetism and induction",
+     "level": 3,
+     "needs": [
+      "electric-fields",
+      "line-integrals",
+      "rotation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "name": "Machine learning",
+   "says": "Slopes, matrices and chance, working together.",
+   "from": [
+    "calc3",
+    "linear",
+    "stats"
+   ],
+   "topics": [
+    {
+     "id": "models-loss",
+     "title": "Models and loss",
+     "level": 1,
+     "needs": [
+      "functions",
+      "regression"
+     ]
+    },
+    {
+     "id": "gradient-descent",
+     "title": "Gradient descent",
+     "level": 1,
+     "needs": [
+      "gradient",
+      "models-loss"
+     ]
+    },
+    {
+     "id": "logistic-regression",
+     "title": "Logistic regression",
+     "level": 2,
+     "needs": [
+      "gradient-descent",
+      "likelihood"
+     ]
+    },
+    {
+     "id": "overfitting",
+     "title": "Overfitting and regularization",
+     "level": 2,
+     "needs": [
+      "models-loss",
+      "random-variables",
+      "polynomials"
+     ]
+    },
+    {
+     "id": "pca",
+     "title": "Principal components",
+     "level": 2,
+     "needs": [
+      "eigenvalues",
+      "inner-products",
+      "random-variables"
+     ]
+    },
+    {
+     "id": "backpropagation",
+     "title": "Neural networks and backpropagation",
+     "level": 3,
+     "needs": [
+      "gradient-descent",
+      "chain-rule",
+      "matrices"
+     ]
+    },
+    {
+     "id": "attention",
+     "title": "Embeddings and attention",
+     "level": 3,
+     "needs": [
+      "inner-products",
+      "logistic-regression",
+      "backpropagation"
      ]
     }
    ]

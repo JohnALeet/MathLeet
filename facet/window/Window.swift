@@ -82,7 +82,8 @@ final class Window: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKDow
 
     func webView(_: WKWebView, didFail _: WKNavigation!, withError error: Error) { failed(error) }
     func webView(_: WKWebView, didFailProvisionalNavigation _: WKNavigation!, withError error: Error) { failed(error) }
-    func failed(_ error: Error) { if shot != nil { FileHandle.standardError.write(Data("\(error.localizedDescription)\n".utf8)); exit(1) } }
+    // 102: the page turned into a file to save, which isn't a failure. Leaving here would cut the download off.
+    func failed(_ error: Error) { if shot != nil, (error as NSError).code != 102 { FileHandle.standardError.write(Data("\(error.localizedDescription)\n".utf8)); exit(1) } }
     func webView(_: WKWebView, didFinish _: WKNavigation!) {
         guard let shot else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {

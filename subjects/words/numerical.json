@@ -1,0 +1,363 @@
+{
+ "floating-point": {
+  "says": "A computer keeps only some digits, and small errors can grow into wrong answers.",
+  "why": {
+   "numbers": "Numbers such as $0.1$ have no exact form with finitely many digits in base 2, just as $\\frac13$ has none in base 10.",
+   "logarithms": "An error of $10^{-6}$ compared with the number itself leaves about 6 right digits, so the count of right digits is minus the logarithm, base 10, of the relative error."
+  },
+  "match": [
+   "floating point",
+   "rounding error",
+   "loss of significance",
+   "relative error"
+  ],
+  "check": [
+   {
+    "q": "Which way to compute $\\sqrt{x+1}-\\sqrt x$ keeps more digits for large $x$?",
+    "choices": [
+     "$\\sqrt{x+1}-\\sqrt x$ as it stands",
+     "$\\frac1{\\sqrt{x+1}+\\sqrt x}$",
+     "Both are equally good",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The two roots agree in most digits, and subtracting them throws those away.",
+    "wrong": {
+     "0": "Nearly equal numbers are subtracted there.",
+     "2": "They are equal on paper, but not after rounding."
+    }
+   },
+   {
+    "q": "$100$ is measured as $101$, and $1$ as $1.1$. Which has the larger relative error?",
+    "choices": [
+     "The first",
+     "They are equal",
+     "The second",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac{0.1}1=10\\,\\%$ against $\\frac1{100}=1\\,\\%$.",
+    "wrong": {
+     "0": "Its error is larger in itself, but small compared with 100.",
+     "1": "1 % and 10 %."
+    }
+   }
+  ]
+ },
+ "root-finding": {
+  "says": "Finds where a function is 0 when no formula tells you.",
+  "why": {
+   "continuity": "If the sign changes, a zero lies in between, so you can halve the interval again and again.",
+   "derivative": "Newton's method follows the tangent down to the axis: $x-\\frac{f(x)}{f'(x)}$.",
+   "floating-point": "You can't wait for $f(x)=0$ exactly, so you stop when the steps are as small as the rounding."
+  },
+  "match": [
+   "newton's method",
+   "bisection",
+   "secant method",
+   "root finding"
+  ],
+  "check": [
+   {
+    "q": "One step of Newton's method for $x^2-2=0$ from $x=2$ gives what?",
+    "choices": [
+     "$1.5$",
+     "$1$",
+     "$2.5$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2-\\frac{2}{4}=1.5$.",
+    "wrong": {
+     "1": "That is $2-\\frac22$, with $x$ in place of the slope $2x$.",
+     "2": "Added the step. The minus takes you toward the zero."
+    }
+   },
+   {
+    "q": "An interval of length 1 holds a zero. What is the smallest number of halvings that makes it shorter than $\\frac1{1000}$?",
+    "choices": [
+     "500",
+     "10",
+     "3",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$2^{10}=1024$.",
+    "wrong": {
+     "0": "Each step halves what is left, it doesn't take away a fixed piece.",
+     "2": "Three steps give only $\\frac18$."
+    }
+   }
+  ]
+ },
+ "interpolation": {
+  "says": "Draws a curve exactly through given points, and shows why more points can make it worse.",
+  "why": {
+   "polynomials": "Two different polynomials of degree at most $n$ can't agree at $n+1$ points, so the one you find is the only one.",
+   "systems": "Each point gives one linear equation for the coefficients."
+  },
+  "match": [
+   "polynomial interpolation",
+   "lagrange polynomial",
+   "cubic spline",
+   "runge's phenomenon"
+  ],
+  "check": [
+   {
+    "q": "What degree at most does the polynomial through 5 points need, with five different $x$?",
+    "choices": [
+     "$5$",
+     "$6$",
+     "$4$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "A polynomial of degree 4 has 5 coefficients, one for each point.",
+    "wrong": {
+     "0": "That has 6 coefficients, one more than needed.",
+     "1": "That has 7 coefficients."
+    }
+   },
+   {
+    "q": "What often happens when you put one polynomial through very many evenly spaced points?",
+    "choices": [
+     "It swings wildly near the ends",
+     "It gets better everywhere",
+     "It becomes a straight line",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "A polynomial of high degree is held only at the points, and between them near the ends it can overshoot more and more. Pieces of low degree, joined smoothly, avoid that.",
+    "wrong": {
+     "1": "In the middle often, but not near the ends.",
+     "2": "A higher degree bends more, not less."
+    }
+   }
+  ]
+ },
+ "numerical-integration": {
+  "says": "Computes areas for functions that have no formula for their integral.",
+  "why": {
+   "integral": "The integral is a limit of sums, and here you stop early and ask how much is missing.",
+   "interpolation": "You replace the function by a line or a parabola through a few points and integrate that exactly."
+  },
+  "match": [
+   "trapezoid rule",
+   "simpson's rule",
+   "quadrature",
+   "midpoint rule"
+  ],
+  "check": [
+   {
+    "q": "The trapezoid rule is used with steps half as wide. How does the error change, for a smooth function?",
+    "choices": [
+     "To about a half",
+     "To about a quarter",
+     "To about a sixteenth",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The error goes with the square of the step.",
+    "wrong": {
+     "0": "That is so for plain rectangles from the left.",
+     "2": "That is so for Simpson's rule."
+    }
+   },
+   {
+    "q": "What does the trapezoid rule with one step give for $\\int_0^2x^2\\,dx$?",
+    "choices": [
+     "$\\frac83$",
+     "$2$",
+     "$4$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$2\\cdot\\frac{0+4}2=4$, more than the true $\\frac83$, because the line lies above the curve.",
+    "wrong": {
+     "0": "That is the exact value.",
+     "1": "That is the midpoint rule, $2\\cdot1^2$."
+    }
+   }
+  ]
+ },
+ "numerical-linear": {
+  "says": "How a computer eliminates, how long that takes, and why it swaps rows.",
+  "why": {
+   "matrices": "It is the elimination you know, written as a product $A=LU$ so that it can be used again.",
+   "floating-point": "Dividing by a tiny pivot blows up the rounding errors, so the largest one is moved up."
+  },
+  "match": [
+   "lu decomposition",
+   "pivoting",
+   "cost of elimination",
+   "sparse matrix"
+  ],
+  "check": [
+   {
+    "q": "Elimination for 1000 unknowns takes 1 second. About how long do 2000 take?",
+    "choices": [
+     "8 seconds",
+     "2 seconds",
+     "4 seconds",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The work grows with $n^3$, and $2^3=8$.",
+    "wrong": {
+     "1": "There are twice as many rows, but also longer ones, and more steps.",
+     "2": "That is how the size of the matrix grows."
+    }
+   },
+   {
+    "q": "You must solve $Ax=b$ for the same $A$ and many different $b$. What is best?",
+    "choices": [
+     "Eliminate anew for each $b$",
+     "Factor $A=LU$ once and use it each time",
+     "Guess $x$ and correct it by hand",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The costly part depends only on $A$. Each further $b$ needs two quick passes.",
+    "wrong": {
+     "0": "It repeats the same work on $A$ every time.",
+     "2": "Elimination gives the answer directly."
+    }
+   }
+  ]
+ },
+ "conditioning": {
+  "says": "Tells apart problems that are touchy in themselves and methods that are careless.",
+  "why": {
+   "numerical-linear": "When two equations are almost the same, a tiny change of $b$ moves the solution far.",
+   "inner-products": "Turning by an orthogonal matrix keeps lengths, so it never makes errors larger."
+  },
+  "match": [
+   "condition number",
+   "ill-conditioned",
+   "numerical stability",
+   "qr decomposition"
+  ],
+  "check": [
+   {
+    "q": "The condition number of $A$ is about $10^{10}$, and the computer keeps 16 digits. How many digits of $x$ in $Ax=b$ can you trust, roughly?",
+    "choices": [
+     "16",
+     "10",
+     "6",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "About as many digits are lost as the condition number has zeros.",
+    "wrong": {
+     "0": "That needs a condition number near 1.",
+     "1": "That is the number of digits lost."
+    }
+   },
+   {
+    "q": "Two almost parallel lines cross. What about their crossing point?",
+    "choices": [
+     "It moves far when a line is moved a little",
+     "It hardly moves when a line is moved a little",
+     "It can't be computed",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The problem itself is touchy, whatever the method.",
+    "wrong": {
+     "1": "That is so for lines that cross nearly at a right angle.",
+     "2": "It exists, but its digits are less certain."
+    }
+   }
+  ]
+ },
+ "iterative-methods": {
+  "says": "Starts from a guess and improves it, for systems far too large to eliminate.",
+  "why": {
+   "numerical-linear": "When nearly all entries are 0, multiplying by $A$ is cheap, but elimination would fill it up.",
+   "eigenvalues": "The error is multiplied by one matrix in each step, and it dies out when all its eigenvalues are smaller than 1 in size."
+  },
+  "match": [
+   "jacobi iteration",
+   "gauss-seidel",
+   "conjugate gradient",
+   "power iteration"
+  ],
+  "check": [
+   {
+    "q": "The error is multiplied in each step by a matrix with the eigenvalues $0.5$ and $-0.9$. What happens in the long run?",
+    "choices": [
+     "It grows, because of the minus",
+     "It shrinks to about 0.9 of its size per step",
+     "It shrinks to about 0.5 of its size per step",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The eigenvalue largest in size decides.",
+    "wrong": {
+     "0": "The minus only makes it swing. Its size is below 1.",
+     "2": "That part is gone soon, and the slower one is left."
+    }
+   },
+   {
+    "q": "You multiply a random vector by $A$ again and again and scale it to length 1. What does it approach, as a rule?",
+    "choices": [
+     "The zero vector",
+     "The vector you started with",
+     "An eigenvector for the eigenvalue largest in size",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "That direction is stretched the most in every step.",
+    "wrong": {
+     "0": "The scaling keeps its length at 1.",
+     "1": "Its other directions fade away."
+    }
+   }
+  ]
+ },
+ "ode-solvers": {
+  "says": "Follows a solution in small steps, as weather forecasts and space flights do.",
+  "why": {
+   "slope-fields": "Each step goes along the slope at the place where you are.",
+   "numerical-integration": "Better steps use slopes at several places, just as better sums use several values of the function."
+  },
+  "match": [
+   "runge-kutta",
+   "step size",
+   "stiff equation",
+   "forward euler"
+  ],
+  "check": [
+   {
+    "q": "$y'=y$, $y(0)=1$. What do two Euler steps of size $0.5$ give for $y(1)$?",
+    "choices": [
+     "$2.25$",
+     "$2$",
+     "$2.72$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$1\\cdot1.5\\cdot1.5$. The true value is $e\\approx2.72$.",
+    "wrong": {
+     "1": "That is one step of size 1.",
+     "2": "That is the true value. Euler's steps lag behind the bend."
+    }
+   },
+   {
+    "q": "For $y'=-100y$ with $y(0)=1$, Euler's method with step $0.1$ does what?",
+    "choices": [
+     "It goes slowly to 0",
+     "It grows and swings",
+     "It gives the exact solution",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Each step multiplies by $1-10=-9$, although the true solution dies out at once.",
+    "wrong": {
+     "0": "The true solution does, even quickly. The step is too large for the method.",
+     "2": "The exact factor is $e^{-10}$, not $-9$."
+    }
+   }
+  ]
+ }
+}

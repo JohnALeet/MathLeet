@@ -177,7 +177,8 @@
  "volumes": {
   "says": "Cut a shape into thin pieces whose size you know, and an integral adds them up to its area, volume or length.",
   "why": {
-   "substitution": "The length of $y=x^{3/2}$ is $\\int\\sqrt{1+\\frac94x}\\,dx$, and you can only finish it by naming the inside $u=1+\\frac94x$."
+   "substitution": "The length of $y=x^{3/2}$ is $\\int\\sqrt{1+\\frac94x}\\,dx$, and you can only finish it by naming the inside $u=1+\\frac94x$.",
+   "area-volume": "Each slice is a shape whose area you already know, such as a disk with $\\pi r^2$, and the integral adds the slices up."
   },
   "match": [
    "volume of revolution",

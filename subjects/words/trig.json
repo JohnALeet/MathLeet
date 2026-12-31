@@ -3,7 +3,9 @@
   "says": "In a right triangle the angle alone fixes how the sides compare, and sine, cosine and tangent are names for those comparisons.",
   "why": {
    "radicals": "Pythagoras gives $c^2$, so the side itself is a root, and the exact sides of a triangle with 45 degrees contain $\\sqrt2$.",
-   "lines": "The slope of a line is its climb for each step to the right, and in the right triangle under the line that same fraction is the tangent of its angle."
+   "lines": "The slope of a line is its climb for each step to the right, and in the right triangle under the line that same fraction is the tangent of its angle.",
+   "similarity": "Two right triangles that share one more angle are similar, so the ratio of two sides depends only on that angle. Without this, sine would have no fixed value.",
+   "pythagoras": "Two sides give the third: legs 3 and 4 make the longest side $\\sqrt{9+16}=5$."
   },
   "match": [
    "right triangle",
@@ -326,7 +328,8 @@
  "triangle-laws": {
   "says": "These two laws find missing sides and angles in any triangle, also without a right angle.",
   "why": {
-   "unit-circle": "An angle of more than 90 degrees fits in no right triangle, so its sine and cosine come from the circle, where the cosine is negative."
+   "unit-circle": "An angle of more than 90 degrees fits in no right triangle, so its sine and cosine come from the circle, where the cosine is negative.",
+   "congruence": "Two sides and the angle between them fix a triangle, so the law of cosines can give only one third side. Two sides and another angle may fit two triangles."
   },
   "match": [
    "law of sines",

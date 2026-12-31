@@ -1,0 +1,321 @@
+{
+ "models-loss": {
+  "says": "A model is a function with knobs, and the loss is one number that says how wrong it is.",
+  "why": {
+   "functions": "With the knobs fixed, a model is a function from input to answer. With the data fixed, the loss is a function of the knobs.",
+   "regression": "Fitting a line by least squares is the first example: two knobs, and the squared errors as the loss."
+  },
+  "match": [
+   "loss function",
+   "mean squared error",
+   "model parameters",
+   "training data"
+  ],
+  "check": [
+   {
+    "q": "The model $y=wx$ with $w=2$ is tested on $(1,3)$ and $(2,3)$. What is the mean squared error?",
+    "choices": [
+     "$0$",
+     "$2$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The errors are 1 and $-1$, and their squares have the mean 1.",
+    "wrong": {
+     "0": "Let the errors cancel. That is what squaring prevents.",
+     "1": "That is the sum. The mean divides by 2."
+    }
+   },
+   {
+    "q": "While a model is trained, what changes?",
+    "choices": [
+     "The parameters",
+     "The training data",
+     "The loss function",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The data and the way of measuring stay, and the knobs are turned.",
+    "wrong": {
+     "1": "They stay the same, only the order may change.",
+     "2": "Its value falls, but the function is fixed."
+    }
+   }
+  ]
+ },
+ "gradient-descent": {
+  "says": "Walks downhill on the loss, one small step after another.",
+  "why": {
+   "gradient": "The gradient points where the loss rises fastest, so you step the other way.",
+   "models-loss": "The landscape you walk on is the loss, with one direction for each knob."
+  },
+  "match": [
+   "gradient descent",
+   "learning rate",
+   "stochastic gradient"
+  ],
+  "check": [
+   {
+    "q": "$L(w)=w^2$, you stand at $w=3$ and the learning rate is $0.1$. Where are you after one step?",
+    "choices": [
+     "$3.6$",
+     "$2.4$",
+     "$2.7$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$3-0.1\\cdot6=2.4$.",
+    "wrong": {
+     "0": "Stepped uphill.",
+     "2": "Used $w$ in place of the slope $2w$."
+    }
+   },
+   {
+    "q": "What happens for the same $L$ with learning rate $1.5$?",
+    "choices": [
+     "It reaches 0 in one step",
+     "It goes to 0, only faster",
+     "It jumps farther away each time",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$w-1.5\\cdot2w=-2w$, so the distance doubles.",
+    "wrong": {
+     "0": "That is so for the rate $0.5$.",
+     "1": "Too long a step goes past the bottom and up the other side."
+    }
+   }
+  ]
+ },
+ "logistic-regression": {
+  "says": "Turns a score into a probability, and learns to tell two kinds of things apart.",
+  "why": {
+   "gradient-descent": "There is no formula for the best knobs, but the loss has only one valley, so walking downhill finds it.",
+   "likelihood": "The loss is minus the log-likelihood: it is large when the model was sure and wrong."
+  },
+  "match": [
+   "logistic regression",
+   "sigmoid",
+   "cross-entropy",
+   "binary classification"
+  ],
+  "check": [
+   {
+    "q": "What is $\\sigma(0)$ for $\\sigma(s)=\\frac1{1+e^{-s}}$?",
+    "choices": [
+     "$\\frac12$",
+     "$0$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$e^0=1$. A score of 0 means that both kinds are equally likely.",
+    "wrong": {
+     "1": "It gets close to 0 only for very negative scores.",
+     "2": "Took $e^0$ as 0. It is 1, so the bottom is $1+1=2$."
+    }
+   },
+   {
+    "q": "The right answer is “yes”. Which prediction for “yes” costs the most?",
+    "choices": [
+     "$0.5$",
+     "$0.9$",
+     "$0.01$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The loss is $-\\ln p$, and $-\\ln0.01\\approx4.6$.",
+    "wrong": {
+     "0": "$-\\ln0.5\\approx0.7$.",
+     "1": "$-\\ln0.9\\approx0.1$."
+    }
+   }
+  ]
+ },
+ "overfitting": {
+  "says": "Why a model that fits its data perfectly can be useless, and how to hold it back.",
+  "why": {
+   "models-loss": "You keep some data aside and measure the loss there, because the loss on the training data only flatters.",
+   "random-variables": "The average squared error on new data splits into three parts: bias (being off on average), variance (changing with the training data) and noise.",
+   "polynomials": "A polynomial of degree at most 9 can go through any 10 points with different $x$, noise and all."
+  },
+  "match": [
+   "overfitting",
+   "regularization",
+   "bias-variance",
+   "cross-validation",
+   "ridge regression"
+  ],
+  "check": [
+   {
+    "q": "The loss on the training data falls, but on data kept aside it rises. What is going on?",
+    "choices": [
+     "The model is too simple",
+     "The model learns the noise of its training data",
+     "The learning rate is too small",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "What it learns now doesn't carry over to new data.",
+    "wrong": {
+     "0": "Then the training loss would stay high too.",
+     "2": "Then both would fall slowly."
+    }
+   },
+   {
+    "q": "What does adding $\\lambda\\sum w_i^2$ to the loss do?",
+    "choices": [
+     "It makes the training loss smaller",
+     "It adds more parameters",
+     "It keeps the weights small",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Large weights now cost something, so the model bends less.",
+    "wrong": {
+     "0": "It gives up some fit on the training data.",
+     "1": "The number of weights stays the same."
+    }
+   }
+  ]
+ },
+ "pca": {
+  "says": "Finds the few directions in which data really vary.",
+  "why": {
+   "eigenvalues": "The directions are eigenvectors of the covariance matrix, and each eigenvalue is the variance along its own.",
+   "inner-products": "The new coordinates are projections onto directions at right angles to each other.",
+   "random-variables": "“Most important” means the largest variance."
+  },
+  "match": [
+   "principal component",
+   "covariance matrix",
+   "dimensionality reduction",
+   "singular value"
+  ],
+  "check": [
+   {
+    "q": "The covariance matrix has the eigenvalues 8, 1 and 1. How much of the variance does the first direction hold?",
+    "choices": [
+     "$80\\,\\%$",
+     "$8\\,\\%$",
+     "$33\\,\\%$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac8{8+1+1}$.",
+    "wrong": {
+     "1": "The eigenvalues aren't percentages. Divide by their sum.",
+     "2": "The three directions don't count equally."
+    }
+   },
+   {
+    "q": "What must you do with the data before you look for these directions?",
+    "choices": [
+     "Sort them",
+     "Subtract the mean",
+     "Make every number positive",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Variance is measured from the mean.",
+    "wrong": {
+     "0": "The order of the points makes no difference.",
+     "2": "The sign carries information, and it doesn't disturb."
+    }
+   }
+  ]
+ },
+ "backpropagation": {
+  "says": "Layers of simple functions, and the bookkeeping that finds the slope for millions of knobs at once.",
+  "why": {
+   "gradient-descent": "Training needs the gradient of the loss, and this is the fast way to get it.",
+   "chain-rule": "A network is functions inside functions, so its derivative is a product of derivatives, taken from the outside in.",
+   "matrices": "Each layer multiplies by a matrix, and going back you multiply by its transpose."
+  },
+  "match": [
+   "neural network",
+   "backpropagation",
+   "activation function",
+   "relu"
+  ],
+  "check": [
+   {
+    "q": "What is a network of several layers without any bend between them, only matrices?",
+    "choices": [
+     "More powerful with each layer",
+     "Impossible to train",
+     "The same as a single layer",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "A product of matrices is one matrix. The bends make the difference.",
+    "wrong": {
+     "0": "Without bends the layers melt into one.",
+     "1": "It can be trained, it just can't do more than a linear map."
+    }
+   },
+   {
+    "q": "$L=(wx-y)^2$ with $x=2$, $y=1$, $w=1$. What is $\\frac{dL}{dw}$?",
+    "choices": [
+     "$4$",
+     "$2$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2(wx-y)\\cdot x=2\\cdot1\\cdot2$.",
+    "wrong": {
+     "1": "Forgot the inner derivative $x$.",
+     "2": "That is the loss itself."
+    }
+   }
+  ]
+ },
+ "attention": {
+  "says": "Words become vectors, and a model decides which other words to look at. Chatbots are built on this.",
+  "why": {
+   "inner-products": "Two words belong together when the inner product of their vectors is large.",
+   "logistic-regression": "The scores become shares that add up to 1, by the version of the sigmoid for many choices.",
+   "backpropagation": "The vectors aren't given by hand. They are learned like all other weights."
+  },
+  "match": [
+   "word embedding",
+   "attention mechanism",
+   "softmax",
+   "transformer model"
+  ],
+  "check": [
+   {
+    "q": "What does softmax make of the scores $0,0,0,0$?",
+    "choices": [
+     "$0,0,0,0$",
+     "$\\frac14,\\frac14,\\frac14,\\frac14$",
+     "$1,1,1,1$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Each is $\\frac{e^0}{4e^0}$.",
+    "wrong": {
+     "0": "The shares must add up to 1.",
+     "2": "Forgot to divide by the sum."
+    }
+   },
+   {
+    "q": "$u=(1,2)$ is the question. Which of these vectors gets the most attention?",
+    "choices": [
+     "$(3,0)$",
+     "$(-4,1)$",
+     "$(0,2)$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The inner products are $3$, $-2$ and $4$.",
+    "wrong": {
+     "0": "It is longer, but its inner product with $u$ is 3.",
+     "1": "It points mostly away: $-4+2=-2$."
+    }
+   }
+  ]
+ }
+}
