@@ -4893,6 +4893,16 @@ class Look(Server):
             self.assertRegex(drawn, r'aria-label="[^"]{30,}"')
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_pictures(self):
+        """Every topic has a picture button: a drawing that stays in its frame through its whole motion, and one short sentence (REQ-435)."""
+        Pages.page_js(self, r"""const P = require('./home/pictures.js'), assert = require('assert/strict'), topics = require('./subjects/map.json').subjects.flatMap(s => s.topics.map(t => t.id));
+        assert.deepEqual(Object.keys(P).sort(), [...topics].sort());
+        for (const [k, [draw, says]] of Object.entries(P)) { const seen = new Set(); for (let i = 0; i <= 60; i++) { const s = draw(i / 60); seen.add(s); assert.doesNotMatch(s, /NaN|undefined|Infinity/, k);
+            for (const m of s.matchAll(/(?:[ML]|cx=")(-?[\d.]+)(?: |" cy=")(-?[\d.]+)/g)) assert.ok(+m[1] >= 0 && +m[1] <= 120 && +m[2] >= 0 && +m[2] <= 72, `${k} leaves its frame at ${m[1]}, ${m[2]}`); }
+          assert.ok(seen.size > 1, k + ' moves'); assert.ok(says.length > 25 && says.length < 125 && /[.?…]$/.test(says), k + ': ' + says.length); }
+        assert.equal(new Set(Object.values(P).map(p => p[1])).size, topics.length);""")
+        self.assertIn("/pictures.js", (ROOT / "home/subjects.html").read_text(encoding="utf-8"))
+
     def test_plates(self):
         """The drawings on the subject buttons are what their sentences say, all the way through their motion."""
         Pages.page_js(self, r"""const P = require('./home/plates.js'), assert = require('assert/strict'), near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);

@@ -13,6 +13,8 @@ A calm study aid for people who do math on paper. Write as usual, and double tap
 - **Prints flashcards,** front and back, from what you have worked on.
 - **Teaches.** There are 98 algebra lessons, or name any topic and get a lesson on it.
 
+![Calculus 3: every topic is a button with a small drawing of its idea and one sentence about it](docs/subject.png)
+
 ![A checked problem: line 1 holds, line 2 needs another look](docs/check.png)
 
 ![Two formulas and one question about how they belong together](docs/connect.png)

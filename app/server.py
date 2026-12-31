@@ -71,7 +71,7 @@ import trace_slips as trace  # noqa: E402
 import deck  # noqa: E402
 import sheet  # noqa: E402
 
-SCRIPTS = ("/music.js", "/people.js", "/gear.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/follow.js", "/jargon.js", "/questions.js")
+SCRIPTS = ("/music.js", "/people.js", "/gear.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/pictures.js", "/follow.js", "/jargon.js", "/questions.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
 
