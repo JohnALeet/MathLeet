@@ -1,0 +1,897 @@
+{
+ "counting": {
+  "when": "“How many ways” or “how many different”. You build each thing choice by choice, or pick some out of many.",
+  "eq": [
+   "$n^k$",
+   "$\\frac{n!}{(n-k)!}$",
+   "$\\binom nk=\\frac{n!}{k!\\,(n-k)!}$"
+  ],
+  "say": "Multiply the number of choices at each step, and if the order doesn't matter, divide by the number of orders.",
+  "reason": "If each of 5 first choices leaves 4 second choices, you have 5 groups of 4, and that is $5\\cdot4$. Picking $k$ of $n$ things in order gives $n(n-1)\\cdots$ with $k$ factors, and $\\frac{n!}{(n-k)!}$ is the same product with the rest canceled. If order doesn't matter, each choice of $k$ things was counted once for each of its $k!$ orders. So you divide by $k!$.",
+  "steps": [
+   "Say what one finished result looks like and write one down. You can't count things that aren't clear.",
+   "Ask: if I swap two of the picks, is it a new result? If it is, order matters. This decides whether you divide later.",
+   "Ask: can the same thing be used twice? If so, the number of choices stays the same, and if not, it drops by 1 each time.",
+   "Multiply the choices step by step. That is allowed when each step has the same number of choices, whatever you picked before.",
+   "If order doesn't matter, divide by $k!$, since every group came up that many times. This works only when nothing is used twice: the pick 1, 1 has one order and not two.",
+   "For “at least one”, count everything and take away “none”. “None” is one case, and “at least one” is many."
+  ],
+  "symbols": [
+   [
+    "$\\binom nk$",
+    "“$n$ choose $k$”: how many groups of $k$ you can pick from $n$ things. It is not a fraction, even if it looks like one.",
+    "Step 5"
+   ],
+   [
+    "$n!$",
+    "$n\\cdot(n-1)\\cdots2\\cdot1$, the number of orders of $n$ things. $0!=1$, since there is one way to line up nothing.",
+    "Steps 4 and 5"
+   ],
+   [
+    "$k$",
+    "How many you pick, never more than $n$ when nothing repeats. In proofs $k$ was any integer.",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "There are 5 cooks and 4 drivers. How many teams of 3 people have at least one driver?",
+   "lines": [
+    [
+     "$\\binom93=\\frac{9\\cdot8\\cdot7}{3\\cdot2\\cdot1}=84$",
+     "Counted all teams of 3 from the 9 people. A team has no order, so we divided by $3!$."
+    ],
+    [
+     "$\\binom53=\\frac{5\\cdot4\\cdot3}{3\\cdot2\\cdot1}=10$",
+     "Counted the teams without a driver: all 3 are cooks."
+    ],
+    [
+     "$84-10=74$",
+     "Took them away. Every team either has no driver or has at least one, never both."
+    ]
+   ],
+   "check": "Count the long way: 1 driver and 2 cooks, $4\\cdot10=40$. 2 drivers and 1 cook, $6\\cdot5=30$. 3 drivers, $4$. Together $74$."
+  },
+  "slip": "Picking “one driver first, then any 2 others”: $4\\cdot\\binom82=112$. It happens in step 4. A team with two drivers is counted twice, once for each driver who could be first. Take one team and ask in how many ways your recipe makes it.",
+  "which": {
+   "q": "In how many different ways can you write the letters of LEVEL in a row?",
+   "not": [
+    "inclusion-exclusion",
+    "probability"
+   ],
+   "because": "You arrange things, and swapping the two Ls or the two Es changes nothing, so you divide by the orders that look alike. Inclusion and exclusion is for groups that overlap in part, and here every word is counted equally often. For a probability you would need a chance, and nobody draws at random."
+  },
+  "paper": [
+   "A code has 4 digits from 0 to 9. How many codes are there? How many of them have four different digits?",
+   "From 8 people you choose one leader and then 3 helpers who are all equal. In how many ways? Then count it the other way around, helpers first, and compare.",
+   "You are dealt 5 cards from a pack of 52. How many hands have exactly two aces? How many have at least one ace? Leave the binomial coefficients as they are."
+  ]
+ },
+ "binomial": {
+  "when": "A sum of two terms is raised to a power, and you need the expansion or only one term of it.",
+  "eq": [
+   "$(a+b)^n=\\sum_{k=0}^n\\binom nk a^{n-k}b^k$",
+   "$\\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}k\\quad(1\\le k\\le n-1)$"
+  ],
+  "say": "To get a term, choose which of the brackets give the second letter, and the number of choices is the number in front.",
+  "reason": "$(a+b)^n$ is $n$ brackets multiplied together. When you multiply out, you take one letter from each bracket and add up all the products. You get $a^{n-k}b^k$ whenever exactly $k$ brackets gave a $b$, and those $k$ brackets can be chosen in $\\binom nk$ ways. The second formula looks at the last bracket: either it is one of the $k$ (then $k-1$ come from the others), or it isn't (then all $k$ do).",
+  "steps": [
+   "Name $a$, $b$ and $n$, with every sign and number that belongs to them. In $(2x-3)^5$, $b$ is $-3$.",
+   "Write the general term $\\binom nk a^{n-k}b^k$. All terms have this shape, so you need no full expansion.",
+   "Collect the powers of $x$ and choose $k$ so that you get the one you want. The power picks the term.",
+   "Put $k$ in and calculate. Each factor goes along with its full power, because it came from that many brackets.",
+   "Check with $x=1$ if you have all terms: the coefficients must add up to $(a+b)^n$ at $x=1$."
+  ],
+  "symbols": [
+   [
+    "$k$",
+    "How many brackets gave $b$. It starts at 0, so term number 1 has $k=0$.",
+    "Step 3"
+   ],
+   [
+    "$a,\\ b$",
+    "The two whole terms in the bracket, with their numbers and signs. $a$ can be $2x$.",
+    "Step 1"
+   ],
+   [
+    "$\\binom nk$",
+    "The number of ways to choose those $k$ brackets. It is one part of the coefficient, not always all of it.",
+    "Step 4"
+   ],
+   [
+    "$\\sum_{k=0}^n$",
+    "Add up the terms for $k=0,1,\\dots,n$. That is $n+1$ terms.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Find the coefficient of $x^2$ in $(2x-3)^5$.",
+   "lines": [
+    [
+     "$\\binom5k(2x)^{5-k}(-3)^k$",
+     "Wrote the general term, with $a=2x$, $b=-3$ and $n=5$."
+    ],
+    [
+     "$5-k=2,\\quad k=3$",
+     "The power of $x$ is $5-k$, and we want 2."
+    ],
+    [
+     "$\\binom53(2x)^2(-3)^3$",
+     "Put $k=3$ in: two brackets give $2x$ and three give $-3$."
+    ],
+    [
+     "$10\\cdot4x^2\\cdot(-27)$",
+     "Worked out each part. The 2 is squared too, and an odd power keeps the minus sign."
+    ],
+    [
+     "$-1080\\,x^2$",
+     "Multiplied. The coefficient is $-1080$."
+    ]
+   ],
+   "check": "The whole expansion is $32x^5-240x^4+720x^3-1080x^2+810x-243$. At $x=1$ it gives $-1$, and $(2-3)^5=-1$ too."
+  },
+  "slip": "Writing $2x^2$ where $(2x)^2$ belongs, or losing the minus sign of $b$. It happens in step 4. Put brackets around $a$ and $b$ before you raise them to a power.",
+  "which": {
+   "q": "When you multiply out $\\left(x+\\frac2x\\right)^6$ and collect everything, which plain number, without any $x$, is left?",
+   "not": [
+    "counting",
+    "recurrences"
+   ],
+   "because": "A sum of two terms has a power, and you want one term of the result. Counting alone tells you that 20 choices of brackets lose the $x$, but not that each one also brings a factor $2^3$. A recurrence builds each result from the one before, and here you can jump straight to the one term."
+  },
+  "paper": [
+   "Multiply out $(x+2)^4$.",
+   "Find the coefficient of $x^5$ in $(3-x)^8$.",
+   "Prove that $\\binom n0+\\binom n1+\\dots+\\binom nn=2^n$. Then prove that with alternating signs, $\\binom n0-\\binom n1+\\binom n2-\\dots$, you get 0 for every $n\\ge1$. What does this say about subsets with an even and with an odd number of members?"
+  ]
+ },
+ "pigeonhole": {
+  "when": "You must show that two or more things have to agree, however they are chosen. Look for “must”, “any” and “be sure”, without being told which ones agree.",
+  "eq": [
+   "$N>m\\ \\Rightarrow\\ \\text{some box holds at least }2$",
+   "$N\\text{ objects, }m\\text{ boxes}\\ \\Rightarrow\\ \\text{some box holds at least }\\left\\lceil\\frac Nm\\right\\rceil$"
+  ],
+  "say": "If there are more things than boxes, then some box holds at least two of them.",
+  "reason": "Suppose every box held at most one object. Then there would be at most as many objects as boxes, but there are more, so this can't be. The larger form works the same way: if every box held fewer than $\\frac Nm$ objects, the $m$ boxes together would hold fewer than $N$. So some box holds at least $\\frac Nm$, and since objects come whole, you may round up.",
+  "steps": [
+   "Say what should agree: same color, same remainder, same pair. That tells you what the boxes are, because two objects in one box must mean what you want to prove.",
+   "Say what the objects are. They are the things you were given or have to choose.",
+   "Check that every object goes into exactly one box. Otherwise the count proves nothing.",
+   "Count both, and see that there are more objects than boxes.",
+   "Conclude that some box holds two, and say what this means in the problem. You don't know which box, and you don't need to."
+  ],
+  "symbols": [
+   [
+    "$\\left\\lceil x\\right\\rceil$",
+    "$x$ rounded up to a whole number: $\\left\\lceil 2.1\\right\\rceil=3$ and $\\left\\lceil 2\\right\\rceil=2$. These are not ordinary brackets.",
+    "Step 5"
+   ],
+   [
+    "$N$",
+    "The number of objects. In proofs with sets, $\\mathbb N$ was a set of numbers.",
+    "Step 4"
+   ],
+   [
+    "$m$",
+    "The number of boxes, empty ones included.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "You choose any 6 different numbers from 1 to 10. Show that two of them add up to 11.",
+   "lines": [
+    [
+     "$\\{1,10\\},\\{2,9\\},\\{3,8\\},\\{4,7\\},\\{5,6\\}$",
+     "Made the boxes: the pairs that add up to 11. We want two numbers in one box to mean “sum 11”."
+    ],
+    [
+     "$5\\text{ boxes}$",
+     "Every number from 1 to 10 is in exactly one pair, so every chosen number has one box."
+    ],
+    [
+     "$6>5$",
+     "Compared: 6 chosen numbers and only 5 boxes. So some box holds two of them."
+    ],
+    [
+     "$x+y=11$",
+     "The two numbers $x$ and $y$ are different and in the same pair, so they are the whole pair."
+    ]
+   ],
+   "check": "Is 6 really needed? With 5 numbers it can fail: $1,2,3,4,5$ has no two that add up to 11. So 5 boxes was the right count."
+  },
+  "slip": "Mixing up the objects and the boxes, or choosing boxes where sharing one doesn't prove the claim. It happens in step 1. Finish this sentence: “two in the same box means that ...”. If it doesn't end with your claim, change the boxes.",
+  "which": {
+   "q": "A school has 400 students. Can you be certain that two of them have the same birthday?",
+   "not": [
+    "probability",
+    "counting"
+   ],
+   "because": "The question is about being certain, and there are more students than days: at most 366. A probability would tell you how likely a shared birthday is in a small group, and here nothing is left to chance. Counting all the ways birthdays can fall gives a huge number, but not that two must agree."
+  },
+  "paper": [
+   "How many cards must you take from a pack of 52 to be sure of two of the same suit? And of three of the same suit? There are 4 suits.",
+   "Five points lie in a square with side 2. Prove that two of them are at most $\\sqrt2$ apart.",
+   "You choose $n+1$ different numbers from $1,2,\\dots,2n$. Prove that one of them divides another. Hint: write each number as an odd number times a power of 2."
+  ]
+ },
+ "inclusion-exclusion": {
+  "when": "You count things that are in at least one of several groups, or in none of them, and the groups overlap.",
+  "eq": [
+   "$|A\\cup B|=|A|+|B|-|A\\cap B|$",
+   "$|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C|$"
+  ],
+  "say": "Add the groups, take away what was counted twice, and put back what you took away too often.",
+  "reason": "Follow one element and see how often it is counted. If it is in just one group, it counts once. If it is in two, it is added twice and taken away once: once in the end. If it is in all three, it is added 3 times, taken away 3 times and added once, so it counts once too. Every element of the union counts exactly once, and that is what counting means.",
+  "steps": [
+   "Name the groups so that the question becomes “in at least one” or “in none”. The formula answers only that.",
+   "Count the whole and each group alone. These are the easy counts.",
+   "Count each overlap of two groups. An overlap means both conditions together, so ask what a member must fulfill then.",
+   "Count the overlap of all three, and add it back, because the pairs took it away once too often.",
+   "For “in none”, take the union away from the whole. Everything is either in some group or in none."
+  ],
+  "symbols": [
+   [
+    "$|A|$",
+    "How many members the set $A$ has. For a number the bars mean the distance from 0.",
+    "Step 2"
+   ],
+   [
+    "$A\\cap B$",
+    "What is in both. It is part of $A$ and part of $B$, which is why it was counted twice.",
+    "Step 3"
+   ],
+   [
+    "$A\\cup B$",
+    "What is in $A$ or in $B$ or in both. Being in both still counts as one member.",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "How many of the numbers from 1 to 100 are divisible by 2, by 3 or by 5?",
+   "lines": [
+    [
+     "$50+33+20=103$",
+     "Counted the multiples of 2, of 3 and of 5: divide 100 by each and round down. We already have more than 100, so some were counted more than once."
+    ],
+    [
+     "$16+10+6=32$",
+     "Counted the overlaps: multiples of 6, of 10 and of 15. These primes share no factor, so “divisible by both” means divisible by their product."
+    ],
+    [
+     "$3$",
+     "Counted the numbers in all three groups: multiples of 30, which are 30, 60 and 90."
+    ],
+    [
+     "$103-32+3=74$",
+     "Took the pairs away and put the triple back."
+    ]
+   ],
+   "check": "Count the others: from 1 to 30, only $1,7,11,13,17,19,23,29$ are in no group. That is 8 in every 30, so 24 up to 90, and then 91 and 97. Together 26, and $100-26=74$."
+  },
+  "slip": "Multiplying the two numbers for an overlap when they share a factor. It happens in step 3. “Divisible by 4 and by 6” means divisible by 12, not by 24. Test it with a small number: 12 is divisible by both.",
+  "which": {
+   "q": "How many 4-digit codes, from 0000 to 9999, contain at least one 3 and at least one 7?",
+   "not": [
+    "counting",
+    "pigeonhole"
+   ],
+   "because": "The codes without a 3 and the codes without a 7 overlap, so if you take both away, the codes with neither are taken away twice. Plain multiplying of choices doesn't work, since what the last place must be depends on the others. The pigeonhole principle shows that something must happen, not how often."
+  },
+  "paper": [
+   "Of 40 people, 25 drink coffee, 20 drink tea and 12 drink both. How many drink neither?",
+   "How many numbers from 1 to 200 are divisible by 4 or by 6?",
+   "How many 5-letter strings made only of A, B and C use all three letters? Hint: let the groups be the strings that miss a certain letter."
+  ]
+ },
+ "probability": {
+  "when": "You are asked how likely something is, or what share of the time it happens, and all possible outcomes can be counted.",
+  "eq": [
+   "$P(A)=\\frac{|A|}{|S|}$",
+   "$P(\\text{not }A)=1-P(A)$",
+   "$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\quad(P(B)>0)$"
+  ],
+  "say": "When all outcomes are equally likely, the chance is the number you want divided by the number of all.",
+  "reason": "All chances together make 1. If there are $|S|$ outcomes and none is favored, each gets $\\frac1{|S|}$, and $A$ collects one share for each of its outcomes. When you learn that $B$ happened, only the outcomes in $B$ are left. So $B$ becomes the new whole, and you ask what part of it also lies in $A$.",
+  "steps": [
+   "Write down what one outcome is, in so much detail that all of them are equally likely. For two dice this is an ordered pair, not the sum.",
+   "Count all outcomes. This is the bottom of your fraction.",
+   "If the problem says “given that” or “you see that”, cross out the outcomes that don't fit. They can't have happened, so they leave the bottom too.",
+   "Count the outcomes you want among those that are left, in the same way as in step 2. If the bottom has an order, so must the top.",
+   "For “at least one”, find the chance of “none” and take it from 1. It is one case where the other has many.",
+   "Divide, and check that you are between 0 and 1."
+  ],
+  "symbols": [
+   [
+    "$P(A)$",
+    "The probability of $A$, a number from 0 to 1. In logic $P(x)$ was a sentence about $x$.",
+    "Step 6"
+   ],
+   [
+    "$A\\mid B$",
+    "“$A$, when we know that $B$ happened”. In divisibility the same bar means “divides”.",
+    "Step 3"
+   ],
+   [
+    "$A$",
+    "An event: the set of outcomes in which it happens.",
+    "Step 4"
+   ],
+   [
+    "$S$",
+    "The set of all outcomes that could happen.",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "You roll two fair dice and hear that the sum is at least 10. What is the probability that there is at least one 6?",
+   "lines": [
+    [
+     "$|S|=36$",
+     "One outcome is an ordered pair: first die, second die. All 36 are equally likely."
+    ],
+    [
+     "$B=\\{(4,6),(5,5),(6,4),(5,6),(6,5),(6,6)\\}$",
+     "Kept only the outcomes with a sum of at least 10. What we heard rules out the rest."
+    ],
+    [
+     "$A\\cap B=\\{(4,6),(6,4),(5,6),(6,5),(6,6)\\}$",
+     "Among these, collected the ones with a 6."
+    ],
+    [
+     "$P(A\\mid B)=\\frac56$",
+     "5 of the 6 outcomes that are left, and they are still equally likely."
+    ]
+   ],
+   "check": "Use the formula: $\\frac{5/36}{6/36}=\\frac56$. It also makes sense: without a 6, the only way to reach 10 is $5+5$."
+  },
+  "slip": "Treating outcomes as equally likely when they aren't, for example the sums 2 to 12. It happens in step 1. Ask whether one of your outcomes can happen in more ways than another. If so, split it up.",
+  "which": {
+   "q": "A hat holds 12 names, and 3 of them belong to left-handed people. You draw two names. If you did this again and again with a full hat, in what share of the tries would both be left-handed?",
+   "not": [
+    "counting",
+    "pigeonhole"
+   ],
+   "because": "A share of many tries is a chance, so you divide the pairs you want by all pairs. Counting gives you each of the two numbers but not the share. The pigeonhole principle only says what must happen, and here nothing must."
+  },
+  "paper": [
+   "You roll a fair die twice. What is the probability of at least one 6?",
+   "A bag holds 4 red and 6 blue balls. You draw three without putting any back. What is the probability that exactly two are red?",
+   "Of 10,000 people, 100 have an illness. A test is positive for 95 of every 100 people who are ill, and also for 5 of every 100 who are healthy. Somebody's test is positive. How likely is it that they are ill? Say why the answer surprises many people."
+  ]
+ },
+ "recurrences": {
+  "when": "Each term is given by the ones before it, or a count for $n$ can be split into the same count for smaller numbers. You want the rule, or a formula for term $n$.",
+  "eq": [
+   "$a_n=p\\,a_{n-1}+q\\,a_{n-2}$",
+   "$r^2=p\\,r+q$",
+   "$a_n=A\\,r_1^{\\,n}+B\\,r_2^{\\,n}\\quad(r_1\\ne r_2)$"
+  ],
+  "say": "Look for powers that obey the rule, and mix two of them so that the first two terms come out right.",
+  "reason": "Doubling again and again gives powers of 2, so it is natural to try $a_n=r^n$. It obeys the rule when $r^n=p\\,r^{n-1}+q\\,r^{n-2}$, and dividing by $r^{n-2}$ leaves $r^2=pr+q$. The rule only multiplies terms by fixed numbers and adds them, so any mix $A\\,r_1^{\\,n}+B\\,r_2^{\\,n}$ obeys it too. The first two terms decide everything after them, and when $r_1\\ne r_2$, you can always choose $A$ and $B$ to match those two.",
+  "steps": [
+   "If you have no rule yet, look at the last move: from which smaller cases can case $n$ come? Add these counts when the cases don't overlap.",
+   "Write down the starting values and a few terms. You will test your formula on them.",
+   "Put $r^n$ into the rule and divide by $r^{n-2}$. This turns a question about endlessly many terms into one quadratic equation.",
+   "Solve for $r$. If you get two different roots, write $a_n=A\\,r_1^{\\,n}+B\\,r_2^{\\,n}$. (With a double root $r$, use $(A+Bn)\\,r^n$. One power alone can't match two starting values, and with a double root $n\\,r^n$ obeys the rule too, as you see when you put it in.)",
+   "Find $A$ and $B$ from the two starting values. Two unknowns need two equations.",
+   "Test the formula on a term that you didn't use. The starting values fit by design, so they prove nothing."
+  ],
+  "symbols": [
+   [
+    "$a_n$",
+    "Term number $n$. The small $n$ is a place, not a factor. $a_{n-1}$ is the term before, and that isn't $a_n-1$.",
+    "Step 1"
+   ],
+   [
+    "$r$",
+    "The number whose powers obey the rule. In a division $r$ was the remainder.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$A,\\ B$",
+    "Two fixed numbers that you find from the start. They aren't sets or events here.",
+    "Step 5"
+   ],
+   [
+    "$p,\\ q$",
+    "The fixed numbers in the rule, with $q\\ne0$. They aren't primes or statements here.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Let $a_0=1$, $a_1=8$ and $a_n=a_{n-1}+6a_{n-2}$. Find a formula for $a_n$.",
+   "lines": [
+    [
+     "$r^2=r+6$",
+     "Tried $a_n=r^n$ and divided by $r^{n-2}$."
+    ],
+    [
+     "$r=3\\ \\text{ or }\\ r=-2$",
+     "Factored $r^2-r-6=(r-3)(r+2)$."
+    ],
+    [
+     "$a_n=A\\cdot3^n+B\\cdot(-2)^n$",
+     "Mixed the two. Any $A$ and $B$ obey the rule."
+    ],
+    [
+     "$A+B=1,\\quad 3A-2B=8$",
+     "Put in $n=0$ and $n=1$, so that the start is right."
+    ],
+    [
+     "$A=2,\\quad B=-1$",
+     "Twice the first equation plus the second gives $5A=10$."
+    ],
+    [
+     "$a_n=2\\cdot3^n-(-2)^n$",
+     "Put $A$ and $B$ in."
+    ]
+   ],
+   "check": "Use a new term. The rule gives $a_2=8+6\\cdot1=14$, and the formula gives $2\\cdot9-4=14$. Then $a_3=14+48=62$ and $2\\cdot27+8=62$."
+  },
+  "slip": "Losing the brackets around a negative root: $-2^2$ is $-4$, but $(-2)^2$ is $4$. It happens in step 4 and shows up in step 6. If every second term is wrong, look here.",
+  "which": {
+   "q": "You write rows of $n$ symbols, each 0 or 1, with no two 1s next to each other. For $n=2$ there are 3 such rows: 00, 01, 10. Find a way to get the number for every $n$ quickly, one after the other.",
+   "not": [
+    "counting",
+    "inclusion-exclusion"
+   ],
+   "because": "A row ends in 0 or in 01, and what stands before is a shorter row of the same kind. So each count comes from the two before it. You can't just multiply choices, because what is allowed next depends on the last symbol. Inclusion and exclusion would need an overlap for every set of neighboring places, and that grows without end."
+  },
+  "paper": [
+   "Let $a_1=3$ and $a_n=a_{n-1}+4$. Guess a formula for $a_n$ from the first terms, and prove it by induction.",
+   "Let $a_0=1$, $a_1=4$ and $a_n=5a_{n-1}-6a_{n-2}$. Find a formula for $a_n$ and check it on $a_3$.",
+   "You cover a strip of 2 by $n$ squares with tiles of 1 by 2, which you may turn, and tiles of 2 by 2. Let $a_n$ be the number of ways. Find a rule for $a_n$ and its starting values, and then a formula."
+  ]
+ },
+ "divisibility": {
+  "when": "One whole number must go into another without remainder, or you need the prime factors of a number.",
+  "eq": [
+   "$a\\mid b:\\ \\ b=ak\\text{ for some integer }k$",
+   "$a\\mid b\\ \\text{and}\\ a\\mid c\\ \\Rightarrow\\ a\\mid bx+cy$",
+   "$n=p_1^{e_1}p_2^{e_2}\\cdots p_r^{e_r}$"
+  ],
+  "say": "If a number goes into two others, it goes into their sum, their difference and all their multiples.",
+  "reason": "If $b=ak$ and $c=am$, then $bx+cy=a(kx+my)$, so $a$ comes out as a factor again. Every whole number above 1 is a product of primes: if it isn't prime, it splits into two smaller numbers, and splitting must end because the parts keep getting smaller. That there is only one such product rests on one more fact: a prime that divides $xy$ divides $x$ or $y$. You can prove that one with the Euclidean algorithm, at the next station.",
+  "steps": [
+   "Turn $a\\mid b$ into $b=ak$. An equation can be used in a calculation, and the sign $\\mid$ can't.",
+   "Look for a sum or difference that $a$ divides too, and in which the unknown part is gone. This is the main trick, and the second formula allows it.",
+   "List the divisors of the plain number that is left. There are only a few, so an endless search has become a short one.",
+   "For prime factors, divide by 2 as often as you can, then 3, 5, 7 and so on. Taking the small ones out first means that every divisor you find is prime.",
+   "Stop when the next prime squared is larger than what is left. If two factors were left, the smaller one would be at most the root, and you have tried those."
+  ],
+  "symbols": [
+   [
+    "$a\\mid b$",
+    "$a$ divides $b$: a sentence that is true or false. $a/b$ is a number, and there the order is the other way: $b/a$ is whole.",
+    "Step 1"
+   ],
+   [
+    "$k$",
+    "The whole number of times that $a$ goes into $b$. It may be negative or 0.",
+    "Step 1"
+   ],
+   [
+    "$p_1^{e_1}$",
+    "The first prime, $p_1$, and how often it occurs, $e_1$. This $e$ has nothing to do with $2.718\\dots$",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "For which positive whole numbers $n$ does $n+2$ divide $n^2+9$?",
+   "lines": [
+    [
+     "$n+2\\mid(n+2)(n-2)$",
+     "Started with a multiple of $n+2$ that is close to $n^2+9$. It is $n^2-4$."
+    ],
+    [
+     "$n+2\\mid(n^2+9)-(n^2-4)$",
+     "If $n+2$ divides both, it divides the difference. The $n^2$ goes away."
+    ],
+    [
+     "$n+2\\mid13$",
+     "Calculated the difference. Now there are few possibilities."
+    ],
+    [
+     "$n+2=13$",
+     "13 is prime, so its positive divisors are 1 and 13. But $n+2$ is at least 3."
+    ],
+    [
+     "$n=11$",
+     "Solved. The steps also go backward: if $n+2$ divides 13 and $n^2-4$, it divides their sum $n^2+9$."
+    ]
+   ],
+   "check": "Put it in: $11^2+9=130$ and $130=13\\cdot10$."
+  },
+  "slip": "Splitting a divisor over a product: 6 divides $4\\cdot9=36$, but it divides neither 4 nor 9. It happens in step 1 or 2, when you go from $a\\mid xy$ to “$a\\mid x$ or $a\\mid y$”. You can count on that only when $a$ is prime.",
+  "which": {
+   "q": "For which whole numbers $n$ is $\\frac{n+7}{n}$ a whole number too?",
+   "not": [
+    "euclid",
+    "modular"
+   ],
+   "because": "$n$ must go into $n+7$ without remainder, so it goes into the difference, 7. The Euclidean algorithm finds the largest common divisor of two numbers you know, and here $n$ is what you look for. Modular arithmetic works with one fixed number that you divide by, and here that number is the unknown."
+  },
+  "paper": [
+   "Write 360 as a product of primes.",
+   "Let $a$, $b$ and $c$ be integers. Prove: if $a\\mid b$ and $a\\mid b+c$, then $a\\mid c$.",
+   "Find all positive whole numbers $n$ for which $n+1$ divides $n^2+5$, and prove that there are no others."
+  ]
+ },
+ "euclid": {
+  "when": "You need the greatest common divisor of two numbers, or whole numbers $x$ and $y$ that make $ax+by$ equal to it.",
+  "eq": [
+   "$a=qb+r\\ \\Rightarrow\\ \\gcd(a,b)=\\gcd(b,r)$",
+   "$\\gcd(a,b)=ax+by$"
+  ],
+  "say": "Swap the pair for the smaller number and the remainder, and go on until nothing is left over.",
+  "reason": "Let $a=qb+r$. A number that divides $a$ and $b$ also divides $r=a-qb$. A number that divides $b$ and $r$ also divides $a=qb+r$. So the pair $a,b$ and the pair $b,r$ have exactly the same common divisors, and so the same greatest one. The remainder gets smaller each time, so it reaches 0, and the greatest number that divides both $d$ and 0 is $d$ itself.",
+  "steps": [
+   "Divide the larger number by the smaller one, and write the full line $a=qb+r$ with $0\\le r < b$. You will need the whole line on the way back.",
+   "Move on to $b$ and $r$ and do the same. The common divisors stay the same and the numbers get smaller.",
+   "Stop at remainder 0. The last remainder before it is the greatest common divisor.",
+   "If you want $x$ and $y$, solve each line for its remainder, starting with the line that gave the greatest common divisor.",
+   "Go upward, and each time replace the smaller remainder with its line. Keep the two numbers as they are and collect how many you have of each. If you multiply everything out, you lose them."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "The remainder: what is left after taking out $b$ as often as possible. It is always less than $b$.",
+    "Steps 1 to 5"
+   ],
+   [
+    "$q$",
+    "How many times $b$ fits into $a$. It isn't needed for the greatest common divisor, but you need it on the way back.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$x,\\ y$",
+    "How many times you use $a$ and $b$. One of them is usually negative.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Find $d=\\gcd(80,35)$, and whole numbers $x$ and $y$ with $80x+35y=d$.",
+   "lines": [
+    [
+     "$80=2\\cdot35+10$",
+     "Divided the larger number by the smaller one. The common divisors of 80 and 35 are those of 35 and 10."
+    ],
+    [
+     "$35=3\\cdot10+5$",
+     "The same with 35 and 10."
+    ],
+    [
+     "$10=2\\cdot5+0$",
+     "Nothing is left, so $d=5$, the last remainder that isn't 0."
+    ],
+    [
+     "$5=35-3\\cdot10$",
+     "On the way back: solved the second line for 5."
+    ],
+    [
+     "$5=35-3\\cdot(80-2\\cdot35)$",
+     "Replaced 10 with what the first line says. We want only 80 and 35 in the end."
+    ],
+    [
+     "$5=7\\cdot35-3\\cdot80$",
+     "Collected: one 35, and $3\\cdot2=6$ more. So $x=-3$ and $y=7$."
+    ]
+   ],
+   "check": "Calculate: $7\\cdot35=245$ and $3\\cdot80=240$, and the difference is 5. Also, 5 divides both 80 and 35."
+  },
+  "slip": "A wrong sign on the way back. It happens in step 5: $-3\\cdot(80-2\\cdot35)$ gives $+6\\cdot35$, not $-6\\cdot35$. After each line, calculate its value. It must stay equal to the greatest common divisor.",
+  "which": {
+   "q": "You have a 47-liter bucket, a 30-liter bucket and a big tank with plenty of water in it. By filling and emptying full buckets, how can you change the water in the tank by exactly 1 liter?",
+   "not": [
+    "divisibility",
+    "modular"
+   ],
+   "because": "You need whole numbers with $47x+30y=1$, and the way back through the divisions gives them. Factoring shows that 47 and 30 have no common factor, but not how often to use each bucket. Modular arithmetic keeps only remainders, and you need the real number of times for both buckets."
+  },
+  "paper": [
+   "Find $\\gcd(252,198)$ with the Euclidean algorithm.",
+   "Find whole numbers $x$ and $y$ with $101x+37y=1$.",
+   "Let $a$, $b$ and $c$ be positive whole numbers with $\\gcd(a,c)=1$ and $c\\mid ab$. Prove that $c\\mid b$. Hint: start from $ax+cy=1$."
+  ]
+ },
+ "modular": {
+  "when": "Only the remainder matters: last digits, weekdays, clocks, or a huge power divided by a small number.",
+  "eq": [
+   "$a\\equiv b\\pmod n:\\ \\ n\\mid a-b$",
+   "$a\\equiv b,\\ c\\equiv d\\ \\Rightarrow\\ a+c\\equiv b+d,\\ \\ ac\\equiv bd$",
+   "$ax\\equiv1\\pmod n\\ \\text{has a solution exactly when}\\ \\gcd(a,n)=1$"
+  ],
+  "say": "If you only want the remainder, you may replace every number by its remainder at any time while you add, subtract and multiply.",
+  "reason": "If $a$ and $b$ have the same remainder, then $a=b+ns$, and in the same way $c=d+nt$. Multiply: $ac=bd+n(bt+ds+nst)$. The extra part is a multiple of $n$, so it doesn't change the remainder. For sums it is even simpler: $a+c=b+d+n(s+t)$.",
+  "steps": [
+   "Find the number $n$ that you divide by. For the last digit it is 10, for weekdays 7.",
+   "Replace every number by its remainder, or by a negative one if that is smaller, such as $-1$ for 6 mod 7. The numbers stay small, and the rule above allows it.",
+   "For a large power, look for a small power that is $1$ or $-1$. From there the powers repeat.",
+   "Split the exponent with that number. The exponent itself may not be replaced by its remainder mod $n$, because it counts factors and isn't one of the numbers you multiply.",
+   "To divide by $a$, multiply by the number $x$ that undoes it. $ax\\equiv1$ means $ax+ny=1$ for some whole $y$. So a common divisor of $a$ and $n$ divides 1, and if 1 is the only one, the Euclidean algorithm finds $x$.",
+   "Give the answer as a remainder from 0 to $n-1$."
+  ],
+  "symbols": [
+   [
+    "$\\equiv$",
+    "Same remainder when divided by $n$. In logic the same sign means “true in the same cases”.",
+    "Step 2"
+   ],
+   [
+    "$\\pmod n$",
+    "It belongs to the whole line and says which $n$ is meant. It isn't something you do to the last number only.",
+    "Step 1"
+   ],
+   [
+    "$a^{-1}$",
+    "The number that gives 1 when multiplied by $a$ mod $n$. It is a whole number, not a fraction: mod 7, $3^{-1}\\equiv5$.",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "What is the remainder of $3^{100}$ when you divide by 7?",
+   "lines": [
+    [
+     "$3^3=27\\equiv-1\\pmod7$",
+     "Looked for a power close to a multiple of 7: $27=28-1$."
+    ],
+    [
+     "$3^6\\equiv(-1)^2=1\\pmod7$",
+     "Squared both sides. After every 6 factors we are back at 1."
+    ],
+    [
+     "$100=6\\cdot16+4$",
+     "Split the exponent by 6, because 6 is the length of the round."
+    ],
+    [
+     "$3^{100}=(3^6)^{16}\\cdot3^4\\equiv1\\cdot3^4\\pmod7$",
+     "The 16 full rounds give 1."
+    ],
+    [
+     "$3^4=81\\equiv4\\pmod7$",
+     "$81=77+4$. The remainder is 4."
+    ]
+   ],
+   "check": "Walk through the powers: $3,2,6,4,5,1$ and then again from the start. Place 100 is the same as place 4, and there is a 4."
+  },
+  "slip": "Replacing the exponent by its remainder mod $n$: $3^{100}$ is not $3^2$ mod 7, even though $100\\equiv2$. It happens in step 4. The exponent goes round with the length of the cycle, here 6, and not with $n$.",
+  "which": {
+   "q": "Today is Thursday. Which day of the week will it be in $2^{50}$ days?",
+   "not": [
+    "divisibility",
+    "recurrences"
+   ],
+   "because": "Full weeks change nothing, so only the remainder by 7 counts. Divisibility asks whether 7 goes in exactly; it doesn't, and you want to know what is left. A recurrence would double 50 times. The remainders repeat, so you can jump."
+  },
+  "paper": [
+   "Find the remainder of $23\\cdot45+17$ when you divide by 6, without calculating the product.",
+   "Find all $x$ from 0 to 12 with $5x\\equiv3\\pmod{13}$.",
+   "Prove that a positive whole number and the sum of its digits have the same remainder when you divide by 9. Then find the digit $d$ for which the four-digit number $7d42$ is divisible by 9."
+  ]
+ },
+ "graphs": {
+  "when": "Things are joined in pairs: roads, friendships, handshakes, cables. Where the points lie doesn't matter, only which ones are joined.",
+  "eq": [
+   "$\\sum_v\\deg(v)=2\\,|E|$",
+   "$\\text{a route over every edge once}\\ \\Leftrightarrow\\ 0\\text{ or }2\\text{ points of odd degree (graph connected)}$"
+  ],
+  "say": "Add up how many lines meet at each point, and you get twice the number of lines.",
+  "reason": "Every edge has two ends, so it adds 1 to the degree at each of them, and 2 to the sum. For a route over every edge: each time you pass through a point you use one edge to come and one to go, so every point except the start and the end needs an even degree. The other way around, when all degrees are even you can get stuck only where you started, and any loop you left out can be put in at a point where you pass it. If two points are odd, join them by an extra edge, make the round trip, and take that edge out again.",
+  "steps": [
+   "Say what the points are and what an edge means. A clear picture is half the work, and it drops everything that doesn't matter.",
+   "Write the degree at every point. Most first questions can be answered from these numbers.",
+   "Add the degrees and halve. If the sum is odd, there is a mistake, or such a graph doesn't exist.",
+   "For a route over every edge once, check that everything is connected and count the points with odd degree. With two of them, you must start at one and end at the other. With none, you can start anywhere and you end where you started.",
+   "To show that something can be done, give the route or the drawing. To show that it can't, use a count, because trying and failing proves nothing."
+  ],
+  "symbols": [
+   [
+    "$\\deg(v)$",
+    "The number of edges that meet at the point $v$. It has nothing to do with the degree of a polynomial or an angle.",
+    "Step 2"
+   ],
+   [
+    "$|E|$",
+    "The number of edges, where $E$ is the set of them.",
+    "Step 3"
+   ],
+   [
+    "$v$",
+    "One point, also called a vertex. The $\\sum_v$ means: add up over all points.",
+    "Steps 2 and 3"
+   ]
+  ],
+  "example": {
+   "q": "You draw a house: a square with corners $A,B$ at the bottom and $D,C$ above them ($C$ over $B$), both diagonals, and a roof point $E$ joined to $C$ and $D$. Can you draw it without lifting the pen and without drawing a line twice?",
+   "lines": [
+    [
+     "$\\deg A=\\deg B=3$",
+     "At each bottom corner, two sides and one diagonal meet. Where the diagonals cross there is no point of the graph, since you just go straight on."
+    ],
+    [
+     "$\\deg C=\\deg D=4,\\quad\\deg E=2$",
+     "The upper corners also have a roof line each. The roof point has two."
+    ],
+    [
+     "$3+3+4+4+2=16=2\\cdot8$",
+     "Checked the count: 4 sides, 2 diagonals and 2 roof lines are 8 edges."
+    ],
+    [
+     "$A\\text{ and }B\\text{ are odd}$",
+     "Exactly two odd points, and everything is connected. So it can be done, from $A$ to $B$ or back."
+    ],
+    [
+     "$A\\,B\\,C\\,D\\,A\\,C\\,E\\,D\\,B$",
+     "Gave a route. That settles it."
+    ]
+   ],
+   "check": "Go through the route: $AB$, $BC$, $CD$, $DA$, $AC$, $CE$, $ED$, $DB$. These are 8 different lines, and that is all of them."
+  },
+  "slip": "Forgetting to halve the sum of the degrees, and counting every edge twice. It happens in step 3. Test your count on a triangle: the degrees are 2, 2, 2, and there are 3 edges.",
+  "which": {
+   "q": "A street sweeper wants to drive down every street of a small town exactly once and end up where they started. What do you have to look at on the map to see whether this can be done?",
+   "not": [
+    "trees",
+    "counting"
+   ],
+   "because": "Only the crossings and the streets between them matter, and you look at how many streets meet at each crossing. A tree has no round trips at all, so nobody could come back. Counting all possible routes would be endless work and isn't asked for."
+  },
+  "paper": [
+   "Can a graph have five points with degrees 3, 2, 2, 2, 1? If so, draw one and count its edges.",
+   "Six people meet, and some of them shake hands, no two people twice. Prove that two of them have shaken the same number of hands. Hint: can one person have shaken 0 hands and another one 5?",
+   "In the graph $K_n$, each of $n\\ge3$ points is joined to every other. How many edges does it have? For which $n$ can you walk over every edge exactly once and return to the start? Prove it."
+  ]
+ },
+ "trees": {
+  "when": "A network where everything is connected but nothing is extra: no round trips, family trees, folders, or the fewest cables that join all points.",
+  "eq": [
+   "$|E|=|V|-1$",
+   "$\\sum_v\\deg(v)=2(|V|-1)$"
+  ],
+  "say": "A tree joins everything without any round trip, and it always has exactly one line less than it has points.",
+  "reason": "Walk along a tree with at least two points and never go back over an edge: there is no cycle, so you never meet a point again, and you must stop at an end point, which has only one edge. Cut off that point and its edge. What is left is still connected and has no cycle, so it is a smaller tree, and you can repeat this until one point with 0 edges is left. Each cut took one point and one edge, so there was always one more point than edges.",
+  "steps": [
+   "Check that it is a tree: connected, and without a cycle (a round trip that uses no edge twice). The formulas need both.",
+   "Write $|V|$ with the unknown in it, and $|E|$ as one less. You get the edges for free.",
+   "If degrees are given, add them up and set the sum equal to $2|E|$. This rule holds in every graph, and together with step 2 it gives an equation.",
+   "For a proof about all trees, cut off an end point and use induction. Cutting an end point always leaves a tree, and cutting any other point breaks the tree apart.",
+   "Use the one route between two points: adding an edge closes it to exactly one cycle, and removing an edge cuts the tree in two."
+  ],
+  "symbols": [
+   [
+    "$|V|$",
+    "The number of points, where $V$ is the set of them (vertices).",
+    "Step 2"
+   ],
+   [
+    "$|E|$",
+    "The number of edges. In a tree it follows from $|V|$, in other graphs it doesn't.",
+    "Steps 2 and 3"
+   ],
+   [
+    "$L$",
+    "In the example: the number of end points, called leaves. A leaf has degree 1.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "A tree has 4 points of degree 3, 2 points of degree 2, and all other points are leaves (degree 1). How many leaves are there?",
+   "lines": [
+    [
+     "$|V|=6+L$",
+     "Called the number of leaves $L$ and added the 6 other points."
+    ],
+    [
+     "$|E|=5+L$",
+     "In a tree there is one edge less than points."
+    ],
+    [
+     "$4\\cdot3+2\\cdot2+L\\cdot1=16+L$",
+     "Added all degrees."
+    ],
+    [
+     "$16+L=2(5+L)$",
+     "The sum of degrees is twice the number of edges, since every edge has two ends."
+    ],
+    [
+     "$L=6$",
+     "$16+L=10+2L$. Took $10+L$ away from both sides."
+    ]
+   ],
+   "check": "12 points need 11 edges. The degrees add up to $12+4+6=22=2\\cdot11$. You can draw it: a line of the 6 inner points, with a leaf added wherever a degree is still missing."
+  },
+  "slip": "Using $|E|=|V|-1$ for a graph that isn't a tree. It happens in step 1. A triangle with a separate fourth point has 4 points and 3 edges, so the formula fits, but it isn't a tree: it has a cycle and isn't connected.",
+  "which": {
+   "q": "Nine offices must be able to reach each other by cable, if need be through other offices. You want to lay as few cables as possible. How many do you need, and what happens if one breaks?",
+   "not": [
+    "graphs",
+    "counting"
+   ],
+   "because": "Connected with nothing extra: that is a tree, so 8 cables, and any break cuts it in two. The general rules for graphs link edges to degrees, but no degrees are given, and in a general graph the number of edges can vary. Counting pairs of offices would give 36, a cable for every pair, which is far too many."
+  },
+  "paper": [
+   "Draw all trees with 5 points that really have different shapes. How many are there?",
+   "A tournament tree has $n\\ge2$ end points, the players, and one top point, the final. Every point that isn't an end point is a match and has exactly two branches below it. Prove that there are $n-1$ matches.",
+   "A connected graph has $n$ points and $n-1$ edges. Prove that it has no cycle. Hint: what happens if you remove an edge of a cycle?"
+  ]
+ },
+ "boolean": {
+  "when": "Switches, lamps, alarms or bits: every value is 0 or 1, and you want a formula or a simpler circuit.",
+  "eq": [
+   "$A+AB=A$",
+   "$A+BC=(A+B)(A+C)$",
+   "$A+\\bar A=1,\\quad A\\bar A=0$",
+   "$\\overline{AB}=\\bar A+\\bar B,\\quad \\overline{A+B}=\\bar A\\,\\bar B$"
+  ],
+  "say": "With only zero and one, plus means or, times means and, and a rule is true if it holds in every row of the table.",
+  "reason": "1 stands for true and 0 for false, so every rule here is a rule of logic in other clothes. A letter has only two values, so with two letters there are just four cases, and you can check any rule completely. Take $A+AB=A$: if $A=1$, the “or” is already on, and if $A=0$, both parts are off. So $B$ never matters.",
+  "steps": [
+   "Say what each letter means and when it is 1. “Door” could mean open or closed, and that would turn everything around.",
+   "Make the table of what you want, one row for each combination of 0 and 1. So no case is forgotten.",
+   "For every row with result 1, write an “and” that is 1 in that row only, with a bar on each letter that is 0. Join them with $+$. The result is on in exactly the right rows.",
+   "Simplify: take out common factors and look for $A+\\bar A=1$. Every sign you save is a part less in the circuit.",
+   "Compare the simple formula with your table. A row where they differ shows that a step was wrong."
+  ],
+  "symbols": [
+   [
+    "$+$",
+    "OR. So $1+1=1$: “on or on” is on. It isn't ordinary addition.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$AB$",
+    "$A$ AND $B$. It is 1 only when both are 1, just as in ordinary multiplication.",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\bar A$",
+    "NOT $A$: 0 and 1 swapped. In statistics a bar means an average.",
+    "Step 3"
+   ],
+   [
+    "$1$",
+    "“Always on”, and not an amount. There is no 2.",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Simplify $AB+A\\bar B+\\bar AB$.",
+   "lines": [
+    [
+     "$A(B+\\bar B)+\\bar AB$",
+     "Took $A$ out of the first two parts, as in ordinary algebra."
+    ],
+    [
+     "$A\\cdot1+\\bar AB$",
+     "$B$ is on or it is off, so $B+\\bar B$ is always 1."
+    ],
+    [
+     "$A+\\bar AB$",
+     "“$A$ and always on” is just $A$."
+    ],
+    [
+     "$(A+\\bar A)(A+B)$",
+     "Used $A+XY=(A+X)(A+Y)$ with $X=\\bar A$ and $Y=B$. This rule doesn't hold for ordinary numbers, but it holds for 0 and 1."
+    ],
+    [
+     "$A+B$",
+     "$A+\\bar A$ is 1, and “1 and something” is that something."
+    ]
+   ],
+   "check": "Go through the table. The start has a part for each of the rows 11, 10 and 01, so it is 0 only when both are 0. $A+B$ is 0 in that same row only."
+  },
+  "slip": "Drawing a bar over a product without changing the sign: $\\overline{AB}$ is not $\\bar A\\,\\bar B$. It happens in step 4. Try $A=1$, $B=0$: the first is 1, the second is 0. When you split a bar, “and” and “or” swap.",
+  "which": {
+   "q": "Three judges each press a button or don't. A light should go on exactly when at least two of them press. Write down a rule from which the light can be built with simple parts.",
+   "not": [
+    "counting",
+    "inclusion-exclusion"
+   ],
+   "because": "Every input is on or off, and so is the output, so you want a formula with AND and OR. Counting tells you in how many ways two or more can press, but not how to build the light. Inclusion and exclusion counts members of overlapping groups, and here the result is only on or off."
+  },
+  "paper": [
+   "Make the table for $A\\bar B+B$, and simplify the formula.",
+   "Simplify $\\overline{A+\\bar B}+AB$ as far as you can, and name the rule for each step.",
+   "You add three bits $A$, $B$ and $C$. The result is 0, 1, 2 or 3, written with two binary digits. Find a formula for each of the two digits, and make the one for the left digit as simple as you can."
+  ]
+ }
+}

@@ -1,0 +1,746 @@
+{
+ "right-triangles": {
+  "when": "There is a right angle, and you know a side and one more thing: another side or an angle. Look for something that stands straight up on flat ground, like a wall, a pole or a tree.",
+  "eq": [
+   "$\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}$",
+   "$\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}$",
+   "$\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}$",
+   "$a^2+b^2=c^2$"
+  ],
+  "say": "Sine is the opposite side over the longest side, cosine is the side next to the angle over the longest side, and tangent is the opposite side over the side next to the angle.",
+  "reason": "Two right triangles that share one more angle have all three angles equal, so one is a scaled copy of the other. Scaling multiplies every side by the same number, and that number cancels when you divide one side by another. So the fraction depends on the angle and not on the size. That is why a calculator can know $\\sin 35^\\circ$ without seeing your triangle.",
+  "steps": [
+   "Draw the triangle, mark the right angle, and mark the angle $\\theta$ you will work with. The words opposite and adjacent mean nothing until you have chosen it.",
+   "Name the three sides from where $\\theta$ sits. The hypotenuse is across from the right angle, the opposite side is across from $\\theta$, and the adjacent side is the other one that touches $\\theta$.",
+   "Pick the fraction that holds the side you know and the side you want. Then the equation has only one unknown.",
+   "Solve it. If the unknown side is at the bottom of the fraction, multiply both sides by it first, so that it comes up to the top. If two triangles share the unknown side, write one equation for each and solve the two together.",
+   "Look at the answer. The hypotenuse must be the longest side, and a bigger angle always faces a longer side."
+  ],
+  "symbols": [
+   [
+    "$\\text{opp},\\ \\text{adj}$",
+    "The opposite and the adjacent side, seen from $\\theta$. If you switch to the other sharp angle, these two swap.",
+    "Step 2, when you name the sides"
+   ],
+   [
+    "$\\theta$",
+    "The angle you chose to work with. It is never the right angle.",
+    "Step 1, and every fraction after it"
+   ],
+   [
+    "$\\text{hyp}$",
+    "The hypotenuse, the longest side. It stays the same for both sharp angles.",
+    "Step 3, in sine and cosine"
+   ],
+   [
+    "$c$",
+    "In $a^2+b^2=c^2$ it is the hypotenuse, and $a$ and $b$ are the two legs.",
+    "When two sides are known and no angle is"
+   ]
+  ],
+  "example": {
+   "q": "A ladder 10 m long leans against a wall and makes an angle of $60^\\circ$ with the ground. How high up the wall does it reach?",
+   "lines": [
+    [
+     "$\\sin60^\\circ=\\frac{h}{10}$",
+     "The height $h$ is opposite the angle, and the ladder is the hypotenuse. Sine is the fraction with those two."
+    ],
+    [
+     "$h=10\\sin60^\\circ$",
+     "Both sides times 10, so that the unknown stands alone."
+    ],
+    [
+     "$h=10\\cdot\\frac{\\sqrt3}{2}$",
+     "$\\sin60^\\circ$ is $\\frac{\\sqrt3}{2}$. You see it in half of a triangle with three equal sides."
+    ],
+    [
+     "$h=5\\sqrt3\\approx8.66$",
+     "Half of 10 is 5. The ladder reaches about 8.66 m."
+    ]
+   ],
+   "check": "The foot of the ladder is $10\\cos60^\\circ=5$ m from the wall, and $5^2+(5\\sqrt3)^2=25+75=100=10^2$."
+  },
+  "slip": "Naming the sides from the wrong angle, in step 2. Put your finger on the angle you use: the opposite side is the one your finger doesn't touch.",
+  "which": {
+   "q": "You stand on flat ground, 40 m from the foot of a tower. From the ground at your feet, the line to the top of the tower climbs at $35^\\circ$. How high is the tower?",
+   "not": [
+    "inverse-trig",
+    "radians"
+   ],
+   "because": "The tower and the ground make a right angle, you know one side and an angle, and you want another side, so $\\tan35^\\circ$ ties them together. Inverse functions are for finding an angle, and here the angle is given. Arc length would be the way along a circle, and the tower goes straight up."
+  },
+  "paper": [
+   "A right triangle has legs 5 and 12. Find the hypotenuse, and the sine, cosine and tangent of the smallest angle.",
+   "A kite string is 50 m long, pulled straight, and makes $42^\\circ$ with the ground. How high is the kite?",
+   "From a point on flat ground the top of a hill is seen at $30^\\circ$. You walk 100 m straight toward the hill, and now it is at $45^\\circ$. How high is the hill?"
+  ]
+ },
+ "radians": {
+  "when": "The question is about a part of a circle: an arc, a slice, a wheel that rolls. Or an angle has to change from degrees to a number with $\\pi$.",
+  "eq": [
+   "$\\theta=\\frac{s}{r}$",
+   "$s=r\\theta$",
+   "$180^\\circ=\\pi\\text{ radians}$",
+   "$A=\\frac12r^2\\theta$"
+  ],
+  "say": "An angle in radians is the length of its arc divided by the radius, so the arc is the radius times the angle.",
+  "reason": "All circles are scaled copies of each other, so arc divided by radius is the same for the same angle, whatever the size. We use that fraction itself as the measure of the angle. The whole way around is $2\\pi r$, so a full turn is $\\frac{2\\pi r}{r}=2\\pi$, and half a turn is $\\pi$. A slice is the part $\\frac{\\theta}{2\\pi}$ of the whole area $\\pi r^2$, and that leaves $\\frac12r^2\\theta$.",
+  "steps": [
+   "Find the radius. If the problem gives the distance all the way across, halve it, because the formulas are about $r$.",
+   "Write the angle in radians. From degrees, multiply by $\\frac{\\pi}{180}$. This has to come first, because $s=r\\theta$ is just the meaning of a radian and is false for degrees.",
+   "Decide what is asked. The curved edge is a length, $r\\theta$. The slice is an area, $\\frac12r^2\\theta$.",
+   "Put the numbers in and keep $\\pi$ until the end, so that nothing is rounded too early.",
+   "Compare with the whole circle. An arc of less than one turn must be shorter than $2\\pi r$."
+  ],
+  "symbols": [
+   [
+    "$\\theta$",
+    "The angle, and in these formulas always in radians. It has no unit, because it is a length divided by a length.",
+    "Step 2"
+   ],
+   [
+    "$s$",
+    "The length of the arc, measured along the curve and not straight across.",
+    "Step 3"
+   ],
+   [
+    "$r$",
+    "The radius, from the center to the edge.",
+    "Step 1"
+   ],
+   [
+    "$A$",
+    "The area of the slice. It is not an angle here.",
+    "Step 3, when an area is asked"
+   ]
+  ],
+  "example": {
+   "q": "A slice of pizza is cut from a pizza with radius 15 cm, and its tip has an angle of $40^\\circ$. How long is its curved edge?",
+   "lines": [
+    [
+     "$\\theta=40\\cdot\\frac{\\pi}{180}$",
+     "$180^\\circ$ is $\\pi$ radians, so one degree is $\\frac{\\pi}{180}$."
+    ],
+    [
+     "$\\theta=\\frac{2\\pi}{9}$",
+     "The fraction $\\frac{40}{180}$ is $\\frac29$."
+    ],
+    [
+     "$s=15\\cdot\\frac{2\\pi}{9}$",
+     "The arc is the radius times the angle, and the angle is in radians now."
+    ],
+    [
+     "$s=\\frac{10\\pi}{3}\\approx10.5$",
+     "$\\frac{30}{9}$ is $\\frac{10}{3}$. The edge is about 10.5 cm long."
+    ]
+   ],
+   "check": "$40^\\circ$ is one ninth of a full turn. The whole edge is $30\\pi$, and a ninth of that is $\\frac{10\\pi}{3}$."
+  },
+  "slip": "Putting degrees into $s=r\\theta$, in step 2. In the pizza it gives $15\\cdot40=600$ cm, but the whole edge is only about 94 cm. An arc longer than the circle shows that something went wrong.",
+  "which": {
+   "q": "A wheel with radius 30 cm turns through $200^\\circ$ and rolls along the road without slipping. How far does it get?",
+   "not": [
+    "right-triangles",
+    "unit-circle"
+   ],
+   "because": "The road touches the wheel along its edge, so the distance is an arc: radius times angle in radians. Right triangles give straight distances from sides and angles, and there is no triangle here. The unit circle would tell you how high or how far across a point is, not how long the way along the edge was."
+  },
+  "paper": [
+   "Change $75^\\circ$ to radians, and $\\frac{7\\pi}{12}$ to degrees.",
+   "An arc of 14 cm lies on a circle with radius 4 cm. Find its angle in radians and the area of its slice.",
+   "The minute hand of a clock is 12 cm long. How far does its tip move in 25 minutes, and how large an area does the hand sweep over?"
+  ]
+ },
+ "unit-circle": {
+  "when": "You need the exact sine, cosine or tangent of an angle that fits in no right triangle: more than $90^\\circ$, negative, or more than a full turn.",
+  "eq": [
+   "$(x,y)=(\\cos\\theta,\\sin\\theta)$",
+   "$x^2+y^2=1$",
+   "$\\tan\\theta=\\frac yx$"
+  ],
+  "say": "On a circle with radius one, the cosine of the angle is how far across the point is, and the sine is how far up it is.",
+  "reason": "Put a right triangle with hypotenuse 1 into the circle, with its angle $\\theta$ at the center. Cosine is then the leg along the ground divided by 1, and sine is the upright leg divided by 1, so the corner on the circle is $(\\cos\\theta,\\sin\\theta)$. Past $90^\\circ$ no right triangle holds the angle, but the point on the circle is still there. So we let its coordinates be the meaning of cosine and sine, and for small angles both meanings agree.",
+  "steps": [
+   "Start at the far right, at $(1,0)$, because that is where the angle 0 is. Turn counterclockwise for a positive angle and clockwise for a negative one.",
+   "Add or take away full turns of $2\\pi$ until the angle is between 0 and $2\\pi$. A full turn brings you back to the same point, so nothing changes.",
+   "See in which quarter the point lies, and write down the signs: right is $+$ for cosine, up is $+$ for sine.",
+   "Find the sharp angle between the radius and the horizontal axis, called the reference angle. It gives a small right triangle that you know, and its legs are the sizes of cosine and sine. If the point is on an axis, there is no triangle, and you read its coordinates directly.",
+   "Put the size from step 4 and the sign from step 3 together. If you know only one coordinate, $x^2+y^2=1$ gives the size of the other. If you want the tangent, divide $y$ by $x$. Where $x=0$ there is no tangent."
+  ],
+  "symbols": [
+   [
+    "$x$",
+    "Here $x$ is how far across the point is, so $x=\\cos\\theta$. When you draw the graph of $\\sin x$, the $x$ is the angle itself.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$y$",
+    "How far up the point is, $y=\\sin\\theta$. Below the center it is negative.",
+    "Steps 3 to 5"
+   ],
+   [
+    "$\\theta$",
+    "The angle you have turned, starting from the far right.",
+    "Steps 1 and 2"
+   ]
+  ],
+  "example": {
+   "q": "Find the exact value of $\\sin\\frac{19\\pi}{6}$.",
+   "lines": [
+    [
+     "$\\frac{19\\pi}{6}-2\\pi=\\frac{7\\pi}{6}$",
+     "One full turn is $\\frac{12\\pi}{6}$. Taking it away leads to the same point."
+    ],
+    [
+     "$\\frac{7\\pi}{6}=\\pi+\\frac{\\pi}{6}$",
+     "This is half a turn and a little more, so the point is at the lower left. Its sine is negative."
+    ],
+    [
+     "$\\sin\\frac{\\pi}{6}=\\frac12$",
+     "The reference angle is $\\frac{\\pi}{6}$, and it gives the size."
+    ],
+    [
+     "$\\sin\\frac{19\\pi}{6}=-\\frac12$",
+     "The size and the sign together."
+    ]
+   ],
+   "check": "The whole point is $\\left(-\\frac{\\sqrt3}{2},-\\frac12\\right)$, and $\\frac34+\\frac14=1$, so it does lie on the circle."
+  },
+  "slip": "Keeping the size from the reference angle and forgetting the sign, in step 5. Look at the point once more: left of the center the cosine has to be negative, below the center the sine has to be.",
+  "which": {
+   "q": "A dot is painted on the edge of a wheel with radius 1, at the far right. The wheel turns $300^\\circ$ counterclockwise. Exactly how far above or below the center is the dot now?",
+   "not": [
+    "radians",
+    "inverse-trig"
+   ],
+   "because": "The angle is given and the height of the point is asked, and on a circle with radius 1 that height is the sine. Arc length would be how far the dot traveled along the edge. Inverse functions go the other way, from a height back to an angle."
+  },
+  "paper": [
+   "Find $\\cos\\frac{5\\pi}{6}$ and $\\sin\\frac{5\\pi}{6}$ exactly.",
+   "Find the exact value of $\\tan\\left(-\\frac{9\\pi}{4}\\right)$.",
+   "The angle $\\theta$ ends in the upper left quarter and $\\sin\\theta=\\frac{8}{17}$. Find $\\cos\\theta$, $\\tan\\theta$ and $\\sin(\\theta+\\pi)$."
+  ]
+ },
+ "trig-graphs": {
+  "when": "Something swings evenly between a top and a bottom and repeats: tides, a big wheel, daylight. Or you have to draw or read a formula like $3\\sin(2x-\\pi)+1$.",
+  "eq": [
+   "$y=A\\sin(B(x-C))+D,\\quad B>0$",
+   "$\\text{period}=\\frac{2\\pi}{B}$",
+   "$\\text{top}=D+|A|,\\quad\\text{bottom}=D-|A|$"
+  ],
+  "say": "A wave is told by four numbers: how far it swings, how fast it repeats, where it starts, and how high its middle is.",
+  "reason": "One wave is finished when the inside of sine has grown by $2\\pi$, because then the point on the circle is back where it began. The inside $B(x-C)$ grows $B$ times as fast as $x$, so $x$ needs only $\\frac{2\\pi}{B}$ for one wave. At $x=C$ the inside is 0, so the wave starts there. $A$ and $D$ act after the sine, on the height: $A$ stretches it, and $D$ lifts it.",
+  "steps": [
+   "Write the inside as $B(x-C)$ by taking $B$ out as a factor. Only then can you read off where the wave starts.",
+   "Draw the middle line $y=D$. Sine swings the same distance above and below 0, so the wave does the same around $D$.",
+   "Mark the top $D+|A|$ and the bottom $D-|A|$, because sine never leaves the stretch from $-1$ to 1.",
+   "Find the period $\\frac{2\\pi}{B}$. For tangent it is $\\frac{\\pi}{B}$: after half a turn both coordinates change sign, and their fraction is the same again.",
+   "Start at $x=C$ and cut one period into four equal parts. Sine goes middle, top, middle, bottom, middle. Cosine starts at the top. If $A$ is negative, top and bottom swap.",
+   "To build a formula from a story, go the other way: $D$ is halfway between top and bottom, $|A|$ is the distance from $D$ to the top, and $B=\\frac{2\\pi}{\\text{period}}$. Then choose sine or cosine by where the wave is at a time you know."
+  ],
+  "symbols": [
+   [
+    "$C$",
+    "Here it is the shift, the place where the wave starts. In calculus the same letter is the constant after an integral.",
+    "Steps 1 and 5"
+   ],
+   [
+    "$B$",
+    "How many times as fast the inside grows as $x$. A bigger $B$ makes a shorter wave.",
+    "Steps 1 and 4"
+   ],
+   [
+    "$A$",
+    "The stretch. Its size $|A|$ is the amplitude, the distance from the middle to the top.",
+    "Step 3"
+   ],
+   [
+    "$D$",
+    "The height of the middle line.",
+    "Step 2"
+   ],
+   [
+    "$x$",
+    "Here it is the angle or the time that runs to the right. On the unit circle it was how far across the point is.",
+    "Everywhere"
+   ]
+  ],
+  "example": {
+   "q": "Find the middle, the top, the bottom and one full wave of $y=3\\sin(2x-\\pi)+1$.",
+   "lines": [
+    [
+     "$y=3\\sin\\left(2\\left(x-\\frac{\\pi}{2}\\right)\\right)+1$",
+     "The 2 is taken out as a factor, and $\\pi$ divided by 2 is $\\frac{\\pi}{2}$."
+    ],
+    [
+     "$\\text{middle: }y=1$",
+     "The $+1$ acts after the sine and lifts everything."
+    ],
+    [
+     "$\\text{top }4,\\ \\text{bottom }-2$",
+     "The sine is between $-1$ and 1, so the wave goes 3 up and 3 down from the middle."
+    ],
+    [
+     "$\\text{period}=\\frac{2\\pi}{2}=\\pi$",
+     "The inside grows twice as fast as $x$, so one wave needs half the width."
+    ],
+    [
+     "$\\text{one wave: from }\\frac{\\pi}{2}\\text{ to }\\frac{3\\pi}{2}$",
+     "The inside is 0 at $\\frac{\\pi}{2}$, and one period later the wave is finished."
+    ]
+   ],
+   "check": "A quarter of the period after the start, at $x=\\frac{3\\pi}{4}$, the wave should be at its top: $3\\sin\\left(\\frac{3\\pi}{2}-\\pi\\right)+1=3\\cdot1+1=4$."
+  },
+  "slip": "Reading the shift of $\\sin(2x-\\pi)$ as $\\pi$, in step 1. Put your shift into the inside: at the start of the wave the inside has to be 0, and $2\\pi-\\pi$ is not.",
+  "which": {
+   "q": "The water in a harbor is deepest, 8 m, at 3 o'clock, and lowest, 2 m, at 9 o'clock. It goes on swinging evenly like that, day and night. Write a formula for its depth $t$ hours after midnight.",
+   "not": [
+    "trig-equations",
+    "inverse-trig"
+   ],
+   "because": "You are asked for the whole wave, and the story gives you its top, its bottom and half of its period. A trigonometric equation would start from the formula and ask when a certain depth is reached. An inverse function turns one height back into one angle, and it doesn't swing at all."
+  },
+  "paper": [
+   "Find the middle line, the amplitude and the period of $y=4\\cos\\left(\\frac x2\\right)-1$.",
+   "Draw one full wave of $y=-2\\sin\\left(3x+\\frac{\\pi}{2}\\right)$ and mark where it starts, its top, its bottom and where it ends.",
+   "A big wheel is 40 m across, its lowest point is 2 m above the ground, and one turn takes 8 minutes. You get on at the bottom at $t=0$. Write your height as a function of $t$ and draw two turns."
+  ]
+ },
+ "trig-identities": {
+  "when": "The problem says simplify, or show that two sides are equal, for every angle. Or you need the sine of a sum or a double angle such as $2\\theta$.",
+  "eq": [
+   "$\\sin^2\\theta+\\cos^2\\theta=1$",
+   "$1+\\tan^2\\theta=\\sec^2\\theta\\quad(\\cos\\theta\\ne0)$",
+   "$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$",
+   "$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$"
+  ],
+  "say": "The square of the sine and the square of the cosine of the same angle always add up to one.",
+  "reason": "The point $(\\cos\\theta,\\sin\\theta)$ is at distance 1 from the center, and Pythagoras turns that into the first line. Where $\\cos\\theta$ isn't 0, divide it by $\\cos^2\\theta$ and you have the second. For the sums, turn the whole plane by $\\alpha$: $(1,0)$ goes to $(\\cos\\alpha,\\sin\\alpha)$ and $(0,1)$ goes to $(-\\sin\\alpha,\\cos\\alpha)$. The point at angle $\\beta$ is $\\cos\\beta$ of the first and $\\sin\\beta$ of the second. The turn moves the whole picture without changing its shape, so this stays true for the turned points. The point now stands at angle $\\alpha+\\beta$, and its coordinates are the last two lines.",
+  "steps": [
+   "Pick the side that looks more complicated and work only on that one. You can't move things across the equals sign, because that they are equal is what you still have to show.",
+   "Look at the angles. If one side has $2\\theta$ and the other $\\theta$, use $2\\theta=\\theta+\\theta$ in the sum formulas first, because terms with different angles can't cancel.",
+   "Write tangent, secant and the others with sine and cosine. With only two functions left, more things can meet.",
+   "Put fractions over one bottom, and factor. Look for $\\sin^2\\theta+\\cos^2\\theta$ or $1-\\cos^2\\theta$, because those can be swapped for something shorter.",
+   "Cancel, and stop when you have reached the other side. The identity holds for every angle at which no bottom is 0."
+  ],
+  "symbols": [
+   [
+    "$\\sin^2\\theta$",
+    "The sine first, then the square: $(\\sin\\theta)^2$. But in $\\sin^{-1}x$ the $-1$ is no power, it marks the inverse function.",
+    "Step 4"
+   ],
+   [
+    "$\\alpha,\\ \\beta$",
+    "Any two angles. They may be the same, and then you get the formulas for $2\\theta$.",
+    "Step 2"
+   ],
+   [
+    "$\\sec\\theta$",
+    "The secant, a short name for $\\frac{1}{\\cos\\theta}$.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Show that $\\frac{\\sin\\theta}{1+\\cos\\theta}+\\frac{1+\\cos\\theta}{\\sin\\theta}=\\frac{2}{\\sin\\theta}$ wherever no bottom is 0.",
+   "lines": [
+    [
+     "$\\frac{\\sin^2\\theta+(1+\\cos\\theta)^2}{\\sin\\theta(1+\\cos\\theta)}$",
+     "The left side over one common bottom."
+    ],
+    [
+     "$\\frac{\\sin^2\\theta+1+2\\cos\\theta+\\cos^2\\theta}{\\sin\\theta(1+\\cos\\theta)}$",
+     "The square is multiplied out, so that $\\cos^2\\theta$ can be seen."
+    ],
+    [
+     "$\\frac{2+2\\cos\\theta}{\\sin\\theta(1+\\cos\\theta)}$",
+     "$\\sin^2\\theta+\\cos^2\\theta$ is 1, and with the other 1 it makes 2."
+    ],
+    [
+     "$\\frac{2(1+\\cos\\theta)}{\\sin\\theta(1+\\cos\\theta)}$",
+     "The 2 is taken out as a factor."
+    ],
+    [
+     "$\\frac{2}{\\sin\\theta}$",
+     "$1+\\cos\\theta$ cancels, because it isn't 0 here. This is the right side."
+    ]
+   ],
+   "check": "Try one angle. At $\\theta=\\frac{\\pi}{2}$ the left side is $\\frac11+\\frac11=2$ and the right side is $\\frac21=2$. One angle can't prove it, but it would show a mistake."
+  },
+  "slip": "Writing $\\sin(\\alpha+\\beta)$ as $\\sin\\alpha+\\sin\\beta$, in step 2. Test it with $90^\\circ$ and $90^\\circ$: $\\sin180^\\circ$ is 0, but $1+1$ is 2.",
+  "which": {
+   "q": "Someone claims that $\\cos^4\\theta-\\sin^4\\theta$ and $\\cos(2\\theta)$ have the same value for every angle $\\theta$. Prove it.",
+   "not": [
+    "trig-equations",
+    "trig-graphs"
+   ],
+   "because": "The words every angle say that you must turn one side into the other. A trigonometric equation is true only for some angles, and you would look for those. Two graphs that look the same are a good hint, but a picture is no proof."
+  },
+  "paper": [
+   "Simplify $\\tan\\theta\\cdot\\cos\\theta$, and say for which angles your step isn't allowed.",
+   "Find the exact value of $\\sin75^\\circ$ by writing $75^\\circ$ as a sum of two angles you know.",
+   "Show that $\\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta}=\\cos(2\\theta)$ wherever $\\cos\\theta$ isn't 0."
+  ]
+ },
+ "inverse-trig": {
+  "when": "You know a sine, cosine or tangent and want one angle that has it. You see $\\arcsin$, $\\cos^{-1}$ or something like $\\sin(\\arctan x)$.",
+  "eq": [
+   "$\\theta=\\arcsin x\\iff\\sin\\theta=x,\\ -\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2}$",
+   "$\\theta=\\arccos x\\iff\\cos\\theta=x,\\ 0\\le\\theta\\le\\pi$",
+   "$\\theta=\\arctan x\\iff\\tan\\theta=x,\\ -\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$"
+  ],
+  "say": "The arcsine of a number is the one angle, between minus a quarter turn and a quarter turn, whose sine is that number.",
+  "reason": "You can undo a function only if every output comes from one input, and the waves reach each height again and again. So we keep one stretch where every height is reached exactly once. Sine climbs from $-1$ to 1 between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$, cosine falls from 1 to $-1$ between 0 and $\\pi$, and tangent runs through all numbers between its gaps at $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$. Which stretch to keep is an agreement, and calculators follow it too.",
+  "steps": [
+   "Read it as a question: which angle has this sine? It helps, because it tells you that the answer is an angle.",
+   "Check that the number is possible. $\\arcsin$ and $\\arccos$ take only numbers from $-1$ to 1, because sine and cosine never go further.",
+   "Write down the stretch the answer must lie in. Many angles have this sine, and only one of them is in the stretch.",
+   "Find that angle on the unit circle. If it is no angle you know, leave it as $\\arcsin x$ or use a calculator.",
+   "If another function stands around it, call the angle $\\theta$. A right triangle or $\\sin^2\\theta+\\cos^2\\theta=1$ gives the size of the other function, and the stretch gives its sign."
+  ],
+  "symbols": [
+   [
+    "$\\sin^{-1}x$",
+    "The same as $\\arcsin x$: the angle whose sine is $x$. It is not $\\frac{1}{\\sin x}$, though $\\sin^2x$ is a real power.",
+    "Step 1"
+   ],
+   [
+    "$x$",
+    "Here $x$ is a ratio, the value of a sine, cosine or tangent. In $\\sin x$ it was the angle.",
+    "Step 2"
+   ],
+   [
+    "$\\theta$",
+    "The angle that comes out. It has to lie in the stretch.",
+    "Steps 3 to 5"
+   ]
+  ],
+  "example": {
+   "q": "Find the exact value of $\\sin\\left(\\arccos\\left(-\\frac35\\right)\\right)$.",
+   "lines": [
+    [
+     "$\\theta=\\arccos\\left(-\\frac35\\right)$",
+     "The angle gets a name, so that you can talk about it."
+    ],
+    [
+     "$\\cos\\theta=-\\frac35,\\quad 0\\le\\theta\\le\\pi$",
+     "This is what arccosine means, together with its stretch."
+    ],
+    [
+     "$\\sin^2\\theta=1-\\frac{9}{25}=\\frac{16}{25}$",
+     "From $\\sin^2\\theta+\\cos^2\\theta=1$."
+    ],
+    [
+     "$\\sin\\theta=\\frac45$",
+     "Between 0 and $\\pi$ the point is never below the center, so the sine isn't $-\\frac45$."
+    ]
+   ],
+   "check": "The point $\\left(-\\frac35,\\frac45\\right)$ is on the circle, because $\\frac{9}{25}+\\frac{16}{25}=1$, and it is at the upper left, where angles between 0 and $\\pi$ can be."
+  },
+  "slip": "Letting the function and its inverse cancel without looking at the stretch, in step 3. $\\arccos\\left(\\cos\\frac{4\\pi}{3}\\right)$ is not $\\frac{4\\pi}{3}$, because that is more than $\\pi$. The angle in the stretch with the same cosine is $\\frac{2\\pi}{3}$.",
+  "which": {
+   "q": "A camera stands on the ground 20 m from the place where a balloon goes straight up. Write the angle at which the camera must look up as a function of the height $h$ of the balloon.",
+   "not": [
+    "trig-equations",
+    "trig-graphs"
+   ],
+   "because": "The tangent $\\frac{h}{20}$ is known and one angle is asked, so the angle is $\\arctan\\frac{h}{20}$. A trigonometric equation would want all angles with that tangent, and a camera needs just one. A wave would repeat, but this angle only grows as the balloon rises."
+  },
+  "paper": [
+   "Find $\\arccos\\left(-\\frac12\\right)$ and $\\arctan(-1)$ exactly.",
+   "Find the exact value of $\\tan\\left(\\arcsin\\frac{5}{13}\\right)$.",
+   "Write $\\cos(\\arctan x)$ without any trigonometric function, and say for which $x$ it holds."
+  ]
+ },
+ "trig-equations": {
+  "when": "The unknown is inside a sine, cosine or tangent, the equation is true only for some angles, and you want all of them, often between 0 and $2\\pi$.",
+  "eq": [
+   "$\\sin x=c:\\quad x=\\arcsin c+2\\pi k\\ \\text{ or }\\ x=\\pi-\\arcsin c+2\\pi k$",
+   "$\\cos x=c:\\quad x=\\pm\\arccos c+2\\pi k$",
+   "$\\tan x=c:\\quad x=\\arctan c+\\pi k$"
+  ],
+  "say": "Find one angle, use the symmetry of the circle to find its partner, and then add all the full turns.",
+  "reason": "The sine is the height of a point, and a height line usually cuts the circle in two points, mirror images left and right: $x$ and $\\pi-x$. The cosine is how far across the point is, so its two points are mirror images up and down: $x$ and $-x$. A full turn $2\\pi$ leads back to the same point, so it can be added as often as you like. The tangent is already the same after half a turn, because both coordinates change sign and their fraction doesn't.",
+  "steps": [
+   "Use identities until only one function of one angle is left. Then you have an ordinary equation whose unknown is, for example, $\\sin x$.",
+   "Bring everything to one side and factor. Don't divide by something that could be 0, because you would throw those solutions away.",
+   "Set each factor equal to 0. Cross out what can't be: no angle has a sine or cosine beyond 1 or below $-1$.",
+   "For each value that is left, find both angles on the circle. A calculator shows only one of them.",
+   "Add $2\\pi k$, or $\\pi k$ for a tangent, and keep the angles in the stretch you were given. If the inside is $3x$, add the turns before you divide by 3, because it is the inside that goes around the circle."
+  ],
+  "symbols": [
+   [
+    "$x$",
+    "Here $x$ is the unknown angle, not the coordinate $\\cos\\theta$ from the unit circle.",
+    "Everywhere"
+   ],
+   [
+    "$k$",
+    "Any whole number: 0, 1, $-1$, 2 and so on. It counts full turns, and each $k$ gives another solution.",
+    "Step 5"
+   ],
+   [
+    "$c$",
+    "The number that the sine, cosine or tangent has to be. For sine and cosine it must lie from $-1$ to 1.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Solve $\\cos(2x)=\\sin x$ for $0\\le x < 2\\pi$.",
+   "lines": [
+    [
+     "$1-2\\sin^2x=\\sin x$",
+     "$\\cos(2x)=\\cos^2x-\\sin^2x$, and with $\\cos^2x=1-\\sin^2x$ only sine is left."
+    ],
+    [
+     "$2\\sin^2x+\\sin x-1=0$",
+     "Everything on one side. It is a quadratic whose unknown is $\\sin x$."
+    ],
+    [
+     "$(2\\sin x-1)(\\sin x+1)=0$",
+     "It is factored. A product is 0 only if one of its factors is."
+    ],
+    [
+     "$\\sin x=\\frac12\\ \\text{ or }\\ \\sin x=-1$",
+     "Each factor is set equal to 0. Both values are possible."
+    ],
+    [
+     "$x=\\frac{\\pi}{6},\\ \\frac{5\\pi}{6},\\ \\frac{3\\pi}{2}$",
+     "The height $\\frac12$ belongs to two points, and the height $-1$ only to the lowest one."
+    ]
+   ],
+   "check": "Put them into the first line. At $\\frac{\\pi}{6}$: $\\cos\\frac{\\pi}{3}=\\frac12=\\sin\\frac{\\pi}{6}$. At $\\frac{5\\pi}{6}$: $\\cos\\frac{5\\pi}{3}=\\frac12$. At $\\frac{3\\pi}{2}$: $\\cos3\\pi=-1$. All three fit."
+  },
+  "slip": "Stopping at the one angle the calculator gives, in step 4. Draw the circle with a line at your height, or straight up for a cosine, and count where it cuts.",
+  "which": {
+   "q": "After $t$ seconds a point on a wheel is $5+4\\cos\\left(\\frac{\\pi t}{6}\\right)$ meters above the ground. At which times in the first minute is it exactly 7 m high?",
+   "not": [
+    "trig-graphs",
+    "inverse-trig"
+   ],
+   "because": "The formula and the height are given, and all fitting times are asked, so you solve $\\cos\\left(\\frac{\\pi t}{6}\\right)=\\frac12$. The topic of graphs would build or describe the wave, and here you already have it. The inverse cosine alone gives one time, but the wheel comes by the same height again and again."
+  },
+  "paper": [
+   "Solve $2\\cos x+1=0$ for $0\\le x < 2\\pi$.",
+   "Solve $\\sin(2x)=\\sqrt3\\cos x$ for $0\\le x < 2\\pi$.",
+   "Find all solutions of $2\\sin^2(3x)-3\\sin(3x)+1=0$, and list those from 0 up to $\\pi$."
+  ]
+ },
+ "triangle-laws": {
+  "when": "A triangle has no right angle, or you aren't told of one, and you know three facts about it with at least one side among them.",
+  "eq": [
+   "$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}$",
+   "$c^2=a^2+b^2-2ab\\cos C$"
+  ],
+  "say": "In any triangle, a side divided by the sine of the angle across from it gives the same number for all three sides.",
+  "reason": "Draw the height from corner $C$ down to side $c$. From the left it is $b\\sin A$, from the right it is $a\\sin B$, and it is the same height, so $b\\sin A=a\\sin B$. Divide by $\\sin A\\sin B$, do the same with another height, and you have the law of sines. It also holds when the height falls outside the triangle, because $\\sin(180^\\circ-A)=\\sin A$. For the other law, put corner $C$ at $(0,0)$ and side $a$ along the axis to $(a,0)$. The corner $A$ is then at $(b\\cos C,b\\sin C)$, and Pythagoras gives the squared distance $(b\\cos C-a)^2+(b\\sin C)^2$, which is $a^2+b^2-2ab\\cos C$.",
+  "steps": [
+   "Draw the triangle and give each side the small letter of the angle across from it. Both laws are about these pairs.",
+   "Look for a complete pair: a side and the angle across from it, both known. If two angles are known, the third is what is missing to $180^\\circ$.",
+   "With a complete pair use the law of sines, because then one fraction is fully known. Without one, use the law of cosines, which works from two sides and the angle between them, or from all three sides.",
+   "Solve for what you want. To get an angle from its sine or cosine, use $\\sin^{-1}$ or $\\cos^{-1}$ on the calculator. If you find an angle from its sine, also try $180^\\circ$ minus that angle. Both have the same sine, and sometimes both fit.",
+   "Check that the angles add up to $180^\\circ$ and that the longest side faces the largest angle."
+  ],
+  "symbols": [
+   [
+    "$a,\\ A$",
+    "Small $a$ is a length, capital $A$ is the angle across from it. Mixing them up breaks both laws.",
+    "Step 1"
+   ],
+   [
+    "$C$",
+    "In the law of cosines it is the angle between the sides $a$ and $b$, across from $c$. It has nothing to do with the constant $C$ of an integral.",
+    "Step 3"
+   ],
+   [
+    "$c$",
+    "In the law of cosines it is the side across from $C$. It doesn't have to be the longest side, as it is in Pythagoras.",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Two sides of a triangle are 7 and 8, and the angle between them is $120^\\circ$. How long is the third side?",
+   "lines": [
+    [
+     "$c^2=7^2+8^2-2\\cdot7\\cdot8\\cdot\\cos120^\\circ$",
+     "There is no complete pair, but the angle between two known sides is given. So it is the law of cosines."
+    ],
+    [
+     "$c^2=49+64-112\\cdot\\left(-\\frac12\\right)$",
+     "$\\cos120^\\circ=-\\frac12$, because the point at $120^\\circ$ is left of the center."
+    ],
+    [
+     "$c^2=113+56=169$",
+     "Minus times minus gives plus, so the wide angle makes the side longer."
+    ],
+    [
+     "$c=13$",
+     "A length is positive, so only the positive root counts."
+    ]
+   ],
+   "check": "13 faces the largest angle and is the longest side. It is also shorter than $7+8=15$, as it has to be. With a right angle it would be $\\sqrt{113}\\approx10.6$, and a wider angle must give more."
+  },
+  "slip": "Forgetting the second angle when you find an angle from its sine, in step 4. If $\\sin B=0.8$, then $B$ is about $53^\\circ$ or about $127^\\circ$. Add the known angle to both: if the sum stays under $180^\\circ$ for both, there are two triangles.",
+  "which": {
+   "q": "Two boats leave the same harbor in straight lines. The angle between their paths is $50^\\circ$. One has gone 12 km, the other 9 km. How far apart are they?",
+   "not": [
+    "right-triangles",
+    "radians"
+   ],
+   "because": "The boats and the harbor make a triangle with two known sides and the angle between them, and nothing says that there is a right angle. So sine as opposite over hypotenuse doesn't fit the triangle as it is. An arc doesn't fit either: the boats are at different distances from the harbor, and how far apart means straight across."
+  },
+  "paper": [
+   "In a triangle $A=40^\\circ$, $B=75^\\circ$ and $a=10$. Find $b$.",
+   "The sides of a triangle are 5, 6 and 7. Find its largest angle.",
+   "In a triangle $A=40^\\circ$, $a=8$ and $b=10$. Find every triangle that fits, with its third side."
+  ]
+ },
+ "polar": {
+  "when": "A place is told by a distance and a direction from one center. Or a curve goes around a center, or an equation holds $x^2+y^2$.",
+  "eq": [
+   "$x=r\\cos\\theta,\\quad y=r\\sin\\theta$",
+   "$r^2=x^2+y^2$",
+   "$\\tan\\theta=\\frac yx\\quad(x\\ne0)$"
+  ],
+  "say": "Turn to face the direction, then walk the distance, and the cosine and sine of the angle tell how far across and how far up you got.",
+  "reason": "At distance 1 from the center, the point in direction $\\theta$ is $(\\cos\\theta,\\sin\\theta)$. That is the unit circle. Going $r$ times as far in the same direction multiplies both coordinates by $r$. And $x^2+y^2=r^2(\\cos^2\\theta+\\sin^2\\theta)=r^2$, so $r$ really is the distance.",
+  "steps": [
+   "Decide which way you translate: from $r$ and $\\theta$ to $x$ and $y$, or back. To $x$ and $y$ you only put numbers in.",
+   "The other way, find $r=\\sqrt{x^2+y^2}$ first. It is the distance from the center.",
+   "Find $\\theta$ from $\\tan\\theta=\\frac yx$, and look at which quarter the point is in. Two opposite points have the same fraction, so the tangent alone can't decide.",
+   "For an equation, look for $r\\cos\\theta$, $r\\sin\\theta$ and $r^2$ and swap them for $x$, $y$ and $x^2+y^2$. If they aren't there, multiplying both sides by $r$ may make them. That can add only the center, so check whether the center was on the curve.",
+   "To draw a curve, let $\\theta$ turn and follow $r$. Where $r$ is negative, walk backward from the direction you face."
+  ],
+  "symbols": [
+   [
+    "$r$",
+    "How far you walk in the direction $\\theta$. It may be negative, and then you walk backward. In a series, $r$ will be a ratio instead.",
+    "Steps 2, 4 and 5"
+   ],
+   [
+    "$\\theta$",
+    "The direction, turned from the positive $x$ axis. It isn't unique: $\\theta+2\\pi$ is the same direction.",
+    "Steps 3 and 5"
+   ],
+   [
+    "$x$",
+    "How far across the point is. It isn't an angle here, as it is in $\\sin x$.",
+    "Steps 1 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Which curve is $r=4\\cos\\theta$?",
+   "lines": [
+    [
+     "$r^2=4r\\cos\\theta$",
+     "Both sides times $r$, to make pieces you can translate. The center was on the curve already, at $\\theta=\\frac{\\pi}{2}$, so no new point comes in."
+    ],
+    [
+     "$x^2+y^2=4x$",
+     "$r^2$ is $x^2+y^2$, and $r\\cos\\theta$ is $x$."
+    ],
+    [
+     "$x^2-4x+4+y^2=4$",
+     "The $4x$ is on the left, and 4 is added on both sides to complete the square."
+    ],
+    [
+     "$(x-2)^2+y^2=4$",
+     "It is a circle with center $(2,0)$ and radius 2."
+    ]
+   ],
+   "check": "At $\\theta=0$ the formula gives $r=4$, the point $(4,0)$, and $(4-2)^2+0^2=4$ fits the circle."
+  },
+  "slip": "Trusting the calculator's $\\arctan$ for a point on the left side, in step 3. For $(-1,1)$ it says $-\\frac{\\pi}{4}$, which points to the lower right. The point is at the upper left, so add half a turn: $\\frac{3\\pi}{4}$.",
+  "which": {
+   "q": "From a lighthouse a boat is seen 5 km away, in the direction $150^\\circ$ counterclockwise from east. How far west and how far north of the lighthouse is it?",
+   "not": [
+    "triangle-laws",
+    "radians"
+   ],
+   "because": "A distance and a direction from one center are given, and you want across and up: $5\\cos150^\\circ$ and $5\\sin150^\\circ$. The laws for triangles need three facts about a triangle, and here is only one point seen from one place. Arc length would be the way along a circle, and nobody moves along one."
+  },
+  "paper": [
+   "Find $x$ and $y$ for the point with $r=6$ and $\\theta=\\frac{5\\pi}{4}$.",
+   "Give the point $(-\\sqrt3,1)$ in polar coordinates in two ways, once with a positive and once with a negative $r$.",
+   "Draw $r=1+2\\cos\\theta$, and find the angles at which it goes through the center."
+  ]
+ },
+ "complex-polar": {
+  "when": "Complex numbers are multiplied many times, as in $(1-i)^6$, or you want every solution of something like $z^4=-16$. Also when something has to be turned in the plane.",
+  "eq": [
+   "$z=r(\\cos\\theta+i\\sin\\theta)$",
+   "$z_1z_2=r_1r_2\\left(\\cos(\\theta_1+\\theta_2)+i\\sin(\\theta_1+\\theta_2)\\right)$",
+   "$z^n=r^n\\left(\\cos(n\\theta)+i\\sin(n\\theta)\\right)$"
+  ],
+  "say": "To multiply two complex numbers, multiply their lengths and add their angles.",
+  "reason": "Multiply out $(\\cos\\alpha+i\\sin\\alpha)(\\cos\\beta+i\\sin\\beta)$ and use $i^2=-1$. The real part is $\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$, which is $\\cos(\\alpha+\\beta)$, and the part with $i$ is $\\sin(\\alpha+\\beta)$. So the angles add. The lengths are ordinary numbers in front, so they multiply, and a power is the same thing done $n$ times.",
+  "steps": [
+   "Draw $z=a+bi$ as the point $(a,b)$. Then you can see its angle and won't pick the wrong quarter.",
+   "Find the length $r=\\sqrt{a^2+b^2}$ and the angle $\\theta$. These two are what multiplying acts on.",
+   "For a power, raise the length to $n$ and multiply the angle by $n$, because each factor stretches by $r$ and turns by $\\theta$ once more.",
+   "For $n$th roots, take the $n$th root of the length and divide the angle by $n$. Then keep adding $\\frac{2\\pi}{n}$ until you have $n$ roots. The angles $\\theta$, $\\theta+2\\pi$, $\\theta+4\\pi$ mean the same number, but divided by $n$ they become different angles.",
+   "Go back to $a+bi$ with $a=r\\cos\\theta$ and $b=r\\sin\\theta$, if that form is asked."
+  ],
+  "symbols": [
+   [
+    "$i$",
+    "The number with $i^2=-1$. Multiplying by it is a quarter turn. In sums with $\\sum$ the letter $i$ often just counts.",
+    "Steps 1 and 5"
+   ],
+   [
+    "$r$",
+    "The length of $z$, its distance from 0. Here it is never negative.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$\\theta$",
+    "The angle of $z$. Adding $2\\pi$ gives the same number, and that is where the extra roots come from.",
+    "Steps 2 to 4"
+   ],
+   [
+    "$n$",
+    "The whole number that says how many equal factors there are, or which root you take.",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Work out $(\\sqrt3+i)^5$.",
+   "lines": [
+    [
+     "$r=\\sqrt{3+1}=2$",
+     "The length of the point $(\\sqrt3,1)$, by Pythagoras."
+    ],
+    [
+     "$\\theta=\\frac{\\pi}{6}$",
+     "The point is at the upper right, and $\\sin\\theta=\\frac12$."
+    ],
+    [
+     "$z^5=2^5\\left(\\cos\\frac{5\\pi}{6}+i\\sin\\frac{5\\pi}{6}\\right)$",
+     "Five factors: the length is multiplied five times, and the angle is added five times."
+    ],
+    [
+     "$z^5=32\\left(-\\frac{\\sqrt3}{2}+\\frac12i\\right)$",
+     "The values at $\\frac{5\\pi}{6}$, a point at the upper left."
+    ],
+    [
+     "$z^5=-16\\sqrt3+16i$",
+     "32 is multiplied into both parts."
+    ]
+   ],
+   "check": "The length of the answer must be 32: $(16\\sqrt3)^2+16^2=768+256=1024=32^2$."
+  },
+  "slip": "Finding only one root, in step 4. $z^3=8$ has the root 2, but also two more at $120^\\circ$ and $240^\\circ$. Count them: there must be as many as the exponent, evenly spread around a circle.",
+  "which": {
+   "q": "Find every number $z$, real or not, with $z^3=-8i$.",
+   "not": [
+    "trig-equations",
+    "polar"
+   ],
+   "because": "Three equal factors are multiplied, so its length is cubed and its angle is tripled, and you go back from there. A trigonometric equation also has many answers, but there the unknown is an angle inside a sine or cosine. Polar coordinates alone name the point $-8i$, but they don't say what multiplying does."
+  },
+  "paper": [
+   "Write $-2+2i$ with its length and its angle.",
+   "Work out $(1-i)^6$ and give it as $a+bi$.",
+   "Find all four solutions of $z^4=-16$, write them as $a+bi$, and draw them."
+  ]
+ }
+}

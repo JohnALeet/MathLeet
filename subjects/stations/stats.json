@@ -1,0 +1,780 @@
+{
+ "describing-data": {
+  "when": "You have a list of measured numbers and want to say in one or two numbers what is typical and how spread out they are. Words like “typical”, “average”, “spread” or “outlier” point here.",
+  "eq": [
+   "$\\bar x=\\frac{x_1+\\dots+x_n}n$",
+   "$\\sigma=\\sqrt{\\frac{(x_1-\\bar x)^2+\\dots+(x_n-\\bar x)^2}n}$"
+  ],
+  "say": "The mean is the balance point of the data, and the standard deviation is about how far a value usually lies from it.",
+  "reason": "Sharing the total equally gives everybody the mean, so what some values have above it, others lack below it. That is why the plain distances from the mean always add up to 0 and can't measure spread. Squaring makes every distance count as positive. The square root at the end undoes the squaring of the units, so minutes stay minutes.",
+  "steps": [
+   "Put the numbers in order. The median, the middle value, can only be read from a sorted list. With an even count, take the mean of the two middle values.",
+   "Add them up and divide by how many there are. That is the mean $\\bar x$, and every distance is measured from it.",
+   "Subtract the mean from each value and square the result, so that distances above and below can't cancel.",
+   "Take the mean of the squares. That is the variance.",
+   "Take the square root, to get back to the units of the data. That is the standard deviation.",
+   "Compare mean and median. If they are far apart, a few extreme values are pulling the mean, and the median says better what is typical."
+  ],
+  "symbols": [
+   [
+    "$\\sigma$",
+    "The standard deviation of the list itself, so you divide by $n$",
+    "When these numbers are everything you want to describe"
+   ],
+   [
+    "$s$",
+    "The standard deviation estimated for a larger group from a sample. Here you divide by $n-1$, because distances from the sample's own mean come out a little too small",
+    "When the list is only a sample"
+   ],
+   [
+    "$\\bar x$",
+    "The mean of the numbers you have. The mean of the whole group is called $\\mu$",
+    "In step 2, and in every distance after it"
+   ],
+   [
+    "$n$",
+    "How many numbers there are",
+    "Each time you take a mean"
+   ]
+  ],
+  "example": {
+   "q": "Five bus rides took 5, 10, 5, 5 and 5 minutes. Find the median, the mean and the standard deviation of these five rides.",
+   "lines": [
+    [
+     "$5,5,5,5,10$",
+     "Sorted. The third of the five values is the median, so the median is 5."
+    ],
+    [
+     "$\\bar x=\\frac{30}5=6$",
+     "The total time shared equally among the five rides."
+    ],
+    [
+     "$-1,-1,-1,-1,4$",
+     "The distance of each ride from 6. They add up to 0, as they must."
+    ],
+    [
+     "$1+1+1+1+16=20$",
+     "Squared, so that nothing cancels. The one long ride makes up most of the sum."
+    ],
+    [
+     "$\\frac{20}5=4$",
+     "The mean of the squares is the variance. You divide by 5 because these five rides are all you describe."
+    ],
+    [
+     "$\\sigma=\\sqrt4=2$",
+     "The root turns squared minutes back into minutes."
+    ]
+   ],
+   "check": "The distances from the mean add up to 0, so the mean is right. The standard deviation lies between 0 and the largest distance, 4."
+  },
+  "slip": "People add the distances without squaring them, in step 3, and get 0. If your spread is 0 although the numbers differ, or if it is larger than the largest distance from the mean, something went wrong.",
+  "which": {
+   "q": "Nine houses in a street were sold last year. Eight cost between 200 000 and 300 000, and one cost 4 million. Which single number should the newspaper print as the usual price in that street last year?",
+   "not": [
+    "random-variables",
+    "confidence-intervals"
+   ],
+   "because": "You have the full list and only want to sum it up, so you choose between mean and median. No chances are given, so it isn't about a random variable. You don't draw a conclusion about houses that aren't in the list, so no confidence interval is needed."
+  },
+  "paper": [
+   "Find the mean and the median of 3, 9, 4, 4, 10.",
+   "Find the mean and the standard deviation of 2, 4, 4, 6, 9, 11, dividing by $n$. Leave the root as it is.",
+   "Ten numbers have mean 7 and standard deviation 2, dividing by $n$. An eleventh number, 7, is added. What are the new mean and the new standard deviation? Explain why the spread changes in that direction."
+  ]
+ },
+ "conditional-probability": {
+  "when": "You are told that something has already happened, and the chance of something else is asked. Often the chances are given one way around (“of the ill, 90 % test positive”) and asked the other way around (“of the positive, how many are ill?”).",
+  "eq": [
+   "$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$",
+   "$P(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)}$",
+   "$P(B)=P(B\\mid A)P(A)+P(B\\mid\\text{not }A)P(\\text{not }A)$"
+  ],
+  "say": "Once you know that B happened, look only at the cases with B, and ask what share of them also has A.",
+  "reason": "Knowing $B$ throws away every case outside $B$. What is left has size $P(B)$, and the part of it that also has $A$ has size $P(A\\cap B)$, so the new chance is one divided by the other. Bayes' rule is this same sentence used twice: $P(A\\cap B)$ is $P(A\\mid B)P(B)$ and also $P(B\\mid A)P(A)$. Set the two equal and divide by $P(B)$, which must not be 0.",
+  "steps": [
+   "Name the two events, and write down which one is known. The known one goes behind the bar.",
+   "Write each given percentage with its bar. “2 % of the parts from machine 1” is a chance given machine 1. This is where mix-ups start, so do it before calculating.",
+   "For each way the known thing can happen, multiply along the way: the chance of the cause times the chance of the result given that cause.",
+   "Add these products. That is the chance of what you know, and it is the new whole.",
+   "Divide the product you were asked about by that sum, because only the cases that fit what you know still count."
+  ],
+  "symbols": [
+   [
+    "$P(A\\mid B)$",
+    "The chance of $A$ when $B$ is known. The bar is read “given”. It isn't a division sign",
+    "In every step"
+   ],
+   [
+    "$P(A\\cap B)$",
+    "The chance that both happen, counted among all cases",
+    "Step 3, as the product along one way"
+   ],
+   [
+    "$P(A)$",
+    "The chance of $A$ before you knew anything",
+    "The first factor in step 3"
+   ]
+  ],
+  "example": {
+   "q": "Machine 1 makes 60 % of all parts, and 2 % of its parts are broken. Machine 2 makes 40 %, and 5 % of its parts are broken. You find a broken part. How likely is it from machine 2?",
+   "lines": [
+    [
+     "$P(M_2\\mid\\text{broken})=\\,?$",
+     "“Broken” is known, so it stands behind the bar."
+    ],
+    [
+     "$0.6\\cdot0.02=0.012$",
+     "The share of all parts that come from machine 1 and are broken."
+    ],
+    [
+     "$0.4\\cdot0.05=0.020$",
+     "The same for machine 2."
+    ],
+    [
+     "$0.012+0.020=0.032$",
+     "All broken parts. A part comes from one machine only, so the two shares may be added."
+    ],
+    [
+     "$\\frac{0.020}{0.032}=0.625$",
+     "The share of machine 2 among the broken parts only."
+    ]
+   ],
+   "check": "Count 1000 parts: 600 from machine 1 with 12 broken, and 400 from machine 2 with 20 broken. Of the 32 broken ones, 20 are from machine 2, and $\\frac{20}{32}=0.625$."
+  },
+  "slip": "People take $P(A\\mid B)$ for $P(B\\mid A)$, in step 2. “5 % of machine 2's parts are broken” is not “5 % of the broken parts are from machine 2”. To notice it, ask of each percentage: of whom?",
+  "which": {
+   "q": "Of all the mail you get, 30 % is junk. The word “prize” is in 40 % of the junk mails and in 2 % of the others. A new mail contains “prize”. How sure can you be that it is junk?",
+   "not": [
+    "hypothesis-tests",
+    "binomial-distribution"
+   ],
+   "because": "You know the result and want the chance of a cause, and you know how common that cause is. A hypothesis test gives only the chance of such a result if the mail were not junk, which is the other way around. The binomial distribution counts successes in many tries, and here there is one mail."
+  },
+  "paper": [
+   "$P(A\\cap B)=0.12$ and $P(B)=0.3$. Find $P(A\\mid B)$.",
+   "A bag has 3 red and 2 blue balls. You take two without putting any back. How likely is the second one red, if the first one was red? And how likely are both red?",
+   "Box 1 has 1 gold and 3 silver coins. Box 2 has 2 gold and 2 silver coins. You throw a die: with 1 or 2 you draw from box 1, otherwise from box 2. The coin you draw is gold. How likely did it come from box 2?"
+  ]
+ },
+ "random-variables": {
+  "when": "A number depends on chance, each possible value has a known chance, and the question is about the average in the long run or how much the results jump around. “Expected”, “on average”, “fair game” and “variance” point here.",
+  "eq": [
+   "$\\mu=E(X)=\\sum x\\,P(X=x)$",
+   "$\\operatorname{Var}(X)=E\\big((X-\\mu)^2\\big)=E(X^2)-\\mu^2$",
+   "$\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)\\ \\text{if independent}$"
+  ],
+  "say": "The expected value is the average of all possible values, where a value counts more when it is more likely.",
+  "reason": "Play a game 1000 times. A value with chance 0.2 comes up about 200 times, so in the total it counts about 200 times, and after dividing by 1000 it counts with weight 0.2. So the mean is the usual average with chances in the place of counts. For the short variance formula, multiply out $(X-\\mu)^2=X^2-2\\mu X+\\mu^2$ and take means: $E(X^2)-2\\mu\\cdot\\mu+\\mu^2$, which is $E(X^2)-\\mu^2$. When independent $X$ and $Y$ are added, squaring the distance also gives a mixed product. Its mean is $0\\cdot0$, because means of independent variables multiply, so just the two variances are left.",
+  "steps": [
+   "List every value $X$ can take with its chance. If the chances don't add up to 1, a case is missing, and everything after would be wrong.",
+   "Multiply each value by its chance and add. That is $\\mu$, the long-run average.",
+   "Square each value, multiply it by the same chance, and add. That is $E(X^2)$. The chances aren't squared, because squaring a value doesn't change how often it comes.",
+   "Subtract $\\mu^2$. What remains is the spread around the mean.",
+   "Take the square root if you want the spread in the units of $X$."
+  ],
+  "symbols": [
+   [
+    "$X$",
+    "The number before chance has decided. It has several possible values",
+    "Step 1"
+   ],
+   [
+    "$x$",
+    "One possible value, a plain number",
+    "Inside the sums"
+   ],
+   [
+    "$E(X)$ or $\\mu$",
+    "The long-run average. It need not be a value that can ever come up",
+    "Step 2"
+   ],
+   [
+    "$E(X^2)$",
+    "The mean of the squares. It isn't the square of the mean",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "A wheel gives 0 points with chance 0.5, 2 points with chance 0.25 and 6 points with chance 0.25. Find the mean and the variance of the points.",
+   "lines": [
+    [
+     "$0.5+0.25+0.25=1$",
+     "All cases are there."
+    ],
+    [
+     "$\\mu=0\\cdot0.5+2\\cdot0.25+6\\cdot0.25=2$",
+     "Each value counts as often as it comes."
+    ],
+    [
+     "$E(X^2)=0\\cdot0.5+4\\cdot0.25+36\\cdot0.25=10$",
+     "The values are squared, and the chances stay."
+    ],
+    [
+     "$\\operatorname{Var}(X)=10-2^2=6$",
+     "Mean of the squares minus square of the mean."
+    ],
+    [
+     "$\\sigma=\\sqrt6\\approx2.45$",
+     "Back to points in place of squared points."
+    ]
+   ],
+   "check": "Straight from the meaning: the squared distances from 2 are 4, 0 and 16, and $4\\cdot0.5+0\\cdot0.25+16\\cdot0.25=6$."
+  },
+  "slip": "People add standard deviations. When you add independent variables, the variances add, and you take the root at the end. In step 4 the usual slip is to forget $\\mu^2$ or to swap the two terms. A negative variance always tells you so.",
+  "which": {
+   "q": "There are 100 raffle tickets. One wins 50, four win 10 each, and the rest win nothing. What does one ticket win on average, and how strongly do the wins of single tickets vary?",
+   "not": [
+    "describing-data",
+    "binomial-distribution"
+   ],
+   "because": "The possible values and their chances are known before anything is drawn, so you weigh values with chances. Describing data starts from results you already have. The binomial distribution counts how many successes you get, and here the size of the win matters."
+  },
+  "paper": [
+   "You throw a fair die once. Find the mean of the number you get.",
+   "$X$ is 1, 2 or 5 with chances $0.4$, $0.4$ and $0.2$. Find the mean and the variance.",
+   "You throw two fair coins and win 4 for two heads, 1 for exactly one head, and lose 6 for no head. Is the game fair? Find the variance of the win for one game, and the standard deviation of the total win after 100 independent games."
+  ]
+ },
+ "binomial-distribution": {
+  "when": "There is a fixed number of tries, each one ends in success or failure, the chance is the same every time, and no try influences another. The question is how many successes there are. All four must hold.",
+  "eq": [
+   "$P(X=k)=\\binom nk p^k(1-p)^{n-k}$",
+   "$E(X)=np,\\qquad\\operatorname{Var}(X)=np(1-p)$"
+  ],
+  "say": "The chance of exactly k successes is the chance of one particular order with k successes, times the number of such orders.",
+  "reason": "Take one order, such as success, success, failure. The tries are independent, so you multiply: $p\\cdot p\\cdot(1-p)$. Every other order with the same number of successes has the same factors in another sequence, so it has the same chance. $\\binom nk$ counts those orders, and since only one of them can happen, their chances add up. For mean and variance, count each try as 1 or 0. One try has mean $p$ and variance $p-p^2=p(1-p)$, and over $n$ independent tries both add up.",
+  "steps": [
+   "Check the four signs: fixed number of tries, two outcomes, same chance, independent. If one is missing, the formula doesn't hold.",
+   "Say what a success is, and write down $n$, $p$ and $k$. A success is what you count, even if it is something bad.",
+   "Write the chance of one order: $p^k(1-p)^{n-k}$. The two exponents add up to $n$, because every try is one or the other.",
+   "Multiply by $\\binom nk$, because the successes may come at any places.",
+   "For “at least” or “at most”, add the chances of all the counts that fit. If the opposite has fewer cases, work out the opposite and subtract from 1."
+  ],
+  "symbols": [
+   [
+    "$\\binom nk$",
+    "The number of ways to choose which $k$ of the $n$ tries succeed. It isn't a fraction",
+    "Step 4"
+   ],
+   [
+    "$p$",
+    "The chance of a success in one try. In hypothesis tests, a $p$-value is something else",
+    "Step 3"
+   ],
+   [
+    "$k$",
+    "The number of successes you ask about",
+    "The exponent of $p$"
+   ],
+   [
+    "$X$",
+    "The number of successes before chance has decided",
+    "On the left side"
+   ]
+  ],
+  "example": {
+   "q": "A quiz has 5 questions with 4 choices each. Somebody guesses every answer. How likely are exactly 2 right answers?",
+   "lines": [
+    [
+     "$n=5,\\ p=\\frac14,\\ k=2$",
+     "Five independent guesses with the same chance, and we count the right ones."
+    ],
+    [
+     "$\\left(\\frac14\\right)^2\\left(\\frac34\\right)^3=\\frac{27}{1024}$",
+     "The chance of one order, such as right, right, wrong, wrong, wrong."
+    ],
+    [
+     "$\\binom52=\\frac{5\\cdot4}{2\\cdot1}=10$",
+     "So many pairs of questions can be the two right ones."
+    ],
+    [
+     "$P(X=2)=10\\cdot\\frac{27}{1024}=\\frac{270}{1024}\\approx0.26$",
+     "Ten orders that can't happen together, each with the same chance, so they add up."
+    ]
+   ],
+   "check": "Over 1024, the chances of 0 to 5 right answers are 243, 405, 270, 90, 15 and 1. They add up to 1024, so nothing is missing."
+  },
+  "slip": "People leave out $\\binom nk$, in step 4, and get the chance of one single order. To notice it, add up the chances of all $k$: without the counts they don't reach 1.",
+  "which": {
+   "q": "A seed comes up with chance 0.9, no matter what the other seeds do. You plant 8. How likely do at least 7 come up?",
+   "not": [
+    "normal-distribution",
+    "likelihood"
+   ],
+   "because": "There are 8 independent tries with a known chance, and a count is asked. The bell curve is a poor stand-in for so few tries with a chance so near 1. Likelihood would be for finding an unknown chance from results, and here the chance is given."
+  },
+  "paper": [
+   "You throw a fair coin 5 times. How likely are exactly 3 heads?",
+   "You throw a fair die 4 times. How likely is at least one six?",
+   "A shot hits with chance $\\frac23$, independently each time. In 6 shots, how likely are at least 5 hits? What are the mean and the variance of the number of hits?"
+  ]
+ },
+ "normal-distribution": {
+  "when": "You are told that values are normal or bell-shaped, with a mean and a standard deviation, and a share or a chance for a range of values is asked.",
+  "eq": [
+   "$z=\\frac{x-\\mu}\\sigma$",
+   "$P(X\\le x)=\\Phi(z)$",
+   "$P(a\\le X\\le b)=\\Phi(z_b)-\\Phi(z_a)$"
+  ],
+  "say": "Count how many standard deviations a value lies from the mean, and that number alone tells you what share lies below it.",
+  "reason": "All bell curves have the same shape. They differ only in where the middle is and how wide they are. Subtracting $\\mu$ moves the middle to 0, and dividing by $\\sigma$ makes the width 1, and no value changes sides on the way. So the share below $x$ is the same as the share below $z$ on the one standard curve. One table is enough, and it is needed because the curve's area has no formula in simple functions.",
+  "steps": [
+   "Draw the bell, mark the mean, and shade the part you want. The picture tells you later whether to subtract from 1.",
+   "Turn each border into $z$: subtract the mean, then divide by the standard deviation. If the variance is given, take its root first.",
+   "Look up $\\Phi(z)$, the area to the left of $z$.",
+   "For a negative $z$ use $\\Phi(-z)=1-\\Phi(z)$, because the curve is symmetric.",
+   "Put the areas together: right of a border is 1 minus the left area, and between two borders is the larger left area minus the smaller one. If the share is given and the border is asked, go backward: find $z$ in the table, then $x=\\mu+z\\sigma$."
+  ],
+  "symbols": [
+   [
+    "$z$",
+    "How many standard deviations $x$ lies above the mean, negative if below. It has no units",
+    "Step 2"
+   ],
+   [
+    "$\\Phi(z)$",
+    "The area under the standard bell curve to the left of $z$. It is a chance, so it lies between 0 and 1",
+    "Steps 3 to 5"
+   ],
+   [
+    "$\\sigma$",
+    "The standard deviation, not the variance $\\sigma^2$",
+    "The divisor in step 2"
+   ]
+  ],
+  "example": {
+   "q": "Bags of flour have a normal weight with mean 500 g and standard deviation 20 g. What share weighs between 480 g and 530 g? The table says $\\Phi(1)=0.8413$ and $\\Phi(1.5)=0.9332$.",
+   "lines": [
+    [
+     "$z_a=\\frac{480-500}{20}=-1$",
+     "480 lies one standard deviation below the mean."
+    ],
+    [
+     "$z_b=\\frac{530-500}{20}=1.5$",
+     "530 lies one and a half above it."
+    ],
+    [
+     "$\\Phi(-1)=1-0.8413=0.1587$",
+     "By symmetry, the area left of $-1$ equals the area right of 1."
+    ],
+    [
+     "$0.9332-0.1587=0.7745$",
+     "All below 530, without those below 480."
+    ]
+   ],
+   "check": "One standard deviation to each side holds about 68 %. This range is a little wider, so about 77 % makes sense."
+  },
+  "slip": "People divide by the variance in step 2, or read the left area when the right one is asked, in step 5. The shaded picture shows it: less than half the bell shaded must give less than 0.5.",
+  "which": {
+   "q": "A machine fills bottles. The amounts are bell-shaped with mean 500 ml and standard deviation 4 ml. What share of the bottles holds less than 492 ml?",
+   "not": [
+    "sampling",
+    "binomial-distribution"
+   ],
+   "because": "It asks about single bottles, and the bell shape, the mean and the standard deviation are given. Sampling would need the mean of several bottles, with its smaller spread. The binomial distribution counts successes, and here an amount is measured."
+  },
+  "paper": [
+   "Values are normal with mean 60 and standard deviation 5. How many standard deviations from the mean are 70 and 52?",
+   "Values are normal with mean 100 and variance 225. What share lies above 115? Use $\\Phi(1)=0.8413$.",
+   "The time for a job is normal with mean 40 minutes and standard deviation 6 minutes. After how many minutes are 90 % of the jobs done? Use $\\Phi(1.28)\\approx0.90$. Then find the share of jobs that take between 34 and 40 minutes, with $\\Phi(1)=0.8413$."
+  ]
+ },
+ "sampling": {
+  "when": "The question is about the mean or the sum of many independent values, not about one value. Words like “the average of 50 people” or “together” point here.",
+  "eq": [
+   "$E(\\bar X)=\\mu$",
+   "$SE=\\frac\\sigma{\\sqrt n}$",
+   "$\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\approx\\text{standard normal, for large }n$"
+  ],
+  "say": "The mean of a large sample falls close to the true mean, in a bell shape that gets narrower with the square root of the sample size.",
+  "reason": "The variances of independent values add, so the sum of $n$ values has variance $n\\sigma^2$ and standard deviation $\\sqrt n\\,\\sigma$. Dividing the sum by $n$ gives the mean, so its standard deviation is $\\frac{\\sqrt n\\,\\sigma}n=\\frac\\sigma{\\sqrt n}$. The spread shrinks because high and low values partly cancel. There are many ways to mix high and low values into a middling mean, and few ways to get an extreme one, so the middle is crowded. That the shape comes out as exactly the normal bell is the central limit theorem, which we use here without proof.",
+  "steps": [
+   "Ask whether the question is about one value or about a mean of $n$ values. Only a mean has the smaller spread.",
+   "Check the conditions: the values are independent and come from the same distribution, its variance is finite, and $n$ is large. About 30 is often enough, and strongly skewed data need more. If the data are normal themselves, any $n$ will do.",
+   "Work out $SE=\\frac\\sigma{\\sqrt n}$, the standard deviation of the mean.",
+   "Turn the value of the mean into $z$, now dividing by $SE$, because $z$ must be measured in steps of the thing that varies, and that is the mean.",
+   "Read the area from the normal table."
+  ],
+  "symbols": [
+   [
+    "$\\bar X$",
+    "The mean of a sample before it is drawn. It changes from sample to sample",
+    "Step 1"
+   ],
+   [
+    "$\\sigma$",
+    "The spread of single values. More data don't make it smaller",
+    "Step 3, above the line"
+   ],
+   [
+    "$SE$",
+    "The standard error, the spread of the mean. More data do make it smaller",
+    "The divisor in step 4"
+   ],
+   [
+    "$n$",
+    "The size of one sample, not the number of samples",
+    "Under the root in step 3"
+   ]
+  ],
+  "example": {
+   "q": "A call lasts 70 seconds on average with standard deviation 12 seconds, and the lengths are not normal. How likely is the mean of 36 independent calls above 73 seconds? The table says $\\Phi(1.5)=0.9332$.",
+   "lines": [
+    [
+     "$n=36$",
+     "The question is about a mean of 36 independent values, so its shape is close to normal."
+    ],
+    [
+     "$SE=\\frac{12}{\\sqrt{36}}=2$",
+     "The spread of such a mean, six times smaller than that of one call."
+    ],
+    [
+     "$z=\\frac{73-70}2=1.5$",
+     "Measured in standard errors, because the mean is what varies."
+    ],
+    [
+     "$1-0.9332=0.0668$",
+     "Above means the right side, so subtract the left area from 1."
+    ]
+   ],
+   "check": "A single call above 73 would be nothing special, but a mean of 36 calls strays only by about 2 seconds as a rule. So a small chance like 7 % fits."
+  },
+  "slip": "People divide by $\\sigma$ in step 4 and forget $\\sqrt n$. To notice it, ask: would my answer be the same for one value as for a mean of 100? If so, the sample size is missing.",
+  "which": {
+   "q": "People have a mean weight of 75 kg with standard deviation 15 kg, and the weights are skewed. A lift can carry 3200 kg. How likely are 40 people, chosen independently, together too heavy?",
+   "not": [
+    "normal-distribution",
+    "confidence-intervals"
+   ],
+   "because": "A total of 40 independent values is asked, so the total and its mean are close to bell-shaped although the single weights aren't. The normal distribution for one person doesn't apply, because single weights are skewed. A confidence interval looks for an unknown mean, and here the mean is known."
+  },
+  "paper": [
+   "Single values have standard deviation 20. What is the standard error of the mean of 100 independent values?",
+   "Lamps last 900 hours on average with standard deviation 80 hours. How likely is the mean of 64 independent lamps below 880 hours? Use $\\Phi(2)=0.9772$.",
+   "A sum of 100 independent values is wanted. Each has mean 3 and standard deviation 2. Find the mean and the standard deviation of the sum, and the chance that the sum is above 330. Use $\\Phi(1.5)=0.9332$."
+  ]
+ },
+ "confidence-intervals": {
+  "when": "You have a random sample and want a range for an unknown true value, such as a mean or a share. “Estimate”, “margin of error” and “95 % confidence” point here.",
+  "eq": [
+   "$\\bar x\\pm z^*\\cdot\\frac s{\\sqrt n}$",
+   "$z^*=1.96\\ \\text{for }95\\,\\%$"
+  ],
+  "say": "Go about two standard errors to each side of the sample mean, and this way of doing it catches the true mean in about 95 out of 100 samples.",
+  "reason": "In about 95 % of large samples, $\\bar x$ lies within 1.96 standard errors of the true mean $\\mu$. Distance works both ways: if $\\bar x$ is that close to $\\mu$, then $\\mu$ is that close to $\\bar x$. So an arm of that length around $\\bar x$ reaches $\\mu$ in 95 % of samples. The 95 % belongs to the method, because $\\mu$ stands still and the interval is what changes from sample to sample.",
+  "steps": [
+   "Check that the sample is random, the values are independent and $n$ is large. A biased sample makes the interval wrong however large $n$ is.",
+   "Find the standard error $\\frac s{\\sqrt n}$, because it says how far a sample mean strays as a rule.",
+   "Choose $z^*$ from the confidence level. More confidence needs a longer arm. For a small sample from normal data use the $t$ table in place of 1.96, because $s$ is then only a rough guess for $\\sigma$.",
+   "Multiply the two. That is the margin of error, the length of the arm.",
+   "Go that far to both sides of the sample mean, and say in words what the interval is about, with units."
+  ],
+  "symbols": [
+   [
+    "$z^*$",
+    "A fixed number that belongs to the confidence level, not calculated from the data",
+    "Step 3"
+   ],
+   [
+    "$s$",
+    "The standard deviation in the sample, standing in for the unknown $\\sigma$",
+    "Step 2"
+   ],
+   [
+    "$\\mu$",
+    "The true mean. It is unknown, but it doesn't move",
+    "It is what the interval is for"
+   ],
+   [
+    "$\\bar x$",
+    "The mean of your sample, the middle of the interval",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "A random sample of 100 letters took 52 hours on average to arrive, with a standard deviation of 15 hours. Find a 95 % confidence interval for the true mean time.",
+   "lines": [
+    [
+     "$SE=\\frac{15}{\\sqrt{100}}=1.5$",
+     "With 100 independent letters, the mean strays by about 1.5 hours."
+    ],
+    [
+     "$z^*=1.96$",
+     "The number of standard errors that holds the middle 95 % of a bell curve."
+    ],
+    [
+     "$1.96\\cdot1.5=2.94$",
+     "The margin of error."
+    ],
+    [
+     "$52-2.94=49.06$",
+     "One arm down from the sample mean."
+    ],
+    [
+     "$52+2.94=54.94$",
+     "One arm up. The interval goes from about 49.1 to 54.9 hours."
+    ]
+   ],
+   "check": "The sample mean 52 is exactly in the middle, and the whole width, 5.88, is about four standard errors."
+  },
+  "slip": "The slip is in reading the result, after step 5. It does not mean that 95 % of letters take between 49.1 and 54.9 hours, and it does not mean that this one finished interval holds the true mean with a chance of 95 %. It means that the method catches the true mean in 95 % of samples. This interval either has it or not, and you can't tell which.",
+  "which": {
+   "q": "In a random sample of 400 voters, 220 want a new park. Between which two values does the share among all voters of the large town plausibly lie?",
+   "not": [
+    "hypothesis-tests",
+    "likelihood"
+   ],
+   "because": "A range for an unknown share is asked. A hypothesis test needs a claimed value to check, and nobody claims one here. Maximum likelihood gives one best value, 0.55, and says nothing by itself about how far off it may be."
+  },
+  "paper": [
+   "A sample of 64 has mean 20 and standard deviation 4. What is the standard error, and what is the 95 % interval, with 1.96?",
+   "A 95 % interval goes from 18 to 26. What was the sample mean, and what was the margin of error? How large would the margin be with four times as much data and the same standard deviation?",
+   "In a random sample of 400 people, 80 are left-handed. The standard error of a share $\\hat p$ is $\\sqrt{\\frac{\\hat p(1-\\hat p)}n}$. Find the 95 % interval for the true share. Then explain in your own words what the 95 % means and what it doesn't mean."
+  ]
+ },
+ "hypothesis-tests": {
+  "when": "Somebody makes a claim, or “nothing is going on” is the claim, and you ask whether your data could easily come from luck alone. “Significant”, “evidence against” and “5 % level” point here.",
+  "eq": [
+   "$p\\text{-value}=P(\\text{a result at least this extreme}\\mid H_0)$",
+   "$z=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$"
+  ],
+  "say": "Pretend that nothing is going on, and work out how often luck alone would give a result at least as extreme as yours.",
+  "reason": "It works like an argument by contradiction, only softer. If the claim $H_0$ were true, you could work out how results scatter, because $H_0$ fixes the chances. If your result would then be very rare, either something rare happened or $H_0$ is wrong. You agree beforehand how rare is rare enough, often 5 %. Then a true $H_0$ is wrongly rejected in at most 5 % of tests.",
+  "steps": [
+   "Write down $H_0$, the claim that nothing is going on, and the other possibility. $H_0$ must be exact enough to calculate with.",
+   "Choose the level, often 5 %, and one side or both sides, before you look at the data. Choosing later makes false alarms more likely.",
+   "Take $H_0$ as true and find how the result would scatter: binomial for a count, about normal for the mean of a large sample.",
+   "Add up the chances of all results at least as extreme as yours. Not only of yours, because with many possible results every single one is rare.",
+   "Compare. If the $p$-value is at most the level, reject $H_0$. If not, you haven't found enough evidence, and that isn't a proof that $H_0$ is true."
+  ],
+  "symbols": [
+   [
+    "$p$-value",
+    "The chance of results at least this extreme when $H_0$ is true. It is not the chance that $H_0$ is true",
+    "Steps 4 and 5"
+   ],
+   [
+    "$p$",
+    "In a test about a share, the chance of a success in one try. The same letter, another meaning",
+    "Step 1, as in $p=0.5$"
+   ],
+   [
+    "$H_0$",
+    "The null hypothesis, the claim you take as true for the calculation",
+    "Steps 1 and 3"
+   ],
+   [
+    "$\\mu_0$",
+    "The mean that $H_0$ claims, not the one you measured",
+    "In the formula for $z$"
+   ]
+  ],
+  "example": {
+   "q": "A coin is thrown 10 times and shows 9 heads. Is that good evidence, at the 5 % level, that it isn't fair? Either side could be favoured.",
+   "lines": [
+    [
+     "$H_0:\\ p=\\frac12$",
+     "The fair coin is the claim that nothing is going on, and it lets us calculate."
+    ],
+    [
+     "$P(9)+P(10)=\\frac{10+1}{1024}=\\frac{11}{1024}$",
+     "9 or more heads for a fair coin, because 10 heads would be even more extreme."
+    ],
+    [
+     "$2\\cdot\\frac{11}{1024}=\\frac{22}{1024}\\approx0.021$",
+     "0 or 1 head is just as extreme on the other side, and we said that both sides count."
+    ],
+    [
+     "$0.021<0.05$",
+     "Rarer than the level we chose, so we reject the claim that the coin is fair."
+    ]
+   ],
+   "check": "A fair coin gives 5 heads on average with standard deviation $\\sqrt{2.5}\\approx1.6$. So 9 is about 2.5 standard deviations away, which is rare, and a $p$-value of 0.021 fits."
+  },
+  "slip": "People read the $p$-value as the chance that $H_0$ is true, in step 5. It can't be that, because in step 3 you took $H_0$ as true to calculate it. A small $p$-value also doesn't say that the effect is large or important.",
+  "which": {
+   "q": "A maker says that its bulbs last 1000 hours on average. A random sample of 50 bulbs lasted 985 hours on average, with standard deviation 60 hours. Could luck in choosing the bulbs easily explain the gap?",
+   "not": [
+    "conditional-probability",
+    "normal-distribution"
+   ],
+   "because": "There is a claim, and you ask whether luck alone explains the gap to the data. Bayes' rule would give the chance that the claim is true, but for that you would have to know how likely it was before. Using the bell curve for single bulbs would compare 15 with 60, but a mean of 50 bulbs strays much less than one bulb."
+  },
+  "paper": [
+   "A coin shows 5 heads in 5 throws. Find the two-sided $p$-value for a fair coin. Is it below 5 %?",
+   "A claimed mean is 50. A sample of 100 has mean 52 and standard deviation 8. Find $z$ and the two-sided $p$-value, with $\\Phi(2.5)=0.9938$. What do you conclude at the 5 % level?",
+   "A pill is said to help half of all people. In a test it helps 1 of 8 people. Find the chance of 1 or fewer if the claim is true. Decide at the 5 % level, one-sided, and write one sentence on what the result means and one on what it doesn't mean."
+  ]
+ },
+ "regression": {
+  "when": "Each thing has two measured numbers, and you ask how one goes with the other, or want to predict one from the other. “Trend”, “best line” and “correlation” point here.",
+  "eq": [
+   "$b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}$",
+   "$a=\\bar y-b\\,\\bar x$",
+   "$r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\,\\sum(y_i-\\bar y)^2}}$"
+  ],
+  "say": "The best line goes through the point of the two means, and its slope compares how x and y move together with how much x moves at all.",
+  "reason": "The best line makes the sum of the squared errors as small as possible. For any slope, the best height is the one where the errors add up to 0, because a mean is the number with the smallest sum of squared distances. That puts the line through $(\\bar x,\\bar y)$. Measure everything from there, with $S_{xy}=\\sum(x_i-\\bar x)(y_i-\\bar y)$, and $S_{xx}$ and $S_{yy}$ built in the same way. Then the sum of squared errors is $S_{yy}-2b\\,S_{xy}+b^2S_{xx}$. That is an upward parabola in $b$, and its derivative is 0 at $b=\\frac{S_{xy}}{S_{xx}}$.",
+  "steps": [
+   "Plot the points. A line only makes sense if the cloud is roughly straight, and one far-off point can turn the whole line.",
+   "Find $\\bar x$ and $\\bar y$, because the line goes through this point.",
+   "For each point find its two distances from the means, multiply them, and add the products: $S_{xy}$. Points up right and down left count plus, the others minus.",
+   "Add the squares of the $x$ distances: $S_{xx}$. Divide to get $b=\\frac{S_{xy}}{S_{xx}}$. The $x$ must not all be equal, or you would divide by 0.",
+   "Get $a=\\bar y-b\\bar x$ from the fact that the line passes through the means.",
+   "For the correlation, divide $S_{xy}$ by $\\sqrt{S_{xx}S_{yy}}$. Neither list may be constant, or you would divide by 0. This takes the units out. And $r$ always lies between $-1$ and 1: with the best $b$, the sum of squared errors is $S_{yy}-\\frac{S_{xy}^2}{S_{xx}}$, and that can't be negative."
+  ],
+  "symbols": [
+   [
+    "$b$",
+    "Here the slope. In $y=mx+b$, as many books write lines, $b$ is the other number, where the line meets the $y$-axis",
+    "Step 4"
+   ],
+   [
+    "$a$",
+    "The value of the line at $x=0$",
+    "Step 5"
+   ],
+   [
+    "$r$",
+    "The correlation: how closely the points follow a line. It isn't the slope, but it has the same sign",
+    "Step 6"
+   ],
+   [
+    "$S_{xy}$",
+    "A sum of products of distances, positive when $x$ and $y$ tend to rise together",
+    "Steps 3, 4 and 6"
+   ]
+  ],
+  "example": {
+   "q": "Find the least-squares line and the correlation for the points $(1,2)$, $(2,3)$ and $(3,7)$.",
+   "lines": [
+    [
+     "$\\bar x=2,\\quad\\bar y=4$",
+     "The line will go through $(2,4)$."
+    ],
+    [
+     "$S_{xy}=(-1)(-2)+0\\cdot(-1)+1\\cdot3=5$",
+     "Distances from the means, multiplied point by point."
+    ],
+    [
+     "$S_{xx}=1+0+1=2$",
+     "How much $x$ moves at all."
+    ],
+    [
+     "$b=\\frac52=2.5$",
+     "One step in $x$ goes with 2.5 in $y$ on average."
+    ],
+    [
+     "$a=4-2.5\\cdot2=-1$",
+     "So the line passes through the means: $y=-1+2.5x$."
+    ],
+    [
+     "$S_{yy}=4+1+9=14$",
+     "The squared distances of the $y$ values, needed only for $r$."
+    ],
+    [
+     "$r=\\frac5{\\sqrt{2\\cdot14}}\\approx0.94$",
+     "Without units, and close to 1: the points nearly follow a rising line."
+    ]
+   ],
+   "check": "The line gives 1.5, 4 and 6.5, so the errors are $0.5$, $-1$ and $0.5$. They add up to 0, so $a$ fits $b$. Multiplied by $x$ they also add up to 0: $0.5\\cdot1-1\\cdot2+0.5\\cdot3=0$. Only the right slope does that."
+  },
+  "slip": "The most common slip is in the reading, after step 6: a correlation near 1 doesn't show that $x$ causes $y$. In step 4 people divide by $S_{yy}$, which gives the slope for predicting $x$ from $y$. If your errors don't add up to 0, look at $a$ again. If the errors times $x$ don't add up to 0, look at $b$.",
+  "which": {
+   "q": "For 12 flats you know the size and the rent. By how much does the rent rise on average for each further square metre, and how tightly do the rents follow the size?",
+   "not": [
+    "describing-data",
+    "hypothesis-tests"
+   ],
+   "because": "Two numbers belong to each flat, and you want how one moves with the other. Describing data looks at one list at a time, so it can't see that connection. A hypothesis test asks whether luck could explain a result, and here the size of the rise is asked."
+  },
+  "paper": [
+   "A least-squares line has slope 3, and the means are $\\bar x=4$ and $\\bar y=10$. Write the line, and predict $y$ for $x=6$.",
+   "Find the least-squares line for $(0,1)$, $(1,3)$, $(2,2)$ and $(3,6)$.",
+   "Find the least-squares line and the correlation for $(1,5)$, $(2,3)$, $(3,4)$, $(4,0)$ and $(5,-2)$. Check that the errors add up to 0. What would happen to $r$ if every $y$ were doubled, and why?"
+  ]
+ },
+ "likelihood": {
+  "when": "You know the kind of chance process but not its number, such as $p$, and you have data. The question asks which value of that number fits the data best. “Estimate the parameter” points here.",
+  "eq": [
+   "$L(p)=P(\\text{the data you saw, if the number is }p)$",
+   "$\\ln L(p)=\\ln P(x_1)+\\dots+\\ln P(x_n)\\ \\text{if independent}$",
+   "$\\frac d{dp}\\ln L(p)=0$"
+  ],
+  "say": "Try every possible value of the unknown, ask how likely it makes the data you really saw, and keep the value that makes them most likely.",
+  "reason": "The data are fixed now, and the chance of getting them depends on the unknown $p$, so that chance is a function of $p$ and you can look for its top. Independent chances multiply, and a long product is awkward to differentiate. The logarithm turns it into a sum. It is an increasing function, so the highest point stays at the same $p$. At a smooth top inside the range, the derivative is 0.",
+  "steps": [
+   "Write the chance of one piece of data as a formula in the unknown.",
+   "Multiply over all the data, because they are independent. If they aren't, this product is wrong.",
+   "Take the logarithm, so that products become sums and exponents come down as factors.",
+   "Differentiate with respect to the unknown, treat the data as plain numbers, and set the result to 0, because a smooth top is flat.",
+   "Solve, and check that it is a top and not a bottom: the slope goes from plus to minus. Also look at the ends of the range. With only failures in the data, the best $p$ is 0, and no derivative shows it."
+  ],
+  "symbols": [
+   [
+    "$L$",
+    "The likelihood: the chance of the data, seen as a function of the unknown. In machine learning $L$ often is the loss, which you want small",
+    "Steps 1 to 3"
+   ],
+   [
+    "$p$",
+    "The unknown chance of a success, the variable here. It isn't a $p$-value",
+    "The variable in step 4"
+   ],
+   [
+    "$\\hat p$",
+    "The value that wins, read “p hat”. It is an estimate, not the true $p$",
+    "Step 5"
+   ],
+   [
+    "$x_i$",
+    "Data you have already seen, so fixed numbers",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "You try for a success again and again, each time with the same unknown chance $p$. Your first success came on try 2, then you started again and needed 5 tries, then 3. Estimate $p$.",
+   "lines": [
+    [
+     "$(1-p)p\\cdot(1-p)^4p\\cdot(1-p)^2p$",
+     "Needing 2 tries means one failure and then a success, and so on. The rounds are independent, so multiply."
+    ],
+    [
+     "$L(p)=p^3(1-p)^7$",
+     "Collected: 3 successes and 7 failures."
+    ],
+    [
+     "$\\ln L(p)=3\\ln p+7\\ln(1-p)$",
+     "The logarithm brings the exponents down."
+    ],
+    [
+     "$\\frac3p-\\frac7{1-p}=0$",
+     "The slope is 0 at the top. The minus sign comes from the inside of $\\ln(1-p)$."
+    ],
+    [
+     "$3(1-p)=7p$",
+     "Multiplied by $p(1-p)$, which isn't 0 for $p$ between 0 and 1."
+    ],
+    [
+     "$\\hat p=\\frac3{10}$",
+     "Solved: 3 successes in 10 tries altogether, as common sense says."
+    ]
+   ],
+   "check": "Compare neighbours: $L(0.3)\\approx0.00222$, but $L(0.25)\\approx0.00209$ and $L(0.35)\\approx0.00210$. The top is at 0.3."
+  },
+  "slip": "People lose the minus sign in $(\\ln(1-p))'=-\\frac1{1-p}$, in step 4. Then the equation has no solution between 0 and 1, which is how you notice it. Another slip is in the reading: $\\hat p$ makes the data most likely. That doesn't make it the most likely value of $p$.",
+  "which": {
+   "q": "A part fails in any given hour with the same unknown chance, no matter how old it is. Four parts failed in their hours 6, 9, 3 and 2. Which single value for that chance fits this record best?",
+   "not": [
+    "binomial-distribution",
+    "confidence-intervals"
+   ],
+   "because": "The data are known, the chance is unknown, and one best value is asked. The binomial distribution goes the other way: it starts from a known chance and gives the chance of a count. A confidence interval gives a range, not one value."
+  },
+  "paper": [
+   "A bent coin shows heads, heads, tails. Write the likelihood as a function of the chance $p$ of heads, and find its highest point.",
+   "Waiting times 1, 2 and 6 come independently from the density $\\lambda e^{-\\lambda x}$ for $x\\ge0$. Use the product of the densities as the likelihood, and find the best $\\lambda$.",
+   "The values 1, 4 and 7 come independently from a normal distribution with standard deviation 1 and unknown mean $\\mu$, whose density is a constant times $e^{-(x-\\mu)^2/2}$. Show that the best $\\mu$ is the one with the smallest sum of squared distances, and find it. What does this have to do with least squares?"
+  ]
+ }
+}

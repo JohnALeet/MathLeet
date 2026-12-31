@@ -1,0 +1,622 @@
+{
+ "floating-point": {
+  "when": "A computer or a calculator gives a result that is slightly or badly wrong although the formula is right. Watch for a difference of two nearly equal numbers, and for very large and very small numbers together.",
+  "eq": [
+   "$\\operatorname{fl}(x)=x(1+\\delta),\\quad|\\delta|\\le u$",
+   "$\\text{relative error}=\\frac{|\\text{computed}-\\text{true}|}{|\\text{true}|}$",
+   "$\\sqrt a-\\sqrt b=\\frac{a-b}{\\sqrt a+\\sqrt b}$"
+  ],
+  "say": "Every stored number is slightly off in its last digit, and subtracting two nearly equal numbers throws away the good digits and keeps the doubtful ones.",
+  "reason": "A computer keeps a fixed number of digits, so each result is rounded to the nearest number it can hold. That makes a small error compared with the number itself. When you subtract two numbers that agree in their first digits, those digits cancel. The errors sit in the last digits and don't cancel, so they are now large compared with the small result. The subtraction itself isn't wrong, it only shows the errors that were already there.",
+  "steps": [
+   "Look for the dangerous places: a difference of nearly equal numbers, or a small number added to a huge one.",
+   "Ask how many digits the two numbers share. About that many digits are lost in the difference.",
+   "Rewrite the formula so that the subtraction is gone, for example by multiplying above and below with the sum. You do this on paper, where nothing is rounded yet.",
+   "Calculate with the new formula, and round after each operation as the computer does.",
+   "Check the result in a way that doesn't use the dangerous difference, for example by putting it into the original equation."
+  ],
+  "symbols": [
+   [
+    "$u$",
+    "The largest relative error of one rounding. It is about $10^{-16}$ for the usual 64-bit numbers",
+    "In the bound for one rounding"
+   ],
+   [
+    "$\\delta$",
+    "The relative error that really happened. It is different each time and may be negative",
+    "The same place"
+   ],
+   [
+    "$\\operatorname{fl}(x)$",
+    "The number the computer stores in place of $x$",
+    "After every operation in step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the smaller root of $x^2-80x+1=0$ on a machine that rounds every result to 4 digits. The true value is $0.012502$.",
+   "lines": [
+    [
+     "$x=40-\\sqrt{1599}=\\frac{80-\\sqrt{6396}}2$",
+     "The formula for the smaller root."
+    ],
+    [
+     "$\\sqrt{6396}\\to79.97$",
+     "Rounded to 4 digits. So far this is a very good value."
+    ],
+    [
+     "$\\frac{80-79.97}2=0.015$",
+     "Three digits cancelled, and the result is 20 % off."
+    ],
+    [
+     "$x=\\frac{2}{80+\\sqrt{6396}}$",
+     "The same root, multiplied above and below by $80+\\sqrt{6396}$, since $6400-6396=4$ and $\\frac4{2(\\dots)}=\\frac2{\\dots}$."
+    ],
+    [
+     "$\\frac2{160.0}=0.0125$",
+     "Here $80+79.97=159.97$ is rounded to $160.0$. Nothing cancels, and the result is right to about 3 digits."
+    ]
+   ],
+   "check": "Put both into the equation. $0.0125$ gives about $0.0002$, nearly 0. $0.015$ gives about $-0.2$."
+  },
+  "slip": "People blame the last operation and ask for more digits there, in step 2. The digits were lost by the rounding before it, and the subtraction only shows it. A result with far fewer digits than its inputs is the sign.",
+  "which": {
+   "q": "A program works out $\\frac{1-\\cos x}{x^2}$ for $x=10^{-8}$ and prints 0. On paper the value is very close to $\\frac12$. Why does this happen, and how would you write the formula so that it works?",
+   "not": [
+    "numerical-linear",
+    "root-finding"
+   ],
+   "because": "$\\cos x$ is so close to 1 that it is stored as 1, so all digits cancel. It isn't the pivot trouble of elimination, although a tiny number stands below the line: there is no system of equations here. And the printed 0 is no real zero of the function, so there is no root to look for."
+  },
+  "paper": [
+   "A length of 250 cm is measured as 248 cm, and one of 4 cm as 4.1 cm. Find both relative errors. Which measurement is better?",
+   "Rewrite $\\frac1x-\\frac1{x+1}$ so that no digits cancel for large $x$. Then calculate both forms for $x=100$ with 3 digits, rounding after each operation.",
+   "A machine keeps 3 digits and rounds after every addition. Add $100+0.4+0.4+0.4$ from left to right, and then from right to left. Compare with the true sum, and explain which order is better and why."
+  ]
+ },
+ "root-finding": {
+  "when": "One equation with one unknown can't be solved by rearranging, such as $\\cos x=x$, and you need the number to some digits. Move everything to one side, and you are looking for a zero.",
+  "eq": [
+   "$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$",
+   "$m=\\frac{a+b}2$"
+  ],
+  "say": "Either trap the zero between two points and halve the gap, or slide down the tangent to the axis and start again from there.",
+  "reason": "If a continuous function is negative at one end and positive at the other, it must cross 0 in between, so one of the two halves still holds a crossing. Newton's method replaces the curve by its tangent, which is nearly the same close by. The tangent $f(x_n)+f'(x_n)(x-x_n)$ is 0 where $x-x_n=-\\frac{f(x_n)}{f'(x_n)}$. Close to a simple zero, where $f'$ isn't 0, the gap between curve and tangent goes with the square of the distance, so the number of right digits about doubles in each step.",
+  "steps": [
+   "Write the equation as $f(x)=0$, because both methods look for a zero.",
+   "Find $a$ and $b$ where $f$ has different signs, and check that $f$ is continuous between them. This proves that there is a zero at all.",
+   "Halve a few times: work out the sign in the middle, and keep the half whose ends still have different signs. This is slow but safe, and it brings you near.",
+   "From there use Newton's step. It needs $f'$, a good start and a slope that isn't near 0.",
+   "Stop when the steps are smaller than the error you allow. If a step jumps out of your interval, go back to halving."
+  ],
+  "symbols": [
+   [
+    "$x_n$",
+    "The guess after $n$ steps. The small $n$ is a counter, not a factor or a power",
+    "Step 4"
+   ],
+   [
+    "$a,b$",
+    "The ends of the interval that surely holds a zero. They change with each halving",
+    "Steps 2 and 3"
+   ],
+   [
+    "$f'(x_n)$",
+    "The slope of the curve at the guess",
+    "The divisor in step 4"
+   ]
+  ],
+  "example": {
+   "q": "Find the zero of $f(x)=x^3+x-3$ to about two decimals.",
+   "lines": [
+    [
+     "$f(1)=-1,\\quad f(2)=7$",
+     "Different signs and no jumps, so a zero lies between 1 and 2."
+    ],
+    [
+     "$f(1.5)=1.875$",
+     "Positive in the middle, so the zero is between 1 and 1.5."
+    ],
+    [
+     "$f'(x)=3x^2+1$",
+     "The slope, needed for Newton's step. It is never 0, so $f$ always rises and has just one zero."
+    ],
+    [
+     "$x_1=1-\\frac{-1}4=1.25$",
+     "The tangent at $x_0=1$ meets the axis here."
+    ],
+    [
+     "$x_2=1.25-\\frac{0.2031}{5.6875}\\approx1.2143$",
+     "The same from the new place. The step is already small."
+    ],
+    [
+     "$x_3\\approx1.2143-\\frac{0.0047}{5.423}\\approx1.2134$",
+     "The step is below $0.001$, so two decimals are settled: $1.21$."
+    ]
+   ],
+   "check": "$f(1.21)\\approx-0.018$ and $f(1.22)\\approx0.036$. The sign changes between them, so the zero lies there."
+  },
+  "slip": "In step 4 people add the fraction in place of subtracting it, or start where the slope is nearly 0 and are thrown far away. Look at the values of $f$: they should shrink quickly toward 0.",
+  "which": {
+   "q": "A tank shaped like a ball must hold a certain amount of water, and that leads to $h^3-6h^2+10=0$ for the height $h$ between 0 and 2. How do you get $h$ to three decimals?",
+   "not": [
+    "interpolation",
+    "iterative-methods"
+   ],
+   "because": "One unknown in an equation that isn't linear, and a zero is wanted. Interpolation would draw a curve through known points, but here you have the function itself. The iterative methods of this map also repeat a step, but they solve large systems of linear equations."
+  },
+  "paper": [
+   "Use halving on $x^2-7=0$, starting with the interval from 2 to 3. Do three halvings, and give the interval you end with.",
+   "Do two Newton steps for $x^2-7=0$ from $x_0=3$. Leave the results as fractions. How close is the square of the second one to 7?",
+   "Try Newton's method for $x^3-2x+2=0$ from $x_0=0$ and write down three steps. What happens? Then find two whole numbers that trap the only real zero, and do one Newton step from the left one."
+  ]
+ },
+ "interpolation": {
+  "when": "You have a few exact values and want the function between them. The curve must go exactly through every point.",
+  "eq": [
+   "$p(x)=c_0+c_1(x-x_0)+c_2(x-x_0)(x-x_1)+\\dots$",
+   "$c_1=\\frac{y_1-y_0}{x_1-x_0}$"
+  ],
+  "say": "Start with the first value and add one correction for each new point, built so that it doesn't disturb the points you have already hit.",
+  "reason": "The product $(x-x_0)(x-x_1)$ is 0 at $x_0$ and at $x_1$. So a term with this product can be added without changing the curve at the two old points, and its number $c_2$ is free to hit the third. That is why it works one point at a time. There is only one such polynomial: the difference of two of them would have degree at most $n$ and $n+1$ zeros, and only the zero polynomial has that.",
+  "steps": [
+   "Check that all $x$ are different. A function can't have two values at one $x$.",
+   "Begin with the constant $c_0=y_0$, which hits the first point.",
+   "Add $c_1(x-x_0)$. It is 0 at the first point, so nothing is spoiled there. Choose $c_1$ so that the second point fits.",
+   "Add $c_2(x-x_0)(x-x_1)$ and put in the third point to find $c_2$. Go on in the same way.",
+   "Put in the value you want. Trust it between the points, not outside them, where nothing holds the curve.",
+   "If you have many points, join short pieces of low degree. One polynomial of high degree can swing wildly between them."
+  ],
+  "symbols": [
+   [
+    "$x_0,x_1,\\dots$",
+    "The given places. They are fixed numbers, and $x$ without a small number is the variable",
+    "In every step"
+   ],
+   [
+    "$c_k$",
+    "The number that makes the next point fit. It isn't a coefficient of $x^k$ until you multiply out",
+    "Steps 2 to 4"
+   ],
+   [
+    "$n$",
+    "The highest degree. It takes $n+1$ points",
+    "When you count points"
+   ]
+  ],
+  "example": {
+   "q": "Find the polynomial of lowest degree through $(0,1)$, $(1,3)$ and $(3,1)$, and its value at $x=2$.",
+   "lines": [
+    [
+     "$p(x)=1$",
+     "Hits the first point."
+    ],
+    [
+     "$p(x)=1+2x$",
+     "The new term is 0 at $x=0$, and at $x=1$ it adds the missing 2."
+    ],
+    [
+     "$p(x)=1+2x+c\\,x(x-1)$",
+     "The new term is 0 at both old points, so $c$ is free."
+    ],
+    [
+     "$1+6+6c=1,\\ \\text{so}\\ c=-1$",
+     "The third point: $p(3)$ must be 1."
+    ],
+    [
+     "$p(x)=1+3x-x^2$",
+     "Multiplied out: $1+2x-x^2+x$."
+    ],
+    [
+     "$p(2)=1+6-4=3$",
+     "The value between the given points."
+    ]
+   ],
+   "check": "$p(0)=1$, $p(1)=3$ and $p(3)=1+9-9=1$. All three points are hit, and with degree at most 2 there is no other such polynomial."
+  },
+  "slip": "In step 4 people put the third point only into the new term and forget what the old terms already give there. Always test the finished polynomial at every given point.",
+  "which": {
+   "q": "An old table gives $\\ln2.0$, $\\ln2.1$ and $\\ln2.2$ to six digits, and nothing in between. You need $\\ln2.14$ as well as the table allows, with pencil and paper. How?",
+   "not": [
+    "root-finding",
+    "numerical-integration"
+   ],
+   "because": "Exact values at a few places are given, and a value in between is wanted. Root-finding looks for the place where a function has a certain value, and here the place is known. Numerical integration also puts a parabola through points, but it wants the area below it."
+  },
+  "paper": [
+   "Find the line through $(2,5)$ and $(6,13)$, and its value at $x=3$.",
+   "Find the polynomial of degree at most 2 through $(0,2)$, $(1,1)$ and $(2,4)$.",
+   "Find the polynomial $p$ of degree at most 3 through $(-1,-4)$, $(0,1)$, $(1,2)$ and $(2,5)$. Then somebody adds the point $(3,20)$. Which single term do you add to $p$, and why does the old part stay as it is?"
+  ]
+ },
+ "numerical-integration": {
+  "when": "You need the value of a definite integral, but no antiderivative can be found, or you only have measured values of the function.",
+  "eq": [
+   "$T=h\\left(\\frac{f_0}2+f_1+\\dots+f_{n-1}+\\frac{f_n}2\\right)$",
+   "$S=\\frac h3\\left(f_0+4f_1+2f_2+4f_3+\\dots+4f_{n-1}+f_n\\right)$",
+   "$S=\\frac{4T_{h}-T_{2h}}3$"
+  ],
+  "say": "Cut the area into strips, replace the curve by simple pieces, and add up the areas of the strips.",
+  "reason": "On a short strip a smooth curve is nearly straight, so a trapezoid with the two end heights is close to the true area. In the sum, every inner height belongs to two strips and the ends only to one. That is where the halves come from. We use without proof that for smooth functions the error shrinks like $h^2$, so with half the step it is about a quarter. Then $T_h$ and $T_{2h}$ are off by about $E$ and $4E$, and $\\frac{4T_h-T_{2h}}3$ cancels both. That is Simpson's rule, which also means one parabola over each pair of strips.",
+  "steps": [
+   "Cut the range into $n$ equal strips of width $h=\\frac{b-a}n$. For Simpson's rule $n$ must be even, because each parabola covers two strips.",
+   "Work out the function at all the ends of strips, including both ends of the range. That gives one value more than there are strips.",
+   "Add with the right weights: halves at the ends for trapezoids, and the pattern 1, 4, 2, 4, 1 for Simpson.",
+   "Multiply by $h$, or by $\\frac h3$ for Simpson.",
+   "Do it again with half the step. How much the result changes tells you how large the error is, although you don't know the true value."
+  ],
+  "symbols": [
+   [
+    "$h$",
+    "The width of one strip. In a derivative $h$ goes to 0, here it stays a small fixed number",
+    "Steps 1 and 4"
+   ],
+   [
+    "$f_i$",
+    "The height of the curve at the $i$-th place, so $f_i=f(a+ih)$. It isn't a derivative",
+    "Steps 2 and 3"
+   ],
+   [
+    "$n$",
+    "The number of strips, not the number of values. There are $n+1$ values",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Find $\\int_0^2\\frac1{1+x}\\,dx$ with trapezoids for 2 and for 4 strips, and then with Simpson's rule for 4 strips.",
+   "lines": [
+    [
+     "$1,\\ \\frac23,\\ \\frac12,\\ \\frac25,\\ \\frac13$",
+     "The heights at $x=0,\\ 0.5,\\ 1,\\ 1.5,\\ 2$."
+    ],
+    [
+     "$T_1=1\\cdot\\left(\\frac12+\\frac12+\\frac16\\right)=\\frac76\\approx1.1667$",
+     "Two strips with $h=1$: half of the end heights, and the whole middle one."
+    ],
+    [
+     "$T_{0.5}=\\frac12\\left(\\frac12+\\frac23+\\frac12+\\frac25+\\frac16\\right)\\approx1.1167$",
+     "Four strips with $h=0.5$. Two of the heights are new."
+    ],
+    [
+     "$S=\\frac{4\\cdot1.1167-1.1667}3\\approx1.1000$",
+     "The main part of the error cancels."
+    ]
+   ],
+   "check": "This integral can be done exactly: $\\ln3\\approx1.0986$. The errors are about $0.068$, $0.018$ and $0.0014$. The second is about a quarter of the first, as it should be."
+  },
+  "slip": "In step 3 people forget the halves at the ends, and the result comes out too large for a positive function. To test your weights, use $f=1$: the result must be the length of the range.",
+  "which": {
+   "q": "The speed of a cyclist was read every 10 seconds for one minute: seven numbers. Nobody measured the distance. About how far did the cyclist go?",
+   "not": [
+    "ode-solvers",
+    "interpolation"
+   ],
+   "because": "Distance is the area under the speed, and you have values of the speed at equal steps. A solver for differential equations is needed when the speed depends on where you are, and here it is known for each time. Interpolation would give the speed in between, not the area."
+  },
+  "paper": [
+   "Use the trapezoid rule with 3 strips for $\\int_0^3(x^2+1)\\,dx$. Compare with the exact value.",
+   "Use Simpson's rule with 2 strips for $\\int_0^2x^3\\,dx$ and compare with the exact value. What is surprising?",
+   "Find $\\int_0^4\\sqrt{x}\\,dx$ with trapezoids for 2 and for 4 strips, using $\\sqrt2\\approx1.414$ and $\\sqrt3\\approx1.732$. Compare both errors with the exact value $\\frac{16}3$. The error is not divided by 4. Look at the curve near 0 and explain why."
+  ]
+ },
+ "numerical-linear": {
+  "when": "There is a system of linear equations with a table full of numbers, and you ask how a computer solves it, how long that takes, or which row it should use first.",
+  "eq": [
+   "$PA=LU$",
+   "$\\text{work}\\approx\\frac23n^3$",
+   "$Ly=Pb,\\quad Ux=y$"
+  ],
+  "say": "Elimination, written down so that it can be used again: one triangle remembers what you did, the other is what is left.",
+  "reason": "Each elimination step takes a multiple $m$ of one row from a row below. So each row of $A$ is its finished row in $U$ plus the stored multiples of the pivot rows above, and that is just what $A=LU$ says. The square of numbers you change shrinks with each column, and $n^2+(n-1)^2+\\dots\\approx\\frac{n^3}3$. Each change is one multiplication and one subtraction, which gives $\\frac23n^3$. Rows are swapped because $m$ is something divided by the pivot. A tiny pivot makes $m$ huge, and huge multiples drown the small numbers they are added to.",
+  "steps": [
+   "In the current column, find the entry largest in size on or below the diagonal, and swap its row up. Multiples already stored in $L$ move with their rows. Then every multiple is at most 1 in size.",
+   "Divide each entry below by the pivot. That is the multiple of the pivot row you must take away to get a 0.",
+   "Take it away from the whole row, and store the multiple in $L$.",
+   "Go on with the next column until a triangle $U$ is left. If a column has only zeros on and below the diagonal, the system has no single solution.",
+   "For a right side $b$, swap its rows in the same way, solve $Ly=Pb$ from the top down, and then $Ux=y$ from the bottom up. In a triangle each row brings only one new unknown."
+  ],
+  "symbols": [
+   [
+    "$L,U$",
+    "Two triangles: $L$ (lower) with the stored multiples and 1 on the diagonal, $U$ (upper) with what elimination leaves",
+    "Steps 3 to 5"
+   ],
+   [
+    "$P$",
+    "The matrix that swaps the rows. It isn't a probability",
+    "Steps 1 and 5"
+   ],
+   [
+    "$m$",
+    "The multiple of the pivot row that you take away. Here it isn't a slope",
+    "Steps 2 and 3"
+   ],
+   [
+    "$n$",
+    "The number of equations and unknowns",
+    "In the work"
+   ]
+  ],
+  "example": {
+   "q": "Solve $0.0001x+y=1$ and $x+y=2$ on a machine that rounds to 3 digits, first without and then with a swap. The true solution is $x\\approx1.0001$, $y\\approx0.9999$.",
+   "lines": [
+    [
+     "$m=\\frac1{0.0001}=10\\,000$",
+     "Without a swap the pivot is tiny, so the multiple is huge."
+    ],
+    [
+     "$-10\\,000\\,y=-10\\,000$",
+     "Both $1-10\\,000$ and $2-10\\,000$ are rounded to 3 digits. The 1 and the 2 are lost."
+    ],
+    [
+     "$y=1,\\quad x=\\frac{1-1}{0.0001}=0$",
+     "The result for $x$ is completely wrong."
+    ],
+    [
+     "$m=\\frac{0.0001}1=0.0001$",
+     "Now with the rows swapped. The pivot is 1, and the multiple is small."
+    ],
+    [
+     "$1.00\\,y=1.00$",
+     "From $1-0.0001$ and $1-0.0002$, rounded. Only a tiny part is lost."
+    ],
+    [
+     "$y=1.00,\\quad x=2-1=1.00$",
+     "Right to 3 digits."
+    ]
+   ],
+   "check": "Put the results into $x+y=2$. The second pair gives 2, and the first gives 1."
+  },
+  "slip": "In step 5 people swap the rows of $A$ but forget to swap $b$. Put your solution into the original equations. That takes a moment and finds nearly every slip of this kind.",
+  "which": {
+   "q": "A system has 3000 equations and 3000 unknowns, and hardly any coefficient is 0. A computer does $10^{10}$ simple operations a second. Will the solution take seconds, hours or years?",
+   "not": [
+    "iterative-methods",
+    "conditioning"
+   ],
+   "because": "The table is full and the question is about the amount of work, so you count the steps of elimination. Iterative methods pay off when nearly all coefficients are 0. Conditioning tells you how many digits to trust, not how long it takes."
+  },
+  "paper": [
+   "Find $L$ and $U$ for $A=\\begin{pmatrix}2&1\\\\6&8\\end{pmatrix}$ without a swap. Check by multiplying.",
+   "With $A=\\begin{pmatrix}2&1\\\\6&8\\end{pmatrix}$ and $b=\\begin{pmatrix}4\\\\22\\end{pmatrix}$, solve $Ax=b$ in two passes with $L$ and $U$. Then use the same $L$ and $U$ for $b=\\begin{pmatrix}1\\\\-2\\end{pmatrix}$.",
+   "Take $A=\\begin{pmatrix}1&2&1\\\\2&4&6\\\\4&2&4\\end{pmatrix}$. Do elimination with the largest pivot in each column. Write down $P$, $L$ and $U$, and check that $PA=LU$. What would have gone wrong without any swap?"
+  ]
+ },
+ "conditioning": {
+  "when": "A tiny change in the data moves the answer far, or you ask how many digits of an answer mean anything. “Sensitive”, “nearly singular” and “condition number” point here.",
+  "eq": [
+   "$\\kappa(A)=\\|A\\|\\,\\|A^{-1}\\|$",
+   "$\\frac{\\|\\Delta x\\|}{\\|x\\|}\\le\\kappa(A)\\,\\frac{\\|\\Delta b\\|}{\\|b\\|}$"
+  ],
+  "say": "The condition number says how many times larger the relative error of the answer can be than the relative error of the data.",
+  "reason": "Change $b$ by $\\Delta b$. Because the system is linear, the answer changes by $\\Delta x=A^{-1}\\Delta b$, so $\\|\\Delta x\\|\\le\\|A^{-1}\\|\\,\\|\\Delta b\\|$. Also $b=Ax$ gives $\\|b\\|\\le\\|A\\|\\,\\|x\\|$. Multiply the two and divide by $\\|x\\|\\,\\|b\\|$, and the rule above comes out. No computer appears in this. So $\\kappa$ belongs to the problem, and a better program can't remove it. A careless method can add errors of its own, and that is what stability is about.",
+  "steps": [
+   "Ask first about the problem: if the data change a little, how far does the exact answer move? This separates the problem from the method.",
+   "Find $A^{-1}$, or let a program estimate the size of $A^{-1}$. If $A$ has no inverse, there is no single answer at all.",
+   "Choose one way to measure size, and use it throughout. By hand, the largest row sum of absolute values is the easiest.",
+   "Multiply the sizes of $A$ and $A^{-1}$. That is $\\kappa$. It is never below 1.",
+   "With $\\kappa\\approx10^k$ expect to lose up to about $k$ digits. If fewer are left than you need, change the question or the data, not only the program.",
+   "Then look at the method. A stable one, such as one that turns with orthogonal matrices, adds hardly more error than the data already bring."
+  ],
+  "symbols": [
+   [
+    "$\\kappa$",
+    "The condition number, read “kappa”. A large one means touchy",
+    "Steps 4 and 5"
+   ],
+   [
+    "$\\|A\\|$",
+    "The size of a matrix: the most it can stretch a vector. With the largest entry as the size of a vector, it is the largest row sum of absolute values",
+    "Step 3"
+   ],
+   [
+    "$\\Delta b$",
+    "A small change of $b$. It is one vector, not a number $\\Delta$ times $b$",
+    "Step 1"
+   ],
+   [
+    "$x$",
+    "Here a whole vector, the solution",
+    "Everywhere"
+   ]
+  ],
+  "example": {
+   "q": "Take $x_1+x_2=2$ and $x_1+1.01x_2=2.01$. Then change $2.01$ to $2.02$. How far does the solution move, and does the condition number allow it?",
+   "lines": [
+    [
+     "$x=(1,1)$",
+     "The solution for the first right side. Subtract the equations: $0.01x_2=0.01$."
+    ],
+    [
+     "$x=(0,2)$",
+     "The solution for the changed right side: $0.01x_2=0.02$."
+    ],
+    [
+     "$\\frac{\\|\\Delta b\\|}{\\|b\\|}=\\frac{0.01}{2.01}\\approx0.005$",
+     "The data changed by half a percent, measured by the largest entry."
+    ],
+    [
+     "$\\frac{\\|\\Delta x\\|}{\\|x\\|}=\\frac11=1$",
+     "The solution changed by 100 percent."
+    ],
+    [
+     "$A^{-1}=\\begin{pmatrix}101&-100\\\\-100&100\\end{pmatrix}$",
+     "The determinant is $0.01$, and dividing by it makes the entries huge."
+    ],
+    [
+     "$\\kappa=2.01\\cdot201\\approx404$",
+     "The largest row sums of $A$ and of $A^{-1}$, multiplied."
+    ]
+   ],
+   "check": "The rule allows a change of up to $404\\cdot0.005\\approx2$. The real change is 1, so it is within the bound. In a drawing the two lines are almost parallel, and their crossing point slides far."
+  },
+  "slip": "In step 2 people judge by the determinant. $\\begin{pmatrix}0.01&0\\\\0&0.01\\end{pmatrix}$ has the tiny determinant $0.0001$, but $\\kappa=1$: it is perfectly harmless. Another slip is to trust an answer because $Ax$ comes out close to $b$. With a large $\\kappa$ that can happen although $x$ is far off.",
+  "which": {
+   "q": "Two carefully written programs with different methods get the same measured data, which are right to 5 digits. If you change the data in the fifth digit, both answers change in their first digit, and both in the same way. Should you look for a better program?",
+   "not": [
+    "floating-point",
+    "numerical-linear"
+   ],
+   "because": "Both methods react to the data in the same way, so the problem itself is touchy. Rounding inside the computer isn't the cause: the change was made in the data, long before the 16th digit matters. Choosing better pivots only cures a careless method, and these two are careful."
+  },
+  "paper": [
+   "Solve $x+y=3$, $x-y=1$. Then change the 1 to $1.02$ and solve again. Is this system touchy?",
+   "Find the condition number of $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$, with the largest row sum of absolute values as the size.",
+   "Take $A=\\begin{pmatrix}1&1\\\\1&1+\\varepsilon\\end{pmatrix}$ with a small $\\varepsilon>0$. Find $\\kappa$ as a formula in $\\varepsilon$, with the largest row sum. For which $\\varepsilon$, roughly, are only about 4 of 16 digits left? Explain with a drawing of two lines."
+  ]
+ },
+ "iterative-methods": {
+  "when": "The system of linear equations is huge, and nearly all coefficients are 0, as for grids and networks. Or a problem asks whether repeating a step brings you to the solution.",
+  "eq": [
+   "$x^{(k+1)}=Mx^{(k)}+c$",
+   "$e^{(k+1)}=Me^{(k)}$",
+   "$\\rho(M)=\\max|\\lambda_i|<1$"
+  ],
+  "say": "Guess all unknowns, let each equation correct its own unknown, and repeat until nothing changes any more.",
+  "reason": "The true solution $x$ stays where it is under the step: $x=Mx+c$. Subtract this from the step $x^{(k+1)}=Mx^{(k)}+c$. The $c$ cancels, and the error is simply multiplied by $M$ each time. Along an eigenvector it is multiplied by $\\lambda$ each time, so it dies out exactly when $|\\lambda|<1$. For every start to work, all eigenvalues must be that small.",
+  "steps": [
+   "Solve each equation for its own unknown, the one on the diagonal. The diagonal entries must not be 0.",
+   "Check that it will settle. A simple sign that is enough: in each row the diagonal entry is larger in size than all the others together. If this fails, it may still work, and then the eigenvalues decide.",
+   "Start with any guess, such as all zeros.",
+   "Put the old values into all the right sides to get the new values. This is Jacobi's method. If you use each new value at once, it is called Gauss-Seidel.",
+   "Repeat until the changes are small. Then put the result into the original equations, because small changes can also mean that it is only creeping."
+  ],
+  "symbols": [
+   [
+    "$x^{(k)}$",
+    "The guess after $k$ rounds. The number in brackets is a counter, not a power",
+    "Steps 3 to 5"
+   ],
+   [
+    "$e^{(k)}$",
+    "The error of that guess, a vector. It isn't the number $e\\approx2.718$",
+    "In the reason"
+   ],
+   [
+    "$M$",
+    "The matrix of one step. It isn't $A$, but it is built from it",
+    "Step 2"
+   ],
+   [
+    "$\\rho(M)$",
+    "The size of the largest eigenvalue. In the long run the error shrinks by about this factor in each step",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Solve $4x+y=9$ and $x+3y=5$ with Jacobi's method, starting from $(0,0)$. Do three rounds.",
+   "lines": [
+    [
+     "$x=\\frac{9-y}4,\\quad y=\\frac{5-x}3$",
+     "Each equation solved for its own unknown. Since $4>1$ and $3>1$, it will settle."
+    ],
+    [
+     "$x=\\frac94=2.25,\\quad y=\\frac53\\approx1.667$",
+     "Round 1, from $x=0$ and $y=0$."
+    ],
+    [
+     "$x=\\frac{9-1.667}4\\approx1.833,\\quad y=\\frac{5-2.25}3\\approx0.917$",
+     "Round 2. Both use the values of round 1."
+    ],
+    [
+     "$x=\\frac{9-0.917}4\\approx2.021,\\quad y=\\frac{5-1.833}3\\approx1.056$",
+     "Round 3. The changes get smaller."
+    ]
+   ],
+   "check": "The exact solution is $(2,1)$. The error of $x$ goes $-2$, $0.25$, $-0.167$, $0.021$: over any two rounds it is divided by 12, because $M^2=\\frac1{12}I$ here."
+  },
+  "slip": "In step 1 people solve an equation for the wrong unknown. If you take $x=5-3y$ and $y=9-4x$ in place of the ones above, the values fly apart. Growing changes tell you to look at the diagonal, and perhaps to reorder the equations.",
+  "which": {
+   "q": "A metal plate is held at fixed temperatures along its edge and has come to rest. A grid of a million points gives a million equations, and each one links a point only to its four neighbours. Elimination would need more memory than you have. How do you find the temperatures?",
+   "not": [
+    "numerical-linear",
+    "ode-solvers"
+   ],
+   "because": "The system is linear and huge, and each equation has at most 5 coefficients that aren't 0, so a cheap step repeated many times is best. Elimination would fill the zeros with numbers. Stepping through time isn't needed, because the plate has come to rest."
+  },
+  "paper": [
+   "Do two rounds of Jacobi's method for $2x+y=5$ and $x+2y=4$, starting from $(0,0)$.",
+   "The error is multiplied in each round by $M=\\begin{pmatrix}0&0.5\\\\0.32&0\\end{pmatrix}$. Find the eigenvalues. Does the method settle, and about how many rounds make the error 100 times smaller? Use $\\log_{10}0.4\\approx-0.4$.",
+   "Take $x+3y=7$ and $4x+y=6$ in this order. Write down Jacobi's step and find the eigenvalues of its matrix. Then swap the two equations and do the same. Explain the difference."
+  ]
+ },
+ "ode-solvers": {
+  "when": "You know where something starts and a rule for how fast it changes, and the rule depends on where it is now. A formula for the solution can't be found or isn't needed.",
+  "eq": [
+   "$y_{n+1}=y_n+h\\,f(t_n,y_n)$",
+   "$y_{n+1}=y_n+\\frac h2(k_1+k_2)$",
+   "$k_1=f(t_n,y_n),\\quad k_2=f(t_n+h,\\,y_n+hk_1)$"
+  ],
+  "say": "Look at the slope where you stand, walk a short way in that direction, look again, and repeat.",
+  "reason": "The equation $y'=f(t,y)$ tells you the slope at every place, and close by, a curve looks like its tangent. So a short step along the slope lands nearly on the curve. Over the step the slope changes, and Euler's method ignores that, which costs about $h^2$ in each step. With $\\frac1h$ steps for each unit of time, that adds up to an error like $h$. Taking the average of the slopes at the start and at the end is the trapezoid rule from integration, and it brings the total error down to about $h^2$.",
+  "steps": [
+   "Write the rule as $y'=f(t,y)$ and note the start $(t_0,y_0)$. Without a start there are many solutions.",
+   "Choose the step $h$. If the solution dies out like $y'=-cy$, Euler's method needs $h<\\frac2c$, or the steps swing and grow.",
+   "Work out the slope $k_1$ at the place where you are. With Euler's method, step along it.",
+   "For the better method, use that step only as a trial. Work out the slope $k_2$ at the place where it lands, and take the real step with the average.",
+   "Move the time on by $h$ as well, and repeat from the new place.",
+   "Do it all again with half the step. If the result hardly changes, you can believe it."
+  ],
+  "symbols": [
+   [
+    "$y_n$",
+    "The calculated value after $n$ steps. The true value $y(t_n)$ is a little different",
+    "Steps 3 to 5"
+   ],
+   [
+    "$k_1,k_2$",
+    "Slopes, at the start and at the trial end of the step. In physics $k$ often is a fixed constant",
+    "Steps 3 and 4"
+   ],
+   [
+    "$h$",
+    "The length of one step in time",
+    "Step 2"
+   ],
+   [
+    "$f(t,y)$",
+    "The rule for the slope. It isn't the solution, which is called $y$",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "Take $y'=t+y$ with $y(0)=1$. Go to $t=0.2$ in one step, first with Euler's method and then with the average of two slopes.",
+   "lines": [
+    [
+     "$k_1=0+1=1$",
+     "The slope at the start $(0,1)$."
+    ],
+    [
+     "$y=1+0.2\\cdot1=1.2$",
+     "Euler's step. For the better method this is only a trial."
+    ],
+    [
+     "$k_2=0.2+1.2=1.4$",
+     "The slope at the place where the trial lands."
+    ],
+    [
+     "$\\frac{k_1+k_2}2=1.2$",
+     "The slope grew during the step, and the average takes that into account."
+    ],
+    [
+     "$y=1+0.2\\cdot1.2=1.24$",
+     "The real step, taken from the start again."
+    ]
+   ],
+   "check": "The exact solution is $y=2e^t-t-1$, since $y'=2e^t-1=t+y$ and $y(0)=1$. It gives $1.2428$. Euler is off by $0.043$, and the average by only $0.003$."
+  },
+  "slip": "In step 4 people start the real step from the trial place in place of the old one. In step 5 they forget to move $t$ on. Write a table with columns for $t$, $y$, $k_1$ and $k_2$, and both slips become visible.",
+  "which": {
+   "q": "Soup at 90 degrees stands in a draughty room. Each minute it loses a tenth of what it is above room temperature, and the room itself goes up and down by a known rule. You want a table of the temperature for the next ten minutes. How do you make it?",
+   "not": [
+    "numerical-integration",
+    "iterative-methods"
+   ],
+   "because": "How fast it cools depends on how warm it is now, so you must go step by step from the start. Adding up strips would need the rate at every time beforehand, but the rate depends on the temperature you are looking for. Iterative methods improve one answer again and again, and here every step belongs to a new time."
+  },
+  "paper": [
+   "Do two Euler steps of size $0.5$ for $y'=2t$ with $y(0)=0$. Compare with the exact value at $t=1$. Why is Euler too low here?",
+   "Do one step of size $0.5$ with the average of two slopes for $y'=-2y$, $y(0)=4$. Then do one Euler step and compare both with $4e^{-1}\\approx1.47$.",
+   "For $y'=-20y$ with $y(0)=1$, write down what Euler's method gives after $n$ steps of size $h$. For which $h$ does it die out, and for which without changing sign? Then do the same for the rule $y_{n+1}=y_n+h\\,f(t_{n+1},y_{n+1})$, and explain why it can take longer steps."
+  ]
+ }
+}

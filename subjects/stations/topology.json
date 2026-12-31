@@ -1,0 +1,654 @@
+{
+ "topological-spaces": {
+  "when": "You are given a list of sets called open, with no distance, and you must check the rules or say what is near what. Words like “closure”, “interior” or “neighborhood” are signs.",
+  "eq": [
+   "$\\varnothing,\\,X\\in\\mathcal T$",
+   "$U_i\\in\\mathcal T\\ \\Rightarrow\\ \\bigcup_i U_i\\in\\mathcal T$",
+   "$U,V\\in\\mathcal T\\ \\Rightarrow\\ U\\cap V\\in\\mathcal T$"
+  ],
+  "say": "A topology is a choice of which sets count as open, such that the empty set and the whole space are open, and any union and any finite overlap of open sets is open again.",
+  "reason": "On the line, open means that each point has a little room around it inside the set. In a union, a point keeps the room it had, and in an overlap of two sets you take the smaller of the two rooms. With infinitely many sets the rooms can shrink to nothing, so only finite overlaps are promised. A topology keeps exactly these facts and drops the distance they came from.",
+  "steps": [
+   "Check that $\\varnothing$ and the whole space $X$ are on the list. This is quick and easy to forget.",
+   "Check unions, also of infinitely many sets, because the rule says any union.",
+   "Check the overlap of two sets. All finite overlaps follow from this, one set at a time.",
+   "Get the closed sets as the complements $X\\setminus U$ of the open sets.",
+   "For the closure of $A$, take the smallest closed set that contains $A$. It holds exactly the points that can't be separated from $A$ by an open set."
+  ],
+  "symbols": [
+   [
+    "$X$",
+    "The whole space, a set of points. It isn't an unknown number or a random variable",
+    "Step 1"
+   ],
+   [
+    "$\\mathcal T$",
+    "The list of all open sets. Its elements are sets, not points",
+    "Steps 1 to 3"
+   ],
+   [
+    "$X\\setminus U$",
+    "Everything in $X$ that isn't in $U$. It isn't a quotient",
+    "Step 4"
+   ],
+   [
+    "$\\overline A$",
+    "The closure of $A$, not a complex conjugate or a mean",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Let $X=\\{1,2,3,4\\}$. Find the smallest topology in which $\\{1,2\\}$ and $\\{2,3\\}$ are open, and then the closure of $\\{1\\}$.",
+   "lines": [
+    [
+     "$\\varnothing,\\ X,\\ \\{1,2\\},\\ \\{2,3\\}$",
+     "The empty set and the whole must be there, and the two given sets."
+    ],
+    [
+     "$\\{1,2\\}\\cap\\{2,3\\}=\\{2\\}$",
+     "The overlap must be open, so we have to add it."
+    ],
+    [
+     "$\\{1,2\\}\\cup\\{2,3\\}=\\{1,2,3\\}$",
+     "The union must be open too."
+    ],
+    [
+     "$\\mathcal T=\\{\\varnothing,\\{2\\},\\{1,2\\},\\{2,3\\},\\{1,2,3\\},X\\}$",
+     "Unions and overlaps of these six give nothing new, so we can stop."
+    ],
+    [
+     "$X,\\ \\{1,3,4\\},\\ \\{3,4\\},\\ \\{1,4\\},\\ \\{4\\},\\ \\varnothing$",
+     "These are the closed sets, the complements in the same order."
+    ],
+    [
+     "$\\overline{\\{1\\}}=\\{1,4\\}$",
+     "$X$, $\\{1,3,4\\}$ and $\\{1,4\\}$ are the closed sets that contain 1, and $\\{1,4\\}$ is the smallest."
+    ]
+   ],
+   "check": "The only open set that contains 4 is $X$, and it contains 1, so 4 can't be separated from 1. The open set $\\{2,3\\}$ contains 2 and 3 but not 1, so those two aren't in the closure."
+  },
+  "slip": "In step 4, people say “it isn't open, so it is closed”. Here $\\{1\\}$ is neither open nor closed, and $X$ is both. To see if a set is closed, always look at its complement.",
+  "which": {
+   "q": "On the real line, call a set open when it is empty or when only finitely many points are missing from it. In this sense of near, which points does the sequence $1,2,3,\\dots$ get near to and stay near to?",
+   "not": [
+    "compact-spaces",
+    "homeomorphisms"
+   ],
+   "because": "You get a new list of open sets, and you must work out what “near” means from that list alone. Compactness would ask how few open sets are enough to cover the space. A homeomorphism would compare this space with a second one. Neither is asked."
+  },
+  "paper": [
+   "Find all topologies on the set $\\{a,b\\}$.",
+   "Prove that $\\overline{A\\cup B}=\\overline A\\cup\\overline B$. Does the same hold for overlaps?",
+   "On an infinite set, let the open sets be $\\varnothing$ and all sets with only finitely many points missing. Prove that this is a topology, and that no distance gives these open sets."
+  ]
+ },
+ "homeomorphisms": {
+  "when": "You must show that two spaces are the same up to bending and stretching, or that a map tears nothing. “Continuous”, “homeomorphic” and “preimage” are signs.",
+  "eq": [
+   "$f:X\\to Y$ is continuous $\\iff f^{-1}(U)$ is open for every open $U\\subseteq Y$",
+   "$f$ is a homeomorphism $\\iff f$ is a bijection, and $f$ and $f^{-1}$ are continuous"
+  ],
+  "say": "A map is continuous if the points that land in an open set always form an open set themselves, and a homeomorphism does this in both directions.",
+  "reason": "“If $x$ is near $a$, then $f(x)$ is near $f(a)$” can be said with open sets: around $f(a)$ choose any open $U$, and all points near enough to $a$ must land in $U$. So $a$ has room inside $f^{-1}(U)$, and since this holds for each point there, $f^{-1}(U)$ is open. A homeomorphism matches the points and also the open sets, so everything you can say with open sets is the same for both spaces.",
+  "steps": [
+   "Look for a picture that matches the points one to one: stretch, project or bend.",
+   "Write it as a formula and make sure it is defined on every point of the first space.",
+   "Solve for the inverse. This shows that the map is a bijection, and you need the formula in step 5.",
+   "Check that $f$ is continuous, for example because it is built from continuous functions and never divides by 0.",
+   "Check the inverse in the same way. It is a separate question, because a map can be fine one way and tear the other way."
+  ],
+  "symbols": [
+   [
+    "$f^{-1}(U)$",
+    "The preimage: all points that $f$ sends into $U$. It makes sense even when $f$ has no inverse",
+    "Step 4"
+   ],
+   [
+    "$f^{-1}$",
+    "Without a set behind it, the inverse map. It exists only for a bijection",
+    "Steps 3 and 5"
+   ],
+   [
+    "$S^1$",
+    "The circle $x^2+y^2=1$, only the line itself without the inside. The 1 is its dimension, not a power",
+    "Step 1"
+   ],
+   [
+    "$t$",
+    "In the example, a point on the line, not a time or an angle",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Take the point $N=(0,1)$ out of the circle $x^2+y^2=1$. Show that what is left is homeomorphic to the line.",
+   "lines": [
+    [
+     "$(sx,\\ 1+s(y-1))$",
+     "The straight line from $N$ through a point $(x,y)$ of the circle: $s=0$ is $N$, and $s=1$ is the point. We look at where it hits the $x$-axis."
+    ],
+    [
+     "$t=\\dfrac{x}{1-y}$",
+     "The height is 0 for $s=\\frac{1}{1-y}$. We may divide, because $y=1$ happens only at $N$, and $N$ is gone. This is the map $f$."
+    ],
+    [
+     "$(st)^2+(1-s)^2=1$",
+     "Now the way back: the line from $N$ to $(t,0)$ has the points $(st,1-s)$. We want the one on the circle."
+    ],
+    [
+     "$s=\\dfrac{2}{t^2+1}$",
+     "Multiply out: $s\\,(s(t^2+1)-2)=0$. The solution $s=0$ is $N$ itself, so we take the other one."
+    ],
+    [
+     "$f^{-1}(t)=\\left(\\dfrac{2t}{t^2+1},\\ \\dfrac{t^2-1}{t^2+1}\\right)$",
+     "Put this $s$ into $(st,1-s)$. There is exactly one point for each $t$, so $f$ is a bijection."
+    ],
+    [
+     "$f$ and $f^{-1}$ are continuous",
+     "Both are fractions of polynomials, and $1-y$ and $t^2+1$ are never 0 here."
+    ]
+   ],
+   "check": "Try $t=1$: $f^{-1}(1)=(1,0)$, which is on the circle, and $f(1,0)=\\frac{1}{1-0}=1$. Back where we started."
+  },
+  "slip": "In step 4, people test images and not preimages. The function $f(x)=x^2$ is continuous, but it sends the open interval $(-1,1)$ to $[0,1)$, which isn't open. If you catch yourself writing “$f(U)$ is open”, turn around and look at $f^{-1}(U)$.",
+  "which": {
+   "q": "Find an exact rule that matches the points of the edge of a square with the points of a circle, so that nothing tears in either direction.",
+   "not": [
+    "quotients",
+    "connected"
+   ],
+   "because": "Both shapes are given, and you need one map that is continuous both ways. A quotient would make a new space by gluing, and nothing is glued here. Being connected can show that two spaces differ, but both of these are connected, and that alone doesn't give you a map."
+  },
+  "paper": [
+   "Write a homeomorphism from the interval $(0,1)$ to the interval $(3,10)$ and its inverse.",
+   "Use only preimages of open sets to prove that $g\\circ f$ is continuous when $f$ and $g$ are.",
+   "Prove that the open disk $x^2+y^2<1$ is homeomorphic to the whole plane. Check both directions."
+  ]
+ },
+ "connected": {
+  "when": "You ask if a space is in one piece, if a value in between must be taken, or if two spaces differ after you take a point out.",
+  "eq": [
+   "$X$ is not connected $\\iff X=U\\cup V$ with $U,V$ open, not empty, and $U\\cap V=\\varnothing$",
+   "$X$ connected and $f$ continuous $\\ \\Rightarrow\\ f(X)$ connected"
+  ],
+  "say": "A space is connected if you can't split it into two open parts that share nothing, and a continuous map can't tear a connected space apart.",
+  "reason": "Suppose the image $f(X)$ did split into two open parts. Their preimages are open because $f$ is continuous, they aren't empty because each part contains some image, they share nothing because each point has only one image, and together they are all of $X$. So $X$ would have been split already. This is why being connected survives every bending, and why a homeomorphism can't join a space in one piece with one in two.",
+  "steps": [
+   "To show that a space falls apart, name both parts and check that both are open in the space and not empty.",
+   "To show that it is connected, write it as an image of an interval, or join any two points by a path. Intervals are connected, because the line has no gaps (we use this as a known fact), and maps keep that.",
+   "To show that two spaces differ, suppose there is a homeomorphism and take one point out of the first space and its image out of the second. What is left must still be homeomorphic.",
+   "Count the pieces on both sides. If the numbers differ, there was no homeomorphism.",
+   "To show that a value is taken, use that a connected part of the line has no gaps."
+  ],
+  "symbols": [
+   [
+    "$U,V$",
+    "The two open parts of a split. They are open inside the space $X$, not necessarily in the plane or line around it",
+    "Step 1"
+   ],
+   [
+    "$[0,1]$",
+    "A space of its own here, a closed interval. It isn't a class or a list",
+    "Steps 2 and 3"
+   ],
+   [
+    "$X\\setminus\\{p\\}$",
+    "The space with one point $p$ taken out",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Show that the interval $[0,1]$ and the circle are not homeomorphic.",
+   "lines": [
+    [
+     "Suppose $f:[0,1]\\to S^1$ is a homeomorphism",
+     "We look for something that this can't survive."
+    ],
+    [
+     "Take out $\\frac12$ and $f(\\frac12)$",
+     "$f$ still matches the points that are left, and it is still continuous both ways."
+    ],
+    [
+     "$[0,\\frac12)\\cup(\\frac12,1]$",
+     "This is what is left of the interval: two parts, both open in what is left, with nothing in common. It isn't connected."
+    ],
+    [
+     "The circle without a point is connected",
+     "Turn the circle so that the missing point is $(1,0)$. Then the rest is the image of $(0,2\\pi)$ under $\\theta\\mapsto(\\cos\\theta,\\sin\\theta)$, and intervals are connected."
+    ],
+    [
+     "This is a contradiction",
+     "A connected space can't be homeomorphic to one that isn't. So there is no such $f$."
+    ]
+   ],
+   "check": "Try it with a thread: one cut in the middle gives two pieces, but one cut in a closed ring gives one piece."
+  },
+  "slip": "In step 1, people split a space into two parts and forget to check that both are open. $[0,1]=[0,\\frac12]\\cup(\\frac12,1]$ is a split into two parts that share nothing, but $[0,\\frac12]$ isn't open in $[0,1]$: numbers just above $\\frac12$ are missing. So this shows nothing.",
+  "which": {
+   "q": "The temperature along the equator changes without jumps. Must there be two points exactly opposite each other with the same temperature?",
+   "not": [
+    "compact-spaces",
+    "fundamental-group"
+   ],
+   "because": "Look at the difference between a point and its opposite. Going half way around turns its sign, and on a connected circle it must pass 0. Compactness gives you a warmest point, but no equal pair. The fundamental group is needed for the version with two values on the whole globe, not for one value on a circle."
+  },
+  "paper": [
+   "Is the set of rational numbers, as a part of the line, connected? Name two open parts or prove that there are none.",
+   "$A$ and $B$ are connected parts of a space, and they share a point. Prove that $A\\cup B$ is connected.",
+   "Prove that $[0,1)$ and $(0,1)$ are not homeomorphic. Use only connectedness."
+  ]
+ },
+ "compact-spaces": {
+  "when": "You need a largest value, one bound that works everywhere, or a way to go from “near every point” to “everywhere”. “Open cover” and “finite subcover” are signs.",
+  "eq": [
+   "$X=\\bigcup_i U_i\\ \\Rightarrow\\ X=U_{i_1}\\cup\\dots\\cup U_{i_n}$ for some finite choice, for every cover by open sets",
+   "In $\\mathbb{R}^n$: compact $\\iff$ closed and bounded",
+   "$X$ compact and $f$ continuous $\\ \\Rightarrow\\ f(X)$ compact"
+  ],
+  "say": "A space is compact if from every way of covering it with open sets you can keep only finitely many of them and still cover everything.",
+  "reason": "Finitely many positive numbers have a smallest one that is still positive, and infinitely many may not, so “finitely many are enough” is very useful. Why is $[0,1]$ compact? If some cover needed infinitely many sets, then one of the two halves would need infinitely many too, then a half of that half, and so on. These intervals shrink to one point, but the open set that contains this point has a little room around it, so it covers a small enough piece all alone, and that is a contradiction. Boxes in $\\mathbb{R}^n$ work the same way, and a closed bounded set is a closed part of a box, so it is compact too.",
+  "steps": [
+   "Start with any open cover, not one you picked, because the definition speaks about every cover.",
+   "Find a set in the cover that takes care of the difficult place, for example where points pile up.",
+   "Show that only finitely many points or pieces are left, and choose one open set for each.",
+   "To show that a space is not compact, one cover is enough: find one where every finite choice misses something.",
+   "In $\\mathbb{R}^n$ there is a short way: check closed and bounded. In other spaces this can be wrong, so say where you are."
+  ],
+  "symbols": [
+   [
+    "$U_i$",
+    "One open set of the cover. The $i$ is only a label and may run through an infinite set",
+    "Step 1"
+   ],
+   [
+    "$i_1,\\dots,i_n$",
+    "The labels of the finitely many sets you keep",
+    "Step 3"
+   ],
+   [
+    "$\\varepsilon$",
+    "The room around one point inside its open set. It can be different for each point",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Let $K=\\{0\\}\\cup\\{1,\\frac12,\\frac13,\\frac14,\\dots\\}$. Show straight from the definition that $K$ is compact.",
+   "lines": [
+    [
+     "Let the open sets $U_i$ cover $K$",
+     "We know nothing else about them, so what we show holds for every cover."
+    ],
+    [
+     "$0\\in U_0$",
+     "Some set of the cover contains 0. Call it $U_0$. We start here because the points pile up at 0."
+    ],
+    [
+     "$(-\\varepsilon,\\varepsilon)\\subseteq U_0$",
+     "$U_0$ is open, so there is some room $\\varepsilon>0$ around 0."
+    ],
+    [
+     "$\\frac1n\\in U_0$ for all $n>\\frac1\\varepsilon$",
+     "For these $n$, $\\frac1n<\\varepsilon$. So one set already covers all points but finitely many."
+    ],
+    [
+     "$\\frac1n\\in U_n$ for each $n\\le\\frac1\\varepsilon$",
+     "These are finitely many points. Choose one set of the cover for each and call it $U_n$."
+    ],
+    [
+     "$K\\subseteq U_0\\cup U_1\\cup\\dots\\cup U_m$",
+     "Here $m$ is the largest whole number with $m\\le\\frac1\\varepsilon$. Finitely many sets are enough. If there is no such $m\\ge1$, $U_0$ alone is enough."
+    ]
+   ],
+   "check": "Take $\\varepsilon=0.1$. Then $U_0$ covers $\\frac1{11},\\frac1{12},\\dots$, and at most ten more sets are needed. Without the point 0 it fails: put a tiny interval around each $\\frac1n$ that contains no other, and you can't leave any out."
+  },
+  "slip": "In step 1, people show one cover that has a finite choice and stop. Every space has such a cover, the space itself. To prove compactness you must start with “let any open cover be given”. One special cover can only prove that a space is not compact.",
+  "which": {
+   "q": "A continuous function is above 0 at every point of a closed box in space. Is there one number $m>0$ that it stays above on the whole box?",
+   "not": [
+    "connected",
+    "topological-spaces"
+   ],
+   "because": "Each point has its own bound, and you want one bound for all points. Closed and bounded in space means compact, and that lets you go from “each” to “all”. Connectedness is about values in between, and the box could even be in two parts. The bare rules for open sets hold for the open box as well, where the answer can be no."
+  },
+  "paper": [
+   "Find a cover of $[0,\\infty)$ by open sets from which no finite choice covers it.",
+   "Prove that the image of a compact space under a continuous map is compact.",
+   "In a Hausdorff space, any two different points lie in two open sets that share nothing. Prove that a compact part of a Hausdorff space is closed."
+  ]
+ },
+ "quotients": {
+  "when": "Points are glued together or counted as the same: edges of a square, ends of an interval, all points of a boundary. You must say which space comes out.",
+  "eq": [
+   "$U\\subseteq X/{\\sim}$ is open $\\iff q^{-1}(U)$ is open in $X$",
+   "$\\bar f([x])=f(x)$ makes sense $\\iff x\\sim y$ always gives $f(x)=f(y)$"
+  ],
+  "say": "Gluing makes a new space whose points are the classes of points that count as the same, and a set of classes is open there exactly when all the points in those classes formed an open set before the gluing.",
+  "reason": "We want the map $q$ that glues to be continuous, so $q^{-1}(U)$ must be open for each open $U$. Calling every such $U$ open is the most generous choice that does this, and it adds no tearing. It also gives you maps for free: if $f$ sends glued points to the same place, then $f=\\bar f\\circ q$, and $\\bar f^{-1}(W)$ is open because its preimage under $q$ is $f^{-1}(W)$, which is open.",
+  "steps": [
+   "Write down exactly which points are glued. All other points stay alone in their class.",
+   "Guess the space, and find a continuous map $f$ from the space before the gluing onto it.",
+   "Check that glued points have the same image. Only then does $f$ give a map $\\bar f$ on the glued space.",
+   "Check that points with the same image are glued. This makes $\\bar f$ one-to-one.",
+   "Show that the way back is continuous. This is automatic if the first space is compact and the second is Hausdorff (two points always have open sets around them that share nothing)."
+  ],
+  "symbols": [
+   [
+    "$[x]$",
+    "The class of $x$: all points glued to $x$. It isn't an interval, but $[0,1]$ is one",
+    "Step 1"
+   ],
+   [
+    "$X/{\\sim}$",
+    "The glued space. Its points are classes",
+    "Step 2"
+   ],
+   [
+    "$q$",
+    "The map that glues: $q(x)=[x]$. It isn't a number",
+    "Step 3"
+   ],
+   [
+    "$\\bar f$",
+    "The same rule as $f$, but it starts from the glued space. The bar isn't a closure or a conjugate",
+    "Steps 3 to 5"
+   ]
+  ],
+  "example": {
+   "q": "Take the interval $[0,1]$ and glue 0 to 1. Show that the result is the circle.",
+   "lines": [
+    [
+     "$f(t)=(\\cos2\\pi t,\\ \\sin2\\pi t)$",
+     "A continuous map from the interval onto the circle: it walks around once."
+    ],
+    [
+     "$f(0)=(1,0)=f(1)$",
+     "The glued points have the same image, so $\\bar f$ makes sense and is continuous."
+    ],
+    [
+     "$f(t)=f(u)$ with $t\\ne u$ only for $\\{t,u\\}=\\{0,1\\}$",
+     "The angle must differ by a full turn, and that happens only between the ends. So $\\bar f$ is a bijection."
+    ],
+    [
+     "A closed part $C$ of $[0,1]/{\\sim}$ is compact",
+     "$[0,1]$ is compact, so its image, the glued space, is too. A closed part of a compact space is compact."
+    ],
+    [
+     "$\\bar f(C)$ is compact, so it is closed",
+     "The image of a compact set is compact, and in the circle compact sets are closed."
+    ],
+    [
+     "$\\bar f$ is a homeomorphism",
+     "The last line says that $\\bar f^{-1}$ pulls closed sets back to closed sets. Taking complements, it does the same for open sets."
+    ]
+   ],
+   "check": "Look at the seam. An open set around the glued point pulls back to pieces like $[0,\\varepsilon)$ and $(1-\\varepsilon,1]$ together. On the circle this is a small arc around $(1,0)$, as it should be."
+  },
+  "slip": "In step 3, people define a map on the glued space without checking glued points. The rule $[t]\\mapsto t$ looks fine, but the class $\\{0,1\\}$ would have to go to 0 and to 1 at once. Test every new map on one pair of glued points first.",
+  "which": {
+   "q": "Take a closed disk and count all points of its edge as one single point. Which well known surface do you get?",
+   "not": [
+    "covering-spaces",
+    "euler-characteristic"
+   ],
+   "because": "Points are counted as the same, and you must name the space that comes out. A covering also sends many points to one, but there every small region has the same number of separate copies, and here only the edge is squeezed. The Euler characteristic gives you a number, and to use it you would first need to know that the result is a surface."
+  },
+  "paper": [
+   "Take a square and glue the left edge to the right edge with a flip, so that top goes to bottom. Name the result, and find how many separate loops its edge has.",
+   "On the real line, let $x\\sim y$ when $x-y$ is a whole number. Prove that the glued space is the circle.",
+   "On the real line, let $x\\sim y$ when $x-y$ is rational. Prove that the only open sets of the glued space are the empty set and the whole space."
+  ]
+ },
+ "euler-characteristic": {
+  "when": "A surface is cut into corners, edges and faces, or given as a polygon with its edges glued in pairs. You must name the surface or show that some pattern is impossible.",
+  "eq": [
+   "$\\chi=V-E+F$",
+   "$\\chi=2-2g$ for a connected closed orientable surface",
+   "$\\chi=2-k$ for a connected closed surface that isn't orientable"
+  ],
+  "say": "Count corners minus edges plus faces, and you get the same number for a surface no matter how you cut it into pieces.",
+  "reason": "Put a new corner in the middle of an edge: one more corner and one more edge, so nothing changes. Draw a new edge across a face: one more edge and one more face, so nothing changes again. Two different ways to cut a surface can be refined to a common one by such steps (we use this without proof), so they give the same number. To add a handle, cut out two triangles ($F-2$) and glue their edges together ($V-3$ and $E-3$): the sum changes by $-3+3-2=-2$. A Möbius strip has $\\chi=0$ and replaces a disk with $\\chi=1$, so sewing one in changes the sum by $-1$. That every closed surface is a sphere with handles or with Möbius strips is a theorem we don't prove here.",
+  "steps": [
+   "Count the faces first. For one polygon with glued edges, $F=1$. A face must be a disk without holes, or the count goes wrong.",
+   "Count the edges after the gluing. Each pair is one edge, because the two sides are now the same line.",
+   "Follow the corners. An edge glues start to start and end to end, so go around and collect which corners become one point.",
+   "Compute $V-E+F$.",
+   "Check if the surface is orientable: in every pair, one arrow must go with the direction around the polygon and one against it.",
+   "Use the matching formula to find the name. The number alone isn't enough, because a torus and a Klein bottle both have 0."
+  ],
+  "symbols": [
+   [
+    "$\\chi$",
+    "The Euler characteristic, one whole number. In representation theory the same letter is a character",
+    "Step 4"
+   ],
+   [
+    "$V$",
+    "The number of corners after the gluing. It isn't a vector space or an open set",
+    "Step 3"
+   ],
+   [
+    "$g$",
+    "The number of handles, called the genus. It isn't a function or a group element",
+    "Step 6"
+   ],
+   [
+    "$k$",
+    "How many Möbius strips are sewn into a sphere with holes: 1 for the projective plane, 2 for the Klein bottle",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "Go around a hexagon and read its edges as $a,b,c,a^{-1},b^{-1},c^{-1}$. The $^{-1}$ means that the arrow points against your walk. Edges with the same letter are glued along their arrows. Which surface is it?",
+   "lines": [
+    [
+     "$F=1$ and $E=3$",
+     "One hexagon, and six edges glued in three pairs."
+    ],
+    [
+     "$a$ is $P_1P_2$ and also $P_5P_4$",
+     "Call the corners $P_1$ to $P_6$. The fourth edge runs from $P_4$ to $P_5$, but its arrow points back. So $P_1=P_5$ and $P_2=P_4$."
+    ],
+    [
+     "$b$ is $P_2P_3$ and also $P_6P_5$",
+     "So $P_2=P_6$ and $P_3=P_5$."
+    ],
+    [
+     "$c$ is $P_3P_4$ and also $P_1P_6$",
+     "So $P_3=P_1$ and $P_4=P_6$. Nothing joins the two groups $P_1,P_3,P_5$ and $P_2,P_4,P_6$, so $V=2$."
+    ],
+    [
+     "$\\chi=2-3+1=0$",
+     "Corners minus edges plus faces."
+    ],
+    [
+     "Each letter occurs once with and once against the walk",
+     "So the surface is orientable."
+    ],
+    [
+     "$2-2g=0$, so $g=1$",
+     "It is a torus, the surface of a doughnut."
+    ]
+   ],
+   "check": "Hexagons like this one, moved without turning, fill the plane as a honeycomb, and gluing opposite edges means that all hexagons count as one. That is how a square makes a torus too, and there $\\chi=1-2+1=0$ as well."
+  },
+  "slip": "In step 3, people count 6 corners, or 1, without following the gluing. A wrong $V$ changes the surface you name. Write the groups of corners down, and check that each corner is in exactly one. An odd $\\chi$ for an orientable surface is a sure sign of a slip.",
+  "which": {
+   "q": "A ball is sewn from patches with 5 edges and patches with 6 edges, and three patches meet at every corner. Why must there be exactly 12 patches with 5 edges?",
+   "not": [
+    "quotients",
+    "fundamental-group"
+   ],
+   "because": "You only know how many edges and corners each patch has, and that it is a sphere, so $V-E+F=2$ is the one fact that ties the counts together. A quotient would ask which space the sewing makes, and you know that already. The fundamental group of a sphere has only one element and says nothing about patches."
+  },
+  "paper": [
+   "Compute $V-E+F$ for an octahedron and for a prism whose base is a triangle.",
+   "Go around a square and read its edges as $a,a,b,b$, with all arrows along your walk. Find $V$, $E$, $F$ and $\\chi$, check if it is orientable, and name the surface.",
+   "A closed surface is cut into triangles, each edge between exactly two of them. There are 7 corners, and every two corners are joined by exactly one edge. Find $\\chi$. If the surface is orientable, which one is it?"
+  ]
+ },
+ "fundamental-group": {
+  "when": "You ask if a loop can be pulled tight, or if a map or a deformation is impossible because of a hole that loops can feel.",
+  "eq": [
+   "$[a][b]=[ab]$",
+   "$\\pi_1(S^1,x_0)\\cong\\mathbb{Z}$",
+   "$f_*[a]=[f\\circ a]$",
+   "$(g\\circ f)_*=g_*\\circ f_*$"
+  ],
+  "say": "Loops at a point, where sliding a loop doesn't count as a change, form a group, and a continuous map between spaces gives a homomorphism between their groups.",
+  "reason": "Walk one loop and then the other: that is the product. Walking $a$ and then back along it can be undone by turning around earlier and earlier until you never leave, so the way back is the inverse. For the circle, follow the angle along a loop: it ends a whole number $n$ of full turns from where it began, and a whole number can't change while you slide without jumps. Two loops with the same $n$ can be slid into each other by sliding their angles, so $n$ tells you everything.",
+  "steps": [
+   "Fix a base point. Loops must start and end there, also while they slide, or you can't join them.",
+   "Find the groups of the spaces you know: only the identity for a disk, $\\mathbb{Z}$ for a circle.",
+   "Turn each continuous map $f$ into the homomorphism $f_*$ between the groups. This is the step from shapes to algebra.",
+   "Turn each equation between maps into one between homomorphisms, because $(g\\circ f)_*=g_*\\circ f_*$.",
+   "Look for something that is impossible for groups. Then it is impossible for the spaces too."
+  ],
+  "symbols": [
+   [
+    "$\\pi_1$",
+    "A name for the group of loops. It has nothing to do with $3.14159...$",
+    "Step 2"
+   ],
+   [
+    "$[a]$",
+    "All loops you can get by sliding $a$ while its ends stay at the base point",
+    "Step 1"
+   ],
+   [
+    "$f_*$",
+    "The homomorphism that $f$ gives: it carries loops along. The star isn't a product",
+    "Step 3"
+   ],
+   [
+    "$ab$",
+    "First loop $a$, then loop $b$. In $g\\circ f$, the right one comes first",
+    "Step 1"
+   ]
+  ],
+  "example": {
+   "q": "$D$ is the closed disk and $S^1$ its edge. Can a continuous map $r:D\\to S^1$ leave every point of the edge where it is?",
+   "lines": [
+    [
+     "Suppose there is one: $r\\circ i=\\mathrm{id}$",
+     "$i:S^1\\to D$ puts the edge into the disk. An edge point goes in and comes back to itself."
+    ],
+    [
+     "$r_*\\circ i_*=\\mathrm{id}$ on $\\pi_1(S^1)$",
+     "Equations between maps become equations between homomorphisms."
+    ],
+    [
+     "$\\mathbb{Z}\\xrightarrow{i_*}\\pi_1(D)\\xrightarrow{r_*}\\mathbb{Z}$",
+     "The group of the circle is $\\mathbb{Z}$, and the way leads through the group of the disk."
+    ],
+    [
+     "$\\pi_1(D)$ has only one element",
+     "In a disk you can slide every loop to its base point along straight lines."
+    ],
+    [
+     "$r_*(i_*(1))=0$",
+     "So 1 becomes the identity in the middle, and a homomorphism sends the identity to 0."
+    ],
+    [
+     "$1=0$ in $\\mathbb{Z}$",
+     "The second line says that 1 must come back as 1. This is impossible, so there is no such map."
+    ]
+   ],
+   "check": "Think of a drumhead: to push all of it onto the rim while the rim stays put, you would have to tear it. If you take out the middle point, it works, with $r(x)=\\frac{x}{|x|}$. And then the group in the middle is $\\mathbb{Z}$, so the contradiction is gone."
+  },
+  "slip": "In step 2, people think that every hole gives a loop that can't be pulled tight. A sphere has an empty inside, but every loop on it slips off, so its group has only one element. The question isn't “is there a hole?” but “can a loop get caught on it?”.",
+  "which": {
+   "q": "Two nails, $A$ and $B$, stick out of a wall. A closed string goes once around $A$, then once around $B$, then once back around $A$ and once back around $B$. In total it goes around each nail 0 times. Can you pull it off without lifting it over a nail?",
+   "not": [
+    "connected",
+    "euler-characteristic"
+   ],
+   "because": "You must decide if one loop can be slid to a point, and the order $aba^{-1}b^{-1}$ matters. Connectedness only says that the wall without two points is in one piece. The Euler characteristic is one number for the whole space, so it can't tell one loop from another."
+  },
+  "paper": [
+   "What is the fundamental group of a flat ring, the region between two circles with the same center? Say how to slide each loop onto one circle.",
+   "Prove that $\\pi_1(X\\times Y,(x_0,y_0))\\cong\\pi_1(X,x_0)\\times\\pi_1(Y,y_0)$. What does this give for the torus $S^1\\times S^1$?",
+   "Prove that every continuous map $f$ from the closed disk to itself has a point with $f(x)=x$. Hint: if not, draw the ray from $f(x)$ through $x$ to the edge."
+  ]
+ },
+ "covering-spaces": {
+  "when": "One space lies over another like several sheets, the same near every point. You lift paths, count sheets, or show that a loop can't be pulled tight.",
+  "eq": [
+   "$p\\circ\\tilde a=a$",
+   "$\\text{number of sheets}=[\\pi_1(X):p_*\\pi_1(E)]$ if $E$ is path connected"
+  ],
+  "say": "A covering unrolls a space into sheets, each path below has exactly one lift once you choose where to start, and if the lift of a loop doesn't close up, the loop can't be pulled tight.",
+  "reason": "Around each point below there is a small region with separate copies above, one on each sheet, and $p$ matches each copy with the region exactly. So inside the region there is one way to follow a path on your sheet, and since a path is compact, finitely many such regions cover it and you go from one to the next. Slides of paths lift in the same way, so two loops that slide into each other have lifts with the same end. If a lifted loop ends at another point than it started, the loop below can't be pulled tight.",
+  "steps": [
+   "Check that $p$ is a covering: near each point below there must be separate copies, and every one must match the whole region.",
+   "Find all points above the base point. Each is a possible start, and their number is the number of sheets.",
+   "Choose one start and lift the loop from there. Follow it a little at a time, because at each moment there is only one way to go on.",
+   "Look where the lift ends. It is a point above the base point again, but maybe another one.",
+   "Collect the loops whose lift closes up. They form the subgroup $p_*\\pi_1(E)$, and its cosets match the sheets: two loops $a$ and $b$ have lifts with the same end exactly when the lift of $a$ followed by $b$ backward closes up."
+  ],
+  "symbols": [
+   [
+    "$p$",
+    "The covering map from above to below. It isn't a prime, a polynomial or a point",
+    "Step 1"
+   ],
+   [
+    "$\\tilde a$",
+    "The lift of $a$: a path above that $p$ sends to $a$",
+    "Step 3"
+   ],
+   [
+    "$E$",
+    "The space above. In the Euler characteristic, $E$ was a number of edges",
+    "Step 5"
+   ],
+   [
+    "$p_*\\pi_1(E)$",
+    "The loops below whose lift closes up, a subgroup of $\\pi_1(X)$. The brackets $[\\ :\\ ]$ around the two groups count its cosets",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Let $p(z)=z^3$ on the circle of complex numbers with $|z|=1$. The loop $a$ goes once around, starting at 1. Lift it, count the sheets, and find which loops lift to loops.",
+   "lines": [
+    [
+     "$z^3=1$ for $z=1,\\ e^{2\\pi i/3},\\ e^{4\\pi i/3}$",
+     "These are the points above 1. So there are three sheets."
+    ],
+    [
+     "$a(t)=e^{2\\pi it}$",
+     "The loop below, for $t$ from 0 to 1."
+    ],
+    [
+     "$\\tilde a(t)=e^{2\\pi it/3}$",
+     "Its third power is $a(t)$, and it starts at 1. There is only one lift with this start, so this is it."
+    ],
+    [
+     "$\\tilde a(1)=e^{2\\pi i/3}\\ne1$",
+     "The lift ends on the next sheet. It isn't a loop, so $a$ can't be pulled tight."
+    ],
+    [
+     "$a$ repeated $n$ times lifts to a path that ends at $e^{2\\pi in/3}$",
+     "Each time around moves you one sheet on."
+    ],
+    [
+     "The lift closes $\\iff 3\\mid n$",
+     "$e^{2\\pi in/3}=1$ exactly for multiples of 3. So $p_*\\pi_1(E)$ is $3\\mathbb{Z}$ inside $\\mathbb{Z}$."
+    ]
+   ],
+   "check": "$3\\mathbb{Z}$ has three cosets in $\\mathbb{Z}$, and we counted three sheets. The two numbers agree, as the formula says."
+  },
+  "slip": "In step 4, people take for granted that a loop lifts to a loop. Only the end below is the same as the start. Above, you may be on another sheet. Always compute $\\tilde a(1)$ and compare it with $\\tilde a(0)$.",
+  "which": {
+   "q": "In a video game the screen is a square. If you leave on the right, you come back on the left, and if you leave at the top, you come back at the bottom. You leave on the right 2 times and at the top 3 times, never on the left or at the bottom, and then you are back at the start. How can you see on one large flat map that your path can't be pulled tight to a point?",
+   "not": [
+    "quotients",
+    "euler-characteristic"
+   ],
+   "because": "You unroll the world into a plane of many copies of the screen and follow the path there: it ends 2 screens to the right and 3 up, not at its start. A quotient goes the other way and makes the world from the screen. The Euler characteristic of this world is 0 whatever path you walk."
+  },
+  "paper": [
+   "Let $p(z)=z^4$ on the circle $|z|=1$. Find all points above 1 and all points above $-1$.",
+   "The projective plane is the sphere with each point glued to the opposite one. How many sheets does the sphere have over it? The sphere's fundamental group has only one element. How many elements does the group of the projective plane have?",
+   "$p:E\\to X$ is a covering, $E$ is path connected, and every loop in $X$ can be pulled tight. Prove that $p$ is one-to-one."
+  ]
+ }
+}

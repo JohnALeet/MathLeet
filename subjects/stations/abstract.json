@@ -1,0 +1,817 @@
+{
+ "groups": {
+  "when": "You get a set and one way to combine two of its elements, and you must say whether every move can be undone. An operation you have never seen before is a strong sign.",
+  "eq": [
+   "$(ab)c=a(bc)$",
+   "$ea=ae=a$",
+   "$aa^{-1}=a^{-1}a=e$"
+  ],
+  "say": "A group is a set with one operation that stays inside the set, where brackets don't matter, one element changes nothing, and every element has a partner that undoes it.",
+  "reason": "The rules are exactly what you need to solve $ax=b$. The inverse gives you $a^{-1}(ax)=a^{-1}b$, moving the brackets turns the left side into $(a^{-1}a)x=ex$, and the identity turns that into $x$. So nobody picked the rules at random: take one away and this small calculation can break.",
+  "steps": [
+   "Combine two general elements and check that the result is still in the set. This comes first, because the other rules mean nothing if you can fall out.",
+   "Check $(ab)c=a(bc)$ for general elements, because without it a product of three things has no clear meaning.",
+   "Find $e$ by solving $ae=a$, and check $ea=a$ too. You need it before inverses, because an inverse is what leads back to $e$.",
+   "Solve $ab=e$ for $b$. Check that $ba=e$ too and that this $b$ is in the set. This is the rule that fails most often.",
+   "If $ab=ba$ isn't given, keep the order in every line. A group doesn't promise it."
+  ],
+  "symbols": [
+   [
+    "$ab$",
+    "The operation of this group applied to $a$ and $b$. It may be adding, composing or something new, not only multiplying",
+    "Steps 1 and 2"
+   ],
+   [
+    "$e$",
+    "The element that changes nothing: 0 for adding, 1 for multiplying. It isn't the number 2.718...",
+    "Step 3"
+   ],
+   [
+    "$a^{-1}$",
+    "The element that undoes $a$. For adding it is $-a$, not $\\frac1a$",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "On the real numbers without $-1$, let $a*b=a+b+ab$. Is this a group?",
+   "lines": [
+    [
+     "$a*b+1=(a+1)(b+1)$",
+     "Add 1 and factor. This shows what the operation really is: multiplying, with everything shifted by 1."
+    ],
+    [
+     "$a*b\\ne-1$",
+     "$a+1$ and $b+1$ aren't 0, so their product isn't 0. We stay in the set."
+    ],
+    [
+     "$(a*b)*c+1=(a+1)(b+1)(c+1)=a*(b*c)+1$",
+     "Use the first line twice on each side. Brackets don't matter for ordinary multiplying, so they don't matter here."
+    ],
+    [
+     "$e=0$",
+     "$a*0=a+0+0=a$, and $0*a=a$ too."
+    ],
+    [
+     "$a+b+ab=0$, so $b=\\dfrac{-a}{1+a}$",
+     "Solve $a*b=0$ for $b$. Dividing by $1+a$ is allowed because $a\\ne-1$."
+    ],
+    [
+     "$b+1=\\dfrac{1}{1+a}\\ne0$",
+     "So $b\\ne-1$ and the inverse is in the set. All rules hold: it is a group."
+    ]
+   ],
+   "check": "Try $a=1$. The inverse is $-\\frac12$, and $1+(-\\frac12)+1\\cdot(-\\frac12)=0=e$."
+  },
+  "slip": "In step 4, people find a formula for the inverse but don't ask if it is in the set. The whole numbers under multiplying fail right there: 2 would need $\\frac12$. After you find an inverse, always write “and it is in the set because ...”.",
+  "which": {
+   "q": "For whole numbers let $a\\circ b=a+b-5$. Which element changes nothing, and does $a\\circ x=b$ always have exactly one whole number $x$ as its answer?",
+   "not": [
+    "subgroups",
+    "rings"
+   ],
+   "because": "You get a brand new operation, so you check the rules of a group one by one. A subgroup would need a larger group that already has this same operation. A ring needs two operations that work together, and here there is only one."
+  },
+  "paper": [
+   "Make the multiplication table of $\\{1,2,4,5,7,8\\}$ mod 9 and write down the inverse of each element.",
+   "In a group, $x^2=e$ for every element $x$. Prove that $ab=ba$ for all $a$ and $b$.",
+   "A finite set that isn't empty has an operation that stays inside, with $(ab)c=a(bc)$. Also, $ax=ay$ forces $x=y$, and $xa=ya$ forces $x=y$. Prove that it is a group, and say where you used that it is finite."
+  ]
+ },
+ "subgroups": {
+  "when": "You look at a part of a known group and ask if it is a group by itself. Or you repeat one element and ask where you can get to and when you are back.",
+  "eq": [
+   "If $H\\ne\\varnothing$ and $ab^{-1}\\in H$ for all $a,b\\in H$, then $H$ is a subgroup",
+   "$\\langle a\\rangle=\\{a^n:n\\in\\mathbb{Z}\\}$",
+   "In $\\mathbb{Z}/n$, the order of $k$ is $\\dfrac{n}{\\gcd(k,n)}$"
+  ],
+  "say": "A subgroup is a part of a group that you can't leave by multiplying or undoing, and the simplest ones are all the powers of one element.",
+  "reason": "$H$ gets $(ab)c=a(bc)$ for free, because it holds in the whole group. For the rest, one test on a set that isn't empty is enough: $b=a$ gives $aa^{-1}=e$, then $a=e$ gives every inverse $b^{-1}$, then $b^{-1}$ in place of $b$ gives products. For the order in $\\mathbb{Z}/n$, the Euclidean algorithm writes $d=\\gcd(k,n)$ as $xk+yn$, so repeating $k$ reaches $d$, and it can never reach anything that isn't a multiple of $d$. There are $\\frac nd$ multiples of $d$ mod $n$.",
+  "steps": [
+   "Find out what the operation is, because that tells you what “power” and “inverse” mean here.",
+   "Show that $H$ isn't empty, most easily by finding $e$ in it. An empty set would pass every other test.",
+   "Take general $a$ and $b$ in $H$ and show $ab^{-1}\\in H$. That is all three rules in one test.",
+   "For one element, write its powers until you reach $e$. From there they repeat, so the list is complete. In an infinite group you may never reach $e$: then take the powers of the inverse too.",
+   "In $\\mathbb{Z}/n$, use $\\gcd(k,n)$ instead of a long list, because the gcd gives the same subgroup."
+  ],
+  "symbols": [
+   [
+    "$a^n$",
+    "$a$ combined with itself $n$ times. If the operation is adding, it means $na$, not a power",
+    "Steps 1 and 4"
+   ],
+   [
+    "$\\mathbb{Z}/n$",
+    "The remainders $0,\\dots,n-1$, added mod $n$. It is not a fraction",
+    "Step 5"
+   ],
+   [
+    "$\\langle a\\rangle$",
+    "Everything you can reach by repeating $a$ or its inverse",
+    "Step 4"
+   ],
+   [
+    "order",
+    "Of an element: how many repeats until the first $e$. Of a group: how many elements it has. The two agree for $a$ and $\\langle a\\rangle$",
+    "Steps 4 and 5"
+   ]
+  ],
+  "example": {
+   "q": "Take the remainders mod 20 under addition. Which elements does 12 generate, and what is its order?",
+   "lines": [
+    [
+     "$\\gcd(12,20)=4$",
+     "The operation is adding, so the powers of 12 are its multiples. The gcd tells us which ones."
+    ],
+    [
+     "$4=2\\cdot12-1\\cdot20$",
+     "This is the Euclidean algorithm. Mod 20 the last part is 0, so $12+12$ is 4."
+    ],
+    [
+     "$0,4,8,12,16\\in\\langle12\\rangle$",
+     "We can reach 4, so we can reach all its multiples."
+    ],
+    [
+     "Nothing else is in $\\langle12\\rangle$",
+     "12 and 20 are both multiples of 4. Adding 12s and removing 20s never leaves the multiples of 4."
+    ],
+    [
+     "The order of 12 is $\\dfrac{20}{4}=5$",
+     "The order of an element is the number of elements it generates."
+    ]
+   ],
+   "check": "Just add: $12,\\ 24\\equiv4,\\ 16,\\ 28\\equiv8,\\ 20\\equiv0$. Five steps, and they hit exactly those five elements."
+  },
+  "slip": "In step 5, people divide $n$ by $k$ and not by the gcd, or say that 12 generates everything because it doesn't divide 20. If $\\frac nk$ isn't a whole number, that is your signal: use $\\gcd(k,n)$.",
+  "which": {
+   "q": "30 lamps stand in a circle, numbered 0 to 29. The light starts at lamp 0 and jumps 18 lamps forward again and again. Which lamps are ever lit?",
+   "not": [
+    "cosets",
+    "finite-fields"
+   ],
+   "because": "One element, 18, is repeated by adding, and we ask what it reaches. Cosets are the shifted copies you get from other starting lamps, but this light starts at 0. A finite field also has one element that makes all the others except 0, but by multiplying, and the remainders mod 30 aren't a field."
+  },
+  "paper": [
+   "Find the order of every element of $\\mathbb{Z}/8$ and list all its subgroups.",
+   "Prove that the intersection of two subgroups is a subgroup. Then find two subgroups of $\\mathbb{Z}$ whose union isn't one.",
+   "Let $G$ be a commutative group. Prove that its elements of finite order form a subgroup, and mark the line where you need $ab=ba$."
+  ]
+ },
+ "cosets": {
+  "when": "You want to know which sizes or orders are possible inside a finite group. Or you see a subgroup and its shifted copies.",
+  "eq": [
+   "$gH=\\{gh:h\\in H\\}$",
+   "$|G|=[G:H]\\cdot|H|$ for finite $G$"
+  ],
+  "say": "Shifted copies of a subgroup all have the same size and fill the group without overlapping, so in a finite group the size of a subgroup divides the size of the group.",
+  "reason": "Multiplying by $g$ can be undone, so $gH$ has as many elements as $H$. If two copies share an element, $gh=kh'$, then $g=kh'h^{-1}$ is in $kH$. So $gH\\subseteq kH$, and the same argument the other way makes them equal. The whole group is therefore cut into equal pieces, and the number of pieces times $|H|$ is $|G|$.",
+  "steps": [
+   "Start with $H$ itself. It is the coset $eH$, so one piece is already done.",
+   "Pick any $g$ that isn't in a piece yet and multiply every element of $H$ by it, on the left. A new $g$ gives a new piece, because pieces can't overlap.",
+   "Repeat until every element is used. Now the group is cut into equal pieces.",
+   "Count: $|G|$ is the number of pieces times $|H|$. So a size that doesn't divide $|G|$ is impossible.",
+   "For an element, use $H=\\langle g\\rangle$. Its size is the order of $g$, so that order divides $|G|$ too."
+  ],
+  "symbols": [
+   [
+    "$gH$",
+    "A set, not one element. Many different $g$ give the same coset. With adding it is written $g+H$",
+    "Step 2"
+   ],
+   [
+    "$[G:H]$",
+    "The number of cosets of $H$ in $G$. It isn't an interval",
+    "Step 4"
+   ],
+   [
+    "$|G|$",
+    "The number of elements of $G$, not an absolute value",
+    "Step 4"
+   ]
+  ],
+  "example": {
+   "q": "Multiply mod 15 in $G=\\{1,2,4,7,8,11,13,14\\}$. Let $H=\\{1,2,4,8\\}$, the powers of 2. Find all cosets of $H$.",
+   "lines": [
+    [
+     "$1H=\\{1,2,4,8\\}$",
+     "$H$ is a subgroup, because $2^4=16\\equiv1$, and it is the first piece."
+    ],
+    [
+     "$7\\notin H$",
+     "So 7 starts a new piece."
+    ],
+    [
+     "$7H=\\{7,14,13,11\\}$",
+     "$7\\cdot1=7$, $7\\cdot2=14$, $7\\cdot4=28\\equiv13$, $7\\cdot8=56\\equiv11$."
+    ],
+    [
+     "$G=1H\\cup7H$",
+     "Every one of the 8 elements is used once, so there are no more pieces."
+    ],
+    [
+     "$[G:H]=2$ and $8=2\\cdot4$",
+     "Two pieces of four elements each. This is Lagrange's theorem in this group."
+    ]
+   ],
+   "check": "Start with 11 instead of 7: $11\\cdot1=11$, $11\\cdot2\\equiv7$, $11\\cdot4\\equiv14$, $11\\cdot8\\equiv13$. It is the same set, as it has to be."
+  },
+  "slip": "In step 4, people read the theorem backward: “6 divides 12, so there is a subgroup with 6 elements.” That can be false. The even permutations of 4 things are a group with 12 elements and no subgroup with 6. Lagrange only says which sizes are impossible.",
+  "which": {
+   "q": "A group has 35 elements. Could one of its elements need exactly 10 repeats to get back to $e$ for the first time?",
+   "not": [
+    "homomorphisms",
+    "group-actions"
+   ],
+   "because": "The question is only if a size fits, and 10 doesn't divide 35. There is no second group to map to, so it isn't about homomorphisms. Sylow's theorems, from group actions, tell you that some sizes do occur. Here you only need that one can't."
+  },
+  "paper": [
+   "In $\\mathbb{Z}/15$ let $H=\\{0,5,10\\}$. Write down all cosets of $H$.",
+   "In the group of all permutations of $\\{1,2,3\\}$, let $H$ contain $e$ and the swap of 1 and 2. Find all left cosets $gH$ and all right cosets $Hg$. Are they the same sets?",
+   "$H$ and $K$ are subgroups of one group, with 9 and 10 elements. Prove that they share only $e$. Then prove that the products $hk$ give 90 different elements."
+  ]
+ },
+ "homomorphisms": {
+  "when": "A map goes from one group to another and you ask what it keeps and what it loses. Or you treat some elements as the same and ask which group is left.",
+  "eq": [
+   "$\\varphi(ab)=\\varphi(a)\\varphi(b)$",
+   "$\\ker\\varphi=\\{g:\\varphi(g)=e\\}$",
+   "$G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$"
+  ],
+  "say": "A homomorphism is a map that respects the operation, and if you treat elements with the same image as equal, what is left of the first group is a copy of the image.",
+  "reason": "$\\varphi(a)=\\varphi(b)$ means $\\varphi(a^{-1}b)=e$, so $a^{-1}b$ is in the kernel $K$, so $b$ is in the coset $aK$. So each coset of $K$ goes to one point, and different cosets go to different points. If you count each coset as one element, the map becomes one-to-one. Cosets can be multiplied here because $K$ is normal: $\\varphi(gkg^{-1})=\\varphi(g)\\,e\\,\\varphi(g)^{-1}=e$, so $gkg^{-1}$ stays in $K$.",
+  "steps": [
+   "If elements have several names, like remainders, check that all names give the same image. Otherwise there is no map at all.",
+   "Check $\\varphi(ab)=\\varphi(a)\\varphi(b)$ for general $a$ and $b$. Use the operation of the first group on the left and that of the second on the right.",
+   "Solve $\\varphi(g)=e$. This is the kernel, and it holds everything the map forgets.",
+   "Find the image, all values that really occur, because that is what is left.",
+   "Write $G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$. For finite groups check it by counting: $|G|=|\\ker\\varphi|\\cdot|\\operatorname{im}\\varphi|$."
+  ],
+  "symbols": [
+   [
+    "$G/N$",
+    "The group whose elements are the cosets of $N$. It isn't a division of numbers, though $|G/N|=\\frac{|G|}{|N|}$ for finite $G$",
+    "Step 5"
+   ],
+   [
+    "$N$",
+    "A normal subgroup: $gng^{-1}\\in N$ for all $g$ in $G$ and $n$ in $N$. It isn't a number",
+    "Step 5"
+   ],
+   [
+    "$e$",
+    "The identity of the group you are in. In $\\varphi(g)=e$ it is the one of the second group",
+    "Step 3"
+   ],
+   [
+    "$\\cong$",
+    "The same group with other names for the elements",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Let $\\varphi(x)=4x$ on the remainders mod 12 under addition. Find the kernel, the image, and what the quotient looks like.",
+   "lines": [
+    [
+     "$4(x+12)=4x+48\\equiv4x$",
+     "Two names of one remainder give the same image, so the map makes sense."
+    ],
+    [
+     "$4(x+y)=4x+4y$",
+     "It respects adding, so it is a homomorphism."
+    ],
+    [
+     "$\\ker\\varphi=\\{0,3,6,9\\}$",
+     "$4x\\equiv0$ mod 12 means that $4x$ is a multiple of 12, so $x$ is a multiple of 3. Call this set $K$."
+    ],
+    [
+     "$\\operatorname{im}\\varphi=\\{0,4,8\\}$",
+     "These are the multiples of 4 mod 12."
+    ],
+    [
+     "$0+K\\mapsto0,\\quad 1+K\\mapsto4,\\quad 2+K\\mapsto8$",
+     "Each coset of the kernel goes to one value, and each value belongs to one coset."
+    ],
+    [
+     "$(\\mathbb{Z}/12)/K\\cong\\{0,4,8\\}$",
+     "The quotient is a cyclic group with 3 elements."
+    ]
+   ],
+   "check": "Count: 4 elements in the kernel times 3 in the image is 12, the size of the group. And 1, 4, 7 and 10, the coset $1+K$, all go to 4."
+  },
+  "slip": "In step 1, people write “send $x$ mod 6 to $x$ mod 4” and go on. But 0 and 6 are the same element of $\\mathbb{Z}/6$, and they would go to 0 and 2. Whenever elements have several names, test two names of the same element.",
+  "which": {
+   "q": "Take all real $2\\times2$ matrices with an inverse, under multiplication. Treat two of them as the same when their determinants are equal. Which well known group is left?",
+   "not": [
+    "subgroups",
+    "group-actions"
+   ],
+   "because": "Elements are treated as the same when a map, the determinant, gives them the same value, and that map respects products. The matrices with determinant 1 are a subgroup, but the question is what is left after merging. Matrices also move vectors, which is a group action, but no points are moved here."
+  },
+  "paper": [
+   "Let $\\varphi(x)=x^2$ on the real numbers without 0, under multiplication. Show that it is a homomorphism and find its kernel and image.",
+   "Prove that a homomorphism is one-to-one exactly when its kernel is $\\{e\\}$.",
+   "Let $N$ be a normal subgroup of $G$. Prove that $G/N$ is commutative exactly when $aba^{-1}b^{-1}\\in N$ for all $a,b\\in G$."
+  ]
+ },
+ "group-actions": {
+  "when": "A group moves things around: corners, colorings, or its own subgroups. You must count the moves, or show that a group of a given size has a normal subgroup.",
+  "eq": [
+   "$|G|=|Gx|\\cdot|G_x|$ for finite $G$",
+   "If $|G|=p^km$ and the prime $p$ doesn't divide $m$: $\\ n_p\\equiv1\\pmod p$ and $n_p\\mid m$"
+  ],
+  "say": "The number of places a point can reach, times the number of moves that keep it still, is the size of the group.",
+  "reason": "Two moves $g$ and $h$ send $x$ to the same place exactly when $h^{-1}g$ keeps $x$ still, so when they are in the same coset of $G_x$. So places match cosets, and Lagrange's theorem gives the first formula. Sylow's theorems come from the same count, with the subgroups of size $p^k$ as the points and $g$ moving $Q$ to $gQg^{-1}$. The whole group can move any of them to any other, so they are one orbit and their number divides $|G|$. (This, and that such subgroups exist, are parts of the theorems that we use here without proof.) It also leaves remainder 1 mod $p$ (step 4 says why), so it has no factor $p$ and must divide $m$.",
+  "steps": [
+   "Say what is being moved and by which group, because orbits and fixed points only make sense then.",
+   "To count moves, pick one point. Count the places it can reach and the moves that keep it still, then multiply.",
+   "For a question about subgroups, write $|G|=p^km$ for each prime $p$. Sylow says a subgroup of size $p^k$ exists.",
+   "List the numbers that divide $m$ and leave remainder 1 mod $p$. Only these can be $n_p$: one such subgroup $P$, acting on all of them, keeps only itself in place, and its other orbits have sizes divisible by $p$. (If $P$ kept another one in place, the two together would make a subgroup with too many factors $p$.)",
+   "If $n_p=1$, the subgroup is normal, because $gPg^{-1}$ has the same size and there is only one such subgroup.",
+   "If several values are left, count elements. Too many elements would not fit into $G$."
+  ],
+  "symbols": [
+   [
+    "$Gx$",
+    "The orbit: all places $x$ is moved to. It is a set of points, not a coset",
+    "Step 2"
+   ],
+   [
+    "$G_x$",
+    "The stabilizer: all $g$ that keep $x$ still. It is a subgroup of $G$",
+    "Step 2"
+   ],
+   [
+    "$n_p$",
+    "The number of subgroups of $G$ with $p^k$ elements, for this prime $p$",
+    "Steps 4 and 5"
+   ],
+   [
+    "$m$",
+    "What is left of $|G|$ when all factors $p$ are taken out",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Show that every group with 30 elements has a normal subgroup with 3 or with 5 elements.",
+   "lines": [
+    [
+     "$n_5\\in\\{1,6\\}$",
+     "$30=5\\cdot6$. The divisors of 6 are 1, 2, 3 and 6, and only 1 and 6 leave remainder 1 mod 5."
+    ],
+    [
+     "$n_3\\in\\{1,10\\}$",
+     "$30=3\\cdot10$. The divisors of 10 are 1, 2, 5 and 10, and only 1 and 10 leave remainder 1 mod 3."
+    ],
+    [
+     "Suppose $n_5=6$ and $n_3=10$",
+     "This is the only way that neither subgroup is alone. We show that it is impossible."
+    ],
+    [
+     "$6\\cdot4=24$ elements of order 5",
+     "Two different subgroups with 5 elements share only $e$, because the size of what they share divides 5. So each brings 4 new elements."
+    ],
+    [
+     "$10\\cdot2=20$ elements of order 3",
+     "The same argument with 3: each brings 2 new elements."
+    ],
+    [
+     "$24+20=44>30$",
+     "The group is too small for that. So $n_5=1$ or $n_3=1$, and that one subgroup is normal."
+    ]
+   ],
+   "check": "Test the claim on a group you know. In $\\mathbb{Z}/30$ the only subgroup with 5 elements is $\\{0,6,12,18,24\\}$, so $n_5=1$ there, one of the allowed values."
+  },
+  "slip": "In step 4, people test $n_p$ against $p^k$ or forget one of the two conditions. $n_p$ must divide $m$, the part without $p$, and also leave remainder 1 mod $p$. If $p$ divides your $n_p$, something is wrong.",
+  "which": {
+   "q": "A soccer ball has 12 black pentagons. Some rotation takes any pentagon to any other, and 5 rotations put a chosen pentagon back on itself. How many rotations put the ball back on itself?",
+   "not": [
+    "subgroups",
+    "homomorphisms"
+   ],
+   "because": "Rotations move pentagons, and you know the places and the moves that keep one still. Those 5 rotations are a subgroup, but this alone doesn't give the size of the group: you also need the 12 places. No map to a second group is asked for."
+  },
+  "paper": [
+   "Count the rotations of a regular tetrahedron: how many corners can one corner go to, and how many rotations keep it still?",
+   "$p$ is a prime. A group with $p^n$ elements acts on a finite set whose number of elements isn't divisible by $p$. Prove that some point is never moved.",
+   "Prove that every group with 45 elements is commutative. You may use that every group with 9 elements is commutative."
+  ]
+ },
+ "rings": {
+  "when": "There are two operations, adding and multiplying, and perhaps no division. You ask what happens when you set something to 0. (Rings here have a 1.)",
+  "eq": [
+   "$a(b+c)=ab+ac$",
+   "$x,y\\in I,\\ r\\in R\\ \\Rightarrow\\ x-y\\in I,\\ rx\\in I,\\ xr\\in I$",
+   "$R/\\ker\\varphi\\cong\\operatorname{im}\\varphi$"
+  ],
+  "say": "A ring is a place where you can add, subtract and multiply, and an ideal is a part that you may set to zero without breaking those operations.",
+  "reason": "Suppose you want to treat all elements of $I$ as 0. Zero plus zero is zero, so $I$ must be closed under adding and subtracting. Anything times zero is zero, so $rx$ must be in $I$ for every $r$ in the whole ring, not only for $r$ in $I$. That is the definition of an ideal, and it is why the kernel of a ring homomorphism is always one.",
+  "steps": [
+   "Check that you really have two operations, and that adding makes a commutative group. An ideal has to respect both.",
+   "To show that $I$ is an ideal, check that it isn't empty, then check $x-y$, then $rx$ and $xr$ with $r$ from the whole ring.",
+   "To see what $R/I$ is, set the generators of $I$ to 0 and simplify. This gives you a guess.",
+   "Turn the guess into a map $\\varphi$ that respects $+$, $\\cdot$ and 1. A guess alone could have lost too little or too much.",
+   "Show that the kernel of $\\varphi$ is exactly $I$. Then $R/I$ is the image of $\\varphi$."
+  ],
+  "symbols": [
+   [
+    "$(a)$",
+    "The ideal of all multiples of $a$. The parentheses don't only group here",
+    "Step 3"
+   ],
+   [
+    "$R/I$",
+    "The ring $R$ with everything in $I$ counted as 0. Not a fraction",
+    "Steps 3 and 5"
+   ],
+   [
+    "$0$",
+    "The zero of the ring. In the quotient, all of $I$ becomes this one element",
+    "Step 3"
+   ],
+   [
+    "$r$",
+    "Any element of the whole ring, not only of the ideal",
+    "Step 2"
+   ]
+  ],
+  "example": {
+   "q": "Take $\\mathbb{Z}[i]$, all numbers $a+bi$ with whole $a$ and $b$. Set $2+i$ to 0. What is left?",
+   "lines": [
+    [
+     "$i=-2$",
+     "This is what $2+i=0$ says. So every $a+bi$ becomes the whole number $a-2b$."
+    ],
+    [
+     "$4=-1$, so $5=0$",
+     "Square $i=-2$ and use $i^2=-1$. So only remainders mod 5 can be left."
+    ],
+    [
+     "$\\varphi(a+bi)=a-2b\\pmod5$",
+     "This is the guess as a map from $\\mathbb{Z}[i]$ to the remainders mod 5. It respects adding, sends 1 to 1, and reaches every remainder."
+    ],
+    [
+     "$(a-2b)(c-2d)=(ac-bd)-2(ad+bc)+5bd$",
+     "This is $\\varphi$ of one number times $\\varphi$ of the other. The right side is $\\varphi$ of the product, because $5bd\\equiv0$. So $\\varphi$ respects multiplying."
+    ],
+    [
+     "If $a-2b=5k$, then $a+bi=b(2+i)+5k$",
+     "Take anything in the kernel and pull out $2+i$."
+    ],
+    [
+     "$5=(2+i)(2-i)$",
+     "So $5k$ is a multiple of $2+i$ as well, and the kernel is exactly $(2+i)$."
+    ],
+    [
+     "$\\mathbb{Z}[i]/(2+i)\\cong\\mathbb{Z}/5$",
+     "What is left is the ring of remainders mod 5."
+    ]
+   ],
+   "check": "$\\varphi(2+i)=2-2=0$, as it should be. And $\\varphi(i)^2=(-2)^2=4\\equiv-1$, just as $i^2=-1$."
+  },
+  "slip": "In step 2, people check only products of two elements of $I$. The whole numbers are closed under multiplying, but they aren't an ideal of the rational numbers, since $\\frac12\\cdot1$ falls out. Always take $r$ from the big ring.",
+  "which": {
+   "q": "Take all continuous functions from $[0,1]$ to $\\mathbb{R}$, which you can add and multiply. Treat two of them as the same when they agree at $\\frac12$. Why do adding and multiplying still make sense, and which system is left?",
+   "not": [
+    "groups",
+    "polynomial-rings"
+   ],
+   "because": "Two operations must survive, and the functions that count as 0, those with $f(\\frac12)=0$, are an ideal. A group has only one operation. Most continuous functions aren't polynomials, so dividing with remainder or comparing degrees doesn't help."
+  },
+  "paper": [
+   "Which remainders mod 10 have an inverse for multiplying? Which ones other than 0 can be multiplied by something other than 0 to give 0?",
+   "Prove that the kernel of a ring homomorphism is an ideal.",
+   "Let $R$ be a commutative ring with $1\\ne0$. Prove that $R$ is a field exactly when its only ideals are $\\{0\\}$ and $R$."
+  ]
+ },
+ "polynomial-rings": {
+  "when": "You divide, factor or compare polynomials, and it matters where the coefficients come from. Words like “irreducible”, “common divisor” or “over $F$” are signs.",
+  "eq": [
+   "For $g\\ne0$: $\\ f=q\\,g+r$ with $r=0$ or $\\deg r<\\deg g$",
+   "$f(a)=0\\iff (x-a)\\mid f$"
+  ],
+  "say": "Over a field, polynomials can be divided with a remainder just like whole numbers, so they have common divisors and primes of their own.",
+  "reason": "When you divide, you cancel the highest term of $f$ with a multiple of $g$, and for this you only need to divide by the first coefficient of $g$, which a field allows. The degree goes down each time, so it must stop. If you divide by $x-a$, the remainder has no $x$, so it is a number $r$. Put $x=a$ into $f=q\\,(x-a)+r$ and you get $f(a)=r$, so $a$ is a root exactly when nothing is left over.",
+  "steps": [
+   "Say which field $F$ the coefficients come from. The same polynomial can factor over one field and not over another.",
+   "For roots, put the elements of $F$ in, because each root $a$ gives a factor $x-a$.",
+   "For a common divisor, divide the one of higher degree by the other, then divide the old divisor by the remainder, again and again. Common divisors stay the same in every step.",
+   "The last remainder that isn't 0 is the greatest common divisor. Divide it by its first coefficient, because it only counts up to a constant factor.",
+   "To show that something doesn't factor, a root test is enough only for degree 2 and 3. For higher degree, also rule out factors of degree 2 and more."
+  ],
+  "symbols": [
+   [
+    "$x$",
+    "A symbol to calculate with, not an unknown number you must find. Only $f(a)$ puts a number in",
+    "Steps 2 and 3"
+   ],
+   [
+    "$F$",
+    "The field of coefficients, not a function",
+    "Step 1"
+   ],
+   [
+    "$r$",
+    "A remainder. It is a polynomial, and only a number when you divide by $x-a$",
+    "Steps 3 and 4"
+   ],
+   [
+    "$\\deg f$",
+    "The highest power of $x$ in $f$. It plays the part that size plays for whole numbers",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Find the greatest common divisor of $f=x^4-1$ and $g=x^3-2x^2+x-2$ over the rational numbers.",
+   "lines": [
+    [
+     "$f-x\\,g=2x^3-x^2+2x-1$",
+     "$x\\cdot g$ has the same highest term as $f$, so it cancels."
+    ],
+    [
+     "$f-(x+2)g=3x^2+3$",
+     "Take away $2g$ too, to cancel $2x^3$. The degree is now smaller than that of $g$, so this is the remainder."
+    ],
+    [
+     "$3x^2+3\\ \\to\\ x^2+1$",
+     "Divide by 3. A constant factor doesn't change which polynomials divide it."
+    ],
+    [
+     "$g=(x-2)(x^2+1)+0$",
+     "Now divide the old divisor $g$ by the remainder. Nothing is left over."
+    ],
+    [
+     "$\\gcd(f,g)=x^2+1$",
+     "This is the last remainder that wasn't 0."
+    ]
+   ],
+   "check": "$x^4-1=(x^2+1)(x^2-1)$ and $g=(x^2+1)(x-2)$. What is left, $x^2-1$ and $x-2$, has no common factor, because 2 isn't a root of $x^2-1$."
+  },
+  "slip": "In step 2, people treat a polynomial as the same thing as its values. With coefficients mod 2, $x^2+x$ is 0 at $x=0$ and at $x=1$, but it isn't the polynomial 0. Two polynomials are equal only when all their coefficients are.",
+  "which": {
+   "q": "The coefficients are remainders mod 5. Can $x^3+x+1$ be written as a product of two polynomials of smaller degree?",
+   "not": [
+    "fields",
+    "finite-fields"
+   ],
+   "because": "The question is about factors of one polynomial, with the coefficients left as they are. Field extensions would add new numbers to get a root. A finite field with more than 5 elements could be built from such a polynomial, but nothing is being built here."
+  },
+  "paper": [
+   "Find the remainder of $x^{10}+3x-2$ when you divide it by $x-1$, without long division.",
+   "Over the rational numbers, find the greatest common divisor of $x^3-3x+2$ and $x^2-1$. Write it as a combination of the two.",
+   "Prove that a polynomial of degree $n\\ge0$ over a field has at most $n$ roots. Then find a polynomial of degree 2 with coefficients mod 8 that has more than 2 roots, and say which step of your proof breaks."
+  ]
+ },
+ "fields": {
+  "when": "You add a new number, like a root, to a field and ask what the new numbers look like or how much larger the field became. “Degree of an extension” and “minimal polynomial” are signs.",
+  "eq": [
+   "$F(\\alpha)\\cong F[x]/(p(x))$ for the minimal polynomial $p$ of $\\alpha$",
+   "$[F(\\alpha):F]=\\deg p$",
+   "$[L:K]=[L:M]\\,[M:K]$"
+  ],
+  "say": "To give a polynomial that doesn't factor a root, calculate with polynomials as if it were zero, and the degree of the polynomial tells you how many coordinates each new number has.",
+  "reason": "Calculate with polynomials as if $p(x)=0$. Then $x$ itself is a root, and dividing by $p$ leaves only remainders of degree less than $\\deg p$, so $1,x,x^2,\\dots$ up to that degree are a basis. You can divide by a remainder $g\\ne0$, because $p$ doesn't factor and so shares no factor with $g$. The Euclidean algorithm then gives $up+vg=1$, and with $p=0$ this says $vg=1$: $v$ is the inverse of $g$.",
+  "steps": [
+   "Find a polynomial over $F$ that has $\\alpha$ as a root, because all calculating with $\\alpha$ comes from it.",
+   "Show that it doesn't factor over $F$. Only then does its degree tell you the size of the extension.",
+   "Write every element with the basis $1,\\alpha,\\dots,\\alpha^{n-1}$, where $n$ is the degree. Use $p(\\alpha)=0$ to bring down higher powers.",
+   "To divide by $g(\\alpha)$, run the Euclidean algorithm on $p$ and $g$ and then put $\\alpha$ in.",
+   "If you add several numbers, go one at a time, take each degree over the field you already have, and multiply. A basis of the lower step times a basis of the upper step is a basis of the whole."
+  ],
+  "symbols": [
+   [
+    "$[L:K]$",
+    "The degree: the dimension of $L$ as a vector space over $K$. For groups the same sign counted cosets",
+    "Step 5"
+   ],
+   [
+    "$F(\\alpha)$",
+    "The smallest field that contains $F$ and $\\alpha$. It isn't a function value",
+    "Step 3"
+   ],
+   [
+    "$(p(x))$",
+    "All multiples of $p(x)$, the things set to 0",
+    "Step 1"
+   ],
+   [
+    "$t$",
+    "In the example, the new number $\\sqrt[3]{2}$, not a time or a free variable",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "Let $t=\\sqrt[3]{2}$. What do the numbers in $\\mathbb{Q}(t)$ look like, and what is $\\dfrac{1}{1+t}$ in that form?",
+   "lines": [
+    [
+     "$p(x)=x^3-2$",
+     "$t$ is a root of it."
+    ],
+    [
+     "$p$ doesn't factor over $\\mathbb{Q}$",
+     "A cubic that factors has a rational root. The only candidates are $\\pm1$ and $\\pm2$, and none of them works."
+    ],
+    [
+     "$a+bt+ct^2$ with $a,b,c\\in\\mathbb{Q}$",
+     "The degree is 3, so $1,t,t^2$ are a basis. Higher powers come down with $t^3=2$."
+    ],
+    [
+     "$x^3-2=(x+1)(x^2-x+1)-3$",
+     "To divide by $1+t$, divide $p$ by $x+1$ with remainder."
+    ],
+    [
+     "$0=(1+t)(t^2-t+1)-3$",
+     "Put in $x=t$. The left side is $p(t)=0$."
+    ],
+    [
+     "$\\dfrac{1}{1+t}=\\dfrac{1-t+t^2}{3}$",
+     "Add 3 to both sides, then divide by 3 and by $1+t$, which isn't 0."
+    ]
+   ],
+   "check": "With $t\\approx1.26$, the left side is $\\frac1{2.26}\\approx0.442$, and the right side is $\\frac{1-1.26+1.59}{3}\\approx0.443$. The small gap is only rounding."
+  },
+  "slip": "In step 2, people use the degree of any polynomial that has $\\alpha$ as a root. The number $\\frac{-1+i\\sqrt3}{2}$ is a root of $x^3-1$, but that factors as $(x-1)(x^2+x+1)$, so the degree is 2 and not 3. Always ask if your polynomial factors before you read off its degree.",
+  "which": {
+   "q": "With ruler and compass, starting from a segment of length 1, every new length solves an equation of degree 1 or 2 over the lengths you already have. Can you ever build a length of exactly $\\sqrt[3]{2}$?",
+   "not": [
+    "polynomial-rings",
+    "finite-fields"
+   ],
+   "because": "Each step makes the number system 1 or 2 times as large, so the total degree is a power of 2, while $\\sqrt[3]2$ needs degree 3. Polynomial rings tell you that $x^3-2$ doesn't factor, but not how the sizes multiply. The fields here contain all rational numbers, so they aren't finite."
+  },
+  "paper": [
+   "Find the minimal polynomial of $1+\\sqrt5$ over $\\mathbb{Q}$ and the degree of $\\mathbb{Q}(1+\\sqrt5)$.",
+   "$t$ is a root of $x^3-x-1$, which doesn't factor over $\\mathbb{Q}$. Write $t^5$ and $\\frac1t$ in the form $a+bt+ct^2$.",
+   "Prove that $\\mathbb{Q}(\\sqrt2+\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$, and find a polynomial of degree 4 with whole coefficients that has $\\sqrt2+\\sqrt3$ as a root."
+  ]
+ },
+ "finite-fields": {
+  "when": "You need finitely many numbers where you can still divide by everything except 0. Sizes like 4, 8, 9 or 256, and codes or encryption, are signs.",
+  "eq": [
+   "$q=p^n$",
+   "$\\mathbb{F}_q\\cong\\mathbb{F}_p[x]/(m(x))$ with $\\deg m=n$, if $m$ doesn't factor",
+   "$a^q=a$ for every $a\\in\\mathbb{F}_q$",
+   "$(a+b)^p=a^p+b^p$"
+  ],
+  "say": "A finite field has a power of a prime as its size, and you build it from polynomials with coefficients mod that prime by setting a polynomial that doesn't factor to zero.",
+  "reason": "Add 1 again and again until you reach 0. The number of steps $p$ is prime, because if it were $kl$, then $k\\cdot l=0$ with neither factor 0, and in a field you could divide by one of them. So the field contains $\\mathbb{F}_p$ and is a vector space over it: with $n$ coordinates and $p$ choices for each, it has $p^n$ elements. The $q-1$ elements other than 0 form a group under multiplying, so by Lagrange $a^{q-1}=1$, and multiplying by $a$ gives $a^q=a$, which holds for 0 too. In $(a+b)^p$, all the middle binomial coefficients are multiples of $p$, so they are 0 here.",
+  "steps": [
+   "Write the size as $p^n$ with $p$ prime. If you can't, there is no such field.",
+   "Find $m(x)$ of degree $n$ over $\\mathbb{F}_p$ that doesn't factor. If it did, two elements other than 0 would multiply to 0. That such an $m$ exists for every $p$ and $n$ is a theorem we use without proof.",
+   "Take all polynomials in $t$ of degree less than $n$. These are the $p^n$ elements.",
+   "Add with coefficients mod $p$. Multiply, then use $m(t)=0$ to bring down the powers from $t^n$ on.",
+   "For inverses and orders use powers: $a^{q-1}=1$ for $a\\ne0$, so $a^{q-2}$ is the inverse of $a$."
+  ],
+  "symbols": [
+   [
+    "$p$",
+    "A prime number here, not a polynomial. The polynomial is called $m(x)$",
+    "Steps 1 and 2"
+   ],
+   [
+    "$\\mathbb{F}_p$",
+    "The remainders mod $p$ with adding and multiplying",
+    "Step 2"
+   ],
+   [
+    "$\\mathbb{F}_q$",
+    "The field with $q=p^n$ elements. For $n>1$ it isn't the remainders mod $q$",
+    "Step 3"
+   ],
+   [
+    "$t$",
+    "A root of $m(x)$: the new element that you multiply with",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Build the field with 8 elements and show that one element has all the others except 0 as its powers.",
+   "lines": [
+    [
+     "$8=2^3$ and $m(x)=x^3+x+1$",
+     "$m(0)=1$ and $m(1)=3\\equiv1$, so $m$ has no root mod 2. A cubic without a root doesn't factor."
+    ],
+    [
+     "$a+bt+ct^2$ with $a,b,c\\in\\{0,1\\}$",
+     "These are the $2^3=8$ elements."
+    ],
+    [
+     "$t^3=t+1$",
+     "$m(t)=0$ gives $t^3=-t-1$, and mod 2 a minus is the same as a plus."
+    ],
+    [
+     "$t^4=t^2+t$ and $t^5=t^3+t^2=t^2+t+1$",
+     "Multiply by $t$ each time, and replace $t^3$ by $t+1$."
+    ],
+    [
+     "$t^6=t^3+t^2+t=t^2+1$",
+     "Here $t+t=0$, because $1+1=0$."
+    ],
+    [
+     "$t^7=t^3+t=1$",
+     "Again $t+t=0$, and only 1 is left."
+    ],
+    [
+     "$t,\\ t^2,\\ \\dots,\\ t^7$",
+     "These are seven different elements, so they are all elements except 0."
+    ]
+   ],
+   "check": "The group of elements other than 0 has $8-1=7$ elements, so $t^7$ had to be 1. The division works too: the inverse of $t$ is $t^6=t^2+1$, and $t(t^2+1)=t^3+t=1$."
+  },
+  "slip": "In step 1, people take the remainders mod 8 for the field with 8 elements. But there $2\\cdot4=0$, so 2 can't have an inverse. If you find two things other than 0 whose product is 0, you aren't in a field.",
+  "which": {
+   "q": "A code for storing data uses 256 symbols. To repair damaged data, it must add, multiply, and divide by every symbol except 0. How should symbols be multiplied?",
+   "not": [
+    "rings",
+    "groups"
+   ],
+   "because": "There are finitely many symbols, $256=2^8$, and division must work. The remainders mod 256 are a ring, but $2\\cdot128=0$ there, so dividing fails. A group has only one operation, and this code needs two that fit together."
+  },
+  "paper": [
+   "Work mod 7. Find a number whose powers give all of 1, 2, 3, 4, 5 and 6.",
+   "Build the field with 9 elements from $x^2+1$ over $\\mathbb{F}_3$. Find an element whose powers give all 8 elements other than 0.",
+   "Prove that in every finite field the product of all elements other than 0 is $-1$."
+  ]
+ },
+ "galois": {
+  "when": "The question is about how the roots of a polynomial can be swapped, about the fields between two fields, or if an equation can be solved with roots.",
+  "eq": [
+   "$|\\operatorname{Gal}(L/K)|=[L:K]$ for a finite Galois extension",
+   "$H\\ \\leftrightarrow\\ L^H=\\{a\\in L:\\sigma(a)=a\\text{ for all }\\sigma\\in H\\}$",
+   "$[L:L^H]=|H|$"
+  ],
+  "say": "The symmetries of the roots form a group, and the subgroups of that group match the fields in between, upside down.",
+  "reason": "A symmetry $\\sigma$ respects $+$ and $\\times$ and fixes the coefficients of $f$, so $f(a)=0$ gives $f(\\sigma(a))=0$: roots go to roots. If more symmetries must fix a number, fewer numbers are fixed, so bigger subgroups match smaller fields. That every field in between comes from exactly one subgroup, and that the sizes fit, is the hard part of the theorem, and we use it here without proof. For solving with roots, here is only a sketch. Adding an $n$th root, once the $n$th roots of 1 are there, gives a commutative group. So if a formula with roots exists, the group can be taken apart in commutative layers. The group of all permutations of 5 roots can't: inside it sit the 60 even ones, which aren't commutative and have no normal subgroup to split off, only $\\{e\\}$ and the whole.",
+  "steps": [
+   "Find all roots of the polynomial and the field $L$ they make together. If a root is missing, there are too few symmetries and the theorem doesn't apply.",
+   "Find $[L:K]$. It tells you how many symmetries to look for.",
+   "Write where each symmetry sends the numbers that generate $L$. A root must go to a root of the same polynomial, so there are few choices.",
+   "Combine symmetries to see which group you have.",
+   "List the subgroups. For each one, find the numbers that it doesn't move. These are all the fields in between."
+  ],
+  "symbols": [
+   [
+    "$L/K$",
+    "“$L$ over $K$”: a field $L$ that contains $K$. It isn't a quotient",
+    "Steps 1 and 2"
+   ],
+   [
+    "$\\sigma$",
+    "A symmetry of $L$ that fixes all of $K$. It isn't a sum or a standard deviation",
+    "Step 3"
+   ],
+   [
+    "$L^H$",
+    "The numbers in $L$ that every symmetry in $H$ leaves alone. It isn't a power",
+    "Step 5"
+   ],
+   [
+    "$H$",
+    "A subgroup of the symmetries. The larger $H$ is, the smaller $L^H$",
+    "Step 5"
+   ]
+  ],
+  "example": {
+   "q": "Find the symmetries of $L=\\mathbb{Q}(\\sqrt2,\\sqrt3)$ that fix $\\mathbb{Q}$, and all fields strictly between $\\mathbb{Q}$ and $L$.",
+   "lines": [
+    [
+     "$[L:\\mathbb{Q}]=4$",
+     "$L$ contains all roots of $(x^2-2)(x^2-3)$, and $1,\\sqrt2,\\sqrt3,\\sqrt6$ is a basis. So there are 4 symmetries."
+    ],
+    [
+     "$\\sqrt2\\mapsto\\pm\\sqrt2,\\quad\\sqrt3\\mapsto\\pm\\sqrt3$",
+     "A root of $x^2-2$ goes to a root of $x^2-2$, and the same for $x^2-3$. That makes 4 choices, so all of them occur."
+    ],
+    [
+     "$\\sigma$ flips only $\\sqrt2$, and $\\tau$ flips only $\\sqrt3$",
+     "The 4 symmetries are $e,\\sigma,\\tau,\\sigma\\tau$. Each one done twice is $e$."
+    ],
+    [
+     "$\\{e,\\sigma\\},\\ \\{e,\\tau\\},\\ \\{e,\\sigma\\tau\\}$",
+     "These are all subgroups with 2 elements. The other two subgroups match the two ends, $L$ and $\\mathbb{Q}$."
+    ],
+    [
+     "$\\sigma$ fixes $\\mathbb{Q}(\\sqrt3)$, and $\\tau$ fixes $\\mathbb{Q}(\\sqrt2)$",
+     "Each leaves the other root alone. The degrees fit: $4\\div2=2$."
+    ],
+    [
+     "$\\sigma\\tau$ fixes $\\mathbb{Q}(\\sqrt6)$",
+     "Both roots flip, so $\\sqrt6=\\sqrt2\\cdot\\sqrt3$ gets two minus signs and stays. So there are exactly three fields in between."
+    ]
+   ],
+   "check": "Apply $\\sigma\\tau$ to $a+b\\sqrt2+c\\sqrt3+d\\sqrt6$. You get $a-b\\sqrt2-c\\sqrt3+d\\sqrt6$. It is the same number only when $b=c=0$, and that is exactly $\\mathbb{Q}(\\sqrt6)$."
+  },
+  "slip": "In step 1, people forget to check that all roots are in the field. $\\mathbb{Q}(\\sqrt[3]2)$ has degree 3 but only one symmetry, because the other two roots of $x^3-2$ aren't real and so aren't in it. If the count of symmetries is smaller than the degree, look for missing roots.",
+  "which": {
+   "q": "The equation $x^5-6x+3=0$ has three real solutions and two that aren't real. Can any of them be written with whole numbers, $+,-,\\times,\\div$ and roots of any kind?",
+   "not": [
+    "polynomial-rings",
+    "fields"
+   ],
+   "because": "Solving with roots depends on which permutations of the five solutions are symmetries. Here it turns out that all 120 are, so the answer is no. Polynomial rings can show that it doesn't factor, but $x^5-2$ doesn't factor either, and that one is solved by $\\sqrt[5]2$. Adding one solution gives an extension of degree 5 in both cases, so that degree doesn't decide it either."
+  },
+  "paper": [
+   "Find all symmetries of $\\mathbb{Q}(i)$ that fix $\\mathbb{Q}$. Which numbers does each one leave alone?",
+   "$L$ is a Galois extension of $\\mathbb{Q}$ whose group is cyclic with 12 elements. How many fields are there from $\\mathbb{Q}$ to $L$, counting both ends, and what are their degrees over $\\mathbb{Q}$?",
+   "Let $L$ be the field made by all roots of $x^3-2$ over $\\mathbb{Q}$. Show that $[L:\\mathbb{Q}]=6$, describe the 6 symmetries by what they do to the roots, and find the field that belongs to each subgroup with 2 elements."
+  ]
+ }
+}

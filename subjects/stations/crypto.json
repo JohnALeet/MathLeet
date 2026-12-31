@@ -1,0 +1,804 @@
+{
+ "classic-ciphers": {
+  "when": "A text was hidden by shifting letters or by swapping each letter for a fixed other sign, and you want to read it, perhaps without the key.",
+  "eq": [
+   "$c\\equiv m+k\\pmod{26}$",
+   "$m\\equiv c-k\\pmod{26}$"
+  ],
+  "say": "Shift every letter by the same secret number, and to read the message shift back. The habits of the language give the number away.",
+  "reason": "Number the letters $A=0$ to $Z=25$. Shifting past Z starts again at A, and that is exactly counting mod 26. Subtracting $k$ undoes adding $k$. The cipher breaks because each E becomes the same letter every time, so the most common letter stays the most common one under a new name. Only the names of the letters are hidden, not how often they come.",
+  "steps": [
+   "Count how often each letter comes in the secret text. The counts survive the cipher, so this is where it leaks.",
+   "Guess that the most common letter stands for E. In a long English text this is a good bet, in a short one it may fail.",
+   "For a shift, get the key from $k\\equiv c-m$ with $m=4$ for E. One right pair gives the whole key.",
+   "Subtract $k$ from every letter mod 26. If a result is negative, add 26.",
+   "Read the result. If it makes no sense, try the next most common letter. There are only 25 real shifts, so you could even try all of them."
+  ],
+  "symbols": [
+   [
+    "$m$",
+    "The number of the open letter, or the message. In modular arithmetic $m$ often is the modulus, and here the modulus is 26",
+    "Steps 3 and 4"
+   ],
+   [
+    "$c$",
+    "The number of the secret letter",
+    "Steps 3 and 4"
+   ],
+   [
+    "$k$",
+    "The key, the secret shift. In other topics $k$ may just count something",
+    "Step 3"
+   ]
+  ],
+  "example": {
+   "q": "The secret text is PHHW PH ODWHU. It was made with one fixed shift. Find the key and read it.",
+   "lines": [
+    [
+     "$H\\text{ comes 4 times out of }11$",
+     "The most common letter, so it probably stands for E."
+    ],
+    [
+     "$k\\equiv7-4=3$",
+     "H has number 7 and E has number 4."
+    ],
+    [
+     "$P=15\\to12=M$",
+     "Shift back by 3: $15-3=12$."
+    ],
+    [
+     "$\\text{PHHW}\\to\\text{MEET}$",
+     "The same for each letter: H gives E, and W gives T."
+    ],
+    [
+     "$\\text{MEET ME LATER}$",
+     "All the letters shifted back. It makes sense, so the guess was right."
+    ]
+   ],
+   "check": "Shift MEET ME LATER forward by 3, and PHHW PH ODWHU comes back. A wrong key almost never gives sensible words."
+  },
+  "slip": "In step 4 people add the key again in place of subtracting it, or start counting with A = 1 in one place and A = 0 in another. Test one letter you are sure of in both directions.",
+  "which": {
+   "q": "In a long letter in English, each letter was replaced by a little drawing, always the same drawing for the same letter. One drawing makes up 13 percent of the text. You don't have the list of drawings. How do you begin to read it?",
+   "not": [
+    "aes",
+    "hashes"
+   ],
+   "because": "One fixed sign for each letter keeps the pattern of the language, so you count. AES mixes blocks of 16 bytes, so single letters leave no such trace. A hash is a short fingerprint of a whole text and isn't meant to be read back."
+  },
+  "paper": [
+   "Write HELP with a shift of 5, and then write down how to read it again.",
+   "The word ZKB was made with one fixed shift, and the letter B stands for Y. Find the key and the word.",
+   "A cipher uses $c\\equiv5m+8\\pmod{26}$ with $A=0$. Find the number that undoes the 5 mod 26, write the rule for reading, and test it on the letter you get from H. Why would 13 in place of 5 make a useless cipher?"
+  ]
+ },
+ "fast-powers": {
+  "when": "You need the remainder of a power, and the exponent is too large to multiply step by step. You know all three numbers: base, exponent and modulus.",
+  "eq": [
+   "$a^{2k}=(a^k)^2$",
+   "$a^{13}=a^8\\cdot a^4\\cdot a^1$",
+   "$xy\\bmod n=(x\\bmod n)(y\\bmod n)\\bmod n$"
+  ],
+  "say": "Square again and again, and multiply only the squares you need.",
+  "reason": "Every whole number is a sum of different powers of 2, which is just its form in base 2. For example, $13=8+4+1$. Exponents add when you multiply, so $a^{13}$ is the product of $a^8$, $a^4$ and $a$. In the list $a,a^2,a^4,a^8$ each is the square of the one before, so a number twice as large needs only one more squaring. You may take remainders after each step because replacing a number by its remainder only removes multiples of $n$, and those stay multiples of $n$ after multiplying.",
+  "steps": [
+   "Write the exponent as a sum of powers of 2. This tells you which squares you will need.",
+   "Square the base again and again, and take the remainder mod $n$ each time. That keeps the numbers small.",
+   "Stop at the largest power of 2 in your sum. More squares would be wasted.",
+   "Multiply the squares that belong to your sum, and take the remainder after each product.",
+   "Check that the exponents you used add up to the original one."
+  ],
+  "symbols": [
+   [
+    "$n$",
+    "The modulus: you only keep remainders of division by $n$. Here it isn't the exponent",
+    "In every step"
+   ],
+   [
+    "$a$",
+    "The base. It may be reduced mod $n$. The exponent may not be reduced mod $n$",
+    "Step 2"
+   ],
+   [
+    "$\\bmod n$",
+    "Take the remainder. The sign $\\equiv$ says that two numbers have the same remainder",
+    "After each multiplication"
+   ]
+  ],
+  "example": {
+   "q": "Find $5^{13}$ mod 23.",
+   "lines": [
+    [
+     "$13=8+4+1$",
+     "The exponent as powers of 2, so we need $5^8$, $5^4$ and $5^1$."
+    ],
+    [
+     "$5^2=25\\equiv2$",
+     "First squaring, with 23 taken away."
+    ],
+    [
+     "$5^4\\equiv2^2=4$",
+     "Square the last result. That doubles the exponent."
+    ],
+    [
+     "$5^8\\equiv4^2=16$",
+     "Square again. This is the largest one we need."
+    ],
+    [
+     "$16\\cdot4=64\\equiv18$",
+     "This is $5^8\\cdot5^4=5^{12}$, and $64-46=18$."
+    ],
+    [
+     "$18\\cdot5=90\\equiv21$",
+     "The last factor $5^1$, and $90-69=21$. So the answer is 21."
+    ]
+   ],
+   "check": "$5^{13}=1\\,220\\,703\\,125=23\\cdot53\\,074\\,048+21$. A calculator with enough digits confirms it."
+  },
+  "slip": "In step 4 people add the squares in place of multiplying them, because the exponents are added. Another slip is to reduce the exponent mod $n$, in step 1. Test it with small numbers: $2^3\\equiv2\\pmod3$, but $2^0=1$.",
+  "which": {
+   "q": "Without a computer, find the remainder of $7^{45}$ when you divide by 101, in fewer than ten multiplications.",
+   "not": [
+    "fermat-euler",
+    "diffie-hellman"
+   ],
+   "because": "Base, exponent and modulus are all known, and only the remainder is missing. Fermat's theorem says $7^{100}\\equiv1\\pmod{101}$, but 45 is smaller than 100, so it shortens nothing. In Diffie-Hellman the hard question is to find an unknown exponent, and here the exponent is given."
+  },
+  "paper": [
+   "Find $3^{10}$ mod 17 by squaring.",
+   "Find $7^{45}$ mod 101.",
+   "How many multiplications does repeated squaring need for $a^{255}$, and how many for $a^{256}$? Then find a way to get $a^{255}$ from $a^{15}$ with fewer multiplications in total. Count them."
+  ]
+ },
+ "fermat-euler": {
+  "when": "A power mod $n$ has an exponent larger than $\\varphi(n)$, or you must prove something about powers for every base at once. The base has no common factor with $n$.",
+  "eq": [
+   "$a^{\\varphi(n)}\\equiv1\\pmod n\\quad\\text{if }\\gcd(a,n)=1$",
+   "$a^{p-1}\\equiv1\\pmod p\\quad\\text{if }p\\text{ is prime and }p\\nmid a$",
+   "$\\varphi(pq)=(p-1)(q-1)\\quad\\text{for different primes }p,q$"
+  ],
+  "say": "For a base that shares no factor with the modulus, the powers always come back to 1. Count the remainders that can be undone by multiplying, and after that many steps you are surely at 1.",
+  "reason": "Take all remainders that have an inverse mod $n$. There are $\\varphi(n)$ of them. Multiply each one by $a$. You get the same remainders in another order, because $a$ can be undone, so no two become equal. So the product $P$ of all of them doesn't change: $a^{\\varphi(n)}P\\equiv P$. Since $P$ has an inverse too, you may cancel it, and $a^{\\varphi(n)}\\equiv1$ is left.",
+  "steps": [
+   "Check that $a$ and $n$ have no common factor. Without that, $a$ has no inverse and its powers never reach 1.",
+   "Find $\\varphi(n)$. For a prime $p$ it is $p-1$. For two different primes it is $(p-1)(q-1)$, because you leave out the multiples of each.",
+   "Divide the exponent by $\\varphi(n)$ and keep the remainder $r$. Each full group of $\\varphi(n)$ factors is a 1.",
+   "Calculate $a^r$ mod $n$, which is a small power now."
+  ],
+  "symbols": [
+   [
+    "$\\varphi(n)$",
+    "How many of the numbers 1 to $n$ share no factor with $n$ except 1. In geometry $\\varphi$ is often an angle or the golden ratio",
+    "Steps 2 and 3"
+   ],
+   [
+    "$p$",
+    "A prime number here, not a chance as in statistics",
+    "Step 2"
+   ],
+   [
+    "$a$",
+    "The base. It must have no common factor with $n$",
+    "Step 1"
+   ],
+   [
+    "$r$",
+    "What is left of the exponent. It is a remainder mod $\\varphi(n)$, not mod $n$",
+    "Steps 3 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Find $3^{1000}$ mod 14.",
+   "lines": [
+    [
+     "$\\gcd(3,14)=1$",
+     "3 divides neither 2 nor 7, so the theorem may be used."
+    ],
+    [
+     "$\\varphi(14)=(2-1)(7-1)=6$",
+     "They are 1, 3, 5, 9, 11 and 13."
+    ],
+    [
+     "$1000=6\\cdot166+4$",
+     "How many full groups of 6 fit, and what is left."
+    ],
+    [
+     "$3^{1000}=(3^6)^{166}\\cdot3^4\\equiv1\\cdot3^4$",
+     "Each full group is a 1."
+    ],
+    [
+     "$3^4=81\\equiv11$",
+     "$81-70=11$. So the answer is 11."
+    ]
+   ],
+   "check": "Test the group: $3^6=729=14\\cdot52+1$, so it really is 1. The powers of 3 mod 14 go $3,9,13,11,5,1$, and the fourth one is 11."
+  },
+  "slip": "In step 3 people reduce the exponent mod $n$ in place of $\\varphi(n)$. Here that would give $1000=14\\cdot71+6$ and the wrong answer $3^6\\equiv1$. Remember: remainders of the base go with $n$, remainders of the exponent go with $\\varphi(n)$.",
+  "which": {
+   "q": "Show that $n^7-n$ can be divided by 7, whatever whole number $n$ is.",
+   "not": [
+    "fast-powers",
+    "primality"
+   ],
+   "because": "A statement about every base with a known prime exponent, so you need the theorem itself, and the multiples of 7 separately. Fast squaring gives the remainder for one chosen base only. A primality test starts from a number that may or may not be prime, and 7 is known to be prime."
+  },
+  "paper": [
+   "Find $5^{62}$ mod 7.",
+   "Find $\\varphi(35)$, and then the remainder of $2^{100}$ mod 35.",
+   "Find the last two digits of $7^{2026}$. Then find the smallest $k>0$ with $7^k\\equiv1\\pmod{100}$. How does this $k$ fit with $\\varphi(100)=40$, and why must it?"
+  ]
+ },
+ "rsa": {
+  "when": "Anybody should be able to lock a message with something public, and only one person should be able to open it. Two primes, a public exponent and a secret exponent appear.",
+  "eq": [
+   "$c\\equiv m^e\\pmod n,\\qquad m\\equiv c^d\\pmod n$",
+   "$n=pq,\\qquad ed\\equiv1\\pmod{\\varphi(n)}$",
+   "$\\varphi(n)=(p-1)(q-1)$"
+  ],
+  "say": "Raise the message to a public power to lock it, and raise it to a secret power to open it. Only someone who can split the modulus can work out the secret power.",
+  "reason": "Doing one after the other gives $m^{ed}$. The exponents were chosen so that $ed=1+j\\,\\varphi(n)$ for some whole number $j$, so $m^{ed}=m\\cdot(m^{\\varphi(n)})^j\\equiv m$ by Euler's theorem. If $m$ shares a factor with $n$, check mod $p$ and mod $q$ separately, and it still holds, because $p$ and $q$ are different primes. To find $d$ you need $\\varphi(n)$, and the ways we know for that need $p$ and $q$. Splitting a huge $n$ into its primes is believed to be hard for ordinary computers, but nobody has proved it.",
+  "steps": [
+   "Choose two different primes $p$ and $q$ and multiply them. Real ones have hundreds of digits each, and they stay secret.",
+   "Find $\\varphi(n)=(p-1)(q-1)$. This is the number that exponents live by, and it stays secret too.",
+   "Choose $e$ with no common factor with $\\varphi(n)$, or it would have no inverse. Publish $n$ and $e$.",
+   "Find $d$ with $ed\\equiv1\\pmod{\\varphi(n)}$ by the Euclidean algorithm. That is the private key.",
+   "To lock, calculate $m^e$ mod $n$, with $m<n$, because only remainders come back.",
+   "To open, calculate $c^d$ mod $n$ by repeated squaring."
+  ],
+  "symbols": [
+   [
+    "$e$",
+    "The public exponent, a whole number. It isn't the number $2.718\\ldots$, and not an error as in lattices",
+    "Steps 3 to 5"
+   ],
+   [
+    "$d$",
+    "The private exponent. It undoes $e$ and has nothing to do with a derivative",
+    "Steps 4 and 6"
+   ],
+   [
+    "$n$",
+    "The public modulus, the product of the two primes",
+    "In every step"
+   ],
+   [
+    "$\\varphi(n)$",
+    "The modulus for the exponents, and only for them",
+    "Steps 2 to 4"
+   ]
+  ],
+  "example": {
+   "q": "Take $p=5$, $q=11$ and $e=3$. Find the private key, lock the message $m=7$ and open it again. Real systems use an $n$ of more than 600 digits, and random padding.",
+   "lines": [
+    [
+     "$n=55,\\quad\\varphi(n)=4\\cdot10=40$",
+     "The modulus for numbers, and the one for exponents."
+    ],
+    [
+     "$40=13\\cdot3+1,\\ \\text{so}\\ 1=40-13\\cdot3$",
+     "The Euclidean algorithm for 40 and 3, read backward."
+    ],
+    [
+     "$d\\equiv-13\\equiv27\\pmod{40}$",
+     "So $-13$ undoes 3. Check: $3\\cdot27=81=2\\cdot40+1$."
+    ],
+    [
+     "$c\\equiv7^3=343\\equiv13\\pmod{55}$",
+     "Locked with the public $e$: $343-330=13$."
+    ],
+    [
+     "$13^2\\equiv4,\\ 13^4\\equiv16,\\ 13^8\\equiv36,\\ 13^{16}\\equiv31$",
+     "To open it, square again and again mod 55."
+    ],
+    [
+     "$13^{27}=13^{16}\\cdot13^8\\cdot13^2\\cdot13\\equiv31\\cdot36\\cdot4\\cdot13\\equiv7$",
+     "Since $27=16+8+2+1$. In steps: $31\\cdot36\\equiv16$, $16\\cdot4\\equiv9$, $9\\cdot13=117\\equiv7$."
+    ]
+   ],
+   "check": "The number that comes out, 7, is the message that went in. If it isn't, first check that $ed$ leaves 1 when divided by $\\varphi(n)$."
+  },
+  "slip": "In step 4 people look for the inverse of $e$ mod $n$ in place of mod $\\varphi(n)$. Then opening gives a wrong message. Lock and open one small number as a test, always.",
+  "which": {
+   "q": "A shop prints two numbers in the newspaper. With them anybody can lock a short secret for the shop, without ever having talked to it. Only the shop can open it, because only the shop knows how the first number splits. How can such a lock work?",
+   "not": [
+    "diffie-hellman",
+    "aes"
+   ],
+   "because": "There is a public lock and a private key, and the secret rests on splitting a number. In Diffie-Hellman both sides send something and end with a common secret, and nothing is split. AES needs the same secret key on both sides, and the customers have none."
+  },
+  "paper": [
+   "Take $p=3$, $q=17$ and $e=5$. Find $n$, $\\varphi(n)$ and $d$.",
+   "Take $n=77$ and $e=7$. Somebody sends $c=2^7$ mod 77. Find $c$, split $n$, find $d$, and write down the calculation that opens it.",
+   "You learn that $n=391$ and $\\varphi(n)=352$. Find $p+q$ from these two numbers, and then $p$ and $q$ from a quadratic equation. What does this say about keeping $\\varphi(n)$ secret?"
+  ]
+ },
+ "primality": {
+  "when": "You must decide whether a large number is prime, and it is far too large to try all divisors. A tiny chance of error is allowed.",
+  "eq": [
+   "$n-1=2^s\\,d\\quad\\text{with }n\\text{ and }d\\text{ odd}$",
+   "$a^d\\equiv1\\ \\text{ or }\\ a^{2^r d}\\equiv-1\\pmod n\\ \\text{ for some }0\\le r<s$",
+   "$P(\\text{a composite }n\\text{ passes }k\\text{ rounds})\\le\\frac1{4^k}$"
+  ],
+  "say": "Take a random base and check whether it behaves as it must for a prime. One failure proves that the number isn't prime, and many passes make you practically sure that it is.",
+  "reason": "If $n$ is prime, Fermat says $a^{n-1}\\equiv1$. You reach $a^{n-1}$ from $a^d$ by squaring $s$ times. Modulo a prime, only 1 and $-1$ have the square 1, because $x^2-1=(x-1)(x+1)$ and a prime that divides a product divides one of the factors. So the first 1 in this chain is either at the very start, or it comes right after a $-1$. If neither happens, $n$ can't be prime.",
+  "steps": [
+   "First try small primes such as 2, 3, 5 and 7. This is cheap and removes most numbers.",
+   "Halve $n-1$ until it is odd. That gives $d$ and the number $s$ of halvings.",
+   "Pick a random $a$ between 2 and $n-2$, and calculate $a^d$ mod $n$ by repeated squaring. If it is 1 or $-1$, this round is passed.",
+   "If not, square it up to $s-1$ times and look for $-1$. If it comes, the round is passed. Remember that $-1$ is $n-1$.",
+   "If no $-1$ came, stop: $n$ is certainly not prime.",
+   "If it passed, take a new random $a$. With $k$ rounds, a composite number gets through with a chance of at most $\\frac1{4^k}$."
+  ],
+  "symbols": [
+   [
+    "$d$",
+    "The odd part of $n-1$. In RSA $d$ is the private key, which is something else",
+    "Steps 2 and 3"
+   ],
+   [
+    "$a$",
+    "The random base, also called a witness when it proves that $n$ isn't prime",
+    "Steps 3 to 6"
+   ],
+   [
+    "$n$",
+    "The number you test. In RSA $n$ is a product of two primes on purpose",
+    "In every step"
+   ],
+   [
+    "$s$",
+    "How often $n-1$ can be halved",
+    "Steps 2 and 4"
+   ]
+  ],
+  "example": {
+   "q": "Test $n=91$ with the base $a=2$. Real tests use numbers with hundreds of digits.",
+   "lines": [
+    [
+     "$90=2\\cdot45$",
+     "So $d=45$ and $s=1$. Only $2^{45}$ itself has to be looked at."
+    ],
+    [
+     "$2^4=16,\\quad2^8=256\\equiv74$",
+     "Repeated squaring, with $256-182=74$."
+    ],
+    [
+     "$2^{16}\\equiv74^2=5476\\equiv16$",
+     "$5476=60\\cdot91+16$."
+    ],
+    [
+     "$2^{32}\\equiv16^2\\equiv74$",
+     "The same squaring as before."
+    ],
+    [
+     "$2^{45}=2^{32}\\cdot2^8\\cdot2^4\\cdot2\\equiv57$",
+     "Since $45=32+8+4+1$: $74\\cdot74\\equiv16$, $16\\cdot16\\equiv74$, $74\\cdot2=148\\equiv57$."
+    ],
+    [
+     "$57\\ne1,\\quad57\\ne90$",
+     "Neither 1 nor $-1$, so 91 is certainly not prime."
+    ]
+   ],
+   "check": "$91=7\\cdot13$. The test proved that 91 isn't prime without finding these factors."
+  },
+  "slip": "After step 6 people say “the number is prime with probability $1-\\frac1{4^k}$”. The bound is about how often a composite number passes. How likely your number is prime also depends on how common primes are among the numbers you try. Another slip is in step 4: not to see that $n-1$ is $-1$.",
+  "which": {
+   "q": "You need a secret number of 300 digits that has no divisors except 1 and itself. Your computer has made a random odd one. Trying out divisors would take longer than the age of the universe. How do you find out within a second whether it will do?",
+   "not": [
+    "fermat-euler",
+    "rsa"
+   ],
+   "because": "You want to know whether a number is prime, not to split it or use it. Fermat's theorem alone starts from a prime, and some composite numbers behave like primes in it, so you need the stronger test with random bases. RSA uses such primes, but it doesn't find them."
+  },
+  "paper": [
+   "Write $n-1=2^sd$ with odd $d$ for $n=13$, $n=57$ and $n=97$.",
+   "Do one round of the test for $n=13$ with $a=2$, and one for $n=15$ with $a=2$. What do you know after each?",
+   "Show that 561 passes Fermat's test for $a=2$, that is $2^{560}\\equiv1\\pmod{561}$, by working mod 3, mod 11 and mod 17. Then do the stronger test with $a=2$, using $560=2^4\\cdot35$ and $2^{35}\\equiv263\\pmod{561}$. What does it show?"
+  ]
+ },
+ "diffie-hellman": {
+  "when": "Two people who share no secret yet want one, and everything they send can be read. Or you are asked to find an exponent from a power mod a prime.",
+  "eq": [
+   "$A\\equiv g^a,\\qquad B\\equiv g^b\\pmod p$",
+   "$B^a\\equiv A^b\\equiv g^{ab}\\pmod p$"
+  ],
+  "say": "Each one raises a public number to a secret power and sends the result. Then each raises what arrived to their own secret power, and both hold the same number.",
+  "reason": "Raising to a power twice multiplies the exponents, and $ba=ab$. So $(g^b)^a=(g^a)^b$, and the order doesn't matter. A listener sees $g^a$ and $g^b$. Multiplying them gives $g^{a+b}$, not $g^{ab}$. The way we know to get $g^{ab}$ is to find $a$ or $b$ first, and that means undoing a power mod $p$. No fast way is known for that on an ordinary computer, if $p$ is huge and well chosen. A proof that there is none doesn't exist.",
+  "steps": [
+   "Agree in public on a prime $p$ and a number $g$. The powers of $g$ must take very many different values, or a listener could try them all.",
+   "Each one picks a random secret exponent, $a$ or $b$, and never sends it.",
+   "Each one calculates $g$ to their own exponent mod $p$ and sends the result.",
+   "Each one raises what arrived to their own secret exponent. Now both have the same number.",
+   "Check who sent the numbers, for example by a signature. The method hides the secret, but it doesn't tell you who is on the other side."
+  ],
+  "symbols": [
+   [
+    "$a,b$",
+    "The secret exponents. In Fermat's theorem $a$ is the base",
+    "Steps 2 to 4"
+   ],
+   [
+    "$A,B$",
+    "The numbers that are sent. Everybody may see them. They aren't matrices here",
+    "Steps 3 and 4"
+   ],
+   [
+    "$g$",
+    "The public base, called a generator. It isn't a function",
+    "Steps 1 and 3"
+   ],
+   [
+    "$p$",
+    "A public prime, not a secret one as in RSA",
+    "The modulus in every step"
+   ]
+  ],
+  "example": {
+   "q": "Take $p=23$ and $g=5$. Alice's secret is $a=4$ and Bob's is $b=3$. Find the common secret. Real systems with numbers mod $p$ use a $p$ of more than 600 digits.",
+   "lines": [
+    [
+     "$A=5^4=625\\equiv4$",
+     "Alice sends 4, since $625=27\\cdot23+4$."
+    ],
+    [
+     "$B=5^3=125\\equiv10$",
+     "Bob sends 10, since $125=5\\cdot23+10$."
+    ],
+    [
+     "$B^4=10^4=100^2\\equiv8^2=64\\equiv18$",
+     "Alice raises Bob's number to her secret 4."
+    ],
+    [
+     "$A^3=4^3=64\\equiv18$",
+     "Bob raises Alice's number to his secret 3. It is the same number, 18."
+    ]
+   ],
+   "check": "Both are $5^{12}$, because $4\\cdot3=12$. From the squares $5^4\\equiv4$ and $5^8\\equiv16$ you get $5^{12}\\equiv16\\cdot4=64\\equiv18$."
+  },
+  "slip": "In step 4 people multiply the two public numbers: $4\\cdot10=40\\equiv17$. That is $g^{a+b}$, and anybody who listens can do it. The common secret must need at least one private exponent.",
+  "which": {
+   "q": "Two radio operators who have never met talk while everybody can listen. Each says just one number aloud. After that both know the same secret number, which neither of them could have chosen alone, and the listeners can't find it. How is that possible?",
+   "not": [
+    "rsa",
+    "hashes"
+   ],
+   "because": "Both sides give something, and the secret appears out of the exchange. With RSA one side would choose the secret and lock it for the other. A hash makes a fingerprint that everybody can calculate, so it can't create a secret between two people by itself."
+  },
+  "paper": [
+   "Take $p=13$ and $g=2$, with secrets $a=5$ and $b=4$. Find both numbers that are sent, and the common secret in two ways.",
+   "Take $p=19$ and $g=2$. You hear $A=13$. Find $a$ by listing the powers of 2. Why doesn't this work for real sizes?",
+   "Take $p=31$. Find how many different values the powers of $g=2$ have, and how many the powers of $g=3$ have. (Hint: $3^6\\equiv16$, $3^{10}\\equiv25$ and $3^{15}\\equiv30$.) Which $g$ is the better choice, and what could a listener do with the other one?"
+  ]
+ },
+ "hashes": {
+  "when": "You want to know whether a file was changed, or prove who wrote it, without hiding what it says. “Fingerprint”, “checksum” and “signature” point here.",
+  "eq": [
+   "$h=H(m)$",
+   "$s\\equiv h^d,\\qquad s^e\\equiv h\\pmod n$",
+   "$\\text{pairs among }N\\text{ values}=\\frac{N(N-1)}2$"
+  ],
+  "say": "Squeeze any message to a short fingerprint. If you lock the fingerprint with your private key, everybody can check with your public key that it is yours.",
+  "reason": "There are more possible messages than fingerprints, so some must share one. The hash is good if nobody can find such a pair. If a hash of $b$ bits behaves like chance, any two messages agree with a chance of $\\frac1{2^b}$. But $N$ messages make about $\\frac{N^2}2$ pairs, so a match becomes likely near $N=2^{b/2}$, not near $2^b$. A signature works because $d$ and $e$ undo each other in either order: $(h^d)^e\\equiv h$. Only the owner has $d$, and everybody has $e$.",
+  "steps": [
+   "Work out the hash $h=H(m)$ of the whole message. It has a fixed length, and in a good hash one changed letter changes everything.",
+   "To sign, raise the padded hash to your private $d$. You sign the hash because it is short, and because signing bare messages lets others combine signatures.",
+   "Send the message and the signature $s$. The message is open for everybody. A signature hides nothing.",
+   "To check, calculate $s^e$ mod $n$ with the public key of the sender.",
+   "Hash the message you received yourself, and compare. If the two agree, this is the message that was signed, unless somebody found another one with the same hash. That is why the hash must be a good one."
+  ],
+  "symbols": [
+   [
+    "$H$",
+    "The hash function, public and without a key. In other subjects $H$ may be a subgroup",
+    "Steps 1 and 5"
+   ],
+   [
+    "$h$",
+    "The fingerprint, a number of fixed length. It isn't a small step",
+    "Steps 1 to 5"
+   ],
+   [
+    "$s$",
+    "The signature. In lattices $s$ is a secret, but a signature is public",
+    "Steps 2 to 4"
+   ],
+   [
+    "$b$",
+    "The number of bits in the hash, so there are $2^b$ fingerprints",
+    "When you ask how safe it is"
+   ]
+  ],
+  "example": {
+   "q": "Use $n=55$, $e=3$ and $d=27$, and a toy hash: add up the letter numbers, with $A=0$. Sign OK. Then somebody changes it to NO, and somebody else to KO. Are they caught? Real hashes have 256 bits or more, and real signatures add padding.",
+   "lines": [
+    [
+     "$h=14+10=24$",
+     "The toy hash of OK."
+    ],
+    [
+     "$s\\equiv24^{27}\\equiv29\\pmod{55}$",
+     "Signed with the private key, by repeated squaring."
+    ],
+    [
+     "$29^3=24\\,389\\equiv24\\pmod{55}$",
+     "Anybody can do this check. It gives the hash of OK, so the signature is accepted."
+    ],
+    [
+     "$\\text{NO}:\\ 13+14=27\\ne24$",
+     "The changed message has another hash, so it is refused."
+    ],
+    [
+     "$\\text{KO}:\\ 10+14=24$",
+     "The same hash, so the signature fits a message nobody signed. This toy hash is useless."
+    ]
+   ],
+   "check": "$24\\,389=443\\cdot55+24$. The last line shows why a real hash must make it practically impossible to find two messages with the same fingerprint."
+  },
+  "slip": "People mix up the keys in step 2: you sign with your own private key, and others check with your public one. If you signed with the public key, anybody could do it. Another slip is to think that with 128 bits it takes $2^{128}$ tries to find any two messages that match. About $2^{64}$ are enough.",
+  "which": {
+   "q": "You download a program of 4 gigabytes from a stranger's server. The makers show 64 letters and digits on their own page, which you trust. How can you find out whether a single bit of your copy was changed?",
+   "not": [
+    "rsa",
+    "aes"
+   ],
+   "because": "A short fixed value stands for a huge file, and nothing has to stay secret. RSA by itself would lock a short message for one receiver. AES hides a file from people without the key, but you want to compare, not to hide."
+  },
+  "paper": [
+   "With the toy hash “add up the letter numbers, A = 0”, find the hash of CAB. Then find two other words or groups of letters with the same hash.",
+   "Take $n=33$, $e=3$ and $d=7$. Sign the hash $h=5$. Then check the signature with the public key.",
+   "A hash gives one of 365 values, all equally likely and independent. How many pairs are there among 23 messages? Write the chance that no two agree as a product, and explain why it is close to $e^{-253/365}\\approx0.5$, using $1-x\\approx e^{-x}$ for small $x$. What does this say about a hash of 64 bits?"
+  ]
+ },
+ "aes": {
+  "when": "A lot of data must be locked and opened with the same secret key, quickly. In calculations, bytes are added with XOR and multiplied in the field with 256 elements.",
+  "eq": [
+   "$x^8=x^4+x^3+x+1$",
+   "$a+b=a\\oplus b$",
+   "$\\text{state}\\to M\\cdot\\text{ShiftRows}(\\text{SubBytes}(\\text{state}))\\oplus\\text{round key}$"
+  ],
+  "say": "In every round, bend each byte by itself, mix the bytes with each other, and add a piece of the key. After ten or more rounds every bit depends on every other.",
+  "reason": "A byte stands for a polynomial with coefficients 0 and 1. Set $x^8+x^4+x^3+x+1$ equal to 0. Since $1+1=0$, plus and minus are the same, so $x^8$ becomes $x^4+x^3+x+1$. That polynomial has no factors, so every byte except 0 has an inverse. SubBytes, the bend, replaces each byte by its inverse and then mixes its bits in a fixed way. Every step can be undone by whoever has the key. The mixing and the adding are linear. Without the bend in SubBytes, the whole cipher would be a system of linear equations, and elimination would find the key. That it is safe with the bend is not proved, but decades of attacks haven't broken it.",
+  "steps": [
+   "Write the bytes in bits, and read them as polynomials. The leftmost bit belongs to $x^7$.",
+   "To add, write the two bytes below each other and use XOR: equal bits give 0. Nothing is carried.",
+   "To multiply by $x$, that is by 02, shift all bits one place to the left, because every power goes up by one.",
+   "If a 1 falls out on the left, it is an $x^8$. Replace it by $x^4+x^3+x+1$, so XOR with 00011011.",
+   "To multiply by 03, multiply by 02 and add the byte itself, because $3=2+1$ also holds here as $x+1$.",
+   "To mix a column, multiply its bytes by the numbers in the row of the matrix and add with XOR."
+  ],
+  "symbols": [
+   [
+    "$\\oplus$",
+    "XOR: adding bit by bit without carrying. It is its own undo",
+    "Steps 2 and 6"
+   ],
+   [
+    "02, 03",
+    "Bytes, not ordinary numbers: 02 is the polynomial $x$, and 03 is $x+1$",
+    "Steps 3 and 5"
+   ],
+   [
+    "$x$",
+    "A placeholder for the bit positions. You never put a number in for it",
+    "Steps 1, 3 and 4"
+   ],
+   [
+    "$M$",
+    "The fixed, public $4\\times4$ matrix for mixing. ShiftRows moves the rows of the state just before it, so that bytes from different columns meet. The last round leaves $M$ out. In iterative methods $M$ is something else",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "A column of the state is D4, BF, 5D, 30 (base 16). The first row of the matrix is 02, 03, 01, 01. Find the first new byte.",
+   "lines": [
+    [
+     "$\\text{D4}=11010100\\to1\\,10101000$",
+     "02 times D4: shift left. A 1 falls out."
+    ],
+    [
+     "$10101000\\oplus00011011=10110011$",
+     "Replace the $x^8$. So 02 times D4 is B3."
+    ],
+    [
+     "$\\text{BF}=10111111\\to01111110\\oplus00011011=01100101$",
+     "02 times BF, in the same way."
+    ],
+    [
+     "$01100101\\oplus10111111=11011010$",
+     "Add BF itself to get 03 times BF. That is DA."
+    ],
+    [
+     "$10110011\\oplus11011010=01101001$",
+     "Add the first two products."
+    ],
+    [
+     "$01101001\\oplus01011101=00110100$",
+     "Add 5D, which is multiplied by 01 only."
+    ],
+    [
+     "$00110100\\oplus00110000=00000100$",
+     "Add 30. The first new byte is 04."
+    ]
+   ],
+   "check": "Count the ones in each place: in the four numbers 10110011, 11011010, 01011101 and 00110000 only the third place from the right has an odd number of ones. So 00000100 is right."
+  },
+  "slip": "In step 4 people always XOR with 00011011, also when no 1 fell out, or never. Look at the leftmost bit before you shift: only a 1 there needs the replacement. Another slip is to carry when adding, as with ordinary numbers.",
+  "which": {
+   "q": "A laptop has 500 gigabytes on its disk. Everything should be unreadable without the password of the owner, and the same password should open it again, so fast that the owner doesn't notice. What does the locking?",
+   "not": [
+    "rsa",
+    "hashes"
+   ],
+   "because": "The same secret locks and opens, and there is a lot of data, so a fast cipher with one key fits. RSA is far slower, and its public key only helps when somebody else does the locking. A hash can't be turned back, so the data would be lost."
+  },
+  "paper": [
+   "Add the bytes 10110100 and 01100110 in the field with 256 elements. Then add the second one again. What do you see?",
+   "Multiply the byte 01010011 by 02, and the byte 10000001 by 02 and by 03.",
+   "Show that the byte 00000010 (that is $x$) has the inverse 10001101, by multiplying the two polynomials and replacing $x^8$. Then explain why the byte 0 needs a rule of its own in SubBytes."
+  ]
+ },
+ "elliptic-curves": {
+  "when": "Points $(x,y)$ on a curve like $y^2=x^3+ax+b$ mod a prime are added or multiplied by whole numbers. Or a key exchange must be safe with short keys.",
+  "eq": [
+   "$y^2=x^3+ax+b,\\qquad4a^3+27b^2\\not\\equiv0\\pmod p$",
+   "$\\lambda=\\frac{y_2-y_1}{x_2-x_1}\\ \\text{ or, for }P+P,\\ \\ \\lambda=\\frac{3x_1^2+a}{2y_1}$",
+   "$x_3=\\lambda^2-x_1-x_2,\\qquad y_3=\\lambda(x_1-x_3)-y_1$"
+  ],
+  "say": "To add two points, draw the line through them, take the third point where it meets the curve, and flip it over the x-axis.",
+  "reason": "Put the line $y=\\lambda x+\\nu$ into the curve. You get $x^3-\\lambda^2x^2+\\dots=0$, a cubic whose three solutions are the $x$ of the three common points. For a cubic that starts with $x^3$, the solutions add up to minus the coefficient of $x^2$, so $x_1+x_2+x_3=\\lambda^2$. That gives $x_3$. For $P+P$ the line is the tangent, and its slope comes from differentiating both sides: $2y\\,y'=3x^2+a$. Only sums, products and inverses are used, so it all works mod a prime $p>3$ too, where you can't draw it. That $(P+Q)+R=P+(Q+R)$ also holds is a known theorem that we use without proof. It is what makes $kP$ and the key exchange work.",
+  "steps": [
+   "Look at the two points. If they have the same $x$ and opposite $y$, the sum is the zero point $O$, and you are done. The line is then vertical and has no slope.",
+   "Find the slope $\\lambda$: through two points, or as the tangent if they are the same point.",
+   "Divide mod $p$ by multiplying with the inverse. There are no fractions here.",
+   "Get $x_3=\\lambda^2-x_1-x_2$, and then $y_3=\\lambda(x_1-x_3)-y_1$. The flip is already in the second formula.",
+   "Put the new point into the equation of the curve. This finds nearly all slips.",
+   "For $kP$ with a large $k$, double again and again and add the ones you need, just as with fast powers."
+  ],
+  "symbols": [
+   [
+    "$\\lambda$",
+    "Here a slope. In linear algebra it is an eigenvalue",
+    "Steps 2 to 4"
+   ],
+   [
+    "$a$",
+    "A fixed public number of the curve. In the key exchange $a$ is Alice's secret",
+    "The tangent in step 2"
+   ],
+   [
+    "$O$",
+    "The zero point, “at infinity”. It isn't $(0,0)$. Adding it changes nothing",
+    "Step 1"
+   ],
+   [
+    "$kP$",
+    "$P$ added to itself, $k$ copies in all. It isn't $k$ times the coordinates",
+    "Step 6"
+   ]
+  ],
+  "example": {
+   "q": "On $y^2=x^3+2x+2$ mod 17 lies $P=(5,1)$. Find $2P$. Real curves use primes with about 77 digits.",
+   "lines": [
+    [
+     "$\\lambda=\\frac{3\\cdot25+2}{2\\cdot1}=\\frac{77}2$",
+     "The tangent, because the point is added to itself."
+    ],
+    [
+     "$77\\equiv9,\\quad2^{-1}\\equiv9$",
+     "Reduced mod 17. And $2\\cdot9=18\\equiv1$, so 9 is the inverse of 2."
+    ],
+    [
+     "$\\lambda\\equiv9\\cdot9=81\\equiv13$",
+     "Dividing by 2 means multiplying by 9."
+    ],
+    [
+     "$x_3=13^2-5-5=159\\equiv6$",
+     "From the sum of the three solutions. $159-153=6$."
+    ],
+    [
+     "$y_3=13(5-6)-1=-14\\equiv3$",
+     "The point on the tangent, flipped. So $2P=(6,3)$."
+    ]
+   ],
+   "check": "On the curve: $3^2=9$, and $6^3+2\\cdot6+2=230=13\\cdot17+9$. Both sides are 9, so $(6,3)$ is on it."
+  },
+  "slip": "In step 4 people forget the flip and use $\\lambda(x_3-x_1)+y_1$. That point is also on the curve, so step 5 doesn't find it. Remember that three points on a line add up to $O$, so the sum is the flipped third point. In step 2 people use the formula for two points when they double, and get $\\frac00$.",
+  "which": {
+   "q": "Two small devices must agree on a secret over an open radio link. Each secret number may have only 32 bytes, and there is little computing power. The older exchange with powers mod a prime would need numbers of 384 bytes for the same safety. What can they use?",
+   "not": [
+    "diffie-hellman",
+    "rsa"
+   ],
+   "because": "Short numbers with the same safety are the sign for points on a curve. The plain exchange with powers mod a prime is the older one that needs 384 bytes, because faster attacks are known there. RSA needs numbers just as long."
+  },
+  "paper": [
+   "Which of the points $(1,2)$, $(2,1)$ and $(3,1)$ lie on $y^2=x^3+x+2$ mod 5?",
+   "On $y^2=x^3+2x+2$ mod 17 take $P=(5,1)$ and $2P=(6,3)$. Find $3P$, and check that it lies on the curve.",
+   "On $y^2=x^3+2x+2$ mod 17, $P=(5,1)$ has order 19. Alice's secret is 7 and Bob's is 8. Which multiple of $P$ is their common point? How many doublings and additions does Alice need for $7P$? What could a listener do on such a small curve, and why not on a real one?"
+  ]
+ },
+ "lattices": {
+  "when": "There is a grid made from whole number combinations of vectors, and a shortest step or a nearest grid point is wanted. Or there are linear equations mod q that are all slightly wrong. “Safe against quantum computers” points here too.",
+  "eq": [
+   "$\\{c_1b_1+\\dots+c_nb_n:\\ c_i\\text{ whole numbers}\\}$",
+   "$b\\equiv a\\cdot s+e\\pmod q$",
+   "$c\\equiv a\\cdot s+e+\\text{bit}\\cdot\\left\\lfloor\\frac q2\\right\\rfloor\\pmod q$"
+  ],
+  "say": "Hide a secret in many linear equations that are each a tiny bit wrong. Whoever has the secret sees only small errors, and everybody else sees noise.",
+  "reason": "Exact equations mod a prime are solved by elimination. Elimination multiplies equations and adds them, and the small errors are multiplied and added too. Soon they are as large as $q$, and nothing can be read. As a picture: all vectors that the exact equations could give form a grid, and the $b$ you see lie close to one grid point. Finding the nearest grid point seems hard in hundreds of dimensions, even for a quantum computer. This is a well tested belief, not a proof. With $s$ you subtract $a\\cdot s$, and only the small error is left.",
+  "steps": [
+   "Choose the modulus $q$ and a secret vector $s$. In the simple version here both sides already share $s$. For strangers, the owner of $s$ publishes many pairs $a$ and $a\\cdot s+e$. A sender adds up a random choice of these pairs. The sum is a new pair with an error that is still small, and the sender adds the bit to it without knowing $s$.",
+   "For each bit take a new random vector $a$ and a small random error $e$. If you used the same $a$ again, subtracting would cancel $a\\cdot s$.",
+   "Send $a$ and $c\\equiv a\\cdot s+e+\\text{bit}\\cdot\\lfloor\\frac q2\\rfloor$. A 1 is moved by half of $q$, as far as possible from a 0.",
+   "To read it, calculate $c-a\\cdot s$ mod $q$. That leaves the error, or the error plus half of $q$.",
+   "Round: nearer to 0 or to $q$ means bit 0, and nearer to $\\frac q2$ means bit 1. This is right as long as the error is smaller than about $\\frac q4$."
+  ],
+  "symbols": [
+   [
+    "$e$",
+    "A small random error. In RSA $e$ is the public exponent",
+    "Steps 2 to 5"
+   ],
+   [
+    "$a$",
+    "A public vector of random numbers. In Diffie-Hellman $a$ is a secret",
+    "Steps 2 to 4"
+   ],
+   [
+    "$s$",
+    "The secret vector, not a signature",
+    "Steps 1 and 4"
+   ],
+   [
+    "$q$",
+    "The public modulus. In RSA $q$ is a secret prime",
+    "In every step"
+   ],
+   [
+    "$b,b_i$",
+    "A single $b$ is the slightly wrong right side of an equation. The $b_i$ are the basis vectors of a grid",
+    "In the first two formulas"
+   ]
+  ],
+  "example": {
+   "q": "Take $q=23$. Sender and receiver already share the secret $s=(2,5)$, as in the simple version of step 1. Send the bit 1 with $a=(3,4)$ and error $e=1$. Then read it again. Real systems use vectors with hundreds of numbers.",
+   "lines": [
+    [
+     "$a\\cdot s=3\\cdot2+4\\cdot5=26\\equiv3$",
+     "The inner product, mod 23."
+    ],
+    [
+     "$3+1=4$",
+     "The small error is added. This is what hides $s$."
+    ],
+    [
+     "$c=4+1\\cdot11=15$",
+     "The bit is 1, so half of 23, rounded down, is added. Now $a=(3,4)$ and 15 are sent."
+    ],
+    [
+     "$c-a\\cdot s=15-3=12$",
+     "The receiver knows $s$ and subtracts the same 3."
+    ],
+    [
+     "$12\\approx11,\\ \\text{so the bit is }1$",
+     "12 is 1 away from 11, but 11 away from 23, which counts as 0 here."
+    ]
+   ],
+   "check": "With the bit 0, $c$ would be 4, and $4-3=1$ is close to 0. So both bits can be told apart, and the error 1 did no harm."
+  },
+  "slip": "In step 5 people forget that the numbers go in a circle: 22 is close to 0 mod 23, not far from it. Another slip is to think that larger errors are always better. If the error passes about $\\frac q4$, the owner of the key reads the wrong bit too.",
+  "which": {
+   "q": "Two governments share no secret yet and must agree on a key over an open line. It must stay secret for forty years, even if somebody records everything today and has a large quantum computer later. On what kind of hard problem should they build?",
+   "not": [
+    "diffie-hellman",
+    "elliptic-curves"
+   ],
+   "because": "The large quantum computer is the sign. It could find secret exponents, mod a prime and on elliptic curves alike, by an algorithm of Shor. For short vectors in grids and equations with small errors, no such algorithm is known."
+  },
+  "paper": [
+   "Which of the points $(5,5)$, $(4,1)$ and $(3,0)$ belong to the grid of $b_1=(2,1)$ and $b_2=(1,3)$?",
+   "Take $q=29$ and $s=(3,4)$. You receive $a=(5,2)$ with $c=9$, and $a=(1,6)$ with $c=26$. Half of $q$, rounded down, is 14. Which two bits were sent, and how large were the errors?",
+   "A grid has the basis $(7,3)$ and $(9,4)$, and another has the basis $(5,1)$ and $(9,3)$. Find the area of the basic cell for each, which is $|ad-bc|$ for a basis $(a,b)$ and $(c,d)$. Then find a basis of short vectors for each by subtracting multiples of one vector from the other. Why does subtracting not change the grid?"
+  ]
+ }
+}

@@ -1,0 +1,781 @@
+{
+ "real-numbers": {
+  "when": "A set of numbers has a ceiling, and you are asked for the lowest one, or whether one exists. Often no element of the set is the largest.",
+  "eq": [
+   "$a\\le s\\ \\text{ for every }a\\in A$",
+   "$\\forall\\varepsilon>0\\ \\ \\exists a\\in A:\\ a>s-\\varepsilon$",
+   "$s=\\sup A$"
+  ],
+  "say": "The least upper bound is a ceiling that you can't lower, not even a little, and every real set that has a ceiling has a lowest one.",
+  "reason": "You can build this number digit by digit. Take the largest whole number that some element of the set reaches, then the largest first decimal that some element reaches, and so on. The endless decimal $s$ is a ceiling, since an element above it would have won at some digit, and any lower number is passed by an element at some digit. The fractions have gaps because such a decimal need not repeat, as with $\\sqrt2$, and we call the numbers with no gaps the real numbers.",
+  "steps": [
+   "Check that the set has at least one element and some upper bound. Without both, there is no least upper bound among the real numbers.",
+   "Guess $s$ by looking at large elements, since you can prove only what you have named.",
+   "Show $a\\le s$ for every element at once. This says that $s$ is a ceiling.",
+   "Take any $\\varepsilon>0$ and find an element above $s-\\varepsilon$. This says that no lower ceiling works.",
+   "Look whether $s$ itself is in the set. Only then is it also the largest element."
+  ],
+  "symbols": [
+   [
+    "$\\varepsilon$",
+    "Any positive number, chosen by somebody else. Here it says how far you try to lower the ceiling. In limits it is the allowed distance.",
+    "The second half of the proof in step 4"
+   ],
+   [
+    "$\\sup A$",
+    "The least upper bound, short for supremum. The maximum has to be in the set, the supremum doesn't. The greatest lower bound is the same idea upside down: the highest floor.",
+    "The guess in step 2"
+   ],
+   [
+    "$A$",
+    "A set of numbers, not an area.",
+    "Everywhere"
+   ]
+  ],
+  "example": {
+   "q": "Let $A$ be the set of all numbers $\\frac{2n}{n+1}$ with $n=1,2,3,\\dots$. Find its least upper bound and prove it.",
+   "lines": [
+    [
+     "$\\dfrac{2n}{n+1}=2-\\dfrac2{n+1}$",
+     "Rewrote $2n$ as $2(n+1)-2$, to see how far each element is from 2."
+    ],
+    [
+     "$2-\\dfrac2{n+1}<2$",
+     "Something positive is subtracted. So 2 is an upper bound."
+    ],
+    [
+     "$2-\\dfrac2{n+1}>2-\\varepsilon\\ \\Leftrightarrow\\ \\dfrac2{n+1}<\\varepsilon$",
+     "Now let $\\varepsilon>0$ be any number. This is what an element above $2-\\varepsilon$ must satisfy."
+    ],
+    [
+     "$n+1>\\dfrac2\\varepsilon$",
+     "Both sides are positive, so turning them over turns the sign. Such an $n$ exists, since no real number is above all whole numbers."
+    ],
+    [
+     "$\\sup A=2$",
+     "It is a ceiling, and no lower number is one. No element equals 2, so there is no largest element."
+    ]
+   ],
+   "check": "Take $\\varepsilon=0.01$. Then $n=200$ gives $\\frac{400}{201}\\approx1.99005$, which is above $1.99$."
+  },
+  "slip": "Stopping after step 3. The number 5 also passes step 3 in the example, but it isn't the least. To notice it, ask what your proof says against a ceiling that is a bit lower.",
+  "which": {
+   "q": "A machine prints fractions one after another, in no order that you can see. All of them are below 4. Prove that there is a smallest real number that none of them goes above.",
+   "not": [
+    "sequence-limits",
+    "cauchy-sequences"
+   ],
+   "because": "You know only a set with a ceiling, and you want the lowest ceiling. The printed list need not rise or settle down, so there may be no limit to find or to prove."
+  },
+  "paper": [
+   "Find the least upper bound and the greatest lower bound of the numbers $\\frac{(-1)^n}n$ with $n=1,2,3,\\dots$, and prove both.",
+   "$A$ and $B$ are sets of real numbers, not empty and bounded above. $C$ is the set of all sums $a+b$ with $a$ in $A$ and $b$ in $B$. Prove that $\\sup C=\\sup A+\\sup B$.",
+   "Prove that between any two different real numbers there is a fraction."
+  ]
+ },
+ "sequence-limits": {
+  "when": "You are given the rule of a sequence and a number, and must prove that the sequence goes to it. The words “for every $\\varepsilon$” or “from some place on” are the sign.",
+  "eq": [
+   "$\\forall\\varepsilon>0\\ \\ \\exists N\\ \\ \\forall n\\ge N:\\ |a_n-L|<\\varepsilon$"
+  ],
+  "say": "However small a distance you name, from some place on all terms are closer to the limit than that.",
+  "reason": "“Gets close” is too vague to prove, since 0.9, 0.99, 0.999 also gets closer to 5. So the definition lets a doubter name any distance $\\varepsilon$, and you must name a place after which all terms are within it. This allows only one limit. If $L$ and $M$ were two, take $\\varepsilon$ as half the distance between them: late terms would be within $\\varepsilon$ of both, and then $L$ and $M$ would be less than $2\\varepsilon$ apart, which is their own distance.",
+  "steps": [
+   "Find $L$ first, for example by dividing above and below by the highest power. The definition can test a limit, but it doesn't find one.",
+   "Write down $|a_n-L|$ and simplify it. This distance is the only thing that must become small.",
+   "Replace it by something larger but simple, such as $\\frac Cn$. If the larger thing is below $\\varepsilon$, so is the distance.",
+   "Solve $\\frac Cn<\\varepsilon$ for $n$. That tells you which $N$ to choose.",
+   "Write the proof forward: let $\\varepsilon>0$, choose this $N$, take any $n\\ge N$, and conclude. The search went backward, but a proof must start with what is given."
+  ],
+  "symbols": [
+   [
+    "$\\varepsilon$",
+    "The distance the doubter allows. It comes first, and you don't choose it.",
+    "The start of the proof in step 5"
+   ],
+   [
+    "$N$",
+    "A place in the list. You choose it after you know $\\varepsilon$, so it may depend on $\\varepsilon$, but not on $n$.",
+    "Solving in step 4"
+   ],
+   [
+    "$n$",
+    "Any place from $N$ on. You don't choose it either.",
+    "The end of the proof in step 5"
+   ],
+   [
+    "$|a_n-L|$",
+    "The distance between a term and the limit. In $\\varepsilon$-$\\delta$ proofs for functions $|f(x)-L|$ plays this part.",
+    "Simplifying in step 2"
+   ]
+  ],
+  "example": {
+   "q": "Prove that $a_n=\\dfrac{3n+1}{2n+5}$ goes to $\\dfrac32$.",
+   "lines": [
+    [
+     "$\\left|\\dfrac{3n+1}{2n+5}-\\dfrac32\\right|=\\left|\\dfrac{2(3n+1)-3(2n+5)}{2(2n+5)}\\right|$",
+     "The distance to the limit, over one denominator."
+    ],
+    [
+     "$=\\dfrac{13}{4n+10}$",
+     "The top is $2-15=-13$, and the bars take away the sign."
+    ],
+    [
+     "$<\\dfrac{13}{4n}$",
+     "A smaller denominator makes a positive fraction larger. This is allowed, because we need only an upper bound."
+    ],
+    [
+     "$\\dfrac{13}{4n}<\\varepsilon\\ \\Leftrightarrow\\ n>\\dfrac{13}{4\\varepsilon}$",
+     "What the simple bound asks of $n$."
+    ],
+    [
+     "$N>\\dfrac{13}{4\\varepsilon}$",
+     "Let $\\varepsilon>0$ and choose such a whole number $N$. Then every $n\\ge N$ has $|a_n-\\frac32|<\\frac{13}{4n}<\\varepsilon$, and that is the proof."
+    ]
+   ],
+   "check": "Take $\\varepsilon=0.01$. The rule asks for $N>325$, and for $n=326$ the distance is $\\frac{13}{1314}\\approx0.0099$."
+  },
+  "slip": "In step 3, replacing the distance by something smaller, because it looks simpler. That something smaller is below $\\varepsilon$ says nothing about the distance. Read your chain aloud: every sign must be $\\le$, $<$ or $=$ in the same direction.",
+  "which": {
+   "q": "Show that $\\sqrt{n+1}-\\sqrt n$ comes as close to 0 as anybody wants, and stays there from some place on.",
+   "not": [
+    "cauchy-sequences",
+    "series-proofs"
+   ],
+   "because": "The number to reach, 0, is named, so you can measure the distance to it. Cauchy sequences are for when you don't know the limit, and nothing is added up here."
+  },
+  "paper": [
+   "Prove from the definition that $\\frac{5n-2}n$ goes to 5.",
+   "$a_n$ goes to $a$ and $b_n$ goes to $b$. Prove that $a_nb_n$ goes to $ab$.",
+   "$a_n$ goes to 0. Prove that the averages $\\frac{a_1+a_2+\\dots+a_n}n$ go to 0 too."
+  ]
+ },
+ "cauchy-sequences": {
+  "when": "You must show that a sequence converges, but nobody tells you the limit. Often each term is made from the one before.",
+  "eq": [
+   "$a_n\\le a_{n+1}\\le M\\ \\Rightarrow\\ (a_n)\\text{ converges}$",
+   "$\\forall\\varepsilon>0\\ \\exists N\\ \\forall m,n\\ge N:\\ |a_m-a_n|<\\varepsilon$"
+  ],
+  "say": "A sequence that rises but stays under a ceiling converges, and so does any sequence whose late terms are all close to each other.",
+  "reason": "Take a rising sequence with a ceiling, and let $s$ be its least upper bound. Since $s-\\varepsilon$ is no upper bound, some term $a_N$ is above it, and all later terms lie between $a_N$ and $s$, so they are within $\\varepsilon$ of $s$. A Cauchy sequence need not rise, but it is bounded, and every bounded sequence has a part that never falls or never rises. (Are there endlessly many terms that no later term passes? Take those. If not, you can always climb on to a larger one.) So this part has a limit. The late terms are all close to that part, so they go to the same limit.",
+  "steps": [
+   "Work out the first few terms. They show whether the sequence rises, falls or jumps.",
+   "Prove a bound, often by induction: if one term is below the ceiling, so is the next.",
+   "Prove that it always rises, or always falls, by comparing $a_{n+1}$ with $a_n$.",
+   "Now you may say that a limit $L$ exists. Not earlier, because everything after this uses it.",
+   "Take the limit on both sides of the rule and solve for $L$. Throw out solutions that the terms can't reach.",
+   "If it jumps up and down, show instead that $|a_m-a_n|$ gets small, for example because the steps shrink by a fixed factor."
+  ],
+  "symbols": [
+   [
+    "$m,n$",
+    "Two places, independent of each other, both late. They need not be neighbors.",
+    "Step 6"
+   ],
+   [
+    "$M$",
+    "A ceiling. Any will do, so it need not be the limit.",
+    "The bound in step 2"
+   ],
+   [
+    "$L$",
+    "The limit. Until step 4 it is only a hope and may not be used.",
+    "Solving in step 5"
+   ],
+   [
+    "$a_{n+1}$",
+    "The next term. It isn't $a_n+1$.",
+    "Comparing in step 3"
+   ]
+  ],
+  "example": {
+   "q": "$a_1=1$ and $a_{n+1}=\\sqrt{2+a_n}$. Prove that the sequence converges, and find its limit.",
+   "lines": [
+    [
+     "$1,\\ 1.732,\\ 1.932,\\ 1.983,\\ \\dots$",
+     "The first terms seem to rise and stay below 2. This is only a guess."
+    ],
+    [
+     "$a_n\\le2\\ \\Rightarrow\\ a_{n+1}\\le\\sqrt{2+2}=2$",
+     "The first term is below 2, and this step carries it on to all terms. All are positive too."
+    ],
+    [
+     "$a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)\\ge0$",
+     "Both factors are at least 0. The terms are positive, so a larger square means a larger term, and the sequence rises."
+    ],
+    [
+     "$a_n\\to L$",
+     "It rises and has a ceiling, so a limit exists. Only now may we use it."
+    ],
+    [
+     "$L^2=2+L$",
+     "Both sides of $a_{n+1}^2=2+a_n$ go to a limit, and $a_{n+1}$ goes to the same $L$ as $a_n$."
+    ],
+    [
+     "$(L-2)(L+1)=0,\\quad L=2$",
+     "All terms are at least 1, so $L=-1$ is impossible."
+    ]
+   ],
+   "check": "The terms 1.732, 1.932, 1.983 do come close to 2, and $\\sqrt{2+2}=2$ stays where it is."
+  },
+  "slip": "Doing step 5 before steps 2 and 3. For $a_1=1$ and $a_{n+1}=2a_n+1$ the equation $L=2L+1$ gives $L=-1$, but the terms 1, 3, 7, 15 grow without bound. If you wrote $L$, look for the sentence that says why it exists.",
+  "which": {
+   "q": "$a_1=3$ and $a_{n+1}=\\frac12\\left(a_n+\\frac5{a_n}\\right)$. Show that these numbers settle down, before you say where.",
+   "not": [
+    "sequence-limits",
+    "series-proofs"
+   ],
+   "because": "Each term comes from the one before, and no limit is given, so you can't measure the distance to it. It isn't a sum of given terms either, so there are no terms to compare."
+  },
+  "paper": [
+   "$a_1=1$ and $a_{n+1}=1+\\frac{a_n}2$. Prove that the sequence rises and stays below 2, and find its limit.",
+   "Prove from the definition that every Cauchy sequence is bounded.",
+   "A sequence has $|a_{n+1}-a_n|\\le2^{-n}$ for all $n$. Prove that it is a Cauchy sequence. Then find a sequence whose steps go to 0 but that isn't one."
+  ]
+ },
+ "series-proofs": {
+  "when": "You must prove that an endless sum has a value, or prove one of the tests itself. Sums with changing signs and changes of the order belong here too.",
+  "eq": [
+   "$\\displaystyle\\sum_{n=1}^\\infty a_n=\\lim_{N\\to\\infty}\\sum_{n=1}^N a_n$",
+   "$|a_n|\\le b_n\\ \\text{and}\\ \\sum b_n\\text{ converges}\\ \\Rightarrow\\ \\sum a_n\\text{ converges}$"
+  ],
+  "say": "If the sizes of the terms stay below the terms of a sum that converges, then your sum converges too.",
+  "reason": "Take a late piece of the sum, from place $m+1$ to place $n$. Its size is at most the sum of the sizes, and so at most $b_{m+1}+\\dots+b_n$. Since $\\sum b_n$ converges, such late pieces are as small as you like. So the partial sums of $\\sum a_n$ are a Cauchy sequence, and that converges, although we never learned to what.",
+  "steps": [
+   "Look whether the terms go to 0. If not, the partial sums keep taking steps and can't settle, and you are done.",
+   "Look at the sizes $|a_n|$. This removes the signs, so the partial sums can only rise.",
+   "Find a sum you know that is larger term by term, such as a geometric one $C\\,r^n$ with $0<r<1$. Its value is known, so it is a ceiling.",
+   "Conclude: the partial sums of the sizes rise and have a ceiling, so they converge, and then the sum with its signs does too.",
+   "If the sizes add up to infinity, use the signs: if plus and minus take turns and the sizes always fall, down to 0, the partial sums are caught in smaller and smaller intervals."
+  ],
+  "symbols": [
+   [
+    "$a_n$",
+    "One term of the sum. The partial sums are another sequence, $s_N=a_1+\\dots+a_N$. Convergence of the series is about $s_N$.",
+    "The first look in step 1"
+   ],
+   [
+    "$\\sum^\\infty$",
+    "A limit of partial sums. Nobody adds endlessly many numbers.",
+    "The conclusion in step 4"
+   ],
+   [
+    "$r$",
+    "One fixed number below 1 that works for all late terms.",
+    "The comparison in step 3"
+   ],
+   [
+    "$N$",
+    "Here the place where you stop adding. In a limit proof it is the place from which on something holds.",
+    "The definition"
+   ]
+  ],
+  "example": {
+   "q": "Prove that $\\displaystyle\\sum_{n=1}^\\infty\\frac n{3^n}$ converges.",
+   "lines": [
+    [
+     "$\\dfrac{a_{n+1}}{a_n}=\\dfrac{n+1}{3n}$",
+     "Compared neighbors with $a_n=\\frac n{3^n}$. The powers of 3 cancel except for one."
+    ],
+    [
+     "$\\dfrac{n+1}{3n}\\le\\dfrac23$",
+     "Because $n+1\\le2n$ for every $n\\ge1$. The number $\\frac23$ is fixed and below 1."
+    ],
+    [
+     "$a_n\\le\\dfrac13\\left(\\dfrac23\\right)^{n-1}$",
+     "Started at $a_1=\\frac13$ and used the last line $n-1$ times."
+    ],
+    [
+     "$a_1+\\dots+a_N\\le\\dfrac13\\cdot\\dfrac1{1-\\frac23}=1$",
+     "The geometric sum is the ceiling."
+    ],
+    [
+     "$\\sum a_n$ converges",
+     "All terms are positive, so the partial sums rise, and they never pass 1."
+    ]
+   ],
+   "check": "The partial sums are $0.333,\\ 0.556,\\ 0.667,\\ 0.716,\\ \\dots$. They rise and stay below 1. In fact they go to $\\frac34$."
+  },
+  "slip": "In step 3, being content that each ratio of neighbors is below 1. For $\\frac1n$ the ratios $\\frac n{n+1}$ are all below 1, but the sum is infinite. Ask for one fixed number $r<1$ that all late ratios stay below.",
+  "which": {
+   "q": "Does $\\dfrac{\\cos1}2+\\dfrac{\\cos2}4+\\dfrac{\\cos3}8+\\dfrac{\\cos4}{16}+\\dots$ have a value?",
+   "not": [
+    "sequence-limits",
+    "uniform-convergence"
+   ],
+   "because": "Endlessly many given numbers are added, and none is larger in size than $\\frac12,\\frac14,\\frac18,\\dots$. That the terms go to 0 is too little. Uniform convergence is about functions of $x$, and here there is no $x$."
+  },
+  "paper": [
+   "Write $\\frac1{n(n+1)}$ as a difference of two fractions, and prove from the definition that $\\sum_{n=1}^\\infty\\frac1{n(n+1)}=1$.",
+   "Prove: if $\\sum a_n$ converges, then $a_n$ goes to 0. Give an example that shows that the reverse is false.",
+   "The numbers $a_1\\ge a_2\\ge a_3\\ge\\dots$ go to 0. Prove that $a_1-a_2+a_3-a_4+\\dots$ converges."
+  ]
+ },
+ "open-closed": {
+  "when": "The question is about a set and its edge: does every point have room around it, do limits stay inside, is it compact? It is often hidden in the words “on a closed interval”.",
+  "eq": [
+   "$U\\text{ open}:\\ \\forall x\\in U\\ \\exists r>0:\\ (x-r,x+r)\\subset U$",
+   "$F\\text{ closed}\\ \\Leftrightarrow\\ \\mathbb R\\setminus F\\text{ open}$",
+   "$K\\subset\\mathbb R\\text{ compact}\\ \\Leftrightarrow\\ K\\text{ closed and bounded}$"
+  ],
+  "say": "In an open set every point has a little room around it, and a closed set keeps the limits of all its sequences.",
+  "reason": "Suppose the outside of $F$ is open, and points of $F$ go to $x$. If $x$ were outside, a small interval around it would contain no point of $F$, but late terms must lie in it. So $x$ is in $F$. The other way around, if the outside isn't open at $x$, points of $F$ lie as close to $x$ as you like, and their limit $x$ is missing in $F$. If $F$ is closed and bounded, every sequence in it has a part that converges, as you know from bounded sequences, and the limit stays in $F$. That is what compact gives you: you can always pick a part that converges inside the set.",
+  "steps": [
+   "Find the edge points of the set. Everything is decided there.",
+   "For open: take any point $x$ of the set and name an $r$ that fits. It may be small when $x$ is near the edge.",
+   "For closed: take any sequence in the set that converges, and show that its limit is in the set. Or show that the outside is open.",
+   "For not open or not closed, one bad point or one bad sequence is enough, because the definitions say “every”.",
+   "For compact in the real numbers, check closed and bounded. Both are needed: one keeps limits in, the other keeps sequences from running away."
+  ],
+  "symbols": [
+   [
+    "$(a,b)$",
+    "Here an interval without its ends, not a point in the plane.",
+    "Room around a point in step 2"
+   ],
+   [
+    "$r$",
+    "The room around one point. It depends on $x$, so choose $x$ first.",
+    "Naming the room in step 2"
+   ],
+   [
+    "$\\mathbb R\\setminus F$",
+    "All real numbers that aren't in $F$. It isn't a division.",
+    "The outside in step 3"
+   ],
+   [
+    "$\\subset$",
+    "Is a part of. The sign $\\in$ is for a single element.",
+    "The definitions"
+   ]
+  ],
+  "example": {
+   "q": "Let $K$ be the set of the numbers $1,\\frac12,\\frac13,\\frac14,\\dots$ together with 0. Prove that $K$ is compact.",
+   "lines": [
+    [
+     "$0\\le x\\le1$ for all $x\\in K$",
+     "So the set is bounded."
+    ],
+    [
+     "$\\mathbb R\\setminus K=(-\\infty,0)\\cup(1,\\infty)\\cup\\left(\\tfrac12,1\\right)\\cup\\left(\\tfrac13,\\tfrac12\\right)\\cup\\dots$",
+     "The outside: all negative numbers, all above 1, and the gaps between neighbors."
+    ],
+    [
+     "This union is open",
+     "Each interval is open, and a point in the union keeps the room it has in its own interval."
+    ],
+    [
+     "$K$ is closed",
+     "Its outside is open."
+    ],
+    [
+     "$K$ is compact",
+     "It is a set of real numbers, closed and bounded."
+    ]
+   ],
+   "check": "Take away the 0. Then $\\frac1n$ is a sequence in the set, and its limit is missing, so it is no longer closed. The 0 is what the proof needed: without it the outside isn't open at 0."
+  },
+  "slip": "In step 4, concluding “not open, so closed”. These words aren't opposites: $[0,1)$ is neither, and all of $\\mathbb R$ is both. If you didn't test closed by itself, you don't know it yet.",
+  "which": {
+   "q": "Take the numbers $\\frac12,\\frac13,\\frac14,\\dots$ out of $[0,1]$. A list of points from what is left converges. Must its limit be in what is left?",
+   "not": [
+    "sequence-limits",
+    "cauchy-sequences"
+   ],
+   "because": "The convergence is given. The question is whether a set keeps the limits of its lists, so it is about the set. The other two are about whether one list converges, and to what."
+  },
+  "paper": [
+   "Say for each of $(0,3)$, $[2,\\infty)$, $\\{5\\}$ and $\\mathbb R$ whether it is open, closed and compact, with a reason.",
+   "Prove that any union of open sets is open, and that two open sets have an open intersection. Then find infinitely many open sets whose intersection isn't open.",
+   "$K$ is a compact set of real numbers and isn't empty. Prove that it has a largest element."
+  ]
+ },
+ "continuity-proofs": {
+  "when": "A continuous function lives on a closed interval, and you must show that some value is taken, that a highest value exists, or that an equation has a solution. You aren't asked to find it.",
+  "eq": [
+   "$f(a)<0<f(b)\\ \\Rightarrow\\ \\exists c\\in(a,b):\\ f(c)=0$",
+   "$\\exists p\\in[a,b]\\ \\ \\forall x\\in[a,b]:\\ f(x)\\le f(p)$"
+  ],
+  "say": "A continuous function on a closed interval can't skip a value, and it reaches a highest one.",
+  "reason": "Let $f(a)<0<f(b)$, and let $c$ be the least upper bound of all $x$ in $[a,b]$ with $f(x)\\le0$. Such points come as close to $c$ as you like, so by continuity $f(c)\\le0$, and $c$ isn't $b$. All points between $c$ and $b$ have $f>0$, so by continuity $f(c)\\ge0$ as well. Only $f(c)=0$ is left. For the highest value, take points where $f$ climbs as high as it can: a part of them converges to some $p$ in $[a,b]$, their heights go to $f(p)$, and so this height is finite and is reached.",
+  "steps": [
+   "Check that $f$ is continuous on all of the interval and that both ends belong to it. The theorems fail without this.",
+   "Turn the claim into “something is 0”: for $f(x)=g(x)$ look at $h=f-g$. The difference of continuous functions is continuous.",
+   "Work out the sign of $h$ at both ends. If one is negative and one positive, there is a zero between them.",
+   "If you need a highest or lowest value, use that the interval is closed and bounded. Then the value is reached, not only approached.",
+   "If the question says “exactly one”, show separately that there can't be two, for example because the function only rises."
+  ],
+  "symbols": [
+   [
+    "$c$",
+    "A place whose existence is promised. You don't choose it and often can't name it.",
+    "The zero in step 3"
+   ],
+   [
+    "$f(c)$",
+    "The value at that place, a height. Don't mix it up with the place.",
+    "The zero in step 3"
+   ],
+   [
+    "$\\delta$",
+    "How near $x$ must be to a point. For continuity it may depend on the point. For uniform continuity one $\\delta$ serves all points.",
+    "Proofs from the definition"
+   ]
+  ],
+  "example": {
+   "q": "$f$ is continuous on $[0,1]$, and all its values lie in $[0,1]$. Prove that some $c$ has $f(c)=c$.",
+   "lines": [
+    [
+     "$g(x)=f(x)-x$",
+     "$f(c)=c$ is the same as $g(c)=0$, and for zeros we have a theorem."
+    ],
+    [
+     "$g$ is continuous on $[0,1]$",
+     "It is a difference of two continuous functions."
+    ],
+    [
+     "$g(0)=f(0)\\ge0$",
+     "All values of $f$ are at least 0."
+    ],
+    [
+     "$g(1)=f(1)-1\\le0$",
+     "All values of $f$ are at most 1."
+    ],
+    [
+     "$g(c)=0$ for some $c$",
+     "If $g$ is 0 at an end, that end is $c$. If not, the signs differ, and there is a zero in between."
+    ],
+    [
+     "$f(c)=c$",
+     "Put back what $g$ is."
+    ]
+   ],
+   "check": "Try $f(x)=\\cos x$, whose values on $[0,1]$ lie between 0.54 and 1. There $c\\approx0.739$, and $\\cos0.739\\approx0.739$."
+  },
+  "slip": "Skipping step 1. $f(x)=\\frac1x$ has $f(-1)=-1$ and $f(1)=1$, but it is never 0, because it isn't defined at 0. Before using signs, look for a hole or a jump between the ends.",
+  "which": {
+   "q": "A hiker walks up a mountain path from noon to six, and the next day walks down the same path from noon to six. Show that there is a spot on the path where the hiker is at the same time of day on both days.",
+   "not": [
+    "mean-value",
+    "real-numbers"
+   ],
+   "because": "The place on the path changes without jumps, and you want a moment when two places are equal. The mean value theorem is about speed, which isn't asked. There is no set whose ceiling you want."
+  },
+  "paper": [
+   "Prove that $x^3+x=1$ has a solution between 0 and 1, and that it is the only one there.",
+   "$f$ is continuous on $[a,b]$ and $f(x)>0$ everywhere. Prove that there is a number $m>0$ with $f(x)\\ge m$ for all $x$. Then show with an example that this can fail on $(0,1)$.",
+   "Prove that $x^2$ is uniformly continuous on $[0,5]$, but not on all of $\\mathbb R$."
+  ]
+ },
+ "mean-value": {
+  "when": "You know something about a derivative and want to say something about the function, or the other way around. Words such as average rate, or a bound for a difference of two values, are the sign.",
+  "eq": [
+   "$f'(c)=\\dfrac{f(b)-f(a)}{b-a}\\ \\text{ for some }c\\in(a,b)$",
+   "$|f'|\\le M\\ \\Rightarrow\\ |f(b)-f(a)|\\le M\\,|b-a|$"
+  ],
+  "say": "If a graph has no jumps and has a slope everywhere between its two ends, then somewhere in between the slope is exactly the average slope.",
+  "reason": "Subtract from $f$ the straight line through the two ends of its graph, and call the rest $g$. Then $g$ is 0 at both ends and has a highest and a lowest value. If both are 0, $g$ is 0 everywhere, and every point inside will do. If not, one of them is reached inside, and there the slope of $g$ is 0, because it can't still go up on one side or down on the other. So there the slope of $f$ is the slope of the line.",
+  "steps": [
+   "Check that $f$ is continuous on $[a,b]$ and has a derivative everywhere in $(a,b)$. One corner is enough to spoil it.",
+   "Write the theorem for the two points you care about. They may be any two points of the interval, and that is its power.",
+   "Put in what you know about $f'$. Since you don't know $c$, use only what is true at every point.",
+   "Multiply by $b-a$ to get a statement about the difference $f(b)-f(a)$.",
+   "If the two points were arbitrary, say that it holds for all pairs. So you go from slopes to the whole function."
+  ],
+  "symbols": [
+   [
+    "$c$",
+    "A place the theorem promises. It changes when $a$ or $b$ changes, and you don't get to choose it.",
+    "Using $f'$ in step 3"
+   ],
+   [
+    "$f'(c)$",
+    "The slope at one moment. The fraction on the other side is the average over the whole way.",
+    "The theorem in step 2"
+   ],
+   [
+    "$[a,b]$ and $(a,b)$",
+    "With and without the ends. $f$ must be continuous at the ends too, but needs no derivative there.",
+    "The check in step 1"
+   ],
+   [
+    "$M$",
+    "A bound for the size of the slope, valid at every point.",
+    "The bound in step 3"
+   ]
+  ],
+  "example": {
+   "q": "Prove that $|\\sin x-\\sin y|\\le|x-y|$ for all real $x$ and $y$.",
+   "lines": [
+    [
+     "$x<y$",
+     "If $x=y$, both sides are 0. Otherwise swap the names if needed, because neither side changes."
+    ],
+    [
+     "$\\dfrac{\\sin y-\\sin x}{y-x}=\\cos c$",
+     "$\\sin$ is continuous and has a derivative everywhere, so there is such a $c$ between $x$ and $y$."
+    ],
+    [
+     "$|\\cos c|\\le1$",
+     "We don't know $c$, but this holds at every point."
+    ],
+    [
+     "$|\\sin y-\\sin x|=|\\cos c|\\,|y-x|\\le|y-x|$",
+     "Multiplied by $y-x$ and used the last line. That is the claim."
+    ]
+   ],
+   "check": "With $x=0$ and $y=1$ it says $0.841\\le1$. With points close together the two sides are almost equal near 0, where the slope of $\\sin$ is 1."
+  },
+  "slip": "Skipping step 1. $f(x)=|x|$ on $[-1,1]$ has the average slope 0, but its slope is only ever $1$ or $-1$, because at 0 there is a corner. Look for corners and jumps between $a$ and $b$ first.",
+  "which": {
+   "q": "At one o'clock it is 4 degrees and at three o'clock 10 degrees. The temperature has a derivative at every moment, and that is all you know. Must there be a moment when it rises by exactly 3 degrees an hour?",
+   "not": [
+    "continuity-proofs",
+    "riemann-integral"
+   ],
+   "because": "An average rate is compared with the rate at one moment. The theorem about values in between speaks of the temperature, and you don't know that its derivative is continuous. For the same reason you can't be sure that the derivative has an integral."
+  },
+  "paper": [
+   "Find the $c$ that the theorem promises for $f(x)=x^3$ on $[0,3]$.",
+   "$f'(x)>0$ for every $x$ in an interval. Prove that $f$ rises there.",
+   "Prove with the mean value theorem that $e^x\\ge1+x$ for all real $x$. Look at $x>0$ and $x<0$ separately."
+  ]
+ },
+ "riemann-integral": {
+  "when": "You must show that an area under a graph exists, or work it out from sums, not from an antiderivative. The words partition, lower sum and upper sum are the sign.",
+  "eq": [
+   "$L(f,P)=\\sum m_i\\,\\Delta x_i,\\quad U(f,P)=\\sum M_i\\,\\Delta x_i$",
+   "$\\forall\\varepsilon>0\\ \\exists P:\\ U(f,P)-L(f,P)<\\varepsilon$",
+   "$\\dfrac{d}{dx}\\displaystyle\\int_a^x f(t)\\,dt=f(x)\\ \\text{ for continuous }f$"
+  ],
+  "say": "An area exists when sums from below and sums from above can be brought as close together as you like.",
+  "reason": "Take any lower sum and any upper sum, and use the cuts of both. Extra cuts can only raise a lower sum and lower an upper one, so every lower sum is at most every upper sum. So the lower sums have a least upper bound, and it is at most the greatest lower bound of the upper sums. If the gap $U-L$ can be made smaller than every $\\varepsilon$, there is no room between these two numbers, and the area is this one number.",
+  "steps": [
+   "Check that $f$ is bounded on $[a,b]$. Otherwise some lower or upper sum isn't a number.",
+   "Choose the cuts $P$. Pieces of equal width are simplest, and you can add special cuts near a jump.",
+   "On each piece find the lowest and the highest height, really on this piece. If $f$ rises, they are at the left and the right end.",
+   "Work out $U-L$. Each piece gives its width times how much $f$ varies there, so this measures what isn't known yet.",
+   "Show that a good choice of cuts makes it smaller than $\\varepsilon$. Then the integral exists.",
+   "Find the one number that lies between all lower and all upper sums. That is the integral."
+  ],
+  "symbols": [
+   [
+    "$P$",
+    "The list of cuts, not a point.",
+    "Choosing cuts in step 2"
+   ],
+   [
+    "$m_i,M_i$",
+    "The greatest lower and the least upper bound of $f$ on piece $i$. $m$ isn't a slope here.",
+    "The heights in step 3"
+   ],
+   [
+    "$\\Delta x_i$",
+    "The width of piece $i$, a real number. The $dx$ in $\\int f\\,dx$ only reminds you of it.",
+    "The sums in step 4"
+   ],
+   [
+    "$t$",
+    "The variable that runs inside the integral when $x$ is already its end. If $x$ moves on by a small $h$, the area grows by $h$ times a height of $f$ near $x$. That is why the derivative is $f(x)$.",
+    "The last formula above"
+   ]
+  ],
+  "example": {
+   "q": "Show from sums that $f(x)=x^2$ has an integral on $[0,1]$, and find it.",
+   "lines": [
+    [
+     "$m_i=\\left(\\dfrac{i-1}n\\right)^2,\\quad M_i=\\left(\\dfrac in\\right)^2$",
+     "Cut into $n$ equal pieces. $f$ rises on $[0,1]$, so the lowest and highest heights are at the ends of each piece."
+    ],
+    [
+     "$U-L=\\dfrac1n\\sum_{i=1}^n(M_i-m_i)=\\dfrac1n(1-0)$",
+     "All heights in the middle cancel, because the highest of one piece is the lowest of the next."
+    ],
+    [
+     "$\\dfrac1n<\\varepsilon$",
+     "True for large $n$. So the integral exists."
+    ],
+    [
+     "$U=\\dfrac1{n^3}\\sum_{i=1}^n i^2=\\dfrac{(n+1)(2n+1)}{6n^2}$",
+     "Used $1^2+\\dots+n^2=\\frac{n(n+1)(2n+1)}6$."
+    ],
+    [
+     "$\\displaystyle\\int_0^1x^2\\,dx=\\dfrac13$",
+     "The upper sums go to $\\frac26=\\frac13$, and so do the lower sums, since the gap goes to 0. Only one number lies between them."
+    ]
+   ],
+   "check": "With $n=10$ the lower sum is $0.285$ and the upper sum $0.385$, and $\\frac13$ lies between them."
+  },
+  "slip": "In step 3, taking the left end as the lowest height without looking. For $x^2$ on $[-1,1]$ with one piece both ends give 1, but the lowest height is 0, in the middle. Ask first where $f$ rises and where it falls.",
+  "which": {
+   "q": "$f(x)=5$ at $x=\\frac12$ and $f(x)=0$ everywhere else on $[0,1]$. Has the area under this graph a value, and which?",
+   "not": [
+    "continuity-proofs",
+    "mean-value"
+   ],
+   "because": "The question is whether an area exists, and you can catch it between sums with one very thin piece around $\\frac12$. The other two theorems need a continuous function, and this one jumps."
+  },
+  "paper": [
+   "Work out the lower and the upper sum of $f(x)=\\frac1x$ on $[1,3]$ with 4 equal pieces.",
+   "$f$ never falls on $[a,b]$. Prove that it has a Riemann integral there, even if it has jumps.",
+   "$f$ is continuous on $[a,b]$, $f(x)\\ge0$ everywhere, and $\\int_a^bf(x)\\,dx=0$. Prove that $f$ is 0 everywhere."
+  ]
+ },
+ "uniform-convergence": {
+  "when": "There is a whole sequence or series of functions of $x$, and you ask what its limit keeps: being continuous, or its integral. Or you want to swap a limit with a sum or an integral.",
+  "eq": [
+   "$\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall x:\\ |f_n(x)-f(x)|<\\varepsilon$",
+   "$|g_n(x)|\\le M_n\\text{ for all }x,\\ \\sum M_n\\text{ converges}\\ \\Rightarrow\\ \\sum g_n\\text{ converges uniformly}$"
+  ],
+  "say": "From some place on, the whole graph of every function lies in a thin band around the limit.",
+  "reason": "Why is a uniform limit $f$ of continuous functions continuous at $c$? Choose one $n$ for which the graph of $f_n$ is within $\\frac\\varepsilon3$ of $f$ everywhere. $f_n$ is continuous, so near $c$ it changes by less than $\\frac\\varepsilon3$. Go from $f(x)$ to $f_n(x)$, then to $f_n(c)$, then to $f(c)$: three small steps, together less than $\\varepsilon$. This needs the same $n$ to serve $x$ and $c$, and that is what uniform promises.",
+  "steps": [
+   "Hold $x$ still and find the limit $f(x)$ for each $x$. There is nothing to compare with before you know it.",
+   "Write the distance $|f_n(x)-f(x)|$.",
+   "Now let $x$ run, and find the largest distance over all $x$, or something that is larger for all $x$ at once. If no distance is the largest, take their least upper bound. The result has no $x$ in it.",
+   "See whether this goes to 0 as $n$ grows. If the largest distance does, it is uniform. If not, it isn't, even if every single $x$ behaves well.",
+   "For a series, bound the size of each term by a number $M_n$ without $x$. If the $M_n$ have a finite sum, the convergence is uniform, because what is missing after place $n$ is at most $M_{n+1}+M_{n+2}+\\dots$, for all $x$ at once."
+  ],
+  "symbols": [
+   [
+    "$x$",
+    "First held still, then free to run over the whole set. This change is the whole point.",
+    "Steps 1 and 3"
+   ],
+   [
+    "$N$",
+    "The place from which on it holds. Here it may depend on $\\varepsilon$ only, not on $x$.",
+    "The definition"
+   ],
+   [
+    "$n$",
+    "Which function of the sequence. It isn't a power, unless the rule says so.",
+    "The distance in step 2"
+   ],
+   [
+    "$M_n$",
+    "One number for each term $g_n$ of a series of functions. It is at least $|g_n(x)|$ for every $x$, so it has no $x$ in it.",
+    "Series in step 5"
+   ]
+  ],
+  "example": {
+   "q": "Does $f_n(x)=\\dfrac x{1+n^2x^2}$ converge uniformly on all of $\\mathbb R$?",
+   "lines": [
+    [
+     "$f_n(x)\\to0$ for each $x$",
+     "At $x=0$ all values are 0. For a fixed $x\\ne0$ the bottom grows without bound. So $f(x)=0$."
+    ],
+    [
+     "$|f_n(x)-0|=\\dfrac{|x|}{1+n^2x^2}$",
+     "The distance to the limit."
+    ],
+    [
+     "$(1-n|x|)^2\\ge0\\ \\Rightarrow\\ 2n|x|\\le1+n^2x^2$",
+     "A square is never negative. We want to compare top and bottom for all $x$ at once."
+    ],
+    [
+     "$\\dfrac{|x|}{1+n^2x^2}\\le\\dfrac1{2n}$",
+     "Divided by $2n(1+n^2x^2)$, which is positive. There is no $x$ left on the right."
+    ],
+    [
+     "$\\dfrac1{2n}\\to0$",
+     "So the convergence is uniform. One $N$ serves all $x$."
+    ]
+   ],
+   "check": "At $x=\\frac1n$ the value is exactly $\\frac1{2n}$, so that is the top of the hump, and it gets lower and lower."
+  },
+  "slip": "Stopping after step 1. For $f_n(x)=\\frac{nx}{1+n^2x^2}$ each $x$ has the limit 0 too, but at $x=\\frac1n$ the value is always $\\frac12$. The hump only moves. To notice it, let $x$ depend on $n$ and look again.",
+  "which": {
+   "q": "Is $h(x)=\\cos x+\\dfrac{\\cos2x}4+\\dfrac{\\cos3x}9+\\dfrac{\\cos4x}{16}+\\dots$ a continuous function on all of $\\mathbb R$?",
+   "not": [
+    "series-proofs",
+    "continuity-proofs"
+   ],
+   "because": "A sum of endlessly many functions, and the question is whether being continuous survives. That the sum has a value for each $x$ isn't enough, and the theorems for one continuous function on a closed interval come too late."
+  },
+  "paper": [
+   "$f_n(x)=\\frac xn$. Does it converge uniformly on $[0,1]$? And on all of $\\mathbb R$?",
+   "Does $f_n(x)=x^n(1-x)$ converge uniformly on $[0,1]$? Find the largest value of $f_n$ to decide.",
+   "The functions $f_n$ are continuous on $[a,b]$ and go uniformly to $f$. Prove that $\\int_a^bf_n(x)\\,dx$ goes to $\\int_a^bf(x)\\,dx$. Then find an example without uniform convergence where this fails."
+  ]
+ },
+ "metric-spaces": {
+  "when": "The points aren't only numbers: they are functions, words or places, and there is a rule for how far apart two of them are. Or a map brings all points closer together, and you want a point that stays.",
+  "eq": [
+   "$d(x,y)=0\\Leftrightarrow x=y,\\quad d(x,y)=d(y,x)\\ge0$",
+   "$d(x,z)\\le d(x,y)+d(y,z)$",
+   "$d(f(x),f(y))\\le q\\,d(x,y),\\ 0\\le q<1$"
+  ],
+  "say": "Anything with a fair distance, where no detour is shorter, has limits, open sets and Cauchy sequences.",
+  "reason": "The proofs about limits on the real line used only that distances are fair and that detours aren't shorter, so they hold again. The best reward is about a map that shrinks every distance by a factor $q<1$. Start anywhere and apply it again and again: the steps shrink like $1,q,q^2,\\dots$, and all steps still to come add up to at most $\\frac{q^n}{1-q}$ times the first one. So this is a Cauchy sequence. In a complete space it has a limit, and since $f$ keeps close points close, $f$ leaves this limit where it is.",
+  "steps": [
+   "Say what the points are and what the distance is. Everything else is read off from these two.",
+   "Check the three rules for a distance: 0 only for equal points, the same both ways, no detour shorter. The third one is usually the work.",
+   "Translate the old words: replace $|x-y|$ by $d(x,y)$, and an interval around $x$ by all points closer than $r$.",
+   "Ask whether the space is complete, so whether its Cauchy sequences have their limit in it. The real line is, the fractions aren't.",
+   "For a map, show that it lands in the space and find one number $q<1$ that works for all pairs. Then there is exactly one point with $f(p)=p$."
+  ],
+  "symbols": [
+   [
+    "$d$",
+    "A distance: two points go in, one number comes out. It has nothing to do with $dx$.",
+    "The rules in step 2"
+   ],
+   [
+    "$x$",
+    "A point of the space. It can be a whole function or a word.",
+    "Naming the points in step 1"
+   ],
+   [
+    "$B(x,r)$",
+    "The ball: all points closer to $x$ than $r$. It is round only for the usual distance.",
+    "Translating in step 3"
+   ],
+   [
+    "$q$",
+    "One fixed factor below 1. It isn't enough that each pair gets a little closer.",
+    "The map in step 5"
+   ]
+  ],
+  "example": {
+   "q": "How many real solutions has $x=\\frac12\\cos x$?",
+   "lines": [
+    [
+     "$f(x)=\\tfrac12\\cos x,\\quad d(x,y)=|x-y|$",
+     "A solution is a point that $f$ leaves in place. The space is $\\mathbb R$, and $f$ maps it to itself."
+    ],
+    [
+     "$\\mathbb R$ is complete",
+     "Every Cauchy sequence of real numbers has a real limit."
+    ],
+    [
+     "$|\\cos x-\\cos y|\\le|x-y|$",
+     "By the mean value theorem, since the slope of $\\cos$ is never larger than 1 in size."
+    ],
+    [
+     "$d(f(x),f(y))\\le\\tfrac12\\,d(x,y)$",
+     "Times $\\frac12$. So $q=\\frac12$ works for all pairs."
+    ],
+    [
+     "Exactly one solution",
+     "Repeating $f$ leads to one, and two of them would have to halve their own distance."
+    ]
+   ],
+   "check": "Start at 0 and repeat: $0.5,\\ 0.439,\\ 0.453,\\ 0.450,\\ \\dots$. And $\\frac12\\cos0.450\\approx0.450$."
+  },
+  "slip": "In step 5, showing only $d(f(x),f(y))<d(x,y)$. On $[1,\\infty)$ the map $f(x)=x+\\frac1x$ brings any two points closer, but no point stays, because $\\frac1x$ is never 0. Write down the number $q$. If it creeps up to 1, you haven't got one.",
+  "which": {
+   "q": "Take all words with five letters, and count in how many places two of them differ. Show that going from one word to another by way of a third never makes this count smaller. Which words lie closer than 2 to HOUSE?",
+   "not": [
+    "open-closed",
+    "sequence-limits"
+   ],
+   "because": "The points are words, and the count plays the part of a distance. The other two stations stand on the real line and take the distance there as known."
+  },
+  "paper": [
+   "On any set let $d(x,y)=1$ for different points and 0 for equal ones. Check the rules for a distance. What is the ball around $x$ with radius $\\frac12$?",
+   "For continuous functions on $[0,1]$ let $d(f,g)$ be the largest value of $|f(x)-g(x)|$. Prove that no detour is shorter, and find the distance between $x$ and $x^2$.",
+   "Prove that $f(x)=1+\\frac13\\sin x$ leaves exactly one real number in place. How often must you repeat $f$, starting at 1, to be sure of an error below $0.001$?"
+  ]
+ }
+}

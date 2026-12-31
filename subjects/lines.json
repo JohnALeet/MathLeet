@@ -1,0 +1,748 @@
+{
+ "about": "The road maps: each topic is a station on one line of its subject. again: uses that needs in map.json doesn't have, because the topic can be learned without them.",
+ "maps": {
+  "algebra": {
+   "lines": [
+    {
+     "name": "Numbers and powers",
+     "stations": [
+      "numbers",
+      "exponents",
+      "radicals",
+      "complex-numbers",
+      "logarithms"
+     ]
+    },
+    {
+     "name": "Polynomials",
+     "stations": [
+      "factoring",
+      "quadratics",
+      "rational-expressions",
+      "polynomials",
+      "polynomial-relations",
+      "contest-algebra"
+     ]
+    },
+    {
+     "name": "Equations and curves",
+     "stations": [
+      "linear-equations",
+      "lines",
+      "systems",
+      "conics",
+      "inequalities",
+      "classic-inequalities"
+     ]
+    },
+    {
+     "name": "Functions and patterns",
+     "stations": [
+      "functions",
+      "sequences",
+      "harder-series",
+      "functional-equations"
+     ]
+    }
+   ],
+   "again": []
+  },
+  "geometry": {
+   "lines": [
+    {
+     "name": "Shapes that match",
+     "stations": [
+      "angles",
+      "congruence",
+      "similarity",
+      "transformations"
+     ]
+    },
+    {
+     "name": "Measuring",
+     "stations": [
+      "pythagoras",
+      "area-volume",
+      "coordinate-geometry"
+     ]
+    },
+    {
+     "name": "Circles",
+     "stations": [
+      "circles",
+      "constructions",
+      "curved-geometry"
+     ]
+    }
+   ],
+   "again": []
+  },
+  "trig": {
+   "lines": [
+    {
+     "name": "Triangle to circle",
+     "stations": [
+      "right-triangles",
+      "radians",
+      "unit-circle",
+      "triangle-laws"
+     ]
+    },
+    {
+     "name": "Waves",
+     "stations": [
+      "trig-graphs",
+      "inverse-trig",
+      "trig-equations"
+     ]
+    },
+    {
+     "name": "Identities and polar",
+     "stations": [
+      "trig-identities",
+      "polar",
+      "complex-polar"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "inverse-trig",
+     "to": "triangle-laws",
+     "why": "The law of cosines gives you $\\cos C$. The inverse cosine turns that into the angle."
+    }
+   ]
+  },
+  "calc1": {
+   "lines": [
+    {
+     "name": "Limits",
+     "stations": [
+      "limits",
+      "continuity",
+      "lhopital"
+     ]
+    },
+    {
+     "name": "Derivatives",
+     "stations": [
+      "derivative",
+      "derivative-rules",
+      "chain-rule",
+      "trig-exp-derivatives",
+      "implicit",
+      "curve-shape"
+     ]
+    },
+    {
+     "name": "Integrals",
+     "stations": [
+      "integral",
+      "ftc",
+      "substitution"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "lhopital",
+     "to": "curve-shape",
+     "why": "Far out, the graph follows its limits, and some of them are $\\frac{\\infty}{\\infty}$."
+    }
+   ]
+  },
+  "calc2": {
+   "lines": [
+    {
+     "name": "Integration",
+     "stations": [
+      "by-parts",
+      "trig-integrals",
+      "partial-fractions",
+      "improper"
+     ]
+    },
+    {
+     "name": "Integrals at work",
+     "stations": [
+      "diff-equations",
+      "volumes",
+      "polar-calculus"
+     ]
+    },
+    {
+     "name": "Series",
+     "stations": [
+      "series",
+      "convergence-tests",
+      "power-series",
+      "taylor"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "partial-fractions",
+     "to": "series",
+     "why": "In a telescoping series you split $\\frac{1}{n(n+1)}$ into $\\frac1n-\\frac{1}{n+1}$, and then the middle terms cancel."
+    },
+    {
+     "from": "trig-integrals",
+     "to": "polar-calculus",
+     "why": "Polar area is $\\int\\frac12 r^2\\,d\\theta$, so the square turns sines and cosines into $\\sin^2\\theta$ and $\\cos^2\\theta$."
+    },
+    {
+     "from": "partial-fractions",
+     "to": "diff-equations",
+     "why": "Separating $y'=y(1-y)$ leaves $\\int\\frac{dy}{y(1-y)}$, and partial fractions do that integral."
+    }
+   ]
+  },
+  "calc3": {
+   "lines": [
+    {
+     "name": "Slopes in space",
+     "stations": [
+      "partial-derivatives",
+      "gradient",
+      "multivariable-optimization"
+     ]
+    },
+    {
+     "name": "Curves and fields",
+     "stations": [
+      "vectors",
+      "curves-in-space",
+      "line-integrals",
+      "greens",
+      "stokes"
+     ]
+    },
+    {
+     "name": "Many integrals",
+     "stations": [
+      "double-integrals",
+      "polar-integrals",
+      "surface-integrals"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "vectors",
+     "to": "surface-integrals",
+     "why": "The cross product of two tangent vectors gives the direction of a small piece of surface, and its length gives the area."
+    }
+   ]
+  },
+  "diffeq": {
+   "lines": [
+    {
+     "name": "First order",
+     "stations": [
+      "slope-fields",
+      "first-order-linear",
+      "equilibria",
+      "exact-equations"
+     ]
+    },
+    {
+     "name": "Second order",
+     "stations": [
+      "second-order",
+      "forced",
+      "laplace"
+     ]
+    },
+    {
+     "name": "Systems and series",
+     "stations": [
+      "linear-systems",
+      "series-solutions",
+      "fourier-heat"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "equilibria",
+     "to": "linear-systems",
+     "why": "A system rests where all rates are 0, and the eigenvalues say whether solutions nearby come back."
+    }
+   ]
+  },
+  "proofs": {
+   "lines": [
+    {
+     "name": "Ways to prove",
+     "stations": [
+      "logic",
+      "direct-proof",
+      "contrapositive",
+      "induction",
+      "strong-induction"
+     ]
+    },
+    {
+     "name": "Sets and functions",
+     "stations": [
+      "sets",
+      "relations",
+      "function-proofs",
+      "infinite-sets"
+     ]
+    },
+    {
+     "name": "For all, there is",
+     "stations": [
+      "quantifiers",
+      "epsilon-delta"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "contrapositive",
+     "to": "epsilon-delta",
+     "why": "To show that something is not a limit, you turn the whole statement around: one bad $\\varepsilon$ is enough."
+    }
+   ]
+  },
+  "discrete": {
+   "lines": [
+    {
+     "name": "Counting",
+     "stations": [
+      "counting",
+      "binomial",
+      "pigeonhole",
+      "inclusion-exclusion",
+      "probability"
+     ]
+    },
+    {
+     "name": "Whole numbers",
+     "stations": [
+      "divisibility",
+      "euclid",
+      "modular"
+     ]
+    },
+    {
+     "name": "Structures",
+     "stations": [
+      "boolean",
+      "graphs",
+      "trees",
+      "recurrences"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "counting",
+     "to": "recurrences",
+     "why": "Sort the things you count by their last step, and the count turns into a recurrence."
+    }
+   ]
+  },
+  "linear": {
+   "lines": [
+    {
+     "name": "Matrices",
+     "stations": [
+      "matrices",
+      "matrix-inverse",
+      "eigenvalues"
+     ]
+    },
+    {
+     "name": "Spaces",
+     "stations": [
+      "vector-spaces",
+      "linear-maps",
+      "inner-products"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "matrix-inverse",
+     "to": "inner-products",
+     "why": "The closest point $A\\hat{x}$ comes from $A^TA\\,\\hat{x}=A^Tb$, and solving that uses the inverse of $A^TA$."
+    }
+   ]
+  },
+  "stats": {
+   "lines": [
+    {
+     "name": "Chance",
+     "stations": [
+      "conditional-probability",
+      "random-variables",
+      "binomial-distribution",
+      "normal-distribution"
+     ]
+    },
+    {
+     "name": "Data",
+     "stations": [
+      "describing-data",
+      "regression"
+     ]
+    },
+    {
+     "name": "From sample to conclusion",
+     "stations": [
+      "sampling",
+      "confidence-intervals",
+      "hypothesis-tests",
+      "likelihood"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "normal-distribution",
+     "to": "regression",
+     "why": "If the misses around the line follow a normal curve, least squares is also the most likely line."
+    }
+   ]
+  },
+  "numtheory": {
+   "lines": [
+    {
+     "name": "Remainders",
+     "stations": [
+      "crt",
+      "arithmetic-functions",
+      "primitive-roots",
+      "quadratic-residues"
+     ]
+    },
+    {
+     "name": "Whole-number equations",
+     "stations": [
+      "diophantine",
+      "gaussian-integers"
+     ]
+    },
+    {
+     "name": "Primes and fractions",
+     "stations": [
+      "prime-distribution",
+      "continued-fractions"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "continued-fractions",
+     "to": "diophantine",
+     "why": "The fractions close to $\\sqrt{d}$ give whole-number solutions of $x^2-dy^2=1$."
+    },
+    {
+     "from": "prime-distribution",
+     "to": "arithmetic-functions",
+     "why": "Counting primes and adding up functions such as $\\varphi(n)$ both ask what is true on average."
+    }
+   ]
+  },
+  "analysis": {
+   "lines": [
+    {
+     "name": "Sequences",
+     "stations": [
+      "real-numbers",
+      "sequence-limits",
+      "cauchy-sequences",
+      "series-proofs"
+     ]
+    },
+    {
+     "name": "Continuity",
+     "stations": [
+      "continuity-proofs",
+      "mean-value",
+      "riemann-integral",
+      "uniform-convergence"
+     ]
+    },
+    {
+     "name": "Spaces",
+     "stations": [
+      "open-closed",
+      "metric-spaces"
+     ]
+    }
+   ],
+   "again": []
+  },
+  "complex": {
+   "lines": [
+    {
+     "name": "Functions",
+     "stations": [
+      "complex-functions",
+      "holomorphic",
+      "complex-exp-log",
+      "conformal"
+     ]
+    },
+    {
+     "name": "Integrals",
+     "stations": [
+      "contour-integrals",
+      "cauchy-theorem",
+      "laurent",
+      "residues"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "laurent",
+     "to": "conformal",
+     "why": "Where $f'(z_0)=0$, the first power left in the series says how many times each angle is multiplied."
+    }
+   ]
+  },
+  "abstract": {
+   "lines": [
+    {
+     "name": "Groups",
+     "stations": [
+      "groups",
+      "subgroups",
+      "cosets",
+      "homomorphisms",
+      "group-actions"
+     ]
+    },
+    {
+     "name": "Rings and fields",
+     "stations": [
+      "rings",
+      "polynomial-rings",
+      "fields",
+      "finite-fields",
+      "galois"
+     ]
+    }
+   ],
+   "again": []
+  },
+  "beyond": {
+   "lines": [
+    {
+     "name": "Modules at work",
+     "stations": [
+      "modules",
+      "representations",
+      "commutative",
+      "algebraic-geometry"
+     ]
+    },
+    {
+     "name": "Maps between worlds",
+     "stations": [
+      "categories",
+      "homological",
+      "higher-algebra"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "representations",
+     "to": "categories",
+     "why": "A representation is a functor from a group, seen as a category with one object, to vector spaces."
+    }
+   ]
+  },
+  "topology": {
+   "lines": [
+    {
+     "name": "Spaces",
+     "stations": [
+      "topological-spaces",
+      "homeomorphisms",
+      "compact-spaces",
+      "connected"
+     ]
+    },
+    {
+     "name": "Gluing",
+     "stations": [
+      "quotients",
+      "euler-characteristic"
+     ]
+    },
+    {
+     "name": "Loops",
+     "stations": [
+      "fundamental-group",
+      "covering-spaces"
+     ]
+    }
+   ],
+   "again": []
+  },
+  "crypto": {
+   "lines": [
+    {
+     "name": "One shared key",
+     "stations": [
+      "classic-ciphers",
+      "aes"
+     ]
+    },
+    {
+     "name": "Public keys",
+     "stations": [
+      "fast-powers",
+      "fermat-euler",
+      "primality",
+      "rsa",
+      "hashes"
+     ]
+    },
+    {
+     "name": "Newer ground",
+     "stations": [
+      "diffie-hellman",
+      "elliptic-curves",
+      "lattices"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "primality",
+     "to": "diffie-hellman",
+     "why": "The exchange needs a huge prime $p$, so somebody has to find one first."
+    },
+    {
+     "from": "fermat-euler",
+     "to": "elliptic-curves",
+     "why": "Going around and coming back to the start works for points, too: a point times the size of the group is the zero point."
+    }
+   ]
+  },
+  "numerical": {
+   "lines": [
+    {
+     "name": "Error",
+     "stations": [
+      "floating-point",
+      "root-finding"
+     ]
+    },
+    {
+     "name": "Systems",
+     "stations": [
+      "numerical-linear",
+      "conditioning",
+      "iterative-methods"
+     ]
+    },
+    {
+     "name": "Curves",
+     "stations": [
+      "interpolation",
+      "numerical-integration",
+      "ode-solvers"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "root-finding",
+     "to": "iterative-methods",
+     "why": "Both repeat one step until nothing changes: a fixed point, first for a number and then for a vector."
+    },
+    {
+     "from": "floating-point",
+     "to": "numerical-integration",
+     "why": "Smaller steps make a better formula but add more rounding, so there is a best step size."
+    }
+   ]
+  },
+  "physics": {
+   "lines": [
+    {
+     "name": "Motion",
+     "stations": [
+      "units",
+      "motion",
+      "motion-plane",
+      "newton",
+      "oscillations"
+     ]
+    },
+    {
+     "name": "What stays the same",
+     "stations": [
+      "energy",
+      "momentum",
+      "rotation",
+      "gravity"
+     ]
+    },
+    {
+     "name": "Electricity",
+     "stations": [
+      "circuits",
+      "electric-fields",
+      "magnetism"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "energy",
+     "to": "oscillations",
+     "why": "In a swing, the energy moves back and forth between speed and stretch, and the sum stays the same."
+    }
+   ]
+  },
+  "ml": {
+   "lines": [
+    {
+     "name": "Learning",
+     "stations": [
+      "models-loss",
+      "gradient-descent",
+      "logistic-regression"
+     ]
+    },
+    {
+     "name": "Networks",
+     "stations": [
+      "backpropagation",
+      "attention"
+     ]
+    },
+    {
+     "name": "The data itself",
+     "stations": [
+      "overfitting",
+      "pca"
+     ]
+    }
+   ],
+   "again": [
+    {
+     "from": "overfitting",
+     "to": "attention",
+     "why": "A model with this many weights could learn the data by heart, so you test it on data it has not seen."
+    },
+    {
+     "from": "gradient-descent",
+     "to": "pca",
+     "why": "Both look for the best choice: one walks downhill on the loss, the other uses eigenvectors to jump straight to the best direction."
+    }
+   ]
+  }
+ }
+}
