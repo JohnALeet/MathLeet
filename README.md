@@ -2,13 +2,15 @@
 
 A calm study aid for people who do math on paper. Write as usual, and double tap the page when you want a check. The camera takes a picture, Claude reads it, and you hear which line to look at again. It names the line, not the mistake, and gives a hint only when you ask.
 
-![The menu: the last problem, one button to work on paper, and a short list for today](docs/menu.png)
+![The menu: the last problem, and eleven subjects, each with a small drawing of its own math. Calculus 2 is pointed at, and what it is built on is lit](docs/menu.png)
 
 ## What it does
 
 - **Checks your steps.** Fix a line, double tap again, and it checks again.
 - **Asks how ideas belong together.** When every line holds, you get one question about two ideas. You explain, compare, and decide for yourself whether you had it.
 - **Brings your slips back** as new problems, and once a week as a quiz.
+- **Shows how math is built.** Eleven subjects, from algebra to cryptography. Each topic says what it needs, why, and whether you are ready. A slip can be traced back to the piece that is missing.
+- **Prints flashcards,** front and back, from what you have worked on.
 - **Teaches.** There are 98 algebra lessons, or name any topic and get a lesson on it.
 
 ![A checked problem: line 1 holds, line 2 needs another look](docs/check.png)

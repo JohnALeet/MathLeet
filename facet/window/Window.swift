@@ -4,9 +4,10 @@ import WebKit
 
 func local(_ url: URL) -> Bool { url.isFileURL || (url.scheme == "http" && ["127.0.0.1", "localhost"].contains(url.host ?? "")) || url.scheme == "about" }
 
-final class Window: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, NSWindowDelegate {
+final class Window: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKDownloadDelegate, WKUIDelegate, WKScriptMessageHandler, NSWindowDelegate {
     var window: NSWindow!, web: WKWebView!
     let first: URL, shot: (file: String, width: CGFloat, js: String)?
+    var saved: URL?   // the last file that was downloaded
     var name = "Facet", started: ((Window) -> Void)?
     init(_ first: URL, shot: (String, CGFloat, String)?) { (self.first, self.shot) = (first, shot.map { (file: $0.0, width: $0.1, js: $0.2) }) }
 
@@ -56,6 +57,23 @@ final class Window: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUID
     func webView(_: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         decisionHandler(action.request.url.map(local) == true ? .allow : .cancel)
     }
+    // A file the page offers, such as cards to print, goes to Downloads, and Finder shows it.
+    func webView(_: WKWebView, decidePolicyFor answer: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+        let head = (answer.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Disposition") ?? ""
+        decisionHandler(head.hasPrefix("attachment") ? .download : .allow)
+    }
+    func webView(_: WKWebView, navigationResponse _: WKNavigationResponse, didBecome download: WKDownload) { download.delegate = self }
+    func webView(_: WKWebView, navigationAction _: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
+    func download(_: WKDownload, decideDestinationUsing _: URLResponse, suggestedFilename name: String, completionHandler: @escaping (URL?) -> Void) {
+        let files = FileManager.default, given = ProcessInfo.processInfo.environment["FACET_DOWNLOADS"].map { URL(fileURLWithPath: $0) }   // for the tests
+        guard let folder = given ?? files.urls(for: .downloadsDirectory, in: .userDomainMask).first else { return completionHandler(nil) }
+        let plain = URL(fileURLWithPath: name).lastPathComponent as NSString
+        var to = folder.appendingPathComponent(plain as String), n = 2
+        while files.fileExists(atPath: to.path) { to = folder.appendingPathComponent("\(plain.deletingPathExtension) \(n).\(plain.pathExtension)"); n += 1 }   // never over another file
+        saved = to
+        completionHandler(to)
+    }
+    func downloadDidFinish(_: WKDownload) { if shot == nil, let saved { NSWorkspace.shared.activateFileViewerSelecting([saved]) } }
     func webView(_: WKWebView, createWebViewWith _: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures _: WKWindowFeatures) -> WKWebView? {
         if let url = action.request.url, local(url) { go(url) }   // links that want a new window stay in this one
         return nil
@@ -72,7 +90,7 @@ final class Window: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUID
                 if let error { print("error: \((error as NSError).userInfo["WKJavaScriptExceptionMessage"] ?? error)") } else if let value, "\(value)" != "" { print(value) }
                 self.web.evaluateJavaScript("document.documentElement.scrollHeight") { height, _ in
                     self.web.setFrameSize(NSSize(width: shot.width, height: min(9000, max(500, height as? CGFloat ?? 900))))
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + (Double(ProcessInfo.processInfo.environment["FACET_WAIT"] ?? "") ?? 0.4)) {   // FACET_WAIT: seconds, for a page that is still busy
                         self.web.takeSnapshot(with: nil) { image, _ in
                             guard let tiff = image?.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else { exit(1) }
                             try? png.write(to: URL(fileURLWithPath: shot.file)); exit(0)

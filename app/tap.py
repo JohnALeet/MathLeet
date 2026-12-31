@@ -13,12 +13,14 @@
   tap.py judge '1-2 holds NOTE' '3 recheck NOTE' '4 open'      as soon as some lines are settled. The note is optional and follows the feedback level.
                                  '2 unclear QUESTION' when a symbol on line 2 can't be read: write \\boxed{?} for it in read, never a guess, and ask which it is.
                                  Such a line stays unjudged, and the question is shown and spoken with the result.
+  tap.py judge ... --say TEXT [--show TEXT] [--unfinished]      with the last verdicts: the result is shown and spoken at once. done then only adds the hints and the page.
   tap.py ask QUESTION             after read puts \\boxed{?} in the problem itself, show the boxed problem, speak the question, and end the wait. Read again after the answer.
   tap.py stuck QUESTION --request ID --when blank|restated|started    the student asked for help with getting on, or tapped a problem with nothing under it: one question
                                  about this very problem, on the screen and spoken. Three at most. Not when a line needs another look: that gets the usual feedback.
   tap.py first TEXT --request ID               they asked for the first move: show it and say it.
   tap.py times                    show the last ten finished checks in seconds, with the middle time for each part.
   tap.py next FOLDER N            after check N, remove its inspected photos and wait for N+1.
+  tap.py clean FOLDER N           the same without waiting, when app/quick.py watches the desk.
   tap.py nothing TEXT [--read-photos]   nothing to check (no new writing, or an accident): says so and ends it. The last check is kept.
                                  Use --read-photos only after inspecting the photo and its close-up, if present.
   tap.py done NAME --skill S --say TEXT [--show TEXT] [--title T] [--unfinished] [--extra <<'X']
@@ -158,7 +160,8 @@ def camera_files(folder, n, note):
     return files
 
 
-def wait_next(live, folder, n):
+def clean(live, folder, n):
+    """The check is over, so its photos go."""
     folder = folder.resolve()
     if live.get("saving") and not live.get("unbuilt"):
         raise SystemExit("that result isn't saved yet: run the same tap.py done again first")
@@ -173,7 +176,11 @@ def wait_next(live, folder, n):
             photo = folder / f"{n}{suffix}"
             if files.get(suffix) and identity(photo) == files[suffix]:
                 photo.unlink(missing_ok=True)
-    camera = ROOT / "bin/deskshot"
+
+
+def wait_next(live, folder, n):
+    clean(live, folder, n)
+    folder, camera = folder.resolve(), ROOT / "bin/deskshot"
     os.execv(camera, [str(camera), "--next", str(folder), str(n + 1)])
 
 
@@ -297,6 +304,24 @@ def judge(live, verdicts):
                 line.pop("rule", None)   # it would say what went wrong
 
 
+def outcome(live, say, show, unfinished, aloud=True):
+    """The result goes on the screen and is spoken before the hints and the page exist. done finishes the rest without saying it again."""
+    states = {x["status"] for x in live["lines"]}
+    status = next((s for s in ("recheck", "unclear") if s in states), "open" if unfinished or "open" in states else "holds")
+    show, say = show or say, lead(result_kind(live, status), say)
+    for line in live["lines"]:   # a question is always asked, also when the result forgets it
+        if line["status"] == "unclear":
+            question = html.unescape(line["note"])
+            show, say = (t if question in t else f"{t} {question}" for t in (show, say))
+    live.update(stage="done", status=status, show=words(show), saving={"say": say, "heard": False})
+    typeset(live)
+    if aloud:
+        save(live)
+        speak(say)
+        live["saving"]["heard"] = True
+    return live["saving"]
+
+
 def name_rules(live, rules):
     """'3 power-rule n=3': the identity a line uses, and which of their pieces plays which part."""
     library = json.loads((ROOT / "facet" / "library.json").read_text(encoding="utf-8"))
@@ -321,7 +346,7 @@ if sys.argv[1:2] == ["--preview"]:  # detached so read returns while the label i
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 commands = parser.add_subparsers(dest="command", required=True)
 commands.add_parser("times")
-for cmd in ("got", "next", "ahead"):
+for cmd in ("got", "next", "clean", "ahead"):
     p = commands.add_parser(cmd)
     p.add_argument("folder", type=Path)
     p.add_argument("number", type=int)
@@ -334,6 +359,9 @@ p.add_argument("--ahead", action="store_true", help="--keep counts lines that we
 commands.add_parser("ask", help="ask about the boxed symbol in the problem").add_argument("question")
 p = commands.add_parser("judge")
 p.add_argument("verdicts", nargs="+")
+p.add_argument("--say", help="every line is judged: show and speak the result now, before the hints and the page are written")
+p.add_argument("--show")
+p.add_argument("--unfinished", action="store_true")
 p.add_argument("--rule", action="append", help="the identity a line that holds uses, such as '3 power-rule n=3'")
 p = commands.add_parser("stuck")
 p.add_argument("question")
@@ -348,7 +376,7 @@ p.add_argument("--read-photos", action="store_true")
 p = commands.add_parser("done")
 p.add_argument("name")
 p.add_argument("--skill", required=True)
-p.add_argument("--say", required=True)
+p.add_argument("--say")
 p.add_argument("--show")
 p.add_argument("--title", default="Check")
 p.add_argument("--unfinished", action="store_true")
@@ -376,12 +404,15 @@ fcntl.flock(state_lock, fcntl.LOCK_EX)  # released at exit or exec of --next
 live = load()
 if typed and live.get("at") != asked_for:
     raise SystemExit("a newer tap has replaced that check, so nothing was saved: run tap.py got for the new one")
-if live.get("awaiting") and a.command in ("next", "got"):   # a new double tap is an answer too
+if live.get("awaiting") and a.command in ("next", "clean", "got"):   # a new double tap is an answer too
     newer = a.number > live["number"] or str(a.folder.resolve()) != live["folder"] if a.command == "got" else (a.folder / f"{a.number + 1}.txt").exists()
     if not newer:
         raise SystemExit("keep this photo until the student answers or taps again")
 if a.command == "next":
     wait_next(live, a.folder, a.number)
+if a.command == "clean":
+    clean(live, a.folder, a.number)
+    raise SystemExit
 
 if a.command == "got":
     a.folder = a.folder.resolve()
@@ -548,8 +579,12 @@ elif a.command == "judge":
     typeset(live)
     if "times" in live and not live["times"][JUDGED] and any(x["status"] in ("holds", "recheck") for x in live["lines"]):
         live["times"][JUDGED] = time.time()
-    save(live)
     left = [str(n) for n, x in enumerate(live["lines"], 1) if not x["status"]]
+    if a.say and left:
+        raise SystemExit("not judged yet: line " + ", ".join(left))
+    if a.say:
+        outcome(live, a.say, a.show, a.unfinished)
+    save(live)
     print("still to judge: " + ", ".join(left) if left else "every line is judged")
 else:
     saving = live.get("saving")   # set until everything is saved, so an interrupted done can be run again
@@ -566,19 +601,14 @@ else:
     known = json.loads((ROOT / "facet" / "library.json").read_text(encoding="utf-8")) if about else {}
     if not isinstance(about, list) or any(x not in known for x in about):
         raise SystemExit(f"about must be a list of names from facet/library.json: {', '.join(known)}")
-    states = {x["status"] for x in live["lines"]}
-    status = next((s for s in ("recheck", "unclear") if s in states), "open" if a.unfinished or "open" in states else "holds")
+    if not saving:
+        if not a.say:
+            raise SystemExit("give the result with --say, here or with judge")
+        saving = outcome(live, a.say, a.show, a.unfinished, aloud=False)
+    status, show, say = live["status"], html.unescape(live["show"]), saving["say"]
     if "look" in extra:
         from make_facet import check_look
         check_look(extra["look"], status, live["lines"])
-    show, say = a.show or a.say, saving["say"] if saving else lead(result_kind(live, status), a.say)
-    for line in live["lines"]:   # a question is always asked, also when the result forgets it
-        if line["status"] == "unclear":
-            question = html.unescape(line["note"])
-            show, say = (t if question in t else f"{t} {question}" for t in (show, say))
-    saving = saving or {"say": say, "heard": False}
-    live.update(stage="done", status=status, show=words(show), saving=saving)
-    typeset(live)
     save(live)   # on the screen first, then aloud, then the page
     if not saving["heard"]:
         speak(say)

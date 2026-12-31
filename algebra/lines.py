@@ -6,6 +6,7 @@
 "functions": {"f(x)": "2x+3", "f^{-1}(x)": "\\frac{x-3}{2}"} says which letters are functions. Then f(3), f(g(x)), (f \\circ g)(x) and f^{-1}(5) are worked out. Any other letter before a parenthesis is multiplied.
 "given": "x > 0" says where the lines are meant to hold. Numbers are tried only there. "a = \\log_2(3)" in it names a value, so a stands for that number.
 "complex": "z w" on a problem tries z and w at complex numbers too. Other free letters stay real. Use \\overline{z}, \\operatorname{Re}(z) and \\operatorname{Im}(z) for the conjugate, real part and imaginary part. Compare sizes such as |z-2| < 3; only real numbers can be ordered.
+\\sin(x)^2 is the square of \\sin(x), as on the page. \\sin x^2 is the sine of x^2.
 It reads the LaTeX the page shows, so the check and the page can't drift apart.
 """
 import cmath
@@ -39,6 +40,10 @@ class Unreadable(ValueError):
     pass
 
 
+class Unverified(str):
+    """What answered() gives if every answer holds, but nothing proves that there are no others. It counts as wrong for whoever doesn't look."""
+
+
 def known(functions, complex_names=()):
     """{"f": ("x", "2x+3")} from {"f(x)": "2x+3"}. The names go in with the values of the letters."""
     out = {"_complex_domain": True} if complex_names else {}
@@ -48,6 +53,58 @@ def known(functions, complex_names=()):
             raise Unreadable(f"write a function as f(x) or f^{{-1}}(x), not {name}")
         out[m[1] + (m[2] or "")] = (m[3], rule)
     return out
+
+
+def branch(letter, rules, x):
+    """The rule for this input, from [(rule, condition), ...]. Rules that overlap have to agree, or there is no value."""
+    if isinstance(x, Polynomial):
+        raise TypeError("which rule applies depends on the input")
+    fits = [rule for rule, when in rules if truth(when, {letter: x})]
+    if not fits or len(fits) > 1 and not all(close(value(fits[0], {letter: x}), value(rule, {letter: x})) for rule in fits[1:]):
+        raise ZeroDivisionError("no single rule covers this input")
+    return fits[0]
+
+
+def pieces(text, functions):
+    """What the problem's own words say about a function with more than one rule, such as "For $x<3$, $f(x)=2x$. For $x\\ge 3$, $f(x)=x+5$."
+    Gives (functions, unclear): there the function has [(rule, condition), ...] in place of the one rule the lesson picked, so an input can't use the
+    wrong one. unclear: the names with a second rule whose condition I can't read."""
+    out, unclear = dict(functions or {}), []
+    tight = lambda t: re.sub(r"\s", "", bare(t))
+    for name, own in (functions or {}).items():
+        m = re.fullmatch(r"([A-Za-z])\(([A-Za-z])\)", name.replace(" ", ""))
+        if not m:
+            continue
+        letter = m[2]
+        head = rf"\s*{m[1]}\s*\(\s*{letter}\s*\)\s*="
+        def usable(tex, statement):
+            try:
+                return letters(tex) in ([letter], []) and is_statement(tex) == statement
+            except Unreadable:
+                return False
+        rules = {}
+        if cases := re.search(rf"{head}\s*\\begin\{{cases\}}(.+?)\\end\{{cases\}}", text, re.S):
+            for row in filter(str.strip, re.split(r"\\\\(?:\[[^\]]*\])?", cases[1])):
+                rule, _, when = row.partition("&")
+                rules.setdefault(tight(rule), set()).add(re.sub(r"\\text\{\s*(?:if|for|when)?\s*\}|,\s*$", "", when).strip())
+        else:
+            for rule in re.findall(rf"\$(?:[^$]*?,)?{head}([^$=]+)\$", text):
+                if usable(rule, False):
+                    rules.setdefault(tight(rule), set())
+            for when, rule in re.findall(rf"\b(?:[Ff]or|[Ii]f|[Ww]hen)\s+\$([^$]+)\$,?\s+(?:let\s+|then\s+)?\${head}([^$=]+)\$", text):
+                rules.setdefault(tight(rule), set()).add(when)
+            for rule, when in re.findall(rf"\${head}([^$=]+)\$,?\s+(?:for|if|when)\s+\$([^$]+)\$", text):
+                rules.setdefault(tight(rule), set()).add(when)
+        rules = {rule: whens for rule, whens in rules.items() if whens or letter in letters(rule)}   # "for which $t(x)=11$" is a question
+        other = [rule for rule in rules if rule != tight(own) and (rules[rule] or letter in letters(rule) and same(own, rule, given=None))]
+        if not other and not rules.get(tight(own)):
+            continue   # one rule for every input, or the same one in another form
+        found = [(rule, when) for rule, whens in rules.items() for when in whens]
+        if all(len(whens) == 1 for whens in rules.values()) and all(usable(when, True) for _, when in found):
+            out[name] = found
+        else:
+            unclear.append(name)
+    return out, unclear
 
 
 def bare(tex):
@@ -90,7 +147,6 @@ class Reader:
         return v
 
     def sum(self):
-        v = 0
         if self.peek() in ("+", "-"):
             v = self.product() if self.take() == "+" else -self.product()
         else:
@@ -99,7 +155,10 @@ class Reader:
             sign = self.take()
             if self.peek() in ("+", "-"):
                 raise Unreadable(f"two signs in a row need parentheses: {' '.join(self.t)}")
-            v = v + self.product() if sign == "+" else v - self.product()
+            a, b = v, self.product()
+            v = a + b if sign == "+" else a - b
+            if self.values.get("_root") and not isinstance(v, (int, Fraction)) and abs(v) <= 1e-9 * max(abs(a), abs(b)):
+                v = 0   # at the decimals of a root, x^2-2 is 0 and not 4e-16
         return v
 
     def starts(self):
@@ -128,11 +187,17 @@ class Reader:
             token = self.peek() or ""
             if len(token) > 1 and token[0].isdigit():
                 self.t[self.at:self.at+1] = [token[0], token[1:]]
-            n = self.argument()
-            if v == 0 and n == 0:
-                raise ZeroDivisionError("0 to the power 0")   # undefined there, like dividing by 0
-            v = v ** n
+            v = self.raised(v, self.argument())
         return v
+
+    def raised(self, v, n):
+        if v == 0 and n == 0:
+            raise ZeroDivisionError("0 to the power 0")   # undefined there, like dividing by 0
+        return v ** n
+
+    def input(self):
+        """What a function such as sin or log works on. Parentheses close it: \\sin(x)^2 squares the sine, \\sin x^2 squares x."""
+        return self.piece() if self.peek() in ("(", "[") else self.power()
 
     def argument(self):
         if self.peek() == "{":
@@ -160,7 +225,9 @@ class Reader:
         v = self.group("(", ")")
         for name in reversed(names):   # the one written last works first
             letter, rule = self.values[name]
-            v = Reader(bare(rule), {**{k: f for k, f in self.values.items() if isinstance(f, tuple)}, letter: v, "_complex": self.complex_ok}).all()
+            if isinstance(rule, list):
+                rule = branch(letter, rule, v)
+            v = Reader(bare(rule), {**{k: f for k, f in self.values.items() if isinstance(f, tuple)}, letter: v, "_complex": self.complex_ok, "_root": self.values.get("_root")}).all()
         return v
 
     def chain(self):
@@ -230,11 +297,11 @@ class Reader:
             if self.peek() == "_":
                 self.take()
                 base = self.argument()
-            return log(self.power(), self.complex_ok) / log(base, self.complex_ok)
+            return log(self.input(), self.complex_ok) / log(base, self.complex_ok)
         if t == "\\ln":
-            return log(self.power(), self.complex_ok)
+            return log(self.input(), self.complex_ok)
         if t[1:] in FUNCTIONS:
-            return FUNCTIONS[t[1:]](self.power())
+            return FUNCTIONS[t[1:]](self.input())
         if re.fullmatch(r"[A-Za-z]", t):
             name = t
             if self.peek() == "_":
@@ -284,6 +351,8 @@ def split(tex):
 
 
 def label(v):
+    if isinstance(v, Fraction) and v.denominator > 1000:
+        v = float(v)
     return str(v).replace("j", "i").strip("()") if isinstance(v, complex) else str(v)
 
 
@@ -365,10 +434,17 @@ def points(names, answers, seed=1, n=60, functions=None, given=None, extra=(), c
     if grid and names[0] in complex_names:
         grid += [{names[0]: k*1j} for k in range(-30, 31) if k]
     out += list(extra) + grid + [{k: some(k) for k in names} for _ in range(n * (5 if given else 1))]
-    named = [m for part in statements(given)[0] if (m := re.fullmatch(r"([A-Za-z])\s*=(.+)", part))] if given else []
-    for p in out if named else []:
-        for m in named:
-            p[m[1]] = value(m[2], {**p, **rules})
+    named = [[m for part in group if (m := re.fullmatch(r"([A-Za-z])\s*=(.+)", part))] for group in statements(given)] if given else []
+    if any(named):   # "x = 0 or x = 2": each alternative names its own values
+        tries, out = out, []
+        for group, p in itertools.product(named, tries):
+            p = dict(p)
+            try:
+                for m in group:
+                    p[m[1]] = value(m[2], {**p, **rules})
+            except ZeroDivisionError:
+                continue
+            out.append(p)
     return [p for p in out if truth(given, {**p, **rules})] if given else out
 
 
@@ -446,6 +522,7 @@ def curve_points(texs, names, rules):
 
 def same(before, after, answers=(), only=False, functions=None, given=None, none=False, complex_names=()):
     """None if both lines say the same everywhere we look, or a sentence about where they don't. only: the second may allow more (squaring)."""
+    import exact   # it reads with this file
     rules = known(functions, complex_names)
     names = sorted((set(letters(before)) | set(letters(after)) | (set(letters(given)) if given else set()) | {k for a in answers for k in a}) - {k[0] for k in rules})
     names = [n for n in names if not (n in ("i", "e") and not any(n in a for a in answers))]
@@ -460,8 +537,10 @@ def same(before, after, answers=(), only=False, functions=None, given=None, none
     witnessed = False
     if curve and (not answers or given):   # a condition can rule out every value filled in for a free letter
         extra = curve_points((before, after), names, rules)
-    for p in points(names, answers, functions=functions, given=given, extra=extra, complex_names=complex_names):
-        at = ", ".join(f"{k} = {label(v)}" for k, v in p.items())
+    tries = points(names, answers, functions=functions, given=given, extra=extra, complex_names=complex_names)
+    roots = exact.gaps((before, after), names, rules, complex_names)
+    for p in tries + [{**p, "_root": True} for p in roots if not given or truth(given, {**p, **rules, "_root": True})]:
+        at = ", ".join(f"{k} = {label(v)}" for k, v in p.items() if k != "_root")
         p = {**p, **rules}
         if complex_ok:
             p["_complex"] = True
@@ -589,7 +668,7 @@ def one_root(c):
     raise Unreadable("The roots could not be separated accurately.")
 
 
-def polynomial_answers(problem, k, rules, right, given, real_only):
+def polynomial_answers(problem, k, rules, right, given, real_only, whole=None):
     sides, signs = split(bare(problem))
     if signs != ["="]:
         return False, None
@@ -622,14 +701,18 @@ def polynomial_answers(problem, k, rules, right, given, real_only):
                 value(side, {**rules, k: x})
         except ZeroDivisionError:
             continue
+        if whole and not truth(problem, {**whole, k: x}):
+            continue
         if (not given or truth(given, {**rules, k: x})) and not any(close(x, v) for v in right):
             label = f"{x:.8g}".replace("j", "i").strip("()")
             return True, f"{k} = {label} solves it too"
     return True, None
 
 
-def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=()):
-    """None if the answers hold and no other simple number does, or a sentence about what is wrong."""
+def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=(), every=()):
+    """None if the answers hold and no other simple number does, or a sentence about what is wrong. With two or more letters: None only if
+    the list is proved complete, otherwise an Unverified. The answers to a problem with only < or > are examples, not a list. every: the letters
+    a line has to hold for all values of, as in "find A so that 2x = Ax for every x"."""
     rules = known(functions, complex_names)
     names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
     if given:
@@ -655,13 +738,22 @@ def answered(problem, answers, functions=None, given=None, real_only=False, comp
         k, right = names[0], [value(str(a[names[0]]), rules) for a in answers]
         if real_only and any(complex(v).imag for v in right):
             return "An answer is not real."
-        checked, wrong = polynomial_answers(problem, k, rules, right, given, real_only)
-        if checked:
+        # A function with several rules: take each rule by itself, and keep the roots that hold for the whole function.
+        several = [name for name, f in rules.items() if isinstance(f, tuple) and isinstance(f[1], list)]
+        checks = [polynomial_answers(problem, k, {**rules, **{n: (rules[n][0], rule) for n, (rule, _) in zip(several, choice)}}, right, given, real_only, rules if several else None)
+                  for choice in itertools.product(*(rules[n][1] for n in several))]
+        if wrong := next((w for _, w in checks if w), None):
             return wrong
+        if all(checked for checked, _ in checks):
+            return None
         samples = sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)})
         if k in complex_names:
             samples.extend(p[k] for p in points(names, [], complex_names=complex_names))
         for x in samples:
             if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x, **rules})) and not any(close(x, v) for v in right):
                 return f"{k} = {label(x)} solves it too"
+    signs = {sign for group in statements(problem) for s in group for sign in split(s)[1]}
+    if len(names) > 1 and (not answers or "=" in signs):
+        import exact   # it reads with this file
+        return Unverified("complex numbers: I could not prove that there are no others") if complex_names else exact.complete(problem, answers, rules, given, every)
     return None

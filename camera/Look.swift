@@ -51,6 +51,8 @@ struct Look {
     var pointing = false          // a hand is on the page
     var score = 0.0              // how much writing was read, and how surely
     var mayClear = false          // the problem is blur or darkness, which can pass by itself; a cut-off page stays cut off
+    var sheet: CGPath?            // webcam or phone: the light sheet that everything else was painted over around, in upright's coordinates
+    var elsewhere = false         // letters were read outside the crop too, so they may have decided which way up the picture is
     var problem: String?          // what to fix, as something to say; nil when the writing is readable
 }
 
@@ -75,8 +77,70 @@ private func levels(_ gray: Gray, _ r: CGRect) -> [UInt8] {
 private struct Words { let box: CGRect, light: [UInt8], score: Double }
 
 /// tap is where the page was tapped, in the frame's own pixels. It says which page is meant, even when none of the writing can be read.
-/// turned says which way up the page was the last time it could be read.
-func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look {
+/// turned says which way up the page was the last time it could be read, or nil when nothing is known about that.
+/// raw is the picture before its light was evened out.
+func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool? = nil, raw: CIImage? = nil) -> Look {
+    var first = readPage(frame, tap: tap, turned: turned)
+    guard !deskView, let faces = first.faces else { return first }
+    // A webcam or a phone sees more than the desk. The clearest letters can be on a shirt or a chair, while the light washes out the writing on the
+    // page, and a face may be in view. So unless what was read is plainly a page, look for a light sheet and at nothing else.
+    let raw = raw ?? frame, size = frame.extent.size, all = CGRect(origin: .zero, size: size)
+    func turn(_ r: CGRect) -> CGRect { first.flipped ? CGRect(x: size.width - r.maxX, y: size.height - r.maxY, width: r.width, height: r.height) : r }
+    let words = first.text.map(turn), crop = turn(first.crop)
+    let plain = first.crop.isEmpty ? 0 : plainness(PageOutline(crop: first.crop, shape: CGPath(rect: first.crop, transform: nil), score: 0, why: ""), in: first, raw: raw)
+    let light = lightSheets(raw, faces: faces.map(turn)), sheets = light.filter { !$0.covered }.map(\.path)
+    func held(_ s: CGPath) -> Int { words.filter { s.contains(CGPoint(x: $0.midX, y: $0.midY)) }.count }
+    if !first.crop.isEmpty, !words.isEmpty {   // no face in the way, and something was read
+        let home = sheets.max { held($0) < held($1) }
+        if let home, 2 * held(home) > words.count, first.problem != nil { return first }   // it was read on the sheet, so what is wrong is wrong with the page
+        if first.problem == nil, plain >= 0.7 {
+            // In deep shade only the lit part of a page is a light sheet. Then what was read around the writing is better.
+            let onPage = words + first.cropText.map(turn)
+            // Letters elsewhere can turn the picture the wrong way up or narrow the crop. The sheet alone is better then, if it has all the writing.
+            let whole = first.elsewhere && home.map { h in onPage.allSatisfy { h.contains(CGPoint(x: $0.midX, y: $0.midY)) } } == true
+            let same = sheets.contains { let b = $0.boundingBoxOfPath, both = b.intersection(crop); return both.width * both.height > 0.3 * b.width * b.height }
+            // Words on another light sheet, such as a white shirt, aren't on this page. Words just past the page's edge are.
+            let apart = home.map { h in held(h) > 0 && words.contains { let p = CGPoint(x: $0.midX, y: $0.midY); return !h.contains(p) && light.contains { $0.path.contains(p) } } } ?? false
+            if !whole, !apart, same || sheets.isEmpty { return first }
+        }
+    }
+    // White and cream pages in drawings were a "document" with 0.35 or more. Shirts, walls, an empty notebook and one bright yellow page had 0.22 or less.
+    let pages = sheets.compactMap { s -> (path: CGPath, near: Bool, sure: Float)? in
+        let sure = labels(raw, in: s.boundingBoxOfPath.integral.intersection(all))?.filter { ["document", "handwriting"].contains($0.name) }.map(\.sure).max() ?? 0
+        return sure >= 0.3 ? (s, tap.map { t in s.contains(t) } ?? false, sure) : nil
+    }
+    guard let page = pages.max(by: { $0.near != $1.near ? $1.near : $0.sure < $1.sure })?.path else {
+        if first.problem == nil, plain < 0.35 {   // letters on something dark, and no page anywhere (REQ-117)
+            first.crop = .zero; first.problem = "I can't see a page. Put it in view, with its edges showing."
+        }
+        return first
+    }
+    // Everything around the sheet is painted over, so nothing else can be read, taken for the page or saved.
+    let gray = CGColorSpaceCreateDeviceGray()
+    guard let ctx = CGContext(data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8, bytesPerRow: 0, space: gray, bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return first }
+    ctx.setFillColor(CGColor(gray: 1, alpha: 1)); ctx.addPath(page); ctx.fillPath()
+    guard let mask = ctx.makeImage() else { return first }
+    let alone = frame.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: CIImage(color: CIColor(red: 0.2, green: 0.2, blue: 0.2)).cropped(to: all), kCIInputMaskImageKey: CIImage(cgImage: mask)]).cropped(to: all)
+    var second = readPage(alone, tap: tap, turned: turned, painted: true)
+    guard second.faces?.isEmpty == true else { return first }
+    if second.text.isEmpty {   // too faint for this reader, but not for the coach
+        second = Look(upright: turned == true ? alone.oriented(.down) : alone)
+        (second.flipped, second.faces) = (turned == true, [])
+        let light = Gray(raw.cropped(to: page.boundingBoxOfPath.integral.intersection(all)), scale: 0.1).px.sorted()
+        second.paper = light.isEmpty ? 0 : Double(light[light.count * 8 / 10])
+    }
+    var over = CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: size.width, ty: size.height)
+    guard let shape = second.flipped ? page.copy(using: &over) : page else { return first }
+    second.sheet = shape
+    second.crop = shape.boundingBoxOfPath.integral.intersection(all)
+    second.cropText = second.text
+    return second
+}
+
+/// A face that the tests say is there, as fractions of the picture. No test has a picture of a person.
+var testFace: CGRect?
+
+private func readPage(_ frame: CIImage, tap: CGPoint?, turned: Bool?, painted: Bool = false) -> Look {
     let size = frame.extent.size, straight = Gray(frame), around = Gray(w: straight.w, h: straight.h, px: straight.px.reversed())
     let whole = CGRect(origin: .zero, size: size), views = [(straight, frame, CGImagePropertyOrientation.up), (around, frame.oriented(.down), .up)]
     func pixels(_ r: CGRect) -> CGRect { CGRect(x: r.minX * size.width, y: r.minY * size.height, width: r.width * size.width, height: r.height * size.height) }
@@ -85,8 +149,8 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
         let request = VNDetectFaceRectanglesRequest()
         do { try VNImageRequestHandler(ciImage: frame, options: [.ciContext: ciContext]).perform([request]) }
         catch { return nil }
-        return request.results?.map {
-            let r = pixels($0.boundingBox).insetBy(dx: -40, dy: -40)
+        return ((request.results ?? []).map(\.boundingBox) + (painted ? [] : [testFace].compactMap { $0 })).map {
+            let r = pixels($0).insetBy(dx: -40, dy: -40)
             return flipped ? CGRect(x: size.width - r.maxX, y: size.height - r.maxY, width: r.width, height: r.height) : r
         }
     }
@@ -122,6 +186,8 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     func total(_ way: [Words]) -> Double { way.reduce(0) { $0 + $1.score } }
     let best = kept.allSatisfy(\.isEmpty) ? ways : kept
     var flipped = total(best[1]) > total(best[0])
+    // Faint writing gives a few wrong letters both ways up. So a page is only taken to have been turned around since the last time when that is clear.
+    if let turned, flipped != turned, total(best[flipped ? 1 : 0]) < 1.5 * total(best[turned ? 1 : 0]) + 12 { flipped = turned }
     func seenFrom(_ p: CGPoint) -> CGPoint { flipped ? CGPoint(x: size.width - p.x, y: size.height - p.y) : p }
     let text = mainGroup(best[flipped ? 1 : 0], near: tap.map(seenFrom))
     func writingInCrop(_ view: Look) -> [CGRect] {
@@ -130,7 +196,7 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     }
     if let tap, let page = barePage(straight, at: tap), text.isEmpty || !text.reduce(CGRect.null, { $0.union($1) }).insetBy(dx: -300, dy: -300).contains(seenFrom(tap)) {
         // Paper was tapped, but no writing near it could be read. Send the page anyway: the coach may read more than this can.
-        flipped = turned
+        flipped = turned == true
         var result = Look(upright: flipped ? frame.oriented(.down) : frame)
         (result.flipped, result.paper) = (flipped, page.level)
         result.crop = (flipped ? CGRect(x: size.width - page.area.maxX, y: size.height - page.area.maxY, width: page.area.width, height: page.area.height) : page.area).integral
@@ -185,6 +251,7 @@ func look(at frame: CIImage, tap: CGPoint? = nil, turned: Bool = false) -> Look 
     result.crop = result.crop.intersection(upright.extent).integral
 
     result.cropText = writingInCrop(result)
+    result.elsewhere = result.cropText.count < ways[flipped ? 1 : 0].count
     let edge: CGFloat = 14
     for hand in hands.results ?? [] where hand.confidence > 0.5 {
         if let tips = try? hand.recognizedPoints(.all).values.filter({ $0.confidence > 0.3 }),
@@ -463,6 +530,7 @@ private func labels(_ image: CIImage, in part: CGRect) -> [(name: String, sure: 
 /// tap is in upright pixels. It chooses between verified leaves; it cannot verify one.
 func outline(_ seen: Look, tap: CGPoint?) -> (page: PageOutline?, why: String) {
     let image = seen.upright, frame = image.extent
+    if let sheet = seen.sheet { return (PageOutline(crop: seen.crop, shape: sheet, score: 1, why: "sheet_1"), "sheet_1") }
     guard let faces = seen.faces else { return (nil, "face_check_0") }
     let band = CGRect(x: frame.minX, y: seen.flipped ? frame.midY : frame.minY, width: frame.width, height: frame.height / 2)
     let middle = CGPoint(x: seen.crop.midX, y: seen.crop.midY)
@@ -694,6 +762,100 @@ func looksLikePaper(_ pixels: CVPixelBuffer, at p: CGPoint, page: PagePlace?, fa
     }
 }
 let penReach: CGFloat = 0.05   // how far a pen's tip can be from the fingertip, as a fraction of the picture's height
+
+/// How much of what lies inside the outline is light and plain, from 0 to 1, measured in the picture before its light was evened out:
+/// evening makes a dark shirt as light as a page. Paper is as light as the brightest thing near it nearly everywhere, also in dim light and
+/// on both sides of a shadow's edge. Cloth with light printing on it is dark right beside the printing.
+func plainness(_ page: PageOutline, in seen: Look, raw: CIImage) -> Double {
+    let size = raw.extent.size, c = page.crop.intersection(CGRect(origin: .zero, size: size)).integral
+    guard c.width >= 64, c.height >= 64 else { return 0 }
+    let upright = seen.flipped ? raw.oriented(.down) : raw, gray = Gray(upright.cropped(to: c), scale: 0.5)
+    let room = Gray(raw, scale: 0.1).px.sorted(), bright = Double(room[room.count * 95 / 100])
+    // The bright level of each square of 64 pixels, counting only what is inside the outline.
+    let side = 32, across = (gray.w + side - 1) / side, down = (gray.h + side - 1) / side
+    var squares = [[UInt8]](repeating: [], count: across * down)
+    for y in stride(from: 0, to: gray.h, by: 2) { for x in stride(from: 0, to: gray.w, by: 2)
+        where page.shape.contains(CGPoint(x: c.minX + 2 * CGFloat(x) + 1, y: c.maxY - 2 * CGFloat(y) - 1)) {
+        squares[y / side * across + x / side].append(gray.px[y * gray.w + x])
+    } }
+    let level = squares.map { l in l.count < 16 ? 0 : Double(l.sorted()[l.count * 95 / 100]) }
+    var plain = 0, all = 0
+    for j in 0..<down { for i in 0..<across {
+        var near = 0.0
+        for b in max(0, j - 2)...min(down - 1, j + 2) { for a in max(0, i - 2)...min(across - 1, i + 2) { near = max(near, level[b * across + a]) } }
+        let enough = max(0.55 * near, 0.2 * bright), square = squares[j * across + i]
+        plain += square.filter { Double($0) >= enough }.count; all += square.count
+    } }
+    return all == 0 ? 0 : Double(plain) / Double(all)
+}
+
+/// The light sheets in a webcam's or a phone's picture, wherever they lie: areas about as light as the lightest thing there, with an edge around them.
+/// Found by their light alone, because writing that the light washes out can't be read, while a shirt or a chair behind the desk may have clear letters.
+/// A face is never part of one, and covered says that a face hides much of it, so it can't be the page. The paths are in the picture's own pixels.
+func lightSheets(_ raw: CIImage, faces: [CGRect]) -> [(path: CGPath, covered: Bool)] {
+    let cell: CGFloat = 8, map = Bitmap(raw, scale: 1 / cell), w = map.w, h = map.h, frame = raw.extent
+    var light = [Int](repeating: 0, count: w * h)
+    for i in 0..<(w * h) {
+        let r = Int(map.rgba[4 * i]), g = Int(map.rgba[4 * i + 1]), b = Int(map.rgba[4 * i + 2])
+        if 100 * (r - g) <= 14 * r, 100 * (b - g) <= 9 * max(b, 1), 10 * b > 4 * g { light[i] = (r + 2 * g + b) / 4 }
+    }
+    let lit = light.filter { $0 > 0 }.sorted()
+    guard lit.count > w * h / 50, case let level = lit[lit.count * 97 / 100], level > 40 else { return [] }
+    func spot(_ x: Int, _ y: Int) -> CGPoint { CGPoint(x: frame.minX + CGFloat(x) * cell, y: frame.maxY - CGFloat(y) * cell) }
+    var found: [(path: CGPath, covered: Bool)] = []
+    // A wall or a pale desk joins up with the page at the low levels and not at the high one.
+    for part in [82, 68, 52] {
+        let pale = light.map { 100 * $0 > part * level }
+        // One cell off all around, so a thin bright line doesn't join the page to something else.
+        let open = pale.indices.map { i in
+            let x = i % w, y = i / w
+            return pale[i] && (x == 0 || pale[i - 1]) && (x == w - 1 || pale[i + 1]) && (y == 0 || pale[i - w]) && (y == h - 1 || pale[i + w])
+        }
+        var done = [Bool](repeating: false, count: w * h)
+        for start in open.indices where open[start] && !done[start] {
+            var cells = [start], at = 0
+            done[start] = true
+            while at < cells.count {
+                let i = cells[at], x = i % w; at += 1
+                for n in [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w] where n >= 0 && n < open.count && open[n] && !done[n] { done[n] = true; cells.append(n) }
+            }
+            guard cells.count * 100 >= 2 * w * h else { continue }
+            // Straight across whatever a hand or the writing hides: the hull of the corners of its cells, with the cell taken off above.
+            var points: [CGPoint] = []
+            for (y, row) in Dictionary(grouping: cells, by: { $0 / w }) {
+                let x0 = row.min()! % w - 1, x1 = row.max()! % w + 2
+                for x in [x0, x1] { for z in [y - 1, y + 2] { points.append(spot(min(w, max(0, x)), min(h, max(0, z)))) } }
+            }
+            points.sort { $0.x != $1.x ? $0.x < $1.x : $0.y < $1.y }
+            let corners = hullHalf(points) + hullHalf(points.reversed())
+            guard corners.count > 2 else { continue }
+            var area: CGFloat = 0
+            for (a, b) in zip(corners, corners.dropFirst() + corners.prefix(1)) { area += (a.x * b.y - b.x * a.y) / 2 }
+            let hull = CGMutablePath(); hull.addLines(between: corners); hull.closeSubpath()
+            let box = hull.boundingBoxOfPath, sides = [box.minX < frame.minX + 2 * cell, box.maxX > frame.maxX - 2 * cell, box.minY < frame.minY + 2 * cell, box.maxY > frame.maxY - 2 * cell]
+            // A wall, a desk or a window runs out of the picture on opposite sides. Clothes and lamps aren't as solid as a sheet.
+            guard CGFloat(cells.count) * cell * cell > 0.6 * area, !(sides[0] && sides[1]), !(sides[2] && sides[3]) else { continue }
+            guard !found.contains(where: { let b = $0.path.boundingBoxOfPath, both = b.intersection(box); return both.width * both.height > 0.85 * max(b.width * b.height, box.width * box.height) }) else { continue }
+            // A face at the rim is cut away. One over the page hides writing, and a page with a hole in it isn't what the student wrote.
+            var shape: CGPath = hull
+            let over = faces.map { $0.intersection(box) }.filter { !$0.isEmpty }
+            let covered = over.map { $0.width * $0.height }.reduce(0, +) >= 0.08 * area
+            for face in over { shape = shape.subtracting(CGPath(rect: face, transform: nil)) }
+            if !shape.isEmpty { found.append((shape, covered)) }
+        }
+    }
+    return found
+}
+
+/// Half of the hull around points sorted from one side to the other.
+private func hullHalf(_ points: [CGPoint]) -> [CGPoint] {
+    var out: [CGPoint] = []
+    for q in points {
+        while out.count > 1, case let (a, b) = (out[out.count - 2], out[out.count - 1]), (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x) <= 0 { out.removeLast() }
+        out.append(q)
+    }
+    return Array(out.dropLast())
+}
 
 /// Whether there is paper at a point, so a hand moving over the desk, a keyboard or a shirt isn't taken for a tap.
 func paperAt(_ p: CGPoint, in seen: Look) -> Bool {

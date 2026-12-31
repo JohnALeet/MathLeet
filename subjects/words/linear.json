@@ -1,0 +1,271 @@
+{
+ "matrices": {
+  "says": "A table of numbers that holds a whole system of equations, and the steps that solve it.",
+  "why": {
+   "systems": "A matrix is the system with the letters left out, and a row operation is what you did by hand: add a multiple of one equation to another."
+  },
+  "match": [
+   "gaussian elimination",
+   "row reduction",
+   "matrix multiplication",
+   "augmented matrix"
+  ],
+  "check": [
+   {
+    "q": "$A$ has 2 rows and 3 columns, $B$ has 3 rows and 4 columns. What about $AB$?",
+    "choices": [
+     "It isn't defined for these sizes",
+     "It has 3 rows and 3 columns",
+     "It has 2 rows and 4 columns",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each row of $A$ meets each column of $B$, so there are 2 rows and 4 columns of results.",
+    "wrong": {
+     "0": "Expected equal shapes, as for adding. For a product, columns of $A$ must match rows of $B$.",
+     "1": "Kept the inner sizes. Those are the ones that must match, and they disappear."
+    }
+   },
+   {
+    "q": "Elimination for $x$, $y$, $z$ ends with the row $(0\\ \\ 0\\ \\ 0\\mid5)$. How many solutions does the system have?",
+    "choices": [
+     "Infinitely many",
+     "None",
+     "Exactly one",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The row says $0x+0y+0z=5$, and no numbers make that true.",
+    "wrong": {
+     "0": "A row of zeros can go with that, but only if the right side is 0 too.",
+     "2": "Read the row as $z=5$, but the number in front of $z$ is 0."
+    }
+   }
+  ]
+ },
+ "matrix-inverse": {
+  "says": "The matrix that undoes another one, and a single number that tells you whether it exists.",
+  "why": {
+   "matrices": "You find $A^{-1}$ by elimination: the row operations that turn $A$ into the identity turn the identity into $A^{-1}$."
+  },
+  "match": [
+   "inverse matrix",
+   "inverse of a matrix",
+   "determinant",
+   "cramer's rule"
+  ],
+  "check": [
+   {
+    "q": "For which $k$ does $\\begin{pmatrix}2&3\\\\4&k\\end{pmatrix}$ have no inverse?",
+    "choices": [
+     "$k=6$",
+     "$k=0$",
+     "$k=-6$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The determinant is $2k-12$, which is 0 for $k=6$. Then the second row is twice the first.",
+    "wrong": {
+     "1": "Thought that a zero inside the matrix is the problem. The determinant must be zero.",
+     "2": "Added the two products. The determinant is $ad-bc$."
+    }
+   },
+   {
+    "q": "$A$ and $B$ are matrices of the same size that both have an inverse. What is $(AB)^{-1}$?",
+    "choices": [
+     "$B^{-1}A$",
+     "$B^{-1}A^{-1}$",
+     "$A^{-1}B^{-1}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The last thing done is undone first: $AB\\,B^{-1}A^{-1}=AA^{-1}=I$.",
+    "wrong": {
+     "0": "Inverted only one of the two.",
+     "2": "Kept the order. In $ABA^{-1}B^{-1}$ nothing cancels, since matrices can't be swapped in general."
+    }
+   }
+  ]
+ },
+ "vector-spaces": {
+  "says": "Any collection of things you can add and scale without leaving it, and how many directions it really has.",
+  "why": {
+   "matrices": "To see whether vectors are independent, you make them the columns of a matrix and eliminate: they are when every column has a pivot.",
+   "sets": "A subspace is a subset you can't leave by adding or scaling, and you prove that by taking any elements of it and following them."
+  },
+  "match": [
+   "vector space",
+   "subspace",
+   "linear independence",
+   "basis and dimension"
+  ],
+  "check": [
+   {
+    "q": "Which set is a subspace of the plane?",
+    "choices": [
+     "All $(x,y)$ with $x\\ge0$",
+     "All $(x,y)$ with $y=2x$",
+     "All $(x,y)$ with $y=2x+1$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Sums and multiples of points on $y=2x$ are on it again, and it contains $(0,0)$.",
+    "wrong": {
+     "0": "Adding stays inside, but scaling $(1,0)$ by $-1$ leads out.",
+     "2": "It is a line too, but it misses the origin, so scaling by 0 leads out of it."
+    }
+   },
+   {
+    "q": "What is the dimension of the space spanned by $(1,0,1)$, $(0,1,1)$ and $(1,1,2)$?",
+    "choices": [
+     "1",
+     "3",
+     "2",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$(1,1,2)=(1,0,1)+(0,1,1)$, and the first two aren't multiples of each other.",
+    "wrong": {
+     "0": "Counted the relations between the vectors in place of the directions that are left.",
+     "1": "Counted the vectors. The third is the sum of the first two and adds nothing."
+    }
+   }
+  ]
+ },
+ "linear-maps": {
+  "says": "Functions that respect adding and scaling, so a few values decide all the others.",
+  "why": {
+   "vector-spaces": "A linear map is fixed by what it does to a basis, and those images, written in coordinates, are the columns of its matrix.",
+   "functions": "A linear map is a function, and matrix multiplication is defined so that it matches doing one function after another."
+  },
+  "match": [
+   "linear map",
+   "linear transformation",
+   "kernel and image",
+   "rank-nullity"
+  ],
+  "check": [
+   {
+    "q": "$T$ is linear with $T(1,0)=(2,1)$ and $T(0,1)=(0,3)$. What is $T(2,1)$?",
+    "choices": [
+     "$(2,4)$",
+     "$(4,5)$",
+     "$(5,3)$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$T(2,1)=2\\,T(1,0)+T(0,1)=(4,2)+(0,3)$.",
+    "wrong": {
+     "0": "Added the two images and forgot that the first counts twice.",
+     "2": "Used the images as rows of the matrix. They are its columns."
+    }
+   },
+   {
+    "q": "A linear map from $\\mathbb{R}^5$ to $\\mathbb{R}^3$ is onto. What is the dimension of its kernel, the vectors that go to 0?",
+    "choices": [
+     "2",
+     "3",
+     "0",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The dimensions of kernel and image add up to 5, and the image has dimension 3.",
+    "wrong": {
+     "1": "Gave the dimension of the image.",
+     "2": "Mixed up onto with one-to-one. The kernel is only 0 for a map that is one-to-one."
+    }
+   }
+  ]
+ },
+ "eigenvalues": {
+  "says": "The directions that a linear map only stretches or flips, and by how much.",
+  "why": {
+   "matrix-inverse": "$\\lambda$ is an eigenvalue exactly when $A-\\lambda I$ has no inverse, and the determinant tests that.",
+   "linear-maps": "You look at the matrix as a map $T$ from a space to itself, and ask for vectors with $T(v)=\\lambda v$ that aren't 0.",
+   "polynomials": "$\\det(A-\\lambda I)$ is a polynomial in $\\lambda$, and its roots are the eigenvalues."
+  },
+  "match": [
+   "eigenvalue",
+   "eigenvector",
+   "diagonalization",
+   "characteristic polynomial"
+  ],
+  "check": [
+   {
+    "q": "What are the eigenvalues of $\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$?",
+    "choices": [
+     "1 and 3",
+     "$-1$ and $-3$",
+     "2 and 2",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$(2-\\lambda)^2-1=0$ gives $2-\\lambda=\\pm1$.",
+    "wrong": {
+     "1": "Lost a sign when solving $(\\lambda-1)(\\lambda-3)=0$.",
+     "2": "Read off the diagonal. That works only when everything above or below it is 0."
+    }
+   },
+   {
+    "q": "If $Av=3v$, what is always true of $A^2v$?",
+    "choices": [
+     "$A^2v=6v$",
+     "$A^2v=3v$",
+     "$A^2v=9v$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$A(Av)=A(3v)=3Av=9v$.",
+    "wrong": {
+     "0": "Doubled the 3. Applying $A$ again multiplies by 3 again.",
+     "1": "Applied $A$ once."
+    }
+   }
+  ]
+ },
+ "inner-products": {
+  "says": "Lengths and right angles in any vector space, and the closest point in a subspace.",
+  "why": {
+   "vector-spaces": "A projection lands in a subspace: it gives the one vector there that is closest to the vector you started with.",
+   "vectors": "An inner product is anything that obeys the rules of the dot product, so length and right angle keep their meaning, even for functions."
+  },
+  "match": [
+   "inner product",
+   "orthogonal projection",
+   "gram-schmidt",
+   "least squares"
+  ],
+  "check": [
+   {
+    "q": "What is the projection of $(3,4)$ onto the line through $(0,0)$ and $u=(1,1)$?",
+    "choices": [
+     "$(7,7)$",
+     "$(\\frac7{\\sqrt2},\\frac7{\\sqrt2})$",
+     "$(\\frac72,\\frac72)$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac{v\\cdot u}{u\\cdot u}\\,u=\\frac72(1,1)$.",
+    "wrong": {
+     "0": "Forgot to divide by $u\\cdot u=2$.",
+     "1": "Divided by the length of $u$ once. Since $u$ is used twice, you divide by its length twice."
+    }
+   },
+   {
+    "q": "$p$ is the projection of $v$ onto a subspace $W$, and $v$ isn't in $W$. What is always true of $v-p$?",
+    "choices": [
+     "It is at a right angle to all of $W$",
+     "It is at a right angle to $v$ itself",
+     "It is one of the vectors in $W$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The shortest way from $v$ to $W$ meets $W$ at a right angle.",
+    "wrong": {
+     "1": "Took the wrong corner of the triangle. The right angle is where $v-p$ meets $W$.",
+     "2": "That is $p$. If $v-p$ were in $W$ too, then so would $v$ be."
+    }
+   }
+  ]
+ }
+}

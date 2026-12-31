@@ -1,0 +1,973 @@
+{
+ "numbers": {
+  "says": "The same number can be written in many ways, and the order of operations says which part of a calculation comes first.",
+  "why": {},
+  "match": [
+   "order of operations",
+   "adding fractions",
+   "fraction arithmetic",
+   "signs and parentheses"
+  ],
+  "check": [
+   {
+    "q": "What is $\\frac12+\\frac13$?",
+    "choices": [
+     "$\\frac25$",
+     "$\\frac16$",
+     "$\\frac56$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Cut both into sixths: $\\frac36+\\frac26=\\frac56$. Only pieces of the same size can be counted together.",
+    "wrong": {
+     "0": "You added the tops and added the bottoms. Halves and thirds are pieces of different sizes, and the answer can't be less than a half.",
+     "1": "You multiplied the two fractions."
+    }
+   },
+   {
+    "q": "What is $-3^2$?",
+    "choices": [
+     "$-9$",
+     "$-6$",
+     "$9$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The power comes before the minus sign, so this is $-(3\\cdot3)$.",
+    "wrong": {
+     "1": "You multiplied 3 by the exponent. The exponent says how many 3s are multiplied.",
+     "2": "You squared the minus sign too. That would be written $(-3)^2$."
+    }
+   }
+  ]
+ },
+ "linear-equations": {
+  "says": "A linear equation hides one number, and you find it by doing the same thing to both sides until it stands alone.",
+  "why": {
+   "numbers": "To get $x$ alone in $\\frac23x-4=6$ you undo the subtraction first and the fraction last, which is the order of operations run backward."
+  },
+  "match": [
+   "linear equation in one",
+   "solving linear equations",
+   "solve for x",
+   "isolate the variable",
+   "isolating a variable"
+  ],
+  "check": [
+   {
+    "q": "Solve $3(x-2)=12$.",
+    "choices": [
+     "$x=\\frac{14}{3}$",
+     "$x=6$",
+     "$x=2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Divide both sides by 3 to get $x-2=4$, then add 2.",
+    "wrong": {
+     "0": "You multiplied only the $x$ by 3. The 3 belongs to the $-2$ as well.",
+     "2": "You took 2 away at the end. To undo a subtraction you add."
+    }
+   },
+   {
+    "q": "Which equation has the same solution as $5x-3=2x+9$?",
+    "choices": [
+     "$3x=12$",
+     "$3x=6$",
+     "$7x=12$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Take $2x$ from both sides and add 3 to both sides.",
+    "wrong": {
+     "1": "You added 3 on the left but took 3 away on the right.",
+     "2": "You added $2x$ on the left and took it away on the right. Both sides need the same move."
+    }
+   }
+  ]
+ },
+ "lines": {
+  "says": "The slope says how far a line climbs for each step to the right, and with one point it fixes the whole line.",
+  "why": {
+   "linear-equations": "Putting a height in for $y$ in $y=2x+1$ leaves a linear equation, and solving it tells you where the line reaches that height."
+  },
+  "match": [
+   "slope of a line",
+   "equation of a line",
+   "slope-intercept",
+   "point-slope",
+   "parallel and perpendicular lines"
+  ],
+  "check": [
+   {
+    "q": "What is the slope of the line through $(1,2)$ and $(3,8)$?",
+    "choices": [
+     "$\\frac13$",
+     "$6$",
+     "$-3$",
+     "$3$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "It climbs $8-2=6$ while it goes $3-1=2$ to the right, and $\\frac62=3$.",
+    "wrong": {
+     "0": "You divided the step to the right by the climb. Slope is climb for each step right.",
+     "1": "That is the whole climb. It took 2 steps to the right to get there.",
+     "2": "You took the two points in one order on top and in the other order below."
+    }
+   },
+   {
+    "q": "A line goes through $(0,5)$ and falls 2 for each step to the right. What is its equation?",
+    "choices": [
+     "$y=5x-2$",
+     "$y=5-2x$",
+     "$y=5+2x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It starts at height 5 where $x=0$, and each step to the right takes away 2.",
+    "wrong": {
+     "0": "You swapped the starting height and the slope.",
+     "2": "This line climbs 2 for each step. Falling makes the slope negative."
+    }
+   }
+  ]
+ },
+ "systems": {
+  "says": "A system asks for numbers that make several equations true at the same time.",
+  "why": {
+   "linear-equations": "Substitution and elimination both remove one unknown, and what is left is a linear equation with a single unknown.",
+   "lines": "Each equation with two unknowns draws a line, so the solution is the point on both lines, and two parallel lines have none."
+  },
+  "match": [
+   "system of equations",
+   "systems of equations",
+   "systems of linear equations",
+   "simultaneous equations"
+  ],
+  "check": [
+   {
+    "q": "$x+y=10$ and $x-y=4$. What is $x$?",
+    "choices": [
+     "$3$",
+     "$14$",
+     "$7$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Add the two equations and $y$ is gone: $2x=14$.",
+    "wrong": {
+     "0": "That is $y$. The question asks for $x$.",
+     "1": "That is $2x$. One step is still missing."
+    }
+   },
+   {
+    "q": "One equation is the line $y=2x+1$, the other is $y=2x+5$. How many solutions does the system have?",
+    "choices": [
+     "Infinitely many",
+     "None",
+     "Exactly one",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The lines have the same slope and different heights, so they never meet, and no point is on both.",
+    "wrong": {
+     "0": "That needs the two equations to be the same line. These are always 4 apart.",
+     "2": "Two lines meet once when their slopes differ. These have the same slope."
+    }
+   }
+  ]
+ },
+ "exponents": {
+  "says": "An exponent says how many copies of a number are multiplied, and the exponent rules come from counting copies.",
+  "why": {
+   "numbers": "$2^3$ is only short for $2\\cdot2\\cdot2$, and $2^{-3}$ is the fraction $\\frac18$, so every rule here is multiplying and dividing written shorter."
+  },
+  "match": [
+   "exponent rules",
+   "laws of exponents",
+   "negative exponents",
+   "fractional exponents",
+   "power of a power"
+  ],
+  "check": [
+   {
+    "q": "What is $x^3\\cdot x^4$?",
+    "choices": [
+     "$x^7$",
+     "$x^{12}$",
+     "$2x^7$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Three copies of $x$ and four more copies make seven copies.",
+    "wrong": {
+     "1": "You multiplied the exponents. That is for $(x^3)^4$, which is four groups of three.",
+     "2": "You also added the two $x$. They are multiplied, so no 2 appears."
+    }
+   },
+   {
+    "q": "What is $2^{-3}$?",
+    "choices": [
+     "$-8$",
+     "$-6$",
+     "$\\frac18$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each step down in the exponent divides by 2: $2^0=1$, $2^{-1}=\\frac12$, and so on.",
+    "wrong": {
+     "0": "You turned the minus sign of the exponent into a minus sign for the number. It means divide.",
+     "1": "You multiplied 2 by the exponent."
+    }
+   }
+  ]
+ },
+ "factoring": {
+  "says": "Expanding turns a product into a sum, and factoring turns the sum back into a product.",
+  "why": {
+   "linear-equations": "Clearing the parentheses in $3(x-2)=12$ is already expanding, and factoring is that same step read backward.",
+   "exponents": "Expanding $(x+2)(x+3)$ gives $x\\cdot x$, and you have to know that this is $x^2$ and can't be collected with $2x$ and $3x$."
+  },
+  "match": [
+   "expanding and factoring",
+   "factoring quadratics",
+   "factor by grouping",
+   "factoring by grouping",
+   "difference of squares",
+   "factoring out",
+   "multiplying out"
+  ],
+  "check": [
+   {
+    "q": "Expand $(x+3)^2$.",
+    "choices": [
+     "$x^2+6x+9$",
+     "$x^2+9$",
+     "$x^2+3x+9$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$(x+3)(x+3)$ has four products: $x^2$, $3x$, $3x$ and 9.",
+    "wrong": {
+     "1": "You squared each part alone and lost the two middle products $3x$ and $3x$.",
+     "2": "You counted the middle product once. It comes up twice."
+    }
+   },
+   {
+    "q": "Factor $x^2-5x+6$.",
+    "choices": [
+     "$(x+1)(x-6)$",
+     "$(x+2)(x+3)$",
+     "$(x-1)(x-6)$",
+     "$(x-2)(x-3)$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "The two numbers have to multiply to 6 and add to $-5$: $-2$ and $-3$.",
+    "wrong": {
+     "0": "These add to $-5$ but multiply to $-6$.",
+     "1": "These multiply to 6 but add to $+5$.",
+     "2": "These multiply to 6 but add to $-7$."
+    }
+   }
+  ]
+ },
+ "functions": {
+  "says": "A function is a rule that gives exactly one output for each input it accepts.",
+  "why": {
+   "linear-equations": "Asking which input of $f(x)=2x+3$ gives 11 means solving $2x+3=11$, and finding the inverse is the same solving with a letter in place of 11.",
+   "lines": "The line $y=2x+1$ is a function you can already see: pick an $x$, go straight up or down to the line, and read off one $y$."
+  },
+  "match": [
+   "function composition",
+   "composition of functions",
+   "inverse of a function",
+   "domain and range",
+   "evaluating functions",
+   "function notation"
+  ],
+  "check": [
+   {
+    "q": "$f(x)=x^2+1$ and $g(x)=2x$. What is $f(g(3))$?",
+    "choices": [
+     "$60$",
+     "$37$",
+     "$20$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The inside goes first: $g(3)=6$. Then $f(6)=36+1$.",
+    "wrong": {
+     "0": "You multiplied $f(3)$ by $g(3)$. Here the result of $g$ goes into $f$.",
+     "2": "You did $f$ first and then $g$. The function nearest the 3 acts first."
+    }
+   },
+   {
+    "q": "$f(x)=x^2$. What is $f(x+1)$?",
+    "choices": [
+     "$x^2(x+1)$",
+     "$x^2+1$",
+     "$(x+1)^2$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The whole input $x+1$ goes where $x$ was.",
+    "wrong": {
+     "0": "You read $f(x+1)$ as a multiplication. The parentheses hold the input.",
+     "1": "That is $f(x)+1$. The 1 was added to the output, not to the input."
+    }
+   }
+  ]
+ },
+ "quadratics": {
+  "says": "A quadratic has an $x^2$ in it, its graph is a parabola, and it is 0 at two places, one place or none.",
+  "why": {
+   "factoring": "Once $x^2-5x+6$ is written as $(x-2)(x-3)$, it can only be 0 when one of the factors is 0, and that gives both solutions.",
+   "functions": "The solutions of $x^2-5x+6=0$ are the inputs where the function $f(x)=x^2-5x+6$ gives 0, which is where its graph meets the $x$ axis."
+  },
+  "match": [
+   "quadratic formula",
+   "completing the square",
+   "quadratic equation",
+   "discriminant",
+   "vertex form"
+  ],
+  "check": [
+   {
+    "q": "What are all the solutions of $x^2=3x$?",
+    "choices": [
+     "$x=3$ only",
+     "$x=0$ and $x=-3$",
+     "$x=0$ and $x=3$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Bring everything to one side: $x(x-3)=0$, so $x=0$ or $x=3$.",
+    "wrong": {
+     "0": "You divided by $x$, and that throws away the solution where $x$ is 0.",
+     "1": "The factor $x-3$ is 0 at $+3$, not at $-3$."
+    }
+   },
+   {
+    "q": "For $f(x)=x^2+2x+5$ the number $b^2-4ac$ is $-16$. What does its graph do?",
+    "choices": [
+     "It never meets the $x$ axis",
+     "It touches the $x$ axis once",
+     "It crosses the $x$ axis twice",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The quadratic formula would need the root of $-16$, so no real $x$ gives 0.",
+    "wrong": {
+     "1": "That happens when $b^2-4ac$ is exactly 0.",
+     "2": "That needs $b^2-4ac$ to be positive."
+    }
+   }
+  ]
+ },
+ "radicals": {
+  "says": "A root undoes a power, so $\\sqrt{x}$ is the number, not negative, whose square is $x$.",
+  "why": {
+   "exponents": "$\\sqrt x$ is $x^{1/2}$, so $\\sqrt{ab}=\\sqrt a\\sqrt b$ is the exponent rule $(ab)^{1/2}=a^{1/2}b^{1/2}$.",
+   "quadratics": "Squaring both sides of $\\sqrt{x+6}=x$ leaves the quadratic $x+6=x^2$, and one of its two solutions doesn't fit the equation you started with."
+  },
+  "match": [
+   "simplifying radicals",
+   "radical equation",
+   "radical expression",
+   "rationalize the denominator",
+   "rationalizing the denominator"
+  ],
+  "check": [
+   {
+    "q": "What is $\\sqrt{9+16}$?",
+    "choices": [
+     "$7$",
+     "$5$",
+     "$25$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Add first: $\\sqrt{25}=5$.",
+    "wrong": {
+     "0": "You took the root of each part. A root splits over a product, not over a sum.",
+     "2": "That is the sum. The root of it is still to be taken."
+    }
+   },
+   {
+    "q": "Squaring both sides of $\\sqrt{x+2}=x$ leads to $x=2$ and $x=-1$. Which of them solve the first equation?",
+    "choices": [
+     "Only $x=-1$",
+     "Both of them",
+     "Only $x=2$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "At $-1$ the left side is $\\sqrt1=1$ and the right side is $-1$. Squaring hid that difference in sign.",
+    "wrong": {
+     "0": "Put it back: the left side is 1 and the right side is $-1$.",
+     "1": "Squaring can add solutions that weren't there, so each one has to be tried in the first equation."
+    }
+   }
+  ]
+ },
+ "rational-expressions": {
+  "says": "A rational expression is a fraction with polynomials on top and below, and it follows the same rules as a fraction of numbers.",
+  "why": {
+   "factoring": "You may cancel only what multiplies the whole top and the whole bottom, so $\\frac{x^2-9}{x-3}$ first has to become $\\frac{(x-3)(x+3)}{x-3}$."
+  },
+  "match": [
+   "rational expression",
+   "algebraic fractions",
+   "common denominator"
+  ],
+  "check": [
+   {
+    "q": "Simplify $\\frac{x^2+3x}{x}$, where $x$ isn't 0.",
+    "choices": [
+     "$4x$",
+     "$x+3$",
+     "$x^2+3$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$x$ is a factor of the whole top: $\\frac{x(x+3)}{x}$.",
+    "wrong": {
+     "0": "You cancelled the $x$ with $x^2$ only and then collected $x+3x$.",
+     "2": "You cancelled the $x$ with $3x$ only. It has to divide every term on top."
+    }
+   },
+   {
+    "q": "What is $\\frac1x+\\frac1y$?",
+    "choices": [
+     "$\\frac{x+y}{xy}$",
+     "$\\frac{1}{x+y}$",
+     "$\\frac{2}{x+y}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "With the common bottom $xy$ the pieces are $\\frac{y}{xy}$ and $\\frac{x}{xy}$.",
+    "wrong": {
+     "1": "You put the sum under one 1. Try $x=y=1$: the sum is 2, and this gives a half.",
+     "2": "You added tops and bottoms. Try $x=y=1$: the sum is 2, and this gives 1."
+    }
+   }
+  ]
+ },
+ "polynomials": {
+  "says": "A polynomial is a sum of powers of $x$ with numbers in front, and each root $r$ gives it a factor $x-r$.",
+  "why": {
+   "quadratics": "Dividing out one known root shrinks a cubic to a quadratic, and the quadratic gives the other two.",
+   "rational-expressions": "Long division rewrites the fraction $\\frac{x^3+1}{x-1}$ as $x^2+x+1+\\frac{2}{x-1}$, so you need to know what such a fraction means and where it has no value."
+  },
+  "match": [
+   "dividing polynomials",
+   "polynomial long division",
+   "synthetic division",
+   "the remainder theorem",
+   "factor theorem",
+   "rational root",
+   "roots of a polynomial"
+  ],
+  "check": [
+   {
+    "q": "What is the remainder when $x^3-2x+5$ is divided by $x-1$?",
+    "choices": [
+     "$6$",
+     "$4$",
+     "$5$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Everything with the factor $x-1$ is 0 at $x=1$, so the remainder is the value there: $1-2+5$.",
+    "wrong": {
+     "0": "You put in $-1$. The factor $x-1$ is 0 at $+1$.",
+     "2": "That is the value at 0, which belongs to dividing by $x$."
+    }
+   },
+   {
+    "q": "Which of these is a factor of $x^3-7x+6$?",
+    "choices": [
+     "$x+1$",
+     "$x-3$",
+     "$x+2$",
+     "$x+3$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "Its value at $-3$ is $-27+21+6=0$, and a root $-3$ gives the factor $x+3$.",
+    "wrong": {
+     "0": "1 is a root, but its factor is $x-1$. At $-1$ the value is 12.",
+     "1": "That would need the value at $+3$ to be 0. It is 12.",
+     "2": "2 is a root, but its factor is $x-2$. At $-2$ the value is 12."
+    }
+   }
+  ]
+ },
+ "complex-numbers": {
+  "says": "Complex numbers add a number $i$ with $i^2=-1$, so every quadratic has solutions.",
+  "why": {
+   "quadratics": "$x^2+1=0$ has no real solution, and $i$ is the number added so that it has one. With $i$ the quadratic formula always gives an answer.",
+   "radicals": "$\\sqrt{-9}$ becomes $3i$ by splitting it into $\\sqrt9\\cdot\\sqrt{-1}$, so you have to know when a root splits: $\\sqrt{ab}=\\sqrt a\\sqrt b$ breaks down if $a$ and $b$ are both negative."
+  },
+  "match": [
+   "arithmetic of complex numbers",
+   "imaginary number",
+   "imaginary unit",
+   "complex conjugate",
+   "complex solutions of a quadratic"
+  ],
+  "check": [
+   {
+    "q": "What is $(2i)^2$?",
+    "choices": [
+     "$4$",
+     "$-2$",
+     "$4i$",
+     "$-4$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "$2^2\\cdot i^2=4\\cdot(-1)$.",
+    "wrong": {
+     "0": "You squared the 2 and dropped the $i$. $i^2$ is $-1$, not 1.",
+     "1": "You squared only the $i$. The 2 is squared too.",
+     "2": "You squared the 2 and left the $i$ as it was."
+    }
+   },
+   {
+    "q": "What is $(1+2i)(1-2i)$?",
+    "choices": [
+     "$-3$",
+     "$1-4i$",
+     "$5$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The middle products cancel and leave $1-4i^2=1+4$.",
+    "wrong": {
+     "0": "You took $i^2$ as 1. It is $-1$, which turns $-4$ into $+4$.",
+     "1": "You wrote $i\\cdot i$ as $i$. It is $i^2=-1$."
+    }
+   }
+  ]
+ },
+ "logarithms": {
+  "says": "A logarithm answers the question: which exponent gives this number?",
+  "why": {
+   "exponents": "A logarithm is an exponent: $\\log_2 8=3$ because $2^3=8$. So $\\log(ab)=\\log a+\\log b$ is the rule that exponents add when you multiply.",
+   "functions": "$\\ln x$ is the inverse of the function $e^x$, so you have to know what it means for one function to undo another."
+  },
+  "match": [
+   "exponential equation",
+   "logarithmic equation",
+   "properties of logarithms",
+   "laws of logarithms",
+   "log rules",
+   "change of base"
+  ],
+  "check": [
+   {
+    "q": "What is $\\log_2 8+\\log_2 4$?",
+    "choices": [
+     "$32$",
+     "$\\log_2 12$",
+     "$6$",
+     "$5$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "The exponents are 3 and 2. Added, they give the exponent of $8\\cdot4=32$.",
+    "wrong": {
+     "0": "That is $8\\cdot4$. The log asks for the exponent that gives it.",
+     "1": "You added 8 and 4 inside. A sum of logs belongs to the product, $\\log_2 32$.",
+     "2": "You multiplied the two logs. The plus sign says add."
+    }
+   },
+   {
+    "q": "Solve $e^{2x}=7$.",
+    "choices": [
+     "$x=\\frac{\\ln7}{2}$",
+     "$x=\\ln\\frac72$",
+     "$x=\\ln7-2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The log of both sides gives $2x=\\ln7$. Then divide by 2.",
+    "wrong": {
+     "1": "You divided the 7 by 2 before taking the log. The 2 is in the exponent, so the log comes first.",
+     "2": "You took the 2 away. It multiplies $x$, so you divide by it."
+    }
+   }
+  ]
+ },
+ "inequalities": {
+  "says": "An inequality has a whole stretch of solutions, and an absolute value measures distance from 0.",
+  "why": {
+   "linear-equations": "You solve $-2x<6$ with the same moves as an equation, with one difference: dividing by a negative number turns the sign around.",
+   "quadratics": "To solve $x^2-5x+6<0$ you first find where the quadratic is 0, because only at those places can it change sign."
+  },
+  "match": [
+   "absolute value",
+   "solving inequalities",
+   "quadratic inequalit",
+   "linear inequalit"
+  ],
+  "check": [
+   {
+    "q": "Solve $-2x<6$.",
+    "choices": [
+     "$x>-3$",
+     "$x>3$",
+     "$x<-3$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Dividing by $-2$ turns the sign around. Try $x=0$: $0<6$ is true, and 0 is more than $-3$.",
+    "wrong": {
+     "1": "You lost the minus sign: $\\frac{6}{-2}$ is $-3$.",
+     "2": "You divided by $-2$ and left the sign as it was. Try $x=0$: it works, but this leaves it out."
+    }
+   },
+   {
+    "q": "Which numbers satisfy $|x-3|<2$?",
+    "choices": [
+     "$-5<x<-1$",
+     "$x<1$ or $x>5$",
+     "$x<5$",
+     "$1<x<5$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "It asks for the numbers less than 2 away from 3.",
+    "wrong": {
+     "0": "You measured from $-3$. $x-3$ is 0 at $+3$.",
+     "1": "These are the numbers more than 2 away from 3.",
+     "2": "You solved $x-3<2$ only. A number far to the left, such as $-100$, isn't near 3."
+    }
+   }
+  ]
+ },
+ "conics": {
+  "says": "Circles, ellipses, parabolas and hyperbolas are the curves you get from equations with $x^2$ and $y^2$ in them.",
+  "why": {
+   "quadratics": "Completing the square turns $x^2-6x+y^2=0$ into $(x-3)^2+y^2=9$, and only then can you read off the center and the radius."
+  },
+  "match": [
+   "conic section",
+   "equation of a circle",
+   "ellipse",
+   "hyperbola",
+   "focus of a parabola"
+  ],
+  "check": [
+   {
+    "q": "What are the center and radius of $(x-3)^2+(y+2)^2=16$?",
+    "choices": [
+     "Center $(3,-2)$, radius 16",
+     "Center $(-3,2)$, radius 4",
+     "Center $(3,-2)$, radius 4",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The equation says that the squared distance from $(3,-2)$ is 16, so the distance is 4.",
+    "wrong": {
+     "0": "16 is the square of the radius.",
+     "1": "You read the signs as they stand. $x-3$ is 0 at $x=3$."
+    }
+   },
+   {
+    "q": "How far is the farthest point of $\\frac{x^2}{9}+\\frac{y^2}{4}=1$ from its center?",
+    "choices": [
+     "$9$",
+     "$3$",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "With $y=0$ you get $x^2=9$, so the curve reaches 3 to each side.",
+    "wrong": {
+     "0": "9 is the square of that distance.",
+     "2": "That is how far it reaches up and down, which is the shorter way."
+    }
+   }
+  ]
+ },
+ "sequences": {
+  "says": "A sequence is a list of numbers with a rule, and a series is what you get when you add its terms.",
+  "why": {
+   "functions": "A sequence is a function whose inputs are 1, 2, 3 and so on, so $a_n=3n+1$ is read just like $f(x)=3x+1$.",
+   "exponents": "Multiplying by $r$ again and again gives $a_n=a_1r^{n-1}$, and the exponent counts the steps you have taken."
+  },
+  "match": [
+   "arithmetic sequence",
+   "geometric sequence",
+   "arithmetic series",
+   "sigma notation",
+   "finite geometric"
+  ],
+  "check": [
+   {
+    "q": "A list starts 5, 8, 11 and keeps adding 3. What is the 10th term?",
+    "choices": [
+     "$30$",
+     "$32$",
+     "$35$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "From the 1st term to the 10th there are 9 steps: $5+9\\cdot3$.",
+    "wrong": {
+     "0": "You took $10\\cdot3$ and left out the start.",
+     "2": "You took 10 steps. The first term is there before any step."
+    }
+   },
+   {
+    "q": "What is $\\sum_{k=1}^{3}2^k$?",
+    "choices": [
+     "$15$",
+     "$12$",
+     "$8$",
+     "$14$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "Put in 1, 2 and 3 and add: $2+4+8$.",
+    "wrong": {
+     "0": "You began at $k=0$. The number under the sign says to begin at 1.",
+     "1": "You added $2k$: $2+4+6$. Here $k$ is the exponent.",
+     "2": "That is only the last term. The sign says to add all of them."
+    }
+   }
+  ]
+ },
+ "polynomial-relations": {
+  "says": "The coefficients of a polynomial already contain the sum and the product of its roots.",
+  "why": {
+   "polynomials": "Writing a cubic as $(x-r)(x-s)(x-t)$ and multiplying it out shows each coefficient as a sum of products of the roots.",
+   "complex-numbers": "The relations count every root, so a cubic with one real root also needs its two complex ones, and with real coefficients those come as a pair $a+bi$ and $a-bi$."
+  },
+  "match": [
+   "vieta",
+   "roots and coefficients",
+   "sum of the roots",
+   "sum and product of the roots",
+   "symmetric functions of the roots"
+  ],
+  "check": [
+   {
+    "q": "The roots of $x^2-6x+4=0$ are $r$ and $s$. What is $r^2+s^2$?",
+    "choices": [
+     "$28$",
+     "$32$",
+     "$36$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$r+s=6$ and $rs=4$, so $r^2+s^2=(r+s)^2-2rs=36-8$.",
+    "wrong": {
+     "1": "You took $rs$ away once. It is in $(r+s)^2$ twice.",
+     "2": "That is $(r+s)^2$, which still has $2rs$ in it."
+    }
+   },
+   {
+    "q": "A cubic with real coefficients has the root $2+i$. Which number must be a root too?",
+    "choices": [
+     "$-2-i$",
+     "$-2+i$",
+     "$2-i$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "With real coefficients the imaginary parts can only cancel if the root with $-i$ is there as well.",
+    "wrong": {
+     "0": "You changed both signs. Only the imaginary part changes.",
+     "1": "You changed the sign of the real part. Only the imaginary part changes."
+    }
+   }
+  ]
+ },
+ "harder-series": {
+  "says": "Some long sums fall together to a few terms when each term is written as a difference.",
+  "why": {
+   "sequences": "You still add $a_1+a_2+\\dots+a_n$ in order, and the trick is that each term, written as a difference, cancels a part of its neighbor.",
+   "rational-expressions": "In $\\frac{1}{n(n+1)}$ nothing cancels until you split it into $\\frac1n-\\frac1{n+1}$, which is adding two fractions read backward."
+  },
+  "match": [
+   "telescoping",
+   "method of differences",
+   "arithmetico-geometric"
+  ],
+  "check": [
+   {
+    "q": "$\\frac{1}{n(n+1)}=\\frac1n-\\frac1{n+1}$. What do these terms add up to for $n=1$ to $9$?",
+    "choices": [
+     "$\\frac1{90}$",
+     "$\\frac{9}{10}$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Everything between the ends cancels and leaves $1-\\frac1{10}$.",
+    "wrong": {
+     "0": "That is only the last term, $\\frac{1}{9\\cdot10}$.",
+     "2": "You kept the first part and forgot the last one, $-\\frac1{10}$."
+    }
+   },
+   {
+    "q": "What is $\\frac12\\cdot\\frac23\\cdot\\frac34\\cdots\\frac9{10}$?",
+    "choices": [
+     "$\\frac9{10}$",
+     "$\\frac12$",
+     "$\\frac1{10}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each bottom cancels the next top. The first top and the last bottom stay.",
+    "wrong": {
+     "0": "That is only the last factor. The others make the product smaller.",
+     "1": "That is only the first factor. Its bottom cancels with the next top."
+    }
+   }
+  ]
+ },
+ "classic-inequalities": {
+  "says": "These two inequalities give the smallest or largest value a sum or product can have, and say when it is reached.",
+  "why": {
+   "inequalities": "Both proofs start from the fact that a square is never negative, and every later move has to keep the sign pointing the same way.",
+   "radicals": "$(\\sqrt a-\\sqrt b)^2\\ge0$ multiplies out to $a+b\\ge2\\sqrt{ab}$, so you have to know what happens when roots are squared and multiplied."
+  },
+  "match": [
+   "am-gm",
+   "cauchy-schwarz",
+   "arithmetic mean and geometric mean"
+  ],
+  "check": [
+   {
+    "q": "$x$ is positive. What is the smallest value of $x+\\frac9x$?",
+    "choices": [
+     "$10$",
+     "$3$",
+     "$9$",
+     "$6$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "$x+\\frac9x\\ge2\\sqrt{x\\cdot\\frac9x}=6$, and $x=3$ reaches it.",
+    "wrong": {
+     "0": "That is the value at $x=1$. At $x=3$ it is smaller.",
+     "1": "That is the $x$ where it happens. The value there is $3+3$.",
+     "2": "You multiplied $x$ and $\\frac9x$. The question is about their sum."
+    }
+   },
+   {
+    "q": "$a$ and $b$ are positive. When is $a+b$ equal to $2\\sqrt{ab}$?",
+    "choices": [
+     "Only when $a=b$",
+     "Only when $ab=1$",
+     "For all $a$ and $b$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The difference is $(\\sqrt a-\\sqrt b)^2$, and that is 0 only when both roots are the same.",
+    "wrong": {
+     "1": "Try $a=2$ and $b=\\frac12$: the sum is $2.5$ and the other side is 2.",
+     "2": "Try $a=1$ and $b=4$: the sum is 5 and the other side is 4."
+    }
+   }
+  ]
+ },
+ "functional-equations": {
+  "says": "Here the unknown isn't a number but a whole function, and you find it by choosing inputs.",
+  "why": {
+   "functions": "The equation holds for every input, so you may put $0$, $1$ or $-x$ wherever $x$ stands, and that is only clear if you see $x$ as a place for an input.",
+   "polynomials": "If you know that the function is a polynomial, comparing the degrees and coefficients of both sides tells you which one it is."
+  },
+  "match": [
+   "functional equation",
+   "find all functions"
+  ],
+  "check": [
+   {
+    "q": "$f(x+y)=f(x)+f(y)$ for all $x$ and $y$. What is $f(0)$?",
+    "choices": [
+     "$1$",
+     "It can be any number",
+     "$0$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Put in $x=y=0$: $f(0)=f(0)+f(0)$, and only 0 is twice itself.",
+    "wrong": {
+     "0": "1 fits $f(x+y)=f(x)\\cdot f(y)$. Here the outputs are added.",
+     "1": "Try 5 with $x=y=0$: the left side is 5 and the right side is 10."
+    }
+   },
+   {
+    "q": "$f(x)+2f(-x)=3x$ for every $x$. What is $f(1)$?",
+    "choices": [
+     "$-3$",
+     "$1$",
+     "$3$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$x=1$ gives $f(1)+2f(-1)=3$, and $x=-1$ gives $f(-1)+2f(1)=-3$. Solve the two together.",
+    "wrong": {
+     "1": "You read $f(-x)$ as $f(x)$. They are two different values.",
+     "2": "The size is right and the sign is lost: from $-3f(1)=9$ you get $-3$."
+    }
+   }
+  ]
+ },
+ "contest-algebra": {
+  "says": "Contest problems hide a short way, and the skill is seeing which tool opens it.",
+  "why": {
+   "polynomial-relations": "When a problem asks for $r^2+s^2$ you can skip finding the roots, because it is $(r+s)^2-2rs$ and both parts are in the coefficients.",
+   "harder-series": "A long sum is often built so that neighbors cancel, and you have to know the rewriting that makes them do it.",
+   "classic-inequalities": "A smallest value found with AM-GM counts only if it is really reached, so you have to check that $a=b$ can happen.",
+   "functional-equations": "There you learned to choose the input that makes a messy part vanish, and that move works on any identity that holds for every $x$."
+  },
+  "match": [
+   "contest algebra",
+   "contest problem",
+   "contest strateg",
+   "olympiad"
+  ],
+  "check": [
+   {
+    "q": "$x+\\frac1x=3$. What is $x^2+\\frac1{x^2}$?",
+    "choices": [
+     "$11$",
+     "$7$",
+     "$9$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Square both sides: $x^2+2+\\frac1{x^2}=9$. There is no need to find $x$.",
+    "wrong": {
+     "0": "You added the 2. It is already inside the 9, so it has to be taken away.",
+     "2": "You squared each part alone and lost the middle product, which is 2."
+    }
+   },
+   {
+    "q": "$(3x-2)^5$ is multiplied out. What do all its coefficients add up to?",
+    "choices": [
+     "$243$",
+     "$3125$",
+     "$-32$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "At $x=1$ every power of $x$ is 1, so the value there is the sum of the coefficients: $(3-2)^5$.",
+    "wrong": {
+     "0": "That is $3^5$, the coefficient of $x^5$ alone.",
+     "1": "You added 3 and 2 and lost the minus sign.",
+     "2": "You put in $x=0$, which leaves only the constant term."
+    }
+   }
+  ]
+ }
+}

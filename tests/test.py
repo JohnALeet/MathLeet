@@ -318,7 +318,8 @@ class Memory(Case):
     def test_memory(self):
         S = str(self.data / "study.py")   # a copy on its own, so it passes in a helper's folder too
         self.data.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / "home/study.py", S)
+        for name in ("study.py", "coach.py"):
+            shutil.copy(ROOT / "home" / name, self.data)
         self.assertIn("fresh start", self.run_(S, "brief"))
         self.run_(S, "working-on", "--topic", "Logic", "--problem", "p", "--status", "row 2")
         self.run_(S, "remember", "likes pictures")
@@ -736,6 +737,26 @@ class Tap(Case):
         self.assertIn("close-up: ", notes[0])
         self.assertTrue((folder / "1.close.jpg").exists())
 
+    def test_faint_page_upright(self):
+        """Desk View sees the page from across the desk. A few letters misread the wrong way up don't turn it, and a page that really lies the other way round is still saved upright (REQ-101)."""
+        (self.data / "voice").write_text("off\n")
+        def tap(t): return 0.4 + (0.03 * abs(math.sin(math.pi * (t - 2) / 0.3)) if 2 < t < 2.6 else 0)
+        lines = "".join(f"{t / 30} 0.5 {tap(t / 30)}\n" if 1.2 < t / 30 < 3.6 else f"{t / 30}\n" for t in range(9 * 30))
+        for name in ("faint-page-misread", "page-turned-around"):
+            with self.subTest(name):
+                folder = self.data / name
+                folder.mkdir()
+                subprocess.run([ROOT / "bin/deskshot", "--tap", "--stay", "--again", "--rehearse", ROOT / f"tests/{name}.png", folder], input=lines, text=True, capture_output=True, env=self.env, timeout=60)
+                self.assertTrue((folder / "1.jpg").exists(), "a photo was saved")
+                small = self.data / "small.bmp"   # the drawing has one dark square, in the upper right corner of the page
+                subprocess.run(["sips", "-s", "format", "bmp", "-z", "60", "60", folder / "1.jpg", "--out", small], capture_output=True, check=True)
+                raw = small.read_bytes()
+                start, wide, high, bits = int.from_bytes(raw[10:14], "little"), int.from_bytes(raw[18:22], "little"), int.from_bytes(raw[22:26], "little", signed=True), int.from_bytes(raw[28:30], "little")
+                row = (wide * bits // 8 + 3) // 4 * 4
+                def dark(xs, ys): return min(raw[start + (abs(high) - 1 - y if high > 0 else y) * row + x * bits // 8 + 1] for x in xs for y in ys)
+                self.assertLess(dark(range(44, 58), range(3, 15)), 150)
+                self.assertGreater(dark(range(2, 16), range(45, 57)), 200)
+
     def test_turned_page(self):
         """The same spot on another page is another problem, and the coach is told."""
         (self.data / "voice").write_text("off\n")
@@ -949,30 +970,55 @@ class Tap(Case):
             self.assertGreater((self.data / f"{name}.jpg").stat().st_size, size * 0.8)
         self.assertIn("check every step so far", sent("off", 0.25, 0.632, 0.02, 0.6), "a drag that leaves the page")
 
-    def test_close_up(self):
-        """On a distant page the three short bottom lines fill the close-up, not the blank paper beside them."""
-        page, bmp = self.data / "small.png", self.data / "close.bmp"
-        subprocess.run(["sips", "-Z", "960", ROOT / "tests/page.png", "--out", page], capture_output=True, check=True)
-        r = subprocess.run([ROOT / "bin/deskshot", "--file", page, self.data / "tap.jpg", "0.3", "0.45"], capture_output=True, text=True, env=self.env)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        subprocess.run(["sips", "-s", "format", "bmp", self.data / "tap.close.jpg", "--out", bmp], capture_output=True, check=True)
+    def bitmap(self, picture):
+        """The header, the bytes of each row from the bottom up, and the bytes of a pixel."""
+        bmp = self.data / "bitmap.bmp"
+        subprocess.run(["sips", "-s", "format", "bmp", picture, "--out", bmp], capture_output=True, check=True)
         raw = bmp.read_bytes()
         at, w, h, bits = (int.from_bytes(raw[a:b], "little", signed=True) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
-        self.assertLessEqual(max(w, abs(h)), 2400)
         stride = (w * bits + 31) // 32 * 4
+        rows = [raw[at + y * stride:at + (y + 1) * stride] for y in range(abs(h))]
+        return raw[:at], rows if h > 0 else rows[::-1], w, bits // 8
+
+    def close_up(self, page, x, y):
+        """Taps a photo. Returns how wide each line in its close-up is, from the top down, and the size of the close-up."""
+        out = self.data / f"tap{y}.jpg"
+        r = subprocess.run([ROOT / "bin/deskshot", "--file", page, out, x, y], capture_output=True, text=True, env=self.env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        _, rows, w, size = self.bitmap(out.with_suffix(".close.jpg"))
         widths, span = [], 0
-        for y in range(abs(h)):
-            i = at + y * stride
-            ink = [x for x, v in enumerate(raw[i:i + w * (bits // 8):bits // 8]) if v > 225]
+        for row in rows[::-1]:
+            ink = [x for x, v in enumerate(row[:w * size:size]) if v > 225 and x > w / 20]   # the edge of the page can show at the side
             if ink: span = max(span, ink[-1] - ink[0])
             elif span:
                 widths.append(span)
                 span = 0
-        self.assertEqual(len(widths), 3, "tapped line and its neighbors")
-        short, tapped, long = sorted(widths)
+        return widths, w, len(rows)
+
+    def test_close_up(self):
+        """On a distant page the lines of the tapped problem fill the close-up, not the blank paper beside them."""
+        page = self.data / "small.png"
+        subprocess.run(["sips", "-Z", "960", ROOT / "tests/page.png", "--out", page], capture_output=True, check=True)
+        widths, w, h = self.close_up(page, "0.3", "0.45")
+        self.assertLessEqual(max(w, h), 2400)
+        self.assertEqual(len(widths), 6, "every line of the problem (REQ-127)")
+        long, tapped, short = widths[2], widths[3], widths[4]
         self.assertGreater(tapped, 165 * (960 / 1440) * 3, "more than 3x the source line")
-        self.assertGreater(long, w / 2, "crop to writing")
+        self.assertGreater(max(widths), w / 2, "crop to writing")
         self.assertAlmostEqual(short / long, 115 / 203, delta=0.05, msg="keep both ends of the lines")
+
+    def test_close_up_stops_at_a_free_line(self):
+        """REQ-127: with a free line between two problems, the close-up shows the one that was tapped."""
+        small, page = self.data / "small.png", self.data / "two.bmp"
+        subprocess.run(["sips", "-Z", "960", ROOT / "tests/page.png", "--out", small], capture_output=True, check=True)
+        head, rows, _, _ = self.bitmap(small)
+        between = 434   # blank paper above the fourth line, counted from the bottom
+        rows[between:between] = [rows[between]] * 62
+        page.write_bytes(head[:22] + len(rows).to_bytes(4, "little") + head[26:] + b"".join(rows))
+        upper, lower = self.close_up(page, "0.3", "0.774")[0], self.close_up(page, "0.3", "0.42")[0]
+        self.assertEqual((len(upper), len(lower)), (3, 3))
+        self.assertGreater(min(upper) / max(upper), 0.75, "three lines that are about as long")
+        self.assertLess(min(lower) / max(lower), 0.65, "and three that get shorter")
 
     def shape(self, picture):
         size = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", picture], capture_output=True, text=True).stdout.split()
@@ -990,6 +1036,29 @@ class Tap(Case):
         with ThreadPoolExecutor(4) as pool:
             for turn, shape in zip((0, 90, 180, 270), pool.map(sent, (0, 90, 180, 270))):
                 with self.subTest(turn): self.assertLess(shape, 0.95)
+
+    def test_webcam_sees_the_room(self):
+        """REQ-128: a webcam also sees a printed shirt, a chair with a logo and a face, and the light washes out the writing. The notebook is saved and nothing else."""
+        def sent(photo, *face):
+            out = self.data / f"{photo}{len(face) and face[1]}.jpg"
+            r = subprocess.run([ROOT / "bin/deskshot", "--webcam", *(("--face", *map(str, face)) if face else ()), "--file", ROOT / f"tests/webcam-{photo}.png", out],
+                               capture_output=True, text=True, env={**self.env, "MATHLEET_DATA": str(out.with_suffix(""))}, timeout=60)
+            return out, r
+        for name, face in (("no face", ()), ("a face above the page", (0.38, 0.75, 0.14, 0.25))):
+            with self.subTest(name):
+                out, r = sent("faint", *face)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                _, rows, w, size = self.bitmap(out)
+                pixels = [row[x:x + 3] for row in rows[::8] for x in range(0, w * size, 8 * size)]
+                self.assertGreater(sum(min(p) > 200 for p in pixels) / len(pixels), 0.6, "mostly the notebook")
+                self.assertFalse([p for p in pixels if p[2] > 110 and p[1] < 60], "nothing of the red chair")
+        with self.subTest("a face over the page"):
+            out, r = sent("faint", 0.35, 0.3, 0.14, 0.2)
+            self.assertEqual((r.returncode, out.exists()), (7, False), r.stdout)
+        with self.subTest("no page"):
+            out, r = sent("no-page")
+            self.assertEqual((r.returncode, out.exists()), (7, False), r.stdout)
+            self.assertIn("page", r.stderr)
 
     def test_webcam(self):
         """A double tap is answered when a webcam sees the page sideways, even in the half of the picture where Desk View would see a shirt."""
@@ -1013,6 +1082,103 @@ class Tap(Case):
         self.assertNotIn("in use", r.stdout)
         subprocess.run([ROOT / "bin/deskshot", "--camera", "auto"], capture_output=True, env=self.env, check=True)
         self.assertFalse((self.data / "camera").exists())
+
+
+class FilmLog(Case):
+    """Tuning: finger logs from a film, and comparing the taps that two cameras saw. The films are drawn and the hands are made up."""
+    def film(self, seconds, fingers, *, rows=None):
+        """Left half of the picture is paper, right half is a dark desk."""
+        bmp, wide, high = self.data / "desk.bmp", 640, 360
+        line = b"\xe6\xe6\xe6" * (wide // 2) + b"\x28\x28\x28" * (wide // 2)
+        bmp.write_bytes(b"BM" + (54 + len(line) * high).to_bytes(4, "little") + bytes(4) + (54).to_bytes(4, "little") + (40).to_bytes(4, "little")
+                        + wide.to_bytes(4, "little") + high.to_bytes(4, "little") + (1).to_bytes(2, "little") + (24).to_bytes(2, "little") + bytes(24) + line * high)
+        subprocess.run(["swiftc", ROOT / "tests/draw_film.swift", "-o", self.data / "draw"], check=True, capture_output=True, timeout=120)
+        subprocess.run([self.data / "draw", bmp, self.data / "desk.mp4", str(seconds), str(wide), str(high)], check=True, capture_output=True, timeout=60)
+        clock = self.data / "frames.txt"
+        if rows: clock.write_text("".join(clock.read_text().splitlines(True)[:rows]))
+        (self.data / "fingers").write_text("".join(f"{t / 60} " + " ".join(map(str, fingers(t / 60) or ())) + "\n" for t in range(seconds * 60)))
+        r = subprocess.run([ROOT / "bin/deskshot", "--film", self.data / "desk.mp4", self.data / "film.txt", "--fingers", self.data / "fingers"],
+                           env=self.env, capture_output=True, text=True, timeout=90)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout, (self.data / "film.txt").read_text().splitlines()
+
+    @staticmethod
+    def taps(*starts):
+        """Double taps at (seconds, x)."""
+        def at(t):
+            for start, x in starts:
+                if start - 0.8 < t < start + 1.6: return x, 0.3 + (0.03 * abs(math.sin(math.pi * (t - start) / 0.3)) if start < t < start + 0.6 else 0)
+        return at
+
+    def test_film(self):
+        """Every frame gets a row in clock time, taps count on paper only, and tune_taps.py reads the log and finds the same taps."""
+        import tune_taps
+        said, log = self.film(14, self.taps((2, 0.25), (6, 0.75), (10, 0.25)))
+        clock = [float(line.split()[1]) for line in (self.data / "frames.txt").read_text().splitlines()]
+        frames = [tune_taps.parse(line, "live") for line in log if not line.startswith("#")]
+        self.assertEqual(len(frames), len(clock))
+        self.assertTrue(all(abs(t - want) < 0.001 for (t, _), want in zip(frames, clock)))
+        self.assertNotIn("warning", said)
+        seen = [line.split() for line in log if line.startswith("# gesture ")]
+        self.assertEqual([g[3] for g in seen], ["tap", "tap"])
+        for g, start in zip(seen, (2, 10)):
+            self.assertTrue(start < float(g[2]) - clock[0] < start + 2.5, g)
+            self.assertAlmostEqual(float(g[4]), 0.25, delta=0.01)
+        replayed = [e[0] for e in tune_taps.replay(frames, up=None) if e[0] - clock[0] < 5 or e[0] - clock[0] > 9]
+        self.assertEqual(replayed, [float(g[2]) for g in seen])
+
+    def test_stopped_film(self):
+        """Filming that was stopped leaves fewer clock rows than frames. Every frame is still read, and it says so."""
+        said, log = self.film(3, lambda t: None, rows=60)
+        times = [float(line) for line in log if not line.startswith("#")]
+        self.assertGreater(len(times), 85)
+        self.assertIn("warning: frames.txt has 60 rows", said)
+        self.assertAlmostEqual(times[-1], 1_800_000_000 + 3, delta=0.05)
+
+    def test_film_needs(self):
+        (self.data / "none.mkv").write_text("no film")
+        def run(*args): return subprocess.run([ROOT / "bin/deskshot", "--film", *args], env=self.env, capture_output=True, text=True, timeout=30)
+        r = run(self.data / "none.mkv", self.data / "out.txt")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("04-qa.md", r.stderr)
+        self.assertIn("already exists", run(self.data / "none.mkv", self.data / "none.mkv").stderr)
+        self.assertNotIn("NSApplication", (ROOT / "camera/Film.swift").read_text(), "no window opens")
+
+    def test_compare(self):
+        """One tap seen by both, one by each alone, one by neither, one false, and one while the Mac wasn't looking. The clocks differ by 1.2 s."""
+        def log(name, start, gestures, gap=(0, 0)):
+            rows = [(t / 30, f"{start + t / 30}") for t in range(60 * 30) if not gap[0] < t / 30 < gap[1]]
+            rows += [(t + 0.01, f"# received tap {start + t}\n# gesture {start + t + 1.1} {end}") for t, end in gestures]
+            path = self.data / name
+            path.write_text("".join(row + "\n" for _, row in sorted(rows)))
+            return path
+        mac = log("mac.txt", 5000, [(10, "saved"), (20, "refused"), (40, "saved")], gap=(48, 53))
+        film = log("film.txt", 1_800_000_001.2, [(10, "tap 0.5 0.5"), (30, "tap 0.5 0.5"), (50, "tap 0.5 0.5")])
+        meant = self.data / "meant.txt"
+        meant.write_text("".join(f"{1_800_000_000 + t} number {n}\n" for n, t in enumerate((10, 20, 30, 35, 50), 1)))
+        out = self.run_("tests/compare_taps.py", mac, film, "--meant", meant, "--mac-clock", str(1_800_000_000 - 5000))
+        self.assertIn("Mac: 2 of 5 meant taps seen, 2 missed, 1 while not looking, 1 false", out)
+        self.assertIn("Film: 3 of 5 meant taps seen, 2 missed, 0 while not looking, 0 false", out)
+        self.assertIn("seen (refused)", out)
+        self.assertIn("Seen by both: 1. Only the Mac: 2. Only the film: 2. Neither: 1.", out)
+        self.assertIn("+1.20 s", out)
+        # Without a list, and with the clock worked out from when the log was last written.
+        end = 1_800_000_000 + 1799 / 30
+        os.utime(mac, (end, end))
+        out = self.run_("tests/compare_taps.py", mac, film)
+        self.assertIn("Seen by both: 1. Only the Mac: 2. Only the film: 2. Neither: 0.", out)
+        self.assertIn("the log's last change", out)
+        self.assertIn("don't overlap", subprocess.run([sys.executable, ROOT / "tests/compare_taps.py", mac, film, "--mac-clock", "0"], capture_output=True, text=True).stderr)
+
+    def test_decode_times(self):
+        """Frames that are stored out of order keep their display times in the .mp4."""
+        with patch.dict(sys.modules, {"av": types.ModuleType("av")}):
+            from mkv_to_mp4 import decode_times
+        shown = [0, 133, 66, 33, 100, 200, 166]
+        times = decode_times(shown)
+        self.assertTrue(all(d <= s for d, s in zip(times, shown)))
+        self.assertTrue(all(a < b for a, b in zip(times, times[1:])))
+        self.assertEqual(decode_times([0, 33, 67]), [0, 33, 67])
 
 
 class RealDesk(Case):
@@ -1206,6 +1372,28 @@ class RealDesk(Case):
         self.assertFalse(list(self.folder.glob("[0-9]*")), "nobody tapped")
         self.assertNotIn("said framing", self.log.read_text())
 
+    def test_read_ahead_needs_paper(self):
+        """REQ-123: a dark shirt with light printing has an outline and words, but it is no page. Dim light and a shadow across the page don't matter."""
+        rows, ahead = self.working(0, 1) + self.frames(1, 17), self.folder / "ahead"
+        self.rehearse("printed-cloth.png", rows, "--ahead", "2")
+        self.assertIn("# read ahead refused", self.log.read_text(), "the picture has to get as far as this check")
+        self.assertFalse(list(ahead.glob("[0-9]*")))
+        bmp = self.data / "page.bmp"
+        subprocess.run(["sips", "-s", "format", "bmp", ROOT / "tests/low-notebook.png", "--out", bmp], check=True, capture_output=True)
+        raw = bmp.read_bytes()
+        at, wide, high, bits = (abs(int.from_bytes(raw[a:b], "little", signed=True)) for a, b in ((10, 14), (18, 22), (22, 26), (28, 30)))
+        stride, middle = (wide * bits + 31) // 32 * 4, wide // 2 * (bits // 8)
+        def darker(light, start):
+            table, rows = bytes(int(v * light) for v in range(256)), (raw[at + y * stride:at + (y + 1) * stride] for y in range(high))
+            return raw[:at] + b"".join(r[:start] + r[start:].translate(table) for r in rows)
+        for name, photo in (("dim", darker(0.2, 0)), ("shadow", darker(0.3, middle))):
+            with self.subTest(name):
+                self.folder = self.data / name
+                self.folder.mkdir()
+                (self.data / f"{name}.bmp").write_bytes(photo)
+                self.rehearse(self.data / f"{name}.bmp", rows, "--ahead", "2")
+                self.assertTrue((self.folder / "ahead/1.jpg").exists(), self.log.read_text())
+
     def test_read_ahead_sees_another_page(self):
         other = self.data / "other.png"
         subprocess.run(["sips", "-f", "horizontal", ROOT / "tests/low-notebook.png", "--out", other], check=True, capture_output=True)
@@ -1276,6 +1464,16 @@ class RealDesk(Case):
         pixels = self.captured_pixels(photo, 0.42, 0.58, webcam=True)
         self.assertGreater(sum(g > b + 22 and g > r + 22 for b, g, r in pixels), 10,
                            "green steps beyond the detected edge were clipped")
+
+    def test_webcam_tap_with_a_shirt_in_view(self):
+        """REQ-128: a double tap on the faint notebook saves it, and a gesture with only the shirt and the chair in view saves nothing."""
+        pixels = self.captured_pixels(ROOT / "tests/webcam-faint.png", 0.5, 0.2, webcam=True)
+        self.assertGreater(sum(min(p) > 200 for p in pixels) / len(pixels), 0.6, "mostly the notebook")
+        self.assertFalse([p for p in pixels if p[2] > 110 and p[1] < 60], "nothing of the red chair")
+        self.folder = self.data / "no-page"
+        self.folder.mkdir()
+        with self.assertRaises(AssertionError): self.captured_pixels(ROOT / "tests/webcam-no-page.png", 0.45, 0.55, webcam=True)
+        self.assertFalse(list(self.folder.glob("[0-9]*.jpg")))
 
     def test_offset_neighbor(self):
         photo = self.drawn_scene([(224, 864, 460, 200, 0, (250, 250, 250)),
@@ -1560,7 +1758,7 @@ class Pages(Case):
         for builder, folder, doc, names in [
             ("quiz/make_quiz.py", "quizzes", quiz, ["plan-chain-rule"]),
             ("drill/make_drill.py", "drills", drill, ["quiz-sums", "minds", "algebra-rewrites", "givens", "modes", "unsure",
-                                                      "camera", "flip", "duckfly", "music"]),
+                                                      "camera", "flip", "duckfly", "music", "cards"]),
         ]:
             (self.data / folder).mkdir()
             for name in names:
@@ -1630,6 +1828,49 @@ class Pages(Case):
           assert.deepEqual(posts[1].answers.map(a=>a.id),['q']);
           assert.equal(listeners.beforeunload,undefined);
         })().catch(e=>{console.error(e);process.exitCode=1;});''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_method_pick_says_if_the_answer_was_seen(self):
+        """REQ-209: the mixed set and the lesson save whether the right way to go was shown before it was picked."""
+        self.page_js(r"""const assert = require('assert/strict');
+        const src = require('fs').readFileSync('plan/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
+        let ids, made, server = {}, page;
+        const element = () => { const e = {children:[], dataset:{}, style:{}, setAttribute(){}, focus(){}, scrollIntoView(){}, getBoundingClientRect:()=>({top:0}),
+          querySelectorAll:()=>[], classList:{add(){},toggle(){}}, append(...kids){this.children.push(...kids);}, replaceChildren(...kids){this.children=kids;}}; made.push(e); return e; };
+        global.document = {getElementById:id=>ids[id] ||= element(), createElement:element, querySelector:element};
+        global.location = {protocol:'http:', hash:''}; global.addEventListener = global.removeEventListener = () => {};
+        global.fetch = async (url, opts) => { if (opts) server[url] = JSON.parse(opts.body); return {ok:true, json:async()=>structuredClone(server[url] || {})}; };
+        const tick = () => new Promise(r=>setTimeout(r, 5));
+        const open = async p => { page = p; ids = {}; made = []; document.body = element(); document.getElementById('data').textContent = JSON.stringify(p);
+          await new (Object.getPrototypeOf(async()=>{}).constructor)(src)(); await tick(); };
+        const press = async text => { made.findLast(e=>e.innerHTML === text || e.children[0] === text).onclick(); await tick(); };
+        const picks = () => server['/progress/' + page.name].answers.filter(a=>a.id === 'm').map(a=>[a.ok, a.seen]);
+        const q = (id, kind) => ({id, kind, ask:'Which?', problem:'1+2', choices:[id+' yes',id+' no'], right:1, why:'Three.'});
+        const mixed = {name:'quiz-plan-mix', kind:'mixed', chapter:1, topic:'Mixed', items:[{section:'1.1', title:'Sums', skill:'sum', problem:'1+2', method:q('m','method'), solve:q('s','choose')}]};
+        const lesson = {name:'quiz-plan-sum', kind:'steps', topic:'Sum', skill:'sum', goal:'add', steps:[{title:'One',idea:'Add',example:['3'],check:[q('step1-1','choose')]}], paper:['1'], final:[q('m','method')]};
+        (async()=>{
+          await open(mixed); await press('m no'); await press('s yes'); await press('Try it again'); await press('m yes');
+          assert.deepEqual(picks(), [[false,false],[true,true]]);
+          await press('See how it went'); await press('Another round, in a new order'); await press('m yes');
+          assert.deepEqual(picks().at(-1), [true,false]);
+          server = {}; await open(mixed); await press('m no'); await open(mixed); await press('Try it again'); await press('m yes');   // loaded again in between
+          assert.deepEqual(picks(), [[false,false],[true,true]]);
+          assert.ok(!('seen' in {...server['/progress/quiz-plan-mix'].answers.find(a=>a.id === 's')}));
+          await open(lesson); await press('m no'); await open(lesson); await press('Try it again'); await press('m yes');
+          assert.deepEqual(picks(), [[false,false],[true,true]]);
+        })().catch(e=>{console.error(e);process.exitCode=1;});""")
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_quiz_asks_method_first(self):
+        """REQ-209: a weekly quiz can hold the way to go and the answer for one problem. The way to go comes first, however they are shuffled."""
+        self.page_js(r"""const assert = require('assert/strict');
+        const src = require('fs').readFileSync('quiz/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
+        const body = src.slice(src.indexOf('function start() {'), src.indexOf('function show() {'));
+        const item = (id, kind, problem) => ({id, kind, problem}), Q = {items:[item('s','choose','1+2'), item('m','method','1+2'), item('o','find','5'), item('p','choose','6')]};
+        const deal = new Function('Q', '$', 'show', 'let order, at, round;' + body + 'start(); return order;'), seen = new Set();
+        for (let i = 0; i < 300; i++) { const ids = deal(Q, () => ({}), () => {}).map(q => q.id); seen.add(ids.join(''));
+          assert.equal(new Set(ids).size, 4); assert.ok(ids.indexOf('m') < ids.indexOf('s'), ids.join()); }
+        assert.ok(seen.size > 6);""")
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_drill_keeps_unsaved_reps(self):
@@ -2006,7 +2247,8 @@ class Progress(Case):
         (main / "app").mkdir(parents=True)
         (main / "home").mkdir()
         shutil.copy(ROOT / "app/helper.sh", main / "app")
-        shutil.copy(ROOT / "home/study.py", main / "home")
+        for name in ("study.py", "coach.py"):
+            shutil.copy(ROOT / "home" / name, main / "home")
         (main / "Makefile").write_text("build:\n\t@true\n")
         (stub / "claude").write_text('#!/bin/sh\necho "in $PWD as $BEADS_ACTOR"\n')
         (stub / "claude").chmod(0o755)
@@ -2025,9 +2267,13 @@ class Progress(Case):
         brief = do(sys.executable, "home/study.py", "brief", cwd=copy)
         self.assertIn("do NOT start the desk camera", brief)
         self.assertNotIn("Desk camera: read", brief)
-        self.assertIn("Desk camera: read", do(sys.executable, "home/study.py", "brief"))
+        self.assertIn("You are not the MathLeet coach", do(sys.executable, "home/study.py", "brief"))
         do("git", "worktree", "add", "-q", "-b", "study", "../main-study")       # another version of the program is no helper
-        self.assertIn("Desk camera: read", do(sys.executable, "home/study.py", "brief", cwd=main.parent / "main-study"))
+        self.assertIn("You are not the MathLeet coach", do(sys.executable, "home/study.py", "brief", cwd=main.parent / "main-study"))
+        env["MATHLEET_COACH"] = "1"   # a helper that the coach's own window started is still a helper
+        self.assertIn("You are a MathLeet helper", do(sys.executable, "home/study.py", "brief", cwd=copy))
+        self.assertIn("You are the MathLeet coach", do(sys.executable, "home/study.py", "brief", cwd=main.parent / "main-study"))
+        del env["MATHLEET_COACH"]
         (main / "new").write_text("x")
         do("git", "add", ".")
         do(*git, "commit", "-qm", "two")
@@ -2041,6 +2287,39 @@ class Progress(Case):
         do("app/helper.sh", "../bad", code=1)
         (main.parent / "main-notes").mkdir()
         do("app/helper.sh", "notes", code=1)          # somebody else's folder is left alone
+
+    def test_who_coaches(self):
+        """The session of app/run.sh is told to coach and nothing else. Any other one leaves the camera alone, and keeps the app's tasks."""
+        main, stub = self.data / "main", self.data / "stub"
+        for folder in (stub, main / "home", main / ".beads"):
+            folder.mkdir(parents=True)
+        for name in ("study.py", "coach.py"):
+            shutil.copy(ROOT / "home" / name, main / "home")
+        (stub / "bd").write_text("""#!/bin/sh\necho '[{"id": "t-1", "title": "Build a thing"}]'\n""")
+        (stub / "bd").chmod(0o755)
+        plain = {k: v for k, v in os.environ.items() if k not in ("MATHLEET_DATA", "MATHLEET_COACH", "MATHLEET_ROLE")}   # main has its own data folder
+        def do(*args, bd=True, **more):
+            path = f"{stub}:{os.environ['PATH']}" if bd else "/usr/bin:/bin"
+            return subprocess.run([sys.executable, *args], cwd=main, env={**plain, "PATH": path, **more}, capture_output=True, text=True, check=True).stdout
+        do("home/study.py", "remember", "likes pictures")
+        coach = do("home/study.py", "brief", MATHLEET_COACH="1")
+        for text in ("Desk camera: read", "plan/ask.py wait` in the background", "bd create", "likes pictures"):
+            self.assertIn(text, coach)
+        for text in ("t-1", "bd ready", "not the MathLeet coach"):
+            self.assertNotIn(text, coach)
+        student = do("home/study.py", "brief", bd=False, MATHLEET_COACH="1")
+        self.assertNotIn("bd create", student)
+        self.assertIn("Another session can build it", student)
+        other = do("home/study.py", "brief")
+        for text in ("You are not the MathLeet coach", "No coach session is open right now", "also when none is running", "Work on paper", "t-1 Build a thing", "likes pictures"):
+            self.assertIn(text, other)
+        self.assertNotIn("Desk camera: read", other)
+        session = subprocess.Popen(["/bin/bash", "-c", "sleep 60; :", "app/run.sh"])   # a stand-in with the name of the coach's script
+        self.addCleanup(session.wait)
+        self.addCleanup(session.kill)
+        do("home/coach.py", "take", str(session.pid))
+        self.assertIn("A coach session is open right now", do("home/study.py", "brief"))
+        self.assertIn("A coach session is open.", do("home/coach.py"))
 
     def test_read_ahead_steps(self):
         """What was read before the tap changes nothing on the screen, and saves reading it again after the tap."""
@@ -2183,7 +2462,7 @@ class Progress(Case):
                 self.tap_("judge", "1 holds")
                 spoken.unlink(missing_ok=True)
                 source = (ROOT / "app/tap.py").read_text(encoding="utf-8").replace("Path(__file__)", f"Path({str(ROOT / 'app/tap.py')!r})")
-                place = {"speech": "        speak(say)\n", "building": "        built = subprocess.run(", "counting": "    make_facet.collect([item], page)\n"}[cut]
+                place = {"speech": '        speak(say)\n        saving["heard"] = True\n', "building": "        built = subprocess.run(", "counting": "    make_facet.collect([item], page)\n"}[cut]
                 self.assertEqual(source.count(place), 1)
                 pad = place[:len(place) - len(place.lstrip())]
                 broken = self.data / "broken.py"
@@ -2204,6 +2483,38 @@ class Progress(Case):
         self.tap_("got", self.data, 1)
         self.tap_("read", given="5+5\n10")
         self.assertNotIn("saving", self.live_())
+
+    def test_result_said_first(self):
+        """judge --say shows and speaks the result, and done doesn't repeat it. Cut off between the two, nothing is lost or counted twice (REQ-131, REQ-403)."""
+        self.capture_speech()
+        spoken, kept = self.data / "spoken", self.data / "paper-checks.jsonl"
+        (self.data / "1.txt").touch()
+        self.tap_("got", self.data, 1)
+        self.tap_("read", given="1+2\n3\n4")
+        self.assertIn("not judged yet: line 2", self.tap_("judge", "1 holds", "--say", "Too early.", code=1))
+        self.assertFalse(spoken.exists())
+        source = (ROOT / "app/tap.py").read_text(encoding="utf-8").replace("Path(__file__)", f"Path({str(ROOT / 'app/tap.py')!r})")
+        place = '        live["saving"]["heard"] = True\n'
+        self.assertEqual(source.count(place), 1)
+        broken = self.data / "broken.py"
+        broken.write_text(source.replace(place, "        import signal; os.kill(os.getpid(), signal.SIGKILL)\n" + place), encoding="utf-8")
+        verdict = ("judge", "1 holds", "2 recheck", "--say", "Look at line two.")
+        self.assertEqual(subprocess.run([sys.executable, broken, *verdict], cwd=ROOT, env=self.env, capture_output=True).returncode, -9)
+        self.assertEqual((self.live_()["stage"], self.live_()["status"]), ("done", "recheck"), "on the screen before it is spoken")
+        self.assertFalse(kept.exists(), "nothing counts before done")
+        self.assertIn("run the same tap.py done again", self.tap_("next", self.data, 1, code=1))
+        self.tap_("done", "sum", "--skill", "addition")
+        self.assertEqual(len(kept.read_text().splitlines()), 1)
+        # Not cut off: said once, by judge.
+        self.tap_("got", self.data, 1)
+        self.tap_("read", given="1+2\n3")
+        spoken.unlink(missing_ok=True)
+        self.tap_("judge", "1 holds", "--say", "Three is right.")
+        self.assertIn("Three is right.", spoken.read_text())
+        spoken.unlink()
+        self.tap_("done", "sum", "--skill", "addition")
+        self.assertFalse(spoken.exists())
+        self.assertIn("Three is right.", json.loads((self.data / "lessons/sum.json").read_text())["answer"]["html"])
 
     def capture_speech(self):
         spy = self.data / "say"
@@ -2396,6 +2707,45 @@ class Progress(Case):
         self.assertEqual(state(4, [good[0], good[2]]), "learning")                      # never picked a method
         self.assertEqual(state(4, [("step1-1", 5, True), ("final1", 5, True), ("step1-1", 1, True)]), "learning")   # the same problem again
         self.assertEqual(state(None, [("step1-1", 5, False)]), "new")
+        one_day = [("step2-1", 4, True), ("final2", 4, True), ("final1", 0, True)]     # all solved in one day, and only a method picked later
+        self.assertEqual(state(4, one_day), "learning")
+        self.assertEqual(state(4, one_day + [("final3", 0, True)]), "mastered")         # until a problem is solved later too
+
+    def test_method_picked_before_answer(self):
+        """REQ-209: a method picked after the right one was shown is practice. It stays in the history and earns no credit."""
+        sys.path.insert(0, str(ROOT / "home"))
+        import xp
+        for name in ("plans", "progress", "quizzes"):
+            (self.data / name).mkdir(parents=True, exist_ok=True)
+        q = lambda **k: {"problem": "$1+2$", "choices": ["3", "4"], "right": 1, "why": "Three.", **k}
+        lesson = json.loads((ROOT / "plan/examples/chain-rule.json").read_text(encoding="utf-8"))
+        (self.data / "plans/chain.json").write_text(json.dumps({**lesson, "skill": "sum"}))
+        (self.data / "plans/algebra-mixed-1.json").write_text(json.dumps({"kind": "mixed", "items": [{"skill": "sum", "problem": f"$1+{i}$", "method": q(), "solve": q()} for i in (1, 2)]}))
+        (self.data / "quizzes/week.json").write_text(json.dumps({"items": [q(id="m", kind="method", skill="sum")]}))
+        def picked(name, *answers):
+            """Each answer is an id and whether it was right, and for a new record also whether the answer was seen."""
+            for old in (self.data / "progress").glob("*.json"):
+                old.unlink()
+            rows = [{"id": a[0], "ok": a[1], "sure": a[1], "at": 1000 + n, **({"seen": a[2]} if len(a) > 2 else {})} for n, a in enumerate(answers)]
+            (self.data / f"progress/{name}.json").write_text(json.dumps({"answers": rows, "from": 1000}))
+            return dict(xp.mastery(self.data)["sum"]["checks"])["Picked the right method before solving"]
+        mixed, chain = "quiz-plan-algebra-mixed-1", "quiz-plan-chain"
+        wrong, solve = ("mix1-method", False, False), ("mix1", True)
+        self.assertFalse(picked(mixed, wrong, solve, ("mix1-method", True, True)))
+        self.assertFalse(picked(mixed, wrong, ("mix1-method", True, True), solve))                       # seen, though not solved yet
+        self.assertTrue(picked(mixed, ("mix1-method", True, False), solve))
+        self.assertTrue(picked(mixed, wrong, solve, ("mix1-method", True, False), solve))                # a new round that starts with the same problem
+        self.assertFalse(picked(chain, ("final1", False, False), ("final1", True, True)))
+        self.assertTrue(picked(chain, ("final1", True, False)))
+        # Records from before "seen" was saved.
+        first, again, other = ("mix1-method", False), ("mix1-method", True), [("mix2-method", False), ("mix2", True)]
+        self.assertFalse(picked(mixed, first, solve, again))
+        self.assertFalse(picked(mixed, *other, first, again, solve))
+        self.assertTrue(picked(mixed, again, solve))
+        self.assertTrue(picked(mixed, first, solve, *other, again, solve))                               # right in the second round
+        self.assertFalse(picked(chain, ("final1", False), ("step1-1", True), ("final1", True)))
+        self.assertTrue(picked(chain, ("final1", True), ("final1", False)))
+        self.assertTrue(picked("quiz-week", ("m", False), ("m", True)))                                 # a quiz asks once a round
 
     def test_paper_recheck_mastery(self):
         sys.path.insert(0, str(ROOT / "home"))
@@ -2739,7 +3089,7 @@ class Server(Case):
 
     def test_app_and_session_share_a_server(self):
         """A session uses the server of the app and leaves it running. It stops when both have ended."""
-        self.stand_ins(open="", claude=f'while [ ! -e "{self.data}/enough" ]; do sleep 0.1; done')
+        self.stand_ins(open="", claude=f'echo "coach: $MATHLEET_COACH" >> "{self.data}/env"; while [ ! -e "{self.data}/enough" ]; do sleep 0.1; done')
         app = subprocess.Popen(["/bin/bash", "-c", "sleep 60; :", "MathLeet"])   # a stand-in with the app's name
         self.addCleanup(app.wait)
         self.addCleanup(app.kill)
@@ -2760,6 +3110,19 @@ class Server(Case):
         self.assertEqual((self.data / "server-url").read_text(), address)
         with urllib.request.urlopen(address + "/state", timeout=5) as r:
             self.assertEqual(json.load(r)["session"], "on")
+        self.assertTrue(self.until((self.data / "env").exists))
+        self.assertEqual((self.data / "env").read_text(), "coach: 1\n")
+        pid = (self.data / "session-pid").read_text()
+        for more, says in (((), "already open in another window"), (("/reps",), "type /reps")):   # one coach at a time
+            second = subprocess.run(["sh", "app/run.sh", *more], cwd=ROOT, env=self.env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=20)
+            self.assertEqual(second.returncode, 0, second.stderr)
+            self.assertIn(says, second.stdout)
+        click = urllib.request.Request(address + "/action", b'{"do": "session"}', {"X-MathLeet": "1"})
+        with urllib.request.urlopen(click, timeout=5) as r:
+            self.assertEqual(r.status, 204)
+        self.assertFalse((self.data / "open-called").exists(), "the menu opens no second coach")
+        self.assertEqual((self.data / "claude-called").read_text(), "/desk\n")
+        self.assertEqual((self.data / "session-pid").read_text(), pid)
         app.kill(); app.wait()
         time.sleep(3)
         self.assertIsNone(server.poll(), "the session still needs it")
@@ -3900,11 +4263,498 @@ class Connect(Case):
         self.assertLessEqual(set(re.findall(r'\$\("([\w-]+)"\)', menu)), set(ids), "the script asks for something that isn't on the page")
 
 
+class Subjects(Case):
+    """Choosing a subject: how topics rest on each other, and how ready somebody is, from made-up words and made-up work."""
+    start_server = Server.start_server
+    DAY = 864e5
+
+    def setUp(self):
+        super().setUp()
+        sys.path.insert(0, str(ROOT / "home"))
+        import subjects
+        self.s, self.now = subjects, datetime(2026, 12, 30, 12).timestamp() * 1000
+        self.folder = self.data / "subjects"
+        (self.folder / "words").mkdir(parents=True)
+        shutil.copy(ROOT / "subjects/map.json", self.folder)
+        self.words = json.loads((ROOT / "tests/subject_words.json").read_text(encoding="utf-8"))
+        self.write()
+        self.env["MATHLEET_SUBJECTS"] = str(self.folder)
+        for name, to in (("DATA", self.data), ("HERE", self.folder)):
+            self.addCleanup(setattr, subjects, name, getattr(subjects, name))
+            setattr(subjects, name, to)
+
+    def write(self):
+        for name, words in self.words.items():
+            (self.folder / "words" / f"{name}.json").write_text(json.dumps(words), encoding="utf-8")
+
+    def paper(self, *rows):
+        """(skill, how many different problems, days ago, right)"""
+        with (self.data / "paper-checks.jsonl").open("a") as f:
+            for skill, n, ago, ok in rows:
+                for i in range(n):
+                    f.write(json.dumps({"at": self.now - ago * self.DAY + i, "skill": skill, "what": f"{skill}{ago}{i}", "ok": ok, "first": False, "check": i}) + "\n")
+
+    def log(self, *rows):
+        (self.data / "mistakes.jsonl").write_text("".join(json.dumps({"id": i, "time": datetime.fromtimestamp((self.now - ago * self.DAY) / 1000).astimezone().isoformat(), "topic": topic, "type": kind, "fixed": fixed}) + "\n" for i, (topic, ago, kind, fixed) in enumerate(rows)))
+
+    def states(self):
+        return self.s.standing(self.s.topics(), self.now)
+
+    def ready(self, topic):
+        all_ = self.s.topics()
+        return self.s.ready(topic, all_, self.s.standing(all_, self.now))
+
+    def test_names(self):
+        """A name belongs to the topic whose phrase is in it, the longer phrase wins, and a lesson of the book stays in its own chapter."""
+        all_ = self.s.topics()
+        find, about = self.s.matcher(all_), self.s.belongs(all_)
+        self.assertEqual(find("The Chain Rule with powers"), {"chain-rule"})
+        self.assertEqual(find("power series"), {"power-series"})
+        self.assertEqual(find("one-to-one, onto and bijections"), {"function-proofs"}, "a topic without words goes by its title")
+        self.assertEqual(find("chain rules"), {"chain-rule"})
+        self.assertEqual(find("unlimited"), set())
+        self.assertEqual((find("a universal property"), find("rsa"), find("RSA keys")), (set(), {"rsa"}, {"rsa"}))
+        self.assertEqual(find("limits and the chain rule"), {"chain-rule"}, "the later one uses the earlier one")
+        self.assertEqual(about("fishing"), [])
+        self.assertEqual(about("read a function rule"), [("functions", True)])
+        self.assertEqual({i: sure for i, sure in about("substitution")}, {"linear-equations": False, "systems": False}, "chapter 1 has two topics, and neither is the substitution of calculus")
+        self.assertEqual(self.s.behind("chain-rule", all_)[:2], ["derivative-rules", "functions"])
+        for s in self.s.subjects():
+            done = set()
+            for i in self.s.in_order([t["id"] for t in s["topics"]], all_):
+                self.assertFalse({n for n in all_[i]["needs"] if all_[n]["subject"] == s["id"]} - done, i)
+                done.add(i)
+
+    def test_evidence(self):
+        state = lambda i: self.states()[i]["state"]
+        self.assertEqual({o["state"] for o in self.states().values()}, {"none"})
+        self.paper(("chain rule", 1, 1, True))
+        self.assertEqual(state("chain-rule"), "some", "one right answer is weak evidence")
+        self.assertEqual(state("functions"), "none", "and says nothing about what is behind it")
+        self.paper(("chain rule", 1, 1, True))
+        self.assertEqual(state("chain-rule"), "some", "the same problem again is no new evidence")
+        self.paper(("chain rule", 1, 2, True))
+        self.assertEqual(state("chain-rule"), "shown")
+        self.assertEqual((state("functions"), state("limits"), state("numbers")), ("some",) * 3, "it was used, so it isn't unseen")
+        self.paper(("product rule", 2, 60, True))
+        self.assertEqual(state("derivative-rules"), "old")
+        self.assertIn("31 October", self.states()["derivative-rules"]["says"])
+        # Slips
+        self.log(("chain rule", 0, "concept", None))
+        self.assertEqual(state("chain-rule"), "shown", "one slip doesn't undo it")
+        self.log(("chain rule", 0, "concept", None), ("chain rule", 0, "setup", None))
+        self.assertEqual((state("chain-rule"), self.states()["chain-rule"]["says"]), ("look", "Two slips today"))
+        self.log(("chain rule", 0, "concept", None), ("chain rule", 0, "sign", None))
+        self.assertEqual(state("chain-rule"), "shown", "a lost sign says nothing about the chain rule")
+        self.log(("chain rule", 0, "concept", "2026-12-30T13:00:00-07:00"), ("chain rule", 0, "concept", None))
+        self.assertEqual(state("chain-rule"), "shown", "a slip that was fixed is over")
+        self.log(("implicit differentiation", 3, "concept", None))
+        self.assertEqual(state("implicit"), "look")
+        self.paper(("implicit differentiation", 1, 3, False))
+        self.assertEqual(self.states()["implicit"]["slips"], 1, "the page and the log are about the same slip")
+        self.paper(("implicit differentiation", 1, 1, True))
+        self.assertEqual(state("implicit"), "look")
+        self.paper(("implicit differentiation", 1, .5, True))
+        self.assertEqual(state("implicit"), "shown", "two different right answers close it")
+        self.log(("limits", 120, "concept", None))
+        self.assertEqual(state("limits"), "some", "a slip from long ago")
+        # Links and reps alone are no solved problem
+        (self.data / "links.json").write_text(json.dumps({f"chain-rule~{x}": {"tries": [{"at": self.now, "ok": True, "text": ""}]} for x in ("power-rule", "product-rule", "u-sub")}))
+        (self.data / "paper-checks.jsonl").unlink()
+        self.assertEqual(self.states()["chain-rule"]["says"], "You explained a link to it")
+
+    def test_ready(self):
+        self.assertEqual(self.ready("numbers"), {"state": "ready", "says": "Ready: nothing comes before this.", "first": None})
+        r = self.ready("chain-rule")
+        self.assertEqual((r["state"], r["says"]), ("unseen", "Not seen yet: MathLeet hasn’t seen you do any of what this rests on."))
+        self.paper(("product rule", 2, 9, True))
+        self.assertEqual(self.ready("chain-rule")["state"], "try")
+        self.assertEqual(self.ready("curve-shape")["says"], "Partly seen: you’ve shown 1 of the 2 things this rests on. Not seen yet: Inequalities and absolute value.")
+        self.paper(("function rule", 2, 9, True))
+        self.assertEqual(self.ready("chain-rule")["says"], "Ready: you’ve shown both things this rests on.")
+        self.paper(("polynomials and their roots", 2, 3, True), ("inverses and determinants", 2, 3, True))
+        self.assertEqual(self.ready("eigenvalues")["says"], "Ready: you’ve shown 2 of the 3 things this rests on. Not seen yet: Linear maps.")
+        self.log(("chain rule", 8, "concept", None), ("chain rule", 9, "concept", None))
+        for topic in ("implicit", "substitution", "stokes"):
+            self.assertEqual((self.ready(topic)["says"], self.ready(topic)["first"]), ("Look at this first: the chain rule (two slips last week).", "chain-rule"))
+        self.assertEqual(self.ready("chain-rule")["says"], "Look at this again: two slips last week.")
+        self.paper(("substitution", 0, 1, True), ("integration by substitution", 2, 1, True))
+        self.assertNotEqual(self.ready("by-parts")["state"], "first", "what they have shown is not looked behind")
+        self.assertEqual(self.ready("substitution")["state"], "known")
+        for t in self.s.topics():
+            self.assertNotRegex(self.ready(t)["says"], r"%|weak")
+
+    def test_quick_look(self):
+        pick = lambda x, how: {"id": x["about"]["id"], "q": x["q"], "pick": {"right": self.s.topics()[x["about"]["id"]]["check"][x["q"]]["answer"], "unsure": x["choices"][-1][0]}.get(how, how)}
+        def go(goal, *how):
+            asked, x = [], self.s.look(goal)
+            for h in how:
+                self.assertNotIn("end", x)
+                asked.append(pick(x, h))
+                x = self.s.answer({"goal": goal, "asked": asked}, self.now)["next"]
+            return x, [a["id"] for a in asked]
+        x, asked = go("chain-rule", "right", "right")
+        self.assertEqual((asked, x["end"]["begin"]["id"]), (["derivative-rules", "functions"], "chain-rule"))
+        self.assertEqual(self.states()["functions"]["state"], "some", "it counts, but shows nothing by itself")
+        kept = self.s.read(self.data / "looks.json", [])
+        x, asked = go("chain-rule", "right", "unsure", "right")
+        self.assertEqual((asked, x["end"]["begin"]["id"]), (["derivative-rules", "functions", "linear-equations"], "functions"), "further back only where one is missed")
+        self.assertIn("You have to see which function is inside which.", " ".join(x["end"]["why"]))
+        self.assertEqual(self.states()["functions"]["slips"], 0, "not knowing yet is no slip")
+        self.assertNotEqual(kept[0]["what"], self.s.read(self.data / "looks.json", [])[2]["what"], "the other question this time")
+        wrong = next(k for k, _ in self.s.look("implicit")["choices"][:-1] if k != self.s.topics()["chain-rule"]["check"][0]["answer"])
+        r = self.s.answer({"goal": "implicit", "asked": [{"id": "chain-rule", "q": 0, "pick": wrong}]}, self.now)
+        self.assertEqual((r["ok"], r["slip"]), (False, "The inner rate is missing."))
+        self.assertEqual(self.ready("implicit")["first"], "chain-rule")
+        # Never more than six, and none about what they have shown
+        every = {i: {"check": [{"q": f"{i}?", "choices": ["a", "b", "I don't know yet"], "answer": 0, "because": "."}]} for i in self.s.topics()}
+        for s in self.s.subjects():
+            (self.folder / "words" / f"{s['id']}.json").write_text(json.dumps({t["id"]: every[t["id"]] for t in s["topics"]}))
+        x, asked = go("stokes", *["unsure"] * 6)
+        self.assertEqual(len(set(asked)), 6)
+        self.assertNotIn(x["end"]["begin"]["id"], ("stokes", "greens"))
+        self.paper(("the chain rule", 2, 1, True))
+        self.assertIn("end", self.s.look("implicit"))
+        self.assertIsNone(self.s.look("nothing"))
+
+    def test_page(self):
+        self.paper(("function rule", 2, 9, True), ("read a function rule", 2, 9, True))
+        page = self.s.page(self.now)["subjects"]
+        rows = {t["id"]: t for s in page for t in s["topics"]}
+        self.assertEqual(set(rows), set(self.s.topics()))
+        self.assertEqual(next(s for s in page if s["id"] == "algebra")["levels"], ("Easy", "Hard", "Super hard"))
+        for i, t in rows.items():   # the same link, read from its two ends
+            for n in t["needs"]:
+                self.assertEqual(next(o["why"] for o in rows[n["id"]]["opens"] if o["id"] == i), n["why"])
+            self.assertTrue(t["ready"]["says"])
+            self.assertTrue(2 <= len(t["ask"]) <= 200 and t["ask"].startswith(t["title"]), t["ask"])
+        self.assertEqual(rows["chain-rule"]["ask"], "The chain rule (Calculus 1). Not seen yet: Power, product and quotient rules. Has shown: Functions")
+        self.assertEqual((rows["functions"]["start"], rows["polynomials"]["start"], rows["chain-rule"]["start"]), ("2.1", "6.1", None))
+        self.assertIn(["Functions", ["Limits", "The chain rule"]], next(s for s in page if s["id"] == "calc1")["uses"][0]["topics"])
+        self.assertIsNone(rows["chain-rule"]["lesson"])
+        (self.data / "plans").mkdir()
+        (self.data / "plans/chain.json").write_text('{"skill": "chain rule"}')
+        (self.data / "plans/chain.html").write_text("x")
+        self.assertEqual({t["id"]: t["lesson"] for s in self.s.page(self.now)["subjects"] for t in s["topics"] if t["lesson"]}, {"chain-rule": "/data/plans/chain.html"})
+
+    def test_server(self):
+        get = self.start_server(20)
+        self.assertEqual(get("/subjects")[0], 200)
+        self.assertEqual(len(json.loads(get("/subjects.json")[1])["subjects"]), 11)
+        x = json.loads(get("/look.json?topic=implicit")[1])
+        self.assertEqual(x["about"]["id"], "chain-rule")
+        self.assertNotIn("answer", x)
+        self.assertEqual(get("/look.json?topic=nothing")[0], 400)
+        put = lambda value, **h: get("/look", json.dumps(value).encode(), **h)
+        good = {"goal": "implicit", "asked": [{"id": "chain-rule", "q": 0, "pick": 1}]}
+        self.assertEqual(put(good)[0], 403)
+        for bad in ([], {}, {**good, "goal": "x"}, {**good, "goal": ["implicit"]}, {**good, "asked": []}, {**good, "asked": good["asked"] * 2}, *({**good, "asked": [{**good["asked"][0], **b}]} for b in ({"id": "functions"}, {"id": 1}, {"q": 2}, {"q": True}, {"pick": -1}, {"pick": 3}, {"pick": "1"}))):
+            self.assertEqual(put(bad, X_MathLeet="1")[0], 400, bad)
+        self.assertFalse((self.data / "looks.json").exists())
+        code, r = put(good, X_MathLeet="1")
+        self.assertEqual((code, json.loads(r)["ok"], json.loads(r)["next"]["end"]["begin"]["id"]), (200, True, "implicit"))
+        self.assertEqual(len(json.loads((self.data / "looks.json").read_text())), 1)
+        menu = (ROOT / "home/home.html").read_text(encoding="utf-8")
+        self.assertEqual(menu.count('href="/subjects"'), 2, "on the first screen and in Learn")
+        self.assertEqual(re.findall(r'<a class="plate" data-plate="([\w-]+)" href="/subjects#([\w-]+)">.*?<b>([^<]+)</b>', menu), [(s["id"], s["id"], s["name"]) for s in self.s.subjects()], "every subject has its own button on the menu")
+        self.assertEqual(get("/plates.js")[0], 200)
+
+    def test_validator(self):
+        """It finds each kind of mistake. The real words are checked by hand, because they are written on their own."""
+        self.words = {}
+        for s in self.s.subjects():
+            self.words[s["id"]] = {t["id"]: {"says": "A.", "why": {n: "B." for n in t["needs"]}, "match": [t["id"]], "check": [{"q": f"${n}$?", "choices": ["a", "b", "I don't know yet"], "answer": 0, "because": "c", "wrong": {"1": "d"}} for n in (1, 2)]} for t in s["topics"]}
+        self.write()
+        self.assertEqual(self.s.problems(), [])
+        calc = self.words["calc1"]
+        del calc["continuity"]
+        calc["extra"] = calc["limits"]
+        calc["implicit"]["why"] = {"limits": "x"}
+        calc["chain-rule"]["match"] = ["limits"]
+        calc["integral"]["check"][0]["answer"] = 2
+        calc["ftc"]["check"][1]["q"] = "$\\frac{1$"
+        self.write()
+        found = "\n".join(self.s.problems())
+        for part in ("nothing about continuity", "extra is no topic", "calc1/implicit: no why for chain-rule", "calc1/implicit: a why for limits", "'limits' is also in limits", "calc1/integral: question 1 has a bad answer index: 2", "calc1/ftc: LaTeX I can't typeset"):
+            self.assertIn(part, found)
+        self.assertEqual(len(found.split("\n")), 7, found)
+        self.assertIn("nothing about continuity", self.run_("home/subjects.py", "check", ok=False))
+
+    def test_every_name_has_a_topic(self):
+        """In the real map, work on any section or formula counts for one topic. A new one without a place is named (REQ-422)."""
+        self.s.HERE = ROOT / "subjects"
+        self.assertEqual(self.s.problems(), [])
+        all_ = self.s.topics()
+        about, find = self.s.belongs(all_), self.s.matcher(all_)
+        self.assertEqual(about("rewrite logarithms"), [("logarithms", True)])
+        self.assertEqual(about("elimination"), [("systems", True)])
+        self.assertEqual((find("Euler's theorem"), find("Subset")), ({"fermat-euler"}, {"sets"}))
+        cards = {x["id"]: x["also"] for x in self.s.page()["subjects"]}
+        self.assertEqual({k: sorted(v) for k, v in cards.items() if v}, {"linear": ["calc3", "proofs"], "proofs": ["calc1"]})
+        shutil.copytree(ROOT / "subjects/words", self.folder / "words", dirs_exist_ok=True)
+        (self.folder / "names.json").write_text(json.dumps({"sections": {}, "formulas": {"nowhere": "sets"}}))
+        self.s.HERE = self.folder
+        self.assertIn("formulas has nowhere, which isn't there", "\n".join(self.s.problems()))
+        (self.folder / "names.json").write_text("{}")
+        self.assertIn("section 1.3: no one topic", "\n".join(self.s.problems()))
+
+
+class Trace(Case):
+    """The block behind several slips, with the real map and made-up slips (REQ-423 to REQ-426)."""
+    start_server = Server.start_server
+
+    def setUp(self):
+        super().setUp()
+        sys.path.insert(0, str(ROOT / "home"))
+        import subjects
+        import trace_slips
+        self.env.pop("MATHLEET_LOG", None)   # the log lies with the other data
+        self.s, self.t, self.now = subjects, trace_slips, time.time() * 1000
+        self.addCleanup(setattr, subjects, "DATA", subjects.DATA)
+        subjects.DATA = self.data
+        self.all = subjects.topics()
+
+    def slips(self, *rows):
+        """(topic, block or ... for not looked at, days ago, problem)"""
+        self.rows = [{"id": n, "time": datetime.fromtimestamp((self.now - ago * 864e5) / 1000).astimezone().isoformat(), "topic": topic, "type": "algebra", "problem": problem, "where": "line 2", "detail": "d", "mode": "check", "sure": None, "fixed": None,
+                      **({} if block is ... else {"block": block})} for n, (topic, block, ago, problem) in enumerate(rows, 1)]
+        (self.data / "mistakes.jsonl").write_text("".join(json.dumps(r) + "\n" for r in self.rows))
+        return [(p["id"], p["n"], p["of"]) for p in self.t.patterns(self.all, self.now)]
+
+    def test_block(self):
+        self.run_("log/mistakes.py", "add", "--topic", "partial fractions", "--type", "algebra", "--problem", "P", "--where", "line 1", "--detail", "d")
+        self.assertIn("1  partial fractions  P", self.run_("home/trace_slips.py", "unplaced"))
+        offered = self.run_("home/trace_slips.py", "blocks", "1").split("\n")
+        self.assertTrue(offered[0].startswith("partial-fractions "))
+        self.assertTrue(any(x.startswith("factoring ") for x in offered))
+        self.run_("log/mistakes.py", "block", "1", "fishing", ok=False)
+        self.run_("log/mistakes.py", "block", "1", "factoring")
+        entry = lambda: json.loads((self.data / "mistakes.jsonl").read_text())
+        self.assertEqual(entry()["block"], "factoring")
+        self.run_("log/mistakes.py", "block", "1", "none")
+        self.assertIsNone(entry()["block"])
+        self.assertIn("every slip has been looked at", self.run_("home/trace_slips.py", "unplaced"))
+
+    def test_patterns(self):
+        self.assertEqual(self.slips(), [])
+        self.assertIsNone(self.t.first())
+        self.assertEqual(self.slips(("partial fractions", "factoring", 3, "A"), ("limits", "rational-expressions", 2, "B")), [], "two unrelated slips")
+        self.assertEqual(self.slips(("partial fractions", "factoring", 3, "A"), ("partial fractions", "factoring", 2, "A")), [], "one problem twice")
+        self.assertEqual(self.slips(("partial fractions", ..., 3, "A"), ("limits", ..., 2, "B")), [], "nobody has said where they belong")
+        self.assertEqual(self.slips(("fishing", None, 3, "A"), ("fishing", None, 2, "B")), [])
+        self.assertEqual(self.slips(("factoring quadratics", "factoring", 3, "A"), ("factoring quadratics", "factoring", 2, "B")), [], "that is the topic itself, and nothing earlier")
+        self.assertEqual(self.slips(("partial fractions", "factoring", 100, "A"), ("limits", "factoring", 2, "B")), [], "one is too old")
+        self.assertEqual(self.slips(("chain rule", None, 9, "Z"), ("partial fractions", "factoring", 5, "A"), ("chain rule", None, 4, "C"), ("limits", "factoring", 2, "B")), [("factoring", 2, 3)])
+        self.assertEqual(self.t.first(), {"title": "Expanding and factoring: behind 2 of your last 3 slips", "url": "/subjects#trace/factoring"})
+
+    def test_way(self):
+        """Each step of the way rests on the next one, and says why."""
+        self.slips(("partial fractions", "factoring", 3, "x < 3 and $x^2$"), ("fishing", "factoring", 2, "B"))
+        found = self.t.page(self.now)["trace"][0]
+        fishing, fractions = found["slips"]
+        self.assertEqual((fishing["path"], fishing["in"]), ([], ""))
+        way = ["partial-fractions", *[x["id"] for x in fractions["path"]]]
+        self.assertEqual(way[-1], "factoring")
+        for a, b, x in zip(way, way[1:], fractions["path"]):
+            self.assertIn(b, self.all[a]["needs"])
+            self.assertTrue(x["why"])
+        self.assertIn("x &lt; 3", fractions["problem"])
+        self.assertNotIn("$", fractions["problem"])
+        self.assertEqual(self.t.path("factoring", "taylor", self.all), [])
+
+    def test_walk(self):
+        """It asks about the block itself, goes back only from what is missed, and stops where something holds."""
+        def go(right):
+            asked = []
+            while True:
+                x = self.s.look("factoring", asked, trace=True)
+                if "end" in x:
+                    return [a["id"] for a in asked], x["end"]
+                q = self.all[x["about"]["id"]]["check"][x["q"]]
+                asked.append({"id": x["about"]["id"], "q": x["q"], "pick": q["answer"] if x["about"]["id"] in right else len(q["choices"]) - 1})
+        ids, end = go({"factoring"})
+        self.assertEqual((ids, end["holds"], end["begin"]["id"]), (["factoring"], True, "factoring"))
+        needs = self.all["factoring"]["needs"]
+        ids, end = go(set(needs))
+        self.assertEqual((ids, end["holds"], end["begin"]["id"]), (["factoring", *needs], False, "factoring"))
+        self.assertIn("held", " ".join(end["why"]))
+        ids, end = go(set())
+        self.assertLessEqual(len(ids), self.s.MOST)
+        self.assertNotEqual(end["begin"]["id"], "factoring")
+        self.assertIn(end["begin"]["id"], self.s.behind("factoring", self.all))
+
+    def test_rebuild(self):
+        get, asked = self.start_server(), []
+        self.slips(("partial fractions", "factoring", 3, "A"), ("limits", "factoring", 2, "B"))
+        self.assertFalse(self.t.rebuild({"block": "fishing"}, asked.append))
+        self.assertFalse(self.t.rebuild({"block": ["factoring"]}, asked.append))
+        self.assertFalse(self.t.rebuild({"block": "factoring"}, lambda text: False), "the request wasn't kept")
+        self.assertFalse((self.data / "repairs.json").exists())
+        base = (self.data / "server-url").read_text().strip().rstrip("/")
+        def post(value):
+            request = urllib.request.Request(base + "/trace", json.dumps(value).encode(), {"X-MathLeet": "1"})
+            try:
+                return urllib.request.urlopen(request, timeout=20).status
+            except urllib.error.HTTPError as e:
+                return e.code
+        self.assertEqual(json.loads(get("/subjects.json")[1])["trace"][0]["id"], "factoring")
+        self.assertEqual(post({"block": "nowhere"}), 400)
+        self.assertEqual(post({"block": "exponents", "from": "factoring"}), 204)
+        kept = json.loads((self.data / "study-requests.json").read_text())
+        self.assertEqual(kept[-1]["topic"], "Rebuild one block: Exponents (Algebra). Then back to your problem (mistake 2)")
+        after = json.loads(get("/subjects.json")[1])
+        self.assertEqual(after["trace"], [], "those slips are settled")
+        self.assertIn("Nothing has used it since.", after["repaired"][0]["says"])
+        # What happened afterwards, whatever it is.
+        done = json.loads((self.data / "repairs.json").read_text())["factoring"]
+        with (self.data / "paper-checks.jsonl").open("a") as f:
+            f.write(json.dumps({"at": done + 1000, "skill": "partial fractions", "what": "p1", "ok": True, "first": False, "check": 1}) + "\n")
+        later = {**self.rows[0], "id": 3, "problem": "C", "time": datetime.fromtimestamp(done / 1000 + 5).astimezone().isoformat()}
+        with (self.data / "mistakes.jsonl").open("a") as f:
+            f.write(json.dumps(later) + "\n")
+        says = {x["id"]: x["says"] for x in self.t.page(done + 9000)["repaired"]}["factoring"]
+        self.assertIn("1 right answer that rests on it, and 1 slip traced to it", says)
+
+
+class Quick(Case):
+    """REQ-131, REQ-132: a double tap checked in one round. The waiting Claude is a stand-in that plays back rows."""
+    PLAIN = "PROBLEM 4x+3=19\nLINE 4x=16\nLINE x=4\nVERDICT 1-2 holds\nSAY Both lines hold.\nSKILL linear equations\nEND"
+    SLIP = "NAME 3 a\nPROBLEM 2(x-3)=10\nLINE 2x-3=10\nLINE 2x=13\nVERDICT 1 recheck\nVERDICT 2 open\nSAY Take another look at line one.\nSKILL linear equations\nHINT Look at $2(x-3)$. | Look at the left side.\nHINT The 2 goes to both. | The two goes to both.\nSPOT 2(x-3) | What does the 2 multiply?\nMISTAKE algebra | line 1 | the 2 only reached x\nEND"
+
+    def desk(self, *answers, ahead=False):
+        """Starts the watcher with these answers, one for each question after the first."""
+        self.folder, stub = self.data / "desk", self.data / "stub"
+        (self.folder / "ahead").mkdir(parents=True)
+        stub.mkdir()
+        (self.data / "voice").write_text("off")
+        (stub / "answers.json").write_text(json.dumps(answers))
+        (stub / "claude").write_text(f"""#!{sys.executable}
+import json, sys, time
+answers = json.load(open({str(stub / 'answers.json')!r}))
+for line in sys.stdin:
+    asked = json.loads(line)["message"]["content"]
+    with open({str(stub / 'asked.jsonl')!r}, "a") as f: f.write(json.dumps([len(asked) - 1, asked[-1]["text"]]) + "\\n")
+    warming = asked[-1]["text"] == "Answer only: END"
+    answer = "END" if warming else answers.pop(0)
+    if not warming:
+        with open({str(stub / 'answers.json')!r}, "w") as f: json.dump(answers, f)
+    for i in range(0, len(answer), 7):   # pieces that stop in the middle of a word
+        print(json.dumps({{"type": "stream_event", "event": {{"delta": {{"type": "text_delta", "text": answer[i:i + 7]}}}}}}), flush=True)
+    print(json.dumps({{"type": "result", "is_error": False}}), flush=True)
+""")
+        (stub / "claude").chmod(0o755)
+        self.camera = subprocess.Popen(["sleep", "100"])
+        self.addCleanup(self.camera.wait)
+        self.addCleanup(self.camera.kill)
+        (self.folder / "pid").write_text(str(self.camera.pid))
+        self.env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}"}
+        self.asked = lambda: [json.loads(r) for r in (stub / "asked.jsonl").read_text().splitlines()][1:]
+        self.watcher = subprocess.Popen([sys.executable, "app/quick.py", "watch", self.folder], cwd=ROOT, env=self.env)
+        self.addCleanup(self.watcher.wait)
+        self.addCleanup(self.watcher.kill)
+
+    def tap(self, n, note="sent: whole page; double tap: check every step so far"):
+        for kind in ("", ".close"):
+            (self.folder / f"{n}{kind}.jpg").write_bytes(b"x")
+        (self.folder / f"{n}.txt").write_text(f"{self.folder}/{n}.jpg\n{note}\nclose-up: {self.folder}/{n}.close.jpg\ntapped at: {time.time()}")
+        r = subprocess.run([sys.executable, "app/quick.py", "report", self.folder, str(n)], cwd=ROOT, env=self.env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.stdout
+
+    def live(self):
+        return json.loads((self.data / "checking.json").read_text(encoding="utf-8"))
+
+    def test_plain_and_slip(self):
+        self.desk(self.PLAIN, self.SLIP)
+        self.assertTrue(self.tap(1).startswith("checked: gesture 1"))
+        self.assertEqual((self.live()["status"], [x["status"] for x in self.live()["lines"]]), ("holds", ["holds", "holds"]))
+        self.assertTrue((ROOT / self.live()["page"]).name.startswith("check-"))
+        self.assertFalse(list(self.folder.glob("*.jpg")), "read, so removed")
+        out = self.tap(2)
+        self.assertIn('mistake: ["algebra | line 1 | the 2 only reached x"]', out)
+        self.assertEqual((self.live()["status"], self.live()["show"]), ("recheck", "Take another look at line one."))
+        page = json.loads((self.data / "lessons" / (Path(self.live()["page"]).stem + ".json")).read_text(encoding="utf-8"))
+        self.assertEqual(len(page["work"]["items"][0]["hints"]), 2)
+        self.assertEqual([n for n, _ in self.asked()], [2, 2], "the page and its close-up")
+        self.camera.kill()
+        self.camera.wait()
+        self.assertEqual(self.watcher.wait(10), 0, "it ends with the camera")
+
+    def test_result_before_the_page(self):
+        """The result is on the screen while the hints are still being written."""
+        sys.path.insert(0, str(ROOT / "app"))
+        import quick
+        self.desk()
+        order = []
+        with patch.object(quick, "tap", lambda *a, given=None: order.append(a[0]) or ""), patch.object(quick, "numbers", lambda rows: {}), patch.object(quick, "DATA", self.data):
+            (self.data / "checking.json").write_text("{}")
+            class Talks:
+                def ready(self): return self
+                def send(self, *a): pass
+                def rows(self):
+                    for row in Quick.SLIP.split("\n"):
+                        order.append(row.split()[0])
+                        yield (row.split(" ", 1) + [""])[:2]
+            quick.check(Talks(), self.folder, 1)
+        self.assertLess(order.index("judge"), order.index("HINT"))
+        self.assertLess(order.index("read"), order.index("SAY"))
+
+    def test_second_look(self):
+        """Numbers don't agree with a verdict: nothing is said before the photo was looked at again."""
+        wrong = "PROBLEM 2(x-3)=10\nLINE 2x-3=10\nVERDICT 1 holds\nSAY It holds.\nSKILL linear equations\nEND"
+        self.desk(wrong, self.SLIP, self.PLAIN)
+        self.assertIn("looked twice: true", self.tap(1))
+        self.assertEqual(self.live()["status"], "recheck")
+        self.assertIn("Line 1: you say it holds", self.asked()[1][1])
+        self.assertIn("looked twice: false", self.tap(2), "the next check starts clean")
+
+    def test_numbers(self):
+        sys.path.insert(0, str(ROOT / "app"))
+        import quick
+        self.assertIsNone(quick.numbers(["Solve $5-2x<11$", "-2x<6", "x<-3"])[1])
+        self.assertTrue(quick.numbers(["Solve $5-2x<11$", "-2x<6", "x<-3"])[2])
+        self.assertTrue(quick.numbers(["(x+1)^2", "=x^2+2x+1", "=x^2+3x"])[2], "a line that goes on with =")
+        for rows in (["\\text{Differentiate } y=x^2", "y'=2x"], ["\\int 2x\\,dx", "x^2+C"], ["\\lim_{x\\to0}\\frac{\\sin(5x)}{x}", "5"], ["\\frac{x^2-9}{x-3}", "x+3"]):
+            self.assertFalse(quick.numbers(rows), rows)
+
+    def test_for_the_coach(self):
+        """What isn't a plain check, or goes wrong, reaches the coach with its photo, and the next tap is still answered."""
+        self.desk("COACH nothing is written yet", "WHICH 4 a or 4 b?", "I think that this", self.PLAIN)
+        out = self.tap(1, "sent: whole page; dragged along a line: the pink band marks the piece")
+        self.assertTrue(out.startswith("yours: gesture 1"))
+        self.assertIn("nothing is written yet", self.tap(2))
+        self.assertIn("4 a or 4 b", self.tap(3))
+        self.assertTrue(self.live()["awaiting"])
+        self.assertIn("isn't one of ours", self.tap(4))
+        self.assertTrue((self.folder / "4.jpg").exists(), "the coach still needs the photo")
+        self.assertTrue(self.tap(5).startswith("checked"))
+
+    def test_reads_ahead(self):
+        self.desk("PROBLEM 4x+3=19\nLINE 4x=16\nEND", "PROBLEM 4x+3=19\nKEEP 1\nLINE x=4\nVERDICT 1-2 holds\nSAY Both hold.\nSKILL linear equations\nEND")
+        (self.folder / "ahead/1.jpg").write_bytes(b"x")
+        (self.folder / "ahead/1.txt").write_text("read ahead")
+        late = time.time() + 20
+        while (self.folder / "ahead/1.txt").exists() and time.time() < late:
+            time.sleep(0.05)
+        self.assertFalse(list((self.folder / "ahead").iterdir()))
+        self.assertFalse((self.data / "checking.json").exists(), "nothing is shown")
+        self.tap(1)
+        self.assertEqual([x["math"] for x in self.live()["lines"]], ["$4x=16$", "$x=4$"])
+
+    def test_nobody_there(self):
+        self.desk()
+        self.camera.kill()
+        self.camera.wait()
+        self.watcher.wait(10)
+        r = subprocess.run([sys.executable, "app/quick.py", "report", self.folder, "1"], cwd=ROOT, env=self.env, capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (6, "the camera is off"))
+
+
 class Look(Server):
     """The shared look, the search, the live problem and moving terms by hand."""
     def test_theme_everywhere(self):
         theme = (ROOT / "home/theme.css").read_text(encoding="utf-8")
-        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "home/connect.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html"):
+        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "home/connect.html", "home/cards.html", "home/subjects.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html"):
             self.assertEqual((ROOT / f).read_text(encoding="utf-8").count("/*THEME*/"), 1, f)
         tokens = theme[theme.index(":root"):theme.index("html {")]
         self.assertIn(tokens, (ROOT / "graph/graph.html").read_text(encoding="utf-8"), "the graph has its own copy, because it is also opened as a file")
@@ -3913,7 +4763,7 @@ class Look(Server):
         self.assertEqual(light - dark, {"--serif", "--sans"})
         self.assertLessEqual(dark, light)
         get = self.start_server(20)   # a lesson is built when it is first opened
-        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/cards", "/subjects", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
             code, page = get(path)
             self.assertEqual(code, 200, path)
             self.assertIn(b"--pen:", page, path)
@@ -3956,10 +4806,32 @@ class Look(Server):
                 self.assertTrue(-1 <= float(x) <= f.W + 1 and -1 <= float(y) <= f.H + 1, f"{name} leaves its frame at {x}, {y}")
             self.assertRegex(drawn, r'aria-label="[^"]{30,}"')
 
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_plates(self):
+        """The drawings on the subject buttons are what their sentences say, all the way through their motion."""
+        Pages.page_js(self, r"""const P = require('./home/plates.js'), assert = require('assert/strict'), near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+        const map = Object.fromEntries(require('./subjects/map.json').subjects.map(s => [s.id, s.from]));
+        assert.deepEqual(Object.fromEntries(Object.entries(P.FROM).map(([k, v]) => [k, [...v].sort()])), Object.fromEntries(Object.entries(map).map(([k, v]) => [k, [...v].sort()])));
+        assert.deepEqual(Object.keys(P.draw).sort(), [...Object.keys(map), 'map'].sort()); assert.deepEqual(Object.keys(P.SAY).sort(), Object.keys(P.draw).sort());
+        for (const [k, draw] of Object.entries(P.draw)) for (let i = 0; i <= 60; i++) { const s = draw(i / 60); assert.doesNotMatch(s, /NaN|undefined|Infinity/, k);
+          for (const m of s.matchAll(/(?:[ML]|cx=")(-?[\d.]+)(?: |" cy=")(-?[\d.]+)/g)) assert.ok(+m[1] >= 0 && +m[1] <= 120 && +m[2] >= 0 && +m[2] <= 72, `${k} leaves its frame at ${m[1]}, ${m[2]}`); }
+        for (let i = 0; i <= 10; i++) { const { c, x } = P.roots(i / 10); for (const v of x) near(v * v - v - 1, c); }
+        near(P.roots(0).x[1], (1 + Math.sqrt(5)) / 2); near(P.roots(1).x[0], P.roots(1).x[1]);
+        near(P.slope(1e-5), P.slope(0), 1e-4);
+        const area = t => P.bars(t).reduce((n, b) => n + b.w * b.h, 0), sums = [0, .4, .7, 1].map(area); assert.ok(sums.every((v, i) => v < 2 / 3 && (!i || v > sums[i - 1]))); near(sums[3], 2 / 3, .02);
+        const poly = q => Math.abs(q.reduce((n, p, i) => n + p[0] * q[(i + 1) % q.length][1] - p[1] * q[(i + 1) % q.length][0], 0)) / 2, inside = (p, q) => { const s = q.map((a, i) => { const b = q[(i + 1) % 3]; return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]); }); return s.every(v => v > 1e-6) || s.every(v => v < -1e-6); };
+        for (let i = 0; i <= 40; i++) { const T = P.triangles(i / 40); for (const q of T) near(poly(q), P.A * P.B / 2);   // they only slide, and never cover each other
+          for (let x = .5; x < P.A + P.B; x++) for (let y = .5; y < P.A + P.B; y++) assert.ok(T.filter(q => inside([x + .013, y + .007], q)).length < 2, `triangles overlap at ${i / 40}`); }
+        for (let x = .5; x < P.A; x++) for (let y = P.B + .5; y < P.A + P.B; y++) assert.ok(!P.triangles(1).some(q => inside([x, y], q)), 'a² is free');
+        for (let x = P.A + .5; x < P.A + P.B; x++) for (let y = .5; y < P.B; y++) assert.ok(!P.triangles(1).some(q => inside([x, y], q)), 'b² is free');
+        const edges = P.TOUR.slice(1).map((e, i) => [P.TOUR[i], e].sort().join('')); assert.equal(new Set(edges).size, 10); assert.equal(P.TOUR[0], P.TOUR.at(-1));
+        for (const p of Object.values(P.sum)) near(p[1] ** 2, P.cubic(p[0]));""")
+
     def test_finder(self):
         get = self.start_server(20)
         found = json.loads(get("/find.json")[1])
-        self.assertLessEqual({"Equation", "Sign", "Word", "Algebra lesson"}, {x["kind"] for x in found})
+        self.assertLessEqual({"Equation", "Sign", "Word", "Algebra lesson", "Subject", "Topic"}, {x["kind"] for x in found})
+        self.assertEqual([x["url"] for x in found if x["title"] in ("Calculus 2", "Galois theory")], ["/subjects#calc2", "/subjects#abstract/galois"])
         self.assertTrue(all(x["title"] and x["url"].startswith("/") for x in found))
         self.assertEqual(get(next(x["url"] for x in found if x["kind"] == "Algebra lesson"))[0], 200)
 
@@ -4406,6 +5278,89 @@ class Lines(unittest.TestCase):
             self.assertIsNone(lines.same(first, second, given=r"x\ne0"))
         self.assertIsNone(lines.same("x/x", "x^2/x^2"))
 
+    def test_irrational_gaps(self):
+        """A cancelled denominator adds inputs, also where it is 0 at a number no grid hits."""
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        f = r"\frac{x^2-2}{x^2-2}"
+        for a, b in ((f, "1"), ("1", f), (r"\frac{x^4-4}{x^2-2}", "x^2+2"), ("(x^3-2)^{-1}(x^3-2)", "1"), (r"\frac{e^x-2}{e^x-2}", "1"),
+                     (r"\frac{x^2-2y^2}{x^2-2y^2}", "1"), (r"\frac{x(x^2-2)}{x^2-2}=x", "0=0")):
+            self.assertRegex(lines.same(a, b) or "", "only the .* has a value|is false and", (a, b))
+        for a, b, given in ((f, "1", r"x^2\ne2"), (f, r"\frac{(x^2-2)^2}{(x^2-2)^2}", None), (r"\frac{1}{x^2-2}", r"\frac{x^2-2}{(x^2-2)^2}", None),
+                            (r"\frac{x^2+2}{x^2+2}", "1", None), (r"\frac{x^2-2}{x-\sqrt{2}}", r"x+\sqrt{2}", r"x\ne\sqrt{2}"),
+                            (r"\frac{x^3-2x}{x^2-2}=3", "x=3", None), (r"\sqrt{x^2-2}", r"\sqrt{(x^2-2)}", None)):
+            self.assertIsNone(lines.same(a, b, given=given), (a, b))
+
+    def test_power_after_a_function(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for a, b in ((r"\sin(x)^2", r"\sin(x^2)"), (r"\cos\left(x\right)^2", r"\cos(x^2)"), (r"\ln(x)^2", r"\ln(x^2)"), (r"\log_2(x)^2", r"2\log_2(x)")):
+            self.assertTrue(lines.same(a, b, given="x>0"), (a, b))
+        for a, b in ((r"\sin(x)^2", r"(\sin(x))^2"), (r"\sin x^2", r"\sin(x^2)"), (r"\sin(x)^2+\cos(x)^2", "1"), (r"\sin((x+1)^2)", r"\sin(x^2+2x+1)"),
+                     (r"\log_2(x)^2", r"(\log_2 x)^2"), (r"\ln(x^2)", r"2\ln(x)"), (r"\sin(x)y", r"y\sin(x)")):
+            self.assertIsNone(lines.same(a, b, given="x>0"), (a, b))
+
+    def test_or_in_a_condition(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for given in (r"x=0\lor x=2", r"x=2\lor x=0", r"x=0 \text{ or } x=2"):
+            self.assertIn("x = 2", lines.same("x^2", "x", given=given))
+            self.assertIsNone(lines.same("x^2", "2x", given=given))
+        self.assertIsNone(lines.same("x^2", "x", given=r"x=1\lor x=0"))
+        self.assertTrue(lines.same("xy", "y", given=r"x=1,y=3\lor x=2,y=5"))
+        self.assertIsNone(lines.same("xy", "7x-4", given=r"x=1,y=3\lor x=2,y=5"))
+
+    def test_all_answers_of_a_system(self):
+        """None is only for a list that is proved complete."""
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        s = lambda *pairs: [{"x": x, "y": y} for x, y in pairs]
+        r = r"\sqrt{2}"
+        for eq, answers in ((r"x^2=1\\y=x", s()), (r"x^2=1\\y=x", s((1, 1))), (r"x+y=3\\x-y=1", s()), (r"x^2=2\\y=x", s((r, r))),
+                            (r"x+y=32\\xy=207", s((9, 23))), (r"e^x=y\\y=1", s()), (r"x^2+y^2=0", s()), ("x^2y=4y", [{"x": 2}]), (r"x<5\\y=2", s())):
+            found = lines.answered(eq, answers)
+            self.assertRegex(found or "", "solves it too", eq)
+            self.assertNotIsInstance(found, lines.Unverified)
+        for eq, answers, given in ((r"x^2=1\\y=x", s((1, 1), (-1, -1)), None), (r"x^2=1\\y=x", s((1, 1)), "x>0"), (r"x+y=3\\x+y=4", s(), None),
+                                   (r"x^2=-1\\y=x", s(), None), ("x^2+y^2+2x+5=0", s(), None), ("x^2+y^2=0", s((0, 0)), None), (r"x^2=2\\y=x", s((r, r), ("-"+r, "-"+r)), None),
+                                   (r"\frac{1}{x}+\frac{1}{y}=5\\\frac{1}{x}-\frac{1}{y}=1", s((r"\frac{1}{3}", r"\frac{1}{2}")), None),
+                                   ("x^2+y^2=25", [{"y": r"\sqrt{25-x^2}"}, {"y": r"-\sqrt{25-x^2}"}], None), ("ax-4=bx+3", [{"x": r"\frac{7}{a-b}"}], None)):
+            self.assertIsNone(lines.answered(eq, answers, given=given), eq)
+        self.assertIsNone(lines.answered("x^2+5=A(x-2)^2+B", [], every=["x"]))
+        for eq, answers in ((r"e^x=y\\y=1", s((0, 1))), ("xy=0", [{"x": 0}]), (r"2^x=y\\y=0", s()), (r"2^x+y=1\\y=1", s())):   # true, but not proved to be all
+            self.assertIsInstance(lines.answered(eq, answers), lines.Unverified, eq)
+
+    def test_unproved_list_is_said(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import section
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            section.solved(r"e^x=y\\y=1", [{"x": "0", "y": "1"}], "paper problem 1")
+        self.assertIn("Not checked: paper problem 1", said.getvalue())
+        with self.assertRaisesRegex(SystemExit, "could not prove"):   # "no solution" is never taken on trust
+            section.solved(r"e^x+e^{-x}=y\\y=1", [], "paper problem 1", {"none": True})
+
+    def test_rule_for_each_input(self):
+        """A lesson can't use the rule for x >= 7 at 6."""
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines, section
+        plain, cases = r"For $x<7$, $a(x)=x+9$. For $x\ge 7$, $a(x)=3x$. Find $a(6)$.", r"Let $a(x)=\begin{cases}x+9 & \text{if } x<7 \\ 3x & x\ge 7\end{cases}$."
+        for problem in (plain, cases, r"Let $a(x)=x+9$ for $x<7$ and $a(x)=3x$ for $x\ge 7$."):
+            item = lambda rule: {"problem": problem, "functions": {"a(x)": rule}}
+            section.honest("a(6)", "15", [], False, "paper", item("x+9"))
+            section.honest("a(7)", "21", [], False, "paper", item("3x"))
+            for wrong in (("a(6)", "18"), ("a(7)", "16")):
+                with self.assertRaisesRegex(SystemExit, "doesn't hold"):
+                    section.honest(*wrong, [], False, "paper", item("3x"))
+            self.assertEqual(lines.pieces(problem, {"a(x)": "3x"})[1], [])
+        item = {"problem": "For $x<1$, $t(x)=x^2-2$. For $x\\ge 1$, $t(x)=x+4$.", "functions": {"t(x)": "x^2-2"}}
+        section.solved("t(x)=0", [{"x": r"-\sqrt{2}"}], "paper", item)   # the other root of x^2-2 is above 1
+        with self.assertRaisesRegex(SystemExit, "solves it too"):
+            section.solved("t(x)=7", [{"x": "-3"}], "paper", item)   # and 3, by the second rule
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            section.shown({"problem": "For a day or two $c(d)=4d$. For longer stays $c(d)=3d+2$.", "functions": {"c(d)": "3d+2"}}, "start 6")
+        self.assertIn("more than one rule for c(d)", said.getvalue())
+        self.assertEqual(lines.pieces("Let $f(x)=x^2-1$, so $f(x)=(x-1)(x+1)$. When is $f(x)=11$?", {"f(x)": "x^2-1"}), ({"f(x)": "x^2-1"}, []))
+
     def test_real_radicals_and_logs(self):
         sys.path.insert(0, str(ROOT / "algebra"))
         import lines
@@ -4590,5 +5545,6 @@ from test_stuck import Stuck  # noqa: E402
 from test_stuck_more import LessonLookBackChecks, LiveHelpQueue, TapHelp  # noqa: E402
 from test_skeptic import Skeptic  # noqa: E402
 from test_which import Which  # noqa: E402
+from test_cards import Cards  # noqa: E402
 
 unittest.main()

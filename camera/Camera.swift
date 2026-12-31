@@ -103,7 +103,7 @@ final class Turner {
 }
 
 /// Whether the page is easier to read after a quarter turn. look() already tries upside down, so one turn covers both sides.
-func liesSideways(_ image: CIImage, _ seen: Look) -> Bool {
+func liesSideways(_ image: CIImage, _ seen: Look, raw: CIImage) -> Bool {
     guard !deskView, seen.score < 60 else { return false }
-    return look(at: Turner.ready(image, sideways: true)).score > max(12, 1.5 * seen.score)
+    return look(at: Turner.ready(image, sideways: true), raw: Turner.ready(raw, sideways: true)).score > max(12, 1.5 * seen.score)
 }

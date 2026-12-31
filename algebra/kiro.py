@@ -249,9 +249,11 @@ def check(draft):
         odd = [f"paper {n} shows {x['problem']} but checks {x['check']}" for n, x in enumerate(d["paper"], 1) if x.get("check") and any(tight(row) not in tight(x["problem"]) for row in (x["check"][:1] if isinstance(x["check"], list) else re.split(r"\\\\", x["check"])))]
         odd += [f"start {n} is unchecked" for n, x in enumerate(d["starts"], 1) if x.get("unchecked")]
         odd += [f"example {n}, step {i} is unchecked" for n, e in enumerate(d["examples"], 1) for i, s in enumerate(e["steps"], 1) if s.get("unchecked")]
-        return "\n".join(["every line holds", *(["LOOK AT:", *odd] if odd else [])])
+    else:
+        odd = []
     if r.returncode == 0:
-        return "every line holds"
+        odd += [line for line in r.stderr.splitlines() if line.startswith("Not checked: ")]
+        return "\n".join(["every line holds", *(["LOOK AT:", *odd] if odd else [])])
     return (r.stderr.strip().splitlines() or ["refused"])[-1] if "Traceback" in r.stderr else r.stderr.strip()
 
 

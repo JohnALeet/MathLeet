@@ -74,6 +74,7 @@ let order, at, pick, round;
 function start() {
   order = [...Q.items];
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  for (const q of Q.items) if (q.kind === "method") { const i = order.indexOf(q), j = order.findIndex(o => o.problem === q.problem); [order[i], order[j]] = [order[j], order[i]]; }   // the way to go is asked before the same problem is solved
   at = 0; round = []; $("end").hidden = true; $("quiz").hidden = false; show();
 }
 function show() {

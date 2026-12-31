@@ -3,8 +3,11 @@
 Every MathLeet command follows these rules. Run commands from the project folder.
 
 ## Desk camera
+Only the coach does this by itself: the session that `make` or "Work on paper" in the menu opens. It only coaches, so that a tap never waits for work on the app. Any other session leaves the camera, the check commands and `plan/ask.py wait` alone. It may sit with the user only if they ask it to (`/desk`), and only when `python3 home/coach.py` says that no coach session is open.
+
 The user wants double taps to work without asking for them. If `pgrep -f 'deskshot --tap'` finds nothing, start the camera as `/desk` says, in the background, on their first message of a session, after any command that took its own photo, and on their next message after a "long wait". Answer what they asked too.
 - Say in one short line that the camera is on.
+- If `pgrep` finds a camera that you didn't start, another session may be sitting with them. Say so, and don't start a second one.
 - **Which camera:** Desk View if the Mac has it, or else the only webcam. `bin/deskshot --camera` lists them without turning one on, `--camera NAME` chooses one for good (part of the name is enough) and `--camera auto` goes back. An iPhone near the Mac is listed as a phone, and is only used once it's chosen. If the camera stops with "no camera" or "isn't connected", show them the list and ask which one to use.
 - **Where a webcam or phone goes:** beside or across from the page, about 40 cm up and tilted down at it, so the whole page is in the picture. Any side works, because the picture is turned by itself. Straight above, a tapping finger hardly seems to move, so double taps can be missed.
 - **No camera at all:** they can take a photo with any phone, get it onto the computer and give you the file. Use `bin/deskshot --file PHOTO FOLDER/page.jpg`.
@@ -12,7 +15,7 @@ The user wants double taps to work without asking for them. If `pgrep -f 'desksh
 - It stays on between gestures. Before a command takes its own photo, stop the waiting camera that you started, by its task. Never run two cameras at once (`deskshot --next` only waits for a photo; it isn't a camera).
 
 ## Helpers
-`make helper` starts another Claude that works on the app in a copy of the code beside this folder. When the user asks you to merge one: look at `git log` and `git diff HEAD...NAME`, merge that branch here, run all the tests, and undo the merge if they fail. Changes to `app/server.py` or a route need the server restarted.
+`make helper` starts another Claude that works on the app in a copy of the code beside this folder. The coach doesn't merge: a session opened with `claude` in this folder does. When the user asks that one to merge a helper's branch: look at `git log` and `git diff HEAD...NAME`, merge that branch here, run all the tests, and undo the merge if they fail. Changes to `app/server.py` or a route need the server restarted.
 
 ## Two versions
 The project has two folders, each on its own branch: **study** (`MathLeet-study`, only the math helper) and **game** (`MathLeet`, the same with Great Minds built in).
@@ -21,7 +24,7 @@ The project has two folders, each on its own branch: **study** (`MathLeet-study`
 - `data/` isn't shared: each folder has its own.
 
 ## Topics from the main menu
-The menu has a box where the user types a topic to study. `python3 plan/ask.py wait` brings it to you.
+The menu has a box where the user types a topic to study. `python3 plan/ask.py wait` brings it to the coach.
 - Run it in the background when you start the desk camera, unless `pgrep -f 'plan/ask.py wait'` finds one. It finishes when a topic arrives: follow the `study` skill, then run it again.
 - A double tap that arrives meanwhile goes first: the user is sitting there waiting for it.
 
@@ -94,15 +97,15 @@ Five views the user can ask for after a tap or a check, in their own words ("col
 They can give answers away. At levels 1 to 3, use Collapse only with `ask=1`, and use Substitute on a similar problem, unless the user explicitly asks to see theirs worked.
 
 ## Fast first
-The user wants an answer quickly, and the depth only when they ask. For every double tap:
+The user wants an answer quickly, and the depth only when they ask. `app/quick.py watch`, which `/desk` starts, answers a plain double tap by itself with a Claude that is already waiting (its rules are in `app/quick.md`: change them there together with these). It hands you what it can't settle, and tells you what came of the rest. For a double tap that is yours, or when nobody is watching:
 1. **Show each step as you do it,** with `app/tap.py`. Commands run only once you stop writing. Send each step as its own short message, with nothing between:
    - **First message:** `python3 app/tap.py got FOLDER N`, and inspect its photo and listed close-up. If the ring's center lies between two problems, don't guess: run `python3 app/tap.py which '4 a or 4 b?'` with their real names, and wait. Their answer goes with the same photo.
    - **`read`:** the problem and every line as written, **before you work anything out**. Add `--name '4 b'` with the label on the page, so Ava says which problem she is checking and they can stop her. `--keep K` reuses unchanged lines.
-   - **`judge`:** as soon as the first lines are settled, then the rest: about three lines at a time. Judge every line yourself, also the ones that held last time. Never judge a line to make the screen move. The notes follow the feedback level. When a line that holds uses an identity from `facet/library.json`, add it: `--rule '3 power-rule n=3'` names the line, the identity and which of their pieces plays which part. The page itself shows what changed from line to line.
-   - **`done`:** speaks the result, shows it, and builds the quick check page from those lines, so never write that page yourself. For a line to recheck, give two or three `hints` with `--extra`. For a drag, `--show` has the answer.
+   - **`judge`:** as soon as the first lines are settled, then the rest: about three lines at a time. Judge every line yourself, also the ones that held last time. Never judge a line to make the screen move. The notes follow the feedback level. When a line that holds uses an identity from `facet/library.json`, add it: `--rule '3 power-rule n=3'` names the line, the identity and which of their pieces plays which part. The page itself shows what changed from line to line. With the last verdicts add `--say` (and `--unfinished`): the result is shown and spoken at once, before you write hints.
+   - **`done`:** builds the quick check page from those lines, so never write that page yourself. It doesn't repeat what `judge --say` said; without that, give it `--say`. For a line to recheck, give two or three `hints` with `--extra`. For a drag, `--show` has the answer.
    - **“Wrong problem”:** run `python3 app/tap.py wrong` instead of finishing or logging anything, then `next`. For unchanged work or an accident use `nothing TEXT --read-photos` after inspection.
-   - **Read ahead:** with `--ahead`, the camera keeps a picture in `FOLDER/ahead` when their hand has left the page and there is new writing. Nobody asked for a check, so **say nothing, show nothing, judge nothing and log nothing**, even if you see a mistake. Read the picture, send the problem and lines with `python3 app/tap.py ahead FOLDER K` (written as for `read`; it removes the picture), and wait for the next one with `bin/deskshot --next FOLDER/ahead K+1` in the background. A gesture always goes first: leave the picture until it is answered. After a tap, `got` lists what you read ahead. Compare every line with the new photo, because one sign may have changed, then `read --ahead --keep K` takes over the lines that are the same.
-2. **In the same message as `done`:** run `python3 app/tap.py next FOLDER N` in the background, with the number you just checked. It deletes that photo and its close-up once the check is done, and waits for the next gesture. Then give the result in one or two lines in the terminal. For a page of problems, check only the tapped one.
+   - **Read ahead:** with `--ahead`, the camera keeps a picture in `FOLDER/ahead` when their hand has left the page and there is new writing. The watcher reads it and removes it, and nothing is said, shown, judged or logged, because nobody asked. After a tap, `got` lists what was read ahead. Compare every line with the new photo, because one sign may have changed, then `read --ahead --keep K` takes over the lines that are the same.
+2. **In the same message as `done`:** run `python3 app/tap.py clean FOLDER N`, with the number you just checked. It deletes that photo and its close-up. If nobody is watching the desk, use `next` in place of `clean`, in the background: it also waits for the next gesture. Then give the result in one or two lines in the terminal. For a page of problems, check only the tapped one.
 3. **"Show me why"** (or `/explain`, "every step", "the full page"): now make the full page described under Facet, with every facet. Nothing about it has changed. Name it in the quick page's `lesson` and rebuild that, so the link is there next time. If the full page already exists, open it.
 - **A drag** has asked for the answer: speak it first, then make the full page.
 - On a full page only the steps and the picture are open. The rest is one click away under "Want more?", so still fill it all in.
@@ -149,6 +152,7 @@ Facet is the window that comes up after a gesture: one problem. After a double t
 
 ## After each problem
 - Log each mistake you are sure of: `python3 log/mistakes.py add ...`. When it's corrected, `fixed ID`. If you were wrong, `remove ID`.
+- Say which block it came from: `python3 home/trace_slips.py blocks ID` lists the topic of the problem and what it rests on, nearest first, and `python3 log/mistakes.py block ID TOPIC` saves your choice. Choose the earliest one whose own rule was broken: cancelling a term in a limit is `rational-expressions`, not `limits`. A slip of the hand (a lost sign, a wrong sum, a digit copied wrong), or one you can't tell, is `none`. Never guess. Do it after the check, and don't mention it: two or more slips from one block show up on the subject page and under Today, and there they decide.
 - For each mistake you log, also save the question that brings it back: `python3 log/mistakes.py quiz ID JSON`, the same idea with other numbers. Give every lesson a `quiz` too.
 - **XP:** `home/xp.py` works it out from saved results, so never add any by hand. On every check page give each `work` item a `skill`: its type in a few plain words, such as "radius of convergence". Look in `data/solved.json` first and use the same words for the same type, because a new type earns the most. Mark a problem `holds` only when the whole problem is finished and right. If the work so far is right but unfinished, use `open`.
 - **Similar problems:** after the check page is open, and without making the user wait, write `data/quizzes/similar-TYPE.json`: about 5 `choose` questions of the same type with new numbers, slightly easier first. Work each one out yourself. Build it with `quiz/make_quiz.py`, then pass `--similar similar-TYPE` to `working-on` or `left-off`: the main menu links to it. Don't make one if it already exists, and don't let a question or its `why` give away an open line on their page.

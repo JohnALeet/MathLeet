@@ -65,7 +65,9 @@ In Settings, "How much help" goes from 1, only whether you are on track, to 4, w
 
 **With a photo instead:** get the photo onto the Mac. Type `check this photo` to Claude, drag the file into Terminal, and press Return.
 
-To stop, close the camera window and type `/exit`. Next time, open Terminal in the folder and type `make`. Or type `make app` once: then MathLeet is in the Applications folder of your home folder, and **Start** on the menu opens the session. Type it again if you move the project folder.
+To stop, close the camera window and type `/exit`. Next time, open Terminal in the folder and type `make`. Or type `make app` once: then MathLeet is in the Applications folder of your home folder, and **Work on paper** on the menu opens the session. Type it again if you move the project folder.
+
+That session is your coach. It only coaches, so a double tap doesn't wait for other work, and only one can be open. To change the app itself, open a second Terminal window in the folder and type `claude`.
 
 ## Ava’s handwriting session
 

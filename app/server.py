@@ -14,6 +14,7 @@ import base64
 import hashlib
 import json
 import os
+import plistlib
 import re
 import secrets
 import shlex
@@ -33,8 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 WHO = hashlib.sha256(str(DATA.resolve()).encode()).hexdigest()[:20]   # an old address may lead to the server of another copy
-APP, SESSION = DATA / "app-pid", DATA / "session-pid"   # the MathLeet app, and app/run.sh with Claude in it
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html"}
+APP = DATA / "app-pid"   # the MathLeet app
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -48,6 +49,7 @@ PAGE_LOG = DATA / "pages.json"   # the check pages shown lately, newest first
 sys.path.insert(0, str(ROOT / "quiz"))
 sys.path[:0] = [str(ROOT / "home"), str(ROOT / "plan"), str(ROOT / "algebra")]
 sys.path.insert(0, str(ROOT / "facet"))
+sys.path[2:2] = [str(ROOT / "cards")]
 sys.path.append(str(ROOT / "algebra"))
 import make_facet  # noqa: E402
 import tex  # noqa: E402
@@ -58,9 +60,14 @@ import weekly  # noqa: E402
 import myweek  # noqa: E402
 import xp  # noqa: E402
 import ideas  # noqa: E402
+import coach  # noqa: E402
 import connect  # noqa: E402
+import subjects  # noqa: E402
+import trace_slips as trace  # noqa: E402
+import deck  # noqa: E402
+import sheet  # noqa: E402
 
-SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/follow.js", "/jargon.js")
+SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/follow.js", "/jargon.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
 
@@ -82,6 +89,32 @@ def connection(now):
 
 
 offered = {"at": None, "link": None}
+
+
+SHEET = re.compile(r"/cards/([\w-]{16})/mathleet-cards-[\d-]{10}\.pdf")
+sheets = {}   # the last files with cards to print, by a name nobody can guess. They stay in memory until they are fetched or the server stops
+
+
+def print_cards(value):
+    """Make the PDF that /cards asked for. (code, what the page is told)"""
+    v = value if isinstance(value, dict) else {}
+    ids = v.get("ids")
+    if not (isinstance(ids, list) and 0 < len(ids) <= 1000 and all(isinstance(i, str) for i in ids)) or v.get("size") not in sheet.SIZES or v.get("paper") not in sheet.PAPERS or v.get("flip") not in sheet.FLIPS:
+        return 400, {}
+    want = set(ids)
+    cards = [c for c in deck.page()["cards"] if c["id"] in want]
+    if not cards:
+        return 409, {"why": "These cards have changed. Load the page again."}
+    try:
+        body, plan = sheet.pdf(cards, v["size"], v["paper"], v["flip"])
+    except sheet.Failed as e:
+        return 503, {"why": str(e)}
+    name = secrets.token_urlsafe(12)
+    with SAVING:
+        sheets[name] = body
+        for old in list(sheets)[:-3]:
+            del sheets[old]
+    return 200, {"url": f"/cards/{name}/mathleet-cards-{date.today().isoformat()}.pdf", **plan}
 
 
 def formulas():
@@ -258,6 +291,7 @@ def finder():
     out += [{"kind": "Sign", "title": s["sign"], "more": s["means"], "url": "/symbols"} for s in words["signs"]]
     out += [{"kind": "Word", "title": word, "more": means, "url": "/symbols"} for word, means in words["terms"].items()]
     out += [{"kind": "Algebra lesson", "title": s["title"], "more": f"Section {n}", "url": f"/algebra/{n}"} for n, s in section.book().items() if (ROOT / "algebra" / "sections" / f"{s['name']}.json").is_file()]
+    out += subjects.entries()
     for folder, kind in (("plans", "Your lesson"), ("drills", "Reps"), ("quizzes", "Quiz")):
         for page in sorted((DATA / folder).glob("*.html")):
             if not page.stem.startswith("algebra-"):
@@ -354,7 +388,7 @@ def state():
         today = saved.get("reps", {}) if saved.get("day") == datetime.now().strftime("%a %b %d %Y") else {}
         drills.append({"name": page.stem, "title": drill.get("title", page.stem), "chunks": len(drill.get("chunks", [])),
                        "mastered": mastered, "finished": sum(n >= 6 for n in today.values()), "due": len(due),
-                       "card": {k: due[0].get(k) for k in ("id", "front", "back", "from")} if due else None})
+                       "card": next(iter(deck.typeset([{**{k: due[0].get(k) for k in ("id", "from")}, **{k: f"<div data-nojargon>{due[0].get(k)}</div>" for k in ("front", "back")}}])), None) if due else None})
     for page in sorted((DATA / "quizzes").glob("*.html")):
         answers = read(DATA / "progress" / f"quiz-{page.stem}.json", {}).get("answers", [])
         for answer in answers:
@@ -391,7 +425,7 @@ def state():
         name = latest.stem.removeprefix("quiz-")
         page = next(p for p in (quizzes if kind == "quizzes" else drills) if p["name"] == name)
         resume = {"title": page["title"], "url": f"/data/{kind}/{name}.html", "chunk": read(latest, {}).get("chunk") if kind == "drills" else None}
-    return {"did": did(), "connect": connect.summary(formulas()), "session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
+    return {"did": did(), "trace": trace.first(), "connect": connect.summary(formulas()), "session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
             "drills": drills, "quizzes": quizzes, "streak": streak, "total": sum(activity.values()), "unfixed": unfixed,
             "mistakes": sorted(kinds.items(), key=lambda k: -k[1]), "level": level.read_text().strip() if level.exists() else "2",
             "activity": [[d.isoformat(), activity.get(d.isoformat(), 0)] for d in (today - timedelta(n) for n in range(13, -1, -1))]}
@@ -490,22 +524,12 @@ def choose(value):
     return True
 
 
-def alive(file, name):
-    """Whether the program with the number in this file still runs, and is the one we mean."""
-    try:
-        pid = int(file.read_text())
-        os.kill(pid, 0)
-    except (OSError, ValueError):
-        return False
-    return name in subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True).stdout
-
-
 asked_at = -99.0   # when the menu last asked for a session
 
 
 def session():
     """on: Claude is open. starting: its window was just asked for. off: neither."""
-    return "on" if alive(SESSION, "run.sh") else "starting" if time.monotonic() - asked_at < 45 else "off"
+    return "on" if coach.is_open() else "starting" if time.monotonic() - asked_at < 45 else "off"
 
 
 def start_session():
@@ -546,7 +570,7 @@ def act(value):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, code, body=b"", kind="text/plain", policy=None):
+    def reply(self, code, body=b"", kind="text/plain", policy=None, download=None):
         self.send_response(code)
         self.send_header("Content-Type", kind + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -554,6 +578,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         if policy:
             self.send_header("Content-Security-Policy", policy)
+        if download:
+            self.send_header("Content-Disposition", f'attachment; filename="{download}"')
         self.end_headers()
         self.wfile.write(body)
 
@@ -629,6 +655,17 @@ class Handler(BaseHTTPRequestHandler):
             key = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("link", [None])[0]
             body = connect.page(key, formulas())
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path == "/subjects.json":
+            return self.reply(200, json.dumps({**subjects.page(), **trace.page()}, ensure_ascii=False).encode(), "application/json")
+        if path == "/look.json":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            body = subjects.look(query.get("topic", [""])[0], trace=query.get("trace") == ["1"])
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if path == "/cards.json":
+            return self.reply(200, json.dumps(deck.page(), ensure_ascii=False).encode(), "application/json")
+        if printed := SHEET.fullmatch(path):
+            body = sheets.get(printed[1])
+            return self.reply(200, body, "application/pdf", download=path.rpartition("/")[2]) if body else self.reply(404, b"Make the file again")
         if path == "/web.json":
             return self.reply(200, json.dumps({"svg": connect.web(), "names": {k: e["title"] for k, e in connect.library().items()}}, ensure_ascii=False).encode(), "application/json")
         if path == "/myweek.json":
@@ -654,10 +691,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local():
             return
-        action, turn, change, topic, mine, link = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek", "/connect"))
+        action, turn, change, topic, mine, link, look, cards, block = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek", "/connect", "/look", "/cards", "/trace"))
         match, size = PROGRESS.fullmatch(self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
-        if not (match or action or turn or change or topic or mine or link) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
+        if not (match or action or turn or change or topic or mine or link or look or cards or block) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
             return self.reply(403)
         if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
             return self.reply(413)
@@ -688,9 +725,22 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     return self.reply(400)
             return self.reply(200, json.dumps({"open": time.monotonic() - showing["seen"] < 3}).encode(), "application/json")
+        if cards:
+            code, made = print_cards(value)
+            return self.reply(code, json.dumps(made).encode(), "application/json")
         if link:
             with SAVING:
                 return self.reply(204 if connect.answer(value) else 400)
+        if look:
+            with SAVING:
+                body = subjects.answer(value)
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
+        if block:
+            try:
+                with SAVING:
+                    return self.reply(204 if trace.rebuild(value, study_requests.add) else 400)
+            except study_requests.Damaged as e:
+                return self.reply(503, str(e).encode())
         if mine:
             code, done = my_answer(value)
             return self.reply(code, json.dumps(done).encode(), "application/json")
@@ -748,13 +798,29 @@ def shown(base, **what):
 
 def stop_with_the_app(server):
     """The app may be opened again, or a session may go on without it, so look at both."""
-    while alive(APP, "MathLeet") or alive(SESSION, "run.sh"):
+    while coach.alive(APP, "MathLeet") or coach.is_open():
         time.sleep(2)
     server.shutdown()
 
 
+def own_app():
+    """The MathLeet app, when it is installed and opens this folder with this folder's data."""
+    if os.environ.get("MATHLEET_DATA"):
+        return None
+    for app in (Path.home() / "Applications/MathLeet.app", Path("/Applications/MathLeet.app")):
+        try:
+            if Path(plistlib.loads((app / "Contents/Info.plist").read_bytes())["MathLeetRoot"]) == ROOT:
+                return app
+        except (OSError, ValueError, KeyError, plistlib.InvalidFileException):
+            continue
+    return None
+
+
 def show(address, facet):
     """Open an address: Facet pages in their own window, everything else in the browser."""
+    if facet and address.rstrip("/").count("/") == 2 and "#" not in address and (app := own_app()):   # the main menu
+        subprocess.run(["open", str(app)], check=True)
+        return
     window = facet and WINDOW.exists()
     subprocess.run(["open", "-n", "-a", str(WINDOW), "--args", address] if window else ["open", address], check=True)
 
@@ -773,7 +839,7 @@ if sys.argv[1:2] == ["--busy"] and len(sys.argv) in (3, 4) and sys.argv[2] in GE
 elif sys.argv[1:2] == ["--open"] and len(sys.argv) == 3:
     page, _, after = sys.argv[2].partition("#")
     base = running()
-    if page in ("home", "modes", "myweek"):
+    if page in ("home", "modes", "myweek", "cards"):
         if not base:
             raise SystemExit("MathLeet isn't running. Start it with make, or make home for the pages alone.")
         page = "" if page == "home" else page

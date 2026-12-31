@@ -1,11 +1,17 @@
 #!/bin/sh
 # Starts the page server, opens the home page, and runs Claude Code. Everything stops when Claude exits.
 # When the MathLeet app is open, its server is used, and it stays.
+# This Claude is the coach, and only coaches: home/study.py tells it so. There is one at a time.
 cd "$(dirname "$0")/.." || exit 1
 command -v claude >/dev/null || { echo "Claude Code isn't installed: see https://claude.com/claude-code"; exit 1; }
 data="${MATHLEET_DATA:-data}"
 mkdir -p "$data"
-echo $$ > "$data/session-pid"   # the menu shows that a session is open
+python3 home/coach.py take $$   # writes session-pid: the menu shows that a session is open
+case $? in
+  0) ;;
+  3) echo "Your coach is already open in another window, so I left it alone. Go on there${1:+, and type $1}."; exit 0;;
+  *) exit 1;;
+esac
 server=
 finish() {
   [ -z "$server" ] || { kill "$server" 2>/dev/null; rm -f "$data/server-url"; }
@@ -21,4 +27,4 @@ if ! python3 app/server.py --running >/dev/null; then
   sleep 0.7
   python3 app/server.py --open home
 fi
-claude "${1:-/desk}"   # with no command, the desk camera comes on by itself
+MATHLEET_COACH=1 claude "${1:-/desk}"   # with no command, the desk camera comes on by itself
