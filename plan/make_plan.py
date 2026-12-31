@@ -95,6 +95,8 @@ if __name__ == "__main__":
     if plan["kind"] == "overview":   # these are sent back as plain text
         for shown, p in zip(page["parts"], plan["parts"]):
             shown.update(skill=p["skill"], ask=p["ask"])
+    for shown, n in zip(page.get("needs") or [], plan.get("needs") or []):   # so is this: read off the page, "$n$" would arrive as "nnn"
+        shown["ask"] = re.sub(r"<[^>]+>", "", n["title"]).replace("$", "")
     html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*JARGON*/", (HERE.parent / "facet" / "jargon.js").read_text(encoding="utf-8"))
     # Keep complex drawing code out of all other lessons.
     if (page.get("graph") or {}).get("plane") != "complex":

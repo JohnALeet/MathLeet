@@ -302,7 +302,7 @@ if (P.kind === "mixed") {   // the end of a chapter: first which way to go, then
   app.append(place, ...cards); find();
 } else {
   app.append(el("header", "", el("h1", "", P.topic), rich("p", "", `<b>By the end:</b> ${P.goal}`)));
-  if (P.needs?.length) app.append(el("section", "card", el("h2", "", "Before you start"), ...P.needs.map(n => { const spot = el("div"), text = document.createElement("div"); text.innerHTML = n.title; return el("div", "", rich("h3", "", n.title), rich("p", "muted", n.why), el("div", "row", btn("Teach me this first", "", () => teach(text.textContent, spot))), spot); })));
+  if (P.needs?.length) app.append(el("section", "card", el("h2", "", "Before you start"), ...P.needs.map(n => { const spot = el("div"); return el("div", "", rich("h3", "", n.title), rich("p", "muted", n.why), el("div", "row", btn("Teach me this first", "", () => teach(n.ask, spot))), spot); })));
   const steps = P.steps.map((s, i) => { const c = el("section", "card", rich("h2", "", `Step ${i + 1}: ${s.title}`), rich("p", "", s.idea)), l = el("ol", "lines", ...s.example.map(x => rich("li", "", x))); c.append(el("h3", "", "Watch one"), l, el("h3", "", "Your turn"), ...s.check.map(q => question(q, mark))); return c; });
   function mark() { const n = P.steps.findIndex(s => !s.check.every(right)); steps.forEach((c, i) => { c.classList.toggle("done", P.steps[i].check.every(right)); c.classList.toggle("here", i === n); }); }
   const paper = el("section", "card", el("h2", "", "On paper"), el("p", "", "Write these out, one line at a time. With the desk camera on, double-tap your page and Claude checks every step."), el("ol", "lines", ...P.paper.map(x => rich("li", "", x))));
