@@ -1,0 +1,455 @@
+{
+ "slope-fields": {
+  "says": "A differential equation gives the slope at every point, and a solution is a curve that follows those slopes.",
+  "why": {
+   "diff-equations": "There you solved for $y$. Here you check a formula by putting it into the equation, and read the shape of the solutions even when no formula exists."
+  },
+  "match": [
+   "direction field",
+   "initial value problem",
+   "euler's method"
+  ],
+  "check": [
+   {
+    "q": "Which function solves $y'=2xy$?",
+    "choices": [
+     "$y=e^{2x}$",
+     "$y=e^{x^2}$",
+     "$y=x^2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The derivative of $e^{x^2}$ is $2x\\,e^{x^2}$, which is $2x$ times $y$.",
+    "wrong": {
+     "0": "Its derivative is $2y$, without the $x$.",
+     "2": "Integrated $2x$ and left the $y$ out."
+    }
+   },
+   {
+    "q": "In the slope field of $y'=x-y$, what is the slope at the point $(1,3)$?",
+    "choices": [
+     "$2$",
+     "$-2$",
+     "$\\frac13$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Put the point in: $1-3=-2$.",
+    "wrong": {
+     "0": "Subtracted the other way round.",
+     "2": "Divided $x$ by $y$. The equation says to subtract: $x-y$."
+    }
+   }
+  ]
+ },
+ "first-order-linear": {
+  "says": "Equations with $y'$ and $y$ to the first power, solved by one multiplication that turns the left side into the derivative of a product.",
+  "why": {
+   "slope-fields": "A solution must satisfy the equation at every $x$, so you may multiply both sides by any function that is never 0.",
+   "derivative-rules": "The integrating factor $\\mu$ is chosen so that $\\mu y'+\\mu' y$ appears, and the product rule says that this is $(\\mu y)'$.",
+   "by-parts": "After that step you integrate $\\mu$ times the right side, which is often a product such as $x e^{x}$."
+  },
+  "match": [
+   "integrating factor",
+   "first-order linear",
+   "mixing problem"
+  ],
+  "check": [
+   {
+    "q": "What is an integrating factor for $y'+3y=x$?",
+    "choices": [
+     "$e^{3x}$",
+     "$3x$",
+     "$e^{-3x}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$(e^{3x}y)'=e^{3x}y'+3e^{3x}y$, which is $e^{3x}$ times the left side.",
+    "wrong": {
+     "1": "That is only the integral of 3. It belongs in the exponent.",
+     "2": "That is the solution of $y'+3y=0$. The factor has the opposite sign."
+    }
+   },
+   {
+    "q": "What does every solution of $y'+2y=6$ approach as $x\\to\\infty$?",
+    "choices": [
+     "$6$",
+     "$0$",
+     "$3$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The solutions are $y=3+Ce^{-2x}$, and the last part dies out.",
+    "wrong": {
+     "0": "Forgot to divide by the 2 in front of $y$.",
+     "1": "Only the part with $C$ goes to 0."
+    }
+   }
+  ]
+ },
+ "equilibria": {
+  "says": "Where a changing quantity can stand still, and whether it comes back after a small push.",
+  "why": {
+   "slope-fields": "When $y'$ depends only on $y$, the slopes are the same along each level line, and a level line with slope 0 is a solution.",
+   "inequalities": "Between two equilibria the sign of $f(y)$ decides whether $y$ rises or falls.",
+   "partial-fractions": "To get a formula for logistic growth you split $\\frac{1}{y(1-y)}$ into two fractions."
+  },
+  "match": [
+   "equilibrium solution",
+   "stability of equilibria",
+   "logistic growth",
+   "phase line"
+  ],
+  "check": [
+   {
+    "q": "$y'=y(4-y)$ and $y(0)=1$. What happens to $y$ in the long run?",
+    "choices": [
+     "It grows without bound",
+     "It approaches 4",
+     "It falls to 0",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Between 0 and 4 the right side is positive, so $y$ rises, and it can't cross the solution $y=4$.",
+    "wrong": {
+     "0": "Saw that $y$ grows at first, but the growth stops as $y$ comes near 4.",
+     "2": "That would need $y'<0$, but at $y=1$ it is 3."
+    }
+   },
+   {
+    "q": "Which equilibrium of $y'=y^2-1$ is stable?",
+    "choices": [
+     "$y=1$",
+     "Both of them",
+     "$y=-1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Just below $-1$ the slope is positive and just above it is negative, so $y$ comes back to $-1$.",
+    "wrong": {
+     "0": "Just above 1 the slope is positive, so $y$ moves away from 1.",
+     "1": "A push away from 1 grows, so that one isn't stable."
+    }
+   }
+  ]
+ },
+ "exact-equations": {
+  "says": "Equations that say one hidden function of $x$ and $y$ stays constant, so the solutions are its level curves.",
+  "why": {
+   "diff-equations": "The equation is written as $M\\,dx+N\\,dy=0$, and separable equations are the case where $M$ has only $x$ and $N$ only $y$.",
+   "partial-derivatives": "$M$ and $N$ must be the two partial derivatives of one function $F$, and equal mixed derivatives are the test: $M_y=N_x$.",
+   "implicit": "Differentiating $F(x,y)=c$ along a solution gives $F_x+F_y\\,y'=0$, which is the equation you started with."
+  },
+  "match": [
+   "exact equation",
+   "exact differential",
+   "potential function of an equation"
+  ],
+  "check": [
+   {
+    "q": "Is $(2xy)\\,dx+(x^2+1)\\,dy=0$ exact?",
+    "choices": [
+     "No, because $2xy\\ne x^2+1$",
+     "Yes, because $\\partial_y(2xy)=\\partial_x(x^2+1)$",
+     "No, because $\\partial_x(2xy)\\ne\\partial_y(x^2+1)$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Both of those derivatives are $2x$.",
+    "wrong": {
+     "0": "$M$ and $N$ need not be equal. Their cross derivatives must be.",
+     "2": "Took the wrong derivatives: $M$ is differentiated by $y$ and $N$ by $x$."
+    }
+   },
+   {
+    "q": "What are the solutions of $2x\\,dx+2y\\,dy=0$?",
+    "choices": [
+     "$x^2+y^2=c$",
+     "$2x+2y=c$",
+     "$x^2-y^2=c$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$F=x^2+y^2$ has the partial derivatives $2x$ and $2y$, and it stays constant.",
+    "wrong": {
+     "1": "Set $M+N$ constant in place of finding $F$.",
+     "2": "Moved one part to the other side and lost its sign."
+    }
+   }
+  ]
+ },
+ "second-order": {
+  "says": "Equations with $y''$, such as a spring or a circuit, whose solutions are built from two basic ones.",
+  "why": {
+   "first-order-linear": "$y'=ry$ has the solution $e^{rx}$, so you try $e^{rx}$ here too.",
+   "quadratics": "Trying $e^{rx}$ in $ay''+by'+cy=0$ leaves $ar^2+br+c=0$, and its roots are the $r$ that work.",
+   "complex-polar": "Complex roots $p\\pm qi$ give $e^{px}\\cos qx$ and $e^{px}\\sin qx$, because $e^{iqx}=\\cos qx+i\\sin qx$."
+  },
+  "match": [
+   "second-order linear",
+   "characteristic equation",
+   "homogeneous linear differential equation",
+   "wronskian"
+  ],
+  "check": [
+   {
+    "q": "What is the general solution of $y''-5y'+6y=0$?",
+    "choices": [
+     "$C_1e^{-2x}+C_2e^{-3x}$",
+     "$C_1e^{x}+C_2e^{6x}$",
+     "$C_1e^{2x}+C_2e^{3x}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$r^2-5r+6=(r-2)(r-3)$, so $r$ is 2 or 3.",
+    "wrong": {
+     "0": "Read the signs from the factors. The roots of $(r-2)(r-3)$ are positive.",
+     "1": "1 and 6 multiply to 6, but they add up to 7."
+    }
+   },
+   {
+    "q": "What do the solutions of $y''+9y=0$ look like?",
+    "choices": [
+     "Waves $\\cos3x$ and $\\sin3x$",
+     "Exponentials $e^{3x}$ and $e^{-3x}$",
+     "Waves $\\cos9x$ and $\\sin9x$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$r^2=-9$ gives $r=\\pm3i$, so the solutions are waves.",
+    "wrong": {
+     "1": "Those solve $y''-9y=0$.",
+     "2": "Forgot the square root: $(\\cos9x)''=-81\\cos9x$."
+    }
+   }
+  ]
+ },
+ "forced": {
+  "says": "What a push from outside does to a system, and why the right rhythm makes the response grow.",
+  "why": {
+   "second-order": "The general solution is one particular solution plus every solution of the equation without the push.",
+   "systems": "You guess the form of a solution with unknown numbers in it, put it in, and get linear equations for those numbers."
+  },
+  "match": [
+   "undetermined coefficients",
+   "variation of parameters",
+   "resonance",
+   "forced oscillation"
+  ],
+  "check": [
+   {
+    "q": "Which form should you try for a particular solution of $y''+y=e^{2x}$?",
+    "choices": [
+     "$Axe^{2x}$",
+     "$Ae^{2x}$",
+     "$A\\cos x+B\\sin x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$e^{2x}$ doesn't solve $y''+y=0$, so the plain form works, with $4A+A=1$.",
+    "wrong": {
+     "0": "The extra $x$ is needed only when the plain form already solves the equation without the push.",
+     "2": "Those solve $y''+y=0$, so they can never give $e^{2x}$."
+    }
+   },
+   {
+    "q": "Which push makes the solutions of $y''+4y=\\dots$ grow without bound?",
+    "choices": [
+     "$\\cos 4x$",
+     "$\\cos x$",
+     "$\\cos2x$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The system's own waves are $\\cos2x$ and $\\sin2x$, and a push in that rhythm gives a term $x\\sin2x$.",
+    "wrong": {
+     "0": "Used the 4 as the frequency. The frequency is its square root.",
+     "1": "A push out of rhythm gives a wave of fixed height."
+    }
+   }
+  ]
+ },
+ "laplace": {
+  "says": "Turns a differential equation into algebra, solves it there, and translates the answer back.",
+  "why": {
+   "second-order": "The transform of $y''$ is $s^2Y$ minus the starting values, so the equation and its start are solved together.",
+   "improper": "The transform is $\\int_0^\\infty e^{-st}f(t)\\,dt$, and it exists only where this integral converges.",
+   "partial-fractions": "The answer $Y(s)$ is a fraction, and you split it into pieces whose originals you know."
+  },
+  "match": [
+   "laplace transform",
+   "inverse laplace",
+   "step function forcing"
+  ],
+  "check": [
+   {
+    "q": "What is the Laplace transform of $e^{3t}$?",
+    "choices": [
+     "$\\frac1{s-3}$",
+     "$\\frac1{s+3}$",
+     "$\\frac3s$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\int_0^\\infty e^{-(s-3)t}\\,dt=\\frac1{s-3}$ for $s>3$.",
+    "wrong": {
+     "1": "Lost a sign: the exponent is $3t-st=-(s-3)t$.",
+     "2": "That is the transform of the constant 3."
+    }
+   },
+   {
+    "q": "$y(0)=5$. What is the transform of $y'$, when $Y$ is the transform of $y$?",
+    "choices": [
+     "$sY$",
+     "$sY+5$",
+     "$sY-5$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Integration by parts leaves the edge value $-y(0)$.",
+    "wrong": {
+     "0": "That is right only when $y(0)=0$.",
+     "1": "The edge at $t=0$ is the lower one, so it is subtracted."
+    }
+   }
+  ]
+ },
+ "linear-systems": {
+  "says": "Several quantities that change each other, such as hunters and prey, solved through the directions that don't mix.",
+  "why": {
+   "second-order": "$y''$ becomes a system of two first-order equations when you name $v=y'$.",
+   "eigenvalues": "Along an eigenvector $\\mathbf v$ the system $\\mathbf x'=A\\mathbf x$ is just $x'=\\lambda x$, so $e^{\\lambda t}\\mathbf v$ is a solution."
+  },
+  "match": [
+   "system of differential equations",
+   "phase plane",
+   "phase portrait",
+   "matrix exponential"
+  ],
+  "check": [
+   {
+    "q": "$A$ has the eigenvalues $-1$ and $-4$. What do the solutions of $\\mathbf x'=A\\mathbf x$ do as $t\\to\\infty$?",
+    "choices": [
+     "They circle the origin",
+     "They go to the origin",
+     "Some of them run away",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Each solution is a mix of $e^{-t}$ and $e^{-4t}$, and both die out.",
+    "wrong": {
+     "0": "That needs eigenvalues that aren't real.",
+     "2": "That needs an eigenvalue with a positive real part."
+    }
+   },
+   {
+    "q": "How is $y''+3y'+2y=0$ written as a system, with $v=y'$?",
+    "choices": [
+     "$y'=v,\\ v'=-2y-3v$",
+     "$y'=v,\\ v'=2y+3v$",
+     "$y'=v,\\ v'=-3y-2v$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$v'=y''$, and the equation says $y''=-2y-3y'$.",
+    "wrong": {
+     "1": "Forgot to move the terms to the other side with a minus.",
+     "2": "Swapped the two numbers: 2 belongs to $y$ and 3 to $y'=v$."
+    }
+   }
+  ]
+ },
+ "series-solutions": {
+  "says": "Finds a solution as a power series, one coefficient after another, when no ordinary formula exists.",
+  "why": {
+   "second-order": "The first two coefficients are free, just as a second-order equation has two free constants.",
+   "power-series": "Inside its radius a power series may be differentiated term by term, and two series are equal only when every coefficient is.",
+   "recurrences": "Matching the coefficients of $x^n$ gives a recurrence that makes each one from earlier ones."
+  },
+  "match": [
+   "series solution",
+   "frobenius",
+   "bessel",
+   "airy equation"
+  ],
+  "check": [
+   {
+    "q": "$y=\\sum a_nx^n$ solves $y'=y$. Which rule do the coefficients follow?",
+    "choices": [
+     "$a_{n+1}=a_n$",
+     "$a_{n+1}=\\frac{a_n}{n+1}$",
+     "$a_{n+1}=(n+1)a_n$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The coefficient of $x^n$ in $y'$ is $(n+1)a_{n+1}$, and it must equal $a_n$.",
+    "wrong": {
+     "0": "Forgot the factor that differentiating brings down.",
+     "2": "Put the factor on the wrong side."
+    }
+   },
+   {
+    "q": "What is the coefficient of $x^n$ in $y''$ when $y=\\sum a_nx^n$?",
+    "choices": [
+     "$n(n-1)a_n$",
+     "$(n+1)a_{n+1}$",
+     "$(n+2)(n+1)a_{n+2}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The power $x^n$ in $y''$ comes from $a_{n+2}x^{n+2}$.",
+    "wrong": {
+     "0": "That stands in front of $x^{n-2}$.",
+     "1": "That is the coefficient in $y'$."
+    }
+   }
+  ]
+ },
+ "fourier-heat": {
+  "says": "Splits any starting shape into waves, lets each wave fade at its own speed, and adds them up again.",
+  "why": {
+   "second-order": "Separating the variables leaves $X''=-\\lambda X$, and the ends of the rod decide which waves are allowed.",
+   "partial-derivatives": "The heat equation $u_t=k\\,u_{xx}$ ties the change in time to the bend in space.",
+   "trig-integrals": "The amount of each wave is an integral such as $\\int f(x)\\sin(nx)\\,dx$, and different waves integrate to 0 against each other.",
+   "inner-products": "The waves are at right angles to each other, so each coefficient is a projection.",
+   "series": "Most shapes need infinitely many waves, so the answer is an infinite sum that must converge."
+  },
+  "match": [
+   "fourier series",
+   "heat equation",
+   "wave equation"
+  ],
+  "check": [
+   {
+    "q": "Which solutions of $u_t=u_{xx}$ fade fastest?",
+    "choices": [
+     "$e^{-t}\\sin x$",
+     "$e^{-9t}\\sin3x$",
+     "$e^{-4t}\\sin2x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Tighter waves bend more, and $\\sin nx$ fades like $e^{-n^2t}$.",
+    "wrong": {
+     "0": "That is the slowest of the three.",
+     "2": "Faster than $\\sin x$, but $\\sin3x$ is faster still."
+    }
+   },
+   {
+    "q": "The function $f$ is odd on $[-\\pi,\\pi]$. Which waves appear in its Fourier series?",
+    "choices": [
+     "Only sines",
+     "Only cosines",
+     "Both, in equal amounts",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Odd times even is odd, so every integral with a cosine is 0.",
+    "wrong": {
+     "1": "That is so for even functions.",
+     "2": "An odd function has no cosine part at all."
+    }
+   }
+  ]
+ }
+}

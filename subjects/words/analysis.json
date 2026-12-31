@@ -1,0 +1,451 @@
+{
+ "real-numbers": {
+  "says": "The one property the real numbers have and the fractions lack: there are no gaps.",
+  "why": {
+   "quantifiers": "A least upper bound is defined by two such statements: every element is below it, and for every smaller number there exists an element above that.",
+   "inequalities": "To show that a number is an upper bound, you prove one inequality for all elements at once.",
+   "contrapositive": "Most proofs here suppose that a number smaller than the least upper bound would do, and reach a contradiction."
+  },
+  "match": [
+   "least upper bound",
+   "supremum",
+   "completeness axiom",
+   "archimedean property"
+  ],
+  "check": [
+   {
+    "q": "What is the least upper bound of the numbers $1-\\frac1n$ for $n=1,2,3,\\dots$?",
+    "choices": [
+     "There is none, because no element is the largest",
+     "$1$",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "All are below 1, and they come above every number smaller than 1.",
+    "wrong": {
+     "0": "A least upper bound need not belong to the set.",
+     "2": "That is an upper bound, but not the least."
+    }
+   },
+   {
+    "q": "Where does the set of all $x$ with $x^2<2$ have no least upper bound?",
+    "choices": [
+     "Among the fractions",
+     "Among the real numbers",
+     "In neither of the two",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "It would have to be $\\sqrt2$, which isn't a fraction.",
+    "wrong": {
+     "1": "There it is $\\sqrt2$.",
+     "2": "Among the real numbers completeness promises one."
+    }
+   }
+  ]
+ },
+ "sequence-limits": {
+  "says": "What “gets as close as you like and stays there” means exactly, and how to prove it.",
+  "why": {
+   "real-numbers": "To find $N$ with $\\frac1N<\\varepsilon$ you need that no real number is above all whole numbers.",
+   "epsilon-delta": "It is the same game: somebody names $\\varepsilon$, and you answer, here with a place $N$ in the list.",
+   "sequences": "The objects are lists of numbers given by a rule, such as $a_n=\\frac{n}{n+1}$."
+  },
+  "match": [
+   "limit of a sequence",
+   "epsilon-n proof",
+   "convergent sequence",
+   "subsequence"
+  ],
+  "check": [
+   {
+    "q": "You prove $\\frac1{n}\\to0$. For $\\varepsilon=0.01$, from which $n$ on is $\\frac1n<\\varepsilon$?",
+    "choices": [
+     "From $n=11$",
+     "From $n=101$",
+     "From $n=10$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$\\frac1n<\\frac1{100}$ means $n>100$.",
+    "wrong": {
+     "0": "$\\frac1{11}$ is about 0.09.",
+     "2": "$\\frac1{10}$ is 0.1."
+    }
+   },
+   {
+    "q": "What does $a_n=(-1)^n$ show?",
+    "choices": [
+     "A bounded sequence need not converge",
+     "A sequence can have two limits",
+     "A bounded sequence always converges",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "It stays between $-1$ and 1, but never settles near one number.",
+    "wrong": {
+     "1": "Parts of it approach 1 and $-1$, but a limit needs all later terms.",
+     "2": "This one is bounded and doesn't converge."
+    }
+   }
+  ]
+ },
+ "cauchy-sequences": {
+  "says": "How to know that a sequence converges without knowing what it converges to.",
+  "why": {
+   "sequence-limits": "The definition of a limit names the limit $L$. These tests get rid of it.",
+   "real-numbers": "A rising bounded sequence converges to its least upper bound, which exists because there are no gaps."
+  },
+  "match": [
+   "cauchy sequence",
+   "monotone convergence",
+   "bolzano-weierstrass"
+  ],
+  "check": [
+   {
+    "q": "A sequence rises and never passes 7. What follows?",
+    "choices": [
+     "It converges to 7",
+     "It converges to some number, at most 7",
+     "Nothing, it may still jump around",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It converges to its least upper bound, which may be smaller than 7.",
+    "wrong": {
+     "0": "7 is an upper bound, but perhaps not the least.",
+     "2": "A sequence that rises can't come back down."
+    }
+   },
+   {
+    "q": "The steps $a_{n+1}-a_n$ go to 0. Must $(a_n)$ converge?",
+    "choices": [
+     "Yes, that is the Cauchy property",
+     "Yes, if all steps are positive",
+     "No",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The sums $1+\\frac12+\\dots+\\frac1n$ have steps $\\frac1{n+1}$ and grow without bound.",
+    "wrong": {
+     "0": "Cauchy asks that all later terms are close to each other, not only neighbors.",
+     "1": "The same sums have positive steps."
+    }
+   }
+  ]
+ },
+ "series-proofs": {
+  "says": "Why the convergence tests are true, and what may be rearranged.",
+  "why": {
+   "cauchy-sequences": "With positive terms the partial sums only rise, so the series converges exactly when they are bounded.",
+   "convergence-tests": "You have used the comparison and ratio tests. Here you prove them from the definition."
+  },
+  "match": [
+   "cauchy criterion for series",
+   "conditionally convergent",
+   "rearrangement of a series"
+  ],
+  "check": [
+   {
+    "q": "What does it take to prove that $\\sum a_n$ converges?",
+    "choices": [
+     "That the partial sums converge",
+     "That the terms go to 0",
+     "That every term is smaller than the one before",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "A series is, by definition, the limit of its partial sums.",
+    "wrong": {
+     "1": "Needed, but not enough: $\\sum\\frac1n$ grows without bound.",
+     "2": "The terms $\\frac1n$ do that too."
+    }
+   },
+   {
+    "q": "$1-\\frac12+\\frac13-\\frac14+\\dots$ is added in another order. What can happen?",
+    "choices": [
+     "Nothing, a sum doesn't depend on the order",
+     "It always diverges then",
+     "The sum can change",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "It converges, but not absolutely, and then the order matters.",
+    "wrong": {
+     "0": "True for finite sums and for series that converge absolutely.",
+     "1": "Some orders diverge, but not all of them."
+    }
+   }
+  ]
+ },
+ "open-closed": {
+  "says": "Which sets contain their edges, and why that decides what a function can do on them.",
+  "why": {
+   "sequence-limits": "A set is closed when limits of its sequences stay inside it.",
+   "sets": "Complements and unions do the work: a set is closed exactly when its complement is open.",
+   "cauchy-sequences": "In a closed bounded interval every sequence has a part that converges inside it."
+  },
+  "match": [
+   "open set",
+   "closed set",
+   "compact set",
+   "heine-borel"
+  ],
+  "check": [
+   {
+    "q": "What kind of set is $[0,1)$ on the real line?",
+    "choices": [
+     "Open",
+     "Neither open nor closed",
+     "Closed",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "No interval around 0 fits in it, and the limit 1 is missing.",
+    "wrong": {
+     "0": "0 is in it, but has no room to its left.",
+     "2": "$1-\\frac1n$ lies in it, and its limit 1 doesn't."
+    }
+   },
+   {
+    "q": "Which set is compact?",
+    "choices": [
+     "$[0,\\infty)$",
+     "$(0,1)$",
+     "$[0,1]\\cup[2,3]$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "On the real line compact means closed and bounded, and this is both.",
+    "wrong": {
+     "0": "Closed, but not bounded.",
+     "1": "Bounded, but not closed."
+    }
+   }
+  ]
+ },
+ "continuity-proofs": {
+  "says": "Why a continuous function on a closed interval takes every value in between, and reaches a highest one.",
+  "why": {
+   "continuity": "There these facts were clear from the picture. Here each is proved.",
+   "open-closed": "The highest value is reached because $[a,b]$ is compact. On $(0,1)$ the function $\\frac1x$ has none.",
+   "real-numbers": "The place where $f$ crosses 0 is found as a least upper bound."
+  },
+  "match": [
+   "proof of the intermediate value theorem",
+   "extreme value theorem",
+   "uniform continuity"
+  ],
+  "check": [
+   {
+    "q": "$f$ is continuous, $f(0)=-2$ and $f(1)=3$. What must be true?",
+    "choices": [
+     "$f$ is 0 exactly once between 0 and 1",
+     "$f$ is 0 at least once between 0 and 1",
+     "$f$ rises from 0 to 1",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It can't get from below 0 to above 0 without being 0.",
+    "wrong": {
+     "0": "It may cross several times.",
+     "2": "It may go down in between."
+    }
+   },
+   {
+    "q": "On which set can a continuous function fail to have a highest value?",
+    "choices": [
+     "$(0,1]$",
+     "$[0,1]$",
+     "$[-5,5]$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac1x$ is continuous there and grows without bound near 0.",
+    "wrong": {
+     "1": "Closed and bounded, so the highest value is reached.",
+     "2": "Closed and bounded too."
+    }
+   }
+  ]
+ },
+ "mean-value": {
+  "says": "Somewhere the slope equals the average slope, and most of calculus rests on it.",
+  "why": {
+   "continuity-proofs": "Subtract the line through the two ends of the graph. What is left has a highest and a lowest point on $[a,b]$, and one of them inside is the place you look for.",
+   "derivative": "At a highest point inside, the limit from the left is at least 0 and the one from the right at most 0, so the derivative is 0."
+  },
+  "match": [
+   "mean value theorem",
+   "rolle's theorem"
+  ],
+  "check": [
+   {
+    "q": "You drive 100 km in one hour. What does the theorem say?",
+    "choices": [
+     "You drove 100 km/h all the time",
+     "You drove faster than 100 km/h at some moment",
+     "You drove exactly 100 km/h at some moment",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The average slope is taken at least once.",
+    "wrong": {
+     "0": "Only the average is 100.",
+     "1": "At a steady 100 km/h you never do."
+    }
+   },
+   {
+    "q": "For $f(x)=x^2$ on $[0,4]$, where is the slope equal to the average slope?",
+    "choices": [
+     "At $x=2$",
+     "At $x=4$",
+     "At $x=\\sqrt{8}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The average slope is $\\frac{16}4=4$, and $2x=4$.",
+    "wrong": {
+     "1": "Set $x$ equal to the average slope in place of $f'(x)$.",
+     "2": "There $f$ itself takes its middle value, which is another question."
+    }
+   }
+  ]
+ },
+ "riemann-integral": {
+  "says": "When an area under a curve exists, caught between sums from below and from above.",
+  "why": {
+   "real-numbers": "The lower sums have a least upper bound, the upper sums a greatest lower bound, and the integral exists when the two agree.",
+   "continuity-proofs": "On $[a,b]$ a continuous function varies little on every short piece, so upper and lower sums come together.",
+   "ftc": "The theorem you used to compute integrals is proved here, with the mean value of $f$ on a short piece."
+  },
+  "match": [
+   "riemann integrable",
+   "riemann integral",
+   "darboux",
+   "upper and lower sums"
+  ],
+  "check": [
+   {
+    "q": "$f(x)=x$ on $[0,1]$, cut into 2 equal pieces. What are the lower and the upper sum?",
+    "choices": [
+     "$\\frac14$ and $\\frac34$",
+     "$\\frac12$ and $\\frac12$",
+     "$0$ and $1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac12(0+\\frac12)$ and $\\frac12(\\frac12+1)$.",
+    "wrong": {
+     "1": "That is the integral, which lies between them.",
+     "2": "That is with one piece."
+    }
+   },
+   {
+    "q": "$f$ is 1 at every fraction and 0 elsewhere. Why has it no Riemann integral on $[0,1]$?",
+    "choices": [
+     "It isn't bounded",
+     "Every lower sum is 0 and every upper sum is 1",
+     "It has only finitely many jumps",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Every piece, however short, contains both kinds of numbers.",
+    "wrong": {
+     "0": "Its values are only 0 and 1.",
+     "2": "It jumps everywhere, and finitely many jumps would do no harm."
+    }
+   }
+  ]
+ },
+ "uniform-convergence": {
+  "says": "When a limit of functions keeps what the functions had, such as being continuous.",
+  "why": {
+   "continuity-proofs": "The question is whether a limit of continuous functions is continuous.",
+   "series-proofs": "A power series is a limit of polynomials, and this is why it may be differentiated term by term inside its radius."
+  },
+  "match": [
+   "uniform convergence",
+   "pointwise convergence",
+   "weierstrass m-test"
+  ],
+  "check": [
+   {
+    "q": "What is the limit of $f_n(x)=x^n$ on $[0,1]$?",
+    "choices": [
+     "0 everywhere",
+     "A continuous curve through $(0,0)$ and $(1,1)$",
+     "0 for $x<1$ and 1 at $x=1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Powers of a number below 1 go to 0, but $1^n=1$. The limit jumps, so the convergence isn't uniform.",
+    "wrong": {
+     "0": "Forgot the point $x=1$.",
+     "1": "Every $f_n$ is such a curve, but the limit isn't."
+    }
+   },
+   {
+    "q": "What makes convergence uniform?",
+    "choices": [
+     "For each $\\varepsilon$, one $N$ works for all $x$ at once",
+     "For each $\\varepsilon$ and each $x$ there is some $N$",
+     "Every $f_n$ is continuous",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The graphs lie inside a thin band around the limit from some $n$ on.",
+    "wrong": {
+     "1": "That is convergence at each point, where $N$ may depend on $x$.",
+     "2": "That is about the functions, not about how they converge."
+    }
+   }
+  ]
+ },
+ "metric-spaces": {
+  "says": "All of this again for anything that has a distance: points in space, functions, even words.",
+  "why": {
+   "open-closed": "Open means that a small ball around each point fits inside, and a ball needs only a distance.",
+   "cauchy-sequences": "A space is complete when its Cauchy sequences converge in it, and that has to be asked anew for each space."
+  },
+  "match": [
+   "metric space",
+   "contraction mapping",
+   "complete space",
+   "triangle inequality for a metric"
+  ],
+  "check": [
+   {
+    "q": "Which of these is a distance on the real numbers?",
+    "choices": [
+     "$(x-y)^2$",
+     "$|x-y|$",
+     "$x-y$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It is never negative, 0 only for equal points, the same both ways, and no detour is shorter.",
+    "wrong": {
+     "0": "The detour rule fails: from 0 to 2 it is 4, but by way of 1 only $1+1$.",
+     "2": "It can be negative, and it changes when you swap the points."
+    }
+   },
+   {
+    "q": "$f$ maps a complete space to itself and halves every distance. How many points have $f(x)=x$?",
+    "choices": [
+     "None or many, it depends",
+     "At least two",
+     "Exactly one",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Doing $f$ again and again gives a Cauchy sequence, and two fixed points would halve their own distance.",
+    "wrong": {
+     "0": "In a complete space there always is one.",
+     "1": "Two fixed points keep their distance, but $f$ halves it."
+    }
+   }
+  ]
+ }
+}

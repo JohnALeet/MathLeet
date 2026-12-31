@@ -1,0 +1,446 @@
+{
+ "angles": {
+  "says": "How the angles at crossing lines depend on each other, so that one gives you the rest.",
+  "why": {
+   "linear-equations": "Angles on a line add up to 180°, and that is an equation with one unknown."
+  },
+  "match": [
+   "parallel lines",
+   "alternate angles",
+   "angle sum of a triangle",
+   "exterior angle"
+  ],
+  "check": [
+   {
+    "q": "Two angles of a triangle are 50° and 60°. One side is made longer past the third corner. How large is the angle outside, between the longer side and the other side at that corner?",
+    "choices": [
+     "$70°$",
+     "$110°$",
+     "$290°$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The third angle is 70°, and $180°-70°=110°$, which is also $50°+60°$.",
+    "wrong": {
+     "0": "That is the third angle inside.",
+     "2": "Subtracted 70° from 360°. The inside and outside angles lie on one line, so together they are 180°."
+    }
+   },
+   {
+    "q": "What is the sum of the angles in a five-sided shape without dents?",
+    "choices": [
+     "$540°$",
+     "$360°$",
+     "$900°$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Lines from one corner cut it into 3 triangles, and $3\\cdot180°=540°$.",
+    "wrong": {
+     "1": "That is so for four sides.",
+     "2": "Used 5 triangles. From one corner you get only 3."
+    }
+   }
+  ]
+ },
+ "congruence": {
+  "says": "Which few measurements fix a triangle completely, the first tool for proofs in geometry.",
+  "why": {
+   "angles": "Equal angles at parallel lines are often the piece that is missing to show two triangles equal."
+  },
+  "match": [
+   "congruent triangles",
+   "side-angle-side",
+   "isosceles triangle"
+  ],
+  "check": [
+   {
+    "q": "Which facts don't force two triangles to be the same size and shape?",
+    "choices": [
+     "All three sides are equal",
+     "Two sides and the angle between them are equal",
+     "All three angles are equal",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Angles fix the shape, but not the size.",
+    "wrong": {
+     "0": "Three sides leave no freedom.",
+     "1": "The third side is then fixed too."
+    }
+   },
+   {
+    "q": "In a triangle with $AB=AC$, what follows?",
+    "choices": [
+     "The angles at $B$ and $C$ are equal",
+     "The angles at $A$ and $B$ are equal",
+     "All three angles are 60°",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The triangle and its mirror image have two sides and the angle between them equal.",
+    "wrong": {
+     "1": "Equal angles lie opposite the equal sides.",
+     "2": "That needs all three sides to be equal."
+    }
+   }
+  ]
+ },
+ "similarity": {
+  "says": "Same shape, another size: how to measure what you can't reach.",
+  "why": {
+   "angles": "Two triangles with two equal angles have all three equal, and then they have the same shape.",
+   "rational-expressions": "Matching sides have the same ratio, so you solve equations such as $\\frac{x}{x+3}=\\frac25$."
+  },
+  "match": [
+   "similar triangles",
+   "scale factor",
+   "ratio of sides"
+  ],
+  "check": [
+   {
+    "q": "A tree throws a shadow of 12 m while a 2 m pole throws one of 3 m. How tall is the tree?",
+    "choices": [
+     "18 m",
+     "11 m",
+     "8 m",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Height over shadow is $\\frac23$ for both, and $\\frac23\\cdot12=8$.",
+    "wrong": {
+     "0": "Turned the ratio around.",
+     "1": "Kept the difference of 1 m. Scale multiplies, it doesn't add."
+    }
+   },
+   {
+    "q": "A shape is enlarged without changing its form, so that all lengths are 3 times as long. How does its area change?",
+    "choices": [
+     "3 times as large",
+     "9 times as large",
+     "27 times as large",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It becomes 3 times as large in each of two directions, and $3\\cdot3=9$.",
+    "wrong": {
+     "0": "That is what lengths do.",
+     "2": "That is what volumes do."
+    }
+   }
+  ]
+ },
+ "pythagoras": {
+  "says": "Right angles tie three lengths together, and this is where every distance formula comes from.",
+  "why": {
+   "similarity": "The height on the longest side cuts the triangle into two that have its own shape, and their ratios prove $a^2+b^2=c^2$.",
+   "radicals": "To get a side from its square you take a root, such as $\\sqrt{50}=5\\sqrt2$."
+  },
+  "match": [
+   "hypotenuse from two sides",
+   "pythagorean triple",
+   "converse of pythagoras"
+  ],
+  "check": [
+   {
+    "q": "A right triangle has the longest side 13 and another side 5. How long is the third?",
+    "choices": [
+     "$12$",
+     "$8$",
+     "$\\sqrt{194}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$169-25=144$.",
+    "wrong": {
+     "1": "Subtracted the lengths in place of their squares.",
+     "2": "Added the squares. 13 is already the longest side."
+    }
+   },
+   {
+    "q": "A triangle has the sides 4, 5 and 6. Has it a right angle?",
+    "choices": [
+     "Yes, opposite the 6",
+     "No, all its angles are smaller than 90°",
+     "No, one angle is larger than 90°",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$16+25=41$ is more than $36$, so the angle opposite the 6 is less than a right one.",
+    "wrong": {
+     "0": "That needs $4^2+5^2=6^2$.",
+     "2": "That would need $4^2+5^2$ to be less than $6^2$."
+    }
+   }
+  ]
+ },
+ "circles": {
+  "says": "Why an angle on a circle doesn't change when its corner moves along the arc.",
+  "why": {
+   "congruence": "Lines from the center to the circle are all equal, so every chord makes a triangle with two equal sides.",
+   "similarity": "Two chords that cross make similar triangles, and so the products of their parts are equal."
+  },
+  "match": [
+   "inscribed angle",
+   "chord of a circle",
+   "tangent to a circle",
+   "thales"
+  ],
+  "check": [
+   {
+    "q": "An arc is seen under 80° from the center of the circle. Under which angle is it seen from a point on the rest of the circle?",
+    "choices": [
+     "$80°$",
+     "$160°$",
+     "$40°$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The angle on the circle is half the one at the center.",
+    "wrong": {
+     "0": "That is the angle at the center. On the circle it is half as large.",
+     "1": "Doubled in place of halved."
+    }
+   },
+   {
+    "q": "$AB$ is a line through the center of a circle, from edge to edge, and $C$ is another point on the circle. What about the angle at $C$?",
+    "choices": [
+     "It is always 90°",
+     "It depends on where $C$ lies",
+     "It is always 60°",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The angle at the center is 180°, and half of it is 90°.",
+    "wrong": {
+     "1": "The other two angles depend on $C$, this one doesn't.",
+     "2": "That needs a triangle with equal sides."
+    }
+   }
+  ]
+ },
+ "area-volume": {
+  "says": "How much a shape holds, by cutting it up and putting it together again.",
+  "why": {
+   "pythagoras": "You often need a height that isn't given, and a right triangle inside the shape gives it.",
+   "similarity": "Lengths that grow by $k$ make areas grow by $k^2$ and volumes by $k^3$."
+  },
+  "match": [
+   "surface area",
+   "volume of a cone",
+   "area of a triangle",
+   "area of a circle"
+  ],
+  "check": [
+   {
+    "q": "What is the area of a triangle with all three sides 2?",
+    "choices": [
+     "$2$",
+     "$\\sqrt3$",
+     "$2\\sqrt3$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The height is $\\sqrt{2^2-1^2}=\\sqrt3$, and $\\frac12\\cdot2\\cdot\\sqrt3=\\sqrt3$.",
+    "wrong": {
+     "0": "Took a side as the height.",
+     "2": "Forgot the $\\frac12$."
+    }
+   },
+   {
+    "q": "A cone and a cylinder have the same base and height. How many cones of water fill the cylinder?",
+    "choices": [
+     "2",
+     "$\\pi$",
+     "3",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "A cone holds a third of its cylinder.",
+    "wrong": {
+     "0": "That is so for a triangle and its rectangle, one dimension lower.",
+     "1": "$\\pi$ is in both volumes and cancels."
+    }
+   }
+  ]
+ },
+ "constructions": {
+  "says": "What can be drawn exactly with only lines and circles, and why it works.",
+  "why": {
+   "congruence": "Each construction comes with a proof, and almost always two congruent triangles give it.",
+   "circles": "A compass draws all points at one distance, so two circles meet where two distances are right at once."
+  },
+  "match": [
+   "straightedge",
+   "perpendicular bisector",
+   "angle bisector",
+   "geometric construction"
+  ],
+  "check": [
+   {
+    "q": "Which points have the same distance from $A$ and from $B$?",
+    "choices": [
+     "Those on the line that cuts $AB$ in half at a right angle",
+     "Only the point halfway between them",
+     "Those on the circle around $A$ through $B$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Each such point makes two congruent right triangles with $A$ and $B$.",
+    "wrong": {
+     "1": "It is one of them, but there are more.",
+     "2": "Those have the same distance from $A$ as $B$ has."
+    }
+   },
+   {
+    "q": "Which of these is impossible with straightedge and compass, for a general angle?",
+    "choices": [
+     "Cutting it into 2 equal parts",
+     "Cutting it into 3 equal parts",
+     "Copying it to another place",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "In general it needs the solution of an equation of degree 3, and lines and circles give only square roots.",
+    "wrong": {
+     "0": "Two circles and a line do that.",
+     "2": "Three equal sides copy a triangle, and its angle with it."
+    }
+   }
+  ]
+ },
+ "coordinate-geometry": {
+  "says": "Turns points into numbers, so that a proof becomes a calculation.",
+  "why": {
+   "pythagoras": "The distance between two points is the longest side of a right triangle with sides $\\Delta x$ and $\\Delta y$.",
+   "lines": "Parallel lines have equal slopes, and slopes that multiply to $-1$ mean a right angle."
+  },
+  "match": [
+   "distance formula",
+   "midpoint formula",
+   "analytic geometry"
+  ],
+  "check": [
+   {
+    "q": "What are the center and the radius of $(x-3)^2+(y+1)^2=16$?",
+    "choices": [
+     "$(-3,1)$ and 4",
+     "$(3,-1)$ and 16",
+     "$(3,-1)$ and 4",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "It says that the distance to $(3,-1)$, squared, is 16.",
+    "wrong": {
+     "0": "Read the signs as they stand. $x-3$ is 0 at 3.",
+     "1": "Forgot the root."
+    }
+   },
+   {
+    "q": "Which line meets $y=2x+1$ at a right angle?",
+    "choices": [
+     "$y=-2x+1$",
+     "$y=-\\frac12x+4$",
+     "$y=\\frac12x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$2\\cdot(-\\frac12)=-1$.",
+    "wrong": {
+     "0": "Changed the sign, but didn't turn the slope over.",
+     "2": "Turned the slope over, but kept its sign."
+    }
+   }
+  ]
+ },
+ "transformations": {
+  "says": "Moves that keep every distance, and what it means for a shape to have symmetry.",
+  "why": {
+   "congruence": "Two shapes are congruent exactly when such a move takes one to the other.",
+   "functions": "A move is a function from the plane to itself, and doing two in a row is composition."
+  },
+  "match": [
+   "isometry",
+   "reflection and rotation",
+   "glide reflection",
+   "rigid motion"
+  ],
+  "check": [
+   {
+    "q": "You reflect a shape in one line and then in a second line that crosses the first. What is the result?",
+    "choices": [
+     "A rotation",
+     "A reflection",
+     "A shift",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Two reflections in crossing lines turn the plane around the crossing point, by twice the angle between them.",
+    "wrong": {
+     "1": "Two flips give a shape that isn't flipped.",
+     "2": "That is so when the two lines are parallel."
+    }
+   },
+   {
+    "q": "How many symmetries has a square, counting the one that does nothing?",
+    "choices": [
+     "4",
+     "8",
+     "16",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "4 rotations and 4 reflections.",
+    "wrong": {
+     "0": "Counted only the rotations.",
+     "2": "Too many: a corner can go to 4 places, and then its neighbor has 2, so there are $4\\cdot2=8$."
+    }
+   }
+  ]
+ },
+ "curved-geometry": {
+  "says": "What becomes of straight lines and triangles on a sphere, where parallels don't exist.",
+  "why": {
+   "angles": "The angle sum of 180° rests on parallel lines, and without them it changes.",
+   "circles": "On a sphere the straightest paths are the circles around its center, such as the equator."
+  },
+  "match": [
+   "spherical geometry",
+   "hyperbolic geometry",
+   "parallel postulate",
+   "great circle"
+  ],
+  "check": [
+   {
+    "q": "A triangle on a globe runs from the pole to the equator, a quarter around the equator, and back. What is its angle sum?",
+    "choices": [
+     "$180°$",
+     "$360°$",
+     "$270°$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "All three angles are right angles.",
+    "wrong": {
+     "0": "That holds only on a flat surface.",
+     "1": "Counted a fourth right angle."
+    }
+   },
+   {
+    "q": "On a sphere, the straight lines are the largest circles, such as the equator. Which rule fails there?",
+    "choices": [
+     "Through a point beside a line there is a parallel to it",
+     "Two points are joined by a shortest path",
+     "Angles can be measured",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Any two circles around the center of the sphere cross.",
+    "wrong": {
+     "1": "They are, along such a circle.",
+     "2": "They can, just as on paper."
+    }
+   }
+  ]
+ }
+}

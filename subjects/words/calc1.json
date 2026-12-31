@@ -275,7 +275,8 @@
  "implicit": {
   "says": "When $x$ and $y$ are tied together by an equation, you can find how fast one changes with the other without solving for $y$.",
   "why": {
-   "chain-rule": "$y$ stands for a function of $x$, so $y^2$ has an inside, and its derivative is $2y\\,\\frac{dy}{dx}$ and not just $2y$."
+   "chain-rule": "$y$ stands for a function of $x$, so $y^2$ has an inside, and its derivative is $2y\\,\\frac{dy}{dx}$ and not just $2y$.",
+   "area-volume": "In a problem about related rates you first need the formula that ties the sizes together, such as $A=\\pi r^2$, and then you differentiate it."
   },
   "match": [
    "implicit differentiation",

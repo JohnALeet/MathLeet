@@ -1,0 +1,362 @@
+{
+ "topological-spaces": {
+  "says": "Says which sets are open, and nothing about distance, and that is enough to speak of nearness.",
+  "why": {
+   "open-closed": "The three rules are the ones you proved for open sets on the line: any union, any finite intersection, the empty set and the whole.",
+   "metric-spaces": "Every distance gives open sets, but some spaces have open sets that come from no distance."
+  },
+  "match": [
+   "topological space",
+   "basis of a topology",
+   "discrete topology",
+   "hausdorff"
+  ],
+  "check": [
+   {
+    "q": "Which collection of open sets is a topology on $\\{a,b,c\\}$?",
+    "choices": [
+     "$\\varnothing,\\{a\\},\\{b\\},\\{a,b,c\\}$",
+     "$\\varnothing,\\{a\\},\\{a,b\\},\\{a,b,c\\}$",
+     "$\\{a\\},\\{a,b\\},\\{a,b,c\\}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "All unions and intersections of these are among them.",
+    "wrong": {
+     "0": "The union $\\{a,b\\}$ is missing.",
+     "2": "The empty set is missing."
+    }
+   },
+   {
+    "q": "Why only finite intersections of open sets?",
+    "choices": [
+     "Because infinitely many sets have no intersection",
+     "Because an infinite intersection is always empty",
+     "Because $\\bigcap(-\\frac1n,\\frac1n)=\\{0\\}$ isn't open",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each interval is open on the line, but only the point 0 is in all of them.",
+    "wrong": {
+     "0": "They do: all points that lie in every one.",
+     "1": "Here it holds the point 0."
+    }
+   }
+  ]
+ },
+ "homeomorphisms": {
+  "says": "When two spaces count as the same: you can bend one into the other and back.",
+  "why": {
+   "topological-spaces": "A map is continuous when the preimage of every open set is open, without any $\\varepsilon$.",
+   "function-proofs": "A homeomorphism is a bijection that is continuous in both directions."
+  },
+  "match": [
+   "homeomorphism",
+   "continuous map between spaces",
+   "topological invariant"
+  ],
+  "check": [
+   {
+    "q": "Which two are the same for topology?",
+    "choices": [
+     "The open interval $(0,1)$ and the whole line",
+     "The closed interval $[0,1]$ and the circle",
+     "The circle and the whole line",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Stretch the interval more and more toward its ends, as $\\tan$ does.",
+    "wrong": {
+     "1": "Take one point out of the middle: the interval falls apart, the circle doesn't.",
+     "2": "The circle is compact, the line isn't."
+    }
+   },
+   {
+    "q": "$[0,2\\pi)$ is wound once around the circle by $t\\mapsto(\\cos t,\\sin t)$. Why is this no homeomorphism?",
+    "choices": [
+     "It isn't one-to-one",
+     "The way back isn't continuous",
+     "It misses a point of the circle",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Points just below $(1,0)$ go back to numbers near $2\\pi$, far from 0.",
+    "wrong": {
+     "0": "$2\\pi$ is left out, so no point is hit twice.",
+     "2": "$t=0$ gives $(1,0)$, so every point is hit."
+    }
+   }
+  ]
+ },
+ "connected": {
+  "says": "Whether a space is in one piece, the simplest thing that bending can't change.",
+  "why": {
+   "homeomorphisms": "The image of a connected space under a continuous map is connected, so it is a way to tell spaces apart.",
+   "continuity-proofs": "The theorem that a continuous function takes all values in between says that intervals are connected."
+  },
+  "match": [
+   "connected space",
+   "path-connected",
+   "connected component"
+  ],
+  "check": [
+   {
+    "q": "You take one point out of the line, and one out of the plane. What is left?",
+    "choices": [
+     "Both fall into two pieces",
+     "Both stay in one piece",
+     "The line falls apart, the plane doesn't",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "In the plane you walk around the hole. So line and plane aren't the same space.",
+    "wrong": {
+     "0": "In the plane there is a way around.",
+     "1": "On the line there is no way around."
+    }
+   },
+   {
+    "q": "Which set is connected?",
+    "choices": [
+     "The fractions",
+     "$[0,1]\\cup[1,2]$",
+     "$(0,1)\\cup(1,2)$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The two parts share the point 1, so it is $[0,2]$.",
+    "wrong": {
+     "0": "Cut at $\\sqrt2$: every fraction is on one side or the other.",
+     "2": "The point 1 is missing from both."
+    }
+   }
+  ]
+ },
+ "compact-spaces": {
+  "says": "Spaces that behave as if they were finite.",
+  "why": {
+   "topological-spaces": "The definition uses only open sets: from every cover by open sets, finitely many already cover.",
+   "open-closed": "On the line this is the same as closed and bounded, but in general it isn't."
+  },
+  "match": [
+   "open cover",
+   "finite subcover",
+   "tychonoff",
+   "compactness in topology"
+  ],
+  "check": [
+   {
+    "q": "Which cover of $(0,1)$ shows that it isn't compact?",
+    "choices": [
+     "The sets $(\\frac1n,1)$ for $n=2,3,\\dots$",
+     "The one set $(0,1)$",
+     "The two sets $(0,\\frac23)$ and $(\\frac13,1)$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Finitely many of them always leave out the numbers near 0.",
+    "wrong": {
+     "1": "It is finite already.",
+     "2": "It is finite already."
+    }
+   },
+   {
+    "q": "$f$ is a continuous real function on a compact space. What is certain?",
+    "choices": [
+     "$f$ is constant",
+     "$f$ is one-to-one",
+     "$f$ has a largest value",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The image is compact, so it is closed and bounded, and holds its highest point.",
+    "wrong": {
+     "0": "$x^2$ on $[0,1]$ isn't.",
+     "1": "$x^2$ on $[-1,1]$ isn't."
+    }
+   }
+  ]
+ },
+ "quotients": {
+  "says": "Makes new spaces by sticking edges together: a ring, a Möbius strip, a doughnut.",
+  "why": {
+   "homeomorphisms": "To say what the glued thing is, you give a homeomorphism to a space you know.",
+   "relations": "“Is glued to” is an equivalence relation, and the points of the new space are its classes."
+  },
+  "match": [
+   "quotient space",
+   "quotient topology",
+   "möbius strip",
+   "klein bottle",
+   "identification space"
+  ],
+  "check": [
+   {
+    "q": "You glue the left edge of a square to the right edge, and the top to the bottom, without twisting. What do you get?",
+    "choices": [
+     "A sphere",
+     "A torus, the surface of a doughnut",
+     "A Klein bottle",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The first glue makes a tube, the second joins its ends.",
+    "wrong": {
+     "0": "For a sphere the whole edge would shrink to one point, or be folded shut.",
+     "2": "For that one pair of edges must be glued the other way round."
+    }
+   },
+   {
+    "q": "You cut a Möbius strip along its middle line. What do you get?",
+    "choices": [
+     "One longer strip",
+     "Two Möbius strips",
+     "Two plain rings",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The halves meet again after the twist, so it stays in one piece.",
+    "wrong": {
+     "1": "The two sides of the cut are the same piece.",
+     "2": "That is what a plain ring gives."
+    }
+   }
+  ]
+ },
+ "euler-characteristic": {
+  "says": "One small sum, corners minus edges plus faces, that knows how many holes a surface has.",
+  "why": {
+   "quotients": "Every closed surface is a polygon with its edges glued in pairs, and you count what is left after gluing.",
+   "graphs": "For a connected graph drawn in the plane without crossings, $V-E+F=2$ if you count the outside as a face. On other surfaces the number changes."
+  },
+  "match": [
+   "euler characteristic",
+   "genus of a surface",
+   "classification of surfaces",
+   "v - e + f"
+  ],
+  "check": [
+   {
+    "q": "What is $V-E+F$ for a cube?",
+    "choices": [
+     "$0$",
+     "$26$",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$8-12+6=2$, as for every surface that can be blown up to a sphere.",
+    "wrong": {
+     "0": "That is the value for a torus.",
+     "1": "Added everything."
+    }
+   },
+   {
+    "q": "What is it for the surface of a doughnut with two holes?",
+    "choices": [
+     "$-2$",
+     "$4$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2-2g$ with $g=2$ holes.",
+    "wrong": {
+     "1": "Each hole lowers it by 2.",
+     "2": "For such surfaces it is always even."
+    }
+   }
+  ]
+ },
+ "fundamental-group": {
+  "says": "Collects the loops in a space, where two count as the same if one can be slid into the other, and turns holes into algebra.",
+  "why": {
+   "homeomorphisms": "Spaces that are the same have the same group, so different groups prove that spaces differ.",
+   "groups": "Two loops are joined by walking one after the other, and a loop walked backwards is its inverse.",
+   "connected": "In a space where every two points are joined by a path, the group doesn't depend on where the loops start."
+  },
+  "match": [
+   "fundamental group",
+   "homotopy",
+   "simply connected",
+   "winding number"
+  ],
+  "check": [
+   {
+    "q": "What is the fundamental group of the circle?",
+    "choices": [
+     "Only the identity",
+     "The whole numbers $\\mathbb Z$",
+     "The group with 2 elements",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "A loop is known by how often it goes around, and in which direction.",
+    "wrong": {
+     "0": "A loop around the circle can't be shrunk to a point.",
+     "2": "Twice around isn't the same as not at all."
+    }
+   },
+   {
+    "q": "Which space has only loops that shrink to a point?",
+    "choices": [
+     "The plane without a point",
+     "The torus",
+     "The sphere",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "A loop on a sphere can always slip off.",
+    "wrong": {
+     "0": "A loop around the missing point is caught.",
+     "1": "Loops around the tube or through the hole are caught."
+    }
+   }
+  ]
+ },
+ "covering-spaces": {
+  "says": "Unrolls a space so that loops become open paths you can count.",
+  "why": {
+   "fundamental-group": "How a loop lifts to the unrolled space tells you which element of the group it is.",
+   "group-actions": "The group acts on the unrolled space by moving its sheets, and the space itself is what is left when you divide by that."
+  },
+  "match": [
+   "covering space",
+   "universal cover",
+   "deck transformation",
+   "lifting of paths"
+  ],
+  "check": [
+   {
+    "q": "The line covers the circle by $t\\mapsto(\\cos2\\pi t,\\sin2\\pi t)$. Which numbers lie over the point $(1,0)$?",
+    "choices": [
+     "The whole numbers",
+     "Only 0",
+     "All fractions",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Each full turn adds 1.",
+    "wrong": {
+     "1": "0 and 1 give the same point.",
+     "2": "$\\frac12$ gives $(-1,0)$."
+    }
+   },
+   {
+    "q": "A path on that line runs from 0 to 3. What is it on the circle?",
+    "choices": [
+     "A third of a turn",
+     "A path that isn't closed",
+     "A loop that goes around three times",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each step of 1 is one full turn.",
+    "wrong": {
+     "0": "Turned it over: 1 on the line is a whole turn.",
+     "1": "0 and 3 lie over the same point."
+    }
+   }
+  ]
+ }
+}

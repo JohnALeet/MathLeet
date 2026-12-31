@@ -1,0 +1,548 @@
+{
+ "units": {
+  "says": "What a number in physics means, and a check that catches wrong formulas before you use them.",
+  "why": {
+   "exponents": "Units multiply and cancel by the rules for powers: $\\frac{\\text{m}}{\\text{s}}\\cdot\\frac1{\\text{s}}=\\text{m}\\,\\text{s}^{-2}$."
+  },
+  "match": [
+   "unit conversion",
+   "dimensional analysis",
+   "si units"
+  ],
+  "check": [
+   {
+    "q": "How many metres per second are 72 km/h?",
+    "choices": [
+     "$20$",
+     "$259.2$",
+     "$7.2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac{72\\,000\\text{ m}}{3600\\text{ s}}=20\\text{ m/s}$.",
+    "wrong": {
+     "1": "Multiplied by 3.6. Metres per second is the smaller number.",
+     "2": "Divided by 10 in place of 3.6."
+    }
+   },
+   {
+    "q": "$v$ is a speed, $a$ an acceleration, $s$ a distance. Which formula can't be right?",
+    "choices": [
+     "$v^2=2as$",
+     "$v=as$",
+     "$v=\\sqrt{2as}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$as$ has the unit $\\text{m}^2/\\text{s}^2$, which isn't a speed.",
+    "wrong": {
+     "0": "Both sides have the unit $\\text{m}^2/\\text{s}^2$.",
+     "2": "The root of $\\text{m}^2/\\text{s}^2$ is $\\text{m}/\\text{s}$, a speed."
+    }
+   }
+  ]
+ },
+ "motion": {
+  "says": "Position, velocity and acceleration, and how to get each from the others.",
+  "why": {
+   "units": "The units tell you which quantity you have: m, m/s or m/s².",
+   "derivative": "Velocity at a moment is the limit of change of position over time, so $v=x'$ and $a=v'$. Speed is the size of the velocity.",
+   "ftc": "Going back you add up: the change of position is $\\int v\\,dt$, the area under the velocity, counted as negative where $v<0$."
+  },
+  "match": [
+   "kinematics",
+   "constant acceleration",
+   "free fall",
+   "velocity and acceleration"
+  ],
+  "check": [
+   {
+    "q": "A stone falls from rest with $g=10\\text{ m/s}^2$. How far does it fall in 3 s?",
+    "choices": [
+     "30 m",
+     "90 m",
+     "45 m",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\frac12gt^2=\\frac12\\cdot10\\cdot9$.",
+    "wrong": {
+     "0": "That is its speed after 3 s, in m/s.",
+     "1": "Left out the $\\frac12$."
+    }
+   },
+   {
+    "q": "A ball thrown straight up is at its highest point. What are its speed and its acceleration?",
+    "choices": [
+     "Both are 0",
+     "The speed is 0, the acceleration is $g$ downward",
+     "The speed is 0, the acceleration points upward",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The velocity is just changing from up to down, and gravity never stops.",
+    "wrong": {
+     "0": "With no acceleration it would stay up there.",
+     "2": "The only thing that acts is gravity, and it pulls down."
+    }
+   }
+  ]
+ },
+ "motion-plane": {
+  "says": "Motion in two directions at once, taken apart into two simple ones.",
+  "why": {
+   "motion": "Each direction follows the rules for a straight line, and the two share only the time.",
+   "vectors": "Position, velocity and acceleration are vectors, and you split them into components.",
+   "radians": "On a circle the distance is $r\\theta$ with the angle in radians, so the speed is $v=r\\omega$."
+  },
+  "match": [
+   "projectile motion",
+   "circular motion",
+   "centripetal",
+   "relative velocity"
+  ],
+  "check": [
+   {
+    "q": "One ball is dropped, another is thrown level from the same height. Which lands first, without air?",
+    "choices": [
+     "They land together",
+     "The dropped one",
+     "The thrown one",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Both fall in the same way. Moving sideways changes nothing about that.",
+    "wrong": {
+     "1": "The thrown one has a longer path, but it is also faster along it.",
+     "2": "Its extra speed is sideways and doesn't take it down."
+    }
+   },
+   {
+    "q": "You take a bend at twice the speed. How does the acceleration toward the middle change?",
+    "choices": [
+     "It doubles",
+     "It stays the same",
+     "It becomes four times as large",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$a=\\frac{v^2}r$, and $2^2=4$.",
+    "wrong": {
+     "0": "The speed is squared.",
+     "1": "The speed along the bend may be steady, but its direction turns faster."
+    }
+   }
+  ]
+ },
+ "newton": {
+  "says": "What makes motion change: the sum of all forces is mass times acceleration.",
+  "why": {
+   "motion-plane": "The law $\\mathbf F=m\\mathbf a$ holds in each direction, so you split forces as you split motion.",
+   "systems": "Two bodies on one rope give two equations, with the acceleration and the pull of the rope unknown."
+  },
+  "match": [
+   "newton's laws",
+   "free-body diagram",
+   "friction",
+   "normal force",
+   "inclined plane"
+  ],
+  "check": [
+   {
+    "q": "A crate slides in a straight line over the floor at a steady speed while you push it. What about the forces on it?",
+    "choices": [
+     "Your push is larger than the friction",
+     "They add up to 0",
+     "There is no friction",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "A steady velocity means no acceleration, so the sum of the forces is 0.",
+    "wrong": {
+     "0": "Then it would speed up.",
+     "2": "Without friction your push would speed it up."
+    }
+   },
+   {
+    "q": "A book lies on a table. Which force is the partner of the book's weight in Newton's third law?",
+    "choices": [
+     "The table pushing the book up",
+     "The book pressing on the table",
+     "The book pulling the Earth up",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The Earth pulls the book, and the book pulls the Earth. Partners act on different bodies.",
+    "wrong": {
+     "0": "It balances the weight, but it acts on the same body, so it isn't the partner.",
+     "1": "The partner of that is the table pushing the book."
+    }
+   }
+  ]
+ },
+ "energy": {
+  "says": "A quantity that is never lost, so you can compare before and after without following the path.",
+  "why": {
+   "newton": "Adding up $F=ma$ along the path turns it into a change of $\\frac12mv^2$.",
+   "ftc": "The work of a force that changes is $\\int F\\,dx$."
+  },
+  "match": [
+   "work and energy",
+   "kinetic energy",
+   "potential energy",
+   "conservation of energy"
+  ],
+  "check": [
+   {
+    "q": "A car goes twice as fast. How does its braking distance change, with the same braking force?",
+    "choices": [
+     "4 times as long",
+     "Twice as long",
+     "The same",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The brakes must do the work $Fd=\\frac12mv^2$, and $v$ is squared.",
+    "wrong": {
+     "1": "Energy grows with the square of the speed.",
+     "2": "There is more energy to take away."
+    }
+   },
+   {
+    "q": "A block starts from rest and slides without friction down from a height of 5 m, with $g=10\\text{ m/s}^2$. How fast is it at the bottom?",
+    "choices": [
+     "50 m/s",
+     "10 m/s",
+     "It depends on the mass",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$mgh=\\frac12mv^2$ gives $v=\\sqrt{2\\cdot10\\cdot5}=10$.",
+    "wrong": {
+     "0": "That is $gh$, without the 2 and the root.",
+     "2": "The mass is on both sides and cancels."
+    }
+   }
+  ]
+ },
+ "momentum": {
+  "says": "What stays the same when things hit each other, even when energy turns into heat.",
+  "why": {
+   "newton": "In a collision both bodies feel equal and opposite forces for the same time, so what one gains the other loses.",
+   "energy": "In an elastic collision kinetic energy stays the same too, and that gives the second equation."
+  },
+  "match": [
+   "conservation of momentum",
+   "elastic collision",
+   "impulse",
+   "center of mass"
+  ],
+  "check": [
+   {
+    "q": "A 2 kg cart at 6 m/s hits a 1 kg cart at rest, and they stick together. How fast are they?",
+    "choices": [
+     "6 m/s",
+     "3 m/s",
+     "4 m/s",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$2\\cdot6=(2+1)v$.",
+    "wrong": {
+     "0": "The same momentum now moves more mass.",
+     "1": "Halved the speed. The mass grows by half, it doesn't double."
+    }
+   },
+   {
+    "q": "What is always true in that collision?",
+    "choices": [
+     "Momentum stays, kinetic energy gets less",
+     "Both stay the same",
+     "Kinetic energy stays, momentum gets less",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$36$ J become $\\frac12\\cdot3\\cdot16=24$ J. The rest goes into heat and bending.",
+    "wrong": {
+     "1": "That is so only in an elastic collision, and there nothing sticks.",
+     "2": "Nothing from outside pushes, so momentum can't change."
+    }
+   }
+  ]
+ },
+ "rotation": {
+  "says": "Newton's law for things that turn, where it matters how far from the axis the force and the mass are.",
+  "why": {
+   "energy": "A turning body has the energy $\\frac12I\\omega^2$, which is $\\frac12mv^2$ added up over all its parts.",
+   "motion-plane": "A point at distance $r$ from the axis moves with $v=r\\omega$.",
+   "vectors": "Torque is a cross product: only the part of the force at a right angle to the arm turns."
+  },
+  "match": [
+   "torque",
+   "moment of inertia",
+   "angular momentum",
+   "rolling without slipping"
+  ],
+  "check": [
+   {
+    "q": "You push a door at half the distance from its hinges. How hard must you push for the same torque?",
+    "choices": [
+     "Half as hard",
+     "Twice as hard",
+     "Four times as hard",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Torque is force times arm, and the arm is half as long.",
+    "wrong": {
+     "0": "A shorter arm needs more force.",
+     "2": "The arm counts once, not squared."
+    }
+   },
+   {
+    "q": "A skater pulls in both arms and spins faster. What stays the same?",
+    "choices": [
+     "The kinetic energy",
+     "The moment of inertia",
+     "The angular momentum",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Nothing from outside turns the skater, so $I\\omega$ stays, and a smaller $I$ means a larger $\\omega$.",
+    "wrong": {
+     "0": "It grows, by the work of pulling the arms in.",
+     "1": "It shrinks, as the mass comes closer to the axis."
+    }
+   }
+  ]
+ },
+ "gravity": {
+  "says": "One law for falling apples and moons: the force shrinks with the square of the distance.",
+  "why": {
+   "motion-plane": "In a round orbit gravity is exactly the force toward the middle, $\\frac{mv^2}r$.",
+   "energy": "The work to leave the Earth for good is an integral over the whole way, and it gives the escape speed."
+  },
+  "match": [
+   "law of gravitation",
+   "orbital speed",
+   "kepler",
+   "escape velocity"
+  ],
+  "check": [
+   {
+    "q": "How strong is the Earth's pull at two Earth radii from its middle, compared with its surface?",
+    "choices": [
+     "$\\frac14$",
+     "$\\frac12$",
+     "$0$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Twice the distance from the middle, and the force goes with $\\frac1{r^2}$.",
+    "wrong": {
+     "1": "Forgot the square.",
+     "2": "Gravity never ends, it only gets weaker."
+    }
+   },
+   {
+    "q": "Why do people float in a space station?",
+    "choices": [
+     "There is no gravity up there",
+     "They and the station fall around the Earth together",
+     "Earth and Moon pull equally there",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "In its orbit gravity is still about nine tenths as strong, but everything falls alike.",
+    "wrong": {
+     "0": "Without gravity the station would fly away in a straight line.",
+     "2": "The Moon is a thousand times farther away than the station's height."
+    }
+   }
+  ]
+ },
+ "oscillations": {
+  "says": "Springs, pendulums and everything else that is pulled back harder the farther it goes.",
+  "why": {
+   "newton": "$F=-kx$ and $F=ma$ together give $mx''=-kx$.",
+   "second-order": "The solutions of $x''+\\omega^2x=0$ are $\\cos\\omega t$ and $\\sin\\omega t$, with $\\omega=\\sqrt{\\frac km}$.",
+   "trig-graphs": "You read height, period and starting point from $A\\cos(\\omega t+\\varphi)$."
+  },
+  "match": [
+   "simple harmonic motion",
+   "pendulum",
+   "hooke's law",
+   "damped oscillation"
+  ],
+  "check": [
+   {
+    "q": "The mass on a spring is made 4 times as large. What happens to the period?",
+    "choices": [
+     "It becomes 4 times as long",
+     "It stays the same",
+     "It becomes twice as long",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$T=2\\pi\\sqrt{\\frac mk}$, and $\\sqrt4=2$.",
+    "wrong": {
+     "0": "Forgot the root.",
+     "1": "That is so for a pendulum, where the mass cancels."
+    }
+   },
+   {
+    "q": "Where is a swinging mass on a spring fastest?",
+    "choices": [
+     "In the middle",
+     "At the ends",
+     "Halfway between the middle and an end",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "There nothing is stored in the spring, so all the energy is motion.",
+    "wrong": {
+     "1": "There it turns around, and its speed is 0.",
+     "2": "There the spring still holds a quarter of the energy."
+    }
+   }
+  ]
+ },
+ "electric-fields": {
+  "says": "How charges act on each other through the space between them.",
+  "why": {
+   "gravity": "The force between two charges has the same form as gravity, $\\frac1{r^2}$, but it can also push away.",
+   "surface-integrals": "Gauss's law says that the field added up over a closed surface counts the charge inside it."
+  },
+  "match": [
+   "coulomb's law",
+   "electric field",
+   "gauss's law",
+   "electric potential"
+  ],
+  "check": [
+   {
+    "q": "A charge $+q$ and a charge $-q$ lie apart. Where does the field point, halfway between them?",
+    "choices": [
+     "It is 0 there",
+     "Toward the negative charge",
+     "Toward the positive charge",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "One pushes and the other pulls a positive test charge the same way, so the two add.",
+    "wrong": {
+     "0": "The two parts cancel there only when both charges have the same sign and size.",
+     "2": "A field points away from positive charge."
+    }
+   },
+   {
+    "q": "A closed surface has a charge outside and none inside. What is the total flux through it?",
+    "choices": [
+     "It depends on the shape of the surface",
+     "Positive",
+     "0",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Every line that enters also leaves.",
+    "wrong": {
+     "0": "The field at each point does, but the total doesn't.",
+     "1": "That needs positive charge inside."
+    }
+   }
+  ]
+ },
+ "circuits": {
+  "says": "Currents and voltages, and how a circuit settles down after a switch is closed.",
+  "why": {
+   "energy": "A voltage is energy per charge, so once around a loop the voltages add up to 0.",
+   "systems": "Each loop and each junction gives one linear equation for the currents.",
+   "first-order-linear": "A resistor and a capacitor give $RQ'+\\frac QC=V$, a first-order linear equation."
+  },
+  "match": [
+   "ohm's law",
+   "kirchhoff",
+   "resistors in series",
+   "capacitor"
+  ],
+  "check": [
+   {
+    "q": "Two resistors of 6 Ω each lie side by side, in parallel. What do they act like?",
+    "choices": [
+     "12 Ω",
+     "3 Ω",
+     "6 Ω",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The current has two equal ways, so twice as much flows: $\\frac1R=\\frac16+\\frac16$.",
+    "wrong": {
+     "0": "That is in series, one after the other.",
+     "2": "A second way makes it easier for the current."
+    }
+   },
+   {
+    "q": "An empty capacitor is charged by a battery through a resistor. How does the current change with time?",
+    "choices": [
+     "It fades like $e^{-t/RC}$",
+     "It stays steady and then stops",
+     "It grows until the capacitor is full",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The fuller the capacitor, the less voltage is left for the resistor.",
+    "wrong": {
+     "1": "That would need a steady voltage over the resistor.",
+     "2": "The charge grows. The current is largest at the start."
+    }
+   }
+  ]
+ },
+ "magnetism": {
+  "says": "Moving charges make magnetic fields, and changing magnetic fields make currents. Every generator runs on this.",
+  "why": {
+   "electric-fields": "Together with Gauss's law, the laws for magnetism make up Maxwell's equations.",
+   "line-integrals": "Ampère's and Faraday's laws add a field up along a closed loop.",
+   "rotation": "The force on a moving charge is a cross product, like torque, so it is at a right angle to the motion."
+  },
+  "match": [
+   "magnetic field",
+   "faraday's law",
+   "ampere's law",
+   "maxwell's equations",
+   "lorentz force"
+  ],
+  "check": [
+   {
+    "q": "How does a steady magnetic field change the speed of a charge that moves through it?",
+    "choices": [
+     "It speeds it up",
+     "It slows it down",
+     "Not at all, only the direction",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The force is always at a right angle to the motion, so it does no work.",
+    "wrong": {
+     "0": "An electric field can do that.",
+     "1": "A force at a right angle never works against the motion."
+    }
+   },
+   {
+    "q": "A magnet rests inside a coil of wire. What current flows in the coil?",
+    "choices": [
+     "None",
+     "A steady one",
+     "One that grows",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Only a change of the magnetic flux drives a current.",
+    "wrong": {
+     "1": "Then a resting magnet would give energy forever.",
+     "2": "Nothing changes, so nothing can grow."
+    }
+   }
+  ]
+ }
+}
