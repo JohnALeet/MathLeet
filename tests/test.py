@@ -2794,6 +2794,9 @@ class Progress(Case):
             self.assertIn("katex", page)
             self.assertNotIn("__NONCE__", page)
         good = json.loads((plans / "chain-rule.json").read_text())
+        (plans / "limits.json").write_text(json.dumps({**good, "needs": [{"title": "Limits as $n$ goes to <b>infinity</b>", "why": "Every test ends in one."}]}))
+        self.run_("plan/make_plan.py", str(plans / "limits.json"))
+        self.assertIn('"ask": "Limits as n goes to infinity"', (plans / "limits.html").read_text(encoding="utf-8"), "Teach me this first sends plain text")
         for spoil in (lambda p: p.pop("goal"), lambda p: p["final"].pop(0), lambda p: p["paper"].pop() and p["paper"].pop(), lambda p: p["steps"][0]["check"][0].update(right=9), lambda p: p.update(kind="other")):
             bad = json.loads(json.dumps(good))
             spoil(bad)
