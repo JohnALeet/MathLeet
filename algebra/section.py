@@ -70,6 +70,9 @@ Two equations that hold together are written with \\\\ between them, and the pag
 "gains": true on a step (or "gains": [2] on a start, counting lines) for a move that can add solutions, such as squaring: a later step must sort them out.
 "functions": {"f(x)": "2x+3"} and "given": "x > 0" on an example, a start or a paper problem (see lines.py). The problem must show each rule as the student needs it, $f(x) = 2x+3$, except an inverse. The page adds what is given by itself, so it has to name a letter: never a fact about numbers such as 3 > 0. A paper problem that nothing solves has "none": true.
 "complex": "z w" on an example, start or paper problem lets those letters take complex values. Other free letters, such as a and b in a+bi, stay real. See lines.py for conjugates, real and imaginary parts, and comparisons.
+A function with two or more rules: say in the problem which inputs each is for, "For $x<3$, $f(x)=2x$. For $x\\ge 3$, $f(x)=x+5$.", or with \\begin{cases}. The
+checker then picks the rule for each input itself. "functions" still gives the one rule the lesson uses.
+"Not checked: ..." while a lesson is built names what holds but isn't proved, such as that a list of answers is complete. Work that out by hand.
 "unchecked": why, on a step, a start or a paper problem that numbers can't check: then work it out twice by hand.
 """
 import json
@@ -116,8 +119,15 @@ def tight(tex):
     return re.sub(r"\s", "", lines.bare(tex))
 
 
+def unsure(where, why):
+    """Something the numbers don't settle. The lesson still builds, but whoever builds it is told to work it out by hand."""
+    print(f"Not checked: {where}: {why}", file=sys.stderr)
+
+
 def world(item):
     options = {k: item[k] for k in ("functions", "given") if item.get(k)}
+    if "functions" in options:   # every rule the problem shows, not only the one the lesson picked
+        options["functions"] = lines.pieces(item.get("problem", ""), options["functions"])[0]
     if "complex" in item:
         names = item["complex"]
         need(isinstance(names, str) and names.split() and all(re.fullmatch("[A-Za-z]", k) for k in names.split()), 'List complex letters with spaces, such as "complex": "z w".')
@@ -127,6 +137,8 @@ def world(item):
 
 def shown(item, where):
     need(not item.get("given") or lines.letters(item["given"]), f"{where}: given has no letter in it, so it tells the student nothing: {item.get('given')}")
+    for name in lines.pieces(item.get("problem", ""), item.get("functions"))[1]:
+        unsure(where, f"the problem shows more than one rule for {name}, and I can't read which inputs each one is for")
     """A function's rule has to stand in the problem. An inverse is usually what they look for, so it needn't."""
     for name, rule in item.get("functions", {}).items():
         need("^" in name or tight(f"{name}={rule}") in tight(item["problem"]), f"{where}: the problem doesn't say that {name} = {rule}")
@@ -148,11 +160,15 @@ def honest(before, after, answers, gains, where, item={}, original=None):
 
 def solved(line, answers, where, item={}):
     try:
-        prompt = item.get("problem", "").lower()
+        prompt_as_written = item.get("problem", "")
+        prompt = prompt_as_written.lower()
         real_only = bool(re.search(r"\breal\b", prompt) and not re.search(r"\b(nonreal|complex|imaginary)\b", prompt))
-        wrong = lines.answered(line, answers, real_only=real_only, **world(item))
+        every = re.findall(r"\bfor (?:every|all|any)(?: \w+){0,2} \$([A-Za-z])\$", prompt_as_written)
+        wrong = lines.answered(line, answers, real_only=real_only, every=every, **world(item))
     except lines.Unreadable as e:
         raise SystemExit(f"{where}: {e}\nWrite it so it can be checked, or say why it can't be: \"unchecked\"")
+    if answers and isinstance(wrong, lines.Unverified):   # "no solution" needs a proof, a list of answers that hold gets a warning
+        return unsure(where, f"the answers hold, but {wrong}\n  {line}")
     need(not wrong, f"{where}: {wrong}")
 
 
@@ -308,9 +324,10 @@ def check_mixed(p):
         ours = HERE / "sections" / f"{sections[x['section']]['name']}.json"
         need(ours.is_file() and x.get("skill") == json.loads(ours.read_text(encoding="utf-8"))["skill"], f"{where}: use the same words for the skill as lesson {x['section']}")
         need(x.get("problem") and x.get("check") and x.get("answers") and x.get("method") and x.get("solve"), f"{where} needs problem, check, answers, method and solve")
-        solved(x["check"], x["answers"], where)
+        solved(x["check"], x["answers"], where, {"problem": x["problem"]})
         for k, c in enumerate(x["solve"].get("choices", []), 1):   # the right choice holds for the answers, and no other does
-            holds = not lines.answered(x["check"], [dict(part.split("=") for part in c.replace("$", "").replace(" ", "").split(","))])
+            wrong = lines.answered(x["check"], [dict(part.split("=") for part in c.replace("$", "").replace(" ", "").split(","))])
+            holds = not wrong or isinstance(wrong, lines.Unverified)   # solved() has just said so
             need(holds == (k == x["solve"].get("right")), f"{where}: choice {k} {'solves it too' if holds else 'does not solve it'}")
     need(all(x["method"]["choices"] == items[0]["method"]["choices"] for x in items) and len({x["method"]["right"] for x in items}) >= 3, "every problem offers the same ways to go, and at least 3 of them are right somewhere")
 

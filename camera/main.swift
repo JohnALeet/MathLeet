@@ -14,6 +14,7 @@ usage: deskshot OUTPUT.jpg [--whole]          guide the page into view, then sav
        deskshot --tap --stay --practice VIDEO.mov [--taps-only | --stress] FOLDER
                                               film what the camera sees, people included, while Ava asks for about 95 gestures in 8 parts (17 minutes), to improve the
                                               tap rules. Add --part N to start at part N. Space pauses, and closing the window keeps the film so far
+       deskshot --film FILM.mp4 OUT.txt       find the hands and gestures in a film from another camera, for tuning (docs/04-qa.md)
        deskshot --file PHOTO.jpg OUTPUT.jpg   do the same with a saved photo from any phone or camera
        deskshot --trigger tap|palm|key        choose how to ask for a check: double tap (default), hold up a palm, or click the window and press Space
        deskshot --palm on|off                 in tap mode, also accept an open palm held up for two seconds (off by default)
@@ -91,13 +92,22 @@ if let i = args.firstIndex(of: "--ahead") {
 }
 // --webcam with --rehearse or --file means the picture isn't from Desk View.
 if args.contains("--webcam") { deskView = false; args.removeAll { $0 == "--webcam" } }
+// --face X Y W H, as fractions of the picture, says that a face is there, for the tests.
+if let i = args.firstIndex(of: "--face"), i + 4 < args.count, case let n = args[(i + 1)...(i + 4)].compactMap({ Double($0) }), n.count == 4 {
+    testFace = CGRect(x: n[0], y: n[1], width: n[2], height: n[3]); args.removeSubrange(i...(i + 4))
+}
 // --rehearse PHOTO shows a photo instead of the camera and reads "time x y" fingertip lines, for the tests. A line "page PHOTO" puts another photo of the same size in its place, and "pointer" means that the trackpad is used now.
 var rehearsal: String?
+// A rehearsal opens no window, so tests can run while somebody studies on this Mac. MATHLEET_SHOW=1 shows it.
+var hidden: Bool { rehearsal != nil && ProcessInfo.processInfo.environment["MATHLEET_SHOW"] == nil }
 if let i = args.firstIndex(of: "--rehearse"), i + 1 < args.count { rehearsal = args[i + 1]; args.removeSubrange(i...(i + 1)) }
 // --tap-log FILE saves "time x y confidence reach" for each frame, with four more numbers for a second hand, numbers only, to find out why taps are missed.
 // Lines starting with # say where the page was found and why a gesture was turned down.
 var tapLog: FileHandle?
 func note(_ s: String) { tapLog?.write(Data("# \(s)\n".utf8)) }
+func logTips(_ seen: [Tip], at now: Double) {
+    tapLog?.write(Data((["\(now)"] + seen.map { String(format: "%.4f %.4f %.2f %.2f", $0.p.x, $0.p.y, $0.sure, $0.reach) }).joined(separator: " ").appending("\n").utf8))
+}
 if let i = args.firstIndex(of: "--tap-log"), i + 1 < args.count {
     FileManager.default.createFile(atPath: args[i + 1], contents: nil)
     tapLog = FileHandle(forWritingAtPath: args[i + 1])
@@ -121,6 +131,14 @@ func configuredHands() -> Hands {
     hands.fingerTaps = trigger == .tap
     hands.palms = palmChecks
     return hands
+}
+if args.first == "--film" {   // --film FILM.mp4 OUT.txt [--fingers FILE]. See Film.swift
+    guard args.count == 3 || (args.count == 5 && args[3] == "--fingers") else { fail("use --film FILM.mp4 OUT.txt", code: 2) }
+    guard !FileManager.default.fileExists(atPath: args[2]) else { fail("\(args[2]) already exists; choose another name", code: 2) }
+    guard FileManager.default.createFile(atPath: args[2], contents: nil) else { fail("could not write \(args[2])") }
+    (deskView, tapLog) = (false, FileHandle(forWritingAtPath: args[2]))
+    readFilm(URL(fileURLWithPath: args[1]), fingers: args.count == 5 ? URL(fileURLWithPath: args[4]) : nil)
+    exit(0)
 }
 if args.first == "--tap-test" {   // reads "time x y" lines, with a second "x y" for a second hand, for the tests; "up" means the camera faces the user, as Desk View does.
     // With "posture" each hand has four numbers: x y reach palm (see Tip)
@@ -221,21 +239,57 @@ func finish(_ seen: Look, to outputURL: URL) -> (note: String, newInk: Bool?, ot
             let dx = max(0, r.minX - tap.x, tap.x - r.maxX), dy = max(0, r.minY - tap.y, tap.y - r.maxY)
             return dx * dx + dy * dy
         }
+        /// Takes in piece after piece. Each is used once: a union can be rounded so that it doesn't quite contain its parts, and a loop that asks for that never ends.
+        func joined(_ start: CGRect, _ pieces: [CGRect], _ near: (CGRect, CGRect) -> Bool) -> CGRect {
+            var all = start, left = pieces
+            while let i = left.firstIndex(where: { near(all, $0) }) { all = all.union(left.remove(at: i)) }
+            return all
+        }
         func wholeRow(_ seed: CGRect) -> CGRect {
             // Join OCR fragments before looking for neighbors: the next row may start under the last fragment.
             let pieces = boxes.filter { abs($0.midY - seed.midY) <= max(seed.height, $0.height) * 0.7 }
-            var row = seed
-            while let piece = pieces.first(where: { !row.contains($0) && row.insetBy(dx: -200, dy: -seed.height).intersects($0) }) { row = row.union(piece) }
-            return row
+            return joined(seed, pieces) { $0.insetBy(dx: -200, dy: -seed.height).intersects($1) }
         }
         var area = window, height: CGFloat = 24   // no writing located: keep context around the finger
         if let line = boxes.filter({ window.intersects($0) }).min(by: { distance($0) < distance($1) }) {
             let row = wholeRow(line), h = row.height
-            let column = row.insetBy(dx: -max(32, 4 * h), dy: -max(170, 5 * h))
-            let near = boxes.filter { column.intersects($0) }
-            let above = near.filter { $0.midY > row.maxY }.min { $0.midY < $1.midY }
-            let below = near.filter { $0.midY < row.minY }.max { $0.midY < $1.midY }
-            let rows = row.union(above.map(wholeRow) ?? row).union(below.map(wholeRow) ?? row)
+            // The whole problem, line by line from the tapped one, as long as the writing stays large, so nobody has to enlarge the photo for a line farther up.
+            let letter = boxes.map(\.height).sorted()[boxes.count / 2]
+            var lines: [CGRect] = []   // from the top down. The parts of a fraction, with what stands beside it, are one line, but lines written close together are not
+            for box in boxes.filter({ $0.maxX > row.minX - 4 * h && $0.minX < row.maxX + 4 * h }).sorted(by: { $0.midY > $1.midY }) {
+                if let last = lines.last, last.minY - box.maxY < 0.35 * letter, last.maxY - box.minY < 4 * letter { lines[lines.count - 1] = last.union(box) } else { lines.append(box) }
+            }
+            let gaps = zip(lines, lines.dropFirst()).map { max(0, $0.minY - $1.maxY) }
+            let usual = max(1.5 * letter, 1.8 * (gaps.isEmpty ? 0 : gaps.sorted()[(gaps.count - 1) * 3 / 5]))
+            /// A free line below line i ends the problem, unless there is ink in it: then it is a line that couldn't be read.
+            func ends(_ i: Int) -> Bool {
+                guard gaps[i] > usual else { return gaps[i] > max(170, 5 * h) }
+                guard gaps[i] < 2.5 * usual else { return true }
+                let both = lines[i].union(lines[i + 1])
+                let free = CGRect(x: both.minX, y: lines[i + 1].maxY, width: both.width, height: gaps[i]).insetBy(dx: 0, dy: letter * 0.2).intersection(seen.crop).integral
+                guard free.width > max(20, letter), free.height > 4 else { return false }
+                let gray = Gray(seen.upright.cropped(to: free)), side = max(3, Int(letter / 4)), paper = Int(gray.px.sorted()[gray.px.count * 7 / 10])
+                var ink = 0   // printed rules don't count: they are as dark as what is beside them
+                for y in 0..<gray.h { for x in side..<(gray.w - side) {
+                    let i = y * gray.w + x
+                    if (Int(min(gray.px[i - side], gray.px[i + side])) - Int(gray.px[i])) * 4 > paper { ink += 1 }
+                } }
+                return CGFloat(ink) < 2 * letter
+            }
+            /// With what stands beside these lines, such as "= 20" next to a fraction.
+            func filled(_ area: CGRect) -> CGRect {
+                joined(area, boxes) { $1.midY > $0.minY && $1.midY < $0.maxY && $1.maxX > $0.minX - 200 && $1.minX < $0.maxX + 200 }
+            }
+            let at = lines.firstIndex { line.midY >= $0.minY && line.midY <= $0.maxY } ?? 0
+            var rows = filled(row.union(lines[at])), first = at, last = at
+            while true {
+                let more = [first > 0 && !ends(first - 1) ? first - 1 : nil, last < gaps.count && !ends(last) ? last : nil].compactMap { $0 }   // gaps to cross
+                guard let gap = more.min(by: { gaps[$0] < gaps[$1] }) else { break }
+                let next = gap < first ? gap : gap + 1, all = filled(rows.union(lines[next]))
+                // The line above and the one below always come along.
+                guard abs(next - at) == 1 || 2400 / max(all.width + 4 * h, all.height + 2 * h) >= min(6, max(1, 60 / letter)) else { break }
+                rows = all; first = min(first, next); last = max(last, next)
+            }
             area = rows.union(spot).insetBy(dx: -max(20, 2 * h), dy: -max(16, h)).integral
             height = h
         }
@@ -256,8 +310,8 @@ if let source {
     guard let taken = CIImage(contentsOf: URL(fileURLWithPath: source), options: [.applyOrientationProperty: true]) else { fail("could not open \(source)", code: 2) }
     var photo = Turner.ready(taken, sideways: false)
     let evener = Evener(), image = evener.even(photo, width: photo.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? photo
-    var seen = look(at: image)
-    if liesSideways(image, seen) { photo = Turner.ready(image, sideways: true); seen = look(at: photo) }
+    var seen = look(at: image, raw: photo)
+    if liesSideways(image, seen, raw: photo) { photo = Turner.ready(photo, sideways: true); seen = look(at: Turner.ready(image, sideways: true), raw: photo) }
     if let t = testTap { seen.tap = CGPoint(x: t.x * seen.upright.extent.width, y: t.y * seen.upright.extent.height) }
     if let t = testSlide { seen.slide = CGPoint(x: t.x * seen.upright.extent.width, y: t.y * seen.upright.extent.height) }
     if let p = seen.problem { fail(p, code: 7) }
@@ -281,7 +335,7 @@ func forgetAtTheEnd() {
 func show(_ director: Director) {
     if stay { forgetAtTheEnd() }
     let app = NSApplication.shared
-    app.setActivationPolicy(tapMode ? .accessory : .regular)   // an accessory doesn't come to the front by itself
+    app.setActivationPolicy(hidden ? .prohibited : tapMode ? .accessory : .regular)   // an accessory doesn't come to the front by itself
     app.delegate = director
     if stay { do {
         if ahead != nil {
@@ -303,6 +357,8 @@ if let rehearsal {
         return pixels
     }
     let first = picture(rehearsal)
+    let awake = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .latencyCritical], reason: "rehearsal")   // macOS slows down programs without a window
+    defer { ProcessInfo.processInfo.endActivity(awake) }
     let frames = DispatchQueue(label: "deskshot.frames"), director = Director(session: AVCaptureSession(), voice: voice, tapMode: tapMode)
     // Practice without a camera: nothing is filmed, and everything runs 50 times as fast.
     if let practice { let run = Practice(film: AVCaptureMovieFileOutput(), to: practice, director: director); run.pace = 0.02; run.begin(); show(director) }

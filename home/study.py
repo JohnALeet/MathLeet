@@ -64,12 +64,18 @@ def git_folder():
     return Path(git.read_text().split(":", 1)[1].strip()) if git.is_file() else git
 
 
-def app_tasks():
-    """For whoever works on the app itself: what is next in Beads. Nothing for a student, who has no .beads folder."""
+def beads():
+    """Whether the app's tasks are here. A student has no .beads folder."""
     root = Path(__file__).resolve().parent.parent
     tasks = git_folder().parents[2] if (root / ".git").is_file() else root   # every folder of the project shares the main one's list
-    if not (tasks / ".beads").is_dir() or not shutil.which("bd") or os.environ.get("MATHLEET_DATA"):
+    return (tasks / ".beads").is_dir() and shutil.which("bd") and not os.environ.get("MATHLEET_DATA")
+
+
+def app_tasks():
+    """For whoever works on the app itself: what is next in Beads."""
+    if not beads():
         return
+    root = Path(__file__).resolve().parent.parent
     try:
         rows = lambda *a: json.loads(subprocess.run(["bd", *a, "--json", "--readonly"], cwd=root, capture_output=True, text=True, timeout=5, check=True).stdout) or []
         doing, ready = rows("list", "--status=in_progress"), rows("ready", "--exclude-label=needs-john", "--limit=3")
@@ -146,10 +152,20 @@ if a.command == "brief" and helper():
     raise SystemExit
 if a.command == "brief":
     now, last, todo, exam = state.get("working_on"), state["last"], [m for m in modules if not m["done"]], state.get("exam")
-    print("MathLeet memory from earlier sessions (follow COACH.md):")
-    print("- Desk camera: read COACH.md and start it on the user's first message, without being asked.")
-    print("- Topics from the main menu: at the same time, run `python3 plan/ask.py wait` in the background (see the study skill).")
-    app_tasks()
+    if os.environ.get("MATHLEET_COACH"):   # set by app/run.sh
+        print("You are the MathLeet coach (follow COACH.md). This session only coaches, so that a double tap never waits for other work. You are not the lead.")
+        print("- Desk camera: read COACH.md and start it on the user's first message, without being asked.")
+        print("- Topics from the main menu: at the same time, run `python3 plan/ask.py wait` in the background (see the study skill).")
+        print("- If the user asks for work on the app itself, don't do it here. " + ("Note it with `bd create \"...\" -t bug|task -p 2`, without math work, page contents or personal notes, and say that you did. " if beads() else "")
+              + "Another session can build it: they open a second Terminal window in this folder and type `claude`.")
+    else:
+        from coach import is_open
+        print("You are not the MathLeet coach: that is the session that `make` opens, and it only coaches. " + ("A coach session is open right now." if is_open() else "No coach session is open right now."))
+        print("- This replaces COACH.md's rules for starting: leave the desk camera, `deskshot --next`, the check commands (`app/tap.py`) and `plan/ask.py wait` alone, also when none is running, and never stop the ones that are.")
+        print("- If the user wants to work on paper, point them to \"Work on paper\" in the menu, or `make` in a second Terminal window. Only if they ask this very session to sit with them (`/desk`), do it, and only when `python3 home/coach.py` says that no coach session is open.")
+        print("- Other help with math: follow COACH.md.")
+        app_tasks()
+    print("Memory from earlier sessions:")
     if now:
         print(f"- Unfinished problem ({now['topic']}, {now['time'][:10]}): {now['problem']}\n  Status: {now['status'] or 'just started'}")
     if last:

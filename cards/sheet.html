@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'nonce-__NONCE__'">
+<title>MathLeet cards</title>
+<style>/*KATEX*/</style>
+<style>
+/* One px here is one point on paper: cards/press.swift draws the page at that size. */
+:root { color-scheme:light; } * { box-sizing:border-box; } body { margin:0; background:#fff; color:#000; font-family:"STIX Two Text", "Iowan Old Style", Palatino, Georgia, serif; }
+.page { position:relative; background:#fff; } .cell { position:absolute; padding:var(--gap); } .turned { transform:rotate(180deg); }
+.face { height:calc(100% - 12px); display:grid; align-content:center; } .in { min-width:0; text-align:center; line-height:1.32; overflow-wrap:break-word; }
+.in p { margin:0 0 .45em; } .in > :last-child { margin-bottom:0; } .in ul, .in ol { margin:.3em 0; padding:0; list-style-position:inside; } .in hr { border:0; border-top:.5px solid #999; } .in table { border-collapse:collapse; margin:auto; } .in th, .in td { padding:.1em .7em; } .in th { border-bottom:.5px solid #000; } .in svg, .in img { max-width:100%; }
+.in .katex { font-size:1.12em; } .in .katex-display { margin:.4em 0; } .in.wrap .katex-display > .katex { white-space:normal; line-height:1.6; } .in .katex-mathml { display:none; }
+.tag { height:12px; padding-top:3px; display:flex; justify-content:space-between; gap:10px; font:7px/9px -apple-system, sans-serif; color:#666; } .tag span { white-space:nowrap; }
+.cut { position:absolute; background:#b0b0b0; } #try { position:absolute; left:0; top:0; visibility:hidden; }
+</style>
+</head>
+<body>
+<div id="paper"></div><div id="try"><div class="in"></div></div>
+<script type="application/json" id="job">__JOB__</script>
+<script nonce="__NONCE__">
+"use strict";
+// The layout (REQ-433, REQ-434). Fronts are on odd pages, backs on the even page after them.
+const JOB = JSON.parse(document.getElementById("job").textContent), [W, H] = { letter:[612, 792], a4:[595, 842] }[JOB.paper];
+const GRID = { 8:[2, 4], 4:[2, 2] }, GAP = 26, TAG = 12, LARGE = 15, SMALL = 9;   // points. 0.35 inch is 25.2
+// Where the back of the card in column c, row r goes, on the back page as it is read.
+// Long edge: the sheet turns like a page of a book, so left and right change places and the back stays upright.
+// Short edge: it turns like a notepad, so top and bottom change places. That turns every back over, so each is rotated by half a turn, and the cut card turns like a book page again.
+const behind = (c, r, cols, rows) => JOB.flip === "short" ? [c, rows - 1 - r, true] : [cols - 1 - c, r, false];
+const box = document.querySelector("#try .in");
+// The largest text size at which a face fits: first with every formula on one line, then with long ones broken after a sign, as in a book. null if it fits at none.
+function fits(html, w, h) {
+  box.innerHTML = html; box.style.width = w + "px";
+  for (const [wrap, from, to] of [[false, LARGE, 10.5], [true, 12, SMALL], [false, 10, SMALL]]) for (let s = from; s >= to; s -= .5) { box.classList.toggle("wrap", wrap); box.style.fontSize = s + "px"; if (box.scrollWidth <= Math.ceil(w) && box.getBoundingClientRect().height <= h) return { s, wrap }; }
+  return null;
+}
+function measure(card, size) { const [cols, rows] = GRID[size], w = W / cols - 2 * GAP, h = H / rows - 2 * GAP - TAG, f = fits(card.front, w, h), b = f && fits(card.back, w, h); return b ? { ...card, f, b } : null; }
+const el = (cls, css) => { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, css); return e; };
+function cell(html, size, n, topic, col, row, turned, cols, rows) {
+  const w = W / cols, h = H / rows, e = el("cell" + (turned ? " turned" : ""), { left:col * w + "px", top:row * h + "px", width:w + "px", height:h + "px" }), face = el("face", {}), inner = el("in" + (size.wrap ? " wrap" : ""), { fontSize:size.s + "px" }), tag = el("tag", {}), a = document.createElement("span"), b = document.createElement("span");
+  inner.innerHTML = html; a.textContent = topic.length > 48 ? topic.slice(0, 46).trim() + "…" : topic; b.textContent = n; face.append(inner); tag.append(a, b); e.append(face, tag); return e;
+}
+function sheet(cards, size, from) {
+  const [cols, rows] = GRID[size], front = el("page", { width:W + "px", height:H + "px" }), back = front.cloneNode();
+  // The lines to cut along are on the fronts only, so a printer that puts the back a little off leaves no second line.
+  for (let c = 1; c < cols; c++) front.append(el("cut", { left:c * W / cols - .5 + "px", top:0, width:"1px", height:H + "px", transform:"scaleX(.4)" }));
+  for (let r = 1; r < rows; r++) front.append(el("cut", { left:0, top:r * H / rows - .5 + "px", width:W + "px", height:"1px", transform:"scaleY(.4)" }));
+  cards.forEach((k, i) => { const c = i % cols, r = Math.floor(i / cols), n = from + i; front.append(cell(k.front, k.f, n, k.topic, c, r, false, cols, rows)); back.append(cell(k.back, k.b, n, "", ...behind(c, r, cols, rows), cols, rows)); });
+  document.getElementById("paper").append(front, back);
+}
+async function sheets() {
+  document.documentElement.style.setProperty("--gap", GAP + "px");
+  const probe = el("", {}); probe.innerHTML = JOB.cards.map(c => c.front + c.back).join(""); document.body.append(probe); probe.getBoundingClientRect(); await document.fonts.ready; probe.remove();   // measure with the real fonts
+  const plain = [], big = [], long = [];
+  for (const c of JOB.cards) { const small = JOB.size === 8 && measure(c, 8), large = small ? null : measure(c, 4); if (small) plain.push(small); else if (large) big.push(large); else long.push(c.id); }
+  let n = 1; for (const [cards, size] of [[plain, 8], [big, 4]]) for (let i = 0; i < cards.length; i += size) { sheet(cards.slice(i, i + size), size, n); n += Math.min(size, cards.length - i); }
+  return { w:W, h:H, pages:document.querySelectorAll(".page").length, cards:n - 1, big:JOB.size === 8 ? big.length : 0, long };
+}
+async function turn(n) { document.querySelectorAll(".page").forEach((p, i) => p.hidden = i !== n); await document.fonts.ready; }
+</script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+{
+ "classic-ciphers": {
+  "says": "Old ways to hide a message by swapping or shifting letters, and how the habits of a language give them away. Don't protect anything real with them.",
+  "why": {
+   "modular": "Number the letters from 0 to 25, and the Caesar cipher is $c\\equiv m+k\\pmod{26}$. To read it, you subtract $k$ mod 26.",
+   "probability": "About one letter in eight of an English text is an E, and a cipher that always swaps E for the same letter keeps that frequency for everybody to see."
+  },
+  "match": [
+   "caesar cipher",
+   "substitution cipher",
+   "vigenere",
+   "vigenère",
+   "one-time pad",
+   "frequency analysis"
+  ],
+  "check": [
+   {
+    "q": "A cipher swaps each letter for a fixed other letter. There are about $4\\cdot10^{26}$ keys. Why is it still easy to break for a long text?",
+    "choices": [
+     "A modern computer can simply try all the keys",
+     "Common letters stay common in the secret text",
+     "The key has to be sent along with each message",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The most frequent letter probably stands for E, and so on. Many keys don't help if the pattern shows.",
+    "wrong": {
+     "0": "At a billion keys a second this takes billions of years.",
+     "2": "A key can be agreed on once, in secret. The weakness is in the text itself."
+    }
+   },
+   {
+    "q": "Two messages are encrypted letter by letter with $c\\equiv m+k\\pmod{26}$, and the same secret letters $k$ are used for both. What does an attacker get from $c_1-c_2$?",
+    "choices": [
+     "The difference $m_1-m_2$, without any key",
+     "Only random letters, since $k$ was random",
+     "The key letters $k$, without any message",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$(m_1+k)-(m_2+k)=m_1-m_2$. This is why a one-time pad must never be used twice.",
+    "wrong": {
+     "1": "That holds when each key is used once. Here the same $k$ cancels.",
+     "2": "The $k$ is what cancels. It is the messages that are left."
+    }
+   }
+  ]
+ },
+ "fast-powers": {
+  "says": "How to find the remainder of a power with an enormous exponent in a few dozen or a few thousand steps.",
+  "why": {
+   "modular": "You may reduce mod $n$ after every multiplication without changing the result, so no number you handle ever gets larger than $n^2$.",
+   "exponents": "Exponents add when you multiply, so $a^{13}=a^8\\cdot a^4\\cdot a$, and squaring again and again gives you $a^2,a^4,a^8$."
+  },
+  "match": [
+   "modular exponentiation",
+   "repeated squaring",
+   "square and multiply",
+   "fast exponentiation"
+  ],
+  "check": [
+   {
+    "q": "What is $3^8$ mod 7? Square three times and reduce each time.",
+    "choices": [
+     "3",
+     "4",
+     "2",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$3^2\\equiv2$, $3^4\\equiv2^2=4$, $3^8\\equiv4^2=16\\equiv2$.",
+    "wrong": {
+     "0": "Calculated $3\\cdot8$ and not $3^8$.",
+     "1": "Stopped one squaring too early, at $3^4$."
+    }
+   },
+   {
+    "q": "About how many multiplications does repeated squaring need for $a^{1000000}$?",
+    "choices": [
+     "About 500000",
+     "About 25",
+     "About 1000",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "19 squarings reach $a^{524288}$, and a few more multiplications join the parts you need.",
+    "wrong": {
+     "0": "Halved the exponent once. You can go on halving, about 20 times.",
+     "2": "Took the square root of the exponent. Each squaring doubles the exponent, so far fewer are enough."
+    }
+   }
+  ]
+ },
+ "fermat-euler": {
+  "says": "Powers mod $n$ come back to 1 after a number of steps you can know in advance, for every base without a common factor with $n$.",
+  "why": {
+   "modular": "The theorem is about the remainders that have an inverse mod $n$. There are $\\varphi(n)$ of them, and $a^{\\varphi(n)}\\equiv1\\pmod n$ holds for exactly those $a$.",
+   "cosets": "The remainders with an inverse form a group of $\\varphi(n)$ elements under multiplication. By Lagrange the order of $a$ divides $\\varphi(n)$, so $a^{\\varphi(n)}\\equiv1$."
+  },
+  "match": [
+   "fermat's little theorem",
+   "euler's theorem mod",
+   "euler's totient",
+   "totient function"
+  ],
+  "check": [
+   {
+    "q": "What is $2^{102}$ mod 11?",
+    "choices": [
+     "4",
+     "8",
+     "1",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2^{10}\\equiv1\\pmod{11}$, so $2^{102}=(2^{10})^{10}\\cdot2^2\\equiv4$.",
+    "wrong": {
+     "1": "Reduced the exponent mod 11. Powers of 2 repeat after 10 steps, so you reduce it mod 10.",
+     "2": "Used $2^{100}\\equiv1$ and forgot the two factors that are left."
+    }
+   },
+   {
+    "q": "What is $\\varphi(15)$, the number of integers from 1 to 15 that share no factor with 15 except 1?",
+    "choices": [
+     "14",
+     "7",
+     "8",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\varphi(15)=(3-1)(5-1)=8$: they are 1, 2, 4, 7, 8, 11, 13, 14.",
+    "wrong": {
+     "0": "Used $n-1$, which is right only for primes.",
+     "1": "Counted the ones that do share a factor, such as 3, 5 and 6."
+    }
+   }
+  ]
+ },
+ "rsa": {
+  "says": "A lock that everybody can close with a public key and only its owner can open. The bare formula you learn here is unsafe on its own: real use adds random padding.",
+  "why": {
+   "fermat-euler": "Decrypting works because $ed\\equiv1\\pmod{\\varphi(n)}$, so Euler's theorem gives $m^{ed}\\equiv m\\pmod n$ for every $m$ without a common factor with $n$.",
+   "euclid": "The private key $d$ is the inverse of $e$ mod $\\varphi(n)$, and the Euclidean algorithm is how you find it.",
+   "fast-powers": "To decrypt you calculate $c^d$ mod $n$ with a $d$ of hundreds of digits, and only repeated squaring makes that possible."
+  },
+  "match": [
+   "rsa",
+   "rsa encryption",
+   "rsa algorithm",
+   "rsa key",
+   "rsa cryptosystem"
+  ],
+  "check": [
+   {
+    "q": "Take $p=3$, $q=11$ and $e=3$, so $n=33$ and $\\varphi(n)=20$. Which $d$ is the private key?",
+    "choices": [
+     "11",
+     "17",
+     "7",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$3\\cdot7=21\\equiv1\\pmod{20}$.",
+    "wrong": {
+     "0": "Looked for $3d$ to be a multiple of $n=33$. You need remainder 1 mod 20.",
+     "1": "Took $20-3$, which undoes adding 3. You need the number that undoes multiplying by 3."
+    }
+   },
+   {
+    "q": "Somebody encrypts just “yes” or “no” with RSA and no padding. How can an attacker easily find out which it was?",
+    "choices": [
+     "Encrypt both words with the public key and compare",
+     "Factor $n$, which is easy for such short messages",
+     "Calculate the private key $d$ from $e$ and $n$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Without padding, the same message always gives the same result. This is why the bare formula must never be used as it is.",
+    "wrong": {
+     "1": "The length of the message changes nothing about $n$. Factoring it stays hard.",
+     "2": "That is as hard as factoring $n$, and it isn't needed here."
+    }
+   }
+  ]
+ },
+ "primality": {
+  "says": "How to become practically certain that a number with hundreds of digits is prime, without looking for its factors.",
+  "why": {
+   "fermat-euler": "If $n$ is prime, then $a^{n-1}\\equiv1\\pmod n$ for every $a$ from 1 to $n-1$. One $a$ that gives something else proves that $n$ isn't prime.",
+   "probability": "If an odd $n>1$ isn't prime, at most one in four values of $a$ passes the Miller-Rabin test, so $k$ random ones all pass with a chance of at most $\\frac1{4^k}$."
+  },
+  "match": [
+   "primality test",
+   "miller-rabin",
+   "fermat test",
+   "finding large primes"
+  ],
+  "check": [
+   {
+    "q": "For an odd $n>2$, you find that $2^{n-1}$ mod $n$ isn't 1. What do you know?",
+    "choices": [
+     "$n$ is certainly not prime",
+     "$n$ is certainly prime",
+     "$n$ is probably not prime",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Fermat's theorem gives 1 for every odd prime, so $n$ can't be one, even though you know none of its factors.",
+    "wrong": {
+     "1": "Turned the test around. A prime always gives 1.",
+     "2": "The doubt is on the other side. Passing the test leaves doubt, failing it leaves none."
+    }
+   },
+   {
+    "q": "$2^{340}\\equiv1\\pmod{341}$, and $341=11\\cdot31$. What does this example show?",
+    "choices": [
+     "Fermat's theorem has an exception at the number 341",
+     "A number that passes for one base need not be prime",
+     "The number 341 is prime, since it passes the test",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Every odd prime passes for base 2, but some other numbers do too. So you try several random bases, with a stronger test.",
+    "wrong": {
+     "0": "The theorem speaks only about primes, and 341 isn't one.",
+     "2": "It has the factors 11 and 31, so it isn't prime."
+    }
+   }
+  ]
+ },
+ "diffie-hellman": {
+  "says": "How two people can agree on a secret while everybody listens. On its own it doesn't tell you who you are talking to.",
+  "why": {
+   "subgroups": "The public number $g$ generates a cyclic group, and the secrets are exponents of $g$. If the order of $g$ were small, an attacker could try them all.",
+   "fast-powers": "Repeated squaring gives $g^a$ mod $p$ in moments, while no fast way is known to get $a$ back from it on an ordinary computer. The secret rests on that gap."
+  },
+  "match": [
+   "diffie-hellman",
+   "diffie hellman",
+   "discrete logarithm",
+   "key exchange"
+  ],
+  "check": [
+   {
+    "q": "Everybody knows $p=11$ and $g=2$. Alice picks $a=3$ and sends $2^3=8$. Bob picks $b=4$ and sends $2^4\\equiv5$. What is their shared secret?",
+    "choices": [
+     "7",
+     "4",
+     "2",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Alice calculates $5^3=125\\equiv4$ and Bob $8^4\\equiv4$. Both are $2^{12}$.",
+    "wrong": {
+     "0": "Multiplied $8\\cdot5$. That is $g^{a+b}$, which every listener can calculate too.",
+     "2": "Added $8+5$ mod 11. Every listener can do that too."
+    }
+   },
+   {
+    "q": "Nothing is signed, and an attacker can change messages on the way. What can this attacker do to Diffie-Hellman?",
+    "choices": [
+     "Nothing at all, because the shared secret is never sent",
+     "Work out $a$ from $g^a$, since messages can be changed",
+     "Share one secret with each side and pass messages on",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each side shares a secret with the attacker and thinks it is the other side. So the values sent must be signed.",
+    "wrong": {
+     "0": "That protects you from somebody who only listens.",
+     "1": "Changing messages doesn't make discrete logarithms easier, and the attacker doesn't need them."
+    }
+   }
+  ]
+ },
+ "hashes": {
+  "says": "A short fingerprint of any file, and a way to prove who signed it.",
+  "why": {
+   "probability": "Among about $2^{b/2}$ random values of $b$ bits, two are likely to agree, for the same reason as shared birthdays. So the hash needs twice as many bits as you might expect.",
+   "rsa": "An RSA signature is the padded hash of the message raised to the private $d$, and everybody can check it by raising it to the public $e$."
+  },
+  "match": [
+   "hash function",
+   "digital signature",
+   "birthday attack",
+   "collision resistance"
+  ],
+  "check": [
+   {
+    "q": "A good hash function gives 128 bits. About how many messages must you hash before two of them are likely to agree?",
+    "choices": [
+     "$2^{127}$",
+     "$2^{64}$",
+     "$2^{129}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$N$ messages make about $\\frac{N^2}2$ pairs, and that comes near $2^{128}$ when $N$ is about $2^{64}$.",
+    "wrong": {
+     "0": "That is about the work to hit one given hash. Here any two may agree, and there are far more pairs.",
+     "2": "That many are sure to contain a match, but one is likely much earlier."
+    }
+   },
+   {
+    "q": "Somebody signs messages with bare RSA, $s\\equiv m^d\\pmod n$, without hash or padding. You hold the signatures $s_1$ of $m_1$ and $s_2$ of $m_2$. What can you do?",
+    "choices": [
+     "Sign $m_1m_2$ by multiplying the signatures",
+     "Nothing new, since $d$ is still secret",
+     "Find $d$ by dividing the two signatures",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$m_1^dm_2^d=(m_1m_2)^d$. Hashing and padding first destroys this pattern, so bare RSA signatures must never be used.",
+    "wrong": {
+     "1": "You don't need $d$. The rule $x^dy^d=(xy)^d$ does the work.",
+     "2": "The division gives a signature of another number. It doesn't bring down the exponent."
+    }
+   }
+  ]
+ },
+ "aes": {
+  "says": "The cipher that protects most data today: it mixes blocks of 16 bytes in rounds that only somebody with the key can undo.",
+  "why": {
+   "finite-fields": "Each byte is treated as an element of the field with 256 elements. The step called SubBytes begins with the inverse of the byte in that field, with 0 going to 0.",
+   "matrices": "One step multiplies each column of 4 bytes by a fixed $4\\times4$ matrix over that field. It has an inverse, and that is how you undo the step."
+  },
+  "match": [
+   "aes",
+   "aes encryption",
+   "aes cipher",
+   "advanced encryption standard",
+   "block cipher"
+  ],
+  "check": [
+   {
+    "q": "AES treats a byte as an element of the field with 256 elements. What is a byte plus itself there?",
+    "choices": [
+     "It is the same byte",
+     "It is its double, mod 256",
+     "It is always 0",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "In a field with $2^8$ elements $1+1=0$. Adding is XOR, bit by bit, and equal bits give 0.",
+    "wrong": {
+     "0": "That is what you get with OR or AND. Adding here is XOR.",
+     "1": "Used the remainders mod 256. They aren't a field, and AES adds bit by bit."
+    }
+   },
+   {
+    "q": "Somebody encrypts a picture with AES, each block of 16 bytes on its own, with the same key and nothing else. What goes wrong?",
+    "choices": [
+     "Changing one block garbles all later ones",
+     "Equal blocks look equal after encryption",
+     "The key can be calculated from the blocks",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The outline of the picture stays visible. Real use adds a value that is new each time, and a check that nothing was changed.",
+    "wrong": {
+     "0": "The blocks don't depend on each other here, and that is the weakness.",
+     "2": "No practical way to do that is known, even with many known blocks."
+    }
+   }
+  ]
+ },
+ "elliptic-curves": {
+  "says": "Points on a curve that can be added, which gives the same safety as older systems with much shorter keys.",
+  "why": {
+   "diffie-hellman": "It is the same exchange in another group: the secret $a$ says how often you add a point $P$ to itself, and on well chosen curves the best known way to find $a$ from $aP$ is far slower.",
+   "finite-fields": "The coordinates are in a finite field, so the slope of a line can be calculated exactly with inverses and there are only finitely many points."
+  },
+  "match": [
+   "elliptic curve"
+  ],
+  "check": [
+   {
+    "q": "On the curve $y^2=x^3+x+6$ mod 7 lies the point $P=(2,3)$. Which point is $-P$?",
+    "choices": [
+     "$(2,4)$",
+     "$(5,4)$",
+     "$(5,3)$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$-P$ has the same $x$ and the opposite $y$, and $-3\\equiv4\\pmod7$.",
+    "wrong": {
+     "1": "Changed both signs. Only $y$ changes.",
+     "2": "Changed the sign of $x$. The curve is symmetric in $y$."
+    }
+   },
+   {
+    "q": "The point $P$ has order 13, so $13P$ is the zero point. Alice's secret is 3 and she sends $3P$. Bob's secret is 5. What is their shared point?",
+    "choices": [
+     "$5P$",
+     "$8P$",
+     "$2P$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$5\\cdot3P=15P=13P+2P=2P$.",
+    "wrong": {
+     "0": "Took what Bob sends. He still has to combine his secret with Alice's point.",
+     "1": "Added the secrets. Bob adds $3P$ to itself 5 times, so they multiply."
+    }
+   }
+  ]
+ },
+ "lattices": {
+  "says": "Regular grids of points in many dimensions, where finding a short step seems hard even for a quantum computer.",
+  "why": {
+   "vector-spaces": "A lattice is all combinations of a basis with whole number coefficients, so the same grid has many bases, some short and some long and slanted.",
+   "modular": "Learning with errors hides a secret $s$ in equations $b\\equiv a\\cdot s+\\text{small error}\\pmod q$. Without the mod, a least squares fit would find $s$.",
+   "inner-products": "The dot product measures how long a grid step is, and a basis is good to work with when its vectors are short and nearly at right angles."
+  },
+  "match": [
+   "lattice",
+   "post-quantum",
+   "learning with errors",
+   "shortest vector"
+  ],
+  "check": [
+   {
+    "q": "Which points do you reach with whole number combinations of $(3,2)$ and $(4,3)$? Coefficients may be negative.",
+    "choices": [
+     "A coarser grid that misses the point $(1,0)$",
+     "All points with whole number coordinates",
+     "Only points with both coordinates positive",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The determinant is $3\\cdot3-4\\cdot2=1$, so $(1,0)$ and $(0,1)$ can both be reached. A slanted basis can hide a simple grid.",
+    "wrong": {
+     "0": "$3\\cdot(3,2)-2\\cdot(4,3)=(1,0)$, so it is reached.",
+     "2": "Used only positive coefficients. They may be negative here."
+    }
+   },
+   {
+    "q": "In learning with errors, everybody sees many equations $b\\equiv a\\cdot s+e\\pmod q$, but not $s$ or the small errors $e$. What are the errors for?",
+    "choices": [
+     "Without them, nobody could tell who sent $b$",
+     "Without them, $b$ would not fit into the range mod $q$",
+     "Without them, elimination would give away $s$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Exact equations mod a prime $q$ are solved by elimination in moments. Small errors grow with every step and spoil it.",
+    "wrong": {
+     "0": "That is the job of a signature.",
+     "1": "Reducing mod $q$ does that, with or without errors."
+    }
+   }
+  ]
+ }
+}

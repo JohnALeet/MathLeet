@@ -7,7 +7,8 @@ Each agent has one job, one place to write, and one boss. The chain is made by *
 | Role | Start it | Owns | Never touches | Asks |
 |---|---|---|---|---|
 | Direction | John | what gets built, `02-requirements.md`, the last word | | |
-| Coach and lead | `make` | helping John with math, the camera, lessons, the final look at the result | a worker's files while it works | John |
+| Coach | `make` | helping John with math, the camera, lessons | the app: it only notes what John asks for | John |
+| Lead | `claude` in the project folder | the app, merging, the final look at the result | the desk camera, a worker's files while it works | John |
 | IT engineer | `make it` | the machine: disk, tools, versions, `org/SYSTEM.md` | project code | John |
 | Senior engineer | `make senior`, a fork of IT | `docs/`, the task graph, tasks that are unclear | the machine, feature code | John |
 | Orchestration engineer | `make orchestrator`, a fork of the senior | starting workers, reviewing and merging (`docs/MERGE.md`) | feature code | senior |

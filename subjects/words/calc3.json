@@ -1,0 +1,500 @@
+{
+ "vectors": {
+  "says": "A vector has a length and a direction, and the dot and cross products tell you how two of them lie to each other.",
+  "why": {
+   "right-triangles": "The arrow $(3,4)$ is the longest side of a right triangle with legs 3 and 4, so its length comes from Pythagoras.",
+   "systems": "Two lines in space meet only if all three coordinates agree, and that gives three equations with two unknowns to solve together.",
+   "triangle-laws": "$a\\cdot b=|a||b|\\cos\\theta$ is the law of cosines, written for the triangle with the sides $a$, $b$ and $a-b$."
+  },
+  "match": [
+   "dot product",
+   "cross product",
+   "angle between vectors",
+   "angle between two vectors",
+   "unit vector"
+  ],
+  "check": [
+   {
+    "q": "What does $(2,1)\\cdot(3,-6)$ say about these two vectors?",
+    "choices": [
+     "They are perpendicular",
+     "They are parallel",
+     "They are equally long",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$2\\cdot3+1\\cdot(-6)=0$, so the cosine of the angle between them is 0.",
+    "wrong": {
+     "1": "Then the dot product would be $|a||b|$ or its negative, not 0.",
+     "2": "The dot product 0 is about the angle. The lengths here are $\\sqrt5$ and $\\sqrt{45}$."
+    }
+   },
+   {
+    "q": "$a$ and $b$ are two vectors in space that aren't parallel. What is $a\\times b$?",
+    "choices": [
+     "A number that measures the angle",
+     "A vector in the plane of both",
+     "A vector perpendicular to both",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Its dot product with $a$ and with $b$ is 0, and its length is the area of the parallelogram they span.",
+    "wrong": {
+     "0": "That describes the dot product. The cross product is a vector.",
+     "1": "$a+b$ lies in that plane. The cross product stands straight up from it."
+    }
+   }
+  ]
+ },
+ "curves-in-space": {
+  "says": "A curve in space is the path of a moving point, and its derivatives are the point's velocity and acceleration.",
+  "why": {
+   "vectors": "The position $r(t)$ is a vector, and its derivative $r'(t)$ is an arrow along the path whose length is the speed.",
+   "chain-rule": "Going along the same path at another pace means putting $t=g(s)$ into $r$, and the chain rule shows that the velocity is only multiplied by $g'(s)$, so it stays on the same line.",
+   "volumes": "The length of a curve in space is the arc length integral again, with a third square under the root: $\\int\\sqrt{x'^2+y'^2+z'^2}\\,dt$."
+  },
+  "match": [
+   "space curve",
+   "vector-valued function",
+   "curvature",
+   "unit tangent",
+   "curves in space"
+  ],
+  "check": [
+   {
+    "q": "A point moves with $r(t)=(3t,4t)$. What is its speed?",
+    "choices": [
+     "$7$",
+     "$5$",
+     "$(3,4)$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The velocity is $(3,4)$, and its length is $\\sqrt{9+16}$.",
+    "wrong": {
+     "0": "You added the two parts. They are at right angles, so use Pythagoras.",
+     "2": "That is the velocity. Speed is its length, a single number."
+    }
+   },
+   {
+    "q": "A point goes around a circle at constant speed. Where does its acceleration point?",
+    "choices": [
+     "To the center of the circle",
+     "Along the path",
+     "Nowhere, it is zero",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The speed stays the same but the direction keeps turning inward, and that change is the acceleration.",
+    "wrong": {
+     "1": "That would change the speed.",
+     "2": "The speed doesn't change, but the direction of the velocity does."
+    }
+   }
+  ]
+ },
+ "partial-derivatives": {
+  "says": "A partial derivative is the slope of a function of several variables when only one of them moves.",
+  "why": {
+   "derivative-rules": "You hold every other letter still as if it were a number, and then the power, product and quotient rules work as before.",
+   "vectors": "The two slopes give the arrows $(1,0,f_x)$ and $(0,1,f_y)$, which lie in the tangent plane, and their cross product is perpendicular to it.",
+   "chain-rule": "With $y$ still, $\\sin(xy)$ is a function inside another, and its slope in the $x$ direction is $y\\cos(xy)$."
+  },
+  "match": [
+   "partial derivative",
+   "tangent plane",
+   "mixed partials"
+  ],
+  "check": [
+   {
+    "q": "$f(x,y)=x^2y^3$. What is $\\frac{\\partial f}{\\partial x}$?",
+    "choices": [
+     "$2xy^3+3x^2y^2$",
+     "$2xy^3$",
+     "$6xy^2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$y$ holds still, so $y^3$ is just a number in front of $x^2$.",
+    "wrong": {
+     "0": "You used the product rule as if $y$ moved too. With $y$ still, $y^3$ has slope 0.",
+     "2": "You took both derivatives, one after the other. Only $x$ moves here."
+    }
+   },
+   {
+    "q": "What does $f_x(1,2)=5$ say?",
+    "choices": [
+     "In every direction, $f$ climbs 5 per unit",
+     "At the point $(1,2)$, the value of $f$ is 5",
+     "With $y$ still, $f$ climbs 5 per unit of $x$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$f_x$ is the slope at $(1,2)$ along the line $y=2$.",
+    "wrong": {
+     "0": "It is about one direction only. Along $y$ the slope is $f_y$, and that can be anything.",
+     "1": "That would be $f(1,2)=5$. A slope says nothing about the height."
+    }
+   }
+  ]
+ },
+ "gradient": {
+  "says": "The gradient collects the partial derivatives into one arrow that points where the function climbs fastest.",
+  "why": {
+   "partial-derivatives": "The gradient is the arrow $(f_x,f_y)$, and the slope in the direction of a unit vector $(a,b)$ is $a\\,f_x+b\\,f_y$."
+  },
+  "match": [
+   "gradient vector",
+   "directional derivative",
+   "direction of steepest"
+  ],
+  "check": [
+   {
+    "q": "At some point $\\nabla f=(3,4)$. What is the steepest slope there, over all directions?",
+    "choices": [
+     "$7$",
+     "$5$",
+     "$4$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It is the length of the gradient, reached when you walk in its direction.",
+    "wrong": {
+     "0": "You added the two slopes. No direction has a full step of 1 in $x$ and in $y$.",
+     "2": "That is the slope along $y$. Walking partly along $x$ as well is steeper."
+    }
+   },
+   {
+    "q": "You stand on a level curve of $f$, and $\\nabla f$ isn't zero. Which way does it point?",
+    "choices": [
+     "At a right angle to the curve",
+     "Along the curve",
+     "Toward the origin",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Along the curve $f$ doesn't change, so the slope there is 0, and the gradient has no part in that direction.",
+    "wrong": {
+     "1": "Along the curve $f$ stays the same. The gradient points where $f$ grows.",
+     "2": "The origin plays no special part. Only the way $f$ changes nearby counts."
+    }
+   }
+  ]
+ },
+ "multivariable-optimization": {
+  "says": "This is how you find the highest and lowest values of a function of several variables, also when the inputs must obey a condition.",
+  "why": {
+   "gradient": "At a best point on the curve $g=c$, no part of $\\nabla f$ points along the curve, so $\\nabla f$ lies on the same line as $\\nabla g$.",
+   "curve-shape": "You use the idea that a smooth top has slope 0, now in every direction at once, and again you have to test whether a flat point really is a top or a bottom.",
+   "systems": "$\\nabla f=\\lambda\\nabla g$ together with $g=c$ is several equations in $x$, $y$ and $\\lambda$, and they have to hold at the same time."
+  },
+  "match": [
+   "lagrange multiplier",
+   "saddle point",
+   "extrema of functions of two variables",
+   "constrained optimization"
+  ],
+  "check": [
+   {
+    "q": "$x+y=10$. What is the largest value of $xy$?",
+    "choices": [
+     "$5$",
+     "$100$",
+     "$25$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\nabla f=\\lambda\\nabla g$ says $(y,x)=\\lambda(1,1)$, so $x=y=5$.",
+    "wrong": {
+     "0": "That is $x$ at the best point. The question asks for $xy$.",
+     "1": "You put in 10 for both. Then $x+y$ is 20."
+    }
+   },
+   {
+    "q": "What does $f(x,y)=x^2-y^2$ have at $(0,0)$?",
+    "choices": [
+     "A saddle point",
+     "A local maximum",
+     "A local minimum",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Along $x$ it climbs from 0, along $y$ it falls. Both slopes are 0, but it is no top and no bottom.",
+    "wrong": {
+     "1": "You looked along $y$ only. Along $x$ the values go above 0.",
+     "2": "You looked along $x$ only. Along $y$ the values go below 0."
+    }
+   }
+  ]
+ },
+ "double-integrals": {
+  "says": "A double integral adds a function over a region of the plane, and a triple integral adds it over a solid.",
+  "why": {
+   "partial-derivatives": "In the inner integral over $x$ the other letter $y$ holds still like a number, the same way of reading as in $\\frac{\\partial f}{\\partial x}$.",
+   "substitution": "$\\int_0^1\\int_0^x\\cos(x^2)\\,dy\\,dx$ leaves $\\int_0^1x\\cos(x^2)\\,dx$ after the inner step, and that is a substitution with $u=x^2$."
+  },
+  "match": [
+   "double integral",
+   "triple integral",
+   "iterated integral",
+   "order of integration",
+   "fubini"
+  ],
+  "check": [
+   {
+    "q": "What is $\\int_0^1\\int_0^xf\\,dy\\,dx$ with the order turned around?",
+    "choices": [
+     "$\\int_0^x\\int_0^1f\\,dx\\,dy$",
+     "$\\int_0^1\\int_0^yf\\,dx\\,dy$",
+     "$\\int_0^1\\int_y^1f\\,dx\\,dy$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The region is the triangle where $0\\le y\\le x\\le1$. For a fixed $y$, $x$ runs from $y$ to 1.",
+    "wrong": {
+     "0": "You only swapped the two integral signs. The outer ends have to be numbers, or the answer still contains a letter.",
+     "1": "That is the other triangle, where $x$ is less than $y$."
+    }
+   },
+   {
+    "q": "What does $\\iint_D1\\,dA$ give?",
+    "choices": [
+     "The length around $D$",
+     "The area of $D$",
+     "Always 1",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Each small piece counts with its own size, and together the pieces fill $D$.",
+    "wrong": {
+     "0": "The pieces fill the inside. The way around would be an integral along the edge.",
+     "2": "You kept the 1 and forgot $dA$. The 1 is the height, and it is multiplied by the size of each piece."
+    }
+   }
+  ]
+ },
+ "polar-integrals": {
+  "says": "Regions and solids that are round get simple limits when you describe them by distances and angles.",
+  "why": {
+   "double-integrals": "You still add a function times small pieces, but now circles and rays cut the pieces, so you have to ask again how large each piece is.",
+   "polar": "With $x=r\\cos\\theta$ and $y=r\\sin\\theta$ a disk of radius $a$ becomes just $0\\le r\\le a$ and $0\\le\\theta\\le2\\pi$."
+  },
+  "match": [
+   "cylindrical coordinates",
+   "spherical coordinates",
+   "integrals in polar",
+   "integral in polar",
+   "jacobian"
+  ],
+  "check": [
+   {
+    "q": "What is the small piece of area $dA$ in polar coordinates?",
+    "choices": [
+     "$r^2\\,dr\\,d\\theta$",
+     "$r\\,dr\\,d\\theta$",
+     "$dr\\,d\\theta$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The piece is $dr$ long and $r\\,d\\theta$ wide, because the same angle opens wider farther out.",
+    "wrong": {
+     "0": "That power of $r$ belongs to spherical coordinates, where a piece widens in two directions.",
+     "2": "You took $d\\theta$ as a width. It is an angle, and the width is $r\\,d\\theta$."
+    }
+   },
+   {
+    "q": "In spherical coordinates $\\phi$ is the angle measured down from the positive $z$ axis. Which shape is $\\phi=\\frac{\\pi}{4}$?",
+    "choices": [
+     "A cone",
+     "A sphere",
+     "A half plane",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "All points at that angle from the axis, at any distance and all the way around, form a cone.",
+    "wrong": {
+     "1": "That is a fixed distance from the center, such as $\\rho=2$.",
+     "2": "That is a fixed $\\theta$, one direction around the axis."
+    }
+   }
+  ]
+ },
+ "line-integrals": {
+  "says": "A line integral adds up a quantity along a path, such as the work a force does on something that moves.",
+  "why": {
+   "curves-in-space": "You write the path as $r(t)$, and its velocity $r'(t)$ turns the integral along the path into an ordinary one over $t$.",
+   "gradient": "If the field is a gradient, $F=\\nabla f$, the integral is $f$ at the end minus $f$ at the start, whatever the path between them."
+  },
+  "match": [
+   "line integral",
+   "conservative field",
+   "conservative vector field",
+   "work done by a force field"
+  ],
+  "check": [
+   {
+    "q": "$F=\\nabla f$, with $f(A)=2$ and $f(B)=9$. What is the line integral of $F$ from $A$ to $B$?",
+    "choices": [
+     "It depends on the path",
+     "$11$",
+     "$7$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each small step adds the change of $f$, and all the changes together are $9-2$.",
+    "wrong": {
+     "0": "That is so for most fields. For a gradient only the two ends count.",
+     "1": "You added the two values. The integral is how much $f$ changes."
+    }
+   },
+   {
+    "q": "A force is at a right angle to the path at every point. How much work does it do along the path?",
+    "choices": [
+     "None",
+     "A negative amount",
+     "Force times length",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Only the part of the force along the path counts, and here $F\\cdot r'(t)=0$.",
+    "wrong": {
+     "1": "That is for a force that points partly backward along the path.",
+     "2": "That is for a force pointing along the path."
+    }
+   }
+  ]
+ },
+ "greens": {
+  "says": "Green's theorem says that going once around a region gives the same as adding up the turning of the field inside it.",
+  "why": {
+   "line-integrals": "One side of the theorem is a line integral once around a closed curve, so you have to know what is added up along it, and that turning back changes its sign.",
+   "double-integrals": "The other side adds $\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}$ over the whole region inside, and that is a double integral."
+  },
+  "match": [
+   "green's theorem",
+   "greens theorem"
+  ],
+  "check": [
+   {
+    "q": "You go once around a region of area 5, counterclockwise. What is $\\oint-y\\,dx+x\\,dy$?",
+    "choices": [
+     "$5$",
+     "$0$",
+     "$10$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Here $P=-y$ and $Q=x$, so $\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}=1+1=2$, times the area.",
+    "wrong": {
+     "0": "You counted only one of the two parts. Each of them gives the area once.",
+     "1": "You took $1-1$. The slope of $-y$ is $-1$, and taking that away adds 1."
+    }
+   },
+   {
+    "q": "You cut the region into small squares and go around each one counterclockwise. Why does only the outer edge count in the end?",
+    "choices": [
+     "The field is zero on the inner edges",
+     "Each inner edge is walked both ways",
+     "The inner edges become very short",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Two neighbors share the edge and pass it in opposite directions, so the two parts cancel.",
+    "wrong": {
+     "0": "The field can be anything there. It is the two directions that cancel.",
+     "2": "Each one does, but there are more and more of them, so that alone doesn't make them vanish."
+    }
+   }
+  ]
+ },
+ "surface-integrals": {
+  "says": "A surface integral adds up a quantity over a curved surface, such as how much flows through it.",
+  "why": {
+   "double-integrals": "You describe the surface by two numbers $u$ and $v$, and the integral over it becomes a double integral over the flat region of those numbers.",
+   "curves-in-space": "If you hold $v$ still, $r(u,v)$ is a curve on the surface with velocity $r_u$. The velocities $r_u$ and $r_v$ are the two sides of a small patch."
+  },
+  "match": [
+   "surface integral",
+   "flux through a surface",
+   "parametric surface",
+   "flux integral"
+  ],
+  "check": [
+   {
+    "q": "The field is $(0,0,3)$ everywhere. How much of it flows through a flat, upright wall of area 4?",
+    "choices": [
+     "$3$",
+     "$0$",
+     "$12$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The field runs straight up, along the wall. Only the part that goes through the wall counts, $F\\cdot n=0$.",
+    "wrong": {
+     "0": "That is only the strength of the field. You need its direction and the area as well.",
+     "2": "That is for a flat floor, where the field goes straight through."
+    }
+   },
+   {
+    "q": "What is $|r_u\\times r_v|\\,du\\,dv$?",
+    "choices": [
+     "The area of a small patch",
+     "The length of a small curve",
+     "The volume under a small patch",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$r_u\\,du$ and $r_v\\,dv$ are the sides of a small parallelogram, and the length of the cross product is its area.",
+    "wrong": {
+     "1": "That is $|r_u|\\,du$, with one side only.",
+     "2": "Nothing here measures a height above some floor. Both sides lie on the surface."
+    }
+   }
+  ]
+ },
+ "stokes": {
+  "says": "Both theorems trade an integral over something for an integral over its boundary: a surface for its rim, a solid for its skin.",
+  "why": {
+   "greens": "Stokes' theorem is Green's theorem on a bent surface: small loops cancel along the edges they share, and only the rim is left.",
+   "surface-integrals": "In both theorems one side is the flow through a surface, so you have to choose which side of the surface counts as positive and use its normal vector."
+  },
+  "match": [
+   "stokes",
+   "divergence theorem",
+   "gauss's theorem",
+   "curl and divergence"
+  ],
+  "check": [
+   {
+    "q": "$F$ has divergence 3 everywhere. How much flows out through the skin of a solid with volume 2?",
+    "choices": [
+     "$3$",
+     "$0$",
+     "$6$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each unit of volume sends out 3, so 2 units send out $3\\cdot2$.",
+    "wrong": {
+     "0": "That is the outflow for each unit of volume. The solid has 2 of them.",
+     "1": "You let the outflow cancel. That happens if the divergence is 0, or for the flow of a curl."
+    }
+   },
+   {
+    "q": "A flat disk and a dome have the same rim. How do the flows of $\\operatorname{curl}F$ through them compare, both counted upward?",
+    "choices": [
+     "They are equal",
+     "More goes through the dome",
+     "They are opposite",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "By Stokes' theorem each one is the line integral around the rim, and the rim is the same.",
+    "wrong": {
+     "1": "The dome has more area, but it is tilted. Only the rim decides.",
+     "2": "That is so if one is counted upward and the other downward."
+    }
+   }
+  ]
+ }
+}

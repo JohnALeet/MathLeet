@@ -10,7 +10,7 @@ run: build
 $(COMMANDS): build
 	@app/run.sh "/$@"
 
-build: bin/deskshot bin/Listen.app/Contents/MacOS/Listen bin/Facet.app/Contents/MacOS/Facet
+build: bin/deskshot bin/Listen.app/Contents/MacOS/Listen bin/Facet.app/Contents/MacOS/Facet bin/cardpress
 
 bin/deskshot: $(wildcard camera/*.swift) camera/Info.plist
 	@mkdir -p bin
@@ -30,6 +30,11 @@ bin/Facet.app/Contents/MacOS/Facet: $(wildcard facet/window/*.swift) facet/windo
 	@cp facet/window/Info.plist bin/Facet.app/Contents/Info.plist
 	@swiftc -O facet/window/*.swift -o $@
 	@codesign --force --sign - bin/Facet.app 2>/dev/null
+
+bin/cardpress: cards/press.swift
+	@mkdir -p bin
+	@echo "Building the card printer..."
+	@swiftc -O cards/press.swift -o $@
 
 # MathLeet in the Dock and in Spotlight. APPS=FOLDER puts it somewhere else.
 APPS ?= $(HOME)/Applications

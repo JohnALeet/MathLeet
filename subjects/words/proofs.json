@@ -1,0 +1,484 @@
+{
+ "logic": {
+  "says": "Sentences that are either true or false, and the exact rules for joining them with and, or, not and if.",
+  "why": {
+   "numbers": "The sentences you practice on are about numbers, such as “6 is even and 6 is greater than 10”, and you must be able to say of each part whether it is true."
+  },
+  "match": [
+   "truth table",
+   "propositional logic",
+   "logical equivalence",
+   "logical implication"
+  ],
+  "check": [
+   {
+    "q": "In which case is “if $P$ then $Q$” false?",
+    "choices": [
+     "$P$ is false and $Q$ is false",
+     "$P$ is true and $Q$ is false",
+     "$P$ is false and $Q$ is true",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The sentence promises $Q$ whenever $P$ holds. Only $P$ without $Q$ breaks that promise.",
+    "wrong": {
+     "0": "Thought that a false start makes the whole sentence false. It makes it true.",
+     "2": "Took “if” to work in both directions. When $P$ is false, nothing was promised."
+    }
+   },
+   {
+    "q": "Which one means the same as “not ($P$ and $Q$)”?",
+    "choices": [
+     "(not $P$) or $Q$",
+     "(not $P$) and (not $Q$)",
+     "(not $P$) or (not $Q$)",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "“Both are true” fails as soon as one of them is false, so the “and” turns into an “or”.",
+    "wrong": {
+     "0": "Moved the “not” onto $P$ only. This one means “if $P$ then $Q$”.",
+     "1": "Moved the “not” inside but left the “and” as it was. This one says that both fail."
+    }
+   }
+  ]
+ },
+ "quantifiers": {
+  "says": "How to say exactly whether something holds for every object or for at least one, and what it takes to prove each.",
+  "why": {
+   "logic": "To deny “for all $x$, $P(x)$” you turn it into “there is an $x$ with not $P(x)$”, and the rules of logic tell you what not $P(x)$ says."
+  },
+  "match": [
+   "quantifier",
+   "for all and there exists",
+   "negating a quantified statement"
+  ],
+  "check": [
+   {
+    "q": "What is the exact opposite of “every door is locked”?",
+    "choices": [
+     "At least one door is not locked",
+     "Most of the doors are not locked",
+     "None of the doors is locked",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "“Every” fails as soon as there is one exception, so its opposite is “there is one that is not”.",
+    "wrong": {
+     "1": "Asked for too many. One open door is already enough to make the sentence false.",
+     "2": "Went to the other extreme. The sentence also fails when only some doors are open."
+    }
+   },
+   {
+    "q": "Let $x$ and $y$ be real numbers. Which statement is true?",
+    "choices": [
+     "There is a $y$ such that for every $x$, $y>x$",
+     "For every $x$ there is a $y$ with $y>x$",
+     "For every $x$ and every $y$, $y>x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "When $x$ comes first, $y$ may depend on it, and $y=x+1$ works every time.",
+    "wrong": {
+     "0": "Swapped the order. This one asks for a single $y$ that is larger than all numbers.",
+     "2": "Read “there is” as “for every”. Try $x=2$ and $y=1$."
+    }
+   }
+  ]
+ },
+ "direct-proof": {
+  "says": "You start from what is given, unpack its definitions, and reason forward until you reach the claim.",
+  "why": {
+   "logic": "You prove “if $P$ then $Q$” by assuming $P$, because the only way that sentence can be false is $P$ true and $Q$ false.",
+   "factoring": "To show that a result is even you factor out a 2, as in $4k^2+4k=2(2k^2+2k)$."
+  },
+  "match": [
+   "direct proof",
+   "even and odd proof"
+  ],
+  "check": [
+   {
+    "q": "You want to prove: if an integer $n$ is odd, then $n^2$ is odd. What is a correct first line?",
+    "choices": [
+     "Let $n=2k+1$ for some integer $k$",
+     "Let $n^2=2k+1$ for some integer $k$",
+     "Let $n=3$, so that $n^2=9$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "You assume the “if” part and write down what the word odd means for $n$.",
+    "wrong": {
+     "1": "Started from the claim. $n^2$ being odd is what you have to reach.",
+     "2": "Used one example. It shows that the claim can be true, not that it always is."
+    }
+   },
+   {
+    "q": "Somebody proves that the sum of two even numbers is even: “Let $a=2k$ and $b=2k$. Then $a+b=4k$, which is even.” What about this proof?",
+    "choices": [
+     "It covers every pair of even numbers",
+     "It should start from $a+b=2k$",
+     "It only covers the case $a=b$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Two different even numbers need two letters: $a=2k$ and $b=2m$, so $a+b=2(k+m)$.",
+    "wrong": {
+     "0": "Missed that the same letter $k$ stands for the same number both times.",
+     "1": "Wanted to start from the claim. That $a+b$ is even is what has to be shown."
+    }
+   }
+  ]
+ },
+ "contrapositive": {
+  "says": "Two ways to prove something by starting from the opposite of the conclusion.",
+  "why": {
+   "direct-proof": "After the new start, each one is a direct proof: from not $Q$ you reason forward to not $P$, or from $P$ and not $Q$ to something impossible."
+  },
+  "match": [
+   "contrapositive",
+   "proof by contradiction"
+  ],
+  "check": [
+   {
+    "q": "Let $n$ be an integer. What is the contrapositive of “if $n^2$ is even, then $n$ is even”?",
+    "choices": [
+     "If $n^2$ is odd, then $n$ is odd",
+     "If $n$ is odd, then $n^2$ is odd",
+     "If $n$ is even, then $n^2$ is even",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Deny both parts and swap them. Only that version always says the same as the original.",
+    "wrong": {
+     "0": "Denied both parts without swapping them. That is the inverse, a different claim.",
+     "2": "Swapped the two parts without denying them. That is the converse, a different claim."
+    }
+   },
+   {
+    "q": "You prove by contradiction that there is no largest integer. What do you assume?",
+    "choices": [
+     "There is a largest integer $N$",
+     "For every integer $N$, $N+1$ is larger",
+     "There is no largest integer $N$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "You assume the opposite of the claim. Then $N+1$ is an integer larger than $N$, which is impossible.",
+    "wrong": {
+     "1": "This is the fact that you use later to reach the contradiction, not the assumption.",
+     "2": "Assumed the claim itself, so there is nothing left to contradict."
+    }
+   }
+  ]
+ },
+ "sets": {
+  "says": "Collections of objects, and how to prove that one is inside another or that two are the same.",
+  "why": {
+   "logic": "Union is “or”, intersection is “and”, and $A\\subseteq B$ is “if $x$ is in $A$ then $x$ is in $B$”, so each set proof is a logic proof about one $x$."
+  },
+  "match": [
+   "set proof",
+   "subset proof",
+   "set identities",
+   "union and intersection"
+  ],
+  "check": [
+   {
+    "q": "How do you prove $A\\subseteq B$?",
+    "choices": [
+     "Find some $x$ that is in $A$ and also in $B$",
+     "Take any $x$ in $B$ and show that it is in $A$",
+     "Take any $x$ in $A$ and show that it is in $B$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$A\\subseteq B$ says something about every element of $A$, so you follow one that could be any of them.",
+    "wrong": {
+     "0": "Showed only that the sets overlap. Every element of $A$ has to be in $B$.",
+     "1": "Turned it around. This proves $B\\subseteq A$."
+    }
+   },
+   {
+    "q": "$X\\setminus Y$ means the elements of $X$ that are not in $Y$. Which set always equals $A\\setminus(B\\cup C)$?",
+    "choices": [
+     "$(A\\setminus B)\\cap(A\\setminus C)$",
+     "$(A\\setminus B)\\cup C$",
+     "$(A\\setminus B)\\cup(A\\setminus C)$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Not in “$B$ or $C$” means not in $B$ and not in $C$, and “and” is the intersection.",
+    "wrong": {
+     "1": "Took away $B$ only and then put $C$ back in.",
+     "2": "Kept the union. An element of $A$ that is in $B$ but not in $C$ would get in."
+    }
+   }
+  ]
+ },
+ "induction": {
+  "says": "To prove a claim for every whole number from some point on, prove the first case and prove that each case gives you the next.",
+  "why": {
+   "direct-proof": "The step is a direct proof of “if the claim holds for $k$, then it holds for $k+1$”.",
+   "sequences": "Many claims are about running totals, and the step works because the total up to $k+1$ is the total up to $k$ plus one more term."
+  },
+  "match": [
+   "proof by induction",
+   "mathematical induction",
+   "induction step"
+  ],
+  "check": [
+   {
+    "q": "You assume $1+2+\\dots+k=\\frac{k(k+1)}{2}$. What do you do next to reach the case $k+1$?",
+    "choices": [
+     "Check the cases $k=1$, $2$ and $3$",
+     "Put $k+1$ for $k$ on both sides",
+     "Add $k+1$ to both sides and simplify",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The left side becomes the next sum, and $\\frac{k(k+1)}{2}+k+1=\\frac{(k+1)(k+2)}{2}$ is the claim for $k+1$.",
+    "wrong": {
+     "0": "Checked more examples. They don't link one case to the next.",
+     "1": "Wrote down the case that you still have to prove, as if you had it."
+    }
+   },
+   {
+    "q": "Take the claim “$n=n+1$ for every $n\\ge1$”. If $k=k+1$, then adding 1 gives $k+1=k+2$. Why doesn't this prove the claim?",
+    "choices": [
+     "The step only covers one single value of $k$",
+     "No first case is true, so the chain never starts",
+     "The step is wrong, since adding 1 breaks an equation",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The step only says “if one case holds, so does the next”. Without a true first case it gives you nothing.",
+    "wrong": {
+     "0": "Took $k$ for one fixed number. It stands for any number from 1 on.",
+     "2": "Doubted a correct step. Adding the same number to both sides is always allowed."
+    }
+   }
+  ]
+ },
+ "strong-induction": {
+  "says": "Induction where you may use all the earlier cases, not only the one just before.",
+  "why": {
+   "induction": "It has the same shape, but in the step you assume the claim for every number up to $k$, where ordinary induction gives you only $k$ itself."
+  },
+  "match": [
+   "strong induction",
+   "complete induction"
+  ],
+  "check": [
+   {
+    "q": "You prove that every integer $n\\ge2$ is a prime or a product of primes. Say $n=ab$, with $a$ and $b$ between 1 and $n$. What do you use now?",
+    "choices": [
+     "The claim for $n-1$ only",
+     "The claim for $n+1$ only",
+     "The claim for $a$ and for $b$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Both $a$ and $b$ are smaller than $n$, but you can't say how much smaller, so you need all earlier cases.",
+    "wrong": {
+     "0": "Used the case just before. Knowing the factors of $n-1$ says nothing about those of $n$.",
+     "1": "Used a later case. Only the smaller ones are known at this point."
+    }
+   },
+   {
+    "q": "You prove that every amount from 8 cents up can be paid with 3-cent and 5-cent stamps. The step gets $n$ from $n-3$ by adding a 3-cent stamp. Which cases must you check by hand?",
+    "choices": [
+     "8 and 9",
+     "8, 9 and 10",
+     "Only 8",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The step goes back 3, so it first works for $n=11$. The three amounts before that need their own check.",
+    "wrong": {
+     "0": "Stopped one short. 10 would need the case 7, which isn't part of the claim.",
+     "2": "Counted as in ordinary induction. From 8 alone the step reaches 11, 14, 17 and misses the rest."
+    }
+   }
+  ]
+ },
+ "relations": {
+  "says": "A way to say that objects count as the same for your purpose, which sorts them all into separate groups.",
+  "why": {
+   "sets": "A relation on a set is a set of pairs, and an equivalence relation cuts the set into subsets that don't overlap and leave nothing out.",
+   "quantifiers": "Reflexive, symmetric and transitive all begin with “for all”, so you prove them for any elements, and one counterexample breaks them."
+  },
+  "match": [
+   "equivalence relation",
+   "equivalence class",
+   "reflexive, symmetric"
+  ],
+  "check": [
+   {
+    "q": "Which of these is an equivalence relation on the integers?",
+    "choices": [
+     "$a-b$ is even",
+     "$|a-b|\\le1$",
+     "$a\\le b$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "It holds for $a$ and $a$, it works both ways, and two even differences add up to an even one.",
+    "wrong": {
+     "1": "Overlooked transitivity. 1 goes with 2 and 2 goes with 3, but 1 doesn't go with 3.",
+     "2": "Overlooked symmetry. $1\\le2$ holds, and $2\\le1$ doesn't."
+    }
+   },
+   {
+    "q": "Call two integers related when their difference is divisible by 3. How many classes are there?",
+    "choices": [
+     "2",
+     "Infinitely many",
+     "3",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "There is one class for each remainder 0, 1 and 2, and every integer is in exactly one of them.",
+    "wrong": {
+     "0": "Counted remainders 1 and 2 and left out the multiples of 3.",
+     "1": "Mixed up the size of a class with the number of classes. Each class is infinite."
+    }
+   }
+  ]
+ },
+ "function-proofs": {
+  "says": "How to prove that a function never gives the same output twice, that it reaches every output, or both.",
+  "why": {
+   "sets": "Onto is a claim that two sets are equal: the set of values $f$ takes and the whole target set.",
+   "functions": "A function gives each input exactly one output, and here you ask the reverse question: how many inputs does each output come from?",
+   "quantifiers": "Onto says “for every $y$ there is an $x$ with $f(x)=y$”, and that order tells you to take any $y$ first and then find its $x$."
+  },
+  "match": [
+   "injective",
+   "surjective",
+   "one-to-one and onto",
+   "bijection"
+  ],
+  "check": [
+   {
+    "q": "Let $f$ go from the integers to the integers, with $f(n)=2n$. What is true?",
+    "choices": [
+     "It is onto but not one-to-one",
+     "It is one-to-one but not onto",
+     "It is one-to-one and also onto",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "If $2a=2b$ then $a=b$, but no integer $n$ gives $2n=1$.",
+    "wrong": {
+     "0": "Swapped the two words. One-to-one is about never repeating an output.",
+     "2": "Solved $2n=y$ with $n=\\frac y2$ and didn't notice that this need not be an integer."
+    }
+   },
+   {
+    "q": "How does a proof that $f$ is one-to-one usually go?",
+    "choices": [
+     "Take any $y$ and find $x$ with $f(x)=y$",
+     "Assume $a=b$ and show $f(a)=f(b)$",
+     "Assume $f(a)=f(b)$ and show $a=b$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "One-to-one means that equal outputs can only come from equal inputs.",
+    "wrong": {
+     "0": "This is the proof for onto.",
+     "1": "Turned it around. This holds for every function and proves nothing."
+    }
+   }
+  ]
+ },
+ "epsilon-delta": {
+  "says": "The exact meaning of a limit: however close you want $f(x)$ to be, there is a distance for $x$ that guarantees it.",
+  "why": {
+   "quantifiers": "The definition reads “for every $\\varepsilon$ there is a $\\delta$”, so $\\varepsilon$ is given to you, and the $\\delta$ you choose may depend on it.",
+   "inequalities": "You work from $|f(x)-L|<\\varepsilon$ back to a bound on $|x-a|$, and that bound is your $\\delta$.",
+   "limits": "A limit says that $f(x)$ gets close to $L$ when $x$ gets close to $a$. Here $\\varepsilon$ measures the first closeness and $\\delta$ the second."
+  },
+  "match": [
+   "epsilon-delta",
+   "epsilon delta",
+   "formal definition of a limit"
+  ],
+  "check": [
+   {
+    "q": "For $\\lim_{x\\to2}(3x+1)=7$ and $\\varepsilon=0.3$, what is the largest $\\delta$ that works?",
+    "choices": [
+     "$0.9$",
+     "$0.3$",
+     "$0.1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$|3x+1-7|=3|x-2|$, and this stays below $0.3$ exactly when $|x-2|<0.1$.",
+    "wrong": {
+     "0": "Multiplied by 3 where you have to divide.",
+     "1": "Took $\\delta=\\varepsilon$. The slope 3 makes the error in $f(x)$ three times as large."
+    }
+   },
+   {
+    "q": "The definition asks for $0<|x-a|<\\delta$. What is the part $0<|x-a|$ there for?",
+    "choices": [
+     "It leaves out $x=a$",
+     "It makes $x$ larger than $a$",
+     "It makes $\\delta$ positive",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "A limit is about what happens near $a$. The value at $a$ may be different or missing.",
+    "wrong": {
+     "1": "Forgot the absolute value. $x$ may be on either side of $a$.",
+     "2": "That is a separate condition, $\\delta>0$. This part is about $x$."
+    }
+   }
+  ]
+ },
+ "infinite-sets": {
+  "says": "How to compare the sizes of infinite sets, and why some infinities are larger than others.",
+  "why": {
+   "function-proofs": "Two sets have the same size when there is a bijection between them, and for infinite sets this is the definition of “same size”.",
+   "contrapositive": "Cantor assumes that a list contains every real number and builds one that isn't on it. That contradiction shows that no such list exists."
+  },
+  "match": [
+   "countable",
+   "uncountable",
+   "cantor's diagonal",
+   "cardinality"
+  ],
+  "check": [
+   {
+    "q": "Which set is larger than the set of natural numbers?",
+    "choices": [
+     "The integers, positive and negative",
+     "The real numbers between 0 and 1",
+     "The fractions, positive and negative",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Every list of real numbers between 0 and 1 misses some, so they can't be paired with the natural numbers.",
+    "wrong": {
+     "0": "Expected twice as many. The list $0,1,-1,2,-2,\\dots$ reaches them all.",
+     "2": "There are infinitely many between any two whole numbers, but they still fit in one list."
+    }
+   },
+   {
+    "q": "In Cantor's diagonal argument you build a new number from a list. How do you know that it isn't the 50th number on the list?",
+    "choices": [
+     "Its 50th digit is different",
+     "All of its digits are different",
+     "It is larger than the first 50",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Digit $n$ of the new number is chosen to differ from digit $n$ of number $n$, so it can't be any number on the list.",
+    "wrong": {
+     "1": "Asked for more than you need. One digit is enough, as long as you avoid double spellings like $0.4999\\dots=0.5$.",
+     "2": "Thought in sizes. The new number can lie anywhere between 0 and 1."
+    }
+   }
+  ]
+ }
+}

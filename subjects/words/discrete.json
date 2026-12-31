@@ -1,0 +1,531 @@
+{
+ "counting": {
+  "says": "How to find the number of possibilities without listing them all.",
+  "why": {
+   "numbers": "The answers are products and quotients such as $\\frac{5!}{3!}$, and you cancel them like any other fraction.",
+   "sets": "A combination is a subset. A set has no order, so the $k!$ orders of the same $k$ things count once, and you divide by $k!$."
+  },
+  "match": [
+   "permutations and combinations",
+   "counting combinations",
+   "counting permutations",
+   "counting principle"
+  ],
+  "check": [
+   {
+    "q": "Five people are in a club. In how many ways can they fill the three posts of president, secretary and treasurer with three different people?",
+    "choices": [
+     "10",
+     "125",
+     "60",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "5 choices for the first post, 4 for the second and 3 for the third: $5\\cdot4\\cdot3=60$.",
+    "wrong": {
+     "0": "Divided by $3!$. The posts are different, so who gets which one matters.",
+     "1": "Used $5^3$, which lets one person hold several posts."
+    }
+   },
+   {
+    "q": "How many different pairs can you choose from 6 people?",
+    "choices": [
+     "36",
+     "15",
+     "30",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$6\\cdot5=30$ choices in order, and each pair shows up twice.",
+    "wrong": {
+     "0": "Used $6\\cdot6$, which also pairs people with themselves.",
+     "2": "Counted Ann with Ben and Ben with Ann as two pairs."
+    }
+   }
+  ]
+ },
+ "binomial": {
+  "says": "What you get when you multiply out $(a+b)^n$, without doing it bracket by bracket.",
+  "why": {
+   "counting": "The number in front of $a^{n-k}b^k$ is $\\binom nk$ because you choose which $k$ of the $n$ brackets give a $b$.",
+   "factoring": "Expanding $(a+b)^n$ means taking one term from each bracket and adding all the products, the same as for $(a+b)(a+b)$."
+  },
+  "match": [
+   "binomial theorem",
+   "binomial expansion",
+   "pascal's triangle",
+   "binomial coefficient"
+  ],
+  "check": [
+   {
+    "q": "What is the coefficient of $x^2$ in $(1+x)^5$?",
+    "choices": [
+     "5",
+     "10",
+     "20",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "You choose the 2 brackets out of 5 that give an $x$: $\\binom52=10$.",
+    "wrong": {
+     "0": "Chose only one bracket. That gives the coefficient of $x$.",
+     "2": "Counted the two brackets in order. Choosing brackets 1 and 3 is the same as 3 and 1."
+    }
+   },
+   {
+    "q": "What is the coefficient of $x$ in $(x+3)^4$?",
+    "choices": [
+     "12",
+     "4",
+     "108",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "One of 4 brackets gives $x$ and the other three give 3: $4\\cdot3^3=108$.",
+    "wrong": {
+     "0": "Multiplied $4\\cdot3$. The 3 comes from three brackets, so it has to be cubed.",
+     "1": "Counted the ways and forgot the factors 3 altogether."
+    }
+   }
+  ]
+ },
+ "pigeonhole": {
+  "says": "If there are more objects than boxes, some box holds at least two, and this simple fact proves surprising things.",
+  "why": {
+   "counting": "You have to count the objects and the boxes, since everything rests on the first number being larger.",
+   "contrapositive": "The reason is a contradiction: if every box held at most one object, there would be no more objects than boxes."
+  },
+  "match": [
+   "pigeonhole"
+  ],
+  "check": [
+   {
+    "q": "A drawer holds many socks in each of 4 colors. What is the smallest number you must take out in the dark to be sure of two of the same color?",
+    "choices": [
+     "5",
+     "4",
+     "8",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The 4 colors are the boxes. The fifth sock must go into a box that already has one.",
+    "wrong": {
+     "1": "Forgot the unlucky case. Four socks can be of four different colors.",
+     "2": "Counted two socks for each color. You need one pair, of any color."
+    }
+   },
+   {
+    "q": "There are 25 people in a room. What is the largest number that you can be sure share a birth month?",
+    "choices": [
+     "2",
+     "13",
+     "3",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "If no month had more than 2, there would be at most 24 people. So some month has at least 3, and an even spread has no more.",
+    "wrong": {
+     "0": "Rounded $25\\div12$ down. With 2 in each month you only place 24 people.",
+     "1": "Took $25-12$. The people left over don't all have to fall in the same month."
+    }
+   }
+  ]
+ },
+ "inclusion-exclusion": {
+  "says": "How to count things that belong to at least one of several groups when the groups overlap.",
+  "why": {
+   "counting": "You start by counting each group alone and adding, and then correct for everything that was counted more than once.",
+   "sets": "What gets counted twice in $|A|+|B|$ is exactly the intersection $A\\cap B$, so its size is what you subtract."
+  },
+  "match": [
+   "inclusion-exclusion",
+   "inclusion exclusion",
+   "inclusion and exclusion"
+  ],
+  "check": [
+   {
+    "q": "Of 30 students, 18 play soccer, 15 play tennis and 7 play both. How many play neither?",
+    "choices": [
+     "4",
+     "11",
+     "3",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$18+15-7=26$ play at least one, and $30-26=4$.",
+    "wrong": {
+     "1": "Subtracted the 7 twice. The students who play both still have to be counted once.",
+     "2": "Compared $18+15=33$ with 30 and never took the overlap away."
+    }
+   },
+   {
+    "q": "For three sets, $|A\\cap B\\cap C|$ is added at the end of the formula. Why? Think of an element that is in all three.",
+    "choices": [
+     "So far it was added 1 time and subtracted 3 times",
+     "So far it was added 3 times and subtracted 3 times",
+     "So far it was added 3 times and subtracted 2 times",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "That leaves it counted 0 times, and it should count once, so you add it back.",
+    "wrong": {
+     "0": "Counted it once at the start. It is in $A$, in $B$ and in $C$, so it was added three times.",
+     "2": "Missed one of the three pairs $A\\cap B$, $A\\cap C$, $B\\cap C$."
+    }
+   }
+  ]
+ },
+ "probability": {
+  "says": "How likely something is when you can count all the things that could happen.",
+  "why": {
+   "counting": "When all outcomes are equally likely, a probability is one count divided by another: the outcomes you want over all outcomes."
+  },
+  "match": [
+   "discrete probability",
+   "conditional probability",
+   "probability of dice",
+   "drawing without replacement"
+  ],
+  "check": [
+   {
+    "q": "You roll two fair dice. What is the probability that the sum is 7?",
+    "choices": [
+     "$\\frac1{12}$",
+     "$\\frac16$",
+     "$\\frac1{11}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "6 of the 36 equally likely outcomes add up to 7, one for each value of the first die.",
+    "wrong": {
+     "0": "Counted 1 and 6 as the same as 6 and 1. They are two of the 36 outcomes.",
+     "2": "Treated the 11 possible sums as equally likely. 7 comes up in more ways than 2."
+    }
+   },
+   {
+    "q": "A bag holds 3 red and 2 blue balls. You draw two, without putting the first one back. What is the probability that both are red?",
+    "choices": [
+     "$\\frac3{10}$",
+     "$\\frac9{25}$",
+     "$\\frac12$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac35\\cdot\\frac24=\\frac3{10}$.",
+    "wrong": {
+     "1": "Put the first ball back. After a red one, only 2 red balls out of 4 are left.",
+     "2": "Used only the second draw, $\\frac24$, and forgot that the first must be red too."
+    }
+   }
+  ]
+ },
+ "recurrences": {
+  "says": "A rule that gives each term from the ones before it, and how to find a formula that jumps straight to term $n$.",
+  "why": {
+   "sequences": "A recurrence defines a sequence by its step, as $a_n=2a_{n-1}$ does for a geometric sequence, and you look for the formula of term $n$.",
+   "induction": "Once you have guessed a formula, induction proves it, and the recurrence is what carries you from one term to the next."
+  },
+  "match": [
+   "recurrence",
+   "recursive formula"
+  ],
+  "check": [
+   {
+    "q": "Let $a_1=1$ and $a_n=2a_{n-1}+1$. Which formula gives every term?",
+    "choices": [
+     "$a_n=2^{n-1}$",
+     "$a_n=2n-1$",
+     "$a_n=2^n-1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The terms are 1, 3, 7, 15, each one less than a power of 2, and $2(2^{n-1}-1)+1=2^n-1$.",
+    "wrong": {
+     "0": "Used the doubling and lost the $+1$.",
+     "1": "Matched the first two terms only. The third term is 7, and this gives 5."
+    }
+   },
+   {
+    "q": "You climb a staircase by 1 or 2 steps at a time. Let $a_n$ be the number of ways to climb $n$ steps. Which rule holds for every $n\\ge3$?",
+    "choices": [
+     "$a_n=a_{n-1}+a_{n-2}$",
+     "$a_n=a_{n-1}+2$",
+     "$a_n=2\\,a_{n-1}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Your last move came from step $n-1$ or from step $n-2$, and these two cases don't overlap.",
+    "wrong": {
+     "1": "Added the size of a move to a number of ways.",
+     "2": "Counted two choices each time, but a move of 2 doesn't start from step $n-1$."
+    }
+   }
+  ]
+ },
+ "divisibility": {
+  "says": "When one whole number goes into another without remainder, and how all whole numbers are built from primes.",
+  "why": {
+   "direct-proof": "$a\\mid b$ means that $b=ak$ for some integer $k$, and facts about divisibility are proved directly from that equation."
+  },
+  "match": [
+   "divisibility",
+   "prime factorization",
+   "trial division"
+  ],
+  "check": [
+   {
+    "q": "Let $a$, $b$ and $c$ be positive integers with $a\\mid b$ and $a\\mid c$. ($a\\mid b$ means that $a$ divides $b$.) What must be true?",
+    "choices": [
+     "$b\\mid c$",
+     "$a^2\\mid b+c$",
+     "$a\\mid b-c$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$b=ak$ and $c=am$, so $b-c=a(k-m)$.",
+    "wrong": {
+     "0": "Two multiples of the same number need not divide each other, like 4 and 6.",
+     "1": "Multiplied the two divisors. $a$ comes out of the sum only once."
+    }
+   },
+   {
+    "q": "You test whether 97 is prime by dividing by primes. Which list is long enough and no longer than needed?",
+    "choices": [
+     "All primes up to 48",
+     "2, 3, 5, 7",
+     "2, 3, 5",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "If $97=ab$, one factor is at most $\\sqrt{97}<10$, and the primes below 10 are these four.",
+    "wrong": {
+     "0": "Went up to half of 97. A factor above $\\sqrt{97}$ always comes with one below it.",
+     "2": "Stopped too early. $7\\cdot7=49$ is below 97, so 7 could still be the smallest factor."
+    }
+   }
+  ]
+ },
+ "euclid": {
+  "says": "A fast way to find the greatest common divisor of two numbers by dividing again and again, without factoring.",
+  "why": {
+   "divisibility": "A number that divides $a$ and $b$ also divides the remainder $a-qb$, and the other way around, so passing to the remainder keeps the greatest common divisor."
+  },
+  "match": [
+   "euclidean algorithm",
+   "greatest common divisor",
+   "bezout",
+   "bézout"
+  ],
+  "check": [
+   {
+    "q": "What is the greatest common divisor of 84 and 30?",
+    "choices": [
+     "420",
+     "24",
+     "6",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$84=2\\cdot30+24$, $30=1\\cdot24+6$, $24=4\\cdot6+0$. The last remainder that isn't 0 is 6.",
+    "wrong": {
+     "0": "Gave the least common multiple.",
+     "1": "Stopped at the first remainder. You go on until the remainder is 0."
+    }
+   },
+   {
+    "q": "The Euclidean algorithm gives you $1=3\\cdot7-2\\cdot10$. What does this prove?",
+    "choices": [
+     "7 and 10 have no common divisor above 1",
+     "7 and 10 are both prime numbers",
+     "7 is a divisor of $2\\cdot10$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "A common divisor of 7 and 10 would divide the right side, so it would divide 1.",
+    "wrong": {
+     "1": "Mixed up “no common factor” with “prime”. 10 is $2\\cdot5$.",
+     "2": "$2\\cdot10=20$ is one less than $3\\cdot7$, so 7 doesn't divide it."
+    }
+   }
+  ]
+ },
+ "modular": {
+  "says": "Arithmetic where only the remainder counts, like hours on a clock.",
+  "why": {
+   "divisibility": "$a\\equiv b\\pmod n$ means exactly that $n$ divides $a-b$.",
+   "relations": "Congruence mod $n$ is an equivalence relation, so the integers fall into $n$ classes, one for each remainder, and you calculate with the classes.",
+   "euclid": "Dividing by 3 mod 7 means multiplying by the number that undoes 3. The Euclidean algorithm finds it: $3\\cdot5=15\\equiv1$."
+  },
+  "match": [
+   "modular arithmetic",
+   "congruence mod",
+   "chinese remainder theorem",
+   "remainder mod"
+  ],
+  "check": [
+   {
+    "q": "What is the remainder of $-8$ mod 5? Remainders go from 0 to 4.",
+    "choices": [
+     "3",
+     "2",
+     "$-3$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$-8=(-2)\\cdot5+2$.",
+    "wrong": {
+     "0": "Took the remainder of 8 and ignored the minus sign.",
+     "2": "Kept the minus sign. Add 5 once more to get between 0 and 4."
+    }
+   },
+   {
+    "q": "You know that $2a\\equiv2b\\pmod6$. What can you be sure of?",
+    "choices": [
+     "$a\\equiv b\\pmod6$",
+     "$a=b$",
+     "$a\\equiv b\\pmod3$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "6 divides $2(a-b)$, so 3 divides $a-b$. Since 2 goes into 6, you lose that factor in the modulus.",
+    "wrong": {
+     "0": "Canceled the 2 as in an ordinary equation. $2\\cdot1\\equiv2\\cdot4\\pmod6$, and 1 and 4 differ mod 6.",
+     "1": "Read $\\equiv$ as $=$. Different numbers can have the same remainder."
+    }
+   }
+  ]
+ },
+ "graphs": {
+  "says": "Points joined by lines, used to study networks where only who is connected to whom matters.",
+  "why": {
+   "sets": "A graph is two sets: a set of points, and a set of pairs of those points, which are the edges.",
+   "counting": "Adding up all degrees counts every edge twice, once at each end, so the sum is twice the number of edges."
+  },
+  "match": [
+   "graph theory",
+   "handshake lemma",
+   "euler path",
+   "degree of a vertex"
+  ],
+  "check": [
+   {
+    "q": "A graph has 6 points, and each one has exactly 3 edges to other points. How many edges does the graph have?",
+    "choices": [
+     "9",
+     "18",
+     "15",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$6\\cdot3=18$ counts each edge twice, so there are 9.",
+    "wrong": {
+     "1": "Counted every edge at both of its ends.",
+     "2": "Joined every point to every other. Then each would have 5 edges."
+    }
+   },
+   {
+    "q": "Five people each want to shake hands with exactly three of the others. Is this possible?",
+    "choices": [
+     "No, each must shake hands with all four",
+     "Yes, each has four others to choose from",
+     "No, the count of hands would be odd",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Each handshake uses two hands, so the total is even, but $5\\cdot3=15$ is odd.",
+    "wrong": {
+     "0": "Assumed that everyone shakes hands with everyone.",
+     "1": "Checked one person at a time. The handshakes have to fit together for all five."
+    }
+   }
+  ]
+ },
+ "trees": {
+  "says": "Networks where there is exactly one way to get from any point to any other.",
+  "why": {
+   "graphs": "A tree is a graph that is connected and has no cycles.",
+   "induction": "Cut an end point off a tree with $n$ points and a tree with $n-1$ points is left. So induction shows that it has $n-1$ edges."
+  },
+  "match": [
+   "spanning tree",
+   "binary tree",
+   "rooted tree"
+  ],
+  "check": [
+   {
+    "q": "A tree has 10 points. How many edges does it have?",
+    "choices": [
+     "9",
+     "10",
+     "45",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Start from one point. Each of the other 9 points brings exactly one edge with it.",
+    "wrong": {
+     "1": "Counted one edge for each point. With that many edges there is a cycle.",
+     "2": "Joined every pair of points, $\\binom{10}2$. That graph is full of cycles."
+    }
+   },
+   {
+    "q": "In a tree, you add an edge between two points that weren't joined. What do you get?",
+    "choices": [
+     "A graph with at least two cycles",
+     "A graph with exactly one cycle",
+     "A tree with one more edge",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The two points already had exactly one route between them, and the new edge closes it.",
+    "wrong": {
+     "0": "Counted the cycle once for each direction. Both directions run around the same cycle.",
+     "2": "Forgot that a tree on the same points can't have more edges."
+    }
+   }
+  ]
+ },
+ "boolean": {
+  "says": "Algebra with only 0 and 1, which is how computers decide things with circuits.",
+  "why": {
+   "logic": "1 stands for true and 0 for false, and the gates AND, OR and NOT are the truth tables of those three words."
+  },
+  "match": [
+   "boolean algebra",
+   "logic gate",
+   "logic circuit",
+   "karnaugh"
+  ],
+  "check": [
+   {
+    "q": "In Boolean algebra, $+$ means OR, and writing letters side by side means AND. What is $A+AB$?",
+    "choices": [
+     "$AB$",
+     "$A$",
+     "$A+B$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "If $A$ is 1 the result is 1, and if $A$ is 0 both terms are 0. So $B$ makes no difference.",
+    "wrong": {
+     "0": "Kept the smaller part. For $A=1$, $B=0$ the first term is already 1.",
+     "2": "Dropped the $A$ in $AB$. For $A=0$, $B=1$ the two sides differ."
+    }
+   },
+   {
+    "q": "A lamp should be on exactly when the switches $A$ and $B$ are in different positions. Which formula does this? ($+$ means OR, and $\\bar A$ means NOT $A$.)",
+    "choices": [
+     "$A\\bar B+\\bar AB$",
+     "$A+B$",
+     "$AB+\\bar A\\bar B$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The first term is $A$ on with $B$ off, the second is $A$ off with $B$ on.",
+    "wrong": {
+     "1": "Used OR, which is also on when both switches are 1.",
+     "2": "Described the opposite: this is on when the switches are the same."
+    }
+   }
+  ]
+ }
+}

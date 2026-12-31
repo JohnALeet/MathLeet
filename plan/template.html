@@ -66,10 +66,11 @@ document.title = P.topic + " · MathLeet";
 // A question. The wording says what a wrong answer means; the reason is always shown.
 function question(q, after) {
   const box = el("div", "q"), list = el("div", "choices"), end = el("div"), before = P.kind === "mixed" ? saved.answers.filter(a => a.id === q.id && a.at >= saved.from).at(-1) : last(q.id);
-  const show = (pick, fresh) => { [...list.children].forEach((b, i) => { b.disabled = true; if (i + 1 === q.right) b.classList.add("right"); else if (i + 1 === pick) b.classList.add("wrong"); });
+  let seen = false;   // is the right answer known already? A method picked after that is practice, and home/xp.py doesn't count it as picked before solving
+  const show = (pick, fresh) => { seen = true; [...list.children].forEach((b, i) => { b.disabled = true; if (i + 1 === q.right) b.classList.add("right"); else if (i + 1 === pick) b.classList.add("wrong"); });
     const p = rich("p", "", `<b>${pick === q.right ? "Right." : "Not this time."}</b> ${q.why}`); end.replaceChildren(p, ...(pick === q.right ? [] : [btn("Try it again", "", () => { [...list.children].forEach(b => { b.disabled = false; b.className = ""; }); end.replaceChildren(); })])); end.style.cssText = "display:grid;gap:10px;justify-items:start"; if (fresh) after?.(); };
   if (q.photo) box.append(q.photo); box.append(rich("div", "problem", q.problem), rich("p", "muted small", q.ask || "Which method fits best? Choose before you solve it."), list, end);
-  q.choices.forEach((c, i) => { const b = rich("button", "", c); b.type = "button"; b.onclick = () => { saved.answers.push({ attempt:crypto.randomUUID(), id:q.id, at:Date.now(), ok:i + 1 === q.right, sure:i + 1 === q.right, pick:i + 1 }); store(); show(i + 1, true); }; list.append(b); });
+  q.choices.forEach((c, i) => { const b = rich("button", "", c); b.type = "button"; b.onclick = () => { saved.answers.push({ attempt:crypto.randomUUID(), id:q.id, at:Date.now(), ok:i + 1 === q.right, sure:i + 1 === q.right, pick:i + 1, ...(q.kind === "method" ? { seen } : {}) }); store(); show(i + 1, true); }; list.append(b); });
   if (before) show(before.pick); return box;
 }
 

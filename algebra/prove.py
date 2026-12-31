@@ -2,7 +2,8 @@
 
 Reads math with lines.Reader, using Lean terms instead of numeric values. Equation
 branches include their own domains. For an expression, only the *old* domain is
-assumed: a new denominator or radical must be legal there too. A listed answer
+assumed: a new denominator or radical must be legal there too, and one that is
+gone must follow from what is left or given. A listed answer
 must satisfy the original check, not just the last (possibly squared) line.
 --write keeps the attempted statements, including failed ones. Exit 1 means
 some claims were not translated or proved. It does not mean the lesson is wrong.
@@ -22,6 +23,10 @@ import lines
 
 class Unsupported(ValueError):
     pass
+
+
+def tight(tex):
+    return re.sub(r'\s', '', lines.bare(tex))
 
 
 def join(parts, op):
@@ -82,8 +87,19 @@ class Reader(lines.Reader):
         arg = self.group('(', ')')
         for name in reversed(names):
             letter, rule = self.values[name]
+            if name in self.ctx.when:   # the rule the lesson picked is for these inputs only
+                self.ctx.guard(Reader.condition(self.ctx, self.ctx.when[name], letter, arg))
             arg = Reader(rule, self.ctx, {**self.ctx.values, letter: arg}).all()
         return arg
+
+    @staticmethod
+    def condition(ctx, tex, letter, arg):
+        groups = lines.statements(tex)
+        def one(s):
+            sides, signs = lines.split(s)
+            found = [Reader(side, ctx, {letter: arg}).all() for side in sides]
+            return join([f'{a} {sign} {b}' for a, sign, b in zip(found, signs, found[1:])], '∧')
+        return join([join([one(s) for s in group], '∧') for group in groups], '∨')
 
     def piece(self):
         t = self.peek() or ''
@@ -107,7 +123,7 @@ class Reader(lines.Reader):
                     raise Unsupported('natural logarithm with a base')
                 self.take()
                 base = self.argument()
-            arg = self.power()
+            arg = self.input()
             self.ctx.guard(f'0 < {arg}')
             if t == r'\ln':
                 return Term(self.ctx, f'(Real.log {arg})')
@@ -131,7 +147,7 @@ class Reader(lines.Reader):
             return Term(self.ctx, 'Real.pi')
         if t in (r'\sin', r'\cos', r'\exp') and not self.ctx.complex_math:
             self.take()
-            return Term(self.ctx, f'(Real.{t[1:]} {self.power()})')
+            return Term(self.ctx, f'(Real.{t[1:]} {self.input()})')
         if t[1:] in lines.FUNCTIONS:
             raise Unsupported(f'no translation for {t}')
         if re.fullmatch('[a-zA-Z]', t) and not any(k[0] == t for k in self.ctx.rules):
@@ -156,6 +172,17 @@ class Context:
     def __init__(self, item, texts):
         self.complex = item.get('complex', '').split()
         self.rules = lines.known(item.get('functions'))
+        rules, unclear = lines.pieces(item.get('problem', ''), item.get('functions'))
+        if unclear:
+            raise Unsupported(f'which rule applies: {", ".join(unclear)} has more than one')
+        # {f: condition} for a function with several rules. A lesson gives the one it uses.
+        self.when = {}
+        for name, shown in rules.items():
+            if isinstance(shown, list):
+                conditions = [when for rule, when in shown if rule == tight(item['functions'][name])]
+                if len(conditions) != 1:
+                    raise Unsupported(f'the rule for {name} is not one of those in the problem')
+                self.when[name.replace(' ', '')[0]] = conditions[0]
         self.complex_math = self.complex or any('i' in lines.letters(t) for t in [*texts, *(v for _, v in self.rules.values())])
         self.names, self.domain, self.hyps = {}, [], []
         self.values = dict(self.rules)
@@ -231,9 +258,22 @@ def step(before, after, item, gains=False):
         goal = f'{a} {"→" if gains else "↔"} {b}'
     else:
         a = ctx.expr(before)
-        ctx.assume_domain()
+        old, ctx.domain = ctx.domain, []
         b = ctx.expr(after)
-        goal = ctx.guarded(f'{a} = {b}')
+        new, ctx.domain = ctx.domain, old
+        about = lambda p: any(re.search(rf'(?<![\w.]){k}(?!\w)', p) for k in ctx.names)
+        lost = [p for p in old if p not in new and about(p)]
+        if lost:
+            # x/x equals 1 wherever x/x has a value, but 1 has one at 0 too: the new domain has to give back the old one.
+            # A condition without a letter is never assumed: from 0 ≠ 0 anything would follow.
+            there = [p for p in new if about(p)]
+            goal = join([*(p for p in [*old, *new] if not about(p)),
+                         f'({join(there, "∧") if there else "True"} → {join(lost, "∧")})',
+                         f'({join([p for p in old if about(p)], "∧")} → {join([*(p for p in there if p not in old), f"{a} = {b}"], "∧")})'], '∧')
+        else:
+            ctx.assume_domain()
+            ctx.expr(after)
+            goal = ctx.guarded(f'{a} = {b}')
     return ctx.statement(goal)
 
 
@@ -243,6 +283,8 @@ def answer(problem, item, one=None):
     texts = [problem, item.get('given', ''), *(str(v) for a in candidates for v in a.values())]
     ctx = Context(item, texts)
     ctx.given(item.get('given'))
+    if one is None and any(tight(when) != tight(item.get('given') or '') for when in ctx.when.values()):
+        raise Unsupported('the answers for the other rules of the function are not proved')
     original = ctx.prop(problem)
     alternatives = []
     problem_names = set(ctx.names)

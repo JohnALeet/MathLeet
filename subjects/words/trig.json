@@ -1,0 +1,462 @@
+{
+ "right-triangles": {
+  "says": "In a right triangle the angle alone fixes how the sides compare, and sine, cosine and tangent are names for those comparisons.",
+  "why": {
+   "radicals": "Pythagoras gives $c^2$, so the side itself is a root, and the exact sides of a triangle with 45 degrees contain $\\sqrt2$.",
+   "lines": "The slope of a line is its climb for each step to the right, and in the right triangle under the line that same fraction is the tangent of its angle."
+  },
+  "match": [
+   "right triangle",
+   "pythagorean theorem",
+   "soh cah toa",
+   "sohcahtoa"
+  ],
+  "check": [
+   {
+    "q": "A right triangle has legs 3 and 4. The angle $\\theta$ is opposite the 3. What is $\\sin\\theta$?",
+    "choices": [
+     "$\\frac35$",
+     "$\\frac45$",
+     "$\\frac34$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The longest side is $\\sqrt{9+16}=5$, and sine is the opposite side over the longest one.",
+    "wrong": {
+     "1": "That is the cosine. It uses the leg beside the angle.",
+     "2": "That is the tangent, opposite over the other leg."
+    }
+   },
+   {
+    "q": "Every side of a right triangle is doubled. What happens to the sine of its smallest angle?",
+    "choices": [
+     "It is halved",
+     "It doubles",
+     "It stays the same",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Sine is one side divided by another. Both double, so the fraction doesn't change.",
+    "wrong": {
+     "0": "Only the longest side was doubled in your fraction. The opposite side doubles too.",
+     "1": "The sides double, but sine is a fraction of two of them."
+    }
+   }
+  ]
+ },
+ "radians": {
+  "says": "A radian measures an angle by the arc it cuts off, counted in radius lengths.",
+  "why": {
+   "right-triangles": "There a fraction of two sides depends on the angle and not on the size of the triangle. A radian is the same idea on a circle: arc divided by radius is the same for every size."
+  },
+  "match": [
+   "radian measure",
+   "degrees to radians",
+   "radians to degrees",
+   "sector area",
+   "area of a sector"
+  ],
+  "check": [
+   {
+    "q": "A circle has radius 6. How long is the arc of an angle of $\\frac{\\pi}{3}$?",
+    "choices": [
+     "$360$",
+     "$2\\pi$",
+     "$6\\pi$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The arc is the angle in radians times the radius: $\\frac{\\pi}{3}\\cdot6$.",
+    "wrong": {
+     "0": "You multiplied 60 degrees by 6. The arc rule works in radians only.",
+     "2": "That is the area of the slice, $\\frac12r^2\\theta$, not the length of its arc."
+    }
+   },
+   {
+    "q": "Which arc does an angle of 1 radian cut off a circle?",
+    "choices": [
+     "One as long as half the circle",
+     "One as long as the diameter",
+     "One as long as the radius",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The angle in radians is the arc divided by the radius, so 1 means that the two are equal.",
+    "wrong": {
+     "0": "That is $\\pi$ radians, a bit more than 3.",
+     "1": "That is 2 radians, because the diameter is two radius lengths."
+    }
+   }
+  ]
+ },
+ "unit-circle": {
+  "says": "On a circle of radius 1, the angle picks a point, and cosine and sine are how far across and how far up it is.",
+  "why": {
+   "right-triangles": "A right triangle with longest side 1 fits inside the circle, and its legs are $\\cos\\theta$ and $\\sin\\theta$, so they become the coordinates of a point.",
+   "radians": "With radius 1 the angle in radians is the distance walked along the circle, so $\\pi$ takes you exactly to the opposite side."
+  },
+  "match": [
+   "unit circle",
+   "reference angle",
+   "exact trig values",
+   "coterminal"
+  ],
+  "check": [
+   {
+    "q": "What is $\\cos\\frac{2\\pi}{3}$?",
+    "choices": [
+     "$-\\frac{\\sqrt3}{2}$",
+     "$\\frac{\\sqrt3}{2}$",
+     "$\\frac12$",
+     "$-\\frac12$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "The point is 60 degrees short of the left end, so it is $\\frac12$ to the left of the center.",
+    "wrong": {
+     "0": "The side is right, but you took the height as the distance across.",
+     "1": "That is the sine, how far up the point is.",
+     "2": "That is the cosine of $\\frac{\\pi}{3}$. Past the top of the circle the point is on the left."
+    }
+   },
+   {
+    "q": "$\\sin\\theta$ is positive and $\\cos\\theta$ is negative. Where on the circle is the point?",
+    "choices": [
+     "Upper left",
+     "Upper right",
+     "Lower right",
+     "Lower left",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Sine is how far up, cosine is how far to the right. Up and not right means upper left.",
+    "wrong": {
+     "1": "You used the sine only. On the right side the cosine is positive.",
+     "2": "You swapped them. Sine is the height and cosine is the distance across.",
+     "3": "The height is negative there, and so is the sine."
+    }
+   }
+  ]
+ },
+ "trig-graphs": {
+  "says": "Drawn against the angle, sine and cosine are waves, and you can read off their height, their length and their shift.",
+  "why": {
+   "unit-circle": "The graph of sine is the height of the point on the circle, drawn against the angle, and it repeats because the point comes around again.",
+   "functions": "In $\\sin(2x)$ the input is changed before sine acts, and in $2\\sin x$ the output is changed after it. One squeezes the wave, the other stretches it upward."
+  },
+  "match": [
+   "amplitude",
+   "graph of sine",
+   "graphs of sine",
+   "graphing sine",
+   "graphing trig",
+   "phase shift"
+  ],
+  "check": [
+   {
+    "q": "How long is one full wave of $\\sin(3x)$?",
+    "choices": [
+     "$6\\pi$",
+     "$\\frac{2\\pi}{3}$",
+     "$2\\pi$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The inside $3x$ has to grow by $2\\pi$, and it does so when $x$ grows by a third of that.",
+    "wrong": {
+     "0": "You multiplied by 3. The inside runs three times as fast, so the wave is shorter.",
+     "2": "That is one wave of $\\sin x$. In that stretch $\\sin(3x)$ makes three."
+    }
+   },
+   {
+    "q": "Why does the graph of $\\tan x$ have a gap at $x=\\frac{\\pi}{2}$?",
+    "choices": [
+     "Because $\\sin x=\\cos x$ there",
+     "Because $\\sin x$ is 0 there",
+     "Because $\\cos x$ is 0 there",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\tan x=\\frac{\\sin x}{\\cos x}$, and nothing can be divided by 0.",
+    "wrong": {
+     "0": "They are equal at $\\frac{\\pi}{4}$, and the tangent is 1 there.",
+     "1": "$\\sin\\frac{\\pi}{2}$ is 1. Where sine is 0, the tangent is 0 and there is no gap."
+    }
+   }
+  ]
+ },
+ "trig-identities": {
+  "says": "An identity is an equation that is true for every angle, so you may swap one side for the other at any time.",
+  "why": {
+   "unit-circle": "The point $(\\cos\\theta,\\sin\\theta)$ is at distance 1 from the center, and that sentence written as an equation is $\\sin^2\\theta+\\cos^2\\theta=1$.",
+   "factoring": "$1-\\cos^2\\theta$ is a difference of squares, so it splits into $(1-\\cos\\theta)(1+\\cos\\theta)$, and that often gives the factor that cancels."
+  },
+  "match": [
+   "trig identities",
+   "trigonometric identities",
+   "trig identity",
+   "trigonometric identity",
+   "pythagorean identity",
+   "double angle",
+   "half angle",
+   "angle addition"
+  ],
+  "check": [
+   {
+    "q": "Which of these equals $\\sin(2\\theta)$ for every $\\theta$?",
+    "choices": [
+     "$\\sin^2\\theta$",
+     "$2\\sin\\theta\\cos\\theta$",
+     "$2\\sin\\theta$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It is $\\sin(\\theta+\\theta)=\\sin\\theta\\cos\\theta+\\cos\\theta\\sin\\theta$.",
+    "wrong": {
+     "0": "That is $\\sin\\theta$ times itself. Here the angle is doubled.",
+     "2": "You pulled the 2 out of the sine. At 90 degrees this gives 2, but a sine is never more than 1."
+    }
+   },
+   {
+    "q": "Simplify $\\frac{1-\\cos^2\\theta}{\\sin\\theta}$, where $\\sin\\theta$ isn't 0.",
+    "choices": [
+     "$\\sin\\theta$",
+     "$\\sin^2\\theta$",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The top is $\\sin^2\\theta$, and one $\\sin\\theta$ cancels.",
+    "wrong": {
+     "1": "That is the top alone. It is still divided by $\\sin\\theta$.",
+     "2": "You took $1-\\cos^2\\theta$ as $\\sin\\theta$. It is $\\sin^2\\theta$."
+    }
+   }
+  ]
+ },
+ "inverse-trig": {
+  "says": "An inverse trigonometric function takes a sine, cosine or tangent and gives back one angle that has it.",
+  "why": {
+   "trig-graphs": "The wave of sine reaches the height $\\frac12$ again and again, so you have to keep one stretch, from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$, before sine can be undone."
+  },
+  "match": [
+   "inverse trig",
+   "inverse sine",
+   "inverse cosine",
+   "inverse tangent",
+   "arcsine"
+  ],
+  "check": [
+   {
+    "q": "What is $\\arcsin\\left(\\sin\\frac{5\\pi}{6}\\right)$?",
+    "choices": [
+     "$\\frac{5\\pi}{6}$",
+     "$\\frac12$",
+     "$\\frac{\\pi}{6}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\sin\\frac{5\\pi}{6}=\\frac12$, and arcsine answers only with angles from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$.",
+    "wrong": {
+     "0": "You let the two cancel. That works only for angles in the stretch that arcsine answers with.",
+     "1": "That is the sine. Arcsine still has to turn it into an angle."
+    }
+   },
+   {
+    "q": "What does $\\sin^{-1}(x)$ mean?",
+    "choices": [
+     "The sine of one over $x$",
+     "The angle whose sine is $x$",
+     "One divided by $\\sin x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "The $-1$ marks the inverse function here. It isn't an exponent.",
+    "wrong": {
+     "0": "You moved the $-1$ to the $x$. That would be $\\sin(x^{-1})$.",
+     "2": "You read the $-1$ as an exponent. One over sine is written $\\frac{1}{\\sin x}$ or $\\csc x$."
+    }
+   }
+  ]
+ },
+ "trig-equations": {
+  "says": "A trigonometric equation asks for every angle that makes it true, and there are usually many.",
+  "why": {
+   "trig-identities": "$2\\sin^2x+\\cos x=1$ mixes two functions, and putting $1-\\cos^2x$ in place of $\\sin^2x$ leaves only cosine.",
+   "inverse-trig": "$\\cos x=\\frac13$ has no neat angle, so $\\arccos\\frac13$ names one solution, and the symmetry of the circle gives the others.",
+   "quadratics": "$2\\cos^2x-\\cos x-1=0$ is a quadratic whose unknown is $\\cos x$, so you factor it before you look for any angle."
+  },
+  "match": [
+   "trig equation",
+   "trigonometric equation"
+  ],
+  "check": [
+   {
+    "q": "How many solutions does $\\sin x=\\frac12$ have from $0$ up to $2\\pi$?",
+    "choices": [
+     "Two",
+     "One",
+     "Infinitely many",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The height $\\frac12$ is reached on the way up at $\\frac{\\pi}{6}$ and on the way down at $\\frac{5\\pi}{6}$.",
+    "wrong": {
+     "1": "You took only the angle that the inverse sine gives. The other side of the circle has the same height.",
+     "2": "That is without a limit on $x$. Here you go around once."
+    }
+   },
+   {
+    "q": "You divide both sides of $2\\sin x\\cos x=\\sin x$ by $\\sin x$. Which solutions do you lose?",
+    "choices": [
+     "Those with $\\cos x=\\frac12$",
+     "None of them",
+     "Those with $\\sin x=0$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Dividing is allowed only when $\\sin x$ isn't 0. Bring everything to one side and factor instead.",
+    "wrong": {
+     "0": "Those are the ones you keep: after dividing, $2\\cos x=1$ is left.",
+     "1": "Try $x=0$: the first equation says $0=0$, but $2\\cos0=1$ is false."
+    }
+   }
+  ]
+ },
+ "triangle-laws": {
+  "says": "These two laws find missing sides and angles in any triangle, also without a right angle.",
+  "why": {
+   "unit-circle": "An angle of more than 90 degrees fits in no right triangle, so its sine and cosine come from the circle, where the cosine is negative."
+  },
+  "match": [
+   "law of sines",
+   "law of cosines",
+   "laws of sines"
+  ],
+  "check": [
+   {
+    "q": "Two sides of a triangle are 5 and 7, with 60 degrees between them. What is the square of the third side?",
+    "choices": [
+     "$39$",
+     "$109$",
+     "$74$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$c^2=25+49-2\\cdot5\\cdot7\\cdot\\cos60^\\circ=74-35$.",
+    "wrong": {
+     "1": "You added the last part. Between 0 and 90 degrees it makes the side shorter.",
+     "2": "You used Pythagoras. That is only for 90 degrees, and at 60 degrees the third side is shorter."
+    }
+   },
+   {
+    "q": "In a triangle $c^2$ is more than $a^2+b^2$. What about the angle opposite $c$?",
+    "choices": [
+     "It is less than 90 degrees",
+     "It is more than 90 degrees",
+     "It is exactly 90 degrees",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$c^2=a^2+b^2-2ab\\cos C$, so $\\cos C$ is negative, and that happens past 90 degrees.",
+    "wrong": {
+     "0": "Then $\\cos C$ is positive and $c^2$ comes out smaller than $a^2+b^2$.",
+     "2": "Then $c^2$ is equal to $a^2+b^2$."
+    }
+   }
+  ]
+ },
+ "polar": {
+  "says": "Polar coordinates name a point by its distance from the center and the angle you turn to face it.",
+  "why": {
+   "unit-circle": "The point at angle $\\theta$ on the unit circle is $(\\cos\\theta,\\sin\\theta)$, and going out $r$ times as far gives $x=r\\cos\\theta$ and $y=r\\sin\\theta$.",
+   "trig-graphs": "To draw $r=1+\\cos\\theta$ you follow how cosine rises and falls as the angle turns, and that is its ordinary wave bent around a point."
+  },
+  "match": [
+   "polar graph",
+   "graphing polar",
+   "polar to rectangular",
+   "rectangular to polar",
+   "points in polar"
+  ],
+  "check": [
+   {
+    "q": "A point has $r=4$ and $\\theta=\\frac{2\\pi}{3}$. What are its $x$ and $y$?",
+    "choices": [
+     "$(-2,2\\sqrt3)$",
+     "$(2,2\\sqrt3)$",
+     "$(2\\sqrt3,-2)$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$x=4\\cos\\frac{2\\pi}{3}=-2$ and $y=4\\sin\\frac{2\\pi}{3}=2\\sqrt3$.",
+    "wrong": {
+     "1": "The angle is past 90 degrees, so the point is on the left and $x$ is negative.",
+     "2": "You swapped them. Cosine gives $x$ and sine gives $y$."
+    }
+   },
+   {
+    "q": "Which of these is the same point as $r=3$, $\\theta=\\frac{\\pi}{4}$?",
+    "choices": [
+     "$r=-3$, $\\theta=\\frac{\\pi}{4}$",
+     "$r=3$, $\\theta=-\\frac{\\pi}{4}$",
+     "$r=-3$, $\\theta=\\frac{5\\pi}{4}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "You face the opposite way and then walk 3 backward, which brings you to the same place.",
+    "wrong": {
+     "0": "You changed only the distance. Walking backward ends on the opposite side.",
+     "1": "This angle turns the other way, so the point is below the $x$ axis."
+    }
+   }
+  ]
+ },
+ "complex-polar": {
+  "says": "Multiplying by a complex number stretches the plane and turns it.",
+  "why": {
+   "complex-numbers": "You need $i^2=-1$: multiplying by $i$ turns the plane by 90 degrees, and doing it twice takes 1 to $-1$.",
+   "polar": "$a+bi$ is a point in the plane, and its length $r$ and angle $\\theta$ are the polar coordinates of that point.",
+   "trig-identities": "When you multiply two of these numbers out, the parts you get are $\\cos(\\alpha+\\beta)$ and $\\sin(\\alpha+\\beta)$, and that is why the angles add."
+  },
+  "match": [
+   "de moivre",
+   "polar form of a complex",
+   "complex numbers as rotations",
+   "roots of a complex number",
+   "modulus and argument"
+  ],
+  "check": [
+   {
+    "q": "What does multiplying by $i$ do to every point of the complex plane?",
+    "choices": [
+     "It moves it up by 1",
+     "It turns it 90 degrees around 0",
+     "It reflects it in the real axis",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$i$ has length 1 and angle 90 degrees. 1 goes to $i$, and $i$ goes to $-1$.",
+    "wrong": {
+     "0": "That is adding $i$. Multiplying leaves 0 where it is.",
+     "2": "That changes the sign of the imaginary part. It would leave 1 where it is, but $1\\cdot i=i$."
+    }
+   },
+   {
+    "q": "$z$ has length 2 and angle 30 degrees. What about $z^3$?",
+    "choices": [
+     "Length 8, angle 90 degrees",
+     "Length 6, angle 90 degrees",
+     "Length 8, angle 30 degrees",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Lengths multiply, $2\\cdot2\\cdot2$, and angles add, $30+30+30$.",
+    "wrong": {
+     "1": "The angle is right. The lengths multiply, they don't add.",
+     "2": "The length is right. Each multiplication also turns by another 30 degrees."
+    }
+   }
+  ]
+ }
+}

@@ -67,12 +67,26 @@ def question_sets(data=DATA):
     return sets
 
 
-def mastery(data=DATA, now=None):
-    """How well each type of problem is known, from five things that can be seen in saved work:
-    three different problems right, one of them on paper, right again at least 3 days after the first time,
-    the right method picked before solving, and the last three answers right. After 30 days without a right answer it is time to refresh."""
-    now, tries = now or datetime.now().timestamp() * 1000, {}
-    first_on_paper = set()
+def early(name, saved):
+    """The answers in one saved file, oldest first, each with whether it came before the right answer was shown.
+    Lesson and mixed pages save that with a method pick, as "seen". Older picks don't have it. In a lesson only the first one for a question counts then.
+    A mixed set shows one problem at a time, so a pick there was a second try if the answer before it was for the same problem. A quiz has no second try."""
+    asked, last = set(), None
+    for a in sorted(saved.get("answers", []), key=lambda a: a["at"]):
+        item = a["id"].removesuffix("-method")
+        if "seen" in a:
+            yield a, not a["seen"]
+        elif not name.startswith("quiz-plan-"):
+            yield a, True
+        else:
+            yield a, item != last if item.startswith("mix") else a["id"] not in asked
+        asked.add(a["id"])
+        last = item
+
+
+def attempts(data=DATA):
+    """Every saved try at a problem, by its type: {skill: [{at, ok, what, paper, method, before}]}. before: it came before the right answer was shown."""
+    tries, first_on_paper = {}, set()
     checks = data / "paper-checks.jsonl"
     if checks.exists():
         with checks.open(encoding="utf-8") as rows:
@@ -86,18 +100,26 @@ def mastery(data=DATA, now=None):
             continue
         tries.setdefault(s["skill"], []).append({"at": stamp(s["first"]), "ok": True, "what": key, "paper": True, "method": False})
     for name, items in question_sets(data).items():
-        for a in read(data / "progress" / f"{name}.json", {}).get("answers", []):
+        for a, before in early(name, read(data / "progress" / f"{name}.json", {})):
             q = items.get(a["id"], {})
             if q.get("skill"):
-                tries.setdefault(q["skill"].strip().lower(), []).append({"at": a["at"], "ok": a["ok"], "what": same(q["problem"]), "paper": False, "method": q["kind"] == "method"})
-    out = {}
-    for skill, rows in tries.items():
+                tries.setdefault(q["skill"].strip().lower(), []).append({"at": a["at"], "ok": a["ok"], "what": same(q["problem"]), "paper": False, "method": q["kind"] == "method", "before": before})
+    return tries
+
+
+def mastery(data=DATA, now=None):
+    """How well each type of problem is known, from five things that can be seen in saved work:
+    three different problems right, one of them on paper, one solved at least 3 days after the first,
+    the right method picked before solving, and the last three answers right. After 30 days without a right answer it is time to refresh."""
+    now, out = now or datetime.now().timestamp() * 1000, {}
+    for skill, rows in attempts(data).items():
         rows.sort(key=lambda r: r["at"])
         right = [r for r in rows if r["ok"]]
         solved_ = {r["what"] for r in right if not r["method"]}
+        times = [r["at"] for r in right if not r["method"]]   # only choosing a way to go is not solving
         checks = [("Three different problems right", len(solved_) >= 3), ("At least one of them on paper", any(r["paper"] for r in right)),
-                  ("Right again, 3 or more days after the first time", bool(right) and right[-1]["at"] - right[0]["at"] >= 3 * 864e5),
-                  ("Picked the right method before solving", any(r["method"] for r in right)), ("Your last three answers were right", len(rows) >= 3 and all(r["ok"] for r in rows[-3:]))]
+                  ("Right again, 3 or more days after the first time", bool(times) and times[-1] - times[0] >= 3 * 864e5),
+                  ("Picked the right method before solving", any(r["method"] and r["before"] for r in right)), ("Your last three answers were right", len(rows) >= 3 and all(r["ok"] for r in rows[-3:]))]
         done = all(ok for _, ok in checks)
         out[skill] = {"state": "new" if not right else "learning" if not done else "refresh" if now - right[-1]["at"] > 30 * 864e5 else "mastered",
                       "checks": checks, "first": right[0]["at"] if right else None, "last": right[-1]["at"] if right else None}

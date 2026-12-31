@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mistake log for MathLeet. One JSON object per line in data/mistakes.jsonl.
 
-  mistakes.py add --topic T --type TYPE --problem P --where W --detail D [--mode check|continuous] [--sure yes|no]
+  mistakes.py add --topic T --type TYPE --problem P --where W --detail D [--mode check|continuous] [--sure yes|no] [--block TOPIC|none]
+  mistakes.py block ID TOPIC    the topic of subjects/map.json that the slip really belongs to, or none if that can't be told. home/trace_slips.py blocks ID lists them
   mistakes.py quiz ID JSON      the question that brings this mistake back in the weekly quiz: {kind: "choose", ask, problem, choices, right, why}, with new numbers
   mistakes.py open              the ones not corrected yet, one short line each
   mistakes.py fixed ID          mark a mistake as corrected
@@ -48,6 +49,14 @@ def save(entries):
     temp.replace(LOG)
 
 
+def topic_id(text):
+    """A topic of the map, or None when the slip belongs to none."""
+    if text == "none":
+        return None
+    known = {t["id"] for s in json.loads((Path(__file__).resolve().parent.parent / "subjects" / "map.json").read_text(encoding="utf-8"))["subjects"] for t in s["topics"]}
+    return text if text in known else sys.exit(f"{text} is no topic of the map. home/trace_slips.py blocks ID lists them, and none is fine")
+
+
 def recent(entries, days):
     if days is None:
         return entries
@@ -75,6 +84,8 @@ def add(a):
         "sure": {"yes": True, "no": False, None: None}[a.sure],
         "fixed": None,
     }
+    if a.block:
+        entry["block"] = topic_id(a.block)
     save(entries + [entry])
     print(f"logged {entry['id']}")
 
@@ -86,6 +97,17 @@ def fixed(a):
             e["fixed"] = e["fixed"] or datetime.now().astimezone().isoformat(timespec="seconds")
             save(entries)
             print(f"marked {a.id} fixed")
+            return
+    sys.exit(f"no mistake with id {a.id}")
+
+
+def block(a):
+    entries, topic = load(), topic_id(a.topic)
+    for e in entries:
+        if e["id"] == a.id:
+            e["block"] = topic
+            save(entries)
+            print(f"{a.id} belongs to {topic}" if topic else f"{a.id} belongs to no block")
             return
     sys.exit(f"no mistake with id {a.id}")
 
@@ -145,12 +167,17 @@ for name in ("topic", "problem", "where", "detail"):
 p.add_argument("--type", required=True, choices=TYPES)
 p.add_argument("--mode", default="check", choices=["check", "continuous"])
 p.add_argument("--sure", choices=["yes", "no"], help="was the user sure of the answer before it was checked?")
+p.add_argument("--block", help="the topic the slip really belongs to, or none")
 p.set_defaults(run=add)
 for name, run in (("fixed", fixed), ("remove", remove)):
     p = commands.add_parser(name)
     p.add_argument("id", type=int)
     p.set_defaults(run=run)
 commands.add_parser("open").set_defaults(run=open_)
+p = commands.add_parser("block")
+p.add_argument("id", type=int)
+p.add_argument("topic")
+p.set_defaults(run=block)
 p = commands.add_parser("quiz")
 p.add_argument("id", type=int)
 p.add_argument("json")
@@ -160,7 +187,7 @@ for name, run in (("list", list_), ("summary", summary)):
     p.add_argument("--days", type=int)
     p.set_defaults(run=run)
 args = parser.parse_args()
-if args.run in (add, fixed, quiz, remove):
+if args.run in (add, block, fixed, quiz, remove):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

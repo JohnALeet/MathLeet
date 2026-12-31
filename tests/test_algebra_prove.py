@@ -50,6 +50,27 @@ class Proofs(unittest.TestCase):
         with self.assertRaises(prove.Unsupported):
             prove.step(r'\sqrt[3]{x}', 'x', {})
 
+    def test_power_after_a_function(self):
+        self.assertIn('((Real.sin x) ^ 2) = (Real.sin (x ^ 2))', prove.step(r'\sin(x)^2', r'\sin(x^2)', {}))
+        self.assertIn('((Real.log x) ^ 2)', prove.step(r'\ln(x)^2', '1', {'given': 'x>0'}))
+        self.assertIn('(Real.sin (x ^ 2)) = (Real.sin (x ^ 2))', prove.step(r'\sin x^2', r'\sin(x^2)', {}))
+
+    def test_lost_condition_has_to_be_proved(self):
+        claim = prove.step('(x^2-2)/(x^2-2)', '1', {})
+        self.assertNotIn('domain1', claim)
+        self.assertIn('(True → ((x ^ 2) - (2 : ℝ)) ≠ 0)', claim)
+        self.assertIn('domain1', prove.step('1/x+1/x', '2/x', {}))   # nothing lost
+        self.assertIn(': ((0 : ℝ) ≠ 0 ∧ ', prove.step('x/x+1/0', '1+1/0', {}))   # never an assumption
+
+    def test_rule_for_the_input(self):
+        item = {'problem': r'For $x<7$, $a(x)=x+9$. For $x\ge 7$, $a(x)=3x$.', 'functions': {'a(x)': '3x'}, 'answers': [{'x': '8'}]}
+        self.assertIn('(6 : ℝ) ≥ (7 : ℝ) ∧ ', prove.step('a(6)', '18', item))
+        with self.assertRaisesRegex(prove.Unsupported, 'other rules'):
+            prove.answer('a(x)=24', item)
+        self.assertIn('x ≥ (7 : ℝ)', prove.answer('a(x)=24', {**item, 'given': r'x \ge 7'}))
+        with self.assertRaisesRegex(prove.Unsupported, 'which rule'):
+            prove.step('c(3)', '11', {'problem': 'First $c(d)=4d$, later $c(d)=3d+2$.', 'functions': {'c(d)': '3d+2'}})
+
     def test_interval_answer(self):
         doc = {'paper': [{'check': 'x^2<1', 'answers': [{'x': '0'}], 'answer': '$-1<x<1$'}]}
         (label, fn, args), (interval, check, both) = prove.tasks(doc)
@@ -96,9 +117,13 @@ class Proofs(unittest.TestCase):
                    ('gain', prove.step('x=2', 'x^2=4', {}, True)),
                    ('nonzero', prove.step('x^2=x', 'x=1', {'given': r'x\ne0'})),
                    ('empty', prove.answer('x^2=-1', {'none': True})),
-                   ('negative root', prove.answer('x=0', {'given': 'x>0'}, {'x': '0'}))]
+                   ('negative root', prove.answer('x=0', {'given': 'x>0'}, {'x': '0'})),
+                   ('sine', prove.step(r'\sin(x)^2', r'\sin(x^2)', {})),
+                   ('cancel', prove.step('(x^2-2)/(x^2-2)', '1', {})),
+                   ('cancel, given', prove.step('(x^2-2)/(x^2-2)', '1', {'given': r'x^2\ne2'})),
+                   ('wrong rule', prove.step('a(6)', '18', {'problem': r'For $x<7$, $a(x)=x+9$. For $x\ge 7$, $a(x)=3x$.', 'functions': {'a(x)': '3x'}}))]
         errors = prove.check(claims)
-        self.assertEqual(set(errors), {'0', '1', '2', '3', '5', '6', 'imaginary', 'out of domain', 'missing answer', 'negative root'})
+        self.assertEqual(set(errors), {'0', '1', '2', '3', '5', '6', 'imaginary', 'out of domain', 'missing answer', 'negative root', 'sine', 'cancel', 'wrong rule'})
 
 
 if __name__ == '__main__':

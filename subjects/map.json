@@ -1,0 +1,1271 @@
+{
+ "about": "Subjects and topics. level: 1 easy, 2 hard, 3 super hard within the subject. needs: topics to know first. book: chapters of algebra/book.json.",
+ "subjects": [
+  {
+   "id": "algebra",
+   "name": "Algebra",
+   "says": "Unknowns, and keeping both sides equal.",
+   "from": [],
+   "topics": [
+    {
+     "id": "numbers",
+     "title": "Numbers, fractions and order of operations",
+     "level": 1,
+     "needs": [],
+     "book": [
+      0
+     ]
+    },
+    {
+     "id": "linear-equations",
+     "title": "Linear equations",
+     "level": 1,
+     "needs": [
+      "numbers"
+     ],
+     "book": [
+      1
+     ]
+    },
+    {
+     "id": "lines",
+     "title": "Lines and slope",
+     "level": 1,
+     "needs": [
+      "linear-equations"
+     ],
+     "book": [
+      2
+     ]
+    },
+    {
+     "id": "systems",
+     "title": "Systems of equations",
+     "level": 1,
+     "needs": [
+      "linear-equations",
+      "lines"
+     ],
+     "book": [
+      1
+     ]
+    },
+    {
+     "id": "exponents",
+     "title": "Exponents",
+     "level": 1,
+     "needs": [
+      "numbers"
+     ],
+     "book": [
+      0,
+      13
+     ]
+    },
+    {
+     "id": "factoring",
+     "title": "Expanding and factoring",
+     "level": 1,
+     "needs": [
+      "linear-equations",
+      "exponents"
+     ],
+     "book": [
+      4
+     ]
+    },
+    {
+     "id": "functions",
+     "title": "Functions",
+     "level": 2,
+     "needs": [
+      "linear-equations",
+      "lines"
+     ],
+     "book": [
+      2
+     ]
+    },
+    {
+     "id": "quadratics",
+     "title": "Quadratics",
+     "level": 2,
+     "needs": [
+      "factoring",
+      "functions"
+     ],
+     "book": [
+      4
+     ]
+    },
+    {
+     "id": "radicals",
+     "title": "Radicals",
+     "level": 2,
+     "needs": [
+      "exponents",
+      "quadratics"
+     ],
+     "book": [
+      14
+     ]
+    },
+    {
+     "id": "rational-expressions",
+     "title": "Rational expressions",
+     "level": 2,
+     "needs": [
+      "factoring"
+     ],
+     "book": [
+      6
+     ]
+    },
+    {
+     "id": "polynomials",
+     "title": "Polynomials and their roots",
+     "level": 2,
+     "needs": [
+      "quadratics",
+      "rational-expressions"
+     ],
+     "book": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "complex-numbers",
+     "title": "Complex numbers",
+     "level": 2,
+     "needs": [
+      "quadratics",
+      "radicals"
+     ],
+     "book": [
+      3
+     ]
+    },
+    {
+     "id": "logarithms",
+     "title": "Exponentials and logarithms",
+     "level": 2,
+     "needs": [
+      "exponents",
+      "functions"
+     ],
+     "book": [
+      13
+     ]
+    },
+    {
+     "id": "inequalities",
+     "title": "Inequalities and absolute value",
+     "level": 2,
+     "needs": [
+      "linear-equations",
+      "quadratics"
+     ],
+     "book": [
+      12,
+      16
+     ]
+    },
+    {
+     "id": "conics",
+     "title": "Conics",
+     "level": 2,
+     "needs": [
+      "quadratics"
+     ],
+     "book": [
+      5
+     ]
+    },
+    {
+     "id": "sequences",
+     "title": "Sequences and series",
+     "level": 2,
+     "needs": [
+      "functions",
+      "exponents"
+     ],
+     "book": [
+      10
+     ]
+    },
+    {
+     "id": "polynomial-relations",
+     "title": "Roots and coefficients",
+     "level": 3,
+     "needs": [
+      "polynomials",
+      "complex-numbers"
+     ],
+     "book": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "harder-series",
+     "title": "Telescoping and harder sums",
+     "level": 3,
+     "needs": [
+      "sequences",
+      "rational-expressions"
+     ],
+     "book": [
+      11,
+      17
+     ]
+    },
+    {
+     "id": "classic-inequalities",
+     "title": "AM-GM and Cauchy-Schwarz",
+     "level": 3,
+     "needs": [
+      "inequalities",
+      "radicals"
+     ],
+     "book": [
+      18
+     ]
+    },
+    {
+     "id": "functional-equations",
+     "title": "Functional equations",
+     "level": 3,
+     "needs": [
+      "functions",
+      "polynomials"
+     ],
+     "book": [
+      15,
+      19
+     ]
+    },
+    {
+     "id": "contest-algebra",
+     "title": "Contest strategies",
+     "level": 3,
+     "needs": [
+      "polynomial-relations",
+      "harder-series",
+      "classic-inequalities",
+      "functional-equations"
+     ],
+     "book": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trig",
+   "name": "Trigonometry",
+   "says": "Angles, circles and waves.",
+   "from": [
+    "algebra"
+   ],
+   "topics": [
+    {
+     "id": "right-triangles",
+     "title": "Right triangles",
+     "level": 1,
+     "needs": [
+      "radicals",
+      "lines"
+     ]
+    },
+    {
+     "id": "radians",
+     "title": "Radians and arc length",
+     "level": 1,
+     "needs": [
+      "right-triangles"
+     ]
+    },
+    {
+     "id": "unit-circle",
+     "title": "The unit circle",
+     "level": 1,
+     "needs": [
+      "right-triangles",
+      "radians"
+     ]
+    },
+    {
+     "id": "trig-graphs",
+     "title": "Graphs of sine, cosine and tangent",
+     "level": 2,
+     "needs": [
+      "unit-circle",
+      "functions"
+     ]
+    },
+    {
+     "id": "trig-identities",
+     "title": "Trigonometric identities",
+     "level": 2,
+     "needs": [
+      "unit-circle",
+      "factoring"
+     ]
+    },
+    {
+     "id": "inverse-trig",
+     "title": "Inverse trigonometric functions",
+     "level": 2,
+     "needs": [
+      "trig-graphs"
+     ]
+    },
+    {
+     "id": "trig-equations",
+     "title": "Trigonometric equations",
+     "level": 2,
+     "needs": [
+      "trig-identities",
+      "inverse-trig",
+      "quadratics"
+     ]
+    },
+    {
+     "id": "triangle-laws",
+     "title": "Laws of sines and cosines",
+     "level": 2,
+     "needs": [
+      "unit-circle"
+     ]
+    },
+    {
+     "id": "polar",
+     "title": "Polar coordinates",
+     "level": 3,
+     "needs": [
+      "unit-circle",
+      "trig-graphs"
+     ]
+    },
+    {
+     "id": "complex-polar",
+     "title": "Complex numbers as rotations",
+     "level": 3,
+     "needs": [
+      "complex-numbers",
+      "polar",
+      "trig-identities"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc1",
+   "name": "Calculus 1",
+   "says": "How fast things change.",
+   "from": [
+    "algebra",
+    "trig"
+   ],
+   "topics": [
+    {
+     "id": "limits",
+     "title": "Limits",
+     "level": 1,
+     "needs": [
+      "functions",
+      "rational-expressions"
+     ]
+    },
+    {
+     "id": "continuity",
+     "title": "Continuity",
+     "level": 1,
+     "needs": [
+      "limits"
+     ]
+    },
+    {
+     "id": "derivative",
+     "title": "The derivative as a limit",
+     "level": 1,
+     "needs": [
+      "limits",
+      "lines"
+     ]
+    },
+    {
+     "id": "derivative-rules",
+     "title": "Power, product and quotient rules",
+     "level": 1,
+     "needs": [
+      "derivative",
+      "exponents"
+     ]
+    },
+    {
+     "id": "chain-rule",
+     "title": "The chain rule",
+     "level": 2,
+     "needs": [
+      "derivative-rules",
+      "functions"
+     ]
+    },
+    {
+     "id": "trig-exp-derivatives",
+     "title": "Derivatives of trig, exponential and log functions",
+     "level": 2,
+     "needs": [
+      "chain-rule",
+      "trig-identities",
+      "logarithms"
+     ]
+    },
+    {
+     "id": "implicit",
+     "title": "Implicit differentiation and related rates",
+     "level": 2,
+     "needs": [
+      "chain-rule"
+     ]
+    },
+    {
+     "id": "curve-shape",
+     "title": "Shape of a graph and optimization",
+     "level": 2,
+     "needs": [
+      "derivative-rules",
+      "inequalities"
+     ]
+    },
+    {
+     "id": "lhopital",
+     "title": "L'Hôpital's rule",
+     "level": 2,
+     "needs": [
+      "limits",
+      "trig-exp-derivatives"
+     ]
+    },
+    {
+     "id": "integral",
+     "title": "The integral as a sum",
+     "level": 2,
+     "needs": [
+      "limits",
+      "sequences"
+     ]
+    },
+    {
+     "id": "ftc",
+     "title": "The fundamental theorem",
+     "level": 3,
+     "needs": [
+      "integral",
+      "derivative",
+      "continuity"
+     ]
+    },
+    {
+     "id": "substitution",
+     "title": "Substitution",
+     "level": 3,
+     "needs": [
+      "ftc",
+      "chain-rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc2",
+   "name": "Calculus 2",
+   "says": "Adding up, without end.",
+   "from": [
+    "calc1",
+    "trig"
+   ],
+   "topics": [
+    {
+     "id": "by-parts",
+     "title": "Integration by parts",
+     "level": 1,
+     "needs": [
+      "substitution",
+      "derivative-rules"
+     ]
+    },
+    {
+     "id": "trig-integrals",
+     "title": "Trigonometric integrals and substitution",
+     "level": 2,
+     "needs": [
+      "substitution",
+      "trig-identities",
+      "inverse-trig"
+     ]
+    },
+    {
+     "id": "partial-fractions",
+     "title": "Partial fractions",
+     "level": 2,
+     "needs": [
+      "substitution",
+      "rational-expressions",
+      "systems"
+     ]
+    },
+    {
+     "id": "improper",
+     "title": "Improper integrals",
+     "level": 2,
+     "needs": [
+      "substitution",
+      "lhopital"
+     ]
+    },
+    {
+     "id": "volumes",
+     "title": "Areas, volumes and arc length",
+     "level": 2,
+     "needs": [
+      "substitution"
+     ]
+    },
+    {
+     "id": "diff-equations",
+     "title": "First differential equations",
+     "level": 2,
+     "needs": [
+      "substitution",
+      "trig-exp-derivatives"
+     ]
+    },
+    {
+     "id": "series",
+     "title": "Infinite series",
+     "level": 2,
+     "needs": [
+      "sequences",
+      "limits"
+     ]
+    },
+    {
+     "id": "convergence-tests",
+     "title": "Convergence tests",
+     "level": 3,
+     "needs": [
+      "series",
+      "improper"
+     ]
+    },
+    {
+     "id": "power-series",
+     "title": "Power series",
+     "level": 3,
+     "needs": [
+      "convergence-tests"
+     ]
+    },
+    {
+     "id": "taylor",
+     "title": "Taylor series",
+     "level": 3,
+     "needs": [
+      "power-series",
+      "trig-exp-derivatives"
+     ]
+    },
+    {
+     "id": "polar-calculus",
+     "title": "Parametric and polar calculus",
+     "level": 3,
+     "needs": [
+      "polar",
+      "volumes",
+      "chain-rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc3",
+   "name": "Calculus 3",
+   "says": "Calculus in space.",
+   "from": [
+    "calc2",
+    "trig"
+   ],
+   "topics": [
+    {
+     "id": "vectors",
+     "title": "Vectors, dot and cross products",
+     "level": 1,
+     "needs": [
+      "right-triangles",
+      "systems",
+      "triangle-laws"
+     ]
+    },
+    {
+     "id": "curves-in-space",
+     "title": "Curves in space",
+     "level": 2,
+     "needs": [
+      "vectors",
+      "chain-rule",
+      "volumes"
+     ]
+    },
+    {
+     "id": "partial-derivatives",
+     "title": "Partial derivatives",
+     "level": 1,
+     "needs": [
+      "derivative-rules",
+      "vectors",
+      "chain-rule"
+     ]
+    },
+    {
+     "id": "gradient",
+     "title": "Gradient and directional derivatives",
+     "level": 2,
+     "needs": [
+      "partial-derivatives"
+     ]
+    },
+    {
+     "id": "multivariable-optimization",
+     "title": "Optimization and Lagrange multipliers",
+     "level": 2,
+     "needs": [
+      "gradient",
+      "curve-shape",
+      "systems"
+     ]
+    },
+    {
+     "id": "double-integrals",
+     "title": "Double and triple integrals",
+     "level": 2,
+     "needs": [
+      "partial-derivatives",
+      "substitution"
+     ]
+    },
+    {
+     "id": "polar-integrals",
+     "title": "Polar, cylindrical and spherical coordinates",
+     "level": 3,
+     "needs": [
+      "double-integrals",
+      "polar"
+     ]
+    },
+    {
+     "id": "line-integrals",
+     "title": "Line integrals",
+     "level": 3,
+     "needs": [
+      "curves-in-space",
+      "gradient"
+     ]
+    },
+    {
+     "id": "greens",
+     "title": "Green's theorem",
+     "level": 3,
+     "needs": [
+      "line-integrals",
+      "double-integrals"
+     ]
+    },
+    {
+     "id": "surface-integrals",
+     "title": "Surface integrals",
+     "level": 3,
+     "needs": [
+      "double-integrals",
+      "curves-in-space"
+     ]
+    },
+    {
+     "id": "stokes",
+     "title": "Stokes' theorem and the divergence theorem",
+     "level": 3,
+     "needs": [
+      "greens",
+      "surface-integrals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proofs",
+   "name": "Proofs",
+   "says": "Why something must be true.",
+   "from": [
+    "algebra"
+   ],
+   "topics": [
+    {
+     "id": "logic",
+     "title": "Statements, truth tables and implication",
+     "level": 1,
+     "needs": [
+      "numbers"
+     ]
+    },
+    {
+     "id": "quantifiers",
+     "title": "For all and there exists",
+     "level": 1,
+     "needs": [
+      "logic"
+     ]
+    },
+    {
+     "id": "direct-proof",
+     "title": "Direct proof",
+     "level": 1,
+     "needs": [
+      "logic",
+      "factoring"
+     ]
+    },
+    {
+     "id": "contrapositive",
+     "title": "Contrapositive and contradiction",
+     "level": 2,
+     "needs": [
+      "direct-proof"
+     ]
+    },
+    {
+     "id": "sets",
+     "title": "Sets and set proofs",
+     "level": 1,
+     "needs": [
+      "logic"
+     ]
+    },
+    {
+     "id": "induction",
+     "title": "Induction",
+     "level": 2,
+     "needs": [
+      "direct-proof",
+      "sequences"
+     ]
+    },
+    {
+     "id": "strong-induction",
+     "title": "Strong induction",
+     "level": 2,
+     "needs": [
+      "induction"
+     ]
+    },
+    {
+     "id": "relations",
+     "title": "Equivalence relations",
+     "level": 2,
+     "needs": [
+      "sets",
+      "quantifiers"
+     ]
+    },
+    {
+     "id": "function-proofs",
+     "title": "One-to-one, onto and bijections",
+     "level": 2,
+     "needs": [
+      "sets",
+      "functions",
+      "quantifiers"
+     ]
+    },
+    {
+     "id": "epsilon-delta",
+     "title": "Epsilon-delta proofs",
+     "level": 3,
+     "needs": [
+      "quantifiers",
+      "inequalities",
+      "limits"
+     ]
+    },
+    {
+     "id": "infinite-sets",
+     "title": "Sizes of infinity",
+     "level": 3,
+     "needs": [
+      "function-proofs",
+      "contrapositive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discrete",
+   "name": "Discrete mathematics",
+   "says": "Counting, whole numbers and networks.",
+   "from": [
+    "algebra",
+    "proofs"
+   ],
+   "topics": [
+    {
+     "id": "counting",
+     "title": "Counting, permutations and combinations",
+     "level": 1,
+     "needs": [
+      "numbers",
+      "sets"
+     ]
+    },
+    {
+     "id": "binomial",
+     "title": "The binomial theorem",
+     "level": 2,
+     "needs": [
+      "counting",
+      "factoring"
+     ]
+    },
+    {
+     "id": "pigeonhole",
+     "title": "The pigeonhole principle",
+     "level": 2,
+     "needs": [
+      "counting",
+      "contrapositive"
+     ]
+    },
+    {
+     "id": "inclusion-exclusion",
+     "title": "Inclusion and exclusion",
+     "level": 2,
+     "needs": [
+      "counting",
+      "sets"
+     ]
+    },
+    {
+     "id": "probability",
+     "title": "Discrete probability",
+     "level": 2,
+     "needs": [
+      "counting"
+     ]
+    },
+    {
+     "id": "recurrences",
+     "title": "Recurrences",
+     "level": 2,
+     "needs": [
+      "sequences",
+      "induction"
+     ]
+    },
+    {
+     "id": "divisibility",
+     "title": "Divisibility and primes",
+     "level": 1,
+     "needs": [
+      "direct-proof"
+     ]
+    },
+    {
+     "id": "euclid",
+     "title": "The Euclidean algorithm",
+     "level": 2,
+     "needs": [
+      "divisibility"
+     ]
+    },
+    {
+     "id": "modular",
+     "title": "Modular arithmetic",
+     "level": 2,
+     "needs": [
+      "divisibility",
+      "relations",
+      "euclid"
+     ]
+    },
+    {
+     "id": "graphs",
+     "title": "Graphs",
+     "level": 2,
+     "needs": [
+      "sets",
+      "counting"
+     ]
+    },
+    {
+     "id": "trees",
+     "title": "Trees",
+     "level": 3,
+     "needs": [
+      "graphs",
+      "induction"
+     ]
+    },
+    {
+     "id": "boolean",
+     "title": "Boolean algebra and circuits",
+     "level": 2,
+     "needs": [
+      "logic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "name": "Linear algebra",
+   "says": "Many equations as one object.",
+   "from": [
+    "algebra"
+   ],
+   "topics": [
+    {
+     "id": "matrices",
+     "title": "Matrices and elimination",
+     "level": 1,
+     "needs": [
+      "systems"
+     ]
+    },
+    {
+     "id": "matrix-inverse",
+     "title": "Inverses and determinants",
+     "level": 2,
+     "needs": [
+      "matrices"
+     ]
+    },
+    {
+     "id": "vector-spaces",
+     "title": "Vector spaces",
+     "level": 2,
+     "needs": [
+      "matrices",
+      "sets"
+     ]
+    },
+    {
+     "id": "linear-maps",
+     "title": "Linear maps",
+     "level": 2,
+     "needs": [
+      "vector-spaces",
+      "functions"
+     ]
+    },
+    {
+     "id": "eigenvalues",
+     "title": "Eigenvalues",
+     "level": 3,
+     "needs": [
+      "matrix-inverse",
+      "linear-maps",
+      "polynomials"
+     ]
+    },
+    {
+     "id": "inner-products",
+     "title": "Inner products and projections",
+     "level": 3,
+     "needs": [
+      "vector-spaces",
+      "vectors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abstract",
+   "name": "Abstract algebra",
+   "says": "The rules of arithmetic, studied for themselves.",
+   "from": [
+    "proofs",
+    "discrete",
+    "linear"
+   ],
+   "topics": [
+    {
+     "id": "groups",
+     "title": "Groups",
+     "level": 1,
+     "needs": [
+      "modular",
+      "function-proofs"
+     ]
+    },
+    {
+     "id": "subgroups",
+     "title": "Subgroups and cyclic groups",
+     "level": 1,
+     "needs": [
+      "groups",
+      "euclid"
+     ]
+    },
+    {
+     "id": "cosets",
+     "title": "Cosets and Lagrange's theorem",
+     "level": 2,
+     "needs": [
+      "subgroups",
+      "relations"
+     ]
+    },
+    {
+     "id": "homomorphisms",
+     "title": "Homomorphisms and quotient groups",
+     "level": 2,
+     "needs": [
+      "cosets",
+      "function-proofs"
+     ]
+    },
+    {
+     "id": "group-actions",
+     "title": "Group actions and Sylow's theorems",
+     "level": 3,
+     "needs": [
+      "homomorphisms",
+      "counting"
+     ]
+    },
+    {
+     "id": "rings",
+     "title": "Rings and ideals",
+     "level": 2,
+     "needs": [
+      "homomorphisms"
+     ]
+    },
+    {
+     "id": "polynomial-rings",
+     "title": "Polynomial rings",
+     "level": 2,
+     "needs": [
+      "rings",
+      "polynomials",
+      "euclid"
+     ]
+    },
+    {
+     "id": "fields",
+     "title": "Field extensions",
+     "level": 3,
+     "needs": [
+      "polynomial-rings",
+      "vector-spaces"
+     ]
+    },
+    {
+     "id": "finite-fields",
+     "title": "Finite fields",
+     "level": 3,
+     "needs": [
+      "fields",
+      "subgroups"
+     ]
+    },
+    {
+     "id": "galois",
+     "title": "Galois theory",
+     "level": 3,
+     "needs": [
+      "fields",
+      "group-actions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond",
+   "name": "Algebra: the far end",
+   "says": "Graduate algebra, where questions are still open.",
+   "from": [
+    "abstract",
+    "linear"
+   ],
+   "topics": [
+    {
+     "id": "modules",
+     "title": "Modules",
+     "level": 1,
+     "needs": [
+      "rings",
+      "vector-spaces"
+     ]
+    },
+    {
+     "id": "commutative",
+     "title": "Commutative algebra",
+     "level": 2,
+     "needs": [
+      "modules",
+      "polynomial-rings"
+     ]
+    },
+    {
+     "id": "representations",
+     "title": "Representation theory",
+     "level": 2,
+     "needs": [
+      "group-actions",
+      "eigenvalues",
+      "modules"
+     ]
+    },
+    {
+     "id": "categories",
+     "title": "Category theory",
+     "level": 2,
+     "needs": [
+      "homomorphisms",
+      "modules"
+     ]
+    },
+    {
+     "id": "homological",
+     "title": "Homological algebra",
+     "level": 3,
+     "needs": [
+      "categories",
+      "modules"
+     ]
+    },
+    {
+     "id": "algebraic-geometry",
+     "title": "Algebraic geometry",
+     "level": 3,
+     "needs": [
+      "commutative"
+     ]
+    },
+    {
+     "id": "higher-algebra",
+     "title": "Higher algebra",
+     "level": 3,
+     "needs": [
+      "homological"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crypto",
+   "name": "Cryptography",
+   "says": "Easy one way, hard to undo.",
+   "from": [
+    "discrete",
+    "abstract",
+    "linear"
+   ],
+   "topics": [
+    {
+     "id": "classic-ciphers",
+     "title": "Classic ciphers and how they break",
+     "level": 1,
+     "needs": [
+      "modular",
+      "probability"
+     ]
+    },
+    {
+     "id": "fast-powers",
+     "title": "Fast powers mod n",
+     "level": 1,
+     "needs": [
+      "modular",
+      "exponents"
+     ]
+    },
+    {
+     "id": "fermat-euler",
+     "title": "Fermat's and Euler's theorems",
+     "level": 2,
+     "needs": [
+      "modular",
+      "cosets"
+     ]
+    },
+    {
+     "id": "rsa",
+     "title": "RSA",
+     "level": 2,
+     "needs": [
+      "fermat-euler",
+      "euclid",
+      "fast-powers"
+     ]
+    },
+    {
+     "id": "primality",
+     "title": "Finding large primes",
+     "level": 2,
+     "needs": [
+      "fermat-euler",
+      "probability"
+     ]
+    },
+    {
+     "id": "diffie-hellman",
+     "title": "Diffie-Hellman and discrete logarithms",
+     "level": 2,
+     "needs": [
+      "subgroups",
+      "fast-powers"
+     ]
+    },
+    {
+     "id": "hashes",
+     "title": "Hash functions and signatures",
+     "level": 2,
+     "needs": [
+      "probability",
+      "rsa"
+     ]
+    },
+    {
+     "id": "aes",
+     "title": "AES and finite fields",
+     "level": 3,
+     "needs": [
+      "finite-fields",
+      "matrices"
+     ]
+    },
+    {
+     "id": "elliptic-curves",
+     "title": "Elliptic curves",
+     "level": 3,
+     "needs": [
+      "diffie-hellman",
+      "finite-fields"
+     ]
+    },
+    {
+     "id": "lattices",
+     "title": "Lattices and post-quantum cryptography",
+     "level": 3,
+     "needs": [
+      "vector-spaces",
+      "modular",
+      "inner-products"
+     ]
+    }
+   ]
+  }
+ ]
+}

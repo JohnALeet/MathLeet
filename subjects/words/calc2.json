@@ -1,0 +1,503 @@
+{
+ "by-parts": {
+  "says": "Integration by parts trades an integral of a product for another integral that should be easier.",
+  "why": {
+   "substitution": "Getting $v$ from $dv=e^{3x}\\,dx$ is already a small substitution, and you have to see first that substitution alone can't do $\\int x\\,e^{3x}\\,dx$.",
+   "derivative-rules": "By parts is the product rule read backward: $(uv)'=u'v+uv'$, so $\\int uv'\\,dx$ is $uv$ minus $\\int u'v\\,dx$."
+  },
+  "match": [
+   "integration by parts",
+   "by parts"
+  ],
+  "check": [
+   {
+    "q": "What is $\\int x\\,e^x\\,dx$?",
+    "choices": [
+     "$x\\,e^x-e^x+C$",
+     "$\\frac{x^2}{2}e^x+C$",
+     "$x\\,e^x+e^x+C$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "With $u=x$ and $dv=e^x\\,dx$ you get $x\\,e^x-\\int e^x\\,dx$.",
+    "wrong": {
+     "1": "You integrated each part alone and multiplied. Its derivative has two terms, because of the product rule.",
+     "2": "You added the second integral. The formula takes it away."
+    }
+   },
+   {
+    "q": "You do $\\int x\\cos x\\,dx$ by parts. Which $u$ makes the new integral easier?",
+    "choices": [
+     "$u=\\cos x$",
+     "$u=x$",
+     "$u=x\\cos x$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Its derivative is 1, so the $x$ is gone and only $\\int\\sin x\\,dx$ is left.",
+    "wrong": {
+     "0": "Then $dv=x\\,dx$ gives $\\frac{x^2}{2}$, and the new integral has a higher power of $x$.",
+     "2": "Then only $dx$ is left for $dv$, and the new integral contains $x^2\\sin x$."
+    }
+   }
+  ]
+ },
+ "trig-integrals": {
+  "says": "Powers and products of sine and cosine can be integrated, and some roots turn into them.",
+  "why": {
+   "substitution": "$\\int\\sin^2x\\cos x\\,dx$ is a plain substitution with $u=\\sin x$, and the work with other powers is to bring them into that form.",
+   "trig-identities": "$\\cos^2x$ has no spare factor to become $du$, so you replace it by $\\frac{1+\\cos(2x)}{2}$, which you can integrate.",
+   "inverse-trig": "After $x=3\\sin\\theta$ your answer may still contain $\\theta$, and going back to $x$ needs $\\theta=\\arcsin\\frac x3$."
+  },
+  "match": [
+   "trig substitution",
+   "trigonometric substitution",
+   "trigonometric integral",
+   "trig integral",
+   "powers of sine"
+  ],
+  "check": [
+   {
+    "q": "Which substitution removes the root in $\\sqrt{9-x^2}$?",
+    "choices": [
+     "$x=9\\sin\\theta$",
+     "$x=3\\tan\\theta$",
+     "$x=3\\sin\\theta$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$9-9\\sin^2\\theta=9\\cos^2\\theta$, and that is a square.",
+    "wrong": {
+     "0": "This gives $9-81\\sin^2\\theta$. Squared, the number in front has to be 9, so it is 3.",
+     "1": "That fits $9+x^2$, because $1+\\tan^2\\theta$ is a square. $1-\\tan^2\\theta$ isn't."
+    }
+   },
+   {
+    "q": "What is $\\int\\sin^2x\\,dx$?",
+    "choices": [
+     "$\\frac{\\sin^3x}{3}+C$",
+     "$\\frac x2-\\frac{\\sin(2x)}{4}+C$",
+     "$\\frac x2+\\frac{\\sin(2x)}{4}+C$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$\\sin^2x=\\frac{1-\\cos(2x)}{2}$, and each part can be integrated.",
+    "wrong": {
+     "0": "You used the power rule as if sine were $x$. Its derivative has an extra $\\cos x$.",
+     "2": "That belongs to $\\cos^2x$. For sine the sign in the identity is minus."
+    }
+   }
+  ]
+ },
+ "partial-fractions": {
+  "says": "A fraction with a factored bottom can be split into simple pieces, and each piece is easy to integrate.",
+  "why": {
+   "substitution": "Each piece such as $\\frac{1}{2x+1}$ is finished with $u=2x+1$, and that is where the $\\frac12$ in $\\frac12\\ln|2x+1|$ comes from.",
+   "rational-expressions": "It is adding fractions read backward: $\\frac{1}{x-1}-\\frac{1}{x+1}$ is $\\frac{2}{x^2-1}$, and now you want the two pieces back.",
+   "systems": "Splitting $\\frac{2}{x^2-1}$ into $\\frac{A}{x-1}+\\frac{B}{x+1}$ gives the equations $A+B=0$ and $A-B=2$, and you solve them together."
+  },
+  "match": [
+   "partial fraction"
+  ],
+  "check": [
+   {
+    "q": "Split $\\frac{1}{x(x+1)}$ into two pieces.",
+    "choices": [
+     "$\\frac{1}{x+1}-\\frac1x$",
+     "$\\frac1x+\\frac{1}{x+1}$",
+     "$\\frac1x-\\frac{1}{x+1}$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Over the common bottom the top is $(x+1)-x=1$.",
+    "wrong": {
+     "0": "The order is turned around. Put together, the top is $-1$.",
+     "1": "Put together, the top is $2x+1$ and not 1."
+    }
+   },
+   {
+    "q": "Into which pieces can $\\frac{1}{x^2(x-1)}$ be split?",
+    "choices": [
+     "$\\frac Ax+\\frac{B}{x^2}+\\frac{C}{x-1}$",
+     "$\\frac{A}{x^2}+\\frac{B}{x-1}$",
+     "$\\frac Ax+\\frac Bx+\\frac{C}{x-1}$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "A squared factor needs one piece for each of its powers, up to the square.",
+    "wrong": {
+     "1": "The piece with $x$ alone is missing, and without it no $A$ and $B$ fit.",
+     "2": "You wrote the factor $x$ twice. Together those are just one piece, and $x^2$ never appears."
+    }
+   }
+  ]
+ },
+ "improper": {
+  "says": "An improper integral goes on forever or reaches a place where the function shoots off to infinity, and it can still have a finite value.",
+  "why": {
+   "substitution": "You first work out an ordinary integral that stops at $b$, such as $\\int_0^bx\\,e^{-x^2}\\,dx$ with $u=x^2$, and only then let $b$ grow.",
+   "lhopital": "$\\int_0^\\infty x\\,e^{-x}\\,dx$ leaves you with $\\frac{b}{e^b}$, infinity over infinity, and L'Hôpital's rule shows that it goes to 0."
+  },
+  "match": [
+   "improper integral"
+  ],
+  "check": [
+   {
+    "q": "What is $\\int_1^\\infty\\frac{1}{x^2}\\,dx$?",
+    "choices": [
+     "$0$",
+     "It has no finite value",
+     "$1$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "Up to $b$ it is $1-\\frac1b$, and $\\frac1b$ goes to 0.",
+    "wrong": {
+     "0": "You used only the upper end. The lower end gives the 1.",
+     "1": "The strip never ends, but it gets thin so fast that its area stays below 1."
+    }
+   },
+   {
+    "q": "What is $\\int_{-1}^{1}\\frac{1}{x^2}\\,dx$?",
+    "choices": [
+     "It has no finite value",
+     "$-2$",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The function shoots up at 0. From $a$ to 1 the area is $\\frac1a-1$, and that grows without end as $a$ goes to 0.",
+    "wrong": {
+     "1": "You put 1 and $-1$ into $-\\frac1x$. That isn't allowed across 0, and a positive function can't have a negative area.",
+     "2": "You put the ends into $-\\frac1x$ and dropped the minus sign. The trouble is at 0, between the ends."
+    }
+   }
+  ]
+ },
+ "volumes": {
+  "says": "Cut a shape into thin pieces whose size you know, and an integral adds them up to its area, volume or length.",
+  "why": {
+   "substitution": "The length of $y=x^{3/2}$ is $\\int\\sqrt{1+\\frac94x}\\,dx$, and you can only finish it by naming the inside $u=1+\\frac94x$."
+  },
+  "match": [
+   "volume of revolution",
+   "volumes of revolution",
+   "solid of revolution",
+   "solids of revolution",
+   "disk method",
+   "washer method",
+   "shell method",
+   "area between curves",
+   "area between two curves",
+   "arc length of a graph"
+  ],
+  "check": [
+   {
+    "q": "The area under $y=x$ from 0 to 1 is turned around the $x$ axis. Which integral gives the volume?",
+    "choices": [
+     "$2\\pi\\int_0^1x\\,dx$",
+     "$\\pi\\int_0^1x^2\\,dx$",
+     "$\\pi\\int_0^1x\\,dx$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Each slice is a disk with radius $x$, so its area is $\\pi x^2$.",
+    "wrong": {
+     "0": "$2\\pi x$ is the length around the disk. You need its area.",
+     "2": "You forgot to square the radius. The slices are disks, not strips."
+    }
+   },
+   {
+    "q": "What is the area between $y=x$ and $y=x^2$ from 0 to 1?",
+    "choices": [
+     "$-\\frac16$",
+     "$\\frac56$",
+     "$\\frac16$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "The line is on top there: $\\int_0^1(x-x^2)\\,dx=\\frac12-\\frac13$.",
+    "wrong": {
+     "0": "You took the upper curve away from the lower one. Try $x=\\frac12$ to see which is on top.",
+     "1": "You added the two areas. The lower one is inside the upper one and is taken away."
+    }
+   }
+  ]
+ },
+ "diff-equations": {
+  "says": "A differential equation tells you how fast something changes, and you look for the function that changes that way.",
+  "why": {
+   "substitution": "From $\\frac{dy}{dx}=xy$ you write $\\frac{dy}{y}=x\\,dx$ and integrate both sides. Treating $dy$ and $dx$ like that is allowed because it is a substitution.",
+   "trig-exp-derivatives": "$y'=3y$ asks for a function whose slope is 3 times itself, and you know $e^{3x}$ is one because you know its derivative."
+  },
+  "match": [
+   "differential equation",
+   "separation of variables",
+   "slope field"
+  ],
+  "check": [
+   {
+    "q": "$y'=2y$ and $y(0)=5$. What is $y$?",
+    "choices": [
+     "$y=e^{2x}+4$",
+     "$y=5e^{2x}$",
+     "$y=2e^{5x}$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "Its slope is $10e^{2x}$, twice itself, and at 0 it is 5.",
+    "wrong": {
+     "0": "It starts at 5, but its slope is $2e^{2x}$, which isn't twice $e^{2x}+4$. The constant multiplies.",
+     "2": "You swapped the 2 and the 5. This starts at 2 and grows 5 times itself."
+    }
+   },
+   {
+    "q": "$T'=-k(T-20)$ with $k>0$, and $T$ starts at 90. What happens to $T$ in the long run?",
+    "choices": [
+     "It gets close to $20$",
+     "It falls without end",
+     "It gets close to $0$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "Above 20 the slope is negative, and it shrinks to 0 as $T$ comes near 20.",
+    "wrong": {
+     "1": "The slope depends on $T$. Close to 20 there is hardly any falling left.",
+     "2": "At 0 the slope would be $20k$, so $T$ would be rising there. The slope is 0 at 20."
+    }
+   }
+  ]
+ },
+ "series": {
+  "says": "An infinite series adds up endlessly many terms, and it has a sum if its running totals settle.",
+  "why": {
+   "sequences": "The running totals $s_1,s_2,s_3,\\dots$ are a sequence themselves, and the sum of the series is the number they settle on.",
+   "limits": "Nobody can add infinitely many terms, so the sum is defined as $\\lim_{N\\to\\infty}s_N$, where $s_N$ is the total after $N$ terms."
+  },
+  "match": [
+   "infinite series",
+   "geometric series",
+   "partial sums",
+   "sum of a series"
+  ],
+  "check": [
+   {
+    "q": "What is $\\frac12+\\frac14+\\frac18+\\cdots$?",
+    "choices": [
+     "$1$",
+     "It grows without end",
+     "$2$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The totals are $\\frac12,\\frac34,\\frac78,\\dots$, and what is missing from 1 halves each time.",
+    "wrong": {
+     "1": "There is always more to add, but the pieces shrink so fast that the total never passes 1.",
+     "2": "That is the sum when it starts with 1. This one starts with $\\frac12$."
+    }
+   },
+   {
+    "q": "The terms of a series go to 0. Does the series have a finite sum?",
+    "choices": [
+     "Always",
+     "Sometimes",
+     "Never",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "$\\frac12+\\frac14+\\frac18+\\cdots$ has one, but the totals of $1+\\frac12+\\frac13+\\frac14+\\cdots$ pass every number.",
+    "wrong": {
+     "0": "The terms have to go to 0 for that, but it isn't enough. $1+\\frac12+\\frac13+\\cdots$ grows without end.",
+     "2": "Endlessly many terms can have a finite sum: $\\frac12+\\frac14+\\frac18+\\cdots$ is 1."
+    }
+   }
+  ]
+ },
+ "convergence-tests": {
+  "says": "These tests tell you whether a series has a sum without finding that sum.",
+  "why": {
+   "series": "Every test answers one question: do the running totals settle? So you have to keep the terms $a_n$ and the totals $s_N$ apart.",
+   "improper": "The integral test compares $\\sum\\frac{1}{n^2}$ with the area $\\int_1^\\infty\\frac{1}{x^2}\\,dx$: one is finite exactly when the other is."
+  },
+  "match": [
+   "ratio test",
+   "comparison test",
+   "integral test",
+   "alternating series",
+   "root test",
+   "p-series",
+   "divergence test",
+   "convergence test",
+   "absolute convergence"
+  ],
+  "check": [
+   {
+    "q": "Which of these series has a finite sum?",
+    "choices": [
+     "$\\sum\\frac{1}{\\sqrt n}$",
+     "$\\sum\\frac1n$",
+     "$\\sum\\frac{n}{n+1}$",
+     "$\\sum\\frac{1}{n^2}$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "$\\sum\\frac{1}{n^p}$ settles exactly when $p$ is more than 1.",
+    "wrong": {
+     "0": "Here $p=\\frac12$. These terms are even larger than $\\frac1n$.",
+     "1": "Its terms go to 0, but too slowly. Here $p=1$ is just not enough.",
+     "2": "Its terms go to 1, so every step adds nearly 1 more."
+    }
+   },
+   {
+    "q": "The ratio test gives $L=1$. What do you know about the series?",
+    "choices": [
+     "It has no finite sum",
+     "It has a finite sum",
+     "It may or may not have a finite sum",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "$\\sum\\frac1n$ and $\\sum\\frac{1}{n^2}$ both give $L=1$, and only the second one has a sum.",
+    "wrong": {
+     "0": "That needs $L$ above 1. $\\sum\\frac{1}{n^2}$ gives 1 too and has a sum.",
+     "1": "That needs $L$ below 1. $\\sum\\frac1n$ gives 1 too and grows without end."
+    }
+   }
+  ]
+ },
+ "power-series": {
+  "says": "A power series is a polynomial that never stops, and often it has a value only for $x$ close enough to its center.",
+  "why": {
+   "convergence-tests": "Each $x$ you put in gives a different series of numbers, and the ratio test tells you for which $x$ that series settles."
+  },
+  "match": [
+   "power series",
+   "radius of convergence",
+   "interval of convergence"
+  ],
+  "check": [
+   {
+    "q": "What is the radius of convergence of $\\sum\\frac{x^n}{3^n}$?",
+    "choices": [
+     "$\\frac13$",
+     "$1$",
+     "$3$",
+     "I don't know yet"
+    ],
+    "answer": 2,
+    "because": "It is a geometric series with ratio $\\frac x3$, and that has to be between $-1$ and 1.",
+    "wrong": {
+     "0": "You turned it over. $\\frac13$ is the number that multiplies $x$ at each step.",
+     "1": "That is for $\\sum x^n$. Here $\\frac x3$ has to stay below 1, not $x$ itself."
+    }
+   },
+   {
+    "q": "$\\sum c_nx^n$ converges at $x=4$. At which other $x$ must it converge too?",
+    "choices": [
+     "$x=-3$",
+     "$x=5$",
+     "$x=-4$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "The radius is at least 4, and $-3$ is less than 4 away from the center 0.",
+    "wrong": {
+     "1": "It is farther out than 4. The radius may be exactly 4.",
+     "2": "It is just as far out as 4, but at the edge the two ends can behave differently."
+    }
+   }
+  ]
+ },
+ "taylor": {
+  "says": "A Taylor series rebuilds a function as a power series from its derivatives at one point.",
+  "why": {
+   "power-series": "A Taylor series is a power series with the coefficients $\\frac{f^{(n)}(a)}{n!}$, so you have to ask of it too for which $x$ it settles.",
+   "trig-exp-derivatives": "The coefficients come from derivatives at one point, and for sine at 0 these go $0,1,0,-1$ and then around again."
+  },
+  "match": [
+   "taylor",
+   "maclaurin"
+  ],
+  "check": [
+   {
+    "q": "What is the coefficient of $x^3$ in the series of $e^{2x}$ around 0?",
+    "choices": [
+     "$\\frac16$",
+     "$\\frac13$",
+     "$8$",
+     "$\\frac43$",
+     "I don't know yet"
+    ],
+    "answer": 3,
+    "because": "Put $2x$ into $\\frac{u^3}{3!}$: $\\frac{8x^3}{6}$.",
+    "wrong": {
+     "0": "That is the coefficient for $e^x$.",
+     "1": "You cubed only the $x$. The 2 is cubed too.",
+     "2": "That is the third derivative at 0. It still has to be divided by $3!$."
+    }
+   },
+   {
+    "q": "Which polynomial is closest to $\\cos x$ near 0?",
+    "choices": [
+     "$x-\\frac{x^3}{6}$",
+     "$1-\\frac{x^2}{2}$",
+     "$1-x^2$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "At 0 cosine has the value 1, the slope 0 and the second derivative $-1$, and this polynomial has the same three.",
+    "wrong": {
+     "0": "That is for sine. At 0 it is 0, and cosine is 1 there.",
+     "2": "Its second derivative is $-2$. You forgot to divide by $2!$."
+    }
+   }
+  ]
+ },
+ "polar-calculus": {
+  "says": "Slopes, areas and lengths can also be found for a curve that is traced by a moving point or drawn around a center.",
+  "why": {
+   "polar": "The curve is given by $r$ and $\\theta$, so you write it as $x=r\\cos\\theta$ and $y=r\\sin\\theta$ before you can ask for its slope in the plane.",
+   "volumes": "There you cut an area into thin strips and added them. Here the thin pieces are slices from the center, each with area $\\frac12r^2\\,d\\theta$.",
+   "chain-rule": "$x$ and $y$ both depend on $t$, and the chain rule says $\\frac{dy}{dt}=\\frac{dy}{dx}\\cdot\\frac{dx}{dt}$. Divide, and you have the slope."
+  },
+  "match": [
+   "parametric curve",
+   "parametric equation",
+   "area in polar",
+   "polar area",
+   "slope of a parametric"
+  ],
+  "check": [
+   {
+    "q": "A point moves with $x=t^2$ and $y=t^3$. What is the slope of its path at $t=2$?",
+    "choices": [
+     "$3$",
+     "$12$",
+     "$\\frac13$",
+     "I don't know yet"
+    ],
+    "answer": 0,
+    "because": "$\\frac{dy}{dt}=12$ and $\\frac{dx}{dt}=4$, so it climbs 12 while it goes 4 to the right.",
+    "wrong": {
+     "1": "That is $\\frac{dy}{dt}$, how fast it climbs in time. Slope compares with the step to the right.",
+     "2": "You divided the other way around. Slope is climb over the step to the right."
+    }
+   },
+   {
+    "q": "What is the area of a thin slice from the center, with length $r$ and angle $d\\theta$?",
+    "choices": [
+     "$r\\,d\\theta$",
+     "$\\frac12r^2\\,d\\theta$",
+     "$r^2\\,d\\theta$",
+     "I don't know yet"
+    ],
+    "answer": 1,
+    "because": "It is nearly a triangle with height $r$ and base $r\\,d\\theta$.",
+    "wrong": {
+     "0": "That is the length of its outer edge, not its area.",
+     "2": "That would be a rectangle. The slice comes to a point, so it has half of that."
+    }
+   }
+  ]
+ }
+}

@@ -72,6 +72,8 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     private let turner = Turner()                        // camera queue only
     private var sideways = false, triedTurning = 0.0     // camera queue only; the page needs a quarter turn, and when that was last tried
     private var turned = deskView, aim: CGPoint?   // camera queue only; which way up the page was, and where it was tapped, as fractions
+    private var turnedKnown = deskView                   // camera queue only; Desk View always faces the writer, another camera has to read a page first
+    private var usual: Bool? { turnedKnown ? turned : nil }
     private var gestureTime: Double?                      // camera queue only; tags frames sent to the main thread
     private var count = 0, lastHand = Date()             // main thread only
     private static let sameX = 0.045, sameY = 0.03      // fractions of the picture; repeated taps on film landed within 0.03 and 0.01
@@ -153,7 +155,8 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         // While waiting for a tap it opens by itself, so it must not take the keyboard: a space typed elsewhere would take a photo.
         // The Dock icon comes after the window: an app that starts with one takes the keyboard.
         NSApp.applicationIconImage = Self.icon
-        if waitingForTap { window.orderFrontRegardless(); NSApp.setActivationPolicy(.regular) }
+        if hidden {}   // a rehearsal: everything runs, and nothing appears
+        else if waitingForTap { window.orderFrontRegardless(); NSApp.setActivationPolicy(.regular) }
         else { window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
         // A quiet way out if the page is never judged readable. Your arms may cross the page, so it waits 3 seconds.
         // In tap mode keys count only after a click in the window, so typing meant for another app can't take a photo.
@@ -233,7 +236,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         let now = ProcessInfo.processInfo.systemUptime
         if waiting { (aim, gestureTime) = (nil, nil) }
         let seen = fingers(pixels), tips = seen.filter { $0.sure > 0.35 }
-        tapLog?.write(Data((["\(now)"] + seen.map { String(format: "%.4f %.4f %.2f %.2f", $0.p.x, $0.p.y, $0.sure, $0.reach) }).joined(separator: " ").appending("\n").utf8))
+        logTips(seen, at: now)
         if now - lastFrame > 0.5 { taps.startOver() }   // a photo was being taken in between
         let step = min(0.2, max(0, now - lastFrame))
         lastFrame = now
@@ -338,7 +341,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
             if news.sideways { sideways.toggle(); place = nil; placed = -100; taps.startOver(); return }
             place = news.place
             gap = news.gap
-            if place != nil { turned = news.turned }
+            if place != nil { (turned, turnedKnown) = (news.turned, true) }
         }
         let interval: Double = stay || deskView ? 3 : (place != nil ? 25 : 5)
         guard now - placed > interval else { return }
@@ -348,17 +351,18 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         let live = CIImage(cvPixelBuffer: pixels)
         guard let copy = ciContext.createCGImage(live, from: live.extent) else { return }
         lock.lock(); finding = true; let calm = waitingForTap && now - handAt >= 3 && now - aheadAt >= (ahead ?? .infinity) && handTime >= min(10, (ahead ?? 0) / 5); lock.unlock()
+        let usual = usual
         finder.async {
             let raw = CIImage(cgImage: copy), image = self.finderEvener.even(raw, width: raw.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? raw
-            var seen = look(at: image), place: PagePlace?, gap = false
-            let turn = liesSideways(image, seen)
+            var seen = look(at: image, turned: usual, raw: raw), place: PagePlace?, gap = false
+            let turn = liesSideways(image, seen, raw: raw)
             if !turn {
                 let page = outline(seen, tap: nil).page, status = Self.viewOf(seen, page)
                 DispatchQueue.main.async { self.setView(status, at: now, missing: page == nil) }
                 if let page {
                     let all = seen.upright.extent, near = seen.flipped ? all.maxY - page.crop.maxY : page.crop.minY - all.minY
                     gap = near > max(page.crop.width * 0.04, penReach * all.height)   // farther than a tap may miss the page by
-                    if calm { self.readAhead(seen, page, at: now) }
+                    if calm { self.readAhead(seen, page, raw: raw, at: now) }
                     seen.crop = page.crop; place = PagePlace(seen, raw: raw)
                 }
             }
@@ -367,10 +371,13 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     }
 
     /// With --ahead: the hand has left the page and there is new writing, so a picture is kept for the coach to read before anybody asks.
-    /// Nothing is said or shown.
-    private func readAhead(_ seen: Look, _ page: PageOutline, at now: Double) {
-        guard !seen.pointing, !seen.mayClear, seen.text.contains(where: { page.crop.intersects($0) }),
-              let shown = ciContext.createCGImage(seen.upright, from: seen.upright.extent),
+    /// Nothing is said or shown. A dark shirt with light printing has an outline and writing too, so the picture must also be mostly plain paper.
+    /// A tap isn't held to that: refusing a real page would be worse there.
+    private func readAhead(_ seen: Look, _ page: PageOutline, raw: CIImage, at now: Double) {
+        guard !seen.pointing, !seen.mayClear, seen.text.contains(where: { page.crop.intersects($0) }) else { return }
+        let plain = plainness(page, in: seen, raw: raw)
+        guard plain >= 0.7 else { note(String(format: "read ahead refused %.3f plain_%.2f", now, plain)); return }
+        guard let shown = ciContext.createCGImage(seen.upright, from: seen.upright.extent),
               let copy = Self.pageCopy(shown, extent: seen.upright.extent, page: page) else { return }
         let paper = copy.cropped(to: page.crop.integral)
         lock.lock(); aheadAt = now; lock.unlock()
@@ -404,7 +411,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     private func checkPage(_ pixels: CVPixelBuffer, _ fingers: (CVPixelBuffer) -> [Tip]) {
         let now = ProcessInfo.processInfo.systemUptime
         lastLook = Date()
-        inspect(CIImage(cvPixelBuffer: pixels), now, aim, turned, gestureTime, queued: false) { fingers(pixels) }
+        inspect(CIImage(cvPixelBuffer: pixels), now, aim, usual, gestureTime, queued: false) { fingers(pixels) }
     }
 
     // Keep at most one owned frame in flight. Drop page samples, not fingertip samples, if OCR is slow.
@@ -419,22 +426,22 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         }
         lastLook = Date()
         // FIFO behind receivedTap/startCheck on main, even for a drag resolved in one frame.
-        DispatchQueue.main.async { [aim, turned, gestureTime] in
+        DispatchQueue.main.async { [aim, usual, gestureTime] in
             guard self.asked, self.tapTime == gestureTime else { self.readerFree.signal(); return }
             self.reader.async {
-                self.inspect(CIImage(cgImage: copy), now, aim, turned, gestureTime, queued: true) { tips }
+                self.inspect(CIImage(cgImage: copy), now, aim, usual, gestureTime, queued: true) { tips }
                 self.readerFree.signal()
             }
         }
     }
 
-    private func inspect(_ raw: CIImage, _ now: Double, _ aim: CGPoint?, _ turned: Bool, _ gesture: Double?, queued: Bool, fingers: () -> [Tip]) {
+    private func inspect(_ raw: CIImage, _ now: Double, _ aim: CGPoint?, _ turned: Bool?, _ gesture: Double?, queued: Bool, fingers: () -> [Tip]) {
         let light = queued ? readerEvener : evener
         let image = light.even(raw, width: raw.extent.width).map { CIImage(cvPixelBuffer: $0) } ?? raw, size = image.extent.size
-        var seen = look(at: image, tap: aim.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }, turned: turned)
+        var seen = look(at: image, tap: aim.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }, turned: turned, raw: raw)
         if !queued, !deskView, aim == nil, ProcessInfo.processInfo.systemUptime - triedTurning > 2 {
             triedTurning = ProcessInfo.processInfo.systemUptime
-            if liesSideways(image, seen) { sideways.toggle(); return }
+            if liesSideways(image, seen, raw: raw) { sideways.toggle(); return }
         }
         // Tap and outline use upright pixels. No local brightness test: the finger may have landed in shade.
         func upright(_ p: CGPoint) -> CGPoint {
@@ -445,7 +452,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
         var candidate: Candidate?, why = result.why, message = status
         if let page = result.page {
             seen.crop = page.crop
-            if !queued, let found = PagePlace(seen, raw: raw) { (self.turned, place, placed) = (seen.flipped, found, now) }
+            if !queued, let found = PagePlace(seen, raw: raw) { (self.turned, self.turnedKnown, place, placed) = (seen.flipped, true, found, now) }
             let finger = max(page.crop.width * 0.04, penReach * size.height)
             let edge = page.shape.copy(strokingWithWidth: 2 * finger, lineCap: .round, lineJoin: .round, miterLimit: 1)
             if let spot, !page.shape.contains(spot), !edge.contains(spot) {
