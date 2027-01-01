@@ -172,7 +172,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 let st={m:'collapse',w:'calc',c:null,ex:'(p ∧ q) → ¬r',val:{},i:0,ask:false,sub:0,si:0,own:'(x+1)^2 - 5(x+1) + 6',rel:0,k:null,sv:[6,1,0,2],mv:0,seen:[]};
 /* ---------- values: true/false or exact fractions ---------- */
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-const fr=(n,d=1)=>{if(!d)throw Error('That divides by zero, so it has no value.');const g=gcd(n,d)||1,s=d<0?-1:1;n=s*n/g;d=s*d/g;if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d))throw Error('Those numbers get too big for this page.');return{n:n||0,d}};
+const safe=n=>{if(!Number.isSafeInteger(n))throw Error('Those numbers get too big for this page.');return n};
+const fr=(n,d=1)=>{if(!d)throw Error('That divides by zero, so it has no value.');const g=gcd(safe(n),safe(d))||1,s=d<0?-1:1;n=s*n/g;d=s*d/g;return{n:n||0,d}};
 const show=v=>typeof v==='boolean'?(v?'T':'F'):(v.n<0?'−':'')+Math.abs(v.n)+(v.d>1?'/'+v.d:'');
 const same=(a,b)=>typeof a==='boolean'||typeof b==='boolean'?a===b:a.n===b.n&&a.d===b.d;
 /* ---------- parser ---------- */
@@ -212,9 +213,9 @@ function html(n,mark,root=true){
 const RULE={not:'¬ flips the value',and:'∧ is T only when both sides are T',or:'∨ is F only when both sides are F',imp:'→ is F only when T leads to F',iff:'↔ is T when both sides match'};
 function apply(n){const a=n.a.v,b=n.b?.v;switch(n.t){
  case'not':return!a;case'and':return a&&b;case'or':return a||b;case'imp':return!a||b;case'iff':return a===b;
- case'neg':return fr(-a.n,a.d);case'add':return fr(a.n*b.d+b.n*a.d,a.d*b.d);case'sub':return fr(a.n*b.d-b.n*a.d,a.d*b.d);
+ case'neg':return fr(-a.n,a.d);case'add':return fr(safe(a.n*b.d)+safe(b.n*a.d),a.d*b.d);case'sub':return fr(safe(a.n*b.d)-safe(b.n*a.d),a.d*b.d);
  case'mul':return fr(a.n*b.n,a.d*b.d);case'div':return fr(a.n*b.d,a.d*b.n);
- case'pow':{if(b.d!==1||Math.abs(b.n)>12)throw Error('This page only handles whole-number powers up to 12.');const k=Math.abs(b.n);return b.n<0?fr(a.d**k,a.n**k):fr(a.n**k,a.d**k)}}}
+ case'pow':{if(!a.n&&!b.n)throw Error('Zero to the power of zero has no value.');if(b.d!==1||Math.abs(b.n)>12)throw Error('This page only handles whole-number powers up to 12.');const k=Math.abs(b.n);return b.n<0?fr(a.d**k,a.n**k):fr(a.n**k,a.d**k)}}}
 /* ---------- collapse: returns every line, the piece in play, and its value ---------- */
 function collapse(tree,val){
  const out=[],vs=[];let fresh=new Map();
@@ -250,7 +251,7 @@ function paint(){
  $('cnext').textContent=L?.plug?'Put the values in':'Next piece';$('cplay').textContent=timer?'Pause':'Play';$('ask').setAttribute('aria-pressed',st.ask);keep()}
 const halt=()=>{clearInterval(timer);timer=0};
 const go=d=>{st.i=Math.max(0,Math.min(lines.length-1,st.i+d));tries=0;$('guess').value='';paint()};
-function readVal(s){s=s.trim().replace('−','-');if(/^(t|true)$/i.test(s))return true;if(/^(f|false)$/i.test(s))return false;const m=s.match(/^(-?\d+)(?:\/(\d+)|\.(\d+))?$/);if(!m)return null;if(m[3])return fr(+s.replace('.',''),10**m[3].length);try{return fr(+m[1],+(m[2]||1))}catch{return null}}
+function readVal(s){s=s.trim().replace('−','-');if(/^(t|true)$/i.test(s))return true;if(/^(f|false)$/i.test(s))return false;const m=s.match(/^(-?\d+)(?:\/(\d+)|\.(\d+))?$/);if(!m)return null;try{if(m[3])return fr(+s.replace('.',''),10**m[3].length);return fr(+m[1],+(m[2]||1))}catch{return null}}
 $('exs').innerHTML=EX.map((e,i)=>`<button type="button" class="math" data-e="${i}">${esc(e.replace('^2','²').replace(' - ',' − '))}</button>`).join('');
 $('exs').onclick=e=>{const b=e.target.closest('[data-e]');if(b){halt();st.ex=$('ex').value=EX[b.dataset.e];st.i=0;drawC()}};
 $('ex').oninput=()=>{halt();st.ex=$('ex').value;st.i=0;drawC()};

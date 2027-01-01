@@ -358,7 +358,7 @@ function draw() {
 
   // Weekly quiz
   const w = S.week, K7 = $("weekly"), when = day(w.next).toLocaleDateString("en-US", { weekday:"long", month:"short", day:"numeric" }); K7.replaceChildren();
-  if (w.ready) K7.append(el("h3", "", "Your quiz is ready"), el("p", "muted", "Made from what you missed or weren’t sure about."), link("Take the quiz", `/data/quizzes/${w.ready}.html`, "btn go"));
+  if (w.ready) K7.append(el("h3", "", "Your quiz is ready"), el("p", "muted", "Made from what you missed or weren’t sure about."), link(w.resume ? "Resume the quiz" : "Take the quiz", `/data/quizzes/${w.ready}.html`, "btn go"));
   else { K7.append(el("p", "", w.collected ? `${plural(w.collected, "thing")} collected this week. Your quiz is made on ${when}.` : `Nothing collected yet this week. Anything you miss or mark “not sure” lands here, and turns into a quiz on ${when}.`)); if (w.questions) K7.append(button("Quiz me now", "", () => act("quiz-now", null, "Your quiz is ready"))); }
   // Next module
   const todo = S.modules.filter(m => !m.done), m = todo[0], N = $("next"); N.replaceChildren(); $("todo").replaceChildren(); $("nextCard").hidden = !S.modules.length;

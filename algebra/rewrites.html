@@ -37,14 +37,28 @@ let KINDS = {}, chosen = new Set(), set = [], answers = [], saving = Promise.res
 const load = async kinds => { const r = await fetch(`/rewrites.json?n=10&kinds=${kinds.join(",")}`); if (!r.ok) throw 0; return r.json(); };
 const say = text => { $("note").textContent = text; };
 // Only the new answer is sent, and the server adds it, so two open windows don't overwrite each other's.
-const save = answer => { saving = saving.then(async () => {
-  const sent = await fetch("/rewrites", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(answer) }); if (!sent.ok) throw 0; say("");
-}).catch(() => say("I couldn’t save that answer. Is MathLeet still running?")); };
+const warnOnLeave = e => { e.preventDefault(); e.returnValue = true; };
+let pending = 0;
+const save = answer => {
+  const body = JSON.stringify(answer);
+  pending++; addEventListener("beforeunload", warnOnLeave);
+  saving = saving.then(async () => {
+    for (;;) {
+      try {
+        const sent = await fetch("/rewrites", { method:"POST", headers:{ "X-MathLeet":"1", "X-MathLeet-Data":"__DATA_ID__" }, body, keepalive:true });
+        if (sent.ok) break;
+      } catch {}   // a lost reply can be retried: the server keeps an identical answer only once
+      say("Not saved yet. Keep this tab open while it tries again.");
+      await new Promise(resolve => setTimeout(resolve, 3000));
+    }
+    if (!--pending) { say(""); removeEventListener("beforeunload", warnOnLeave); }
+  });
+};
 
 function only(id) { for (const s of ["pick", "play", "done"]) $(s).hidden = s !== id; $("intro").hidden = id !== "pick"; scrollTo(0, 0); }
 
 async function start(ready) {
-  $("mix").disabled = $("start").disabled = true; say("");
+  $("mix").disabled = $("start").disabled = true; if (!pending) say("");
   try { await saving; const got = await (ready || load(Object.keys(KINDS).filter(k => chosen.has(KINDS[k].group)))); set = got.items; KINDS = got.kinds; }
   catch { say("I couldn’t make a set. Is MathLeet still running?"); return; }
   finally { $("mix").disabled = $("start").disabled = false; first = null; }

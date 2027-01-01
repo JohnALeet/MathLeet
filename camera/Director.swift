@@ -55,7 +55,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     private let wishes = ["answer", "explain", "reps", "flashcard"]
     private let wish = NSSegmentedControl(labels: ["Answer (1)", "I’ll explain (2)", "Reps (3)", "Flashcard (4)"], trackingMode: .selectOne, target: nil, action: nil)
     private let wishLabel = NSTextField(labelWithString: "After a drag:")
-    private var done = false, force = false              // main thread only
+    private var done = false, force = false, spacePressed = false              // main thread only
     private var problem = "", problemSince = Date()      // main thread only
     private var steadySince: Date?, lastCrop = CGRect.zero, wasPointing = false
     private var lastLook = Date.distantPast, lastShown = Date.distantPast, taps = configuredHands()   // camera queue only
@@ -168,9 +168,10 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
             if !self.wish.isHidden, let n = Int(event.charactersIgnoringModifiers ?? ""), (1...4).contains(n) { self.wish.selectedSegment = n - 1; return nil }
             guard event.charactersIgnoringModifiers == " ", !event.isARepeat else { return event }
             if tapMode && trigger == .palm { return nil }
+            self.spacePressed = true
             self.setWaiting(false)
             self.advice.stringValue = "Taking it in 3 seconds…"
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self.force = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { if self.spacePressed { self.force = true } }
             return nil
         }
         if !again, practice == nil { voice.say(waitingForTap ? Talk.hello.next() + " " + Self.instruction : "Let's take a look at your page.") }
@@ -651,6 +652,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
     }
 
     private func goBack(_ message: String) {
+        spacePressed = false
         (asked, tapSpot, slideEnd, steadySince, force, problem) = (false, nil, nil, nil, false, "")
         best = nil
         advice.stringValue = message
@@ -708,7 +710,7 @@ final class Director: NSObject, NSApplicationDelegate, NSWindowDelegate, AVCaptu
                 keepCompany(count)
             }
             // Facet comes up at once and says the page is being read.
-            if asked, rehearsal == nil { try? pages("--busy", tapSpot == nil ? "palm" : slideEnd == nil ? "tap" : "drag", outputURL.appendingPathComponent("\(count).jpg").path) }
+            if asked || spacePressed, rehearsal == nil { try? pages("--busy", !asked ? "key" : tapSpot == nil ? "palm" : slideEnd == nil ? "tap" : "drag", outputURL.appendingPathComponent("\(count).jpg").path) }
             // The note comes last, so whoever waits for it finds the photo complete.
             do { try note.write(to: outputURL.appendingPathComponent("\(count).txt"), atomically: true, encoding: .utf8) } catch { fail("could not write in \(outputURL.path)") }
             logDecision("saved")

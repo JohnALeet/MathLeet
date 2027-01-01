@@ -171,7 +171,7 @@ class Hand:
         self.s, self.paper, self.trace = settings, paper, trace
         self.trail, self.track, self.places, self.reaches = [], [], [], []
         self.knuckles = []
-        self.quiet = 0
+        self.quiet, self.rested_until = 0, -1
         self.spot = self.up = None
         self.reason = ''
 
@@ -331,7 +331,7 @@ class Hand:
             if self.track and t - self.track[-1][0] > p.tip_gap: self.track = []
             return None
         self.track = [s for s in self.track if t - s[0] <= p.bob_window] + [sample]
-        if t <= self.quiet: return self.reject(2, 'cooldown remaining (s)', self.quiet - t, '< 0')
+        if t <= self.quiet and self.rested_until != self.quiet: return self.reject(2, 'cooldown remaining (s)', self.quiet - t, '< 0')
         if not self.pointing: return self.reject(2, 'median reach', self.reach, f'> {self.s.reach}', self.reach)
         if len(self.track) < p.bob_frames: return self.reject(3, 'frames', len(self.track), f'>= {p.bob_frames}')
         all_turns = turns(self.track, p.bob_step, p.turn_room)
@@ -389,6 +389,7 @@ class Hand:
         if not self.sliding:
             if far(tip, start) > (p.short_slide - p.slide_margin if certain else p.slide): self.sliding = True
             elif age > (p.clear_hold if certain else p.small_hold) and still:
+                self.rested_until = t + p.cooldown
                 return end('tap', f'held for {age:.3f}s > {p.clear_hold if certain else p.small_hold}s')
             elif age > (p.clear_timeout if certain else p.small_timeout):
                 self.reject(11, 'motion after tap', span, f'< {max(p.still_room, p.still_fraction * self.height):.4g}'); return end(doubt, f'waited {age:.3f}s')
@@ -451,8 +452,11 @@ def replay(frames, settings=TODAY, live=False, trace=None, up=1, palms=None):
             tip = pairs.get(h)
             if tip: h.saw(tip, t)
             h.up = up
+            rearmed = h.rested_until == quiet
             g = h.add(h.finger if tip else None, t)
-            if g and not event and paper(*g[1]): event = g
+            if g and not event and paper(*g[1]):
+                if t > quiet or rearmed: event = g
+                elif trace: trace(12, 'both-hand cooldown remaining (s)', quiet - t, '< 0')
         hands = [h for h in hands if t - h.t <= settings.hand_gap or h.spot]
         for tip in left[:2 - len(hands)]:
             h = Hand(settings, paper, trace); hands.append(h)
@@ -467,10 +471,9 @@ def replay(frames, settings=TODAY, live=False, trace=None, up=1, palms=None):
                 seen = [pt for _, pt in raised if pt]
                 if len(seen) > settings.palm_fraction * len(raised) and all(max(coords) - min(coords) < settings.palm_room for coords in zip(*seen)):
                     event, hands, lowered = ('palm', None, None, 'raised hand'), [], False
-        if event and t > quiet:
+        if event:
             kind, start, end, why = event
             found.append((t, kind, visible(start), visible(end), why)); quiet = t + settings.cooldown
-        elif event and trace: trace(12, 'both-hand cooldown remaining (s)', quiet - t, '< 0')
         if trace: trace.frame(t)
     return found
 

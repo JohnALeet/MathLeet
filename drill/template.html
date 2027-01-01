@@ -104,7 +104,8 @@ const DAY = 86400000, COPY = 3, TOTAL = 6;   // three copies, then three from me
 const saved = await load();
 saved.cards ||= {}; saved.times ||= {};
 const today = new Date().toDateString();
-if (saved.day !== today) { saved.day = today; saved.reps = {}; }   // reps start fresh each day
+if (saved.day !== today) { saved.day = today; saved.reps = {}; saved.repIds = {}; }   // reps start fresh each day
+saved.repIds ||= {};
 const save = () => store(saved);
 
 $("menu").hidden = !web;
@@ -127,17 +128,22 @@ function reps() {
   graph("g1", c.graph);
   $("rep").disabled = done >= TOTAL; $("prev").disabled = n === 0; $("skip").disabled = n === D.chunks.length - 1;
 }
-function count() { const k = D.chunks[n].name; saved.reps[k] = Math.min(TOTAL, (saved.reps[k] || 0) + 1); }
+function count(attempt) {
+  const k = D.chunks[n].name;
+  (saved.repIds[k] ||= []).push(attempt);
+  saved.reps[k] = Math.min(TOTAL, (saved.reps[k] || 0) + 1);
+}
 function fresh() { peeking = peeked = comparing = false; began = null; }
 $("rep").onclick = () => {
-  if ((saved.reps[D.chunks[n].name] || 0) < COPY) { count(); fresh(); save(); } else { comparing = (Date.now() - began) / 1000; }
+  if ((saved.reps[D.chunks[n].name] || 0) < COPY) { count(crypto.randomUUID()); fresh(); save(); } else { comparing = (Date.now() - began) / 1000; }
   reps();
 };
 // Only reps that match count. Very long ones were probably interrupted, so their time isn't kept.
 function judge(ok) {
   const s = Math.round(comparing * 10) / 10 || 0.1;
-  (saved.times[D.chunks[n].name] ||= []).push({ attempt: crypto.randomUUID(), at: Date.now(), s: s < 300 ? s : null, ok, peeked });
-  if (ok) count();
+  const attempt = crypto.randomUUID();
+  (saved.times[D.chunks[n].name] ||= []).push({ attempt, at: Date.now(), s: s < 300 ? s : null, ok, peeked });
+  if (ok) count(attempt);
   fresh(); save(); reps(); progress();
 }
 $("yes").onclick = () => judge(true); $("no").onclick = () => judge(false);

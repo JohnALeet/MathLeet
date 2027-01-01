@@ -14,7 +14,7 @@ case $? in
 esac
 server=
 finish() {
-  [ -z "$server" ] || { kill "$server" 2>/dev/null; rm -f "$data/server-url"; }
+  [ -z "$server" ] || { kill "$server" 2>/dev/null && rm -f "$data/server-url"; }   # one that was refused leaves the running server's address
   [ "$(cat "$data/session-pid" 2>/dev/null)" != $$ ] || rm -f "$data/session-pid"
   bin/deskshot --new-page >/dev/null 2>&1   # no picture of the last page stays
 }

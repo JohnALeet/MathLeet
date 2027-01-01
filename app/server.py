@@ -7,10 +7,11 @@
   server.py --running      print the address if it runs already, for this data folder
   server.py --open PAGE    open a page such as data/drills/NAME.html, through the server if it is running
                            (a lesson appears in the window that already shows one)
-  server.py --busy tap|drag|palm         a gesture was seen: bring up the Facet window, which says the page is being read
+  server.py --busy tap|drag|palm|key     a check was requested: bring up the Facet window, which says the page is being read
   server.py --open "modes#collapse=..."   show an expression in one of the modes; modes/modes.html lists the links
 """
 import base64
+import fcntl
 import hashlib
 import json
 import os
@@ -38,12 +39,11 @@ APP = DATA / "app-pid"   # the MathLeet app
 HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html", "/station": "home/station.html", "/missing": "home/missing.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
-PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
 
 SAVING = threading.Lock()
 LESSON = re.compile(r"data/lessons/[\w-]+\.html(#(hint|step)=\d{1,2})?")
 showing = {"turn": 0, "page": None, "seen": -9.0, "busy": None, "busyTurn": 0, "since": 0.0, "kind": None, "shot": None, "photo": None}   # the page to show, when an open one last asked, and the gesture being answered
-GESTURES = ("tap", "drag", "palm")
+GESTURES = ("tap", "drag", "palm", "key")
 WINDOW = ROOT / "bin" / "Facet.app"
 PAGE_LOG = DATA / "pages.json"   # the check pages shown lately, newest first
 sys.path.insert(0, str(ROOT / "quiz"))
@@ -56,6 +56,7 @@ import tex  # noqa: E402
 import rewrites  # noqa: E402
 import ask as study_requests  # noqa: E402
 import section  # noqa: E402
+import source_file  # noqa: E402
 import weekly  # noqa: E402
 import myweek  # noqa: E402
 import xp  # noqa: E402
@@ -69,6 +70,7 @@ import deck  # noqa: E402
 import duck  # noqa: E402
 import sheet  # noqa: E402
 
+PROGRESS = re.compile(rf"/progress/({source_file.QUIZ_KEY}|[a-z0-9-]{{1,80}})")
 SCRIPTS = ("/music.js", "/people.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/pictures.js", "/roadmap.js", "/follow.js", "/jargon.js")
 WINGS = {"Derivatives": "calc", "Integrals": "calc", "Series and sequences": "calc", "Algebra and trig": "alg", "Number theory": "num", "Logic and sets": "log"}
 
@@ -182,11 +184,21 @@ def merge_drill(old, incoming):
     if old.get("day") and incoming.get("day"):
         if old["day"] == incoming["day"]:
             reps = old.get("reps", {}).copy()
+            ids = old.get("repIds", {}).copy()
             for chunk, count in incoming.get("reps", {}).items():
-                reps[chunk] = max(reps.get(chunk, 0), count)
-            merged["reps"] = reps
+                before = set(ids.get(chunk, []))
+                after = set(incoming.get("repIds", {}).get(chunk, []))
+                previous = reps.get(chunk, 0)
+                reps[chunk] = max(previous, count)   # older pages send counts alone
+                if after:
+                    ids[chunk] = sorted(before | after)
+                    legacy = max(previous - len(before), count - len(after), 0)
+                    reps[chunk] = max(reps[chunk], min(6, legacy + len(ids[chunk])))
+            merged.update(reps=reps, repIds=ids)
         elif datetime.strptime(old["day"], "%a %b %d %Y") > datetime.strptime(incoming["day"], "%a %b %d %Y"):
-            merged.update(day=old["day"], reps=old["reps"])
+            merged.update(day=old["day"], reps=old["reps"], repIds=old.get("repIds", {}))
+        else:
+            merged["repIds"] = incoming.get("repIds", {})
     return merged
 
 
@@ -229,10 +241,16 @@ def week():
         except SystemExit as e:
             print(f"The weekly quiz wasn't made: {e}", file=sys.stderr)
     names = sorted(p.stem for p in (DATA / "quizzes").glob("week-*.html") if p.stem[5:15] >= weekly.monday().isoformat())
-    done = lambda n: bool(read(DATA / "progress" / f"quiz-{n}.json", {}).get("answers"))
-    waiting = [n for n in names if not done(n)]
+    waiting = []
+    for name in names:
+        saved = read(DATA / "progress" / f"quiz-{name}.json", {})
+        answered = {a["id"] for a in xp.answers(saved) if a.get("from", 0) == saved.get("from", 0)}
+        ids = {str(q["id"]) for q in read(DATA / "quizzes" / f"{name}.json", {}).get("items", [])}
+        if not answered or ids - answered:
+            waiting.append((not bool(answered), name))
+    ready = min(waiting) if waiting else None
     found = weekly.collect(weekly.monday(), today + timedelta(1))
-    return {"ready": waiting[0] if waiting else None, "collected": len(found), "questions": len({q["id"] for _, qs in found for q in qs}), "next": (weekly.monday() + timedelta(7)).isoformat()}
+    return {"ready": ready[1] if ready else None, "resume": bool(ready and not ready[0]), "collected": len(found), "questions": len({q["id"] for _, qs in found for q in qs}), "next": (weekly.monday() + timedelta(7)).isoformat()}
 
 
 def glossary():
@@ -409,7 +427,7 @@ def state():
             for rep in reps:
                 count(rep["at"])
         boxes = saved.get("cards", {})
-        due = [c for c in drill.get("cards", []) if boxes.get(c["id"], {}).get("due", 0) <= now]
+        due = [c for c in drill.get("cards", []) if boxes.get(str(c["id"]), {}).get("due", 0) <= now]
         due.sort(key=lambda c: ({"mistake": 0, "work": 1}.get(c["from"], 2), not c.get("sure")))
         today = saved.get("reps", {}) if saved.get("day") == datetime.now().strftime("%a %b %d %Y") else {}
         drills.append({"name": page.stem, "title": drill.get("title", page.stem), "chunks": len(drill.get("chunks", [])),
@@ -623,6 +641,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in HOME:
             nonce = secrets.token_urlsafe(16)
             page = (ROOT / HOME[path]).read_text(encoding="utf-8").replace("__NONCE__", nonce)
+            if path == "/rewrites":
+                page = page.replace("__DATA_ID__", WHO)
             page = tex.dress(page)
             policy = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; frame-ancestors 'none'"
             if "/*KATEX*/" in page:   # a page with typeset math carries the fonts in it
@@ -714,7 +734,16 @@ class Handler(BaseHTTPRequestHandler):
             body = file.read_bytes() if file.is_file() else b""
             if path == "/graph/graph.html":   # it is also opened as a file, so it is dressed only here
                 body = tex.dress(body.decode()).encode()
-            if path.startswith("/data/drills/"):   # practice that waits in the browser has to know whose it is
+            if path.startswith("/data/lessons/"):   # use today's setting even for pages built before it changed
+                voice = b"false" if settings()["voice"] == "off" else b"true"
+                body = re.sub(rb'(?<!\\)"voiceOn": (?:true|false)(?=[,}])', b'"voiceOn": ' + voice, body, count=1)
+            if path.startswith("/data/quizzes/") and b'$("retry").onclick = start; start();' in body:
+                # Keep the saved questions and page nonce. Older built quizzes need today's resume and save code too.
+                script = re.compile(rb'<script type="module" nonce="[\w-]+">(\s*// Served quizzes use the data folder\..*?)</script>', re.S)
+                if old := script.search(body):
+                    current = script.search((ROOT / "quiz/template.html").read_bytes())
+                    body = body[:old.start(1)] + current[1] + body[old.end(1):]
+            if path.startswith(("/data/drills/", "/data/quizzes/")):   # practice that waits in the browser has to know whose it is
                 body = body.replace(b"<title>", f'<meta name="mathleet-data" content="{WHO}"><title>'.encode(), 1)
             return self.reply(200, with_duck(with_menu(body)), "text/html") if body else self.reply(404, b"No such page")
         match = PROGRESS.fullmatch(path)
@@ -912,19 +941,31 @@ elif sys.argv[1:] == ["--running"]:
     print(running() or sys.exit(1))
 elif sys.argv[1:] in ([], ["--home"]) or sys.argv[1:2] == ["--app"] and len(sys.argv) == 3 and sys.argv[2].isdigit():
     for_app = sys.argv[1:2] == ["--app"]
+    DATA.mkdir(parents=True, exist_ok=True)
     if for_app:
-        DATA.mkdir(parents=True, exist_ok=True)
         APP.write_text(sys.argv[2])
         if base := running():
             print(base)
             raise SystemExit
+    # Keep the descriptor open until exit. Removing the lock file could give a second writer its own lock.
+    writer = (DATA / "server.lock").open("a")
+    for _ in range(20):   # a server that is just closing lets go in a moment, and one that is just starting can soon be shared
+        try:
+            fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except BlockingIOError:
+            if for_app and (base := running()):
+                print(base)
+                raise SystemExit
+            time.sleep(0.25)
+    else:
+        raise SystemExit("MathLeet is already running for this data folder.")
     for port in [*range(8765, 8775), 0]:
         try:
             server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
             break
         except OSError:
             continue
-    DATA.mkdir(parents=True, exist_ok=True)
     mine = f"http://127.0.0.1:{server.server_address[1]}"
     URL.write_text(mine)
     if for_app:

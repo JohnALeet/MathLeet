@@ -24,7 +24,7 @@ main { max-width:1240px; margin:14px auto; display:grid; gap:20px; } h1 { font:4
 <section class="card" id="stuck" aria-live="polite" hidden><h2 id="stuckHead"></h2><p id="stuckAsk"></p><p id="stuckFirst" hidden></p><p class="muted" id="stuckSays"></p><div class="row"><button class="go" id="stuckGo"></button><button class="go quiet" id="stuckMove" hidden>Show a first move</button></div></section>
 <section class="card" id="work" hidden><h2>What you wrote, line by line</h2><p id="problem"></p><ol id="lines"></ol></section></div></div></main>
 <script nonce="__NONCE__">
-const $ = id => document.getElementById(id), GOT = { tap:"Got your double tap", palm:"Got your raised palm", drag:"Got your slide" };
+const $ = id => document.getElementById(id), GOT = { tap:"Got your double tap", palm:"Got your raised palm", drag:"Got your slide", key:"Got your request" };
 const MARK = { holds:"✓ holds", recheck:"↻ look again", open:"? open", unclear:"? not judged" };
 const front = () => { try { window.webkit.messageHandlers.front.postMessage(""); } catch {} };
 // Both windows follow the queue. Only the in-flight POST belongs to this window.

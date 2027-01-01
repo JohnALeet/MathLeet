@@ -381,6 +381,20 @@ class TuneTaps(Case):
 
         self.assertRegex(report, r"tap at 232\.\d+s: bob height [\d.]+ > 0.015, sideways drift [\d.]+ < 0.05")
 
+    def test_two_fresh_taps(self):
+        import tune_taps as tune
+        def gestures(second_bobs):
+            frames = []
+            for i in range(7 * 24):
+                t = i / 24
+                y = .4 + sum(.03 * abs(math.sin(math.pi * (t - start) / .3))
+                             for start, bobs in [(1, 2), (2.8, second_bobs)] if start < t < start + .3 * bobs)
+                frames.append((t, [(.5, y, 1, False)]))
+            return [e[1] for e in tune.replay(frames, up=None)]
+        self.assertEqual(gestures(0), ["tap"])
+        self.assertEqual(gestures(1), ["tap"])
+        self.assertEqual(gestures(2), ["tap", "tap"])
+
     def test_gap(self):
         import tune_taps as tune
         frames = [tune.parse(line, "posture") for line in (ROOT / "tests/t2.txt").read_text().splitlines()]
@@ -1680,6 +1694,31 @@ class Pages(Case):
             collapse(tree,st.val); assert.equal(show(tree.v),result);
           }`);''')
 
+    def collapse_check(self, checks):
+        self.page_js('''const assert=require('assert/strict'), nodes={}, $=id=>nodes[id]??={setAttribute(){}};
+        const keep=()=>{}, esc=x=>x, src=require('fs').readFileSync('modes/modes.html','utf8');
+        eval(src.slice(src.indexOf('let st='), src.indexOf('/* ---------- substitute')) + `
+          st.ask=true;
+          function open(expr){st.ex=expr;st.i=0;drawC()}
+          ''' + checks + '`);')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_collapse_large_products(self):
+        self.collapse_check('''for(const expr of ['100000001/100000000-100000000/99999999',
+              '6004799503160663/3-4003199668773775/2']) {
+            open(expr);assert.match($('msg').textContent,/too big/);assert.equal($('gform').hidden,true);
+          }
+          open('101/100-100/99');assert.equal(show(lines.at(-2).v),'−1/9900');''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_collapse_zero_power(self):
+        self.collapse_check('''for(const expr of ['0^0','(1-1)^(2-2)']) {
+            open(expr);assert.match($('msg').textContent,/no value/);assert.equal($('gform').hidden,true);
+          }
+          for(const [expr,want] of [['0^2','0'],['2^0','1']]) {
+            open(expr);assert.equal($('gform').hidden,false);assert.equal(show(lines[0].v),want);
+          }''')
+
     def test_series_equality_condition(self):
         cards = json.loads((ROOT / "facet/library.json").read_text())
         for name, center in [("taylor", "at a"), ("maclaurin", "at 0")]:
@@ -1750,6 +1789,25 @@ class Pages(Case):
         path.write_text(json.dumps(quiz))
         self.run_("quiz/make_quiz.py", str(path), ok=False)
 
+    def test_quiz_progress_names(self):
+        base = self.quiz_server()
+        for name, ok in [("Unit_1", True), ("A" * 75, True), ("a" * 76, False), ("two words", False), ("name.part", False)]:
+            path = self.data / (name + ".json")
+            q = dict(id="sum", kind="choose", problem="1+1", choices=["2", "3"], right=1, why="Two.")
+            path.write_text(json.dumps(dict(title="Sum", items=[q])))
+            self.run_("quiz/make_quiz.py", str(path), ok=ok)
+            if ok:
+                with urllib.request.urlopen(f"{base}/data/quizzes/{name}.html") as r:
+                    self.assertIn(f'"quiz-{name}"'.encode(), r.read())
+                url = f"{base}/progress/quiz-{name}"
+                saved = {"answers": [dict(id="sum", at=123, ok=True, sure=True, pick=1)]}
+                with urllib.request.urlopen(urllib.request.Request(url, json.dumps(saved).encode(), {"X-MathLeet":"1"})) as r:
+                    self.assertEqual(r.status, 204)
+                with urllib.request.urlopen(url) as r:
+                    self.assertEqual(json.load(r), saved)
+            else:
+                self.assertFalse((self.data / "quizzes" / path.with_suffix(".html").name).exists())
+
     def test_reserved_progress_names(self):
         quiz = dict(title="Sum", items=[dict(id="step1-1", kind="choose", ask="Which sum?", problem="1+2",
                                             choices=["3", "4"], right=1, why="Three.")])
@@ -1804,7 +1862,7 @@ class Pages(Case):
         const src = require('fs').readFileSync('quiz/template.html', 'utf8').match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/)[1];
         const elements = {}, element = () => ({children:[], dataset:{}, setAttribute(){}, focus(){},
           replaceChildren(...kids){this.children=kids;}});
-        global.document = {getElementById:id=>elements[id] ||= element(), createElement:element};
+        global.document = {getElementById:id=>elements[id] ||= element(), createElement:element, querySelector:()=>({content:"my-folder"})};
         document.getElementById('data').textContent = JSON.stringify({name:'quiz-q',title:'Sum',items:[
           {id:'q',kind:'choose',problem:'1+2',choices:['3','4'],right:1,why:'Three.'}]});
         global.location = {protocol:'http:'};
@@ -1828,6 +1886,29 @@ class Pages(Case):
           assert.deepEqual(posts[1].answers.map(a=>a.id),['q']);
           assert.equal(listeners.beforeunload,undefined);
         })().catch(e=>{console.error(e);process.exitCode=1;});''')
+
+    def test_open_quiz_keeps_its_folder(self):
+        pw = Path.home() / "pw/node_modules/playwright"
+        if not (shutil.which("node") and pw.is_dir() and os.environ.get("PLAYWRIGHT_BROWSERS_PATH")):
+            self.skipTest("no local Playwright browser")
+        path = self.data / "sum.json"
+        path.write_text(json.dumps(dict(title="Sum", items=[dict(id="s", kind="choose", problem="1+2", choices=["3","4"], right=1, why="Three.")])))
+        self.run_("quiz/make_quiz.py", str(path))
+        other = self.data / "other"
+        other.mkdir()
+        script = r"""const [pw, mine, other] = process.argv.slice(1), assert = require('assert/strict');
+        (async () => { const browser = await require(pw).chromium.launch(); try {
+          const p = await browser.newPage(), key = '/progress/quiz-sum';
+          await p.goto(mine+'/data/quizzes/sum.html'); let server = other;
+          await p.route('**'+key, async r => r.fulfill({response:await r.fetch({url:server+key})}));
+          await p.locator('#options button').first().click(); const response = p.waitForResponse(r=>r.url().endsWith(key));
+          await p.click('[data-sure=yes]'); assert.equal((await response).status(),409);
+          assert.deepEqual(await (await fetch(other+key)).json(),{}); server = mine;
+          await p.waitForFunction(()=>!document.querySelector('#saveStatus').textContent);
+          assert.deepEqual((await (await fetch(mine+key)).json()).answers.map(a=>a.id),['s']);
+        } finally { await browser.close(); } })().catch(e=>{console.error(e);process.exitCode=1});"""
+        r = subprocess.run(["node", "-e", script, str(pw), self.quiz_server(), self.quiz_server(other)], capture_output=True, text=True, timeout=50)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_method_pick_says_if_the_answer_was_seen(self):
@@ -1911,6 +1992,34 @@ class Pages(Case):
         })().catch(e=>{console.error(e);process.exitCode=1;});''')
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_rewrites_retry_unsaved_answers(self):
+        status = Server.start_server(self)
+        src = re.search(rb'<script type="module"[^>]*>(.*?)</script>', status("/rewrites")[1], re.S)[1].decode()
+        owner = status("/whoami")[1].decode()
+        self.page_js('const src = ' + json.dumps(src) + ', owner = ' + json.dumps(owner) + r''';
+          const assert = require('node:assert/strict'), ids = {}, posts = [], listeners = {};
+          let retry, fail = true;
+          global.document = {getElementById:id=>ids[id] ||= {replaceChildren(){}}};
+          global.setTimeout = fn => { retry = fn; };
+          global.addEventListener = (name, fn) => listeners[name] = fn;
+          global.removeEventListener = name => delete listeners[name];
+          global.fetch = async (url, opts) => {
+            if (!opts) return {ok:true, json:async()=>({kinds:{}})};
+            posts.push(opts); return {ok:!fail};
+          };
+          (async()=>{
+            const save = await new (Object.getPrototypeOf(async()=>{}).constructor)(src + ';return save;')();
+            const tick = () => new Promise(resolve=>setImmediate(resolve));
+            save({id:'a', at:1}); save({id:'b', at:2}); await tick();
+            assert.match(ids.note.textContent, /keep this tab open/i);
+            assert.equal(typeof listeners.beforeunload, 'function');
+            retry(); await tick(); fail = false; retry(); await tick();
+            assert.deepEqual(posts.map(p=>JSON.parse(p.body)), [{id:'a',at:1},{id:'a',at:1},{id:'a',at:1},{id:'b',at:2}]);
+            assert.ok(posts.every(p=>p.headers['X-MathLeet-Data'] === owner));
+            assert.equal(listeners.beforeunload, undefined); assert.equal(ids.note.textContent, '');
+          })().catch(e=>{console.error(e); process.exitCode=1;});''')
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_lesson_retries_unsaved_answer(self):
         """REQ-403: a lesson says when an answer isn't saved, and sends it when the server is back."""
         self.page_js(r'''const assert = require('assert/strict');
@@ -1962,6 +2071,16 @@ class Pages(Case):
         self.assertIn('class="katex"', ask)
         self.assertIn("Use &lt;b&gt; here.", ask)
 
+    def test_find_first_mistake(self):
+        q = dict(id="halve", kind="find", problem="Solve 2x + 2 = 10.", lines=["2x = 8", "x = 3", "x + 1 = 4"], fix="x = 4", why="Half of eight is four.")
+        for n, (key, lines, ok) in enumerate([(3, q["lines"], False), (2, q["lines"], True),
+                (2, ["$2x=8$", "$x=4$"], False), (2, ["2x=8", "x=3", "x+1=5"], False),
+                (1, ["2x=7.99999999999999999", "4x=15.99999999999999998"], True)]):
+            path = self.data / f"linear-{n}.json"
+            path.write_text(json.dumps(dict(title="Find the mistake", items=[dict(q, wrong=key, lines=lines)])))
+            self.run_("quiz/make_quiz.py", str(path), ok=ok)
+            self.assertEqual((self.data / "quizzes" / path.with_suffix(".html").name).exists(), ok)
+
     def test_quiz_keys(self):
         path = self.data / "pair.json"
         for choices, right in [(["3", "3"], 1), (["2", "3"], True), (["2", "3"], 1.0)]:
@@ -2005,6 +2124,18 @@ class Pages(Case):
         self.assertEqual([s["verb"] for s in pages["logic"]["steps"][0]["swap"]][:2], ["Plugged in", "Worked out"])
         self.assertEqual(pages["logic"]["steps"][0]["ends"], "F")
         self.assertEqual(sorted(pages["clock"]["visual"]["factors"]), [3, 5])
+
+    def test_served_lesson_voice(self):
+        status = Server.start_server(self)
+        built = self.made(self.example("tangent"), "tangent")
+        self.assertTrue(built["voiceOn"])
+        for voice in ("off", "on"):
+            self.assertEqual(status("/settings", json.dumps({"set": "voice", "to": voice}).encode(), X_MathLeet="1")[0], 204)
+            code, body = status("/data/lessons/tangent.html")
+            self.assertEqual(code, 200)
+            lesson = json.loads(re.search(rb'id="data">(.*?)</script>', body, re.S)[1])
+            self.assertEqual(lesson["voiceOn"], voice == "on")
+            self.assertTrue(self.inside("tangent")["voiceOn"])   # the standalone file hasn't changed
 
     def test_facet_refuses(self):
         page = self.example("factor")
@@ -2117,6 +2248,43 @@ class Pages(Case):
         self.run_("quiz/weekly.py", "--now", ok=False)
         self.assertEqual([p.read_bytes() for p in pages], before)
 
+    def quiz_server(self, data=None):
+        data = data or self.data
+        server = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env={**self.env, "MATHLEET_DATA": str(data)})
+        self.addCleanup(lambda: (server.terminate(), server.wait()))
+        url = data / "server-url"
+        for _ in range(100):
+            if url.exists() and url.read_text(): return url.read_text()
+            time.sleep(.05)
+        self.fail("The quiz server did not start")
+
+    def test_resume_weekly_quiz(self):
+        pw = Path.home() / "pw/node_modules/playwright"
+        if not (shutil.which("node") and pw.is_dir() and os.environ.get("PLAYWRIGHT_BROWSERS_PATH")):
+            self.skipTest("no local Playwright browser")
+        name = f"week-{date.today()}-early"
+        source = self.data / (name + ".json")
+        items = [dict(id=str(i), kind="choose", problem=f"{i}+0", choices=[str(i), "10"], right=1, why="Adding zero.") for i in range(3)]
+        source.write_text(json.dumps(dict(title="Weekly quiz", items=items)))
+        self.run_("quiz/make_quiz.py", str(source))
+        script = r"""const [pw, base, name] = process.argv.slice(1), assert = require('assert/strict');
+        (async () => { const browser = await require(pw).chromium.launch(); try {
+          const page = await browser.newPage({viewport:{width:390,height:800}}), url = base+'/data/quizzes/'+name+'.html';
+          const state = async () => (await (await fetch(base+'/state')).json()).week;
+          const answer = async () => { await page.locator('#options button').first().click();
+            await page.click('[data-sure=yes]'); await page.waitForFunction(()=>!document.querySelector('#saveStatus').textContent); await page.click('#next'); };
+          await page.goto(url); await answer(); const second = await page.textContent('#problem');
+          assert.equal((await state()).ready,name); await page.goto(base+'/#practice');
+          await page.getByRole('link',{name:'Resume the quiz'}).click();
+          await page.waitForFunction(()=>document.querySelector('#count')?.textContent); assert.equal(await page.textContent('#count'),'2 of 3');
+          assert.equal(await page.textContent('#problem'),second); await answer(); await answer();
+          assert.equal((await state()).ready,null); await page.goto(url); await page.locator('#score').waitFor();
+          assert.equal(await page.textContent('#score'),'3 of 3 right'); await page.click('#retry');
+          await answer(); assert.equal((await state()).ready,name);
+        } finally { await browser.close(); } })().catch(e=>{console.error(e);process.exitCode=1});"""
+        r = subprocess.run(["node", "-e", script, str(pw), self.quiz_server(), name], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_weekly_quiz(self):
         page = self.example("check")
         page["lean"] = {"none": "not needed here"}
@@ -2180,6 +2348,17 @@ class Pages(Case):
         self.run_("log/mistakes.py", "fixed", "1")
         self.assertEqual(self.run_("log/mistakes.py", "open"), "2  two  (line 2)\n")
 
+    def test_facet_spot_without_dollars(self):
+        page = self.example("check")
+        spot = page["work"]["items"][0]["spot"]
+        spot["math"] = spot["math"].strip("$")
+        card = self.made(page)["work"]["html"]
+        formula = re.search(r'class="spot"><strong>It breaks down here</strong>(.*?)<p>', card)[1]
+        self.assertIn('class="katex-display"', formula)
+        self.assertIn('data-box="1"', formula)
+        spot["math"] = r"\unknowncommand{\x{1}}"
+        self.made(page, ok=False)
+
     def test_facet_check(self):
         # A check page shows the lines as written, keeps the fix closed, and explains every symbol and term it uses.
         page = self.example("check")
@@ -2187,6 +2366,7 @@ class Pages(Case):
         page["words"] = {"zorn": "a made-up word"}
         made = self.made(page, "p")
         card = made["work"]["html"]
+        self.assertEqual(re.findall(r'id="(p\d+)" class="pick [^"]*?(recheck|holds)', card), [("p1", "recheck"), ("p2", "holds")])
         self.assertIn("look here", card)
         self.assertEqual([s.get("status") for s in made["steps"]], ["holds", "recheck"])
         self.assertEqual([bool(s["covered"]) for s in made["steps"]], [False, True])
@@ -2778,6 +2958,8 @@ class Progress(Case):
             return xp.mastery(self.data, ms(at)).get("chain rule", {}).get("state")
         good = [("step1-1", 5, True), ("final1", 5, True), ("step2-1", 1, True)]
         self.assertEqual(state(4, good), "mastered")
+        for ago, expected in [(2 + 1 / day, "learning"), (2, "mastered")]:   # three days apart, minus one millisecond or exactly
+            self.assertEqual(state(4, good[:2] + [("step2-1", ago, True)]), expected)
         self.assertEqual(state(4, good, -40), "refresh")
         self.assertEqual(state(None, good + [("final2", 1, True)]), "learning")         # never on paper
         self.assertEqual(state(4, good + [("final2", 0, False)]), "learning")           # the latest one was wrong
@@ -3133,6 +3315,21 @@ class Server(Case):
         r = ask(MATHLEET_DATA=str(other))
         self.assertEqual((r.returncode, r.stdout), (1, ""))
 
+    def test_only_one_server_writes_a_data_folder(self):
+        """REQ-403: another ordinary launch must leave the first writer and its address alone."""
+        status = self.start_server()
+        url = self.data / "server-url"
+        address = url.read_text()
+        second = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env=self.env)
+        try:
+            self.assertTrue(self.until(lambda: second.poll() is not None or url.read_text() != address))
+            self.assertEqual(url.read_text(), address)
+            self.assertIsNotNone(second.poll())
+            self.assertEqual(status("/whoami")[0], 200)
+        finally:
+            second.terminate()
+            second.wait()
+
     def stand_ins(self, **programs):
         """Programs that only write down how they were called, so a test opens no window and starts no Claude."""
         folder = self.data / "programs"
@@ -3275,6 +3472,48 @@ class Server(Case):
         self.assertEqual(state["activity"][-2][1], 1)
         self.assertEqual(state["total"], 5)
 
+    def test_reopened_while_the_old_server_closes(self):
+        """REQ-403: closing and opening again at once waits for the lock. It doesn't fail."""
+        import fcntl
+        with (self.data / "server.lock").open("a") as old:
+            fcntl.flock(old, fcntl.LOCK_EX)
+            new = subprocess.Popen([sys.executable, "app/server.py"], cwd=ROOT, env=self.env, stderr=subprocess.DEVNULL)
+            self.addCleanup(lambda: (new.terminate(), new.wait()))
+            time.sleep(1)
+            self.assertIsNone(new.poll())
+            self.assertFalse((self.data / "server-url").exists())
+        self.assertTrue(self.until(lambda: (self.data / "server-url").exists()))
+
+    def test_home_uses_numeric_card_schedule(self):
+        """REQ-432: Home uses the review date saved by the drill, also for a numeric id."""
+        folder = self.data / "drills"
+        folder.mkdir()
+        (folder / "adding.html").touch()
+        (folder / "adding.json").write_text(json.dumps({"cards": [{"id": 7, "from": "work", "front": "1+1", "back": "2"}]}))
+        status = self.start_server()
+        for due, expected in [(0, 1), (time.time() * 1000 + 864e5, 0)]:
+            body = {"cards": {"7": {"box": 1, "due": due}}}
+            self.assertEqual(status("/progress/adding", json.dumps(body).encode(), X_MathLeet="1")[0], 204)
+            drill, = json.loads(status("/state")[1])["drills"]
+            self.assertEqual(drill["due"], expected)
+
+    def test_written_copies_from_two_tabs(self):
+        """REQ-403: two tabs start at the same count; retrying either save adds nothing."""
+        status = self.start_server()
+        path, day = "/progress/adding", "Wed Dec 31 2025"
+        def save(count, ids, when=day):
+            fields = {"day": when, "cards": {}, "reps": {"sum": count}}
+            if ids is not None:
+                fields["repIds"] = {"sum": ids}
+            self.assertEqual(status(path, json.dumps(fields).encode(), X_MathLeet="1")[0], 204)
+            return json.loads(status(path)[1])["reps"]["sum"]
+        self.assertEqual(save(1, None), 1)   # progress from before copies had ids
+        for ids, want in [(["a"], 2), (["b"], 3), (["a"], 3), (["b"], 3)]:
+            self.assertEqual(save(2, ids), want)
+        self.assertEqual(save(1, ["c"], "Thu Jan 01 2026"), 1)
+        self.assertEqual(save(2, ["a"]), 1)   # yesterday's retry
+        self.assertEqual(save(1, ["c"], "Thu Jan 01 2026"), 1)
+
     def test_stale_drill_progress(self):
         status = self.start_server()
         path = "/progress/atlas"
@@ -3348,6 +3587,23 @@ class Server(Case):
             self.assertFalse((self.data / name).exists())
         self.assertEqual(status("/settings", b'{"set":"camera","to":"../x"}', X_MathLeet="1")[0], 400)
 
+    def test_space_check(self):
+        status = self.start_server()
+        desk = self.data / "desk"
+        desk.mkdir()
+        (self.data / "voice").write_text("off")
+        photo = b"\xff\xd8 a page"
+        (desk / "1.jpg").write_bytes(photo)
+        (desk / "1.txt").write_text("1.jpg\nsent: whole page\ntaken by: the Space bar")
+        status("/now")   # the live window is already open
+        self.run_("app/server.py", "--busy", "key", str(desk / "1.jpg"))
+        self.assertEqual(status("/photo"), (200, photo))
+        self.run_("app/tap.py", "got", str(desk), "1")
+        subprocess.run([sys.executable, "app/tap.py", "read"], input="x=1\n1=x", cwd=ROOT, env=self.env, text=True, check=True)
+        self.run_("app/tap.py", "judge", "1 holds")
+        now = json.loads(status("/now")[1])
+        self.assertEqual((now["kind"], now["photo"], now["live"]["lines"][0]["status"]), ("key", False, "holds"))
+
     def test_server(self):
         status = self.start_server(timeout=60)   # the first look at a lesson waits for Lean
         self.run_("home/study.py", "add", "--course", "c", "--title", "One")
@@ -3379,7 +3635,7 @@ class Server(Case):
         self.assertIn(b"TERMS", status("/jargon.js")[1])
         self.assertIn(b"many jobs", status("/symbols")[1])
         self.assertTrue(any(s["sign"] == "sin" and s["places"] for s in json.loads(status("/symbols.json")[1])["signs"]))
-        self.assertEqual(set(json.loads(status("/state")[1])["week"]), {"ready", "collected", "questions", "next"})
+        self.assertEqual(set(json.loads(status("/state")[1])["week"]), {"ready", "resume", "collected", "questions", "next"})
         self.assertIn(b"QuackEvoy", status("/duck.js")[1])
         self.assertIn(b"Wittgenstein", status("/people.js")[1])
         self.assertEqual(status("/action", b'{"do":"next","on":2}', X_MathLeet="1")[0], 204)
@@ -5488,6 +5744,13 @@ class Lines(unittest.TestCase):
         self.assertTrue(lines.same("xy", "y", given=r"x=1,y=3\lor x=2,y=5"))
         self.assertIsNone(lines.same("xy", "7x-4", given=r"x=1,y=3\lor x=2,y=5"))
 
+    def test_unsampled_answer(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        for equation in ("|x|=50", "|x|=50, x<100"):
+            self.assertIsInstance(lines.answered(equation, [{"x": 50}]), lines.Unverified)
+        self.assertIn("solves it too", lines.answered("|x|=5", [{"x": 5}]))
+
     def test_all_answers_of_a_system(self):
         """None is only for a list that is proved complete."""
         sys.path.insert(0, str(ROOT / "algebra"))
@@ -5538,6 +5801,16 @@ class Lines(unittest.TestCase):
             section.shown({"problem": "For a day or two $c(d)=4d$. For longer stays $c(d)=3d+2$.", "functions": {"c(d)": "3d+2"}}, "start 6")
         self.assertIn("more than one rule for c(d)", said.getvalue())
         self.assertEqual(lines.pieces("Let $f(x)=x^2-1$, so $f(x)=(x-1)(x+1)$. When is $f(x)=11$?", {"f(x)": "x^2-1"}), ({"f(x)": "x^2-1"}, []))
+
+    def test_real_fractional_powers(self):
+        sys.path.insert(0, str(ROOT / "algebra"))
+        import lines
+        self.assertIn("only the second line has a value", lines.same("((-4)^{1/2})^2", "-4") or "")
+        for exponent, result in (("1/3", "-2"), ("2/6", "-2"), ("2/3", "4"), ("-1/3", "-0.5")):
+            self.assertIsNone(lines.same(f"(-8)^{{{exponent}}}", result), exponent)
+        self.assertIsNone(lines.same(r"(-\sqrt{64})^{1/3}", "-2"))
+        self.assertIsNone(lines.same("((-4)^{1/2})^2", "-4", complex_names=["z"]))
+        self.assertIsNone(lines.same("(-8)^{1/3}", r"1+i\sqrt{3}"))
 
     def test_real_radicals_and_logs(self):
         sys.path.insert(0, str(ROOT / "algebra"))
