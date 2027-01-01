@@ -15,6 +15,7 @@ import math
 import random
 import re
 from fractions import Fraction
+from numbers import Number
 
 def quotient(a, b):
     if isinstance(a, (int, Fraction)) and isinstance(b, (int, Fraction)):
@@ -195,6 +196,11 @@ class Reader:
     def raised(self, v, n):
         if v == 0 and n == 0:
             raise ZeroDivisionError("0 to the power 0")   # undefined there, like dividing by 0
+        if not self.complex_ok and isinstance(v, Number) and isinstance(n, Number) and not v.imag and v.real < 0:
+            if n.imag or (power := Fraction(n.real)).denominator % 2 == 0:
+                raise ZeroDivisionError("the power is not real")
+            if power.denominator != 1:
+                return (-1 if power.numerator % 2 else 1) * (-v.real) ** power
         return v ** n
 
     def input(self):
@@ -734,8 +740,7 @@ def polynomial_answers(problem, k, rules, right, given, real_only, whole=None):
 
 
 def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=(), every=()):
-    """None if the answers hold and no other simple number does, or a sentence about what is wrong. With two or more letters, or
-    without any answer: None only if the list is proved complete, otherwise an Unverified. The answers to a problem with only < or > are examples, not a list. every: the letters
+    """None if the answers hold and are complete, or a sentence about what is wrong. An unproved list gives an Unverified. The answers to a problem with only < or > are examples, not a list. every: the letters
     a line has to hold for all values of, as in "find A so that 2x = Ax for every x"."""
     rules = known(functions, complex_names)
     names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
@@ -760,7 +765,8 @@ def answered(problem, answers, functions=None, given=None, real_only=False, comp
         return "it has no letter and it is true, so it isn't without a solution"
     if answers and names and not tried:
         return "no answer could be tried" + (f" where {given} holds" if given else "")
-    if len(names) == 1 and (names[0] in complex_names or not answers or not re.search(r"[<>]|\\[lg]e", problem)):
+    signs = {sign for group in statements(problem) for s in group for sign in split(s)[1]}
+    if len(names) == 1 and (names[0] in complex_names or not answers or "=" in signs):
         k, right = names[0], [value(str(a[names[0]]), rules) for a in answers]
         if real_only and any(complex(v).imag for v in right):
             return "An answer is not real."
@@ -784,7 +790,13 @@ def answered(problem, answers, functions=None, given=None, real_only=False, comp
                 return f"{k} = {label(x)} solves it too"
         if not answers:
             return none   # no number we tried solves it, and that proves nothing
-    signs = {sign for group in statements(problem) for s in group for sign in split(s)[1]}
+        # A^(x+c) / B^(x+d) is strictly monotone for distinct positive bases.
+        power = rf"([1-9]\d*)\s*\^\s*\{{\s*{re.escape(k)}\s*(?:[+-]\s*\d+)?\s*\}}"
+        if not complex_names and (m := re.fullmatch(rf"\s*{power}\s*=\s*{power}\s*", bare(problem))) and m[1] != m[2]:
+            sides, _ = split(bare(problem))
+            if any(isinstance(x, int) and isinstance(a := value(sides[0], {k: x}), int) and a == value(sides[1], {k: x}) for x in right):
+                return None
+        return Unverified("I could not prove that there are no others")
     if len(names) > 1 and (not answers or "=" in signs):
         import exact   # it reads with this file
         return Unverified("complex numbers: I could not prove that there are no others") if complex_names else exact.complete(problem, answers, rules, given, every)

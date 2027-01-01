@@ -14,6 +14,7 @@ struct TapDetector {
     private var track: [Spot] = [], trail: [Spot] = []   // trail is longer, for light drags
     private var knuckles: [Spot] = []
     private var quietUntil = 0.0
+    private(set) var restedUntil = -1.0   // the cooldown belonging to a tap that ended with a still finger
     private var spot: CGPoint?, tapped = 0.0, height: CGFloat = 0, sliding = false, certain = false   // a double tap that may still become a drag
     var undecided: Bool { spot != nil }
     var up: CGFloat?   // which way a lifted finger moves in the picture, 1 or -1, once that is known
@@ -84,7 +85,8 @@ struct TapDetector {
         guard let tip else { if let last = track.last, t - last.t > 0.3 { track = [] }; return nil }
         track.append((t, tip))
         track.removeAll { t - $0.t > 1.3 }
-        guard t > quietUntil, pointing, track.count >= 7 else { return nil }
+        // After a held tap, track contains only fresh frames. The longer trail used by strikes and drags still waits.
+        guard t > quietUntil || restedUntil == quietUntil, pointing, track.count >= 7 else { return nil }
         // Two taps give a peak, a dip and a peak of about the same height, starting from the height of the dip.
         // Which way is up depends on which side of the page the camera is, so everything is measured from the dip.
         let all = turns(track, step: 0.015)
@@ -218,7 +220,10 @@ struct TapDetector {
         let still = max(xs.last! - xs[0], ys.last! - ys[0]) < max(0.009, 0.5 * height)   // quiet, compared with the taps themselves
         if !sliding {
             if far(tip, start) > (certain ? Self.short - 0.002 : 0.045) { sliding = true }
-            else if t - tapped > (certain ? 1.1 : 0.7), still { return end(.tap(start)) }   // some people rest before they slide
+            else if t - tapped > (certain ? 1.1 : 0.7), still {   // some people rest before they slide
+                restedUntil = t + 2
+                return end(.tap(start))
+            }
             else { return t - tapped > (certain ? 1.6 : 1.3) ? end(doubt) : nil }
         }
         // A hand being pulled away is quick.
@@ -300,8 +305,9 @@ struct Hands {
         }
         for h in hands.indices {
             if let tip = pairs[h] { hands[h].saw(tip, at: t) }
+            let rearmed = hands[h].taps.restedUntil == quietUntil   // only the hand that finished the last tap
             let gesture = hands[h].taps.add(pairs[h]?.finger, at: t, seen: pairs[h])
-            if let gesture, found == nil {
+            if let gesture, found == nil, t > quietUntil || rearmed {
                 switch gesture {
                 case .tap(let p): if onPaper(visibleContact(p)) { found = .tap(visibleContact(p)) }
                 case .drag(let a, let b): if onPaper(visibleContact(a)) { found = .drag(visibleContact(a), visibleContact(b)) }
@@ -316,7 +322,7 @@ struct Hands {
             _ = hands[hands.count - 1].taps.add(tip.finger, at: t, seen: tip)
         }
         if palms, held(tips, at: t) { (found, hands) = (.palm, []) }
-        guard let found, t > quietUntil else { return nil }
+        guard let found else { return nil }
         quietUntil = t + 2
         return found
     }

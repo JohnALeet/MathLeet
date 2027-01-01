@@ -34,8 +34,9 @@ button { font:inherit; font-size:16px; padding:10px 16px; border-radius:9px; bor
 // Served quizzes use the data folder. A quiz opened as a file uses the browser instead.
 const web = location.protocol === "http:";
 const Q = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const owner = web && document.querySelector('meta[name="mathleet-data"]')?.content;
 const pending = [];   // only attempts made in this tab and not yet acknowledged
-let sending = false, retry;
+let sending = false, retry, deal = {};
 try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) { const n = k.replace("mathreps:", "mathleet:"); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); } } catch {}   // what was saved under the old name, Math_Reps
 function warnOnLeave(e) { e.preventDefault(); e.returnValue = true; }
 async function flush() {
@@ -43,9 +44,10 @@ async function flush() {
   clearTimeout(retry);
   sending = true;
   try {
+    if (!owner) throw new Error();
     while (pending.length) {
-      const answers = pending.slice(), body = JSON.stringify({ answers });
-      const r = await fetch("/progress/" + Q.name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
+      const answers = pending.slice(), body = JSON.stringify({ ...deal, answers:answers.filter(Boolean) });
+      const r = await fetch("/progress/" + Q.name, { method: "POST", headers: { "X-MathLeet": "1", "X-MathLeet-Data": owner }, body, keepalive: body.length < 60000 });
       if (!r.ok) throw new Error();
       pending.splice(0, answers.length);
     }
@@ -64,7 +66,8 @@ function store(answer) {
     flush();
   } else try {
     const key = "mathleet:" + Q.name, saved = JSON.parse(localStorage.getItem(key)) || {};
-    (saved.answers ||= []).push(answer);
+    Object.assign(saved, deal);
+    if (answer) (saved.answers ||= []).push(answer);
     localStorage.setItem(key, JSON.stringify(saved));
   } catch { $("saveStatus").textContent = "This answer could not be saved in the browser."; }
 }
@@ -91,7 +94,8 @@ function show() {
 $("sure").onclick = e => {
   if (!e.target.dataset.sure) return;
   const q = order[at], find = q.kind === "find", right = find ? q.wrong : q.right, ok = pick === right, sure = e.target.dataset.sure === "yes";
-  const r = { attempt: crypto.randomUUID(), id: q.id, at: Date.now(), ok, sure, pick }; round.push(r); store(r);
+  const r = { attempt: crypto.randomUUID(), id: q.id, at: Date.now(), ok, sure, pick }; if (deal.round) r.from = deal.from;
+  round.push(r); store(r);
   [...$("options").children].forEach((b, i) => { b.disabled = true; if (i + 1 === right) { b.className = "right"; b.dataset.tag = find ? "the mistake" : q.ask ? "right" : "best fit"; } else if (i + 1 === pick) b.className = "miss"; });
   $("verdict").textContent = ok ? (sure ? "Right, and you knew it." : "Right. You know this better than you think.") : (sure ? "Not this time. You felt sure, so this one is worth extra review." : "Not this time. Good call to doubt it.");
   $("why").innerHTML = (find ? `<b>It should be:</b> ${q.fix}<br>` : "") + q.why;
@@ -107,7 +111,31 @@ function finish() {
   const wrong = round.filter(r => !r.ok).sort((a, b) => b.sure - a.sure);
   $("review").replaceChildren(...wrong.map(r => { const d = document.createElement("p"); d.innerHTML = `<b>${r.sure ? "Review first" : "Review"}:</b> ` + Q.items.find(q => q.id === r.id).problem; return d; }));
 }
-$("retry").onclick = start; start();
+const weekly = Q.name.startsWith("quiz-week-");
+function begin(from) {
+  start();
+  if (weekly) { deal = { round:order.map(q => q.id), from }; store(null); }
+}
+async function openQuiz() {
+  if (!weekly) return start();
+  let saved;
+  if (web) {
+    const r = await fetch("/progress/" + Q.name);
+    if (!r.ok) throw new Error();
+    saved = await r.json();
+  } else saved = JSON.parse(localStorage.getItem("mathleet:" + Q.name)) || {};
+  if (!saved.round && !saved.answers?.length) return begin(0);
+  const byId = new Map(Q.items.map(q => [q.id, q]));
+  const ids = saved.round || [...byId.keys()];  // older rounds saved answers but not the shuffle
+  if (ids.length !== byId.size || new Set(ids).size !== ids.length || !ids.every(id => byId.has(id))) throw new Error();
+  deal = {round:ids, from:saved.from || 0};
+  const answered = new Map((saved.answers || []).filter(r => (r.from || 0) === deal.from && byId.has(String(r.id))).map(r => [String(r.id), r]));
+  order = [...ids.filter(id => answered.has(id)), ...ids.filter(id => !answered.has(id))].map(id => byId.get(id));
+  round = order.filter(q => answered.has(q.id)).map(q => ({...answered.get(q.id), id:q.id})); at = round.length;
+  if (at === order.length) finish(); else show();
+}
+$("retry").onclick = () => begin(Math.max(Date.now(), (deal.from || 0) + 1));
+try { await openQuiz(); } catch { $("quiz").hidden = true; $("saveStatus").textContent = "Your saved round couldn’t be loaded. Reload this page to try again."; }
 </script>
 <script nonce="__NONCE__">/*JARGON*/</script>
 </body>

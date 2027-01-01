@@ -287,10 +287,10 @@ def cases(where):
     return "<ul>" + "".join(f"<li><b>{field}.</b> {case}</li>" for field, case in where) + "</ul>" if where else ""
 
 
-def problem_card(item, steps, n=1, brief=None):
+def problem_card(item, steps, problem=1, brief=None):
     """One problem on a check page. Without lines, it is only a link. brief is the folder of pages when this is a quick check."""
     if brief:
-        return brief_card(item, n, brief)
+        return brief_card(item, problem, brief)
     need(item["status"] in STATUS and NAME.fullmatch(item.get("lesson", "none")), f"a problem needs a status ({', '.join(STATUS)}) and a lesson name: {item}")
     note = f'<span class="note">{STATUS[item["status"]]} {item.get("note") or item["status"]}</span>'
     spot = item.get("spot") or {}
@@ -298,7 +298,7 @@ def problem_card(item, steps, n=1, brief=None):
     need("\\x{" in item.get("raw", "") and spot.get("text") and item.get("useful"), f"every problem needs a spot (math with the exact piece in \\x{{...}}, and a small hint) and useful: {item['math']}")
     start = f'<div class="spot"><strong>{SPOT[item["status"]]}</strong>{spot["math"]}<p>{spot["text"]}</p></div><div class="use"><strong>Why it’s useful:</strong> {item["useful"]}{cases(item.get("where", []))}</div>'
     if not item.get("lines"):
-        return (f'<a id="p{n}" class="pick {item["status"]}{" here" if item.get("here") else ""}" href="{item["lesson"]}.html"><span class="line">{TAPPED if item.get("here") else ""}{item["math"]}</span>{note}'
+        return (f'<a id="p{problem}" class="pick {item["status"]}{" here" if item.get("here") else ""}" href="{item["lesson"]}.html"><span class="line">{TAPPED if item.get("here") else ""}{item["math"]}</span>{note}'
                 f'<span class="see">Open it: every step, with a picture →</span>{start}</a>')
     rows, holds, notation, jumped = "", 0, 0, []
     here = bool(item.get("here"))
@@ -330,7 +330,7 @@ def problem_card(item, steps, n=1, brief=None):
             hints += f'<div class="hint" hidden><strong>Hint {i}</strong>{hint.get("math", "")}<p>{hint["text"]}</p><dl class="words">{words_html(hint["key"])}</dl></div>'
         hints += f'<p class="ask"><span>Want a hint?</span> <button class="more">Show a hint</button></p>{AGAIN if here else ""}'
     see = "" if here else f'<a class="see" href="{item["lesson"]}.html">See every step, with the answer →</a>'
-    return (f'<section id="p{n}" class="pick lines {item["status"]}{" here" if here else ""}"><header><span class="wrote">{TAPPED if here else ""}What you wrote</span>{note}</header>'
+    return (f'<section id="p{problem}" class="pick lines {item["status"]}{" here" if here else ""}"><header><span class="wrote">{TAPPED if here else ""}What you wrote</span>{note}</header>'
             f'<p class="count">{" · ".join(count)}</p>{photo}<ol class="wrote">{rows}</ol>{start}{hints}{see}</section>')
 
 
@@ -692,6 +692,10 @@ def main():
         return print(Path(args[1]).resolve())
     need(len(args) == 2, __doc__)
     lesson, out = json.loads(Path(args[0]).read_text(encoding="utf-8")), Path(args[1])
+    for item in lesson.get("work", {}).get("items", []):
+        spot = item.get("spot") or {}
+        if spot.get("math") and "$" not in spot["math"]:
+            spot["math"] = f'$${spot["math"]}$$'
     contexts = read("contexts.json")["signs"]
     rows = key(lesson, lesson.get("words"))
     for item in lesson.get("work", {}).get("items", []):
