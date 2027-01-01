@@ -159,7 +159,7 @@
     }
    },
    {
-    "q": "For three sets, $|A\\cap B\\cap C|$ is added at the end of the formula. Why? Think of an element that is in all three.",
+    "q": "The formula for $|A\\cup B\\cup C|$ adds $|A\\cap B\\cap C|$ at the end. Why? Think of an element that is in all three.",
     "choices": [
      "So far it was added 1 time and subtracted 3 times",
      "So far it was added 3 times and subtracted 3 times",
@@ -182,7 +182,6 @@
   },
   "match": [
    "discrete probability",
-   "conditional probability",
    "probability of dice",
    "drawing without replacement"
   ],
@@ -359,7 +358,6 @@
   "match": [
    "modular arithmetic",
    "congruence mod",
-   "chinese remainder theorem",
    "remainder mod"
   ],
   "check": [

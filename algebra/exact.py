@@ -2,6 +2,7 @@
 
   gaps(texts, names, rules)     inputs where a denominator, a log or a power in these lines may have no value, irrational ones too
   complete(problem, answers)    None if the answers are proved to be all of them, a sentence with one that is missing, or an Unverified
+  nothing(problem, letter)      the same for a line with one letter and no answer
 
 A line becomes polynomials with fractions as coefficients. A root, a size, a log or a power with a letter in its
 exponent becomes a new letter (#1), with the equation it satisfies if it has one. The answers are complete if, for each way
@@ -12,6 +13,7 @@ import cmath
 import itertools
 import math
 import random
+import re
 from fractions import Fraction
 
 import lines
@@ -112,6 +114,7 @@ class World:
     def __init__(self, rules):
         self.rules = {k: v for k, v in rules.items() if isinstance(v, tuple)}
         self.symbols, self.known, self.relations, self.guards = {}, {}, [], []
+        self.any_size = False   # whether |z| may stand for a size that can't be read, as for a complex z
 
     def nonzero(self, v):
         c = number(v.num)
@@ -188,8 +191,16 @@ class Reader(lines.Reader):
         if t in ("|", "\\lvert"):
             self.take()
             self.bars += 1
-            v = self.sum()
-            self.take("|" if t == "|" else "\\rvert")
+            end, start = "|" if t == "|" else "\\rvert", self.at
+            try:
+                v = self.sum()
+            except Unsupported:
+                if not w.any_size or end not in self.t[start:]:
+                    raise
+                self.at = self.t.index(end, start) + 1
+                self.bars -= 1
+                return w.symbol("size " + " ".join(self.t[start:self.at]), (), None)
+            self.take(end)
             self.bars -= 1
             c = v.constant()
             return v.other(abs(c)) if c is not None else w.symbol("size", (v,), abs, lambda s: s * s - v * v)
@@ -216,6 +227,8 @@ class Reader(lines.Reader):
             self.take()
             v = self.sum()
             self.take("\\r" + t[2:])
+            if (c := v.constant()) is not None:
+                return v.other(math.floor(c) if t == "\\lfloor" else math.ceil(c))
             return w.symbol(t, (v,), math.floor if t == "\\lfloor" else math.ceil)
         if t == "\\pi" or t == "e" and t not in self.values:
             self.take()
@@ -236,7 +249,7 @@ class Reader(lines.Reader):
             self.take()
             if self.peek() == "_":
                 self.take()
-                t += "_" + (self.take() if self.peek() != "{" else self.word())
+                t += "_" + self.index()
             return self.values[t] if t in self.values else Ratio(w, {((t, 1),): Fraction(1)})
         return super().piece()
 
@@ -296,6 +309,21 @@ def gaps(texts, names, rules, complex_names=()):
     return out
 
 
+def roots(c, complex_ok=False):
+    """Every root once, exact where it is a simple fraction. c: the coefficients, highest power last."""
+    if len(c) < 2:
+        return
+    c = simple(c)
+    while len(c) > 1:
+        x = complex(lines.one_root([complex(a) for a in c]) if len(c) > 2 else -c[0] / c[1])
+        near = Fraction(x.real).limit_denominator(1000)
+        if abs(x.imag) <= 1e-10 * max(1, abs(x)):
+            x = near if sum(a * near ** i for i, a in enumerate(c)) == 0 and all(isinstance(a, Fraction) for a in c) else x.real
+        c = lines.divide_root(c, x)[0]
+        if not isinstance(x, complex) or complex_ok:
+            yield x
+
+
 def zeros(world, p, k, others, complex_ok):
     if not any(v in world.symbols for m in p for v, _ in m):
         c = {}
@@ -304,18 +332,10 @@ def zeros(world, p, k, others, complex_ok):
         c = [c.get(i, Fraction(0)) for i in range(max(c) + 1)]
         while len(c) > 1 and not c[-1]:
             c.pop()
-        if len(c) < 2:
-            return []
-        c, out = simple(c), []
+        out = []
         try:
-            while len(c) > 1:
-                x = complex(lines.one_root([complex(a) for a in c]) if len(c) > 2 else -c[0] / c[1])
-                near = Fraction(x.real).limit_denominator(1000)
-                if abs(x.imag) <= 1e-10 * max(1, abs(x)):
-                    x = near if sum(a * near ** i for i, a in enumerate(c)) == 0 and all(isinstance(a, Fraction) for a in c) else x.real
-                c = lines.divide_root(c, x)[0]
-                if not isinstance(x, complex) or complex_ok:
-                    out.append(x)
+            for x in roots(c, complex_ok):
+                out.append(x)
         except (lines.Unreadable, ArithmeticError):
             pass
         return out
@@ -433,7 +453,7 @@ def systems(problem, given):
 class System:
     """One list of lines that hold together, as polynomials. every: letters it has to hold for all values of."""
     def __init__(self, texts, rules, every):
-        self.world, self.zero, self.orders, self.empty = World(rules), [], [], False
+        self.world, self.zero, self.orders, self.empty, self.open = World(rules), [], [], False, None
         for s in texts:
             if "\\mathbb" in s:
                 continue
@@ -459,22 +479,42 @@ class System:
         self.zero = [p for p in self.zero if p]
 
     def proved(self, answers):
-        """Whether every solution is one of the answers. An answer with a denominator says nothing about where that is 0."""
+        """Whether every solution is one of the answers. An answer covers nothing where it divides by 0, so that case has to be empty by itself."""
         if self.empty:
             return True
-        w = self.world
-        picks = []
+        w, whole, known, read = self.world, self.world.guards, dict(self.world.known), []
         for a in answers:
-            picks.append([])
+            w.guards, old = list(whole), len(w.relations)
+            picks = []
             for k, v in a.items():
                 value = w.read(str(v))
-                picks[-1].append(add(mul({((k, 1),): Fraction(1)}, value.den), value.num, -1))
+                picks.append(add(mul({((k, 1),): Fraction(1)}, value.den), value.num, -1))
+            read.append((picks, w.guards[len(whole):], w.relations[old:]))
+            w.relations = w.relations[:old]
+        w.guards, w.known = whole, known
+        cases = list(itertools.islice(itertools.product(*([None, *guards] for _, guards, _ in read)), 65))
+        if len(cases) > 64:
+            return False
+        for case in cases:   # for each answer: it has a value, or this guard of it is 0
+            there = [r for r, zero in zip(read, case) if zero is None]
+            guards = whole + [g for _, own, _ in there for g in own]
+            zeros = [g for g in case if g is not None]
+            if any(g in guards for g in zeros):
+                continue
+            if not self.covered([picks for picks, _, _ in there], self.zero + w.relations + [p for _, _, own in there for p in own] + zeros, guards):
+                self.open = zeros and sorted(w.letters(zeros[0]))
+                return False
+        self.open = None
+        return True
+
+    def covered(self, picks, equal, guards):
+        """Whether no point makes all of these 0, none of the guards, and misses every answer."""
         polys = []
-        for p in [*self.zero, *w.relations]:
+        for p in equal:
             polys += squares(p) or [p]
-        if w.guards:
+        if guards:
             whole = {(("~", 1),): Fraction(1)}
-            for g in w.guards:
+            for g in guards:
                 whole = mul(whole, g)
             polys.append(add(whole, {(): Fraction(1)}, -1))
         names = sorted({v for p in [*polys, *(q for pick in picks for q in pick), *(o for o, _ in self.orders)] for m in p for v, _ in m} | {"~~"})
@@ -488,7 +528,7 @@ class System:
             left = reduce(flat(p), basis)
             if not any(any(m) for m in left) and not lines.holds(sum(left.values()), sign, 0):
                 return True
-        if not answers or math.prod(map(len, picks)) > 300:
+        if not picks or math.prod(map(len, picks)) > 300:
             return False
         for pick in itertools.product(*picks):
             whole = {(): Fraction(1)}
@@ -570,15 +610,16 @@ def solve(a):
 
 
 def listed(point, answers, rules):
-    """Whether one of the answers gives this point. Where an answer divides by 0 it claims nothing, so that point doesn't count."""
+    """Whether one of the answers gives this point. None if it isn't given because an answer divides by 0 there."""
+    found = False
     for a in answers:
         try:
             if all(abs(lines.real(lines.value(str(v), {**point, **rules})) - point[k]) <= 1e-3 * max(1, abs(point[k])) for k, v in a.items()):
                 return True
         except ZeroDivisionError as e:
             if not str(e).startswith(("the root", "a real log", "not a real")):
-                return True
-    return False
+                found = None
+    return found
 
 
 def complete(problem, answers, rules, given=None, every=()):
@@ -605,17 +646,21 @@ def complete(problem, answers, rules, given=None, every=()):
             found = []
     fixed = {*every, *loose}
     unknown = [n for n in names if n not in fixed]
-    outside = []
+    outside, silent = [], None
     for s in found:
         for p in s.search(unknown):
-            if listed(p, answers, rules):
+            if there := listed(p, answers, rules):
                 continue
             if fixed:
                 right = not s.orders and not any(abs(s.world.at(g, p)) < 1e-6 for g in s.world.guards)
             else:
                 right = lines.truth(problem, {**p, **rules}) and (not given or lines.truth(given, {**p, **rules}))
+            at = ", ".join(f"{k} = {v if isinstance(v, Fraction) else f'{v:.6g}'}" for k, v in p.items())
+            if right and there is None:
+                silent = at
+                continue
             if right:
-                return ", ".join(f"{k} = {v if isinstance(v, Fraction) else f'{v:.6g}'}" for k, v in p.items()) + " solves it too"
+                return f"{at} solves it too"
             if all(isinstance(v, Fraction) for v in p.values()):
                 outside.append(p)
     if fine:
@@ -626,4 +671,114 @@ def complete(problem, answers, rules, given=None, every=()):
                 return None
         except (Unsupported, ArithmeticError):
             pass
+    divides = next((s.open for s in found if s.open), None)
+    if silent or divides:
+        why = (f"{silent} solves it too, where an answer divides by 0" if silent else f"an answer divides by 0 for some {', '.join(divides)}, and the line may hold there too") + ". Add to the line that it isn't 0, or give that case as well"
     return lines.Unverified(why)
+
+
+# ---- whether nothing solves it ----
+
+def places(world, p, k):
+    """Every number k can be where p is 0, and maybe a few more."""
+    if not any(v in world.symbols for m in p for v, _ in m):
+        front = {e: number(c) for e, c in coefficients(p, k).items()}
+        return list(roots([front.get(i, Fraction(0)) for i in range(max(front) + 1)]))
+    names = sorted({v for q in [p, *world.relations] for m in q for v, _ in m} | {k})
+    flat = lambda q: {tuple(dict(m).get(v, 0) for v in names): c for m, c in q.items()}
+    basis, rows = groebner([flat(q) for q in [p, *world.relations]]), []
+    for n in range(17):   # the first power of k that the lower ones make up gives an equation in k alone
+        row, mix = reduce(flat({((k, n),) if n else (): Fraction(1)}), basis), [Fraction(0)] * n + [Fraction(1)]
+        for lead, other, its in rows:
+            if c := row.get(lead):
+                row = add(row, other, -c)
+                mix = [a - c * b for a, b in itertools.zip_longest(mix, its, fillvalue=Fraction(0))]
+        if not row:
+            return list(roots(mix))
+        lead = next(iter(row))
+        c = row[lead]
+        rows.append((lead, {m: a / c for m, a in row.items()}, [a / c for a in mix]))
+    raise Unsupported("its solutions aren't single numbers")
+
+
+def turns(problem, k, rules, given):
+    """Every place where a line with one letter can change from false to true: a side meets the other, or something in it is 0."""
+    out = set()
+    for texts in systems(problem, given):
+        world, gaps_ = World(rules), []
+        try:
+            for s in texts:
+                if "\\mathbb" in s:
+                    continue
+                found = [world.read(side) for side in lines.split(s)[0]]
+                gaps_ += [a - b for a, b in zip(found, found[1:])]
+        except ZeroDivisionError:
+            continue   # no value anywhere, so this choice never holds
+        if any(not key[0].startswith(("root", "size")) for key in world.known):
+            raise Unsupported("more than powers, roots and sizes")
+        for p in [*world.guards, *(q for a in [*gaps_, *(a for args, _ in world.symbols.values() for a in args)] for q in (a.num, a.den))]:
+            if number(p) is None:
+                out |= set(places(world, p, k))
+    return sorted(out)
+
+
+def signed(p, above, least, real):
+    """">" if p is more than 0 wherever it has a value, "≥" if it is at least 0, otherwise None. above and least: the letters known to be so."""
+    if not p or any(c < 0 or any(v not in above and v not in least and (e % 2 or not real) for v, e in m) for m, c in p.items()):
+        return None
+    return ">" if any(all(v in above for v, _ in m) for m in p) else "≥"
+
+
+def never(problem, rules, given, real=True):
+    """Whether the signs alone rule it out: 2^x is never 0, and no size is less than 0."""
+    for texts in systems(problem, given):
+        world, out = World(rules), False
+        world.any_size = not real
+        for s in texts:
+            if "\\mathbb" in s:
+                continue
+            sides, signs = lines.split(s)
+            try:
+                found = [world.read(side) for side in sides]
+            except ZeroDivisionError:
+                if not real:
+                    raise
+                out = True
+                break
+            above, least = set(), set()
+            for key, name in world.known.items():
+                args = world.symbols[name][0]
+                if key[0] in ("e", "\\pi") or real and (key[0] == "\\exp" or key[0] == "power" and signed(args[0].num, above, least, real) == ">" and number(args[0].den)):
+                    above.add(name)
+                elif key[0].startswith("size") or real and re.fullmatch(r"root\d*[02468]", key[0]):
+                    least.add(name)
+            for a, sign, b in zip(found, signs, found[1:]):
+                for gap, less, also in ((a - b, "<", "=≤"), (b - a, ">", "=≥")):
+                    here = signed(gap.num, above, least, real) if number(gap.den) is not None else None
+                    out |= bool(here) and sign == less or here == ">" and sign in also
+        if not out:
+            return False
+    return True
+
+
+def nothing(problem, k, rules, given=None, complex_ok=False):
+    """None if no number solves this line with one letter, a sentence with one that does, or an Unverified."""
+    if [n for n in lines.letters(problem + (f" \\\\ {given}" if given else "")) if n not in ("i", "e") and n not in {f[0] for f in rules}] != [k]:
+        return lines.Unverified("complex numbers: I could not prove that nothing solves it") if complex_ok else complete(problem, [], rules, given)
+    try:
+        if never(problem, rules, given, not complex_ok):
+            return None
+    except (Unsupported, lines.Unreadable, TypeError, ArithmeticError):
+        pass
+    if complex_ok:
+        return lines.Unverified("complex numbers: I could not prove that nothing solves it")
+    try:
+        at = turns(problem, k, rules, given)
+    except (Unsupported, lines.Unreadable, TypeError, ArithmeticError):
+        return complete(problem, [], rules, given)
+    exact = [Fraction(x) for x in at] or [Fraction(0)]
+    for x in [*at, *((a + b) / 2 for a, b in zip(exact, exact[1:])), exact[0] - 1, exact[-1] + 1]:
+        here = {**rules, k: x, "_root": isinstance(x, float)}
+        if lines.truth(problem, here) and (not given or lines.truth(given, here)):
+            return f"{k} = {lines.label(x)} solves it too"
+    return None

@@ -83,7 +83,7 @@
    "$\\sin^2x=\\frac{1-\\cos(2x)}{2},\\quad\\cos^2x=\\frac{1+\\cos(2x)}{2}$",
    "$x=a\\sin\\theta:\\ \\sqrt{a^2-x^2}=a\\cos\\theta$",
    "$x=a\\tan\\theta:\\ \\sqrt{a^2+x^2}=a\\sec\\theta$",
-   "$x=a\\sec\\theta,\\ x\\ge a:\\ \\sqrt{x^2-a^2}=a\\tan\\theta$"
+   "$x=a\\sec\\theta,\\ 0\\le\\theta<\\frac{\\pi}{2}:\\ \\sqrt{x^2-a^2}=a\\tan\\theta$"
   ],
   "say": "Use sine squared plus cosine squared equals one, either to save one factor for a substitution or to turn a root into something without a root.",
   "reason": "In $\\sin^3x$, one sine can be saved to become $du$, and the other two turn into cosines, because $\\sin^2x=1-\\cos^2x$. If both powers are even, no sine or cosine can be spared, and the first line lowers the powers: it is $\\cos(2x)=\\cos^2x-\\sin^2x$, rearranged with $\\sin^2x+\\cos^2x=1$. For a root, $a^2-a^2\\sin^2\\theta=a^2\\cos^2\\theta$ is a perfect square, so the root disappears. It is $a\\cos\\theta$ and not minus that, because you take $\\theta$ from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$, where cosine is never negative. The other two roots work the same way with $1+\\tan^2\\theta=\\sec^2\\theta$.",
@@ -712,7 +712,7 @@
    "Take the derivatives one by one, and then put $a$ into each. What you need are numbers.",
    "Divide the $n$th number by $n!$ and put $(x-a)^n$ next to it. The $n!$ makes up for the factors that taking derivatives brings out.",
    "If an estimate is asked, stop at some power $N$ and put your $x$ in.",
-   "For the error, find a number $M$ that the size of the next derivative doesn't pass between $a$ and $x$, and use the second line. It looks like the next term, with $M$ in place of the derivative. If the signs alternate and the sizes shrink steadily to 0, there is a shorter way: the error is at most the size of the first term you leave out."
+   "For the error, find a number $M$ that the size of the next derivative doesn't pass between $a$ and $x$, and use the second line. It looks like the next term, with $M$ in place of the derivative. If you know that the series gives back $f(x)$, and its signs alternate while the sizes shrink steadily to 0, there is a shorter way: the error is at most the size of the first term you leave out."
   ],
   "symbols": [
    [
@@ -795,7 +795,7 @@
    "See which letter draws the curve, $t$ or $\\theta$. For the slope of a polar curve, write $x=f(\\theta)\\cos\\theta$ and $y=f(\\theta)\\sin\\theta$. Then $\\theta$ plays the part of $t$.",
    "Decide what is asked: a slope, an area or a length. Each comes from its own small piece.",
    "Take the derivatives you need, all by the same letter. In $f(\\theta)\\cos\\theta$ use the product rule, because $r$ changes too.",
-   "Find the ends. They are values of $t$ or $\\theta$, not of $x$. A loop of a polar curve starts and ends where $r=0$, and between two curves the ends are where they meet. For the area between them, take the outer $r^2$ minus the inner $r^2$.",
+   "Find the ends. They are values of $t$ or $\\theta$, not of $x$. If the curve goes through the center, a loop starts and ends where $r=0$. If it never does, as with $r=3+\\cos\\theta$, go once around, from 0 to $2\\pi$. Between two curves the ends are where they meet. For the area between them, take the outer $r^2$ minus the inner $r^2$.",
    "Make sure the piece is drawn exactly once between your ends. Then integrate."
   ],
   "symbols": [
@@ -806,7 +806,7 @@
    ],
    [
     "$r$",
-    "The distance from the center. It changes with $\\theta$, so you can't pull it out of the integral.",
+    "The distance from the center, with a minus if you walk backward. It changes with $\\theta$, so you can't pull it out of the integral.",
     "Steps 1 and 3"
    ],
    [

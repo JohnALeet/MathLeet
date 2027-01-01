@@ -152,18 +152,18 @@
   ],
   "check": [
    {
-    "q": "Take $p=3$, $q=11$ and $e=3$, so $n=33$ and $\\varphi(n)=20$. Which $d$ is the private key?",
+    "q": "Take $p=5$, $q=11$ and $e=7$, so $n=55$ and $\\varphi(n)=40$. Which $d$ is the private key?",
     "choices": [
-     "11",
-     "17",
-     "7",
+     "8",
+     "33",
+     "23",
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "$3\\cdot7=21\\equiv1\\pmod{20}$.",
+    "because": "$7\\cdot23=161\\equiv1\\pmod{40}$.",
     "wrong": {
-     "0": "Looked for $3d$ to be a multiple of $n=33$. You need remainder 1 mod 20.",
-     "1": "Took $20-3$, which undoes adding 3. You need the number that undoes multiplying by 3."
+     "0": "Undid 7 mod $n$: $7\\cdot8=56\\equiv1\\pmod{55}$. You need remainder 1 mod 40.",
+     "1": "Took $40-7$, which undoes adding 7. You need the number that undoes multiplying by 7."
     }
    },
    {
@@ -409,22 +409,24 @@
  "lattices": {
   "says": "Regular grids of points in many dimensions, where finding a short step seems hard even for a quantum computer.",
   "why": {
-   "vector-spaces": "A lattice is all combinations of a basis with whole number coefficients, so the same grid has many bases, some short and some long and slanted.",
+   "vector-spaces": "A lattice is all combinations of a basis with integer coefficients, so the same grid has many bases, some short and some long and slanted.",
    "modular": "Learning with errors hides a secret $s$ in equations $b\\equiv a\\cdot s+\\text{small error}\\pmod q$. Without the mod, a least squares fit would find $s$.",
    "inner-products": "The dot product measures how long a grid step is, and a basis is good to work with when its vectors are short and nearly at right angles."
   },
   "match": [
-   "lattice",
    "post-quantum",
    "learning with errors",
-   "shortest vector"
+   "shortest vector",
+   "lattice basis",
+   "lattice reduction",
+   "lattice-based"
   ],
   "check": [
    {
-    "q": "Which points do you reach with whole number combinations of $(3,2)$ and $(4,3)$? Coefficients may be negative.",
+    "q": "Which points do you reach if you add integer multiples of $(3,2)$ and $(4,3)$? They may be negative.",
     "choices": [
      "A coarser grid that misses the point $(1,0)$",
-     "All points with whole number coordinates",
+     "All points with integer coordinates",
      "Only points with both coordinates positive",
      "I don't know yet"
     ],

@@ -2209,6 +2209,82 @@ class Duck(Case):
         made = re.search(r"^COMMANDS := (.*)$", (ROOT / "Makefile").read_text(), re.M)[1].split()
         self.assertEqual(skills - set(made), {"level"})   # level only changes a setting
 
+    # Where the parts of each page are written. The reps and lessons are built from a template and a script.
+    SOURCES = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html",
+               "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html", "/station": "home/station.html", "/missing": "home/missing.html", "/facet": "facet/waiting.html",
+               "/data/lessons/library.html": "facet/template.html", "/data/lessons/*": "facet/template.html", "/data/plans/*": "plan/template.html", "/data/drills/*": "drill/template.html", "/data/quizzes/*": "quiz/template.html", "/graph/graph.html": "graph/graph.html"}
+
+    def test_guide(self):
+        """He can explain every page, and every part that he points at is on it (REQ-443, REQ-444)."""
+        guide = json.loads((ROOT / "home/guide.json").read_text(encoding="utf-8"))
+        server = (ROOT / "app/server.py").read_text(encoding="utf-8")
+        for path in json.loads(re.search(r"^HOME = (\{.*\})$", server, re.M)[1]):
+            self.assertIn(path, {p["path"] for p in guide["pages"]}, "a page without an explanation in home/guide.json")
+        plain = set()
+        for p in guide["pages"]:
+            self.assertNotIn(p["path"], plain, f"{p['name']} never shows: the one before it takes every case")
+            if not {"when", "view", "hash"} & set(p):
+                plain.add(p["path"])
+            self.assertTrue(p["steps"], p["name"])
+        views = {p["view"] for p in guide["pages"] if "view" in p}
+        self.assertEqual(views, set(re.findall(r'data-view="(\w+)"', (ROOT / "home/home.html").read_text(encoding="utf-8"))))
+        self.assertEqual({p["path"] for p in guide["pages"]}, set(self.SOURCES))
+        for where, steps in [*((p["path"], [p, *p["steps"]]) for p in guide["pages"]), ("/", guide["tour"])]:
+            page = (ROOT / self.SOURCES[where]).read_text(encoding="utf-8")
+            for s in steps:
+                for part in ("say", "why"):
+                    self.assertRegex(s[part], r"^[A-Z“].*[.!?]$", where)
+                at = s.get("at") or s.get("when") or ""
+                if at.startswith("#") and at != "#duckhome":
+                    name = at[1:]
+                    self.assertTrue(re.search(rf'id="{name}"|\.id = "{name}"|card\("{name}"', page), f"{where} has no {at}")
+                elif at.startswith("="):
+                    self.assertIn(at[1:].removesuffix(" 1"), page, where)
+        for s in guide["tour"]:
+            self.assertRegex(s["go"], r"^/#(home|learn|practice|lookup|me)$")
+
+    def test_on_every_page(self):
+        """One duck on each page, and the page's own rules let him in (REQ-442)."""
+        status = Server.start_server(self, 20)
+        for kind, name in (("lessons", "tangent"),):
+            self.run_("facet/make_facet.py", f"facet/examples/{name}.json", str(self.data / kind / f"{name}.html"))
+        server = (ROOT / "app/server.py").read_text(encoding="utf-8")
+        for path in [*json.loads(re.search(r"^HOME = (\{.*\})$", server, re.M)[1]), "/facet", "/graph/graph.html", "/data/lessons/tangent.html", "/algebra/1.1"]:
+            code, page = status(path)
+            self.assertEqual(code, 200, path)
+            self.assertEqual(page.count(b'src="/duck.js"'), 1, path)
+            nonce = re.search(rb'<script nonce="([^"]*)" src="/duck.js">', page)[1]
+            if path == "/graph/graph.html":
+                self.assertIn(b"connect-src 'self'; script-src 'self' 'unsafe-inline'", page)
+            else:
+                self.assertGreater(len(nonce), 8, path)
+                self.assertGreater(page.count(b'nonce="' + nonce + b'"'), 1, f"{path}: the page's own scripts carry another nonce")
+        self.assertEqual(status("/guide.json")[1], (ROOT / "home/guide.json").read_bytes())
+
+    def test_question(self):
+        """A typed question goes to a Claude without tools, with the words on the page and nothing from data/ (REQ-445)."""
+        Server.stand_ins(self, claude=f'cat > "{self.data}/asked"; [ -e "{self.data}/broken" ] && exit 1; echo " A sign is a promise. "')
+        status = Server.start_server(self, 20)
+        ask = lambda **v: status("/duck", json.dumps(v).encode(), X_MathLeet="1")
+        self.assertEqual(status("/duck", b'{"question":"hi"}')[0], 403)
+        for bad in ({}, {"question": "  "}, {"question": 3}):
+            self.assertEqual(ask(**bad)[0], 400, bad)
+        self.assertEqual(status("/duck", b"[]", X_MathLeet="1")[0], 400)
+        self.assertFalse((self.data / "claude-called").exists())
+        code, said = ask(question="What is a sign?", words="x" * 9000, before=[["Who are you?", "A duck."], 7], talk="last", about="signs")
+        self.assertEqual((code, json.loads(said)), (200, {"answer": "A sign is a promise."}))
+        asked, called = (self.data / "asked").read_text(), (self.data / "claude-called").read_text()
+        for part in ("What is a sign?", "Who are you?", "A duck."):
+            self.assertIn(part, asked)
+        self.assertNotIn("x" * 6001, asked)
+        self.assertIn("--tools  --strict-mcp-config --setting-sources  --no-session-persistence", called)
+        for part in ("Solve a problem that is on the page", "Say the reasons first", "/stuck", "double tap"):
+            self.assertIn(part, called)
+        self.assertNotRegex(called, r"\{(ORDER|KNOWN)\}")
+        (self.data / "broken").touch()
+        code, _ = ask(question="And now?")
+        self.assertEqual(code, 503)
+
 
 class Progress(Case):
     def test_xp_repeated_hour(self):
@@ -2381,8 +2457,9 @@ class Progress(Case):
         self.assertEqual((live()["stage"], live()["status"], live()["page"]), ("done", "recheck", "data/lessons/a-check.html"))
         self.assertTrue((self.data / "lessons/a-check.html").exists())
         row, = json.loads((self.data / "tap-times.json").read_text())
-        self.assertEqual(row, [0, live()["at"], live()["times"][2], first_judged, live()["times"][4]])
-        self.assertEqual(row, sorted(row))
+        self.assertEqual(row[:5], [0, live()["at"], live()["times"][2], first_judged, live()["times"][4]])
+        self.assertEqual(row[:5], sorted(row[:5]))
+        self.assertEqual(row[5:], [(desk / "1.txt").stat().st_mtime, 0, 0], "when the photo was there, and that the coach took it")
         # A tap on an unchanged page says so, and the hints stay in reach.
         tap("got", str(desk), "2")
         tap("nothing", "Line three reads the same as before.")
@@ -2563,12 +2640,13 @@ class Progress(Case):
     def test_check_times(self):
         self.assertIn("No finished checks", self.run_("app/tap.py", "times"))
         # One outlier outside the last ten; one gesture without a tap time.
-        rows = [[1, 99, 100, 102, 105]] + [[100, 100 + n, 120, 122, 125] for n in range(1, 10)] + [[0, 111, 120, 122, 125]]
+        rows = [[1, 99, 100, 102, 105]] + [[100, 100 + n, 120, 122, 125] for n in range(1, 9)] + [[100, 109, 120, 122, 125, 103, 114, 1], [0, 111, 120, 122, 125]]   # the older ones have five numbers
         (self.data / "tap-times.json").write_text(json.dumps(rows))
         out = self.run_("app/tap.py", "times")
         self.assertEqual(len(out.splitlines()), 12)  # headings, ten checks, middle values
         self.assertIn("tap to got", out)
-        self.assertEqual([s.strip() for s in out.splitlines()[-1].split("|")], ["Middle", "5.00", "14.50", "2.00", "3.00", "19.50", "25.00"])
+        self.assertTrue(out.splitlines()[-3].endswith("watcher"), out)
+        self.assertEqual([s.strip() for s in out.splitlines()[-1].split("|")], ["Middle", "3.00", "6.00", "5.00", "5.00", "14.50", "2.00", "3.00", "19.50", "25.00"])
 
     def test_next_gesture(self):
         # Use the real CLI, but don't start a camera or wait in the test.
@@ -4661,23 +4739,28 @@ class Quick(Case):
     PLAIN = "PROBLEM 4x+3=19\nLINE 4x=16\nLINE x=4\nVERDICT 1-2 holds\nSAY Both lines hold.\nSKILL linear equations\nEND"
     SLIP = "NAME 3 a\nPROBLEM 2(x-3)=10\nLINE 2x-3=10\nLINE 2x=13\nVERDICT 1 recheck\nVERDICT 2 open\nSAY Take another look at line one.\nSKILL linear equations\nHINT Look at $2(x-3)$. | Look at the left side.\nHINT The 2 goes to both. | The two goes to both.\nSPOT 2(x-3) | What does the 2 multiply?\nMISTAKE algebra | line 1 | the 2 only reached x\nEND"
 
-    def desk(self, *answers, ahead=False):
+    def desk(self, *answers, slow_start=0):
         """Starts the watcher with these answers, one for each question after the first."""
         self.folder, stub = self.data / "desk", self.data / "stub"
         (self.folder / "ahead").mkdir(parents=True)
         stub.mkdir()
         (self.data / "voice").write_text("off")
         (stub / "answers.json").write_text(json.dumps(answers))
+        (stub / "asked.jsonl").touch()
         (stub / "claude").write_text(f"""#!{sys.executable}
 import json, sys, time
-answers = json.load(open({str(stub / 'answers.json')!r}))
 for line in sys.stdin:
+    answers = json.load(open({str(stub / 'answers.json')!r}))   # there are two of these at a time, a first and a spare
     asked = json.loads(line)["message"]["content"]
     with open({str(stub / 'asked.jsonl')!r}, "a") as f: f.write(json.dumps([len(asked) - 1, asked[-1]["text"]]) + "\\n")
     warming = asked[-1]["text"] == "Answer only: END"
     answer = "END" if warming else answers.pop(0)
+    if warming: time.sleep({slow_start})
+    wait = 0
+    if answer.startswith("SLOW"): wait, answer = int(answer[4:].split()[0]), answer.split(" ", 1)[1]
     if not warming:
         with open({str(stub / 'answers.json')!r}, "w") as f: json.dump(answers, f)
+    time.sleep(wait)
     for i in range(0, len(answer), 7):   # pieces that stop in the middle of a word
         print(json.dumps({{"type": "stream_event", "event": {{"delta": {{"type": "text_delta", "text": answer[i:i + 7]}}}}}}), flush=True)
     print(json.dumps({{"type": "result", "is_error": False}}), flush=True)
@@ -4688,7 +4771,7 @@ for line in sys.stdin:
         self.addCleanup(self.camera.kill)
         (self.folder / "pid").write_text(str(self.camera.pid))
         self.env = {**self.env, "PATH": f"{stub}:{os.environ['PATH']}"}
-        self.asked = lambda: [json.loads(r) for r in (stub / "asked.jsonl").read_text().splitlines()][1:]
+        self.asked = lambda: [json.loads(r) for r in (stub / "asked.jsonl").read_text().splitlines() if "Answer only: END" not in r]
         self.watcher = subprocess.Popen([sys.executable, "app/quick.py", "watch", self.folder], cwd=ROOT, env=self.env)
         self.addCleanup(self.watcher.wait)
         self.addCleanup(self.watcher.kill)
@@ -4781,6 +4864,39 @@ for line in sys.stdin:
         self.tap(1)
         self.assertEqual([x["math"] for x in self.live()["lines"]], ["$4x=16$", "$x=4$"])
 
+    def test_a_tap_never_waits(self):
+        """Not for long for reading ahead, and not for a new Claude to start after one was used up."""
+        self.desk("SLOW20 PROBLEM 4x+3=19\nEND", self.PLAIN, "COACH a graph", self.PLAIN, slow_start=2)
+        time.sleep(3.5)   # both are ready
+        self.begin_ahead()
+        start = time.time()
+        out = self.tap(1)
+        self.assertTrue(out.startswith("checked"), out)
+        self.assertLess(time.time() - start, 12, "it waited for the reading ahead")
+        self.assertFalse(list((self.folder / "ahead").iterdir()))
+        self.assertFalse((self.data / "ahead.json").exists(), "half a reading isn't kept")
+        time.sleep(3)   # a new spare
+        self.assertTrue(self.tap(2).startswith("yours"))
+        self.assertTrue(self.tap(3).startswith("checked"))
+        tap, got, read, judged, done, saved, began, by = json.loads((self.data / "tap-times.json").read_text())[-1]
+        self.assertLess(began - got, 1.5, "it waited for a new Claude")
+        self.assertEqual([tap, saved, got, began, read, judged, done], sorted([tap, saved, got, began, read, judged, done]))
+        self.assertEqual(by, 1)
+
+    def test_a_reading_that_is_nearly_done(self):
+        """A tap waits for it, because the check is then faster than one that starts from nothing."""
+        self.desk("SLOW2 PROBLEM 4x+3=19\nLINE 4x=16\nEND", "PROBLEM 4x+3=19\nKEEP 1\nLINE x=4\nVERDICT 1-2 holds\nSAY Both hold.\nSKILL linear equations\nEND")
+        self.begin_ahead()
+        self.assertTrue(self.tap(1).startswith("checked"))
+        self.assertEqual([x["math"] for x in self.live()["lines"]], ["$4x=16$", "$x=4$"])
+
+    def begin_ahead(self):
+        (self.folder / "ahead/1.jpg").write_bytes(b"x")
+        (self.folder / "ahead/1.txt").write_text("read ahead")
+        late = time.time() + 10
+        while not self.asked() and time.time() < late:
+            time.sleep(0.05)
+
     def test_nobody_there(self):
         self.desk()
         self.camera.kill()
@@ -4794,7 +4910,7 @@ class Look(Server):
     """The shared look, the search, the live problem and moving terms by hand."""
     def test_theme_everywhere(self):
         theme = (ROOT / "home/theme.css").read_text(encoding="utf-8")
-        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "home/connect.html", "home/cards.html", "home/subjects.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html"):
+        for f in ("home/home.html", "home/symbols.html", "facet/waiting.html", "facet/page.css", "quiz/myweek.html", "home/connect.html", "home/cards.html", "home/subjects.html", "home/missing.html", "home/station.html", "quiz/template.html", "drill/template.html", "plan/template.html", "algebra/rewrites.html", "algebra/move.html", "modes/modes.html", "home/cathedral.html", "graph/graph.html"):
             self.assertEqual((ROOT / f).read_text(encoding="utf-8").count("/*THEME*/"), 1, f)
         tokens = theme[theme.index(":root"):theme.index("html {")]
         self.assertIn(tokens, (ROOT / "graph/graph.html").read_text(encoding="utf-8"), "the graph has its own copy, because it is also opened as a file")
@@ -4803,7 +4919,7 @@ class Look(Server):
         self.assertEqual(light - dark, {"--serif", "--sans"})
         self.assertLessEqual(dark, light)
         get = self.start_server(20)   # a lesson is built when it is first opened
-        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/cards", "/subjects", "/station", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
+        for path in ("/", "/symbols", "/modes", "/rewrites", "/myweek", "/connect", "/cards", "/subjects", "/station", "/missing", "/move", "/facet", "/cathedral", "/graph/graph.html", "/algebra/1.1"):
             code, page = get(path)
             self.assertEqual(code, 200, path)
             self.assertIn(b"--pen:", page, path)
@@ -4953,7 +5069,7 @@ class Docs(Case):
         self.assertEqual(len(rows), len({n for n, _ in rows}))
         for n, row in rows:
             self.assertRegex(row, r"(Test|By hand|Open): ", n)
-            for c, t in re.findall(r"\b([A-Z][a-z]+)\.(test_\w+)", row):
+            for c, t in re.findall(r"\b([A-Z][A-Za-z]+)\.(test_\w+)", row):
                 self.assertTrue(hasattr(globals().get(c), t), f"{n} names {c}.{t}, which isn't there")
 
 
@@ -5608,5 +5724,13 @@ from test_stuck_more import LessonLookBackChecks, LiveHelpQueue, TapHelp  # noqa
 from test_skeptic import Skeptic  # noqa: E402
 from test_which import Which  # noqa: E402
 from test_cards import Cards  # noqa: E402
+from test_missing import Missing  # noqa: E402
+from test_missing_page import MissingPage  # noqa: E402
+from test_missing_log import MissingLog  # noqa: E402
+from test_fix_missing import FixMissing  # noqa: E402
+from test_fix_pages import FixMyWeek, FixPages, FixPagesInChrome  # noqa: E402
+from test_fix_lines import FixLines  # noqa: E402
+from test_fix_live import FixLive  # noqa: E402
+from test_fix_lessons import FixLessons  # noqa: E402
 
 unittest.main()

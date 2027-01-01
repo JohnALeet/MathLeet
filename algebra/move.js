@@ -18,16 +18,17 @@ const Move = (() => {
   function read(text) {
     const src = text.replace(/[−–]/g, "-").replace(/[·×⋅]/g, "*").replace(/÷/g, "/").replace(/[²³]/g, c => c === "²" ? "^2" : "^3").replace(/\s+/g, ""); const sides = src.split("=");
     if (sides.length !== 2 || !sides[0] || !sides[1]) no("Write one equation with one equals sign, like 2x + 3 = 11.");
+    const needs = new Set(), part = (a, b) => { for (const k in b.v) needs.add(k); return over(a, b); };   // x/x is 1, but only where x isn’t 0
     let opened = false; const eq = sides.map(s => { let at = 0; const peek = () => s[at];
       const add = (a, b) => [...a, ...b], mul = (a, b) => { if (a.length > 1 || b.length > 1) opened = true; if (a.length * b.length > 24) no("That’s too long for this page."); return a.flatMap(x => b.map(y => times(x, y))); };
       function sum() { let out = [], sign = 1; if (peek() === "-" || peek() === "+") sign = s[at++] === "-" ? -1 : 1; for (;;) { out = add(out, product().map(t => sign < 0 ? neg(t) : t)); if (peek() !== "+" && peek() !== "-") return out; sign = s[at++] === "-" ? -1 : 1; } }
-      function product() { let out = power(); for (;;) { const c = peek(); if (c === "*") { at++; out = mul(out, power()); } else if (c === "/") { at++; const by = power(); if (by.length > 1) no("I can only divide by a single number or letter, not by a sum."); if (out.length > 1) opened = true; out = out.map(t => over(t, by[0])); } else if (c && /[\w(.]/.test(c)) out = mul(out, power()); else return out; } }
-      function power() { let base = atom(); while (peek() === "^") { at++; const m = s.slice(at).match(/^\(?(-?\d+)\)?/); if (!m) no("A power has to be a whole number here."); at += m[0].length; const p = +m[1]; if (Math.abs(p) > 9) no("That power is too large for this page."); if (base.length > 1 && p < 0) no("I can only divide by a single number or letter, not by a sum."); let out = [term(1)]; for (let i = 0; i < Math.abs(p); i++) out = p > 0 ? mul(out, base) : out.map(t => over(t, base[0])); base = out; } return base; }
+      function product() { let out = power(); for (;;) { const c = peek(); if (c === "*") { at++; out = mul(out, power()); } else if (c === "/") { at++; const by = power(); if (by.length > 1) no("I can only divide by a single number or letter, not by a sum."); if (out.length > 1) opened = true; out = out.map(t => part(t, by[0])); } else if (c && /[\w(.]/.test(c)) out = mul(out, power()); else return out; } }
+      function power() { let base = atom(); while (peek() === "^") { at++; const m = s.slice(at).match(/^\(?(-?\d+)\)?/); if (!m) no("A power has to be a whole number here."); at += m[0].length; const p = +m[1]; if (Math.abs(p) > 9) no("That power is too large for this page."); if (base.length > 1 && p <= 0) no(p ? "I can only divide by a single number or letter, not by a sum." : "A sum to the power 0 is 1 only where the sum isn’t 0. This page can’t keep track of that."); if (!p) { if (zero(base[0])) no("0 to the power 0 has no value."); part(base[0], base[0]); } let out = [term(1)]; for (let i = 0; i < Math.abs(p); i++) out = p > 0 ? mul(out, base) : out.map(t => part(t, base[0])); base = out; } return base; }
       function atom() { const c = peek(); if (c === "-") { at++; return power().map(neg); } if (c === "(") { at++; const inside = sum(); if (s[at++] !== ")") no("A parenthesis is never closed."); return inside; }
         const num = s.slice(at).match(/^\d+(\.\d+)?|^\.\d+/); if (num) { at += num[0].length; const places = (num[0].split(".")[1] || "").length; return [term(Math.round(+num[0] * 10 ** places), 10 ** places)]; }
         if (/^(sin|cos|tan|log|ln|sqrt)/.test(s.slice(at))) no("This page moves numbers, letters and powers. It can’t take sin, log or roots yet."); if (c && /[A-Za-z]/.test(c)) { at++; return [term(1, 1, { [c]: 1 })]; } no(c ? `I can’t read “${c}” here.` : "The equation stops too early."); }
       const out = sum(); if (at < s.length) no(`I can’t read “${s[at]}” here.`); if (out.length > 12) no("That’s too long for this page."); return tidy(out); });
-    return { sides: eq, opened, needs: [...new Set(eq.flat().flatMap(t => Object.keys(t.v).filter(k => t.v[k] < 0)))] };
+    return { sides: eq, opened, needs: [...needs] };
   }
 
   // ---------- writing ----------
@@ -59,10 +60,13 @@ const Move = (() => {
     for (const k in t.v) if (t.v[k] < 0) out.push({ by: term(1, 1, { [k]: -t.v[k] }), divide: false }); else if (Object.keys(t.v).length > 1 || t.v[k] > 1) out.push({ by: term(1, 1, { [k]: Object.keys(t.v).length > 1 ? t.v[k] : t.v[k] - 1 }), divide: true });
     return out;
   }
-  function both(sides, op, by) {
+  function both(sides, op, by, typed = []) {   // typed: what may not be 0 in what they typed, also where it cancelled
+    const m = onBoth(sides, op, by); return { ...m, needs: [...new Set([...m.needs, ...typed])] };
+  }
+  function onBoth(sides, op, by) {
     if (zero(by)) no(op === "÷" ? "Dividing by 0 has no answer." : op === "×" ? "Multiplying both sides by 0 gives 0 = 0, and that forgets everything the equation said." : "Adding 0 changes nothing.");
     const all = sides.flatMap((s, a) => s.map((_, b) => [a, b])), names = Object.keys(by.v), scale = f => sides.map(s => tidy(s.map(f)));
-    if (op === "+" || op === "−") { const t = op === "+" ? by : neg(by), out = sides.map(s => [...s.filter(x => !zero(x)), t]); return { sides: out, how: `${op === "+" ? "Add" : "Subtract"} ${math(by)} ${op === "+" ? "to" : "from"} both sides`, why: "The same amount on both sides keeps them equal.", needs: [], was: [], now: out.map((s, a) => [a, s.length - 1]) }; }
+    if (op === "+" || op === "−") { const t = op === "+" ? by : neg(by), out = sides.map(s => [...s.filter(x => !zero(x)), t]), low = names.filter(k => by.v[k] < 0); return { sides: out, how: `${op === "+" ? "Add" : "Subtract"} ${math(by)} ${op === "+" ? "to" : "from"} both sides`, why: "The same amount on both sides keeps them equal." + (low.length ? ` But ${words(by)} only has a value if ${low.join(" and ")} isn’t 0. If it can be 0, check that case by itself, or you may lose an answer.` : ""), needs: low, was: [], now: out.map((s, a) => [a, s.length - 1]) }; }
     if (op === "×") return { sides: scale(t => times(t, by)), how: `Multiply both sides by ${math(by)}`, why: names.length ? `Every term is multiplied. It is only reversible if ${names.join(" and ")} isn’t 0: otherwise both sides turn into 0.` : "Every term on both sides is multiplied, so they stay equal.", needs: names, was: all, now: all };
     return { sides: scale(t => over(t, by)), how: `Divide both sides by ${math(by)}`, why: names.length ? `Only legal if ${names.join(" and ")} isn’t 0. If it can be 0, check that case by itself, or you may lose an answer.` : `Every term is divided. That is legal because ${words(by)} isn’t 0.`, needs: names, was: all, now: all };
   }

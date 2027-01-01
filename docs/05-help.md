@@ -40,12 +40,14 @@ John's list, 2026-12-28. The theme: **nothing changes, appears or is used withou
 - No answer unless you ask, with adjustable help.
 - A live view of each step as it's checked.
 - Mistakes are logged and turned into new problems and a weekly test.
+- One idea behind several slips is tested before it is named, and what else it could be stays in view.
 
 ## Where each part is
 
 - **Quick check:** under each line, what changed since the line above, in matching colors (REQ-125).
 - **Identities:** next to the step that uses them, on the quick check and on the full page. On the menu, the search finds all of them.
 - **Proofs:** `facet/examples/proof.json` is the example to copy.
+- **Missing piece:** `/missing`, from Fix under Today or from “Behind your slips” (REQ-437 to REQ-441).
 - **Moving math yourself:** `/move`, for numbers, letters and whole powers (REQ-411).
 
 ## Still missing

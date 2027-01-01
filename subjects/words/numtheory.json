@@ -3,7 +3,7 @@
   "says": "Puts a number together from its remainders.",
   "why": {
    "modular": "Each condition says what the number is mod something, and you want one number that obeys all.",
-   "euclid": "When $m$ and $n$ share no factor except 1, the Euclidean algorithm gives whole numbers $u,v$ with $mu+nv=1$, and the answer is built from them."
+   "euclid": "When $m$ and $n$ share no factor except 1, the Euclidean algorithm gives integers $u,v$ with $mu+nv=1$, and the answer is built from them."
   },
   "match": [
    "chinese remainder",
@@ -89,9 +89,9 @@
   ]
  },
  "diophantine": {
-  "says": "Which equations have solutions in whole numbers, negative ones included, and how to find all of them.",
+  "says": "Which equations have solutions in integers, so in whole numbers and their negatives, and how to find all of them.",
   "why": {
-   "euclid": "$ax+by=c$ has whole solutions exactly when the greatest common divisor of $a$ and $b$ divides $c$.",
+   "euclid": "$ax+by=c$ has integer solutions exactly when the greatest common divisor of $a$ and $b$ divides $c$.",
    "modular": "To show that there is no solution, you look at both sides mod a small number."
   },
   "match": [
@@ -102,7 +102,7 @@
   ],
   "check": [
    {
-    "q": "Which equation has no solution in whole numbers? Negative ones are allowed.",
+    "q": "Which equation has no solution in integers? Negative ones are allowed.",
     "choices": [
      "$6x+10y=4$",
      "$3x+5y=1$",
@@ -117,7 +117,7 @@
     }
    },
    {
-    "q": "Why can $x^2+y^2=4z+3$ have no whole solution?",
+    "q": "Why can $x^2+y^2=4z+3$ have no integer solution?",
     "choices": [
      "Because the left side is always even",
      "Because squares are 0 or 1 mod 4",
@@ -201,8 +201,8 @@
     "answer": 2,
     "because": "$3^2=9\\equiv2$.",
     "wrong": {
-     "0": "The squares are 1, 4 and 2.",
-     "1": "The squares are 1, 4 and 2."
+     "0": "The squares other than 0 are 1, 4 and 2.",
+     "1": "The squares other than 0 are 1, 4 and 2."
     }
    },
    {
@@ -313,16 +313,15 @@
   ]
  },
  "gaussian-integers": {
-  "says": "Whole numbers with an $i$, where some primes fall apart and an old question about squares gets its answer.",
+  "says": "Integers with an $i$, where some primes fall apart and an old question about squares gets its answer.",
   "why": {
    "complex-numbers": "$a^2+b^2=(a+bi)(a-bi)$, so a sum of two squares is a product.",
-   "diophantine": "“Which numbers are $x^2+y^2$?” is a question about whole solutions, and factoring in the larger world solves it.",
+   "diophantine": "“Which numbers are $x^2+y^2$?” is a question about integer solutions, and factoring in the larger world solves it.",
    "quadratic-residues": "A prime falls apart there exactly when $-1$ is a square mod $p$."
   },
   "match": [
    "gaussian integer",
-   "sum of two squares",
-   "unique factorization domain"
+   "sum of two squares"
   ],
   "check": [
    {

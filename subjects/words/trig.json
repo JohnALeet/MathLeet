@@ -9,7 +9,6 @@
   },
   "match": [
    "right triangle",
-   "pythagorean theorem",
    "soh cah toa",
    "sohcahtoa"
   ],
@@ -427,7 +426,10 @@
    "polar form of a complex",
    "complex numbers as rotations",
    "roots of a complex number",
-   "modulus and argument"
+   "modulus and argument",
+   "roots of unity",
+   "primitive roots of unity",
+   "primitive root of unity"
   ],
   "check": [
    {

@@ -139,7 +139,8 @@
   "match": [
    "hypotenuse from two sides",
    "pythagorean triple",
-   "converse of pythagoras"
+   "converse of pythagoras",
+   "pythagorean theorem"
   ],
   "check": [
    {
@@ -406,7 +407,6 @@
   },
   "match": [
    "spherical geometry",
-   "hyperbolic geometry",
    "parallel postulate",
    "great circle"
   ],

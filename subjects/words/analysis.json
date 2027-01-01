@@ -239,7 +239,7 @@
   ],
   "check": [
    {
-    "q": "$f$ is continuous, $f(0)=-2$ and $f(1)=3$. What must be true?",
+    "q": "$f$ is continuous on $[0,1]$, $f(0)=-2$ and $f(1)=3$. What must be true?",
     "choices": [
      "$f$ is 0 exactly once between 0 and 1",
      "$f$ is 0 at least once between 0 and 1",
@@ -282,7 +282,7 @@
   ],
   "check": [
    {
-    "q": "You drive 100 km in one hour. What does the theorem say?",
+    "q": "You drive 100 km in one hour. What does the mean value theorem say?",
     "choices": [
      "You drove 100 km/h all the time",
      "You drove faster than 100 km/h at some moment",
@@ -363,7 +363,7 @@
   "says": "When a limit of functions keeps what the functions had, such as being continuous.",
   "why": {
    "continuity-proofs": "The question is whether a limit of continuous functions is continuous.",
-   "series-proofs": "A power series is a limit of polynomials, and this is why it may be differentiated term by term inside its radius."
+   "series-proofs": "A power series and the series of its derivatives both converge uniformly on closed intervals inside the radius, and this is why it may be differentiated term by term there."
   },
   "match": [
    "uniform convergence",
@@ -432,7 +432,7 @@
     }
    },
    {
-    "q": "$f$ maps a complete space to itself and halves every distance. How many points have $f(x)=x$?",
+    "q": "$f$ maps a complete space, not empty, to itself and halves every distance. How many points have $f(x)=x$?",
     "choices": [
      "None or many, it depends",
      "At least two",

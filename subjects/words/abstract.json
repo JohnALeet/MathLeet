@@ -285,7 +285,7 @@
   ],
   "check": [
    {
-    "q": "The only coefficients are now 0 and 1, with $1+1=0$. Does $x^2+1$ factor?",
+    "q": "Take polynomials whose only coefficients are 0 and 1, with $1+1=0$. Does $x^2+1$ factor?",
     "choices": [
      "Yes, it is $x(x+1)$",
      "Yes, it is $(x+1)^2$",

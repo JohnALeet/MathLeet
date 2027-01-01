@@ -34,6 +34,8 @@ FUNCTIONS = {"sin": cmath.sin, "cos": cmath.cos, "tan": cmath.tan, "ln": log, "e
 RELATIONS = {"\\lt": "<", "\\gt": ">", "=": "=", "<": "<", ">": ">", "\\le": "≤", "\\leq": "≤", "\\ge": "≥", "\\geq": "≥", "\\ne": "≠", "\\neq": "≠"}
 TOKEN = re.compile(r"\s+|(\d*\.\d+|\d+|\\[A-Za-z]+|\\[\\{}|]|[A-Za-z]|.)", re.S)
 MARK = re.compile(r"\\(?:p\{[\w:-]+\}|x)\{")
+GROUP = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
+OPEN = re.compile(rf"(?:[\^_]|\\sqrt\s*(?:\[[^\]]*\])?|\\[dt]?frac\s*(?:{GROUP}|[^{{}}\s\\])?)\s*$")   # what comes next is an argument
 
 
 class Unreadable(ValueError):
@@ -118,9 +120,13 @@ def bare(tex):
                 raise Unreadable(f"a mark is never closed: {tex}")
             depth += 0 if tex[end - 1] == "\\" else {"{": 1, "}": -1}.get(tex[end], 0)
             end += 1
-        tex = f"{tex[:m.start()]} {tex[m.end():end - 1]} {tex[end:]}"
+        inside = tex[m.end():end - 1]
+        if OPEN.search(tex[:m.start()]):   # x^\x{12} shows the whole 12 as the power
+            inside = f"{{{inside}}}"
+        tex = f"{tex[:m.start()]} {inside} {tex[end:]}"
     tex = tex.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("&", "")
     tex = re.sub(r"\\begin\{\w+\*?\}|\\end\{\w+\*?\}", "", tex)
+    tex = re.sub(r"(?<![\d.])\d{1,3}(?:(?:\\,|\{,\})\d{3})+(?!\d)", lambda m: re.sub(r"\D", "", m[0]), tex)   # 10\,000 is one number
     return re.sub(r"\\(?:left|right|displaystyle|quad|qquad)(?![A-Za-z])|(?<!\\)\\[,;!: ]", " ", tex)
 
 
@@ -183,10 +189,6 @@ class Reader:
         v = self.piece()
         if self.peek() == "^":
             self.take()
-            # TeX takes a single token for an unbraced superscript.
-            token = self.peek() or ""
-            if len(token) > 1 and token[0].isdigit():
-                self.t[self.at:self.at+1] = [token[0], token[1:]]
             v = self.raised(v, self.argument())
         return v
 
@@ -204,7 +206,28 @@ class Reader:
             return self.group("{", "}")
         if self.peek() == "-":
             raise Unreadable("put a negative power in braces")
+        t = self.peek() or "{"
+        letter = t.isalpha() and len(t) == 1 and not any(k[0] == t and isinstance(v, tuple) for k, v in self.values.items())
+        if not (t[0].isdigit() or letter or t in ("{", "\\pi", "\\frac")):
+            raise Unreadable(f"I can't read {t} in a power, a root or a fraction without braces: {' '.join(self.t)}")
+        self.digit()
+        if letter and self.t[self.at + 1:self.at + 2] == ["_"]:
+            raise Unreadable(f"put a letter with an index in braces there: {' '.join(self.t)}")   # x^a_1 shows the 1 under the x
         return self.piece()
+
+    def digit(self):
+        """Without braces TeX takes one token: \\frac12x is half of x, and x^12 is x^1 times 2."""
+        t = self.peek() or ""
+        if len(t) > 1 and t[0].isdigit():
+            if t[1] == ".":
+                raise Unreadable(f"put {t} in braces")
+            self.t[self.at:self.at + 1] = [t[0], t[1:]]
+
+    def index(self):
+        if self.peek() == "{":
+            return self.word()
+        self.digit()
+        return self.take()
 
     def function(self):
         """The name of the function that comes next, or None. f^{-1} is the inverse, not 1 over f."""
@@ -271,9 +294,10 @@ class Reader:
             self.bars -= 1
             return abs(v)
         if t in ("\\lfloor", "\\lceil"):
-            v = self.sum()
+            v = real(self.sum())
             self.take("\\r" + t[2:])
-            return (math.floor if t == "\\lfloor" else math.ceil)(real(v) + (1e-9 if t == "\\lfloor" else -1e-9))
+            slack = 0 if isinstance(v, (int, Fraction)) else 1e-9 if t == "\\lfloor" else -1e-9   # log_2(8) can come out just below 3
+            return (math.floor if t == "\\lfloor" else math.ceil)(v + slack)
         if t in ("\\overline", "\\Re", "\\Im"):
             v = self.group("{", "}") if t == "\\overline" else self.group("(", ")")
             if isinstance(v, Polynomial):
@@ -306,7 +330,7 @@ class Reader:
             name = t
             if self.peek() == "_":
                 self.take()
-                name += "_" + (self.take() if self.peek() != "{" else self.word())
+                name += "_" + self.index()
             if name in self.values:
                 return self.values[name]
             if name in ("i", "e"):
@@ -710,8 +734,8 @@ def polynomial_answers(problem, k, rules, right, given, real_only, whole=None):
 
 
 def answered(problem, answers, functions=None, given=None, real_only=False, complex_names=(), every=()):
-    """None if the answers hold and no other simple number does, or a sentence about what is wrong. With two or more letters: None only if
-    the list is proved complete, otherwise an Unverified. The answers to a problem with only < or > are examples, not a list. every: the letters
+    """None if the answers hold and no other simple number does, or a sentence about what is wrong. With two or more letters, or
+    without any answer: None only if the list is proved complete, otherwise an Unverified. The answers to a problem with only < or > are examples, not a list. every: the letters
     a line has to hold for all values of, as in "find A so that 2x = Ax for every x"."""
     rules = known(functions, complex_names)
     names = [n for n in letters(problem) if n not in ("i", "e") and n not in {k[0] for k in rules}]
@@ -732,9 +756,11 @@ def answered(problem, answers, functions=None, given=None, real_only=False, comp
                 return f"{p} doesn't solve it"
         if tried:
             break
+    if not names and not answers and truth(problem, rules):
+        return "it has no letter and it is true, so it isn't without a solution"
     if answers and names and not tried:
         return "no answer could be tried" + (f" where {given} holds" if given else "")
-    if len(names) == 1 and (names[0] in complex_names or not re.search(r"[<>]|\\[lg]e", problem)):
+    if len(names) == 1 and (names[0] in complex_names or not answers or not re.search(r"[<>]|\\[lg]e", problem)):
         k, right = names[0], [value(str(a[names[0]]), rules) for a in answers]
         if real_only and any(complex(v).imag for v in right):
             return "An answer is not real."
@@ -746,12 +772,18 @@ def answered(problem, answers, functions=None, given=None, real_only=False, comp
             return wrong
         if all(checked for checked, _ in checks):
             return None
+        if not answers:
+            import exact   # it reads with this file
+            if not isinstance(none := exact.nothing(problem, k, rules, given, k in complex_names), Unverified):
+                return none
         samples = sorted({q / d for d in (1, 2, 3, 4, 5) for q in range(-40 * d, 40 * d + 1)})
         if k in complex_names:
             samples.extend(p[k] for p in points(names, [], complex_names=complex_names))
         for x in samples:
             if truth(problem, {k: x, **rules}) and not vanishing(problem, {k: x, **rules}) and (not given or truth(given, {k: x, **rules})) and not any(close(x, v) for v in right):
                 return f"{k} = {label(x)} solves it too"
+        if not answers:
+            return none   # no number we tried solves it, and that proves nothing
     signs = {sign for group in statements(problem) for s in group for sign in split(s)[1]}
     if len(names) > 1 and (not answers or "=" in signs):
         import exact   # it reads with this file

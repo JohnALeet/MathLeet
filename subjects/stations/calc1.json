@@ -364,7 +364,7 @@
      "The 2 cancels."
     ]
    ],
-   "check": "At $x=4$ this is $\\frac45=0.8$. Between 4 and 4.01 the slope is $\\frac{\\sqrt{25.0801}-5}{0.01}\\approx0.8002$."
+   "check": "At $x=4$ this is $\\frac45=0.8$. Between 4 and 4.01 the slope is $\\frac{\\sqrt{25.0801}-5}{0.01}\\approx0.8004$."
   },
   "slip": "Forgetting to multiply by the slope of the inside, in step 4. After each derivative ask: was the inside more than a plain $x$? If so, there must be one more factor.",
   "which": {

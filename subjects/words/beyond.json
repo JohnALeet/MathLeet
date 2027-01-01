@@ -1,6 +1,6 @@
 {
  "modules": {
-  "says": "What is left of linear algebra when your scalars are, say, whole numbers and you can't always divide by them?",
+  "says": "What is left of linear algebra when your scalars are, say, integers and you can't always divide by them?",
   "why": {
    "rings": "The scalars of a module come from a ring, and the ideals of a commutative ring are exactly the submodules of the ring itself.",
    "vector-spaces": "The rules for adding and scaling are those of a vector space, word for word. Only division by scalars is gone, and with it the promise of a basis."
@@ -245,7 +245,7 @@
     "q": "Which shape in the plane is given by $xy=0$?",
     "choices": [
      "Two lines that cross",
-     "A curve in two branches",
+     "Two branches that never meet",
      "The single point $(0,0)$",
      "I don't know yet"
     ],

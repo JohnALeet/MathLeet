@@ -691,7 +691,7 @@
   {
    "problem": "The area of a triangle is $A = \\frac{1}{2}bh$. Solve for $h$.",
    "level": "medium",
-   "check": "A = \\frac{1}{2}bh",
+   "check": "A = \\frac{1}{2}bh, b \\ne 0",
    "answers": [
     {
      "h": "\\frac{2A}{b}"

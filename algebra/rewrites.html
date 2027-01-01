@@ -32,15 +32,13 @@ main button { font:inherit; font-weight:600; font-size:16px; min-height:48px; pa
 <script src="/rewrites.js" nonce="__NONCE__"></script>
 <script type="module" nonce="__NONCE__">
 const $ = id => document.getElementById(id), el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
-const SAVE = "/progress/algebra-rewrites";
 let KINDS = {}, chosen = new Set(), set = [], answers = [], saving = Promise.resolve();
 
 const load = async kinds => { const r = await fetch(`/rewrites.json?n=10&kinds=${kinds.join(",")}`); if (!r.ok) throw 0; return r.json(); };
 const say = text => { $("note").textContent = text; };
-// Read again before each save, so two open windows don't overwrite each other's answers.
+// Only the new answer is sent, and the server adds it, so two open windows don't overwrite each other's.
 const save = answer => { saving = saving.then(async () => {
-  const r = await fetch(SAVE); if (!r.ok) throw 0; const now = await r.json(), old = Array.isArray(now.answers) ? now.answers : [];
-  const sent = await fetch(SAVE, { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify({ ...now, answers:[...old, answer].slice(-500) }) }); if (!sent.ok) throw 0; say("");
+  const sent = await fetch("/rewrites", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(answer) }); if (!sent.ok) throw 0; say("");
 }).catch(() => say("I couldn’t save that answer. Is MathLeet still running?")); };
 
 function only(id) { for (const s of ["pick", "play", "done"]) $(s).hidden = s !== id; $("intro").hidden = id !== "pick"; scrollTo(0, 0); }

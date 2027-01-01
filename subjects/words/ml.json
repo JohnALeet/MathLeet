@@ -72,7 +72,7 @@
     }
    },
    {
-    "q": "What happens for the same $L$ with learning rate $1.5$?",
+    "q": "$L(w)=w^2$, you stand at $w=3$ and the learning rate is $1.5$. What happens over many steps?",
     "choices": [
      "It reaches 0 in one step",
      "It goes to 0, only faster",
@@ -210,7 +210,7 @@
     }
    },
    {
-    "q": "What must you do with the data before you look for these directions?",
+    "q": "What must you do with the data before you look for the directions with the most variance?",
     "choices": [
      "Sort them",
      "Subtract the mean",

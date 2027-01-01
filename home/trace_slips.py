@@ -8,7 +8,7 @@
 Only a block that was named with the slip counts (log/mistakes.py block). Nothing is guessed from its wording.
 What they rebuilt is kept in data/repairs.json: {block: when, in milliseconds}."""
 import html
-import json
+import re
 import sys
 import time
 from datetime import datetime
@@ -19,8 +19,7 @@ MOST_ASKED = 200   # characters in a request to the coach
 
 
 def log():
-    path = s.DATA / "mistakes.jsonl"
-    return [json.loads(x) for x in (path.read_text(encoding="utf-8").split("\n") if path.exists() else []) if x.strip()]
+    return s.logged()
 
 
 def home_of(e, about):
@@ -52,8 +51,12 @@ def day(at):
 
 
 def repairs():
-    value = s.read(s.DATA / "repairs.json", {})
-    return value if isinstance(value, dict) else {}
+    return rebuilt()[0]
+
+
+def rebuilt():
+    """(what repairs.json says, whether it could be read whole)."""
+    return s.rescue("repairs", lambda v: {i: at for i, at in v.items() if s.moment(at)} if isinstance(v, dict) else {}, lambda text: {i: float(at) for i, at in re.findall(r'"([\w-]+)"\s*:\s*(\d+(?:\.\d+)?)(?=\s*[,}])', text)})
 
 
 def patterns(all_=None, now=None):
@@ -74,11 +77,11 @@ def patterns(all_=None, now=None):
     for block, rows in found.items():
         latest = {}
         for at, e, home in sorted(rows, key=lambda r: r[0]):
-            latest[e["problem"]] = (at, e, home)   # the same problem twice is one sign, not two
-        if len(latest) < 2 or all(home == block for _, _, home in latest.values()):
+            latest[s.xp.same(e["problem"])] = (at, e, home)   # the same problem twice is one sign, not two
+        if len(latest) < 2 or all(home in (None, block) for _, _, home in latest.values()):   # a topic nobody knows is no other topic
             continue
         since = min(at for at, _, _ in latest.values())
-        problems = {e["problem"] for at, e in recent if at >= since}
+        problems = {s.xp.same(e["problem"]) for at, e in recent if at >= since}
         out.append({"id": block, "n": len(latest), "of": len(problems), "slips": sorted(latest.values(), key=lambda r: -r[0]),
                     "reach": len({all_[home]["subject"] for _, _, home in latest.values() if home})})
     return sorted(out, key=lambda p: (-p["reach"], -p["n"], -p["slips"][0][0]))
@@ -97,7 +100,7 @@ def since_repair(all_, now):
             continue
         found = found or s.evidence(all_)
         right = {r["what"] for i, x in found.items() if i == block or block in s.behind(i, all_) for r in x["right"] if r["at"] > at and r["kind"] in ("paper", "answer") and r["sure"]}
-        again = {e["problem"] for e in entries if e.get("block") == block and s.xp.stamp(e["time"]) > at}
+        again = {s.xp.same(e["problem"]) for e in entries if e.get("block") == block and s.xp.stamp(e["time"]) > at}
         if not right and not again:
             text = "Nothing has used it since."
         else:
@@ -129,24 +132,26 @@ def first():
     return next(({"title": says(p, all_), "url": f"/subjects#trace/{p['id']}"} for p in patterns(all_)), None)
 
 
-def rebuild(value, ask, now=None):
-    """They want to rebuild a block: ask the coach for one small step, and keep when. False if it can't be right."""
+def rebuild(value, ask, now=None, back=None):
+    """They want to rebuild a block: ask the coach for one small step, and keep when. False if it can't be right.
+    back: the mistake to return to, if it's still open. Without it, the newest open one of the pattern."""
     v, all_ = value if isinstance(value, dict) else {}, s.topics()
     block, came = v.get("block"), v.get("from")
     if not (isinstance(block, str) and block in all_ and (came is None or isinstance(came, str) and came in all_)):
         return False
     text = f"Rebuild one block: {all_[block]['title']} ({all_[block]['in']})"
-    back = next((p["slips"] for p in patterns(all_, now) if p["id"] == (came or block)), [])
-    waiting = next((e for _, e, _ in back if e["fixed"] is None), None)
+    if back is None:
+        slips = [e for _, e, _ in next((p["slips"] for p in patterns(all_, now) if p["id"] == (came or block)), [])]
+    else:
+        slips = [e for e in log() if e["id"] == back]
+    waiting = next((e for e in slips if e["fixed"] is None), None)
     if waiting:
         text += f". Then back to your problem (mistake {waiting['id']})"
     if not ask(text[:MOST_ASKED]):
         return False
-    done = repairs()
-    done.update({i: now or time.time() * 1000 for i in {block, came or block}})   # the slips that led here are settled by it, also when the walk went further back
-    temp = s.DATA / "repairs.tmp"
-    temp.write_text(json.dumps(done, indent=1), encoding="utf-8")
-    temp.replace(s.DATA / "repairs.json")
+    with s.locked("repairs"):
+        done, sound = rebuilt()
+        s.write("repairs", {**done, **{i: now or time.time() * 1000 for i in (block, came or block)}}, sound)   # the slips that led here are settled by it, also when the walk went further back
     return True
 
 

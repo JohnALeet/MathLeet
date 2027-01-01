@@ -169,7 +169,7 @@
   "steps": [
    "Write the number you take the logarithm of as length and angle, because these two are what $e^z$ controls.",
    "The real part of the logarithm is the ordinary $\\ln$ of the length.",
-   "The imaginary part is the angle in radians, plus $2\\pi k$ for every whole $k$. Leaving out the others loses solutions.",
+   "The imaginary part is the angle in radians, plus $2\\pi k$ for every integer $k$. Leaving out the others loses solutions.",
    "If only one value is wanted, take the angle above $-\\pi$ and up to $\\pi$. That is the principal value, and it jumps across the negative real axis.",
    "For a power $z^a$ multiply the logarithm by $a$, and only then put it into $e$. The $2\\pi k$ goes through this too."
   ],
@@ -181,7 +181,7 @@
    ],
    [
     "$k$",
-    "Any whole number, also negative. It counts full turns.",
+    "Any integer, also negative. It counts full turns.",
     "The angle in step 3"
    ],
    [
@@ -327,7 +327,7 @@
   "reason": "With Green's theorem the loop integral becomes a double integral of $u_x-v_y$ and $u_y+v_x$, and both are 0 for a holomorphic function. (Green asks for continuous partial derivatives. A longer proof shows that you don't have to assume this.) Now $\\frac{f(z)}{z-a}$ fails only at $a$, so the loop may shrink to a tiny circle around $a$ without changing the integral, since nothing goes wrong in between. There $f(z)$ is nearly $f(a)$, and $\\oint\\frac{dz}{z-a}=2\\pi i$, so the integral is $2\\pi i\\,f(a)$. The last formula comes from taking the derivative of the second in $a$, again and again.",
   "steps": [
    "Check that the loop is closed, doesn't cross itself and runs once against the clock. The other direction changes the sign.",
-   "Find every point where the function fails, and mark which ones are inside. Those outside don't matter.",
+   "Find every point where the function fails, and mark which ones are inside. Those outside don't matter. On the loop itself there may be none, or the integral has no value.",
    "None inside: the integral is 0, and you are done.",
    "One inside, at $a$: write the function as $\\frac{g(z)}{(z-a)^{n+1}}$. Everything that is fine inside the loop goes into $g$.",
    "Without a power, so $n=0$, the result is $2\\pi i\\,g(a)$. With $n\\ge1$ take the $n$-th derivative of $g$ at $a$, times $\\frac{2\\pi i}{n!}$.",
@@ -482,7 +482,7 @@
   "reason": "By Cauchy's theorem the loop may shrink to small circles, one around each hole, because between them nothing goes wrong. Near a hole, integrate the Laurent series term by term. Every $(z-a)^n$ with $n\\ne-1$ is the derivative of $\\frac{(z-a)^{n+1}}{n+1}$, so it gives 0 around a closed circle. Only $\\frac c{z-a}$ is left. It gives $2\\pi i\\,c$, and this $c$ is the residue.",
   "steps": [
    "For a real integral, choose a complex function and a closed loop that contains the real part you want. For the whole line, add a large half circle.",
-   "Find all holes and keep only those inside the loop. The others contribute nothing.",
+   "Find all holes and keep only those inside the loop. Those outside contribute nothing, and on the loop itself there may be none.",
    "Find the order of each pole, because the formula depends on it.",
    "Work out each residue: multiply by $(z-a)$, cancel it, and put in $a$. For order 2 multiply by $(z-a)^2$ and take one derivative before putting in $a$.",
    "Add the residues and multiply by $2\\pi i$.",

@@ -100,6 +100,7 @@ function play() {
   // Saves the answer, and says what comes next.
   const keep = async what => {
     const r = await send("/myweek", { key:N.key, id:p.id, ...what });
+    if (r.status === 503) { say(await r.text()); throw 0; }
     if (r.status === 409) { say("This one was already answered, on paper or in another window."); return null; }
     if (!r.ok) throw 0; return r.json();
   };

@@ -149,7 +149,7 @@
   ],
   "check": [
    {
-    "q": "The trapezoid rule is used with steps half as wide. How does the error change, for a smooth function?",
+    "q": "The trapezoid rule is used with steps half as wide. How does the error change as a rule, for a smooth function?",
     "choices": [
      "To about a half",
      "To about a quarter",
@@ -284,7 +284,7 @@
   ],
   "check": [
    {
-    "q": "The error is multiplied in each step by a matrix with the eigenvalues $0.5$ and $-0.9$. What happens in the long run?",
+    "q": "The error is multiplied in each step by a matrix with the eigenvalues $0.5$ and $-0.9$. What happens in the long run, as a rule?",
     "choices": [
      "It grows, because of the minus",
      "It shrinks to about 0.9 of its size per step",
@@ -303,7 +303,7 @@
     "choices": [
      "The zero vector",
      "The vector you started with",
-     "An eigenvector for the eigenvalue largest in size",
+     "An eigenvector for the eigenvalue largest in size, up to its sign",
      "I don't know yet"
     ],
     "answer": 2,
@@ -323,9 +323,9 @@
   },
   "match": [
    "runge-kutta",
-   "step size",
    "stiff equation",
-   "forward euler"
+   "forward euler",
+   "stepping through differential equations"
   ],
   "check": [
    {

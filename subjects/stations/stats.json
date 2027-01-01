@@ -418,7 +418,7 @@
    ]
   ],
   "example": {
-   "q": "A call lasts 70 seconds on average with standard deviation 12 seconds, and the lengths are not normal. How likely is the mean of 36 independent calls above 73 seconds? The table says $\\Phi(1.5)=0.9332$.",
+   "q": "A call lasts 70 seconds on average with standard deviation 12 seconds, and the lengths are not normal, but not very skewed either. About how likely is the mean of 36 independent calls above 73 seconds? The table says $\\Phi(1.5)=0.9332$.",
    "lines": [
     [
      "$n=36$",
@@ -697,14 +697,14 @@
  "likelihood": {
   "when": "You know the kind of chance process but not its number, such as $p$, and you have data. The question asks which value of that number fits the data best. “Estimate the parameter” points here.",
   "eq": [
-   "$L(p)=P(\\text{the data you saw, if the number is }p)$",
+   "$L(p)=P(\\text{the data you saw, if the number is }p)$, and for data on a continuous scale $P$ is the density",
    "$\\ln L(p)=\\ln P(x_1)+\\dots+\\ln P(x_n)\\ \\text{if independent}$",
    "$\\frac d{dp}\\ln L(p)=0$"
   ],
   "say": "Try every possible value of the unknown, ask how likely it makes the data you really saw, and keep the value that makes them most likely.",
   "reason": "The data are fixed now, and the chance of getting them depends on the unknown $p$, so that chance is a function of $p$ and you can look for its top. Independent chances multiply, and a long product is awkward to differentiate. The logarithm turns it into a sum. It is an increasing function, so the highest point stays at the same $p$. At a smooth top inside the range, the derivative is 0.",
   "steps": [
-   "Write the chance of one piece of data as a formula in the unknown.",
+   "Write the chance of one piece of data as a formula in the unknown. For a time or a length take the density: one exact value has the chance 0, but the density says how likely the values close to it are.",
    "Multiply over all the data, because they are independent. If they aren't, this product is wrong.",
    "Take the logarithm, so that products become sums and exponents come down as factors.",
    "Differentiate with respect to the unknown, treat the data as plain numbers, and set the result to 0, because a smooth top is flat.",
@@ -713,7 +713,7 @@
   "symbols": [
    [
     "$L$",
-    "The likelihood: the chance of the data, seen as a function of the unknown. In machine learning $L$ often is the loss, which you want small",
+    "The likelihood: the chance of the data, or their density, seen as a function of the unknown. In machine learning $L$ often is the loss, which you want small",
     "Steps 1 to 3"
    ],
    [

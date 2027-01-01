@@ -550,10 +550,11 @@ if (L.play) {
 
 // ---------- "I'm not sure": kept for the weekly quiz ----------
 if (location.protocol === "http:" && steps.length && !L.library) {
-  $("allsigns").hidden = $("doubt").hidden = false; const name = location.pathname.split("/").pop().replace(".html", ""), get = async () => { const v = await (await fetch("/progress/unsure")).json(); return v.pages ? v : { pages: {} }; };
+  $("allsigns").hidden = $("doubt").hidden = false; const name = location.pathname.split("/").pop().replace(".html", "");
   const mark = on => { $("unsure").setAttribute("aria-pressed", on); $("unsure").textContent = on ? "Marked: not sure yet" : "I’m not sure about this one"; };
-  get().then(v => mark(name in v.pages)).catch(() => {});
-  $("unsure").onclick = async () => { try { const v = await get(), on = !(name in v.pages); if (on) v.pages[name] = { title: L.title, at: Date.now() }; else delete v.pages[name]; if (!(await fetch("/progress/unsure", { method: "POST", headers: { "X-MathLeet": "1" }, body: JSON.stringify(v) })).ok) throw 0; mark(on); } catch { $("doubt").querySelector("span").textContent = "That didn’t save. Is MathLeet still running?"; } };
+  fetch("/progress/unsure").then(r => r.json()).then(v => mark(name in (v.pages || {}))).catch(() => {});
+  // Only this page's mark is sent, so that two windows don't undo each other's.
+  $("unsure").onclick = async () => { try { const on = $("unsure").getAttribute("aria-pressed") !== "true"; if (!(await fetch("/unsure", { method: "POST", headers: { "X-MathLeet": "1" }, body: JSON.stringify({ page: name, title: L.title, on }) })).ok) throw 0; mark(on); } catch { $("doubt").querySelector("span").textContent = "That didn’t save. Is MathLeet still running?"; } };
 }
 
 // ---------- hints ----------

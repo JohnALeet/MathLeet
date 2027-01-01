@@ -517,7 +517,7 @@
   ]
  },
  "euclid": {
-  "when": "You need the greatest common divisor of two numbers, or whole numbers $x$ and $y$ that make $ax+by$ equal to it.",
+  "when": "You need the greatest common divisor of two numbers, or integers $x$ and $y$ that make $ax+by$ equal to it.",
   "eq": [
    "$a=qb+r\\ \\Rightarrow\\ \\gcd(a,b)=\\gcd(b,r)$",
    "$\\gcd(a,b)=ax+by$"
@@ -549,7 +549,7 @@
    ]
   ],
   "example": {
-   "q": "Find $d=\\gcd(80,35)$, and whole numbers $x$ and $y$ with $80x+35y=d$.",
+   "q": "Find $d=\\gcd(80,35)$, and integers $x$ and $y$ with $80x+35y=d$.",
    "lines": [
     [
      "$80=2\\cdot35+10$",
@@ -585,11 +585,11 @@
     "divisibility",
     "modular"
    ],
-   "because": "You need whole numbers with $47x+30y=1$, and the way back through the divisions gives them. Factoring shows that 47 and 30 have no common factor, but not how often to use each bucket. Modular arithmetic keeps only remainders, and you need the real number of times for both buckets."
+   "because": "You need integers with $47x+30y=1$, and the way back through the divisions gives them. Factoring shows that 47 and 30 have no common factor, but not how often to use each bucket. Modular arithmetic keeps only remainders, and you need the real number of times for both buckets."
   },
   "paper": [
    "Find $\\gcd(252,198)$ with the Euclidean algorithm.",
-   "Find whole numbers $x$ and $y$ with $101x+37y=1$.",
+   "Find integers $x$ and $y$ with $101x+37y=1$.",
    "Let $a$, $b$ and $c$ be positive whole numbers with $\\gcd(a,c)=1$ and $c\\mid ab$. Prove that $c\\mid b$. Hint: start from $ax+cy=1$."
   ]
  },
@@ -605,9 +605,9 @@
   "steps": [
    "Find the number $n$ that you divide by. For the last digit it is 10, for weekdays 7.",
    "Replace every number by its remainder, or by a negative one if that is smaller, such as $-1$ for 6 mod 7. The numbers stay small, and the rule above allows it.",
-   "For a large power, look for a small power that is $1$ or $-1$. From there the powers repeat.",
+   "For a large power, look for a small power that is $1$ or $-1$. From there the powers repeat. There is one whenever $a$ and $n$ share no factor. If they do share one, list the powers until a remainder comes back: from its first place on they go around.",
    "Split the exponent with that number. The exponent itself may not be replaced by its remainder mod $n$, because it counts factors and isn't one of the numbers you multiply.",
-   "To divide by $a$, multiply by the number $x$ that undoes it. $ax\\equiv1$ means $ax+ny=1$ for some whole $y$. So a common divisor of $a$ and $n$ divides 1, and if 1 is the only one, the Euclidean algorithm finds $x$.",
+   "To divide by $a$, multiply by the number $x$ that undoes it. $ax\\equiv1$ means $ax+ny=1$ for some integer $y$. So a common divisor of $a$ and $n$ divides 1, and if 1 is the only one, the Euclidean algorithm finds $x$.",
    "Give the answer as a remainder from 0 to $n-1$."
   ],
   "symbols": [
@@ -680,7 +680,7 @@
    "Say what the points are and what an edge means. A clear picture is half the work, and it drops everything that doesn't matter.",
    "Write the degree at every point. Most first questions can be answered from these numbers.",
    "Add the degrees and halve. If the sum is odd, there is a mistake, or such a graph doesn't exist.",
-   "For a route over every edge once, check that everything is connected and count the points with odd degree. With two of them, you must start at one and end at the other. With none, you can start anywhere and you end where you started.",
+   "For a route over every edge once, check that all the edges hang together and count the points with odd degree. With two of them, you must start at one and end at the other. With none, you can start at any point that has an edge, and you end where you started.",
    "To show that something can be done, give the route or the drawing. To show that it can't, use a count, because trying and failing proves nothing."
   ],
   "symbols": [

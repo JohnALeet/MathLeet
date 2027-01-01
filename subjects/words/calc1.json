@@ -73,7 +73,7 @@
     }
    },
    {
-    "q": "$f$ is continuous, $f(1)=-2$ and $f(4)=5$. What must be true?",
+    "q": "$f$ is continuous on $[1,4]$, $f(1)=-2$ and $f(4)=5$. What must be true?",
     "choices": [
      "$f(x)=0$ somewhere between",
      "$f(2.5)=1.5$",
@@ -342,7 +342,7 @@
     "answer": 1,
     "because": "The slope is 0 and growing, so it was negative just before and is positive just after: down, then up.",
     "wrong": {
-     "0": "That needs $f''(2)$ to be negative, so that the slope goes from positive to negative.",
+     "0": "Then the slope would go from positive to negative. Here it is growing.",
      "2": "There the bending changes, so $f''$ would have to change its sign."
     }
    },

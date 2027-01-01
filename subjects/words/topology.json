@@ -28,7 +28,7 @@
     }
    },
    {
-    "q": "Why only finite intersections of open sets?",
+    "q": "Why does a topology promise only that finite intersections of open sets are open?",
     "choices": [
      "Because infinitely many sets have no intersection",
      "Because an infinite intersection is always empty",
@@ -96,8 +96,7 @@
   },
   "match": [
    "connected space",
-   "path-connected",
-   "connected component"
+   "path-connected"
   ],
   "check": [
    {
@@ -161,7 +160,7 @@
     }
    },
    {
-    "q": "$f$ is a continuous real function on a compact space. What is certain?",
+    "q": "$f$ is a continuous real function on a compact space that isn't empty. What is certain?",
     "choices": [
      "$f$ is constant",
      "$f$ is one-to-one",
@@ -252,7 +251,7 @@
     }
    },
    {
-    "q": "What is it for the surface of a doughnut with two holes?",
+    "q": "What is $V-E+F$ for the surface of a doughnut with two holes?",
     "choices": [
      "$-2$",
      "$4$",
@@ -286,7 +285,7 @@
     "q": "What is the fundamental group of the circle?",
     "choices": [
      "Only the identity",
-     "The whole numbers $\\mathbb Z$",
+     "The integers $\\mathbb Z$",
      "The group with 2 elements",
      "I don't know yet"
     ],
@@ -318,7 +317,7 @@
   "says": "Unrolls a space so that loops become open paths you can count.",
   "why": {
    "fundamental-group": "How a loop lifts to the unrolled space tells you which element of the group it is.",
-   "group-actions": "The group acts on the unrolled space by moving its sheets, and the space itself is what is left when you divide by that."
+   "group-actions": "The group acts on the fully unrolled space by moving its sheets, and the space itself is what is left when you divide by that."
   },
   "match": [
    "covering space",
@@ -330,7 +329,7 @@
    {
     "q": "The line covers the circle by $t\\mapsto(\\cos2\\pi t,\\sin2\\pi t)$. Which numbers lie over the point $(1,0)$?",
     "choices": [
-     "The whole numbers",
+     "All integers",
      "Only 0",
      "All fractions",
      "I don't know yet"
@@ -343,7 +342,7 @@
     }
    },
    {
-    "q": "A path on that line runs from 0 to 3. What is it on the circle?",
+    "q": "The line covers the circle by $t\\mapsto(\\cos2\\pi t,\\sin2\\pi t)$. A path on the line runs from 0 to 3. What is it on the circle?",
     "choices": [
      "A third of a turn",
      "A path that isn't closed",

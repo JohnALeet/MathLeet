@@ -154,7 +154,7 @@ class Reader(lines.Reader):
             self.take()
             if self.peek() == '_':
                 self.take()
-                sub = self.word() if self.peek() == '{' else self.take()
+                sub = self.index()
                 if not re.fullmatch('[A-Za-z0-9]+', sub):
                     raise Unsupported('unsupported subscript')
                 t += '_' + sub

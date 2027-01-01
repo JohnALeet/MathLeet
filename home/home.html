@@ -72,7 +72,6 @@ math { font-size:1.1em; } summary { cursor:pointer; color:var(--soft); font-size
 .lids { transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite; } .headg { transform-origin:100px 165px; animation:nod 5s ease-in-out infinite; } .coach.hop { animation:hop .5s; } .talk .mouth { transform-box:fill-box; transform-origin:center; animation:talk .22s infinite alternate; }
 @keyframes blink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.08); } } @keyframes wave { 50% { transform:rotate(7deg); } } @keyframes nod { 50% { transform:rotate(-2.5deg); } } @keyframes talk { to { transform:scaleY(1.7); } } @keyframes zap { 0%,58%,72% { opacity:1; } 52%,66%,80% { opacity:.15; } } @keyframes drop { 0%,70%,100% { transform:none; } 78% { transform:translateY(-20px) rotate(-8deg); } 86% { transform:none; } 91% { transform:translateY(-7px); } 96% { transform:none; } } @keyframes trace { 0% { stroke-dashoffset:100; } 45%,85% { stroke-dashoffset:0; } 100% { stroke-dashoffset:-100; } } @keyframes hop { 40% { transform:translateY(-14px); } } @keyframes pulse { 50% { opacity:.25; } }
 @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
-body:not([data-at=learn]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox) { display:none; } @media (min-width:901px) and (max-width:1390px) { body[data-at=learn] { padding-left:146px; } }   /* the duck lives in Learn, and needs room for his laptop */
 @media (max-width:900px) { .grid { grid-template-columns:minmax(0,1fr); } .grid > * { grid-column:1/-1 !important; } }
 @media (max-width:760px) { body { padding:20px 20px 60px; } nav { gap:4px 15px; } .now { padding:40px 0 34px; } #curve { position:static; width:100%; height:170px; margin-bottom:14px; -webkit-mask:none; mask:none; } .cols, #lastOne .both, .plan { grid-template-columns:minmax(0,1fr); } .cols { gap:44px; } #visitors { grid-template-columns:repeat(2,minmax(0,1fr)); } #suggest .first { grid-template-columns:minmax(0,1fr); } #suggest .first .words { order:0; } #found [role=option] { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:560px) { #guide thead { display:none; } #guide tr, #guide th, #guide td { display:block; border:0; padding:3px 0; } #guide tr { padding:12px 0; border-bottom:1px solid var(--line); } #guide td::before { content:attr(data-l) ": "; color:var(--soft); } .set { grid-template-columns:minmax(0,1fr); } .off { padding:14px; } .view { aspect-ratio:auto; } #suggest .less { grid-template-columns:minmax(0,1fr); } #paper { grid-template-columns:minmax(0,1fr); justify-items:start; } }
@@ -165,7 +164,8 @@ body:not([data-at=learn]) :is(#duck, #ducktop, #duckhouse, #ducksay, #duckbox) {
     <label class="set"><span><b>How much help</b><small id="levelSay"></small></span><select data-set="level"><option value="1">1. Nudge</option><option value="2">2. Locate</option><option value="3">3. Hint</option><option value="4">4. Teach</option></select></label>
     <label class="set"><span><b>Ask for a check</b><small>Double-tap with a finger, hold up an open palm for two seconds, or click the camera window and press Space.</small></span><select data-set="trigger"><option value="tap">Double tap</option><option value="palm">Raised palm only</option><option value="key">Space bar only</option></select></label>
     <label class="set"><span><b>Also accept a raised palm</b><small>Applies only when Double tap is selected.</small></span><select data-set="palm"><option value="off">Off</option><option value="on">On</option></select></label>
-    <label class="set"><span><b>Flying duck</b><small>In Learn, Dr. QuackEvoy flies over now and then with a tip.</small></span><select id="duckSet"><option value="on">On</option><option value="off">Stays on his laptop</option></select></label>
+    <label class="set"><span><b>Dr. QuackEvoy</b><small>He sleeps on his doghouse on every page. Click him when you need help.</small></span><select id="duckSet"><option value="on">Flies a round now and then</option><option value="off">Stays on his doghouse</option><option value="away">Not there</option></select></label>
+    <label class="set"><span><b>How he explains</b><small>Which comes first when he tells you something.</small></span><select id="duckTalk"><option value="first">The conclusion, then why</option><option value="last">The reasons, then the conclusion</option></select></label>
     <div class="set"><span><b>Music</b><small>A Bach prelude, played quietly while the menu is open.</small></span><button id="music" aria-pressed="false">♪ Music off</button></div>
     <p class="muted small">Camera, voice and check settings apply the next time the desk camera starts. Page photos go to Claude to be read. What you say into the microphone is turned into text on this Mac, and only the text goes to Claude.</p>
   </div>
@@ -236,7 +236,6 @@ void main() { float a = sign_.x < 0 ? smoothstep(.5, .1, length(gl_PointCoord - 
 <script nonce="__NONCE__" src="/web.js"></script>
 <script nonce="__NONCE__" src="/plates.js"></script>
 <script nonce="__NONCE__" src="/follow.js"></script>
-<script nonce="__NONCE__" src="/duck.js"></script>
 <script nonce="__NONCE__">
 musicButton(document.getElementById("music"));
 "use strict";
@@ -456,7 +455,7 @@ addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "k"
 // The line under the word takes the ink as you go: the part of today's list that you have done.
 function today() {
   const cards = S.drills.reduce((n, d) => n + d.due, 0), V = S.myweek, new_ = V.slips - V.waiting, L = S.connect.next, plan = S.exam?.days[S.today], rows = [], add = (kind, done, x) => { if (x || done) rows.push({ kind, done:!x || (done && kind !== "Fix" && kind !== "Remember"), ...(x || {}) }); };
-  add("Fix", S.did.fix, S.trace ? { title:S.trace.title, more:"Find the block that is missing", url:S.trace.url } : V.ready ? { title:`${plural(V.ready, "new problem")} for this week’s slips`, url:"/myweek" } : S.unfixed ? { title:`${plural(S.unfixed, "mistake")} to go back to`, copy:"/practice" } : new_ > 0 ? { title:`${plural(new_, "slip")} from this week`, url:"/myweek" } : null);
+  add("Fix", S.did.fix, S.trace ? { title:S.trace.title, more:"Look at what lies behind", url:S.trace.url } : V.ready ? { title:`${plural(V.ready, "new problem")} for this week’s slips`, url:"/myweek" } : S.unfixed ? { title:`${plural(S.unfixed, "mistake")} to go back to`, copy:"/practice" } : new_ > 0 ? { title:`${plural(new_, "slip")} from this week`, url:"/myweek" } : null);
   const idea = S.suggest.find(x => !x.cards && !(x.say || "").startsWith("/practice")), section = S.algebra.flatMap(c => c.sections).find(s => s.ready && s.state !== "mastered" && s.state !== "refresh");
   add("Learn", S.did.learn || plan?.done, plan ? { title:plan.text, more:S.exam.name, url:"#learn" } : idea ? { title:idea.title, more:idea.why, url:idea.url, copy:idea.say } : section ? { title:`${section.n} ${section.title}`, more:"The next algebra lesson", url:"/algebra/" + section.n } : null);
   add("Connect", S.connect.today > 0, L && { title:`${L.a} ↔ ${L.b}`, more:"How do they belong together?", url:L.url });
@@ -581,8 +580,9 @@ async function fillDevices() {
   $("camSay").textContent = s.camera.missing ? "That camera isn’t connected. Connect it or choose another." : at?.kind === "built in, faces you" ? "This one faces you, so it can’t see your page unless a mirror points it down." : used ? `Checks will use ${used.name}.` : s.camera.found.length ? "None of these can see your desk by itself. Connect a webcam, or choose one." : "No camera found. Connect a webcam.";
   $("micSay").textContent = s.mic.missing ? "That microphone isn’t connected. Connect it or choose another." : s.mic.found.length ? "Used only when you explain a step out loud." : "No microphone found.";
 }
-$("openSettings").onclick = () => { $("settings").showModal(); $("duckSet").value = window.duck?.flies() ? "on" : "off"; fillSettings(); fillDevices(); };
-$("duckSet").onchange = () => { window.duck?.settle($("duckSet").value === "on"); $("setNote").textContent = "Saved."; };
+$("openSettings").onclick = () => { $("settings").showModal(); $("duckSet").value = window.duck?.life() || "on"; $("duckTalk").value = window.duck?.talk() || "first"; fillSettings(); fillDevices(); };
+$("duckSet").onchange = () => { window.duck?.settle($("duckSet").value); $("setNote").textContent = "Saved."; };
+$("duckTalk").onchange = () => { window.duck?.talkAs($("duckTalk").value); $("setNote").textContent = "Saved."; };
 $("openGuide").onclick = () => $("guide").showModal();
 for (const d of document.querySelectorAll(".panel")) d.onclick = e => { if (e.target === d || e.target.closest("a, [data-close]")) d.close(); };
 for (const p of document.querySelectorAll("[data-set]")) p.onchange = async () => { let ok = false; try { ok = (await post("/settings", { set:p.dataset.set, to:p.value })).ok; } catch {} fillSettings(ok ? "Saved." : "That couldn’t be saved, so nothing changed."); if (["camera", "mic"].includes(p.dataset.set)) fillDevices(); };

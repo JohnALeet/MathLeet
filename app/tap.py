@@ -4,8 +4,10 @@
   tap.py got FOLDER N            what gesture N was, with the level, the givens and the lines of the last check. The screen says that the page is being read.
   tap.py ahead FOLDER K <<'X'     the camera's --ahead picture K, read before anybody asked: the problem, then every line, as for read. Nothing is said or shown.
                                  got lists it afterwards, and read --ahead --keep K takes over its first K lines. It removes that picture.
+  --gesture FOLDER/N             goes with every command below that has no FOLDER N: the gesture it is about. If a newer one has the screen, nothing is changed.
+                                 Needed as soon as app/quick.py has taken a gesture. stuck and first are tied to their request instead.
   tap.py which ['4 a or 4 b?']    ask which problem, naming the likely ones; keep this photo until the student answers.
-  tap.py wrong                   stop the current check and ask for the intended problem.
+  tap.py wrong                   stop the current check and ask for the intended problem. got doesn't open that gesture again.
   tap.py read [--name LABEL] [--keep K] <<'X'   first the problem, then every line as written, one on each row. --keep K takes over the first K lines of the last check, if they are unchanged.
                                  --name speaks a short known problem label while checking starts.
                                  Inspect the photo and its listed close-up before read.
@@ -40,6 +42,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,7 +50,9 @@ DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 LIVE = DATA / "checking.json"
 AHEAD = DATA / "ahead.json"  # what was read before anybody asked
 TIMES = DATA / "tap-times.json"  # rows of Unix seconds; zero means missing
-TAP, GOT, READ, JUDGED, DONE = range(5)
+TAP, GOT, READ, JUDGED, DONE, SAVED, BEGAN, WATCHER = range(8)   # SAVED: the photo was there. BEGAN: the watcher's Claude wrote its first row. WATCHER: no time, a place in WHO.
+# checking.json has the first five in "times", whose last one others read as "is it done", and the rest in "stages".
+WHO = ("coach", "watcher", "coach, after the watcher")   # the watcher is app/quick.py
 UNREAD = r"\boxed{?}"   # stands for a symbol that can't be read
 sys.path.insert(0, str(ROOT / "facet"))
 import tex  # noqa: E402
@@ -79,6 +84,32 @@ def read_ahead(folder):
         return None
 
 
+def same_gesture(live, name):
+    """A verdict for one gesture must never land on another that came meanwhile."""
+    shot = live["shot"]
+    if name and "/".join(Path(name).parts[-2:]) != shot:
+        raise SystemExit(f"{name} doesn't have the screen any more: {shot} does, so nothing was changed. Leave {name}, and go on with the next report")
+    if not name and live.get("stages", [0])[-1] == 1:
+        raise SystemExit(f"app/quick.py has taken {shot}, so nothing was changed. Say which gesture this is about, the one you got: --gesture FOLDER/N")
+
+
+def overtaken(live, page):
+    """(a newer check has this page, a newer check has this problem): its page was ready sooner."""
+    import xp
+    try:
+        newest = json.loads(page.read_text(encoding="utf-8")).get("check", 0)
+    except (OSError, ValueError, AttributeError):
+        newest = 0
+    kept, key = DATA / "paper-checks.jsonl", xp.same(live["problem"])
+    def later(row):
+        try:
+            r = json.loads(row)
+            return r["what"] == key and r["check"] > live["at"]
+        except (ValueError, KeyError, TypeError):   # an old row, or a damaged one
+            return False
+    return newest > live["at"], kept.exists() and any(map(later, kept.read_text(encoding="utf-8", errors="replace").splitlines()))
+
+
 def count_next_tap(live):
     if not live.get("drag"):   # a slide asked for an answer
         at = (live.get("times") or [0])[TAP]
@@ -99,7 +130,8 @@ def deliver(request, at, topic, text, publish):
 
 
 def history():
-    return json.loads(TIMES.read_text()) if TIMES.exists() else []
+    rows = json.loads(TIMES.read_text()) if TIMES.exists() else []
+    return [row + [0] * (WATCHER + 1 - len(row)) for row in rows]   # older rows have five numbers
 
 
 def finished(live):
@@ -108,7 +140,7 @@ def finished(live):
         row[DONE] = time.time()
         rows = [old for old in history() if old[GOT] != row[GOT]]  # same gesture read again after a question
         temp = TIMES.with_suffix(".tmp")
-        temp.write_text(json.dumps(rows + [row]))
+        temp.write_text(json.dumps(rows + [row + live.get("stages", [0, 0, 0])]))
         temp.replace(TIMES)
     if load().get("at") in (None, live["at"]):   # a newer tap keeps the screen
         save(live)
@@ -119,20 +151,20 @@ def report():
     if not rows:
         print("No finished checks yet.")
         return
-    heads = ("Check (seconds)", "tap to got", "got to read", "read to first judged line", "first judged line to done", "got to done", "tap to done")
+    heads = ("Check (seconds)", "tap to photo", "photo to got", "tap to got", "got to first word", "got to read", "read to first judged line", "first judged line to done", "got to done", "tap to done", "by")
     def show(values):
         print(" | ".join(f"{v:>{len(h)}}" for h, v in zip(heads, values)))
     show(heads)
-    columns = [[] for _ in heads[1:]]
+    columns = [[] for _ in heads[1:-1]]
     for n, row in enumerate(rows, 1):
         values = [n]
-        for col, (a, b) in zip(columns, ((TAP, GOT), (GOT, READ), (READ, JUDGED), (JUDGED, DONE), (GOT, DONE), (TAP, DONE))):
+        for col, (a, b) in zip(columns, ((TAP, SAVED), (SAVED, GOT), (TAP, GOT), (GOT, BEGAN), (GOT, READ), (READ, JUDGED), (JUDGED, DONE), (GOT, DONE), (TAP, DONE))):
             if 0 < row[a] <= row[b]:
                 col.append(row[b] - row[a])
                 values.append(f"{col[-1]:.2f}")
             else:
                 values.append("—")
-        show(values)
+        show([*values, WHO[row[WATCHER]] if row[SAVED] else "—"])
     show(["Middle"] + [f"{statistics.median(col):.2f}" if col else "—" for col in columns])
 
 
@@ -350,12 +382,15 @@ for cmd in ("got", "next", "clean", "ahead"):
     p = commands.add_parser(cmd)
     p.add_argument("folder", type=Path)
     p.add_argument("number", type=int)
+    if cmd == "got":
+        p.add_argument("--watcher", action="store_true", help="app/quick.py takes this one: only noted beside the times")
 commands.add_parser("which").add_argument("question", nargs="?", default="Which problem should I check?")
 commands.add_parser("wrong")
 p = commands.add_parser("read")
 p.add_argument("--name")
 p.add_argument("--keep", type=int, default=0)
 p.add_argument("--ahead", action="store_true", help="--keep counts lines that were read ahead")
+p.add_argument("--began", type=float, default=0, help="when the answer began, in Unix seconds, for the times")
 commands.add_parser("ask", help="ask about the boxed symbol in the problem").add_argument("question")
 p = commands.add_parser("judge")
 p.add_argument("verdicts", nargs="+")
@@ -381,6 +416,8 @@ p.add_argument("--show")
 p.add_argument("--title", default="Check")
 p.add_argument("--unfinished", action="store_true")
 p.add_argument("--extra", action="store_true")
+for cmd in ("which", "wrong", "read", "ask", "judge", "nothing", "done"):
+    commands.choices[cmd].add_argument("--gesture", help="FOLDER/N, the gesture this is about")
 a = parser.parse_args()
 if a.command == "times":
     report()
@@ -402,7 +439,9 @@ if a.command == "ahead":   # never touches the check on the screen
 state_lock = (DATA / "tap-state.lock").open("a")
 fcntl.flock(state_lock, fcntl.LOCK_EX)  # released at exit or exec of --next
 live = load()
-if typed and live.get("at") != asked_for:
+if live.get("shot") and hasattr(a, "gesture"):
+    same_gesture(live, a.gesture)
+if hasattr(a, "gesture") and live.get("at") != asked_for:
     raise SystemExit("a newer tap has replaced that check, so nothing was saved: run tap.py got for the new one")
 if live.get("awaiting") and a.command in ("next", "clean", "got"):   # a new double tap is an answer too
     newer = a.number > live["number"] or str(a.folder.resolve()) != live["folder"] if a.command == "got" else (a.folder / f"{a.number + 1}.txt").exists()
@@ -418,19 +457,27 @@ if a.command == "got":
     a.folder = a.folder.resolve()
     now = time.time()
     try:
-        note = (a.folder / f"{a.number}.txt").read_text(encoding="utf-8")
+        file = a.folder / f"{a.number}.txt"   # the camera writes it last
+        note, saved = file.read_text(encoding="utf-8"), file.stat().st_mtime
     except FileNotFoundError:
         if not identity(a.folder / f"{a.number}.jpg"):
             raise SystemExit("no gesture with that number in that folder")
-        note = ""
+        note, saved = "", 0
+    here = f"{a.folder}/{a.number}"
+    wrong = f"{live['folder']}/{live['number']}" if live.get("cancelled") else live.get("wrong")
+    if wrong == here:
+        raise SystemExit("they said that this was the wrong problem, so it stays closed: wait for the next tap")
     stamp = re.search(r"^tapped at: ([0-9]+(?:\.[0-9]+)?)$", note, re.M)
+    tried = (live.get("folder"), live.get("number")) == (str(a.folder), a.number) and live.get("stages", [0])[-1] > 0   # it handed this photo over
     before = {k: live[k] for k in ("problem", "lines", "page") if k in live} if live.get("lines") else live.get("before", {})
-    save({"shot": f"{a.folder.name}/{a.number}", "folder": str(a.folder), "stage": "reading", "at": now, "before": before, "stopped": live["at"] if live.get("cancelled") else live.get("stopped"),
-          "number": a.number, "drag": bool(re.search(r"marks the (?:piece|steps)", note)), "camera": camera_files(a.folder, a.number, note), "times": [float(stamp[1]) if stamp else 0, now, 0, 0, 0]})
+    save({"shot": f"{a.folder.name}/{a.number}", "folder": str(a.folder), "stage": "reading", "at": now, "before": before, "stopped": live["at"] if live.get("cancelled") else live.get("stopped"), "wrong": wrong,
+          "number": a.number, "drag": bool(re.search(r"marks the (?:piece|steps)", note)), "camera": camera_files(a.folder, a.number, note), "times": [float(stamp[1]) if stamp else 0, now, 0, 0, 0], "stages": [saved, 0, 1 if a.watcher else 2 if tried else 0]})
     if (live.get("folder"), live.get("number")) != (str(a.folder), a.number) and (live.get("awaiting") or live.get("cancelled")):
         retire(live)
     requests.helped()
     print(note.strip())
+    if not a.watcher:
+        print(f"Add to every which, read, ask, judge, done, nothing and wrong about it: --gesture {a.folder.name}/{a.number}")
     if "small pink ring" in note:
         print("Check the problem the ring's center is on. If it lies between two problems, don't guess: tap.py which 'NAME or NAME?'")
     try:
@@ -504,6 +551,8 @@ elif a.command == "read":
     if "times" in live:
         live["times"][READ] = live["times"][READ] or time.time()
         live["times"][DONE] = 0
+        if "stages" in live:
+            live["stages"][1] = live["stages"][1] or a.began
     save(live)
     tell(read=live["shot"])   # the open screen keeps the picture it has; the server lets go of it
     if label and len(label) <= 40 and len(label.split()) <= 5 and "[[" not in label and UNREAD not in live["problem"]:
@@ -625,7 +674,7 @@ else:
         if library.is_file():
             os.link(library, draft.with_name(library.name))
         fcntl.flock(state_lock, fcntl.LOCK_UN)
-        draft.write_text(json.dumps({"brief": True, "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(show)}</p>", "say": say},
+        draft.write_text(json.dumps({"brief": True, "check": live["at"], "title": a.title, "problem": live["problem"], "answer": {"title": "Check", "html": f"<p>{words(show)}</p>", "say": say},
                                     "work": {"items": [item]}, **({"about": about} if about else {})}, ensure_ascii=False, indent=1), encoding="utf-8")
         built = subprocess.run([sys.executable, str(ROOT / "facet" / "make_facet.py"), str(draft), str(draft.with_suffix(".html"))], capture_output=True, text=True)
         fcntl.flock(state_lock, fcntl.LOCK_EX)
@@ -636,10 +685,10 @@ else:
             live["unbuilt"] = True
             finished(live)   # the check itself is over, so the next tap can come in
             raise SystemExit("the result is shown and spoken, but its page wasn't built: " + (built.stderr or built.stdout).strip()[-600:])
-        for ready in Path(staging).iterdir():
+        newer_page, newer = overtaken(live, page)
+        for ready in Path(staging).iterdir() if not newer_page else ():
             ready.replace(page.parent / ready.name)
     import make_facet
-    sys.path.insert(0, str(ROOT / "home"))
     import xp
     key = xp.same(item["math"])
     # Kept for a second try, which would find this problem among the solved ones already.
@@ -647,14 +696,19 @@ else:
     live["page"] = f"data/lessons/{a.name}.html"
     live.pop("unbuilt", None)
     finished(live)   # before anything is counted: from here on it can't be stopped any more
-    make_facet.collect([item], page)
+    if newer:   # whether it is still open was settled by that one
+        make_facet.solved([item], None, DATA, datetime.now().astimezone().isoformat(timespec="seconds"))
+    else:
+        make_facet.collect([item], page)
     count_next_tap(live)
     if status in ("holds", "recheck"):
         # One dated result per finished check, even when the same page name is reused, or done had to be run twice.
         kept = DATA / "paper-checks.jsonl"
-        if f'"check": {json.dumps(live["at"])}}}' not in (kept.read_text(encoding="utf-8") if kept.exists() else ""):
+        rows = kept.read_text(encoding="utf-8", errors="replace") if kept.exists() else ""
+        if f'"check": {json.dumps(live["at"])}}}' not in rows:
             with kept.open("a", encoding="utf-8") as checks:
-                checks.write(json.dumps({"at": time.time() * 1000, "skill": a.skill.strip().lower(), "what": key,
+                # A last line that was cut off gets its end first.
+                checks.write(("\n" if rows and not rows.endswith("\n") else "") + json.dumps({"at": (live["at"] if newer else time.time()) * 1000, "skill": a.skill.strip().lower(), "what": key,
                                          "ok": status == "holds", "first": first, "check": live["at"]}) + "\n")
     live.pop("saving")
     if load().get("at") == live["at"]:

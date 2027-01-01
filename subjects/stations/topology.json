@@ -393,7 +393,7 @@
   },
   "paper": [
    "Take a square and glue the left edge to the right edge with a flip, so that top goes to bottom. Name the result, and find how many separate loops its edge has.",
-   "On the real line, let $x\\sim y$ when $x-y$ is a whole number. Prove that the glued space is the circle.",
+   "On the real line, let $x\\sim y$ when $x-y$ is an integer. Prove that the glued space is the circle.",
    "On the real line, let $x\\sim y$ when $x-y$ is rational. Prove that the only open sets of the glued space are the empty set and the whole space."
   ]
  },
@@ -417,7 +417,7 @@
   "symbols": [
    [
     "$\\chi$",
-    "The Euler characteristic, one whole number. In representation theory the same letter is a character",
+    "The Euler characteristic, one integer. In representation theory the same letter is a character",
     "Step 4"
    ],
    [
@@ -494,7 +494,7 @@
    "$(g\\circ f)_*=g_*\\circ f_*$"
   ],
   "say": "Loops at a point, where sliding a loop doesn't count as a change, form a group, and a continuous map between spaces gives a homomorphism between their groups.",
-  "reason": "Walk one loop and then the other: that is the product. Walking $a$ and then back along it can be undone by turning around earlier and earlier until you never leave, so the way back is the inverse. For the circle, follow the angle along a loop: it ends a whole number $n$ of full turns from where it began, and a whole number can't change while you slide without jumps. Two loops with the same $n$ can be slid into each other by sliding their angles, so $n$ tells you everything.",
+  "reason": "Walk one loop and then the other: that is the product. Walking $a$ and then back along it can be undone by turning around earlier and earlier until you never leave, so the way back is the inverse. For the circle, follow the angle along a loop: it ends $n$ full turns from where it began, where $n$ is an integer, and an integer can't change while you slide without jumps. Two loops with the same $n$ can be slid into each other by sliding their angles, so $n$ tells you everything.",
   "steps": [
    "Fix a base point. Loops must start and end there, also while they slide, or you can't join them.",
    "Find the groups of the spaces you know: only the identity for a disk, $\\mathbb{Z}$ for a circle.",
@@ -582,7 +582,7 @@
    "Find all points above the base point. Each is a possible start, and their number is the number of sheets.",
    "Choose one start and lift the loop from there. Follow it a little at a time, because at each moment there is only one way to go on.",
    "Look where the lift ends. It is a point above the base point again, but maybe another one.",
-   "Collect the loops whose lift closes up. They form the subgroup $p_*\\pi_1(E)$, and its cosets match the sheets: two loops $a$ and $b$ have lifts with the same end exactly when the lift of $a$ followed by $b$ backward closes up."
+   "Collect the loops whose lift closes up. They form the subgroup $p_*\\pi_1(E)$, and if $E$ is path connected, its cosets match the sheets: two loops $a$ and $b$ have lifts with the same end exactly when the lift of $a$ followed by $b$ backward closes up."
   ],
   "symbols": [
    [
