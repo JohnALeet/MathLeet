@@ -62,9 +62,9 @@
    ],
    "check": "Try $a=1$. The inverse is $-\\frac12$, and $1+(-\\frac12)+1\\cdot(-\\frac12)=0=e$."
   },
-  "slip": "In step 4, people find a formula for the inverse but don't ask if it is in the set. The whole numbers under multiplying fail right there: 2 would need $\\frac12$. After you find an inverse, always write “and it is in the set because ...”.",
+  "slip": "In step 4, people find a formula for the inverse but don't ask if it is in the set. The integers under multiplying fail right there: 2 would need $\\frac12$. After you find an inverse, always write “and it is in the set because ...”.",
   "which": {
-   "q": "For whole numbers let $a\\circ b=a+b-5$. Which element changes nothing, and does $a\\circ x=b$ always have exactly one whole number $x$ as its answer?",
+   "q": "For integers let $a\\circ b=a+b-5$. Which element changes nothing, and does $a\\circ x=b$ always have exactly one integer $x$ as its answer?",
    "not": [
     "subgroups",
     "rings"
@@ -225,7 +225,7 @@
   },
   "paper": [
    "In $\\mathbb{Z}/15$ let $H=\\{0,5,10\\}$. Write down all cosets of $H$.",
-   "In the group of all permutations of $\\{1,2,3\\}$, let $H$ contain $e$ and the swap of 1 and 2. Find all left cosets $gH$ and all right cosets $Hg$. Are they the same sets?",
+   "In the group of all permutations of $\\{1,2,3\\}$, let $H=\\{e,s\\}$, where $s$ swaps 1 and 2. Find all left cosets $gH$ and all right cosets $Hg$. Are they the same sets?",
    "$H$ and $K$ are subgroups of one group, with 9 and 10 elements. Prove that they share only $e$. Then prove that the products $hk$ give 90 different elements."
   ]
  },
@@ -434,11 +434,11 @@
    ]
   ],
   "example": {
-   "q": "Take $\\mathbb{Z}[i]$, all numbers $a+bi$ with whole $a$ and $b$. Set $2+i$ to 0. What is left?",
+   "q": "Take $\\mathbb{Z}[i]$, all numbers $a+bi$ with integers $a$ and $b$. Set $2+i$ to 0. What is left?",
    "lines": [
     [
      "$i=-2$",
-     "This is what $2+i=0$ says. So every $a+bi$ becomes the whole number $a-2b$."
+     "This is what $2+i=0$ says. So every $a+bi$ becomes the integer $a-2b$."
     ],
     [
      "$4=-1$, so $5=0$",
@@ -467,7 +467,7 @@
    ],
    "check": "$\\varphi(2+i)=2-2=0$, as it should be. And $\\varphi(i)^2=(-2)^2=4\\equiv-1$, just as $i^2=-1$."
   },
-  "slip": "In step 2, people check only products of two elements of $I$. The whole numbers are closed under multiplying, but they aren't an ideal of the rational numbers, since $\\frac12\\cdot1$ falls out. Always take $r$ from the big ring.",
+  "slip": "In step 2, people check only products of two elements of $I$. The integers are closed under multiplying, but they aren't an ideal of the rational numbers, since $\\frac12\\cdot1$ falls out. Always take $r$ from the big ring.",
   "which": {
    "q": "Take all continuous functions from $[0,1]$ to $\\mathbb{R}$, which you can add and multiply. Treat two of them as the same when they agree at $\\frac12$. Why do adding and multiplying still make sense, and which system is left?",
    "not": [
@@ -640,7 +640,7 @@
   "paper": [
    "Find the minimal polynomial of $1+\\sqrt5$ over $\\mathbb{Q}$ and the degree of $\\mathbb{Q}(1+\\sqrt5)$.",
    "$t$ is a root of $x^3-x-1$, which doesn't factor over $\\mathbb{Q}$. Write $t^5$ and $\\frac1t$ in the form $a+bt+ct^2$.",
-   "Prove that $\\mathbb{Q}(\\sqrt2+\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$, and find a polynomial of degree 4 with whole coefficients that has $\\sqrt2+\\sqrt3$ as a root."
+   "Prove that $\\mathbb{Q}(\\sqrt2+\\sqrt3)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$, and find a polynomial of degree 4 with integer coefficients that has $\\sqrt2+\\sqrt3$ as a root."
   ]
  },
  "finite-fields": {

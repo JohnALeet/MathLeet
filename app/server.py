@@ -35,7 +35,7 @@ DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 URL = DATA / "server-url"
 WHO = hashlib.sha256(str(DATA.resolve()).encode()).hexdigest()[:20]   # an old address may lead to the server of another copy
 APP = DATA / "app-pid"   # the MathLeet app
-HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/minds": "home/minds.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html", "/station": "home/station.html"}
+HOME = {"/": "home/home.html", "/cathedral": "home/cathedral.html", "/modes": "modes/modes.html", "/symbols": "home/symbols.html", "/minds": "home/minds.html", "/rewrites": "algebra/rewrites.html", "/move": "algebra/move.html", "/myweek": "quiz/myweek.html", "/connect": "home/connect.html", "/cards": "home/cards.html", "/subjects": "home/subjects.html", "/station": "home/station.html", "/missing": "home/missing.html"}
 # Only finished pages are served: never photos, logs or anything else in the project.
 PAGES = re.compile(r"/(data/(?:lessons|drills|quizzes|plans)/[\w-]+|graph/graph)\.html")
 PROGRESS = re.compile(r"/progress/([a-z0-9-]{1,80})")
@@ -68,7 +68,9 @@ import coach  # noqa: E402
 import connect  # noqa: E402
 import subjects  # noqa: E402
 import trace_slips as trace  # noqa: E402
+import missing  # noqa: E402
 import deck  # noqa: E402
+import duck  # noqa: E402
 import sheet  # noqa: E402
 
 SCRIPTS = ("/music.js", "/people.js", "/gear.js", "/duck.js", "/map.js", "/web.js", "/plates.js", "/pictures.js", "/roadmap.js", "/follow.js", "/jargon.js", "/questions.js")
@@ -159,6 +161,20 @@ def merge_progress(old, incoming):
     return merged
 
 
+def merge_rewrites(old, incoming):
+    """One new answer, or the whole list as a lesson read it. Every answer stays, each once, and the last 500 are kept."""
+    rows = lambda v: v["answers"] if isinstance(v.get("answers"), list) else []
+    when = lambda a: a["at"] if isinstance(a, dict) and isinstance(a.get("at"), (int, float)) else 0
+    return {**old, **incoming, "answers": sorted(rows(old) + [a for a in rows(incoming) if a not in rows(old)], key=when)[-500:]}
+
+
+def merge_unsure(old, mark):
+    """One page that is marked “not sure”, or isn't any more."""
+    pages = dict(old.get("pages") or {})
+    pages.pop(mark["page"], None)
+    return {**old, "pages": {**pages, mark["page"]: {"title": mark["title"], "at": time.time() * 1000}} if mark["on"] else pages}
+
+
 def merge_drill(old, incoming):
     """Timings are history, cards are schedules, and each day's rep counts only grow."""
     merged = {**old, **incoming}
@@ -237,9 +253,19 @@ def with_menu(body):
         return body
     look = "color:inherit;text-decoration:none;padding:8px 14px"
     links = ("" if "← Home<".encode() in body else f'<a href="/" style="{look}">☰ Menu</a>') + (f'<a href="/mypage" style="{look}">My page</a>' if recent() else "")
-    bar = f'<div style="position:fixed;z-index:40;right:16px;bottom:16px;background:var(--ink,#191919);color:var(--bg,#fff);border-radius:9px;display:flex;font:600 15px system-ui,sans-serif">{links}</div>' if links else ""
+    bar = f'<div id="wayback" style="position:fixed;z-index:40;right:16px;bottom:16px;background:var(--ink,#191919);color:var(--bg,#fff);border-radius:9px;display:flex;font:600 15px system-ui,sans-serif">{links}</div>' if links else ""
     head, end, tail = body.rpartition(b"</body>")
     return head + bar.encode() + end + tail if end else body
+
+
+def with_duck(body, nonce=None):
+    """Dr. QuackEvoy lives on every page (REQ-442). Each page only runs scripts that carry its own nonce. The graph has none, so it gets a word for him."""
+    found = re.search(rb"script-src 'nonce-([\w-]+)'", body)
+    nonce = nonce.encode() if nonce else found[1] if found else b""
+    body = body.replace(b"script-src 'unsafe-inline'", b"connect-src 'self'; script-src 'self' 'unsafe-inline'", 1)
+    head, end, tail = body.rpartition(b"</body>")
+    script = b'<script nonce="' + nonce + b'" src="/duck.js"></script>'
+    return head + script + end + tail if end else body + script
 
 
 def rewrite_set(query):
@@ -295,7 +321,7 @@ def finder():
     out += [{"kind": "Sign", "title": s["sign"], "more": s["means"], "url": "/symbols"} for s in words["signs"]]
     out += [{"kind": "Word", "title": word, "more": means, "url": "/symbols"} for word, means in words["terms"].items()]
     out += [{"kind": "Algebra lesson", "title": s["title"], "more": f"Section {n}", "url": f"/algebra/{n}"} for n, s in section.book().items() if (ROOT / "algebra" / "sections" / f"{s['name']}.json").is_file()]
-    out += subjects.entries()
+    out += [{"kind": "Tool", "title": "The missing piece", "more": "One idea that may be behind several slips", "url": "/missing"}, *subjects.entries()]
     for folder, kind in (("plans", "Your lesson"), ("drills", "Reps"), ("quizzes", "Quiz")):
         for page in sorted((DATA / folder).glob("*.html")):
             if not page.stem.startswith("algebra-"):
@@ -399,7 +425,7 @@ def state():
             count(answer["at"])
         quiz = read(page.with_suffix(".json"), {})
         quizzes.append({"name": page.stem, "title": quiz.get("title", page.stem), "items": len(quiz.get("items", [])),
-                        "answered": len(answers), "solved": len({a["id"] for a in answers if a["ok"]} & {i["id"] for i in quiz.get("items", [])}), "right": sum(a["ok"] for a in answers)})
+                        "answered": len(answers), "solved": len({str(a["id"]) for a in answers if a["ok"]} & {str(i["id"]) for i in quiz.get("items", [])}), "right": sum(a["ok"] for a in answers)})
 
     for page in (DATA / "plans").glob("*.html"):
         saved = read(DATA / "progress" / f"quiz-plan-{page.stem}.json", {})
@@ -408,12 +434,9 @@ def state():
                 count(rep["at"])
     known = xp.mastery(DATA)
 
-    log, kinds, unfixed, mistakes = DATA / "mistakes.jsonl", {}, 0, []
-    since = datetime.now().astimezone() - timedelta(days=30)
-    for line in log.read_text(encoding="utf-8").split("\n") if log.exists() else []:
-        entry = json.loads(line) if line.strip() else None
-        mistakes += [entry] if entry else []
-        if entry and datetime.fromisoformat(entry["time"]) >= since:
+    kinds, unfixed, mistakes = {}, 0, subjects.logged()
+    for entry in mistakes:
+        if xp.stamp(entry["time"]) >= now - 30 * 864e5:
             kinds[entry["type"]] = kinds.get(entry["type"], 0) + 1
             unfixed += entry["fixed"] is None
     today = date.today()
@@ -429,7 +452,7 @@ def state():
         name = latest.stem.removeprefix("quiz-")
         page = next(p for p in (quizzes if kind == "quizzes" else drills) if p["name"] == name)
         resume = {"title": page["title"], "url": f"/data/{kind}/{name}.html", "chunk": read(latest, {}).get("chunk") if kind == "drills" else None}
-    return {"did": did(), "trace": trace.first(), "connect": connect.summary(formulas()), "session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
+    return {"did": did(), "trace": missing.first() or trace.first(), "connect": connect.summary(formulas()), "session": session(), "last": study.get("last"), "modules": study.get("modules", []), "exam": study.get("exam"), "working": study.get("working_on"), "resume": resume, "similar": similar(study), "xp": xp.summary(DATA), "suggest": suggest(study.get("modules", []), sum(d["due"] for d in drills), mistakes, known), "mastery": known, "algebra": algebra(known), "study": study_requests.status(), "pages": my_pages(), "week": week(), "myweek": myweek.summary(), "today": today.isoformat(),
             "drills": drills, "quizzes": quizzes, "streak": streak, "total": sum(activity.values()), "unfixed": unfixed,
             "mistakes": sorted(kinds.items(), key=lambda k: -k[1]), "level": level.read_text().strip() if level.exists() else "2",
             "activity": [[d.isoformat(), activity.get(d.isoformat(), 0)] for d in (today - timedelta(n) for n in range(13, -1, -1))]}
@@ -446,7 +469,7 @@ def ask(*command):
 
 def algebra(known):
     """The chapters of Algebra Reps: which sections have a lesson, and how well each is known."""
-    asked = {r["topic"] for r in read(DATA / "study-requests.json", []) if r["status"] in ("waiting", "working")}
+    asked = {r["topic"] for r in study_requests.usable() if r["status"] in ("waiting", "working")}
     chapters = []
     for n, s in section.book().items():
         chapter = int(n.split(".")[0])
@@ -580,6 +603,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if kind == "text/html":   # no other page may hold one of these in a frame
+            policy = policy or "frame-ancestors 'none'"
         if policy:
             self.send_header("Content-Security-Policy", policy)
         if download:
@@ -606,7 +631,7 @@ class Handler(BaseHTTPRequestHandler):
             policy = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; frame-ancestors 'none'"
             if "/*KATEX*/" in page:   # a page with typeset math carries the fonts in it
                 page, policy = page.replace("/*KATEX*/", tex.styles()), policy + "; font-src data:"
-            return self.reply(200, page.encode(), "text/html", policy)
+            return self.reply(200, with_duck(page.encode(), nonce), "text/html", policy)
         if path == "/now":
             showing["seen"] = time.monotonic()
             if time.monotonic() - showing["since"] > 240:   # nobody is answering
@@ -616,7 +641,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, showing["photo"], "image/jpeg") if showing["photo"] else self.reply(404)
         if path == "/facet":
             nonce = secrets.token_urlsafe(16)
-            return self.reply(200, tex.dress((ROOT / "facet" / "waiting.html").read_text(encoding="utf-8")).replace("__NONCE__", nonce).replace("/*KATEX*/", tex.styles()).encode(), "text/html",
+            return self.reply(200, with_duck(tex.dress((ROOT / "facet" / "waiting.html").read_text(encoding="utf-8")).replace("__NONCE__", nonce).replace("/*KATEX*/", tex.styles()).encode(), nonce), "text/html",
                               f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{nonce}'; connect-src 'self'; img-src 'self'; font-src data:; frame-ancestors 'none'")
         if path == "/whoami":
             return self.reply(200, WHO.encode())
@@ -648,6 +673,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, json.dumps(glossary(), ensure_ascii=False).encode(), "application/json")
         if path == "/find.json":
             return self.reply(200, json.dumps(finder(), ensure_ascii=False).encode(), "application/json")
+        if path == "/guide.json":
+            return self.reply(200, (ROOT / "home/guide.json").read_bytes(), "application/json")
         if path == "/last.json":
             return self.reply(200, json.dumps(last_problem(), ensure_ascii=False).encode(), "application/json")
         if path in ("/rewrites.js", "/move.js"):
@@ -660,7 +687,9 @@ class Handler(BaseHTTPRequestHandler):
             body = connect.page(key, formulas())
             return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
         if path == "/subjects.json":
-            return self.reply(200, json.dumps({**subjects.page(), **trace.page()}, ensure_ascii=False).encode(), "application/json")
+            return self.reply(200, json.dumps({**subjects.page(), **trace.page(), "missing": missing.first()}, ensure_ascii=False).encode(), "application/json")
+        if path == "/missing.json":
+            return self.reply(200, json.dumps(missing.page(), ensure_ascii=False).encode(), "application/json")
         if path == "/station.json":
             query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             body = subjects.rounds(query["which"][0]) if "which" in query else subjects.station(query.get("topic", [""])[0])
@@ -689,7 +718,9 @@ class Handler(BaseHTTPRequestHandler):
             body = file.read_bytes() if file.is_file() else b""
             if path == "/graph/graph.html":   # it is also opened as a file, so it is dressed only here
                 body = tex.dress(body.decode()).encode()
-            return self.reply(200, with_menu(body), "text/html") if body else self.reply(404, b"No such page")
+            if path.startswith("/data/drills/"):   # practice that waits in the browser has to know whose it is
+                body = body.replace(b"<title>", f'<meta name="mathleet-data" content="{WHO}"><title>'.encode(), 1)
+            return self.reply(200, with_duck(with_menu(body)), "text/html") if body else self.reply(404, b"No such page")
         match = PROGRESS.fullmatch("/progress/minds" if path == "/game/minds" else path)
         if match:
             file = DATA / "progress" / f"{match[1]}.json"
@@ -708,10 +739,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local():
             return
-        action, turn, change, topic, mine, link, look, cards, block = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek", "/connect", "/look", "/cards", "/trace"))
+        action, turn, change, topic, mine, link, look, cards, block, piece, quack, rewrite, unsure = (self.path == p for p in ("/action", "/now", "/settings", "/study", "/myweek", "/connect", "/look", "/cards", "/trace", "/missing", "/duck", "/rewrites", "/unsure"))
         match, size = PROGRESS.fullmatch("/progress/minds" if self.path == "/game/minds" else self.path), self.headers.get("Content-Length", "")
         # Other websites can't send this header without permission, which is never given.
-        if not (match or action or turn or change or topic or mine or link or look or cards or block) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
+        if not (match or action or turn or change or topic or mine or link or look or cards or block or piece or quack or rewrite or unsure) or "1" not in (self.headers.get("X-MathLeet"), self.headers.get("X-MathReps")):   # the second is the old name: pages built before the change still send it
             return self.reply(403)
         if not size.isdigit() or int(size) > (12_000_000 if turn else 2_000_000):
             return self.reply(413)
@@ -742,6 +773,9 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     return self.reply(400)
             return self.reply(200, json.dumps({"open": time.monotonic() - showing["seen"] < 3}).encode(), "application/json")
+        if quack:
+            code, said = duck.answer(value)
+            return self.reply(code, json.dumps(said, ensure_ascii=False).encode(), "application/json")
         if cards:
             code, made = print_cards(value)
             return self.reply(code, json.dumps(made).encode(), "application/json")
@@ -758,8 +792,18 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(204 if trace.rebuild(value, study_requests.add) else 400)
             except study_requests.Damaged as e:
                 return self.reply(503, str(e).encode())
+        if piece:
+            try:
+                with SAVING:
+                    body = missing.act(value, study_requests.add)
+            except study_requests.Damaged as e:
+                return self.reply(503, str(e).encode())
+            return self.reply(200, json.dumps(body, ensure_ascii=False).encode(), "application/json") if body else self.reply(400)
         if mine:
-            code, done = my_answer(value)
+            try:
+                code, done = my_answer(value)
+            except myweek.Damaged as e:
+                return self.reply(503, str(e).encode())
             return self.reply(code, json.dumps(done).encode(), "application/json")
         if topic:
             name = value.get("topic") if isinstance(value, dict) else None
@@ -775,10 +819,20 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(503, str(e).encode())
         if action or change:
             return self.reply(204 if (act if action else choose)(value) else 400)
-        file = DATA / "progress" / f"{match[1]}.json"
+        if self.headers.get("X-MathLeet-Data", WHO) != WHO:   # practice from another data folder, which once had this address
+            return self.reply(409)
+        v = value if isinstance(value, dict) else {}
+        if rewrite:   # one answer. The page for it has an address of its own, because an older server would put it in the place of all the others
+            if not (isinstance(v.get("id"), str) and v.get("kind") in rewrites.KINDS and type(v.get("ok")) is bool and type(v.get("at")) in (int, float)):
+                return self.reply(400)
+            value = {"answers": [value]}
+        if unsure and not (isinstance(v.get("page"), str) and re.fullmatch(r"[\w%-]{1,400}", v["page"]) and isinstance(v.get("title"), str) and type(v.get("on")) is bool):
+            return self.reply(400)
+        name = "algebra-rewrites" if rewrite else "unsure" if unsure else match[1]
+        file = DATA / "progress" / f"{name}.json"
         file.parent.mkdir(parents=True, exist_ok=True)
         with SAVING:
-            if match[1] == "minds":
+            if name == "minds":
                 if not isinstance(value, dict):
                     return self.reply(400)
                 try:
@@ -798,9 +852,11 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     return self.reply(409)
             is_drill = isinstance(value, dict) and "cards" in value
-            if (is_drill or match[1].startswith("quiz-")) and file.exists():
+            merge = merge_unsure if unsure else merge_rewrites if name == "algebra-rewrites" else merge_drill if is_drill else merge_progress if name.startswith("quiz-") else None
+            if unsure and not file.exists():
+                value = merge_unsure({}, value)
+            elif merge and file.exists():
                 try:
-                    merge = merge_drill if is_drill else merge_progress
                     value = merge(json.loads(file.read_text(encoding="utf-8")), value)
                 except (ValueError, TypeError, AttributeError, KeyError):
                     return self.reply(400)

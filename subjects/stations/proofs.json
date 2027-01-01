@@ -96,7 +96,7 @@
    "Read from left to right and mark every “for all” and every “there is”. The order matters, since a later choice may depend on the earlier ones.",
    "For “for all $x$”, start with “let $x$ be any one” and use nothing special about it. Then the argument fits every $x$ at once.",
    "For “there is a $y$”, name one and check it. It may use the letters that came before it, because they are already known at that point.",
-   "To deny the sentence, go from left to right, swap each $\\forall$ with $\\exists$, and put the “not” on the last part. Each swap is one use of the rule above.",
+   "To deny the sentence, go from left to right, swap each $\\forall$ with $\\exists$, and put the “not” on the last part. Each swap is one use of the rule above. At an “if $P$, then $Q$” the opposite is “$P$ and not $Q$”: leave $P$ as it is, with its own “every” and “some”, and go on with $Q$.",
    "To show that a “for all” is false, give one example that breaks it. The denial says that one is enough."
   ],
   "symbols": [
@@ -590,7 +590,7 @@
   },
   "slip": "Checking transitivity only with examples that work, or skipping it. It happens in step 4. Try a chain: $a$ close to $b$ and $b$ close to $c$ doesn't put $a$ close to $c$. Words like near, about and shares are warnings.",
   "which": {
-   "q": "You decide not to tell two real numbers apart when their difference is a whole number, so 0.3 and 5.3 count as the same. Show that this sorts all real numbers into groups that never overlap.",
+   "q": "You decide not to tell two real numbers apart when their difference is an integer, so 0.3 and 5.3 count as the same. Show that this sorts all real numbers into groups that never overlap.",
    "not": [
     "sets",
     "function-proofs"
@@ -673,7 +673,7 @@
   },
   "slip": "Finding $x$ from $f(x)=y$ and stopping there. It happens in step 4. For $f(n)=2n$ on the integers you get $n=\\frac y2$, which often isn't an integer. After solving, always ask: is this $x$ really in $A$?",
   "which": {
-   "q": "A code turns every whole number $n$, negative ones included, into $3n+1$. Can two different numbers get the same code? Does every whole number come up as a code?",
+   "q": "A code turns every integer $n$ into $3n+1$. Can two different numbers get the same code? Does every integer come up as a code?",
    "not": [
     "relations",
     "infinite-sets"
@@ -695,8 +695,8 @@
   "reason": "“$f(x)$ gets as close to $L$ as you like” can't be checked by trying numbers, because there is always a closer one. So we turn it into a challenge: you name any tolerance $\\varepsilon$, and I must answer with a distance $\\delta$ that keeps the error below it. If I have an answer that works for every $\\varepsilon$, no closeness is out of reach, and that is what we meant by a limit.",
   "steps": [
    "Scratch work: write $|f(x)-L|$ and factor out $|x-a|$. That is the only part you control.",
-   "Find a number $M$ that the other factor stays below. If it depends on $x$, first promise $|x-a|<1$ or some other fixed distance. Then $x$ can't run far away.",
-   "Choose $\\delta=\\min\\left(1,\\frac{\\varepsilon}{M}\\right)$. The 1 keeps your promise, and $\\frac\\varepsilon M$ makes the error small enough.",
+   "Find a number $M$ that the other factor stays below. If it depends on $x$, first promise $|x-a|<r$ for a fixed distance $r$, often 1. Then $x$ can't run far away.",
+   "Choose $\\delta=\\min\\left(r,\\frac{\\varepsilon}{M}\\right)$. The $r$ keeps your promise, and $\\frac\\varepsilon M$ makes the error small enough.",
    "Now write the real proof forward: “Let $\\varepsilon>0$. Choose $\\delta=\\dots$. Let $0<|x-a|<\\delta$.” The scratch work went backward from the goal, so it doesn't count as a proof.",
    "Calculate $|f(x)-L|$ and end at $<\\varepsilon$. Say where you use each part of $\\delta$."
   ],

@@ -53,16 +53,6 @@ def short(*parts):
     return hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12]
 
 
-def mistakes():
-    file, out = DATA / "mistakes.jsonl", []
-    for line in file.read_text(encoding="utf-8").split("\n") if file.exists() else []:
-        try:
-            out += [json.loads(line)] if line.strip() else []
-        except ValueError:
-            pass   # one damaged line doesn't take the other cards away
-    return out
-
-
 def named(text, lib):
     """The formulas that a few words name, by title or id."""
     return connect.touched({"title": text, "uses": [text.strip().lower().replace(" ", "-")]}, lib)
@@ -125,7 +115,7 @@ def slip_card(slip, topic):
 
 def build(now=None):
     """(cards, what is left for the coach). The math is still LaTeX."""
-    now, lib, log = now or time.time() * 1000, connect.library(), mistakes()
+    now, lib, log = now or time.time() * 1000, connect.library(), xp.mistakes(DATA)
     out, covered = [], set()
     for page in sorted((DATA / "drills").glob("*.json")):
         drill = read(page, {})

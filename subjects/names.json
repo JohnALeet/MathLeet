@@ -41,7 +41,7 @@
   "residue-class": "modular",
   "mod-arithmetic": "modular",
   "inverse-mod": "modular",
-  "crt": "modular",
+  "crt": "crt",
   "euler": "fermat-euler",
   "trig-wave": "trig-graphs",
   "counting-on": "numbers",

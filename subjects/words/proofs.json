@@ -420,7 +420,7 @@
     }
    },
    {
-    "q": "The definition asks for $0<|x-a|<\\delta$. What is the part $0<|x-a|$ there for?",
+    "q": "The definition of $\\lim_{x\\to a}f(x)$ asks for $0<|x-a|<\\delta$. What is the part $0<|x-a|$ there for?",
     "choices": [
      "It leaves out $x=a$",
      "It makes $x$ larger than $a$",
@@ -446,7 +446,8 @@
    "countable",
    "uncountable",
    "cantor's diagonal",
-   "cardinality"
+   "cardinality",
+   "cantor's diagonalization"
   ],
   "check": [
    {

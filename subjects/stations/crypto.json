@@ -484,7 +484,7 @@
    "To sign, raise the padded hash to your private $d$. You sign the hash because it is short, and because signing bare messages lets others combine signatures.",
    "Send the message and the signature $s$. The message is open for everybody. A signature hides nothing.",
    "To check, calculate $s^e$ mod $n$ with the public key of the sender.",
-   "Hash the message you received yourself, and compare. If the two agree, this is the message that was signed, unless somebody found another one with the same hash. That is why the hash must be a good one."
+   "Hash the message you received yourself, add the padding in the same way, and compare. If the two agree, this is the message that was signed, unless somebody found another one with the same hash. That is why the hash must be a good one."
   ],
   "symbols": [
    [
@@ -494,7 +494,7 @@
    ],
    [
     "$h$",
-    "The fingerprint, a number of fixed length. It isn't a small step",
+    "The fingerprint, a number of fixed length. In real use, the $h$ that is signed has its padding added. It isn't a small step",
     "Steps 1 to 5"
    ],
    [
@@ -718,9 +718,9 @@
   ]
  },
  "lattices": {
-  "when": "There is a grid made from whole number combinations of vectors, and a shortest step or a nearest grid point is wanted. Or there are linear equations mod q that are all slightly wrong. “Safe against quantum computers” points here too.",
+  "when": "There is a grid made from integer combinations of vectors, and a shortest step or a nearest grid point is wanted. Or there are linear equations mod q that are all slightly wrong. “Safe against quantum computers” points here too.",
   "eq": [
-   "$\\{c_1b_1+\\dots+c_nb_n:\\ c_i\\text{ whole numbers}\\}$",
+   "$\\{c_1b_1+\\dots+c_nb_n:\\ c_i\\text{ integers}\\}$",
    "$b\\equiv a\\cdot s+e\\pmod q$",
    "$c\\equiv a\\cdot s+e+\\text{bit}\\cdot\\left\\lfloor\\frac q2\\right\\rfloor\\pmod q$"
   ],

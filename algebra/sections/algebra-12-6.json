@@ -190,7 +190,6 @@
    "problem": "Does $x^2+3$ have a minimum for $x>0$? The square gives a lower bound of $3$, but equality would need the excluded input $0$.",
    "given": "x>0",
    "answers": [],
-   "none": true,
    "steps": [
     {
      "do": "Pick any allowed $x$. Try half that input and compare the squared parts.",

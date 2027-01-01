@@ -823,7 +823,7 @@
   "reason": "Charge doesn't pile up at a point of a wire, so what flows in each second must flow out. Voltage is energy per charge, like height for a ball: walk around a loop and you are back at the height where you started, so all ups and downs add to 0, as long as no changing magnetic field goes through the loop. $V=RI$ is different: it is no law for everything, but what we measure for many materials, such as metals at a steady temperature. In series the current is shared, so the voltages and the $R$ add, and in parallel the voltage is shared, so the currents and the $\\frac1R$ add.",
   "steps": [
    "Redraw the circuit and mark the points that are joined by plain wire. They have the same voltage, and then you see what is in series and what is in parallel.",
-   "Put simple groups together into one resistor, from the inside out. Same current means series, same voltage means parallel.",
+   "Put simple groups together into one resistor, from the inside out. In parallel, both ends are joined to the same two points, so the voltage is the same. In series, one leads into the next with no branch between, so the current is the same.",
    "If that isn't enough, name a current in each branch, with an arrow. You may guess the direction, because a wrong guess only comes out negative.",
    "Write one equation for each junction (one fewer than there are) and one for each small loop. Through a resistor along the arrow the voltage falls by $RI$, and through a battery from minus to plus it rises by its voltage.",
    "With a capacitor write $I=Q'$ and get a first-order equation. A capacitor's charge can't jump, so its charge just before the switch gives you the start. The voltage across it is $\\frac QC$.",
@@ -864,7 +864,7 @@
     ],
     [
      "$2+2=4\\ \\Omega$",
-     "The first resistor and the pair carry the same whole current, so they are in series."
+     "No wire branches off between the first resistor and the pair, so they carry the same current: they are in series."
     ],
     [
      "$I=\\frac{12}4=3\\text{ A}$",
@@ -979,7 +979,7 @@
   "paper": [
    "A wire of $0.2\\text{ m}$ carries $5\\text{ A}$ at a right angle to a field of $0.4\\text{ T}$. Find the force. How large is it if the wire makes an angle of $30^\\circ$ with the field?",
    "A long straight wire carries the current $I$. Use a circle around the wire to find the field at the distance $r$. Then find the force on each metre of a second wire at the distance $d$ that carries the same current in the same direction. Do they pull or push?",
-   "A flat coil of 200 turns with an area of $0.01\\text{ m}^2$ turns 50 times a second in an even field of $0.1\\text{ T}$, about an axis at a right angle to the field. Find its voltage as a function of time, and its largest value. In which position is the voltage largest, and how large is the flux just then?"
+   "A flat coil of 200 turns with an area of $0.01\\text{ m}^2$ turns 50 times a second in an even field of $0.1\\text{ T}$, about an axis that lies in the plane of the coil, at a right angle to the field. At $t=0$ it faces the field fully. Find its voltage as a function of time, and its largest value. In which position is the voltage largest, and how large is the flux just then?"
   ]
  }
 }

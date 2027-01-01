@@ -36,6 +36,10 @@ quiz = json.loads(text)
 items = quiz.get("items")
 if not quiz.get("title") or not items:
     raise SystemExit("quiz needs a title and items")
+for i in items:
+    i["id"] = str(i["id"]) if type(i.get("id")) is int else i.get("id")   # an id is text everywhere else
+    if not isinstance(i["id"], str) or not i["id"].strip():
+        raise SystemExit("each item needs an id, such as \"sum-1\"")
 if len({i["id"] for i in items}) != len(items):
     raise SystemExit("two items share an id")
 for i in items:

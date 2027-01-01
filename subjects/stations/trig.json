@@ -475,7 +475,7 @@
    ],
    [
     "$k$",
-    "Any whole number: 0, 1, $-1$, 2 and so on. It counts full turns, and each $k$ gives another solution.",
+    "Any integer: 0, 1, $-1$, 2 and so on. It counts full turns, and each $k$ gives another solution.",
     "Step 5"
    ],
    [
@@ -602,7 +602,7 @@
    "$\\tan\\theta=\\frac yx\\quad(x\\ne0)$"
   ],
   "say": "Turn to face the direction, then walk the distance, and the cosine and sine of the angle tell how far across and how far up you got.",
-  "reason": "At distance 1 from the center, the point in direction $\\theta$ is $(\\cos\\theta,\\sin\\theta)$. That is the unit circle. Going $r$ times as far in the same direction multiplies both coordinates by $r$. And $x^2+y^2=r^2(\\cos^2\\theta+\\sin^2\\theta)=r^2$, so $r$ really is the distance.",
+  "reason": "At distance 1 from the center, the point in direction $\\theta$ is $(\\cos\\theta,\\sin\\theta)$. That is the unit circle. Going $r$ times as far in the same direction multiplies both coordinates by $r$. And $x^2+y^2=r^2(\\cos^2\\theta+\\sin^2\\theta)=r^2$, so the distance is $r$, or $-r$ if $r$ is negative.",
   "steps": [
    "Decide which way you translate: from $r$ and $\\theta$ to $x$ and $y$, or back. To $x$ and $y$ you only put numbers in.",
    "The other way, find $r=\\sqrt{x^2+y^2}$ first. It is the distance from the center.",

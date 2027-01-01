@@ -5,6 +5,7 @@
    "diff-equations": "There you solved for $y$. Here you check a formula by putting it into the equation, and read the shape of the solutions even when no formula exists."
   },
   "match": [
+   "slope field",
    "direction field",
    "initial value problem",
    "euler's method"
@@ -143,7 +144,8 @@
   "match": [
    "exact equation",
    "exact differential",
-   "potential function of an equation"
+   "potential function of an equation",
+   "exact differential equation"
   ],
   "check": [
    {
@@ -324,7 +326,8 @@
    "system of differential equations",
    "phase plane",
    "phase portrait",
-   "matrix exponential"
+   "matrix exponential",
+   "systems of differential equations"
   ],
   "check": [
    {
@@ -339,7 +342,7 @@
     "because": "Each solution is a mix of $e^{-t}$ and $e^{-4t}$, and both die out.",
     "wrong": {
      "0": "That needs eigenvalues that aren't real.",
-     "2": "That needs an eigenvalue with a positive real part."
+     "2": "Then some part would have to grow, and $e^{-t}$ and $e^{-4t}$ both shrink."
     }
    },
    {
@@ -417,7 +420,8 @@
   "match": [
    "fourier series",
    "heat equation",
-   "wave equation"
+   "wave equation",
+   "partial differential equation"
   ],
   "check": [
    {

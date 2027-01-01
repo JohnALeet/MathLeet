@@ -53,7 +53,8 @@
    "probability given that",
    "bayes' rule",
    "bayes' theorem",
-   "independent events"
+   "independent events",
+   "conditional probability"
   ],
   "check": [
    {
@@ -141,9 +142,7 @@
   },
   "match": [
    "binomial distribution",
-   "bernoulli trial",
-   "poisson distribution",
-   "geometric distribution"
+   "bernoulli trial"
   ],
   "check": [
    {
@@ -260,7 +259,7 @@
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "The theorem is about means, not about single values.",
+    "because": "The central limit theorem is about means, not about single values.",
     "wrong": {
      "0": "The sample looks like the population: skewed.",
      "1": "Nothing we measure changes the population."
@@ -341,7 +340,7 @@
     }
    },
    {
-    "q": "20 useless medicines are each tested at the 5 % level. How many will look useful, on average?",
+    "q": "20 useless medicines are each tested at the 5 % level. About how many will look useful, on average?",
     "choices": [
      "None",
      "5",
@@ -349,7 +348,7 @@
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "Each has a 5 % chance of a false alarm, and $20\\cdot0.05=1$.",
+    "because": "Each has about a 5 % chance of a false alarm, and $20\\cdot0.05=1$.",
     "wrong": {
      "0": "A test at the 5 % level gives false alarms by design.",
      "1": "Read 5 % as a count."
@@ -368,7 +367,9 @@
    "linear regression",
    "correlation coefficient",
    "scatter plot",
-   "residual"
+   "residual",
+   "least squares line",
+   "least squares regression"
   ],
   "check": [
    {
@@ -433,7 +434,7 @@
     }
    },
    {
-    "q": "Why may you maximize $\\ln L$ in place of $L$?",
+    "q": "Why may you maximize $\\ln L$ in place of the likelihood $L$?",
     "choices": [
      "Because $\\ln L=L$ near the top",
      "Because $\\ln L$ is always positive",

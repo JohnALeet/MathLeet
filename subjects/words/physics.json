@@ -254,7 +254,7 @@
     }
    },
    {
-    "q": "What is always true in that collision?",
+    "q": "Two carts collide and stick together, and nothing outside pushes them. What is always true?",
     "choices": [
      "Momentum stays, kinetic energy gets less",
      "Both stay the same",
@@ -262,10 +262,10 @@
      "I don't know yet"
     ],
     "answer": 0,
-    "because": "$36$ J become $\\frac12\\cdot3\\cdot16=24$ J. The rest goes into heat and bending.",
+    "because": "Nothing outside pushes, so momentum stays. Some of the energy of motion goes into heat and bending when they stick.",
     "wrong": {
      "1": "That is so only in an elastic collision, and there nothing sticks.",
-     "2": "Nothing from outside pushes, so momentum can't change."
+     "2": "Turned around: only a push from outside changes the momentum."
     }
    }
   ]

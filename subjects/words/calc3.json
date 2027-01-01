@@ -150,7 +150,7 @@
   ],
   "check": [
    {
-    "q": "At some point $\\nabla f=(3,4)$. What is the steepest slope there, over all directions?",
+    "q": "$f$ is smooth, and at some point $\\nabla f=(3,4)$. What is the steepest slope there, over all directions?",
     "choices": [
      "$7$",
      "$5$",
@@ -391,7 +391,7 @@
     }
    },
    {
-    "q": "You cut the region into small squares and go around each one counterclockwise. Why does only the outer edge count in the end?",
+    "q": "You cut a region into small squares, take the line integral around each one counterclockwise, and add them all up. Why does only the outer edge count in the end?",
     "choices": [
      "The field is zero on the inner edges",
      "Each inner edge is walked both ways",

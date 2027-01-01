@@ -30,6 +30,27 @@ def read(path, default):
         return default
 
 
+def rows(file, **needed):
+    """The lines of a .jsonl file that can be read and hold what is needed, by field and type. A damaged line doesn't take the others away, and stays on disk."""
+    out = []
+    for line in file.read_bytes().split(b"\n") if file.exists() else []:
+        try:
+            row = json.loads(line.decode("utf-8"))
+            if isinstance(row, dict) and all(k in row and isinstance(row[k], t) for k, t in needed.items()):
+                for k in ("time", "fixed"):
+                    if row.get(k):
+                        stamp(row[k])
+                out.append(row)
+        except (ValueError, TypeError, OverflowError, OSError, RecursionError):
+            pass
+    return out
+
+
+def mistakes(data=DATA):
+    """The mistake log, as far as it can be read."""
+    return [{"problem": "", "where": "", "detail": "", **e} for e in rows(data / "mistakes.jsonl", id=int, time=str, topic=str, type=str, fixed=(str, type(None)))]
+
+
 def same(problem):
     """One name for a problem, however it was numbered or spaced: "7) $x^2$" and "$x^2$" are the same one."""
     problem = html.unescape(problem)   # a page may write < as &lt;
@@ -62,9 +83,14 @@ def plan_items(plan):
 
 def question_sets(data=DATA):
     """Every saved question by the name its answers are kept under: {"quiz-NAME": {id: question}}."""
-    sets = {f"quiz-{p.stem}": {i["id"]: i for i in read(p, {}).get("items", [])} for p in (data / "quizzes").glob("*.json")}
+    sets = {f"quiz-{p.stem}": {str(i["id"]): i for i in read(p, {}).get("items", [])} for p in (data / "quizzes").glob("*.json")}
     sets.update({f"quiz-plan-{p.stem}": {i["id"]: i for i in plan_items(read(p, {}))} for p in (data / "plans").glob("*.json")})
     return sets
+
+
+def answers(saved):
+    """The answers in one saved file, oldest first. Older quizzes could have a number for an id, so each id is made text."""
+    return sorted(({**a, "id": str(a["id"])} for a in saved.get("answers", [])), key=lambda a: a["at"])
 
 
 def early(name, saved):
@@ -72,7 +98,7 @@ def early(name, saved):
     Lesson and mixed pages save that with a method pick, as "seen". Older picks don't have it. In a lesson only the first one for a question counts then.
     A mixed set shows one problem at a time, so a pick there was a second try if the answer before it was for the same problem. A quiz has no second try."""
     asked, last = set(), None
-    for a in sorted(saved.get("answers", []), key=lambda a: a["at"]):
+    for a in answers(saved):
         item = a["id"].removesuffix("-method")
         if "seen" in a:
             yield a, not a["seen"]
@@ -87,14 +113,10 @@ def early(name, saved):
 def attempts(data=DATA):
     """Every saved try at a problem, by its type: {skill: [{at, ok, what, paper, method, before}]}. before: it came before the right answer was shown."""
     tries, first_on_paper = {}, set()
-    checks = data / "paper-checks.jsonl"
-    if checks.exists():
-        with checks.open(encoding="utf-8") as rows:
-            for line in rows:
-                r = json.loads(line)
-                tries.setdefault(r["skill"], []).append({**r, "paper": True, "method": False})
-                if r["first"]:
-                    first_on_paper.add(r["what"])
+    for r in rows(data / "paper-checks.jsonl", at=(int, float), skill=str, what=str, ok=bool, first=bool):
+        tries.setdefault(r["skill"], []).append({**r, "paper": True, "method": False})
+        if r["first"]:
+            first_on_paper.add(r["what"])
     for key, s in read(data / "solved.json", {}).items():
         if key in first_on_paper:   # the same first solve also earns XP; count the attempt only once
             continue
@@ -112,14 +134,14 @@ def mastery(data=DATA, now=None):
     three different problems right, one of them on paper, one solved at least 3 days after the first,
     the right method picked before solving, and the last three answers right. After 30 days without a right answer it is time to refresh."""
     now, out = now or datetime.now().timestamp() * 1000, {}
-    for skill, rows in attempts(data).items():
-        rows.sort(key=lambda r: r["at"])
-        right = [r for r in rows if r["ok"]]
+    for skill, tries in attempts(data).items():
+        tries.sort(key=lambda r: r["at"])
+        right = [r for r in tries if r["ok"]]
         solved_ = {r["what"] for r in right if not r["method"]}
         times = [r["at"] for r in right if not r["method"]]   # only choosing a way to go is not solving
         checks = [("Three different problems right", len(solved_) >= 3), ("At least one of them on paper", any(r["paper"] for r in right)),
                   ("Right again, 3 or more days after the first time", bool(times) and times[-1] - times[0] >= 3 * 864e5),
-                  ("Picked the right method before solving", any(r["method"] and r["before"] for r in right)), ("Your last three answers were right", len(rows) >= 3 and all(r["ok"] for r in rows[-3:]))]
+                  ("Picked the right method before solving", any(r["method"] and r["before"] for r in right)), ("Your last three answers were right", len(tries) >= 3 and all(r["ok"] for r in tries[-3:]))]
         done = all(ok for _, ok in checks)
         out[skill] = {"state": "new" if not right else "learning" if not done else "refresh" if now - right[-1]["at"] > 30 * 864e5 else "mastered",
                       "checks": checks, "first": right[0]["at"] if right else None, "last": right[-1]["at"] if right else None}
@@ -133,8 +155,7 @@ def events(data=DATA):
         n, kind = types[s["skill"]], s["skill"]
         types[kind] += 1
         out.append({"key": "solved:" + key, "at": stamp(s["first"]), "xp": BY_TYPE[min(n, 3)], "kind": "solved", "what": f"New type: {kind}" if n == 0 else f"Right again: {kind}"})
-    log = data / "mistakes.jsonl"
-    for e in [json.loads(line) for line in log.read_text(encoding="utf-8").split("\n") if line.strip()] if log.exists() else []:
+    for e in rows(data / "mistakes.jsonl", id=int, topic=str, fixed=(str, type(None))):
         if e["fixed"]:
             out.append({"key": f"fixed:{e['id']}", "at": stamp(e["fixed"]), "xp": 30, "kind": "fixed", "what": f"Fixed a mistake: {e['topic']}"})
     for file in sorted((data / "progress").glob("*.json")):
@@ -142,13 +163,13 @@ def events(data=DATA):
         if not isinstance(saved, dict):
             continue
         if file.stem.startswith("quiz-"):
-            for a in sorted(saved.get("answers", []), key=lambda a: a["at"]):
+            for a in answers(saved):
                 name, day = f"{file.stem}:{a['id']}", date.fromtimestamp(a["at"] / 1000)
                 if a["ok"] and asked.get(name) != day:
                     out.append({"key": f"{name}:{a['at']}", "at": a["at"], "xp": 5 if name in asked else 20, "kind": "quiz", "what": "Quiz question right"})
                     asked[name] = day
         elif isinstance(saved.get("times"), dict):
-            for r in sorted((r for rows in saved["times"].values() for r in rows), key=lambda r: r["at"]):
+            for r in sorted((r for reps_ in saved["times"].values() for r in reps_), key=lambda r: r["at"]):
                 day = date.fromtimestamp(r["at"] / 1000)
                 if r["ok"] and not r.get("peeked") and reps[day] < 15:
                     reps[day] += 1

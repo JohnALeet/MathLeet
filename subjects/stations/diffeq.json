@@ -410,7 +410,7 @@
   "steps": [
    "First solve the equation with 0 on the right. You need this $y_h$ at the end, and it shows which guesses can't work.",
    "Guess $y_p$ in the same family as the push, with unknown numbers. For a sine or cosine take both, because one derivative turns each into the other.",
-   "Compare the guess with $y_h$. If a piece is already there, multiply the guess by $t$, because otherwise the left side makes 0 of it. For a double root this can be needed twice.",
+   "Compare the guess with $y_h$. If a piece is already there, multiply its family by $t$, because otherwise the left side makes 0 of it. For a double root this can be needed twice. Leave other families alone: for $y''-y'=1+e^{2t}$ the guess is $At+Be^{2t}$.",
    "Put the guess in and compare the numbers in front of each function. Both sides must agree for every $t$, so each function gives its own equation.",
    "Write $y=y_h+y_p$, and only now use the start to find $C_1$ and $C_2$. The start belongs to the whole motion, not to one part of it. If there is damping, $y_h$ fades and only $y_p$ is left in the long run. A wave $A\\cos\\omega t+B\\sin\\omega t$ swings as far as $\\sqrt{A^2+B^2}$."
   ],
@@ -569,7 +569,7 @@
   "steps": [
    "Write the system as $\\mathbf x'=A\\mathbf x$, with each equation as one row. The order of the unknowns must be the same everywhere.",
    "Solve $\\det(A-\\lambda I)=0$. Only for these $\\lambda$ does $(A-\\lambda I)\\mathbf v=0$ have an arrow $\\mathbf v$ that isn't zero.",
-   "For each $\\lambda$ find its own $\\mathbf v$ from $(A-\\lambda I)\\mathbf v=0$. Keep the pairs together, because each arrow has its own growth.",
+   "For each $\\lambda$ find its own $\\mathbf v$ from $(A-\\lambda I)\\mathbf v=0$. Keep the pairs together, because each arrow has its own growth. If a double $\\lambda$ gives only one direction $\\mathbf v$, the second solution is $e^{\\lambda t}(t\\mathbf v+\\mathbf w)$ with $(A-\\lambda I)\\mathbf w=\\mathbf v$. Put it in and see: the factor $t$ helps here as it does for a double root.",
    "Write the mix with $C_1$ and $C_2$. Sums of solutions are solutions, since the system is linear. If $\\lambda=p\\pm qi$ is complex, multiply out $e^{(p+qi)t}\\mathbf v$ with $e^{iqt}=\\cos qt+i\\sin qt$. Its real part and its imaginary part are the two real solutions to mix.",
    "Put in $t=0$ and solve for $C_1$ and $C_2$. All exponentials are 1 there, so you only split the start into the two arrows."
   ],

@@ -68,7 +68,7 @@ def slips(start, end):
     quizzes = {name.removeprefix("quiz-"): items for name, items in xp.question_sets(DATA).items()}   # quizzes, and the questions in study plans
     missed = {}   # the questions that find a starting point are skipped: not knowing a new topic yet is no miss
     for name, items in quizzes.items():
-        for r in read(DATA / "progress" / f"quiz-{name}.json", {}).get("answers", []):
+        for r in xp.answers(read(DATA / "progress" / f"quiz-{name}.json", {})):
             when = datetime.fromtimestamp(r["at"] / 1000).astimezone()
             if r["id"] in items and not (name.startswith("plan-") and r["id"].startswith("part")) and during(when) and (not r["ok"] or not r["sure"]):
                 item = items[r["id"]]
@@ -77,9 +77,8 @@ def slips(start, end):
     for qid, (_, item, when) in sorted(missed.items(), key=lambda m: m[1][0]):
         item = {k: v for k, v in item.items() if k != "graph"}
         out.append({"source": "quiz", "what": item.get("problem", ""), "questions": [{**item, "id": qid}], "when": when, "record": item})
-    log = DATA / "mistakes.jsonl"
-    for e in [json.loads(l) for l in log.read_text(encoding="utf-8").split("\n") if l.strip()] if log.exists() else []:
-        when = datetime.fromisoformat(e["time"])
+    for e in xp.rows(DATA / "mistakes.jsonl", id=int, time=str, problem=str, detail=str):
+        when = datetime.fromisoformat(e["time"]).astimezone()
         if during(when):
             out.append({"source": "log", "what": f"{e['problem']}: {e['detail']}", "questions": [{**e["quiz"], "id": f"mistake-{e['id']}"}] if e.get("quiz") else [], "when": when, "record": e})
     for math, r in read(DATA / "review.json", {}).items():

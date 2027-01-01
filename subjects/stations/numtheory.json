@@ -19,7 +19,7 @@
   "symbols": [
    [
     "$u,\\ v$",
-    "Whole numbers with $mu+nv=1$. One of them is negative (or 0).",
+    "Integers with $mu+nv=1$. One of them is negative (or 0).",
     "Step 3"
    ],
    [
@@ -132,7 +132,7 @@
     "prime-distribution",
     "diophantine"
    ],
-   "because": "Door $n$ is changed once for each divisor of $n$, so you need to know when that count is odd. The spread of the primes says how many primes there are up to 1000, but every door matters here, not only the prime ones. Nobody asks for whole numbers that solve an equation."
+   "because": "Door $n$ is changed once for each divisor of $n$, so you need to know when that count is odd. The spread of the primes says how many primes there are up to 1000, but every door matters here, not only the prime ones. Nobody asks for integers that solve an equation."
   },
   "paper": [
    "Find $d(200)$ and $\\varphi(200)$.",
@@ -141,13 +141,13 @@
   ]
  },
  "diophantine": {
-  "when": "An equation in which only whole numbers are allowed as solutions, for example because you can't buy half a book.",
+  "when": "An equation in which only integers are allowed as solutions, for example because you can't buy half a book.",
   "eq": [
    "$ax+by=c\\ \\text{can be solved}\\ \\Leftrightarrow\\ d\\mid c,\\quad d=\\gcd(a,b)$",
    "$x=x_0+\\frac bd\\,t,\\quad y=y_0-\\frac ad\\,t$"
   ],
-  "say": "There is a whole solution exactly when the greatest common divisor goes into the right side, and all the others come from it in equal steps.",
-  "reason": "$d$ divides $a$ and $b$, so it divides $ax+by$, and then it must divide $c$. The other way around, the Euclidean algorithm gives whole numbers with $ax+by=d$, and you multiply by $\\frac cd$. For all solutions, subtract two of them and divide by $d$: $\\frac ad(x-x_0)=-\\frac bd(y-y_0)$. So $\\frac bd$ divides the left side but shares no factor with $\\frac ad$, which means that it divides $x-x_0$, and $x$ moves in steps of $\\frac bd$.",
+  "say": "There is an integer solution exactly when the greatest common divisor goes into the right side, and all the others come from it in equal steps.",
+  "reason": "$d$ divides $a$ and $b$, so it divides $ax+by$, and then it must divide $c$. The other way around, the Euclidean algorithm gives integers with $ax+by=d$, and you multiply by $\\frac cd$. For all solutions, subtract two of them and divide by $d$: $\\frac ad(x-x_0)=-\\frac bd(y-y_0)$. So $\\frac bd$ divides the left side but shares no factor with $\\frac ad$, which means that it divides $x-x_0$, and $x$ moves in steps of $\\frac bd$.",
   "steps": [
    "Find $d=\\gcd(a,b)$ and check that it divides $c$. If it doesn't, you are done: there is no solution.",
    "Divide the equation by $d$. The numbers get smaller and the solutions stay the same.",
@@ -159,7 +159,7 @@
   "symbols": [
    [
     "$t$",
-    "Any whole number, negative ones too. Each $t$ gives one solution. It isn't time.",
+    "Any integer, negative ones too. Each $t$ gives one solution. It isn't time.",
     "Steps 4 and 5"
    ],
    [
@@ -178,7 +178,7 @@
    "lines": [
     [
      "$12x+20y=44$",
-     "Wrote $x$ for the pens and $y$ for the books. The greatest common divisor of 12 and 20 is 4, and it divides 44, so there are whole solutions."
+     "Wrote $x$ for the pens and $y$ for the books. The greatest common divisor of 12 and 20 is 4, and it divides 44, so there are integer solutions."
     ],
     [
      "$3x+5y=11$",
@@ -210,12 +210,12 @@
     "crt",
     "arithmetic-functions"
    ],
-   "because": "You need whole numbers, negative ones allowed, with $15x+21y=100$, and 3 divides the left side but not the right. The Chinese remainder theorem looks for one number with given remainders, and here you have two unknowns in one sum. Counting divisors of 15, 21 or 100 doesn't say what their sums can be."
+   "because": "You need integers, negative ones allowed, with $15x+21y=100$, and 3 divides the left side but not the right. The Chinese remainder theorem looks for one number with given remainders, and here you have two unknowns in one sum. Counting divisors of 15, 21 or 100 doesn't say what their sums can be."
   },
   "paper": [
-   "Which of these has whole solutions: $9x+15y=20$ or $9x+15y=21$? Find all solutions of the one that has them.",
+   "Which of these has integer solutions: $9x+15y=20$ or $9x+15y=21$? Find all solutions of the one that has them.",
    "Find all positive whole numbers $x$ and $y$ with $x^2-y^2=15$.",
-   "Prove that $x^2-3y^2=2$ has no solution in whole numbers."
+   "Prove that $x^2-3y^2=2$ has no solution in integers."
   ]
  },
  "primitive-roots": {
@@ -308,7 +308,7 @@
   "say": "Half of the remainders other than zero are squares, and to find out about one prime and another, you may swap them and watch the sign.",
   "reason": "Take a primitive root $g$ mod $p$ and write $a=g^k$: $a$ is a square exactly when $k$ is even, so half of the remainders other than 0 are squares. The power $a^{(p-1)/2}=g^{k(p-1)/2}$ is 1 exactly when $p-1$ divides $\\frac{k(p-1)}2$, so when $k$ is even. Otherwise it is $-1$, because its square is 1. The swapping law and the rule for 2 need a longer proof, in which you count the same points of a grid in two ways, so here you may use them and test them on small primes.",
   "steps": [
-   "If you have a quadratic equation $ax^2+bx+c\\equiv0$, look at $b^2-4ac$ (for odd $p$ that doesn't divide $a$). Completing the square shows that everything depends on whether this one number is a square.",
+   "If you have a quadratic equation $ax^2+bx+c\\equiv0$, look at $b^2-4ac$ (for odd $p$ that doesn't divide $a$). Completing the square shows that everything depends on whether this one number is a square. If it is 0 mod $p$, there is one double solution and you are done.",
    "Reduce the number mod $p$ and split it into primes. The symbol of a product is the product of the symbols: exponents of $g$ add up, and even or odd is all that counts.",
    "Leave out square factors that $p$ doesn't divide. Their symbol is 1, so they change nothing.",
    "For an odd prime $q$, swap: you get $\\left(\\frac pq\\right)$, with a minus sign only when both primes leave 3 when divided by 4. Then reduce $p$ mod $q$, and the numbers are smaller.",
@@ -360,12 +360,12 @@
   },
   "slip": "Forgetting the minus sign when you swap. It happens in step 4. Before each swap, write down what both primes leave when divided by 4. The sign changes only if both leave 3.",
   "which": {
-   "q": "Is there a whole number $x$ for which $x^2+6x+2$ is divisible by 31?",
+   "q": "Is there an integer $x$ for which $x^2+6x+2$ is divisible by 31?",
    "not": [
     "crt",
     "diophantine"
    ],
-   "because": "$x^2+6x+2=(x+3)^2-7$, so you ask whether 7 is a square mod 31. The Chinese remainder theorem joins several moduli, and here there is only one, and it is prime. In a whole-number equation both sides must be equal, and here only the remainder by 31 has to be right."
+   "because": "$x^2+6x+2=(x+3)^2-7$, so you ask whether 7 is a square mod 31. The Chinese remainder theorem joins several moduli, and here there is only one, and it is prime. In an equation for integers both sides must be equal, and here only the remainder by 31 has to be right."
   },
   "paper": [
    "List all squares mod 11. How many of the numbers 1 to 10 are squares?",
@@ -514,7 +514,7 @@
   ]
  },
  "gaussian-integers": {
-  "when": "A number should be written as $x^2+y^2$, or you factor numbers of the form $a+bi$ with whole $a$ and $b$.",
+  "when": "A number should be written as $x^2+y^2$, or you factor numbers of the form $a+bi$ with integers $a$ and $b$.",
   "eq": [
    "$x^2+y^2=(x+yi)(x-yi)$",
    "$N(a+bi)=a^2+b^2,\\quad N(zw)=N(z)\\,N(w)$",

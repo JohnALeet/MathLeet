@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing piece · MathLeet</title>
+<style>/*KATEX*/</style>
+<style>/*THEME*/
+* { box-sizing:border-box; } [hidden] { display:none !important; } body { margin:0; min-height:100vh; padding:26px 32px 90px; color:var(--ink); font:16px/1.6 var(--sans); } main { max-width:1080px; margin:auto; } h1,h2,p,ol,dl,dd,figure { margin:0; padding:0; } ol { list-style:none; } a { color:inherit; text-decoration-color:var(--edge); text-underline-offset:4px; } a:hover { color:var(--pen); } .muted { color:var(--soft); } .small { font-size:14px; }
+:focus-visible { outline:2px solid var(--pen); outline-offset:3px; border-radius:4px; } .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+header { padding:56px 0 38px; display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:12px 48px; align-items:center; } header.alone { grid-template-columns:minmax(0,1fr); } #text { display:grid; gap:12px; } h1 { font:400 clamp(30px,4.2vw,44px)/1.15 var(--serif); letter-spacing:-.01em; max-width:21em; text-wrap:balance; } h1:focus, #ask:focus, #do p:focus { outline:none; } #place { color:var(--soft); font-size:15px; } #lead { font:400 20px/1.5 var(--serif); max-width:34em; } #lead:empty { display:none; } #hero .drawn { max-width:230px; opacity:.95; stroke-width:.7; } #hero .thin { stroke-width:.42; }
+.btn { font:500 15px/1.35 var(--sans); min-height:42px; padding:8px 16px; border-radius:9px; border:1px solid var(--edge); background:none; color:var(--ink); cursor:pointer; text-decoration:none; text-align:left; display:inline-flex; align-items:center; } .btn:hover:enabled, a.btn:hover { border-color:var(--pen); color:var(--pen); } .btn:disabled { opacity:.5; cursor:default; } .go, a.go { background:var(--ink); border-color:var(--ink); color:var(--bg); } .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+#found { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:34px 64px; border-top:1px solid var(--hair); padding:26px 0 44px; align-items:start; } #found.alone { grid-template-columns:minmax(0,1fr); }
+#say { display:grid; gap:22px; max-width:620px; } #facts:empty, #do:empty, #told:empty, #foot:empty { display:none; } #facts dt:not(:first-child) { margin-top:16px; } #facts dt { font:500 14px/1.5 var(--sans); color:var(--soft); } #facts dd { font:400 18.5px/1.5 var(--serif); overflow-wrap:anywhere; } #facts dd + dd { padding-top:6px; } #facts .big { font-size:26px; line-height:1.25; } #foot { display:grid; gap:4px; border-top:1px solid var(--hair); padding-top:14px; } #say:not(:has(dt, #do > *)) #foot { border:0; padding:0; }
+/* The way back: every slip is the start of a line, and lines that share an idea run on side by side. home/missing.py says what leads where. */
+#ways h2, .part > h2 { font:600 15px/1.6 var(--sans); } #ways > p { min-height:1.6em; } #net { position:relative; margin-top:14px; } #net > svg { position:absolute; left:0; top:0; overflow:visible; fill:none; stroke-linecap:round; animation:run 1.3s both cubic-bezier(.4,0,.2,1); } @keyframes run { from { clip-path:inset(-10px -10px 100% -10px); } to { clip-path:inset(-10px); } }
+#net li { position:relative; padding:0 0 24px var(--in); transition:opacity .25s; } #net li:last-child { padding-bottom:4px; } #net .what { font:400 19px/1.5 var(--serif); overflow-x:auto; overflow-y:hidden; } #net li > a { font:500 16px/1.75 var(--sans); } #net .idea > a { font:400 25px/1.15 var(--serif); } #net .why { font:400 15.5px/1.5 var(--serif); color:var(--soft); overflow-wrap:anywhere; max-width:36em; padding-top:2px; } #net .katex { white-space:normal; }
+.wire { stroke:var(--line); stroke-width:3; opacity:.9; transition:opacity .25s; } .maybe .wire { stroke-dasharray:1 7; } .stopAt { fill:var(--bg); stroke:var(--soft); stroke-width:2; transition:opacity .25s; } .stopAt.slip { stroke:var(--line); stroke-width:3; } .stopAt.idea { stroke:var(--ink); stroke-width:2.4; } .sure .stopAt.idea { fill:var(--pen); stroke:var(--pen); } .maybe.sure .stopAt.idea { fill:var(--bg); } .again .stopAt.idea { fill:var(--bg); stroke:var(--look); } .not .stopAt.idea { stroke:var(--soft); stroke-width:1.4; stroke-dasharray:3 3; } .halo { fill:color-mix(in srgb,var(--pen) 17%,transparent); } .tick { stroke:var(--onpen); stroke-width:2; stroke-linejoin:round; }
+.on .wire:not(.lit), .on .stopAt:not(.lit) { opacity:.14; } #net.on li:not(.lit) { opacity:.42; }
+/* A question */
+#test { max-width:680px; display:grid; gap:20px; padding-bottom:30px; } #steps { display:block; width:100%; max-width:330px; height:16px; overflow:visible; fill:none; } #steps path { stroke:var(--edge); stroke-width:1.5; } #steps .far { stroke-dasharray:1 5; stroke-linecap:round; } #steps circle { fill:var(--bg); stroke:var(--edge); stroke-width:1.5; } #steps .past { fill:var(--soft); stroke:var(--soft); } #steps .now { stroke:var(--pen); stroke-width:2.4; }
+#ask { font:400 23px/1.45 var(--serif); overflow-x:auto; overflow-y:hidden; padding:2px 0; } #choices { display:grid; gap:10px; } #choices button { font:400 18px/1.45 var(--serif); text-align:left; min-height:50px; padding:10px 16px; color:var(--ink); background:var(--field); border:1px solid var(--edge); border-radius:10px; cursor:pointer; overflow-x:auto; overflow-y:hidden; transition:border-color .2s, opacity .2s; } #choices button:hover:enabled { border-color:var(--pen); } #choices button:disabled { cursor:default; opacity:.5; } #choices .mine, #choices .mine:disabled { border-color:var(--pen); box-shadow:inset 3px 0 0 var(--pen); opacity:1; } #again { display:grid; gap:12px; justify-items:start; } #again:empty { display:none; }
+/* What they answered */
+.part { border-top:1px solid var(--hair); padding:24px 0 34px; display:grid; grid-template-columns:210px minmax(0,1fr); gap:10px 44px; } #answers { max-width:700px; } #answers > li { padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid var(--hair); display:grid; gap:8px; } #answers > li:last-child { border:0; margin:0; padding:0; } #answers .q { font:400 20px/1.5 var(--serif); overflow-x:auto; overflow-y:hidden; } #answers dl { display:grid; grid-template-columns:88px minmax(0,1fr); gap:3px 14px; align-items:baseline; } #answers dt { font:400 14px/1.6 var(--sans); color:var(--soft); } #answers dd { font:400 18px/1.5 var(--serif); overflow-x:auto; overflow-y:hidden; } #answers .held { color:var(--good); font:500 14px var(--sans); margin-left:10px; white-space:nowrap; } #answers .because { font:400 16.5px/1.55 var(--serif); overflow-wrap:anywhere; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+@media (max-width:860px) { #found { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:760px) { body { padding:20px 20px 60px; } header { grid-template-columns:minmax(0,1fr); padding:34px 0 26px; } #hero { display:none; } .part { grid-template-columns:minmax(0,1fr); } }
+@media print { .btn, #back { display:none; } }
+</style>
+</head>
+<body><main>
+<nav class="mast"><a class="logo" href="/"><!--MARK--></a><!--NAV--></nav>
+<header class="alone"><div id="text"><p id="back"><a href="/subjects">← Behind your slips</a></p><p id="place" hidden></p><h1 id="title" tabindex="-1">The missing piece</h1><p id="lead"></p></div><figure id="hero" data-moves hidden></figure></header>
+<p id="note" role="status" class="muted"></p>
+<section id="test" aria-labelledby="title" hidden><svg id="steps" preserveAspectRatio="xMinYMid" aria-hidden="true"></svg><h2 id="ask" tabindex="-1"></h2><div id="choices" role="group" aria-labelledby="ask"></div><div id="again" role="alert"></div><p class="small muted">You can close this page. It keeps your place.</p></section>
+<div id="found" hidden><section id="say" aria-labelledby="title"><dl id="facts"></dl><div class="row" id="do"></div><p id="told" class="muted" role="status"></p><div id="foot" class="small muted"></div></section>
+  <section id="ways" aria-labelledby="waysTitle" hidden><h2 id="waysTitle">The way back</h2><p class="small muted" id="key"></p><div id="net"></div></section></div>
+<section class="part" id="asked" aria-labelledby="askedTitle" hidden><h2 id="askedTitle">The questions</h2><ol id="answers"></ol></section>
+</main>
+<script nonce="__NONCE__" src="/plates.js"></script><script nonce="__NONCE__" src="/pictures.js"></script>
+<script nonce="__NONCE__">
+"use strict";
+const $ = id => document.getElementById(id), life = lively(), GONE = "I couldn’t reach MathLeet. Is it still running?"; let S = null, busy = false, since = 0;
+const el = (tag, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== "") e.textContent = text; return e; }, rich = (tag, cls, html) => { const e = el(tag, cls); e.innerHTML = html; return e; };   // rich: typeset, and what came from a log escaped, by the server
+const button = (text, cls, does) => { const b = el("button", cls, text); b.type = "button"; b.onclick = does; return b; }, link = (text, url, cls = "") => { const a = el("a", cls, text); a.href = url; return a; };
+const svg = (tag, a = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); return e; }, station = t => "/station#" + t.id;
+const post = value => fetch("/missing", { method:"POST", headers:{ "X-MathLeet":"1" }, body:JSON.stringify(value) });
+const and = all => all.length < 2 ? all.join("") : all.slice(0, -1).join(", ") + " and " + all.at(-1), many = (n, one, more) => n === 1 ? one : more.replace("{n}", n);
+
+// ---------- which line runs where (tested on its own) ----------
+// Rows from the top down: a slip, then what it rests on, with a shared station only once and below everything that leads to it. The idea comes last.
+function tracks(slips, idea) {
+  const node = new Map(), next = new Map(), goal = idea?.id, rows = [], wires = [], lanes = [];
+  const ways = slips.map((s, i) => { const cut = s.path.findIndex(p => p.id === goal), path = cut < 0 ? s.path : s.path.slice(0, cut + 1), ids = path.map(p => p.id); if (idea && !path.length) ids.push(goal);
+    path.forEach((p, k) => { const n = node.get(p.id) || node.set(p.id, { kind:p.id === goal ? "idea" : "stop", id:p.id, title:p.title, whys:[], slips:[] }).get(p.id), of = k ? path[k - 1].title : s.in; if (p.why && !n.whys.some(w => w.why === p.why)) n.whys.push({ of, why:p.why }); }); return ["slip " + i, ...ids]; });
+  if (idea) node.set(goal, { whys:[], ...node.get(goal), kind:"idea", id:goal, title:idea.title, slips:[] });
+  slips.forEach((s, i) => node.set("slip " + i, { kind:"slip", id:"slip " + i, slip:s, slips:[] }));
+  ways.forEach((w, i) => w.forEach((id, k) => { node.get(id).slips.push(i); if (k) { const to = next.get(w[k - 1]) || next.set(w[k - 1], new Map()).get(w[k - 1]); to.set(id, [...(to.get(id) || []), i]); } }));
+  const waits = id => [...next].some(([from, to]) => to.has(id) && !rows.some(r => r.id === from)), free = () => { const i = lanes.findIndex(l => !l); return i < 0 ? lanes.length : i; };
+  function put(id) {
+    const mine = lanes.flatMap((l, i) => l?.to === id ? [i] : []), n = node.get(id); n.lane = mine.length ? mine[0] : free(); n.row = rows.length; rows.push(n);
+    for (const i of mine) { wires.push({ from:lanes[i].from, to:n.row, lane:i, slips:lanes[i].slips }); lanes[i] = null; }
+    [...(next.get(id) || [])].forEach(([to, who], k) => { const i = k ? free() : n.lane; lanes[i] = { from:n.row, to, slips:who }; });
+  }
+  const ready = () => [...node.keys()].find(id => node.get(id).kind === "stop" && !rows.includes(node.get(id)) && !waits(id));
+  slips.forEach((_, i) => { put("slip " + i); for (let id; (id = ready());) put(id); }); if (idea) put(goal);
+  return { rows, wires, lanes:lanes.length };
+}
+
+// ---------- the picture ----------
+const KEYS = { candidate:["maybe", "Dashed, because nothing has been tested."], open:["maybe", "Dashed, because it’s still open."], rejected:["maybe not", "The lines stop short: it isn’t this idea."], apart:["", "It ends at the block behind that slip."], few:["", ""], rebuilding:["sure", ""], repaired:["sure held", ""], back:["again", ""] };
+let watch = null;
+function picture() {
+  const slips = S.slips || [], net = $("net"); watch?.disconnect(); net.replaceChildren(); $("ways").hidden = !slips.length; $("found").classList.toggle("alone", !slips.length); if (!slips.length) return;
+  const t = tracks(slips, S.idea), [cls, says] = S.state === "named" ? S.sure === "clear" ? ["sure", "The answers point here."] : ["maybe sure", "Dashed, because it only leans this way."] : KEYS[S.state], step = Math.min(18, 84 / t.lanes), list = el("ol"), draw = svg("svg", { class:cls, "aria-hidden":"true" });
+  $("key").textContent = ["Each line starts at a slip and follows what it rests on.", says].filter(Boolean).join(" "); net.style.setProperty("--in", 12 + (t.lanes - 1) * step + 26 + "px");
+  for (const r of t.rows) { const li = el("li", r.kind); if (r.kind === "slip") { const s = r.slip; li.append(el("span", "sr", `Slip ${r.slips[0] + 1}: `), rich("div", "what", s.problem)); const at = rich("p", "small muted", s.where); at.append(` (${s.in ? s.in + ", " : ""}${s.day.replace(" ", "\u00a0")})`); li.append(at); }
+    else { li.append(link(r.title, station(r)), el("span", "sr", `, behind ${r.slips.length === 1 ? "slip" : "slips"} ${and(r.slips.map(i => i + 1))}`)); for (const w of r.whys) { const p = rich("p", "why", w.why); if (r.whys.length > 1 && w.of) p.prepend(`For ${w.of}: `); li.append(p); } }
+    li.dataset.slips = r.slips.join(" "); list.append(li); }
+  net.append(draw, list); const color = i => `--line:var(--p${i % 6 + 1})`, x = l => 12 + l * step;
+  function wire() {
+    const y = [...list.children].map((li, i) => li.offsetTop + (t.rows[i].kind === "slip" ? Math.min(24, li.children[1].offsetHeight / 2) : 14)), h = list.offsetHeight; draw.setAttribute("width", x(t.lanes)); draw.setAttribute("height", h); draw.replaceChildren();
+    for (const w of t.wires) w.slips.forEach((s, k) => { const off = (k - (w.slips.length - 1) / 2) * 4, a = x(t.rows[w.from].lane) + off, b = x(t.rows[w.to].lane) + off, l = x(w.lane) + off, from = y[w.from], short = cls.includes("not") && t.rows[w.to].kind === "idea" ? 32 : 0, to = y[w.to], bend = Math.min(26, (to - from) / 3);
+      const p = svg("path", { class:"wire", "data-slip":s, style:color(s), d:`M${a} ${from}C${a} ${from + bend / 2} ${l} ${from + bend / 2} ${l} ${from + bend}L${l} ${to - Math.max(bend, short)}` + (short ? "" : `C${l} ${to - bend / 2} ${b} ${to - bend / 2} ${b} ${to}`) }); draw.append(p); });
+    t.rows.forEach((r, i) => { const at = { cx:x(r.lane), cy:y[i] }, big = r.kind === "idea"; if (big && /sure/.test(cls)) draw.append(svg("circle", { ...at, class:"halo", r:17 })); draw.append(svg("circle", { ...at, class:"stopAt " + r.kind, r:big ? 9.5 : r.kind === "slip" ? 6 : 4 + r.slips.length, "data-slips":r.slips.join(" "), style:color(r.slips[0] ?? 0) })); if (big && cls.includes("held")) draw.append(svg("path", { class:"tick", d:`M${at.cx - 4} ${at.cy}l3 3.2 5.4-6.4` })); }); light(null);
+  }
+  let lit = null; function light(li) { lit = li; const on = li ? li.dataset.slips.split(" ") : [], has = e => (e.dataset.slip ?? e.dataset.slips).split(" ").some(s => on.includes(s)); net.classList.toggle("on", !!li && on.length < slips.length); for (const e of net.querySelectorAll("[data-slip], [data-slips]")) e.classList.toggle("lit", !!li && has(e)); }
+  const at = e => { const li = e.target.closest?.("li"); if (li && li !== lit) light(li); }; net.onpointerover = net.onfocusin = at; net.onpointerleave = net.onfocusout = () => light(null);
+  watch = new ResizeObserver(wire); watch.observe(list);
+}
+
+// ---------- the ten states ----------
+const fact = (name, ...said) => { const dt = el("dt", "", name); $("facts").append(dt, ...said.map(x => typeof x === "string" ? rich("dd", "", x) : x)); };
+const linked = (all, end = "") => { const dd = el("dd"); all.forEach((t, i) => dd.append(i ? ", " : "", link(t.title, station(t)))); dd.append(end); return dd; };
+const lesson = (t, cls = "btn", text = "Open its lesson") => link(text, station(t), cls), rebuild = () => button("Rebuild it with your coach", "btn go", e => ask(e.currentTarget, { do:"rebuild", case:S.case }));
+const paper = () => S.paper ? [el("p", "", "Your coach has been asked for two problems. They’ll appear in your coach’s window.")] : [button("Ask your coach for two problems on paper", "btn go", e => ask(e.currentTarget, { do:"paper" }))];
+const haste = (all, end = "or separate things, or haste.") => linked(all, all.length ? ", " + end : end.slice(3));
+const STATES = {
+  few() { head("Not enough to tell yet.", "It takes slips in two different problems that your coach has looked at."); },
+  candidate() {
+    head(`One idea may be behind ${S.slips.length} of your slips.`); const dd = linked([S.idea]); dd.className = "big"; fact("It could be:", dd); fact("It could also be:", haste(S.others)); fact("What speaks against it:", ...(S.against.length ? S.against : ["Nothing yet, but nothing has been tested."]));
+    if (S.test) $("do").append(button(`Test it: ${S.asks} short questions${S.asks < S.most ? `, at most ${S.most}` : ""}`, "btn go", e => ask(e.currentTarget, { do:"start" }))); else { if (!S.paper) $("told").textContent = "There is no fair test with short questions right now. Two problems on paper can tell more."; $("do").append(...paper()); }
+  },
+  named() {
+    head(`The missing piece: ${S.idea.title}`); fact("Why:", ...S.why); fact("How sure:", ...(S.sure === "clear" ? ["The answers point one way. A few questions can still be wrong."] : [S.others.length ? linked(S.others, ".") : "It leans this way."])); if (S.sure !== "clear" && S.others.length) $("facts").lastChild.prepend("It leans this way. Still open: ");
+    if (S.against.length) fact("What speaks against it:", ...S.against);
+    fact("What else it could be:", haste(S.sure === "clear" ? S.others : [])); $("do").append(rebuild(), lesson(S.idea));
+  },
+  apart() { const n = S.others.map(t => t.title); head("No single idea explains these.", n.length > 1 ? `${and(n)} look like separate things to go back to.` : n.length ? `${n[0]} looks like a separate thing to go back to.` : ""); if (S.why.length) fact("Why:", ...S.why); $("do").append(...S.others.map((t, i) => lesson(t, i ? "btn" : "btn go", `Open ${t.title}`))); },
+  rejected() { head(`It isn’t ${S.idea.title}: you had both questions right.`, "These slips may be separate, or haste."); if (S.why.length) fact("Why:", ...S.why); },
+  open() { head("Not enough to tell.", S.why.join(" ")); $("do").append(...paper()); },
+  rebuilding() { head(`You asked for a rebuild on ${S.day}.`, "Nothing has shown yet whether it holds."); $("do").append(lesson(S.idea, "btn go")); },
+  repaired() { head("Holding so far:", `${many(S.right, "1 problem", "{n} different problems")} right since ${S.day}, and no slip traced to it.`); $("do").append(lesson(S.idea)); },
+  back() { head("It came back:", `a slip on ${S.day} was traced to ${S.idea.title} again. That happens. Try it another way this time.`); $("do").append(rebuild(), lesson(S.idea)); },
+};
+function head(title, lead = "") { $("title").textContent = title; $("lead").innerHTML = lead; document.title = `${title.replace(/[.:]$/, "")} · MathLeet`; }
+function paint(moved) {
+  const testing = S.state === "testing"; for (const id of ["facts", "do", "told", "foot", "answers", "again"]) $(id).replaceChildren(); $("note").textContent = "";
+  $("test").hidden = !testing; $("found").hidden = testing; $("asked").hidden = testing || !S.answers.length;
+  const about = !testing && S.state !== "open" && S.idea, place = about && !["candidate", "named", "rejected"].includes(S.state); $("place").hidden = !place; if (place) $("place").textContent = `${S.idea.title}, in ${S.idea.in}`;
+  const drawn = about && S.state !== "rejected" && PICTURES[S.idea.id]; $("hero").hidden = !drawn; document.querySelector("header").classList.toggle("alone", !drawn); if (drawn && $("hero").dataset.of !== S.idea.id) { $("hero").dataset.of = S.idea.id; $("hero").replaceChildren(drawing(S.idea.id)); life.show($("hero")); }
+  if (testing) { question(S.question); if (S.test) $("again").append(el("p", "", "You left this test more than a week ago. Go on here, or start again at the first question."), button("Start a new test", "btn", e => ask(e.currentTarget, { do:"start" }))); } else {
+    STATES[S.state](); picture();
+    if (S.unplaced) $("foot").append(el("p", "", many(S.unplaced, "1 slip hasn’t been looked at yet, so it doesn’t count here.", "{n} slips haven’t been looked at yet, so they don’t count here.")));
+    if (S.none) $("foot").append(el("p", "", `${S.none} of your last ${S.of} slips ${S.none === 1 ? "was" : "were"} haste or couldn’t be placed.`));
+    $("answers").append(...S.answers.map(answer));
+  }
+  if (S.damaged && !testing) $("foot").append(el("p", "", many(S.damaged, "1 saved line couldn’t be read.", "{n} saved lines couldn’t be read.")));
+  if (S.next) $("do").append(button(`${S.next}. Look at it`, "btn", e => ask(e.currentTarget, { do:"next", case:S.case })));
+  $("say").hidden = !$("say").querySelector("dt, .btn, #do p, #foot p, #told:not(:empty)"); if (moved) { (testing ? $("ask") : $("title")).focus({ preventScroll:true }); scrollTo(0, 0); }
+}
+function answer(a) {
+  const li = el("li"), dl = el("dl"), mine = a.unsure ? el("dd", "", "you said you don’t know it yet") : rich("dd", "", a.pick); if (a.ok) mine.append(el("span", "held", "✓ Right"));
+  dl.append(el("dt", "", "Your answer"), mine); if (!a.ok) dl.append(el("dt", "", "The right one"), rich("dd", "", a.right));
+  li.append(rich("p", "q", a.ask), dl, rich("p", "because", a.because)); const p = el("p", "small muted", "It asked about "), t = a.idea; if (t?.id) p.append(link(t.title, station(t))); else p.append(t || ""); if (t) li.append(p); return li;
+}
+
+// ---------- the test: nothing here says what was right ----------
+function question(q) {
+  head(`Question ${q.n}, ${q.most} at most.`, "You’ll see what was right at the end, so that one answer doesn’t give away the next."); $("ask").innerHTML = q.ask; since = performance.now();
+  const gap = 42, s = $("steps"), to = 8 + (q.most - 1) * gap, now = 8 + (q.n - 1) * gap; s.setAttribute("viewBox", `0 0 ${to + 8} 16`); s.replaceChildren(svg("path", { d:`M8 8H${now}` }), svg("path", { d:`M${now} 8H${to}`, class:"far" }), ...Array.from({ length:q.most }, (_, i) => svg("circle", { cx:8 + i * gap, cy:8, r:i === q.n - 1 ? 6 : 3.5, class:i < q.n - 1 ? "past" : i === q.n - 1 ? "now" : "" })));
+  $("choices").replaceChildren(...q.choices.map(([k, html]) => { const b = rich("button", "", html); b.type = "button"; b.onclick = e => { if (e.detail < 2 && (!e.detail || performance.now() - since > 300)) choose(q, k, b); }; return b; }));   // the second half of a double click must not answer the next question
+}
+async function choose(q, k, b) {
+  if (busy) return; busy = true; const all = [...$("choices").children]; for (const x of all) { x.disabled = true; x.classList.toggle("mine", x === b); } $("again").replaceChildren();
+  const was = S.case, got = await send({ do:"answer", case:was, n:q.n, pick:k, form:q.form }); busy = false; if (got && !(send.moved && S.case === was && S.question?.n === q.n)) return paint(true);
+  for (const x of all) x.disabled = false; const again = button("Send it again", "btn", () => choose(q, k, b)); $("again").append(el("p", "", "That wasn’t saved. " + (send.why || GONE) + " Your choice is still marked."), again); again.focus({ preventScroll:true });
+}
+// Gives true when S is new. When the page is out of date, for example answered in another window, it loads where things are now.
+async function send(value) {
+  send.why = ""; send.moved = false; try { const r = await post(value); if (r.ok) { S = await r.json(); return true; } if (r.status === 400) { const now = await fetch("/missing.json"); if (now.ok) { S = await now.json(); send.moved = true; send.why = "MathLeet didn’t accept it."; return true; } } if (r.status === 503) send.why = "Something saved earlier can’t be read."; } catch {} return false;
+}
+async function ask(b, value) {
+  if (busy) return; busy = true; b.disabled = true; const ok = await send(value); busy = false;
+  if (!ok) { b.disabled = false; (S.state === "testing" ? $("again").querySelector("p") : $("told")).textContent = "That couldn’t be sent. " + (send.why || GONE); return; }
+  paint(value.do !== "paper"); if (send.moved) { $("note").textContent = "Things had moved on. This is where they are now."; return; } if (value.do === "start" || value.do === "next") return; if (value.do === "paper") { const p = $("do").querySelector("p"); if (p) { p.tabIndex = -1; p.focus({ preventScroll:true }); } return; }
+  let on = false; try { on = (await (await fetch("/study")).json()).listening; } catch {}
+  $("told").replaceChildren(on ? "Your coach is writing it. It shows up " : "Saved. Your coach writes it once a session is open. It shows up ", link("on the menu", "/"), ".");
+}
+async function load() { try { const r = await fetch("/missing.json"); if (!r.ok) throw 0; S = await r.json(); } catch { $("note").textContent = GONE; return; } paint(false); }
+// The coach has given the two problems: the button comes back, also while the page stays open.
+async function given() { if (!S?.paper || busy || document.hidden) return; try { const r = await fetch("/missing.json"), now = r.ok && await r.json(); if (now && !now.paper && !busy) { S = now; paint(false); } } catch {} }
+setInterval(given, 15000); addEventListener("focus", given); addEventListener("pageshow", e => { if (e.persisted) load(); }); load();
+</script></body></html>

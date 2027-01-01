@@ -369,7 +369,7 @@
     {
      "from": "matrix-inverse",
      "to": "inner-products",
-     "why": "The closest point $A\\hat{x}$ comes from $A^TA\\,\\hat{x}=A^Tb$, and solving that uses the inverse of $A^TA$."
+     "why": "The closest point $A\\hat{x}$ comes from $A^TA\\,\\hat{x}=A^Tb$, and if the columns of $A$ are independent, the inverse of $A^TA$ solves that."
     }
    ]
   },
@@ -405,7 +405,7 @@
     {
      "from": "normal-distribution",
      "to": "regression",
-     "why": "If the misses around the line follow a normal curve, least squares is also the most likely line."
+     "why": "If the misses around the line are independent and all follow the same normal curve, least squares is also the most likely line."
     }
    ]
   },

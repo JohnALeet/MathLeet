@@ -65,7 +65,7 @@
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "Its derivative is $3z^2$, by the same rule as before.",
+    "because": "Its derivative is $3z^2$, by the same rule as for real $x$.",
     "wrong": {
      "0": "Along the real axis its slope is 1, along the imaginary axis $-1$.",
      "1": "It has one only at 0."
@@ -97,16 +97,16 @@
   "match": [
    "complex logarithm",
    "branch cut",
-   "principal value",
-   "complex exponential"
+   "complex exponential",
+   "principal value of the logarithm"
   ],
   "check": [
    {
     "q": "Which are all solutions of $e^z=1$?",
     "choices": [
      "$z=0$",
-     "$z=2\\pi i k$ for whole $k$",
-     "$z=\\pi ik$ for whole $k$",
+     "$z=2\\pi i k$ for every integer $k$",
+     "$z=\\pi ik$ for every integer $k$",
      "I don't know yet"
     ],
     "answer": 1,
@@ -157,12 +157,12 @@
     "answer": 0,
     "because": "$z=e^{it}$ gives $\\int_0^{2\\pi}\\frac{ie^{it}}{e^{it}}\\,dt$.",
     "wrong": {
-     "1": "That holds for $z^n$ with every other whole $n$.",
+     "1": "That holds for $z^n$ with every other integer $n$.",
      "2": "Lost the $i$ that comes from $dz=ie^{it}\\,dt$."
     }
    },
    {
-    "q": "What is $\\oint z^2\\,dz$ around the same circle?",
+    "q": "What is $\\oint z^2\\,dz$ once around the unit circle, against the clock?",
     "choices": [
      "$\\frac{2\\pi i}3$",
      "$2\\pi i$",
@@ -187,8 +187,8 @@
   "match": [
    "cauchy's theorem",
    "cauchy integral formula",
-   "liouville",
-   "maximum modulus"
+   "maximum modulus",
+   "liouville's theorem"
   ],
   "check": [
    {
@@ -200,7 +200,7 @@
      "I don't know yet"
     ],
     "answer": 1,
-    "because": "The formula gives $2\\pi i$ times $e^z$ at $z=0$.",
+    "because": "Cauchy's formula gives $2\\pi i$ times $e^z$ at $z=0$.",
     "wrong": {
      "0": "The function has a hole at 0, inside the loop.",
      "2": "Used $e^1$. The value is taken at the hole, $z=0$."
@@ -215,7 +215,7 @@
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "The formula on larger and larger circles makes $f'$ as small as you like.",
+    "because": "Cauchy's formula on larger and larger circles makes $f'$ as small as you like.",
     "wrong": {
      "0": "Polynomials that aren't constant grow without bound.",
      "1": "Any constant up to 5 in size will do."
@@ -298,7 +298,7 @@
     }
    },
    {
-    "q": "What does that give for $\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}$?",
+    "q": "Use residues: what is $\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}$?",
     "choices": [
      "$\\pi$",
      "$2\\pi$",
@@ -306,7 +306,7 @@
      "I don't know yet"
     ],
     "answer": 0,
-    "because": "$2\\pi i\\cdot\\frac1{2i}=\\pi$. Only the hole above the axis counts.",
+    "because": "Only the hole at $i$, above the axis, counts. Its residue is $\\frac1{2i}$, and $2\\pi i\\cdot\\frac1{2i}=\\pi$.",
     "wrong": {
      "1": "Counted both holes with a plus. The half circle holds only one.",
      "2": "That is the integral from 0."
@@ -347,11 +347,11 @@
     "choices": [
      "Another line",
      "A parabola",
-     "A circle through 0",
+     "A circle without its point 0",
      "I don't know yet"
     ],
     "answer": 2,
-    "because": "The far ends of the line go to 0, and $1$ goes to 1: a circle with these two at opposite ends.",
+    "because": "$1$ goes to 1, and the far ends of the line come as near to 0 as you like but never reach it: a circle with 0 and 1 at opposite ends.",
     "wrong": {
      "0": "That happens only to lines through 0.",
      "1": "Such maps take lines and circles to lines and circles."

@@ -128,7 +128,7 @@ with open('speech', 'a') as f: print('end', text, file=f)
         self.assertEqual(log.read_bytes(), before)
         self.assertFalse((self.data / 'mistakes').exists())
         self.assertFalse((self.data / 'lessons/wrong.json').exists())
-        out = self.got()
+        out = self.got(n=2)
         self.assertIn('1 holds: step', out)
         self.assertNotIn('other', out)
 

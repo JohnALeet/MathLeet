@@ -110,18 +110,37 @@ def alike(a, b):
 
 
 # ---------- what was saved ----------
-def load():
-    saved = read(STORE, {})
-    return saved if isinstance(saved, dict) and isinstance(saved.get("slips"), dict) else {"slips": {}}
+class Damaged(SystemExit):
+    """The slips can't be read. The file is left alone, so that it can be mended."""
+    def __init__(self):
+        super().__init__(f"{STORE} can't be read, so nothing was changed. Mend it, or move it away to start again.")
+
+
+def load(needed=False):
+    """needed: say so when it can't be read. The pages go on without it, but nothing may be saved over it."""
+    try:
+        text = STORE.read_text(encoding="utf-8")
+        saved = json.loads(text) if text.strip() else {}
+        if isinstance(saved, dict) and isinstance(saved.setdefault("slips", {}), dict):
+            return saved
+    except FileNotFoundError:
+        return {"slips": {}}
+    except (OSError, ValueError):
+        pass
+    if needed:
+        raise Damaged
+    return {"slips": {}}
 
 
 def change(edit):
-    """Let `edit` change what is saved. The page and Claude may both do this at once."""
+    """Let `edit` change what is saved. None from it means that nothing was. The page and Claude may both do this at once."""
     DATA.mkdir(parents=True, exist_ok=True)
     with open(DATA / "myweek.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        saved = load()
+        saved = load(needed=True)
         result = edit(saved)
+        if result is None:
+            return None
         temp = STORE.with_suffix(".tmp")
         temp.write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
         temp.replace(STORE)
@@ -129,8 +148,7 @@ def change(edit):
 
 
 def log():
-    file = DATA / "mistakes.jsonl"
-    return [json.loads(row) for row in file.read_text(encoding="utf-8").split("\n") if row.strip()] if file.exists() else []
+    return xp.mistakes(DATA)
 
 
 # ---------- the slips ----------
@@ -171,7 +189,7 @@ def gather(saved, now):
             put(short("rewrite:" + kind), None, at, source="rewrites", type="algebra", topic=name[0].lower() + name[1:], problem="", where="", detail="missed in Legal rewrites", rewrite=kind)
             continue
         if r["source"] == "log":
-            if not any(alike(rec["problem"], p) for p in mine):   # one of the problems given here, checked on paper, is not a new slip
+            if f"mistake-{rec['id']}" in named and not any(alike(rec["problem"], p) for p in mine):   # one of the problems given here, checked on paper, is not a new slip
                 logged(rec, at, rec.get("sure"))
             continue
         entry = named.get(rec.get("id")) if r["source"] == "quiz" else None
@@ -315,7 +333,7 @@ def summary(now=None):
 
 def asked():
     """Whether problems were asked for, and what became of it."""
-    rows = [r for r in read(DATA / "study-requests.json", []) if r["topic"].lower() == TOPIC.lower()]
+    rows = [r for r in ask.usable() if r["topic"].lower() == TOPIC.lower()]
     return {"topic": TOPIC, "listening": ask.status()["listening"], "going": any(r["status"] in ("waiting", "working") for r in rows), "sorry": rows[-1].get("why") if rows and rows[-1]["status"] == "sorry" else None}
 
 
@@ -352,6 +370,21 @@ def tight(text):
     return re.sub(r"\s|\\(?:left|right)(?![a-z])", "", lines.bare(text)).rstrip(".")
 
 
+def agrees(given, check):
+    """Whether an answer or a choice says the same as the end of the check. None when it is words, which can't be compared."""
+    end, known = check[1], set(lines.letters(check[0])) | set(lines.letters(check[1]))
+    try:
+        if not lines.is_statement(end):
+            given = re.sub(r"^\s*[A-Za-z]\s*=(?!.*=)", "", lines.bare(given))   # x = 4 for 4
+        elif not lines.is_statement(given) and len(known) == 1:
+            given = f"{min(known)}={given}"
+        if lines.is_statement(given) != lines.is_statement(end) or not set(lines.letters(given)) <= known:
+            return None
+        return not lines.same(end, given)
+    except (lines.Unreadable, ZeroDivisionError):
+        return None
+
+
 def numbers(p, where):
     """Works the problem out with numbers."""
     if p.get("unchecked"):
@@ -363,12 +396,10 @@ def numbers(p, where):
             need(len(check) == 2 and all(isinstance(c, str) for c in check), f"{where}: check is one line with answers, or two lines that say the same")
             wrong = lines.same(*check)
             need(not wrong, f"{where}: the two lines in check don't say the same: {wrong}")
-            if p["kind"] == "choose" and tight(check[1]) == tight(p["choices"][p["right"] - 1]):
-                for n, c in enumerate(p["choices"], 1):
-                    try:
-                        need(n == p["right"] or lines.same(check[0], c), f"{where}: choice {n} is right too")
-                    except lines.Unreadable:
-                        pass   # words, not a line
+            right = agrees(p["answer"], check)
+            need(right is not False, f"{where}: the answer {p['answer']} differs from the verified one in check, {check[1]}")
+            for n, c in enumerate(p["choices"] if right and p["kind"] == "choose" else [], 1):
+                need(n == p["right"] or not agrees(c, check), f"{where}: choice {n} is right too")
         else:
             need(isinstance(check, str) and isinstance(answers, list) and all(isinstance(a, dict) and a for a in answers), f"{where} needs check and answers, or why it is unchecked")
             one = [k for k in lines.letters(check) if k not in ("i", "e")]

@@ -423,7 +423,8 @@
   "when": "A model is made of layers, functions inside functions, and you need the slope of the loss for every weight. “Forward pass”, “backward pass” and “hidden layer” point here.",
   "eq": [
    "$h=W_1x+b_1,\\quad a=f(h),\\quad\\hat y=W_2a+b_2$",
-   "$\\frac{\\partial L}{\\partial w}=\\frac{\\partial L}{\\partial\\hat y}\\cdot\\frac{\\partial\\hat y}{\\partial a}\\cdot\\frac{\\partial a}{\\partial h}\\cdot\\frac{\\partial h}{\\partial w}$"
+   "$\\text{weight in }W_2:\\ \\frac{\\partial L}{\\partial w}=\\frac{\\partial L}{\\partial\\hat y}\\cdot\\frac{\\partial\\hat y}{\\partial w}$",
+   "$\\text{weight in }W_1:\\ \\frac{\\partial L}{\\partial w}=\\frac{\\partial L}{\\partial\\hat y}\\cdot\\frac{\\partial\\hat y}{\\partial a}\\cdot\\frac{\\partial a}{\\partial h}\\cdot\\frac{\\partial h}{\\partial w}$"
   ],
   "say": "Run the network forward and keep every value, then walk backward from the loss and multiply by the slope of each step on the way.",
   "reason": "If you turn a knob a little, it moves the next value, that moves the one after, and so on up to the loss. By the chain rule, the slopes along the way multiply. The knobs of early layers share the last part of the way with all the others. So you start at the loss, calculate each shared piece once, and hand it back. If a value reaches the loss by several ways, their slopes add. One walk back gives all slopes, for about as much work as a few forward runs.",

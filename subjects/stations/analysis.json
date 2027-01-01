@@ -6,8 +6,8 @@
    "$\\forall\\varepsilon>0\\ \\ \\exists a\\in A:\\ a>s-\\varepsilon$",
    "$s=\\sup A$"
   ],
-  "say": "The least upper bound is a ceiling that you can't lower, not even a little, and every real set that has a ceiling has a lowest one.",
-  "reason": "You can build this number digit by digit. Take the largest whole number that some element of the set reaches, then the largest first decimal that some element reaches, and so on. The endless decimal $s$ is a ceiling, since an element above it would have won at some digit, and any lower number is passed by an element at some digit. The fractions have gaps because such a decimal need not repeat, as with $\\sqrt2$, and we call the numbers with no gaps the real numbers.",
+  "say": "The least upper bound is a ceiling that you can't lower, not even a little, and every set of real numbers that has a ceiling and isn't empty has a lowest one.",
+  "reason": "You can build this number digit by digit. Take the largest integer that some element of the set reaches, then the largest first decimal that some element reaches, and so on. The endless decimal $s$ is a ceiling, since an element above it would have won at some digit, and any lower number is passed by an element at some digit. The fractions have gaps because such a decimal need not repeat, as with $\\sqrt2$, and we call the numbers with no gaps the real numbers.",
   "steps": [
    "Check that the set has at least one element and some upper bound. Without both, there is no least upper bound among the real numbers.",
    "Guess $s$ by looking at large elements, since you can prove only what you have named.",
@@ -163,7 +163,7 @@
    "Prove a bound, often by induction: if one term is below the ceiling, so is the next.",
    "Prove that it always rises, or always falls, by comparing $a_{n+1}$ with $a_n$.",
    "Now you may say that a limit $L$ exists. Not earlier, because everything after this uses it.",
-   "Take the limit on both sides of the rule and solve for $L$. Throw out solutions that the terms can't reach.",
+   "Take the limit on both sides of the rule and solve for $L$. That is allowed when the rule is a continuous function, as sums, products and roots are. Throw out solutions outside the bounds you proved. A solution on the bound itself can stay: $1-\\frac1n$ goes to 1 and never reaches it.",
    "If it jumps up and down, show instead that $|a_m-a_n|$ gets small, for example because the steps shrink by a fixed factor."
   ],
   "symbols": [

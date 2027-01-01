@@ -41,6 +41,21 @@ def saved():
     return rows
 
 
+def whole(row):
+    """A row that can be used. Any other one stays in the file as it is, and is passed over."""
+    number = lambda x: type(x) in (int, float)
+    return (isinstance(row, dict) and type(row.get("id")) is int and isinstance(row.get("topic"), str) and isinstance(row.get("status"), str)
+            and number(row.get("at")) and (row["status"] != "working" or number(row.get("since"))))
+
+
+def usable():
+    """The requests to read, without what is damaged."""
+    try:
+        return [r for r in saved() if whole(r)]
+    except Damaged:
+        return []
+
+
 def change(edit, needed=False):
     """Read the requests, let `edit` change them, and save. The menu and Claude may both do this at once.
     If they can't be read, a check goes on as if there were none, but nothing is saved. needed: `edit` is no use without them."""
@@ -55,10 +70,12 @@ def change(edit, needed=False):
             if needed:
                 raise
             rows, damaged = [], e
-        before = [r.copy() for r in rows]
-        result = edit(rows)
-        if before == rows:
+        good = [r for r in rows if whole(r)]
+        before = [r.copy() for r in good]
+        result = edit(good)   # it changes rows and adds some, and never takes one away
+        if before == good:
             return result
+        rows += good[len(before):]
         if damaged:
             raise damaged
         temp = path.with_suffix(".tmp")
@@ -129,7 +146,8 @@ def pending(rows, page, heard):
 
 
 def new(rows, topic):
-    row = {"id": max((r["id"] for r in rows), default=0) + 1, "topic": topic, "at": time.time(), "status": "waiting"}
+    taken = [r["id"] for r in saved() if isinstance(r, dict) and type(r.get("id")) is int]   # also by a damaged row
+    row = {"id": max(taken, default=0) + 1, "topic": topic, "at": time.time(), "status": "waiting"}
     rows.append(row)
     return row
 
@@ -226,10 +244,7 @@ def helped():
 
 def status(limit=4, all_=False):
     """What the menu shows."""
-    try:
-        rows = saved()
-    except Damaged:
-        rows = []
+    rows = usable()
     return {"listening": listening() or any(r["status"] == "working" and r["topic"].lower() not in HELP for r in rows), "requests": [{k: r.get(k) for k in ("id", "topic", "status", "plan", "why")} for r in [r for r in rows[::-1] if all_ or r["topic"].lower() not in HELP][:limit]]}
 
 

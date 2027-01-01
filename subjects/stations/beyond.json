@@ -1,12 +1,12 @@
 {
  "modules": {
-  "when": "You can add things and scale them, but the scalars are whole numbers or come from some other ring, so you can't always divide by them. A commutative group given by generators and relations is the classic case.",
+  "when": "You can add things and scale them, but the scalars are integers or come from some other ring, so you can't always divide by them. A commutative group given by generators and relations is the classic case.",
   "eq": [
    "$r(x+y)=rx+ry,\\quad (r+s)x=rx+sx,\\quad (rs)x=r(sx),\\quad 1x=x$",
    "$M\\cong\\mathbb{Z}^n\\oplus\\mathbb{Z}/d_1\\oplus\\dots\\oplus\\mathbb{Z}/d_k$ with $d_1\\mid d_2\\mid\\dots\\mid d_k$, for a finitely generated $\\mathbb{Z}$-module $M$"
   ],
   "say": "A module is like a vector space whose scalars come from a ring, so an element can become zero when you scale it by something that isn't zero.",
-  "reason": "In a vector space over the rational numbers, $2u=0$ gives $u=0$, because you multiply by $\\frac12$. Over the whole numbers there is no $\\frac12$, so $u$ can stay, and that is where the pieces $\\mathbb{Z}/d$ come from. The second formula works because of division with remainder: by adding multiples of one relation to another, and changing generators in the same way, the numbers in the relations shrink until each relation speaks of one generator only. (That finitely many relations are always enough is a fact we use without proof.)",
+  "reason": "In a vector space over the rational numbers, $2u=0$ gives $u=0$, because you multiply by $\\frac12$. Over the integers there is no $\\frac12$, so $u$ can stay, and that is where the pieces $\\mathbb{Z}/d$ come from. The second formula works because of division with remainder: by adding multiples of one relation to another, and changing generators in the same way, the numbers in the relations shrink until each relation speaks of one generator only. (That finitely many relations are always enough is a fact we use without proof.)",
   "steps": [
    "Name the ring of scalars, because everything depends on what you can divide by.",
    "Write the generators and the relations between them. Two modules are the same when you can change one description into the other.",
@@ -62,17 +62,17 @@
    ],
    "check": "The group has $2\\cdot4=8$ elements. The determinant of the relations, $2\\cdot8-4\\cdot6=-8$, has the same size, and it must, because our steps change at most its sign."
   },
-  "slip": "In step 3, people see $2(x+2y)=0$ and cancel the 2. Over the whole numbers that isn't allowed: it would throw the piece $\\mathbb{Z}/2$ away. Ask at every division: is there really a scalar that undoes this one?",
+  "slip": "In step 3, people see $2(x+2y)=0$ and cancel the 2. Over the integers that isn't allowed: it would throw the piece $\\mathbb{Z}/2$ away. Ask at every division: is there really a scalar that undoes this one?",
   "which": {
    "q": "A commutative group is made by $a$ and $b$. The only rule is that $a$ added 4 times equals $b$ added 6 times. Describe the group as a list of simple pieces.",
    "not": [
     "representations",
     "homological"
    ],
-   "because": "Generators and one relation with whole number scalars describe a module over $\\mathbb{Z}$. Representations also split into pieces, but there a group acts on a vector space by matrices. Homological algebra measures gaps in a chain of maps, and here you only simplify one relation."
+   "because": "Generators and one relation with integer scalars describe a module over $\\mathbb{Z}$. Representations also split into pieces, but there a group acts on a vector space by matrices. Homological algebra measures gaps in a chain of maps, and here you only simplify one relation."
   },
   "paper": [
-   "In $\\mathbb{Z}/6\\oplus\\mathbb{Z}$, find all elements $x$ with $rx=0$ for some whole number $r\\ne0$.",
+   "In $\\mathbb{Z}/6\\oplus\\mathbb{Z}$, find all elements $x$ with $rx=0$ for some integer $r\\ne0$.",
    "A commutative group is made by $x$ and $y$ with $2x+6y=0$ and $4x+4y=0$. Write it as a direct sum of simple pieces.",
    "Prove that the rational numbers under addition can't be made from finitely many generators as a $\\mathbb{Z}$-module."
   ]
@@ -85,7 +85,7 @@
    "$\\sqrt I=\\{f: f^n\\in I\\text{ for some }n\\ge1\\}$"
   ],
   "say": "In a commutative ring where every ideal has finitely many generators, each ideal is an overlap of finitely many simple ones, much as a whole number is a product of prime powers.",
-  "reason": "In the whole numbers, $(12)=(4)\\cap(3)$, one piece for each prime power. In general, “Noetherian” means that every ideal has finitely many generators, and then ideals can't keep growing forever, so if some ideals couldn't be broken up like this, there would be one among them that isn't inside a larger one. It would be the overlap of two larger ideals, or it would already be a simple piece. (That an ideal which isn't such an overlap is primary also needs “Noetherian”, and we use it here without proof.) But those two larger ones can be broken up, so it can be too, and that is a contradiction.",
+  "reason": "In the integers, $(12)=(4)\\cap(3)$, one piece for each prime power. In general, “Noetherian” means that every ideal has finitely many generators, and then ideals can't keep growing forever, so if some ideals couldn't be broken up like this, there would be one among them that isn't inside a larger one. It would be the overlap of two larger ideals, or it would already be a simple piece. (That an ideal which isn't such an overlap is primary also needs “Noetherian”, and we use it here without proof.) But those two larger ones can be broken up, so it can be too, and that is a contradiction.",
   "steps": [
    "Factor the generators and find what they share, because a common factor often gives the first piece.",
    "Guess the pieces: ask what must be 0 when all generators are 0, and to which power. Check that each piece is primary.",
@@ -151,7 +151,7 @@
   },
   "slip": "In step 2, people stop at the solution set. $x^2=0$ and $xy=0$ hold exactly where $x=0$, so it is tempting to say $I=(x)$. That gives $\\sqrt I$, not $I$. Test it: is $x$ really in $I$?",
   "which": {
-   "q": "Among the numbers $a+b\\sqrt{-5}$ with whole $a$ and $b$, we have $6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$, and none of these factors can be broken further. What can you factor in place of numbers, so that there is only one way again?",
+   "q": "Among the numbers $a+b\\sqrt{-5}$ with integers $a$ and $b$, we have $6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$, and none of these factors can be broken further. What can you factor in place of numbers, so that there is only one way again?",
    "not": [
     "modules",
     "algebraic-geometry"
@@ -392,7 +392,7 @@
      "The map out goes to 0, so the kernel is all of $\\mathbb{Z}$. And $d_1(a,0)=a$ reaches everything."
     ]
    ],
-   "check": "$(1,-1)$ goes to 0 but isn't $d_2$ of anything, because $2n=1$ has no whole solution. Twice it, $(2,-2)$, is $d_2(1)$. So the class isn't 0, but twice the class is."
+   "check": "$(1,-1)$ goes to 0 but isn't $d_2$ of anything, because $2n=1$ has no integer solution. Twice it, $(2,-2)$, is $d_2(1)$. So the class isn't 0, but twice the class is."
   },
   "slip": "In step 4, people only count dimensions: the kernel has one generator, the image has one generator, so the answer must be 0. Over a field that works. Over $\\mathbb{Z}$ it loses the $\\mathbb{Z}/2$. Always write the image as multiples of the generators of the kernel.",
   "which": {

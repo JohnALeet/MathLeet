@@ -27,6 +27,7 @@ a { color:var(--accent); }
 <nav class="mast" id="menu" hidden><a class="logo" href="/"><!--MARK--></a><!--NAV--></nav><!--FIGURE halves-->
 <h1 id="title"></h1>
 <p class="muted" id="saveStatus" role="status"></p>
+<p class="muted" id="waiting" style="margin-bottom:26px" hidden>Practice on these reps waits in this browser. It is from before an update, or from another MathLeet folder. Add it only if it is yours. <button>Add it here</button></p>
 <nav role="tablist"><button role="tab" data-tab="reps">Reps</button><button role="tab" data-tab="defs">Definitions</button><button role="tab" data-tab="cards">Flashcards</button><button role="tab" data-tab="speed">Speed</button></nav>
 <section class="card" id="reps">
   <span class="muted" id="where"></span><h2 id="name"></h2><p id="how"></p><p class="muted" id="cue"></p><div class="show" id="chunk"></div>
@@ -48,7 +49,9 @@ try { for (const k of Object.keys(localStorage)) if (k.startsWith("mathreps:")) 
 const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
 // What the server hasn't confirmed yet, by tab. It is also kept in the browser, so that a reload or a closed tab doesn't lose it.
 // Sending it twice does no harm: the server merges reps, times and cards.
-const PENDING = `mathleet:pending:${D.name}:`, mine = PENDING + Date.now() + ":" + crypto.randomUUID(), unsent = new Map();
+// The server says which data folder it has. Another folder may use the same address later, and this practice doesn't belong there.
+const owner = document.querySelector('meta[name="mathleet-data"]')?.content, HERE = owner ? owner + ":" : "", CACHE = `mathleet:${HERE}${D.name}`;
+const PENDING = `mathleet:pending:${HERE}${D.name}:`, mine = PENDING + Date.now() + ":" + crypto.randomUUID(), unsent = new Map();
 const changedCards = new Map();   // send only reviews from this tab, until acknowledged
 let sending = false, retry;
 try { for (const k of Object.keys(localStorage).filter(k => k.startsWith(PENDING)).sort()) unsent.set(k, localStorage.getItem(k)); } catch {}   // oldest first
@@ -59,7 +62,7 @@ async function flush() {
   try {
     while (unsent.size) {   // one at a time, so an older save never lands last
       const [key, body] = unsent.entries().next().value;
-      const r = await fetch("/progress/" + D.name, { method: "POST", headers: { "X-MathLeet": "1" }, body, keepalive: body.length < 60000 });
+      const r = await fetch("/progress/" + D.name, { method: "POST", headers: { "X-MathLeet": "1", ...(owner && { "X-MathLeet-Data": owner }) }, body, keepalive: body.length < 60000 });
       if (!r.ok) throw new Error();
       if (unsent.get(key) !== body) continue;   // something was added meanwhile
       unsent.delete(key);
@@ -74,20 +77,29 @@ async function flush() {
 }
 async function load() {
   let here = {};
-  try { here = JSON.parse(localStorage.getItem("mathleet:" + D.name)) || {}; } catch {}
+  try { here = JSON.parse(localStorage.getItem(CACHE)) || {}; } catch {}
   if (!web) return here;
   await flush();
   if (!unsent.size) try { const r = await fetch("/progress/" + D.name); if (r.ok) { const theirs = await r.json(); if (Object.keys(theirs).length) return theirs; } } catch {}
   return here;
 }
 function store(value) {
-  try { localStorage.setItem("mathleet:" + D.name, JSON.stringify(value)); } catch {}
+  try { localStorage.setItem(CACHE, JSON.stringify(value)); } catch {}
   if (!web) return;
   const body = JSON.stringify({ ...value, cards: Object.fromEntries(changedCards) });
   unsent.set(mine, body);
   try { localStorage.setItem(mine, body); } catch {}
   flush();
 }
+// What waits for another folder, or from before the folder was noted, is only added when the student says so.
+function strays() { try { return owner ? Object.keys(localStorage).filter(k => !k.startsWith(PENDING) && k.replace(/^mathleet:pending:([0-9a-f]{20}:)?/, "").startsWith(D.name + ":") && k.startsWith("mathleet:pending:")).sort() : []; } catch { return []; } }
+$("waiting").hidden = !strays().length;
+$("waiting").onclick = async e => {
+  if (e.target.tagName !== "BUTTON") return;
+  for (const k of strays()) { const to = PENDING + k.split(D.name + ":").pop(), body = localStorage.getItem(k); localStorage.setItem(to, body); unsent.set(to, body); localStorage.removeItem(k); localStorage.removeItem(k.replace("mathleet:", "mathreps:")); }   // the copy under the old name too, or it would come back
+  $("waiting").hidden = true; await flush();
+  if (!unsent.size) location.reload();
+};
 const DAY = 86400000, COPY = 3, TOTAL = 6;   // three copies, then three from memory
 const saved = await load();
 saved.cards ||= {}; saved.times ||= {};
@@ -181,9 +193,9 @@ function progress() {
 }
 
 function tab(name) {
-  for (const b of document.querySelectorAll("nav button")) { b.setAttribute("aria-selected", b.dataset.tab === name); $(b.dataset.tab).hidden = b.dataset.tab !== name; }
+  for (const b of document.querySelectorAll("nav[role] button")) { b.setAttribute("aria-selected", b.dataset.tab === name); $(b.dataset.tab).hidden = b.dataset.tab !== name; }
 }
-document.querySelector("nav").onclick = e => { if (e.target.dataset.tab) { tab(e.target.dataset.tab); e.target.blur(); } };
+document.querySelector("nav[role]").onclick = e => { if (e.target.dataset.tab) { tab(e.target.dataset.tab); e.target.blur(); } };
 addEventListener("keydown", e => {
   if (e.code !== "Space" || e.target.tagName === "BUTTON") return;
   e.preventDefault();

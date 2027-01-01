@@ -92,11 +92,12 @@ It saves the photos, `key.json` and how your fingertip moved, as numbers. There 
 - **Legal rewrites:** you see two lines and decide whether the second follows from the first, and by which rule.
 - **My week:** the slips of your last 7 days, with new problems like them. Each comes three times, the last one at least 3 days later. It is empty until you have had something checked.
 
-Type `/duck` to Claude to see every command.
+**Dr. QuackEvoy** sleeps on his doghouse on every page. Click him: he gives a tour of MathLeet, explains the page you are on, or answers a question. Type `/duck` to Claude to see every command.
 
 ## Privacy
 
 - **Page photos go to Claude to be read.** So does what you type. While the camera is on, it also takes a picture when you pause after new writing, at most one every 75 seconds, so that the next check is quicker. Nothing is said about it. Keep anything private off the page.
+- **A question you type to Dr. QuackEvoy goes to Claude,** together with the words on the page you are looking at. The tour and his explanations of the pages don't.
 - Claude is told to delete each photo from the Mac once it has been read. One small gray picture of your last page stays in `data/` while you work, so that new writing can be found. It is deleted when the camera or the session ends, or with `bin/deskshot --new-page`.
 - Your answers, mistakes, settings and pages are kept in `data/` on this Mac. There is no MathLeet account or server. Claude reads what it needs from there to coach you, such as your recent mistakes and where you stopped.
 - **Claude Code keeps its own history of your conversations on this Mac**, outside this folder, in `~/.claude/projects`. The page pictures it has read are in there too, also after the photo itself is deleted. It clears old conversations by itself after a while.

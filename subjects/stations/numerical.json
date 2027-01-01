@@ -86,7 +86,7 @@
    "Find $a$ and $b$ where $f$ has different signs, and check that $f$ is continuous between them. This proves that there is a zero at all.",
    "Halve a few times: work out the sign in the middle, and keep the half whose ends still have different signs. This is slow but safe, and it brings you near.",
    "From there use Newton's step. It needs $f'$, a good start and a slope that isn't near 0.",
-   "Stop when the steps are smaller than the error you allow. If a step jumps out of your interval, go back to halving."
+   "Stop when the steps are smaller than the error you allow. To be sure, check that $f$ changes its sign within that error of your answer. If a step jumps out of your interval, go back to halving."
   ],
   "symbols": [
    [
@@ -130,10 +130,10 @@
     ],
     [
      "$x_3\\approx1.2143-\\frac{0.0047}{5.423}\\approx1.2134$",
-     "The step is below $0.001$, so two decimals are settled: $1.21$."
+     "The step is below $0.001$, so two decimals should be settled: $1.21$."
     ]
    ],
-   "check": "$f(1.21)\\approx-0.018$ and $f(1.22)\\approx0.036$. The sign changes between them, so the zero lies there."
+   "check": "$f(1.21)\\approx-0.018$ and $f(1.215)\\approx0.009$. The sign changes between them, so the zero lies there and rounds to $1.21$."
   },
   "slip": "In step 4 people add the fraction in place of subtracting it, or start where the slope is nearly 0 and are thrown far away. Look at the values of $f$: they should shrink quickly toward 0.",
   "which": {
@@ -242,7 +242,7 @@
    "Work out the function at all the ends of strips, including both ends of the range. That gives one value more than there are strips.",
    "Add with the right weights: halves at the ends for trapezoids, and the pattern 1, 4, 2, 4, 1 for Simpson.",
    "Multiply by $h$, or by $\\frac h3$ for Simpson.",
-   "Do it again with half the step. How much the result changes tells you how large the error is, although you don't know the true value."
+   "Do it again with half the step. How much the result changes gives you a good idea of the error, although you don't know the true value. It is a check, not a proof."
   ],
   "symbols": [
    [
@@ -554,7 +554,7 @@
    "Work out the slope $k_1$ at the place where you are. With Euler's method, step along it.",
    "For the better method, use that step only as a trial. Work out the slope $k_2$ at the place where it lands, and take the real step with the average.",
    "Move the time on by $h$ as well, and repeat from the new place.",
-   "Do it all again with half the step. If the result hardly changes, you can believe it."
+   "Do it all again with half the step. If the result hardly changes, that is a good sign, but not a proof."
   ],
   "symbols": [
    [

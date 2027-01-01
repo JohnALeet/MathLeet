@@ -7,6 +7,7 @@
 
 Nothing here is typed in or graded: it is all worked out from saved work, each time. The rule is in docs/03-design.md.
 The answers of a quick look are kept in data/looks.json: [{topic, what, ok, unsure, at}]."""
+import fcntl
 import hashlib
 import json
 import os
@@ -14,14 +15,16 @@ import random
 import re
 import sys
 import time
+from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("MATHLEET_DATA") or ROOT / "data")
 HERE = Path(os.environ.get("MATHLEET_SUBJECTS") or ROOT / "subjects")   # another folder only in tests
-sys.path[:0] = [str(ROOT / d) for d in ("home", "algebra", "facet") if str(ROOT / d) not in sys.path]
+sys.path[:0] = [str(ROOT / d) for d in ("home", "algebra", "facet", "log") if str(ROOT / d) not in sys.path]
 import connect  # noqa: E402
+import mistakes  # noqa: E402
 import section  # noqa: E402
 import tex  # noqa: E402
 import xp  # noqa: E402
@@ -35,6 +38,61 @@ SLOPPY = ("arithmetic", "sign", "copying", "notation")   # slips in the log that
 LEVELS = {"algebra": ("Easy", "Hard", "Super hard")}
 NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 read = xp.read
+
+
+# ---------- saved files that are written again as a whole ----------
+@contextmanager
+def locked(name):
+    """One writer at a time, also from another process, from before it reads until it has written."""
+    with (DATA / f"{name}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def moment(at):
+    """Whether this is a time in milliseconds."""
+    return type(at) in (int, float) and 0 <= at < 2.5e14
+
+
+def rescue(name, whole, parts):
+    """(what can be read in a saved file, whether that is all of it). whole: takes the good part out of its value. parts: finds the good part of a damaged text."""
+    try:
+        raw = (DATA / f"{name}.json").read_bytes()
+    except FileNotFoundError:
+        return whole(None), True
+    try:
+        value = json.loads(raw.decode("utf-8"))
+        good = whole(value)
+        return good, good == value
+    except (ValueError, RecursionError):
+        return whole(parts(raw.decode("utf-8", "replace"))), False
+
+
+def write(name, value, sound):
+    """Replace a saved file, under its lock. One that couldn't be read whole is kept beside it first."""
+    path, temp = DATA / f"{name}.json", DATA / f"{name}.tmp"
+    if not sound:
+        n = 1
+        while (copy := DATA / f"{name}.json.damaged{n}").exists():
+            n += 1
+        copy.write_bytes(path.read_bytes())
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding="utf-8")
+    temp.replace(path)
+
+
+def quick_looks():
+    """(the answers of the quick looks, whether the file could be read whole)."""
+    good = lambda a: isinstance(a, dict) and isinstance(a.get("topic"), str) and isinstance(a.get("what"), str) and type(a.get("ok")) is bool and type(a.get("unsure")) is bool and moment(a.get("at"))
+
+    def parts(text):
+        out = []
+        for m in re.findall(r"\{[^{}]*\}", text):
+            try:
+                out.append(json.loads(m))
+            except ValueError:
+                pass
+        return out
+    return rescue("looks", lambda v: [a for a in v if good(a)] if isinstance(v, list) else [], parts)
 
 
 # ---------- the map ----------
@@ -115,13 +173,19 @@ def lessons():
 
 def belongs(all_):
     """skill -> [(topic, whether that is certain)], for the skill of a problem or lesson, or the topic of a logged mistake. [] when it is about none of them.
-    A lesson of the book is only about topics of its own chapter: "Substitution" there is not the one of calculus. It is uncertain where the chapter has several topics and the name doesn't say which."""
+    A lesson of the book is only about topics of its own chapter. It is uncertain where the chapter has several topics and the name doesn't say which.
+    "Substitution" is a lesson of algebra and a topic of calculus: that isn't certain either, unless lesson says that the name comes from the book."""
     find, book, owners, placed = matcher(all_), lessons(), {}, named()["sections"]
     for i, t in all_.items():
         for c in t.get("book", []):
             owners.setdefault(c, []).append(i)
 
-    def about(skill):
+    whole = {}   # {a name: the subjects that have a topic by it}
+    for t in all_.values():
+        for name in (t["title"], *t["match"]):
+            whole.setdefault(plain(name), set()).add(t["subject"])
+
+    def about(skill, lesson=False):
         found = {}
         for c, n, title in book.get(plain(skill), []):
             if n in placed:
@@ -131,16 +195,28 @@ def belongs(all_):
             hits = find(f"{skill} · {title}", here)
             for i in hits or here:
                 found[i] = found.get(i) or bool(hits) or len(here) == 1
-        return list(found.items()) if found else [(i, True) for i in find(skill)]
+        if not found:
+            return [(i, True) for i in find(skill)]
+        elsewhere = not lesson and whole.get(plain(skill), set()) - {all_[i]["subject"] for i in found}
+        return [(i, sure and not elsewhere) for i, sure in found.items()]
     return about
 
 
 # ---------- what they have shown ----------
+def logged():
+    """The mistake log without the lines that can't be read (log/mistakes.py keeps those)."""
+    path, out = DATA / "mistakes.jsonl", []
+    for line in path.read_bytes().split(b"\n") if path.exists() else []:
+        if e := mistakes.parse(line):
+            out.append({"problem": "", "where": "", "detail": "", **e})
+    return out
+
+
 def evidence(all_, looks=True):
     """What saved work says about each topic: {id: {"right": [{at, what, kind, sure}], "slips": [{at, kind}], "unsure": at}}. sure: see belongs()."""
     find, about, out = matcher(all_), belongs(all_), {i: {"right": [], "slips": [], "unsure": None} for i in all_}
     of_day = lambda at: date.fromtimestamp(at / 1000)
-    missed, log = {}, {}   # by topic and day. One page can be a wrong check and a logged slip, so the larger count is taken
+    missed, log = {}, {}   # by topic and day. One problem can be a wrong check and a logged slip, and is one slip then
     for skill, rows in xp.attempts(DATA).items():
         for i, sure in about(skill):
             for r in rows:
@@ -149,18 +225,18 @@ def evidence(all_, looks=True):
                 if r["ok"] and not r["method"]:
                     out[i]["right"].append({"at": r["at"], "what": r["what"], "kind": "paper" if r["paper"] else "answer", "sure": sure})
                 elif not r["ok"] and sure:
-                    missed.setdefault((i, of_day(r["at"])), []).append(r["at"])
-    path = DATA / "mistakes.jsonl"
-    for line in path.read_text(encoding="utf-8").split("\n") if path.exists() else []:
-        e = json.loads(line) if line.strip() else None
-        if e and e["type"] not in SLOPPY:
-            at = xp.stamp(e["time"])
+                    missed.setdefault((i, of_day(r["at"])), []).append((r["at"], r["what"]))
+    for e in logged():
+        if e["type"] not in SLOPPY:
+            at, names = xp.stamp(e["time"]), {xp.same(x) for x in (e["problem"], *e["problem"].split("$")[1::2])} - {""}   # a check keeps only the math
             for i, sure in about(e["topic"]):
                 if sure:
-                    log.setdefault((i, of_day(at)), []).append((at, bool(e["fixed"])))
+                    log.setdefault((i, of_day(at)), []).append((at, bool(e["fixed"]), names))
     for key in {**missed, **log}:
-        logged = log.get(key, [])
-        out[key[0]]["slips"] += [{"at": at, "kind": "answer"} for at in [at for at, fixed in logged if not fixed] + sorted(missed.get(key, []))[len(logged):]]
+        of_log = log.get(key, [])
+        other = sorted(at for at, what in missed.get(key, []) if not any(what in names for *_, names in of_log))
+        unnamed = sum(not names for *_, names in of_log)   # an entry without its problem may be about any of them
+        out[key[0]]["slips"] += [{"at": at, "kind": "answer"} for at in [at for at, fixed, _ in of_log if not fixed] + other[unnamed:]]
     for page in (DATA / "drills").glob("*.json"):
         drill, saved = read(page, {}), read(DATA / "progress" / page.name, {})
         for c in drill.get("chunks", []):
@@ -172,7 +248,7 @@ def evidence(all_, looks=True):
         if connect.lit(e):
             for i in {i for x in key.split("~") if x in names for i in find(names[x]["title"])}:
                 out[i]["right"].append({"at": e["tries"][-1]["at"], "what": "link:" + key, "kind": "link", "sure": True})
-    for a in read(DATA / "looks.json", []) if looks else []:
+    for a in quick_looks()[0] if looks else []:
         if a["topic"] not in out:
             continue
         mine = out[a["topic"]]
@@ -194,7 +270,7 @@ def own(found, now):
         once[r["what"]] = max(once.get(r["what"], 0), WORTH[r["kind"]])
     solved = any(r["kind"] in ("paper", "answer") and r["sure"] for r in found["right"])
     # A slip is closed by two different right answers after it. One from a quick look, which is weaker, by one.
-    slips = [s for s in found["slips"] if now - s["at"] <= SLIP_DAYS * DAY and len({r["what"] for r in found["right"] if r["at"] > s["at"]}) < (1 if s["kind"] == "look" else 2)]
+    slips = [s for s in found["slips"] if now - s["at"] <= SLIP_DAYS * DAY and len({r["what"] for r in found["right"] if r["at"] > s["at"] and r["sure"]}) < (1 if s["kind"] == "look" else 2)]
     was = solved and sum(once.values()) >= ENOUGH
     state = "shown" if was and sum(best.values()) >= ENOUGH else "old" if was else "some" if best else "none"
     if len(slips) >= (2 if state == "shown" else 1):
@@ -391,7 +467,7 @@ def look(goal, asked=(), trace=False):
     i, missed, used, cut = walk(goal, asked, all_, stand, trace)
     about = lambda x: {"id": x, "title": all_[x]["title"], "in": all_[x]["in"], "subject": all_[x]["subject"]}
     if i:
-        before = {a["what"]: a["at"] for a in read(DATA / "looks.json", [])}
+        before = {a["what"]: a["at"] for a in quick_looks()[0]}
         n = min(range(len(all_[i]["check"])), key=lambda k: (before.get(name_of(all_[i]["check"][k]), 0), k))   # the one they haven't had, or not for the longest time
         q = all_[i]["check"][n]
         order = list(range(len(q["choices"]) - 1))
@@ -440,11 +516,9 @@ def answer(value, now=None):
     a = asked[-1]
     q = all_[a["id"]]["check"][a["q"]]
     ok, unsure = a["pick"] == q["answer"], a["pick"] == len(q["choices"]) - 1
-    rows = read(DATA / "looks.json", [])
-    rows.append({"topic": a["id"], "what": name_of(q), "ok": ok, "unsure": unsure, "at": now or time.time() * 1000})
-    temp = DATA / "looks.tmp"
-    temp.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    temp.replace(DATA / "looks.json")
+    with locked("looks"):
+        rows, sound = quick_looks()
+        write("looks", [*rows, {"topic": a["id"], "what": name_of(q), "ok": ok, "unsure": unsure, "at": now or time.time() * 1000}], sound)
     return {**typeset({"because": q["because"], "slip": "" if ok or unsure else (q.get("wrong") or {}).get(str(a["pick"]), "")}), "ok": ok, "unsure": unsure, "right": q["answer"], "next": after}
 
 
@@ -459,7 +533,7 @@ def problems():
             out += [f"names.json: {k} is under {i}, which is no topic" for k, i in names[what].items() if i not in all_]
         if not out:
             about, find = belongs(all_), matcher(all_)
-            out += [f"section {rows[0][1]}: no one topic for it, so it needs a line in names.json" for skill, rows in lessons().items() if not any(sure for _, sure in about(skill))]
+            out += [f"section {rows[0][1]}: no one topic for it, so it needs a line in names.json" for skill, rows in lessons().items() if not any(sure for _, sure in about(skill, lesson=True))]
             out += [f"formula {k}: no topic for it, so it needs a line in names.json" for k, e in library.items() if not find(e["title"])]
     for s in subjects():
         path, ids = HERE / "words" / f"{s['id']}.json", {t["id"]: t for t in s["topics"]}

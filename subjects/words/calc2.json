@@ -233,8 +233,7 @@
   },
   "match": [
    "differential equation",
-   "separation of variables",
-   "slope field"
+   "separation of variables"
   ],
   "check": [
    {
@@ -360,8 +359,8 @@
     "answer": 2,
     "because": "$\\sum\\frac1n$ and $\\sum\\frac{1}{n^2}$ both give $L=1$, and only the second one has a sum.",
     "wrong": {
-     "0": "That needs $L$ above 1. $\\sum\\frac{1}{n^2}$ gives 1 too and has a sum.",
-     "1": "That needs $L$ below 1. $\\sum\\frac1n$ gives 1 too and grows without end."
+     "0": "The test says so only when $L$ is above 1. $\\sum\\frac{1}{n^2}$ gives 1 too and has a sum.",
+     "1": "The test says so only when $L$ is below 1. $\\sum\\frac1n$ gives 1 too and grows without end."
     }
    }
   ]

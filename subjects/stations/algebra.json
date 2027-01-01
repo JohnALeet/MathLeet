@@ -314,7 +314,7 @@
   "when": "Powers with the same base are multiplied, divided or raised to a power again, and you are asked to simplify.",
   "eq": [
    "$a^m\\cdot a^n=a^{m+n}$",
-   "$(a^m)^n=a^{mn}$",
+   "$(a^m)^n=a^{mn}$ if $m$ and $n$ are integers or $a>0$",
    "$(ab)^n=a^nb^n$",
    "$a^{-n}=\\frac1{a^n}$ and $a^0=1$ if $a\\ne0$"
   ],
@@ -340,7 +340,7 @@
    ],
    [
     "$m,\\ n$",
-    "How many copies. In lines, $m$ was a slope",
+    "How many copies. In lines, $m$ was a slope. If they are fractions, keep the base positive: $\\left((-2)^2\\right)^{1/2}=\\sqrt4$ is 2, and not $(-2)^1$",
     "Step 3"
    ]
   ],
@@ -774,7 +774,7 @@
    ],
    "check": "Try $x=3$. The question gives $3-\\frac85=\\frac75$, and the answer gives $\\frac{3+4}{3+2}=\\frac75$."
   },
-  "slip": "In step 5, something that is only added gets canceled: in $\\frac{x+4}{x+2}$ the $x$ is crossed out and $2$ is left. Try $x=2$ to notice it: $\\frac64$ is not 2.",
+  "slip": "In step 5, something that is only added gets canceled: in $\\frac{x+4}{x+2}$ the $x$ is crossed out and $2$ is left. Try $x=3$ to notice it: $\\frac75$ is not 2.",
   "which": {
    "q": "One pipe fills a tank in $x$ hours, and another needs $x+3$ hours. What part of the tank do they fill together in one hour? Give one fraction.",
    "not": [
@@ -799,7 +799,7 @@
   "reason": "Divide $P(x)$ by $x-r$ with long division: you get an answer $Q(x)$ and a remainder $R$ that is just a number, so $P(x)=(x-r)Q(x)+R$. This holds for every $x$, so put in $x=r$. The first part becomes 0 and only $R$ is left, so $R=P(r)$. If $P(r)=0$, nothing is left over, and $x-r$ is a factor.",
   "steps": [
    "Take out what all terms share, and make sure the powers go from high to low. Put a 0 for a missing power, so that the columns line up when you divide.",
-   "List the candidates. If all the numbers in front are whole, a whole number root has to divide the last number. Every other term has a factor $r$, so the last one must have it too, or they can't add to 0.",
+   "List the candidates. If all the numbers in front are integers, an integer root has to divide the last number. Every other term has a factor $r$, so the last one must have it too, or they can't add to 0.",
    "Put candidates in until one gives 0. If there may be a fraction $\\frac st$ in lowest terms, $s$ divides the last number and $t$ divides the first.",
    "Divide by $x-r$. You get a polynomial with one power less, so the rest of the problem is easier.",
    "Go on until a quadratic is left, and solve that. You already have a method for it that always works."
@@ -831,7 +831,7 @@
    "lines": [
     [
      "$\\pm1,\\ \\pm2,\\ \\pm3,\\ \\pm6$",
-     "A whole number root has to divide the last number, 6. These are all the candidates."
+     "An integer root has to divide the last number, 6. These are all the candidates."
     ],
     [
      "$P(2)=8-16+2+6=0$",
@@ -1111,7 +1111,7 @@
   "say": "Complete the square for x and for y. Then you can read off the center and the size.",
   "reason": "A circle is all points at the distance $r$ from its center, and by Pythagoras the squared distance is $(x-h)^2+(y-k)^2$. An ellipse is a circle of radius 1, stretched $a$ times sideways and $b$ times up. With a minus sign, both squares can grow forever and still differ by 1, so a hyperbola never closes. A parabola is all points that are as far from a point, the focus, as from a line: with the focus $(0,p)$ and the line $y=-p$ you get $x^2+(y-p)^2=(y+p)^2$, and that simplifies to $x^2=4py$.",
   "steps": [
-   "Look at the squares to see which curve it is. Only one square, and the other letter without a square: parabola. Both squares with the same sign: ellipse, or a circle if the numbers in front are equal. Opposite signs: usually a hyperbola.",
+   "Look at the squares to see which curve it is. This works when there is no $xy$ term. Only one square, and the other letter without a square: parabola. Both squares with the same sign: ellipse, or a circle if the numbers in front are equal. Opposite signs: usually a hyperbola.",
    "Put the $x$ terms together and the $y$ terms together, and the plain number on the other side. Each letter gets its own square.",
    "Take the number in front of each square out of its group. Completing the square works only when $x^2$ and $y^2$ stand alone in the parentheses.",
    "Complete each square, and add the same amount on the other side. Remember that a number in front multiplies what you add inside.",
@@ -1331,7 +1331,7 @@
     "polynomials",
     "factoring"
    ],
-   "because": "The surface is $2(lw+lh+wh)$, and in it the three sides play the same part. The search for a root gets stuck, because $\\pm1$ and $\\pm17$ don't work, so you can't factor it with whole numbers either. But the number in front of $x$ already is $lw+lh+wh$."
+   "because": "The surface is $2(lw+lh+wh)$, and in it the three sides play the same part. The search for a root gets stuck, because $\\pm1$ and $\\pm17$ don't work, so you can't factor it with integers either. But the number in front of $x$ already is $lw+lh+wh$."
   },
   "paper": [
    "The roots of $x^2+8x+3=0$ are $r$ and $s$. Find $r+s$, $rs$ and $\\frac1r+\\frac1s$.",
@@ -1632,7 +1632,7 @@
   "paper": [
    "All parentheses in $(2x-1)^6(x+2)$ are multiplied out. What is the sum of the coefficients?",
    "$a+b=6$ and $ab=4$. Find $a^3+b^3$ without finding $a$ or $b$.",
-   "Find all pairs of whole numbers $x$ and $y$ with $xy-3x-2y=1$. Negative numbers and 0 are allowed."
+   "Find all pairs of integers $x$ and $y$ with $xy-3x-2y=1$. Negative numbers and 0 are allowed."
   ]
  }
 }
